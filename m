@@ -2,68 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EABF606A31C
-	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:03:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DA2606A325
+	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLkLhWf1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ia/vf9Hf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B89F310F21B;
-	Mon, 30 Nov 2026 16:03:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1BD0C10E90C
- for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 16:01:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3627F10E2F3;
+	Mon, 30 Nov 2026 16:42:12 +0000 (UTC)
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com
+ [74.125.82.177])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2AB6510E5F2
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 16:41:07 +0000 (UTC)
+Received: by mail-dy1-f177.google.com with SMTP id
+ 5a478bee46e88-3866a784546so15094585eec.0
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 08:41:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796054496; x=1827590496;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=1L9N1T0Hk3jygniTJ550Zk4IKs3fJvHU1v4ULcm3cMU=;
- b=dLkLhWf1GEjWCiDYdYQm5zPspac1CHpXI96lv/A4lMeDRicSv3xPJHkT
- xxGyVadt0A87uM6NwgG1dACvX4NCFbkB8Wijzt+eoOcvANZZz8loG87Xo
- X8iOiQppml28/184mN+TjACM6sabODY+McjyM6QcwyUKgx8j7h4+JQLiB
- iW2rhPFqVlnNOj4wM0XfcKMFemoWOSmvG7g0Qe0Xcvb6DnqEUcCX52kj9
- hgqQYpgBpr9Ti42tnmzIkOf0iP/urOViWDGX+xQg29ZxyitKSG8Isr836
- pynujLyGE5WSTbzOR/nhSD3vj/tVLHE1dCKEE9W+zArLBZnZyDYMc99Ng g==;
-X-CSE-ConnectionGUID: Kz9nG+44S3K8OQpiiP4kUw==
-X-CSE-MsgGUID: CgJeer/mSKeWeuzq8tQduA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4780659"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4780659"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 08:01:35 -0800
-X-CSE-ConnectionGUID: bdQ0i0NqTpGwkg2TvL0Ftw==
-X-CSE-MsgGUID: zc2lG+UFR+ulrygFuNzY4Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="12812900"
-Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 08:01:33 -0800
-Date: Mon, 30 Nov 2026 17:01:29 +0100
-From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: David Francis <David.Francis@amd.com>
-Cc: igt-dev@lists.freedesktop.org, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
- Christian Konig <christian.koenig@amd.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>,
- Vitaly Prosyak <vitaly.prosyak@amd.com>
-Subject: Re: [PATCH v6 2/2] tests/intel: Add edge case and race condition
- tests for GEM_CHANGE_HANDLE
-Message-ID: <7tanubauuwenv7m74ex277c27aepbtwpo33nzcods2czeqdujp@3zcr4gmx4sbb>
-Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- David Francis <David.Francis@amd.com>, igt-dev@lists.freedesktop.org, 
- Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
- Christian Konig <christian.koenig@amd.com>, Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>,
- Vitaly Prosyak <vitaly.prosyak@amd.com>
-References: <20261125144110.2198338-1-David.Francis@amd.com>
- <20261125144110.2198338-2-David.Francis@amd.com>
+ d=gmail.com; s=20260707; t=1796056866; x=1796661666; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=q9v+8VuCZUYMjbxTxXyZvs/ftReSjSWjTvO6TVNefnE=;
+ b=ia/vf9Hf5qk48Ktdpi0uy5QKZ3U7LOfAF4HSySmuiFppD3wXreUGu68k//AUAqRGlQ
+ t4ibF1/ljk6nVwYkN+fZO0HJneQRYSKQyddfq1D6/aTNp29hF8BOMKKmc0JNo2/XX+po
+ Yl2MN7ifTftszVyRg9Uac6PoKwnx2IVInNNNZoV0Y5abNlLVpBJ63AGXgTihXnQ36OSu
+ MKxF+B2CEU7sg98P0XDIwOCrbhOXfhvwIXSga+3GqBA540OmfUZlUHOuBdGV2uX7j4D5
+ +myZxW7j5TH6u2Qf0xhICZP1yaZx5br0A/ttPihPT8AeuxoC5VidUz8UZApjVcjH+zP1
+ rTMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796056866; x=1796661666;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=q9v+8VuCZUYMjbxTxXyZvs/ftReSjSWjTvO6TVNefnE=;
+ b=c2MaWKzouBkhHESDrwEDRWvzAvSRoJKGnYsbr245xzaI1j5Gwu17LVQiuQPK91J2HG
+ DoX5T41LPHcrxAFU16CoUTl+PdNx/9Qozw8GG1lgTHbxySphTwAV38+OB9g8LvcbxJx7
+ NLbMGDLxm/qSBA0bY3PqThaMEFIDAF59R/vfLVTnuaY3UoTvb6ekK1IUYJd1W76v1S8c
+ aiAlKTxBKNgr+L16f9UTiEikYjUN1EqnWMkiAoKt7/TOvQC5jrtE9YmuYNryxtHMmIW1
+ OsU8+5sO3WoeGRlIavjcKBLk0IZbSxh2kg/Yrg+BxZPWoMgo7699mE2BUZZHL3NzILUW
+ EVSw==
+X-Gm-Message-State: APuU4Z+9fsP1T8WiTWr2AF574DQwGoIFggDqCPE95yqZK+GdX08GJ4N8
+ EJa4Ebv90mg1EhUD1vVB2eESY7jl0Bn8SxQLZ8Qu+jx9Np37oBNNQYDwLE8otBfY5/I=
+X-Gm-Gg: AZFdTZdywJ/oIMumPgmGVnd6GHwZNFErQsV3y6Fo33Es6XiWzpXBB8TD/bT8Jk4MRR5
+ sULK5wZb8WsrEclQ7P2RCklWIa2beG+SSqohfysAJVYuRiHPe0a21m5VAKdDbwzmeI4K+OKqWxg
+ ykQhs00QqSOl+LZ1cWZ54RSDfr+FRHTL6i5ano0TDFHmw/tBJe5rPLj0jUo5LWoWQnk77Lk78eR
+ YCbaFJKhhSZdmG5kI8R0c6ZWiHoUSHsViZg3hcsdN/9x1aYw/5xbC7DzkPo0iKH26J45CvMTqQb
+ 5aUhkniJxuWaAATSfgb3sRpz3bpP8/M0HBnsq+ngV33KFjdWdj09+2K8HAMUVKMdHkS7qutO25V
+ wDjHoTyMgbKFerRYxCT3LS1x10Pbbyt389jCjh2nwZno5Fy2+ScC/LNXB2ugM5yTD5c4epooDWT
+ Nl2wh9kwPvlAsG/PQMXdaAxctaBU+wapTE3Xkb4SpHY9lzOAXCkHy0ZNV1o23V8Zn345HpTfkJR
+ brQCv1DFRfbX9Xprn+oMBBXdbyMtz8Eogc7OvUOL0sSKHkUFpKe8qFqIiytO3ilVUEszUapVCCV
+ tFpbRgqP+Wn/uk5CwiNgTTcV+k5WVChMsDsV6kEH/hbOMyfUxORRHYl6Xli5h4XiR/MSjC2+yqH
+ wawTiIlE8OKn5H+LLt2K6YjeksA==
+X-Received: by 2002:a05:7301:d194:b0:35e:f4ac:5f8e with SMTP id
+ 5a478bee46e88-3856925be77mr29720412eec.0.1796056866158; 
+ Mon, 30 Nov 2026 08:41:06 -0800 (PST)
+Received: from localhost ([192.55.55.46]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385672c6f31sm99325113eec.15.2026.11.30.08.41.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 08:41:05 -0800 (PST)
+From: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+To: igt-dev@lists.freedesktop.org
+Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+Subject: [PATCH i-g-t] tests/kms_plane_scaling: fix two plane commit
+Date: Mon, 30 Nov 2026 18:40:52 +0200
+Message-ID: <20261130164052.1483587-1-juhapekka.heikkila@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261125144110.2198338-2-David.Francis@amd.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,70 +79,42 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
-On 2026-11-25 at 09:41:10 -0500, David Francis wrote:
-> Add a GPU-agnostic GEM_CHANGE_HANDLE tests. These test for basic
-> functionality, edge cases, and race conditions of this ioctl against
-> itself, gem close, gem create, and prime import and export.
-> 
-> GEM_CHANGE_HANDLE is currently wired to drm_invalid_op in DRM core. This IGT
-> coverage is a prerequisite for validating the eventual kernel-side ioctl
-> implementation and makes fixing its security bugs safer.
-> 
-> v2: Small cleanups, including cutting some includes and no assert in threads
-> v3: Skip if ioctl disabled
-> v4: hop around randomly on race tests
-> v5: Add fcntl include
-> v6: split into two patches
-> 
-> Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-> Cc: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-> Cc: Christian Konig <christian.koenig@amd.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: Alex Deucher <alexander.deucher@amd.com>
-> Signed-off-by: Vitaly Prosyak <vitaly.prosyak@amd.com>
-> Signed-off-by: David Francis <David.Francis@amd.com>
-> Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> ---
->  tests/intel/gem_change_handle.c | 726 ++++++++++++++++++++++++++++++++
->  tests/meson.build               |   1 +
->  2 files changed, 727 insertions(+)
->  create mode 100644 tests/intel/gem_change_handle.c
+Use try-commit for testing if two plane max scale test is accepted.
+In case like joiner in use ddb limits maybe different on different
+combinations hence don't fail when commit is not accepted for two
+plane case.
 
-Applied, thank you all!
+Signed-off-by: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+---
+ tests/kms_plane_scaling.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Regards,
-Kamil
+diff --git a/tests/kms_plane_scaling.c b/tests/kms_plane_scaling.c
+index df33b7403..a698f4fa8 100644
+--- a/tests/kms_plane_scaling.c
++++ b/tests/kms_plane_scaling.c
+@@ -797,6 +797,13 @@ check_one_scale_max_crc(data_t *d, igt_crtc_t *crtc, igt_output_t *output,
+ 		/* Both planes scaled at once, each into its own band. */
+ 		scale_plane_set(plane, a, rot, a->dst_scaled, 0, 0);
+ 		scale_plane_set(overlay, a, rot, a->dst_scaled, ox, oy);
++		if (!scale_try_commit(display)) {
++			/* e.g. 64bpp on joiner b+c, which share one dbuf slice pair */
++			igt_info("Primary and overlay %s don't fit together "
++				 "unscaled, skipping two plane steps\n", a->name);
++			igt_plane_set_fb(overlay, NULL);
++			continue;
++		}
+ 		igt_display_commit2(display, COMMIT_ATOMIC);
+ 		igt_pipe_crc_collect_crc(pipe_crc, &both_ref_crc);
+ 
+-- 
+2.43.0
 
-> 
-> diff --git a/tests/intel/gem_change_handle.c b/tests/intel/gem_change_handle.c
-> new file mode 100644
-> index 000000000..06dddfe89
-> --- /dev/null
-> +++ b/tests/intel/gem_change_handle.c
-> @@ -0,0 +1,726 @@
-> +// SPDX-License-Identifier: MIT
-> +/*
-> + * Copyright 2026 Advanced Micro Devices, Inc.
-> + * Copyright 2026 Intel Corporation
-> + *
-> + * GPU-agnostic race condition tests for GEM_CHANGE_HANDLE ioctl
-> + *
-> + * NOTE: This test is located in tests/intel/ directory because:
-> + * 1. All gem_* tests are traditionally placed in tests/intel/ regardless
-> + *    of GPU vendor, following IGT convention for GEM-related tests
-> + * 2. The test uses i915/gem.h and i915/gem_create.h for GEM object creation
-> + *    on Intel platforms, though it works vendor-agnostically via DRM core
-> + * 3. Some subtest designs (noop-same-handle, invalid-*, edge-*, functional-*)
-> + *    were proposed by Simona Vetter (Intel), hence Intel copyright header
-> + *
-> + */
-[cut]
