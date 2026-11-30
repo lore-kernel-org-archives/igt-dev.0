@@ -2,60 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631AB606A31C
-	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 14:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BC6606A31C
+	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ET+1nW80
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HccgtZG4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0A1C510E106;
-	Mon, 30 Nov 2026 14:54:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 37AD910E106
- for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 14:52:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06B7D10F21C;
+	Mon, 30 Nov 2026 16:01:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD71010F236
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 16:00:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796050374; x=1827586374;
+ t=1796054453; x=1827590453;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=Z7D3+Yd8kes5iCsf7Z3KehQo+TrHIngF+gWw+wGJXws=;
- b=ET+1nW80ALR0BDzTd0biPb63CAW1MEPa/NFuVA+cklcUNnf88UQz4A0t
- cWLReUB94eKOpoJO58cpCph3xTPiZTpE7MoaGTJd6ACDYoGFGqmLC8RpR
- AyRwxPJIlZBm64iSW9wMOzfUD2l0A1TfWYK+I+3DCyca3cjTOoSmideFb
- 3R8DLNv4R0M3WCr2ggl2WeEMkyDaAdtCOz3+rQPtGz4oXppVxnrbFDHVF
- cZdJdTUnjQ54vfYwpI8/aYVUp4crWu7NmnjV7EWeW3SjG1hbzIkN6e8o3
- dgVlJwBy0Ihv+9acT+ToCsgJm2wf9KRwswb/uqwxwlzQabMhMJ0/ZPzuj w==;
-X-CSE-ConnectionGUID: VIdXKPoJTUGU8yIE5jjnow==
-X-CSE-MsgGUID: OfbDjQiVTwCxbz3hyb2E/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4790049"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4790049"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:52:53 -0800
-X-CSE-ConnectionGUID: 06YTwDXUT5WvWfH0MBZ2jQ==
-X-CSE-MsgGUID: NplnLAPPRNS7DZKcQE1nAA==
+ bh=WyTcFwq9UmfoNI/7S0+FTMOZH9br7mljyAxdKiV/jyM=;
+ b=HccgtZG4ahm0hHLF57+zrTUV0JDWbzYdrvluFGzsgJvZ0WJYwlpgLdea
+ R5krxLeW0GFF9HTvzf59fitSxVJaRAjCyRil6o4DpJUCG4PrdVjxFA0KA
+ lyF/qT8n/54Tzw6Vv9ucTHNez/AuROE7tK1yveWiLbGOyc1r/fHyJRL4Y
+ XSCYwb/UBtRe4CJ0IUqTLs2y6kQEA16r4IdpdqbKn+no6R0fJOnxHs92a
+ pjdDdHg3mJgJIWPT/LuqVAlDJFWR1t9S2pd23B4wz7v9uXjn5wHTZzm/5
+ 53M6g8vbundtkgi9XiD5npwvoI8WZsWzOEs5Y04eztyH5kJNtJQL3E4GE A==;
+X-CSE-ConnectionGUID: pfnUW+dySbir3QkcOWcm6Q==
+X-CSE-MsgGUID: MwMobLhVTu2U+WdnRd1b7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4856674"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4856674"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 08:00:43 -0800
+X-CSE-ConnectionGUID: LpOXG/mhTaOM6I2q1AA77g==
+X-CSE-MsgGUID: yS4bbEaeT+WBc1nhnaAFtw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="13197100"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13200709"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:52:52 -0800
-Date: Mon, 30 Nov 2026 15:52:48 +0100
+ 30 Nov 2026 08:00:42 -0800
+Date: Mon, 30 Nov 2026 17:00:21 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: "Koppuravuri, Ravi Kishore" <ravi.kishore.koppuravuri@intel.com>
-Cc: igt-dev@lists.freedesktop.org, David Francis <David.Francis@amd.com>
-Subject: Re: [PATCH i-g-t] drm-uapi/drm: sync with kernel a1b6cf8e5e7e
-Message-ID: <oq6mnickfob5z4hvnnrt3mlcr3wmcg7v73eyat3hq55lxv6pat@tbgjep7xrfqr>
+To: "Francis, David" <David.Francis@amd.com>
+Cc: "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
+Subject: Re: [PATCH v6 1/2] include: Add GEM_CHANGE_HANDLE to drm.h
+Message-ID: <z6xthnt6bs2h7bssxcrjbfr4sj7blurttskunpbfjqu6lm5jj5@tjqszf325pb4>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- "Koppuravuri, Ravi Kishore" <ravi.kishore.koppuravuri@intel.com>,
- igt-dev@lists.freedesktop.org, 
- David Francis <David.Francis@amd.com>
-References: <20261127120012.79600-1-kamil.konieczny@linux.intel.com>
- <1fa90a93-e411-4493-844b-b1b04296c05c@intel.com>
+ "Francis, David" <David.Francis@amd.com>,
+ "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
+References: <20261125144110.2198338-1-David.Francis@amd.com>
+ <jsd24hhfbwpyfwzdjqawqlsfyahebkasxszqt3po55z4nixbzn@grm3ytmb2tw3>
+ <CHAPR12MB999247ED138C5D8A304D46AB60EF422@CHAPR12MB999247.namprd12.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1fa90a93-e411-4493-844b-b1b04296c05c@intel.com>
+In-Reply-To: <CHAPR12MB999247ED138C5D8A304D46AB60EF422@CHAPR12MB999247.namprd12.prod.outlook.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,46 +74,113 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Koppuravuri,,
-On 2026-11-30 at 18:45:45 +0530, Koppuravuri, Ravi Kishore wrote:
-> Hi Kamil,
+Hi Francis,,
+On 2026-11-26 at 19:51:55 +0000, Francis, David wrote:
+> >> https://lore.kernel.org/dri-devel/20250717143556.857893-2-David.Francis@amd.com/
+> >
+> >imho you should resend this as now it is over a year old.
 > 
-> On 27-11-2026 17:30, Kamil Konieczny wrote:
-> > Sync drm.h with drm-next kernel, this will bring following
-> > changes:
-> > 
-> > a1b6cf8e5e7e ("drm: uapi: Use SPDX in DRM core uAPI headers")
-> > dc2d30e7db83 ("drm/doc: document DRM_IOCTL_SYNCOBJ_EVENTFD")
-
-I extended a little more this list, I hope I catched all changes.
-
-> > 
-> > Cc: David Francis <David.Francis@amd.com>
-> > Cc: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-> > Signed-off-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-> LGTM
-> Reviewed-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
+> To be clear this is already merged. All this code is copied from the upstream version of drm.h
 > 
+> >> +#define DRM_IOCTL_GEM_CHANGE_HANDLE    DRM_IOWR(0xD2, struct drm_gem_change_handle)
+> >
+> >Should this be 0xD1? imho drm ioctl numbers should be consecutive.
 
-Applied, thanks!
+I merged full sync with kernel. Btw the gap in testing should be
+closed by those proposing new extensions to drm or their teams.
 
 Regards,
 Kamil
 
-> Regards,
-> Kamil
+> 
+> There is also a 0xD1 (DRM_IOCTL_SET_CLIENT_NAME), which has no igt tests.
+> I could update the whole file to match current upstream drm.h but didn't want to upset any custom changes
+> in this file that I didn't know about (and possibly couldn't test)
+> 
+> Thanks
+> David Francis
+> 
+> ________________________________________
+> From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Sent: Thursday, November 26, 2026 2:41 PM
+> To: Francis, David
+> Cc: igt-dev@lists.freedesktop.org
+> Subject: Re: [PATCH v6 1/2] include: Add GEM_CHANGE_HANDLE to drm.h
+> 
+> Hi David,
+> On 2026-11-25 at 09:41:09 -0500, David Francis wrote:
+> > This ioctl was added in kernel patch
+> > https://lore.kernel.org/dri-devel/20250717143556.857893-2-David.Francis@amd.com/
+> 
+> imho you should resend this as now it is over a year old.
+> 
+> >
+> > It provides an interface to change the handle of a gem object.
+> >
+> > To test it, we need this interface
+> >
+> > Signed-off-by: David Francis <David.Francis@amd.com>
 > > ---
-> >   include/drm-uapi/drm.h | 124 +++++++++++++++++++++++++++++------------
-> >   1 file changed, 87 insertions(+), 37 deletions(-)
-> > 
+> >  include/drm-uapi/drm.h | 23 +++++++++++++++++++++++
+> >  1 file changed, 23 insertions(+)
+> >
 > > diff --git a/include/drm-uapi/drm.h b/include/drm-uapi/drm.h
-> > index baa620e3f..b051d2da4 100644
+> > index baa620e3f..cf131da24 100644
 > > --- a/include/drm-uapi/drm.h
 > > +++ b/include/drm-uapi/drm.h
-> > @@ -1,3 +1,4 @@
-> > +/* SPDX-License-Identifier: MIT */
-> >   /*
-> >    * Header for the Direct Rendering Manager
-> >    *
-> > @@ -11,25 +12,6 @@
-[cut]
+> > @@ -619,6 +619,21 @@ struct drm_gem_open {
+> >       __u64 size;
+> >  };
+> >
+> > +/**
+> > + * struct drm_gem_change_handle - Argument for &DRM_IOCTL_GEM_CHANGE_HANDLE ioctl.
+> > + * @handle: The handle of a gem object.
+> > + * @new_handle: An available gem handle.
+> > + *
+> > + * This ioctl changes the handle of a GEM object to the specified one.
+> > + * The new handle must be unused. On success the old handle is closed
+> > + * and all further IOCTL should refer to the new handle only.
+> > + * Calls to DRM_IOCTL_PRIME_FD_TO_HANDLE will return the new handle.
+> > + */
+> > +struct drm_gem_change_handle {
+> > +     __u32 handle;
+> > +     __u32 new_handle;
+> > +};
+> > +
+> >  /**
+> >   * DRM_CAP_DUMB_BUFFER
+> >   *
+> > @@ -1296,6 +1311,14 @@ extern "C" {
+> >   */
+> >  #define DRM_IOCTL_MODE_CLOSEFB               DRM_IOWR(0xD0, struct drm_mode_closefb)
+> >
+> > +/**
+> > + * DRM_IOCTL_GEM_CHANGE_HANDLE - Move an object to a different handle
+> > + *
+> > + * Some applications (notably CRIU) need objects to have specific gem handles.
+> > + * This ioctl changes the object at one gem handle to use a new gem handle.
+> > + */
+> > +#define DRM_IOCTL_GEM_CHANGE_HANDLE    DRM_IOWR(0xD2, struct drm_gem_change_handle)
+> 
+> Should this be 0xD1? imho drm ioctl numbers should be consecutive.
+> 
+> Can you just sync drm.h with kernel drm-next commit a1b6cf8e5e7e
+> ("drm: uapi: Use SPDX in DRM core uAPI headers")
+> 
+> While at this, please also try to write it in format similar to igt
+> commit a31c48a76e8849084afd70331484a019d55d82f8 ("drm-uapi/xe: sync with kernel f99a05cc0b85")
+> e.g. write out which changes are there since last sync and
+> use as subject 'drm-uapi/drm: sync with kernel a1b6cf8e5e7e'.
+> 
+> 
+> Regards,
+> Kamil
+> 
+> 
+> > +
+> >  /*
+> >   * Device specific ioctls should only be in their respective headers
+> >   * The device specific ioctl range is from 0x40 to 0x9f.
+> > --
+> > 2.34.1
+> >
