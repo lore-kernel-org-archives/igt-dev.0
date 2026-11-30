@@ -2,105 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F419F606A325
-	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 01:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B543C606A31C
+	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 01:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cCEhHJez
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0gmUxLjz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A72F510E8CC;
-	Mon, 30 Nov 2026 01:24:18 +0000 (UTC)
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11013012.outbound.protection.outlook.com
- [40.93.201.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6351810ED30
- for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 01:23:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 686E610E8CC;
+	Mon, 30 Nov 2026 01:25:15 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013042.outbound.protection.outlook.com
+ [40.107.201.42])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5489E10ED16
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 01:23:13 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lrI8qANPtCm7JD9cu7QAKGLH8lsFgC4DCjUapWHLC//DMuDO9cu+2PJp1iEIkQFTtdnGUKKfVtD0tkNMjbDuklbk7PLpDLWiXARK/L2xyrF2Spjz5G7GTu2Aungj3yhgZnyjHK/VrjYvJ9YB9vt+S6OCA22uoPX0lFNfZqC7QXyTCWhbo2iJV62hozo4NkRHMh9ckcZxp1qIRkQEqehMP1TNQqk2rKfTBw7mlzEKcjlus4dBZJ0xxi568TBJ6t8dVTUGhcuj6K1kuVY+FpwKd8HaNsI58NNmAkkyUJGdkj+XRbFHGA03ESKJDB1TCqm5/U9bG4o3LgM4AlO8iPbDKw==
+ b=dF8rhpbL1c0mHDbACE6u/H8PEjSmtsxRxMEVt72ppgF/HG2jPiwD0M+9HxkxP9hsq2lzjDR2+ohKrKaVa5Ez4CkK7pticQDvwHrQA7L/rhATXoladGs8WUXwtxIL5ghFJnjp6TFRX4odZZcFJwmuyxMsySlCEOe90IDoM1TyVBe1zfn+BOYtUfWoTDN0NA363yDvx2BO81cdSrGHeQu26QF9tNJpp1E4ASymi/Q0S02zniuv4hFEOqjNtkkyHc4hENYZI/BxBNWpYhR/NCMWSIQxTXH4bCwwp5jZeM6lbWaHgmkT4dLGLLxd1yvUhDjA0mqHCM46Vh7anmS4x/eLuQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tbg3QsmuEhTIj742ICySZhx6ujGJxEhY3gFTvORZGWY=;
- b=QgHhOlyHWwc/b3jY14qxBkITRlI9JMjrzvjJvbrd45AEui7IHK58NhPNY5Jl6w6p9l6bEb+a683dRGHE6tYw9Nd0YJCwLzDA+PKmwJB6N8pNdLjIfVALEOIayo/tC8g/jZjgp7ii28aoitN0MjfwbfgG3ezlB9d/ZyNV2he0BimnzAayOZ4t9ca/p7cEAAEAScdFUyiM5fo+EzAR5FScQzDjBQueVEg5SFQ1eT5JjzmtdDqN7nXCF9OC5SxjbwOuuz83ixj0IC0INMbKFUonhknL05nIjhU25UmntImDTVcbkEMEioWMJU2fk5mJxmyh7jPSLulgSdOaFKo+VRgxcw==
+ bh=gZazKd0LOltpSF/0qBPbiEi49FvCI0a0FvhDcblAToY=;
+ b=G6QhQ1KZXGWsiwnO5/GDJh+sCTAMQ1Y2bVdrgOlX+udCW9ycIyr07YVhoDialwrJE8v25eU7PV2B4nMKxmWMm43cn6n99d1fNLgFpx8wPZXzMsHy9wZDAbhVBgw2fBfNNBu0LmfvJ9GmkhGbXanZbIjiCgZyfsqbsmKoWckhwP9WLncLy0/iZv7c84WTmUOWRcyxqLHqjivAL3XF6CBmookNI0U9U/l+VmCGPG9bWIz/lsLgO+V4m2dQ+EDnKdznySwscqp32DKjQrjb9AdeXGFYj7n42V3o1AGqMlgLjAoqhSoJfomXRd9f1cQRBXAiJbRGLDsCOT6kbyKKqceafg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tbg3QsmuEhTIj742ICySZhx6ujGJxEhY3gFTvORZGWY=;
- b=cCEhHJezdalRXkNkOAhBelRWTeLhQLSVhFGsVvxz3j5MI4Oc5f3/ZyOaotNQWUWVYVsF4kip5T8fEat5A8cZnL5b4wwOkOdkKI/mlOKSLhMw5kr/1dRBYyby4Xhb574WxbnSeStWXmjKVFV0fF8WJQSozn5YGulshcLv3EGIsIE=
-Received: from DS1P220CA0014.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:455::18) by
- PH7PR12MB6419.namprd12.prod.outlook.com (2603:10b6:510:1fd::5) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Mon, 30 Nov 2026 01:23:05 +0000
-Received: from DM3PEPF000265B2.namprd02.prod.outlook.com
- (2603:10b6:8:455:cafe::9a) by DS1P220CA0014.outlook.office365.com
- (2603:10b6:8:455::18) with Microsoft SMTP Server (version=TLS1_3,
+ bh=gZazKd0LOltpSF/0qBPbiEi49FvCI0a0FvhDcblAToY=;
+ b=0gmUxLjzNPTDG604MVlH2795SYXvEAfMWAAlgeWMMFoKv6rk0Qf//HldadVOOqhRvNKjqNLrtTE4AYT9y3mijc1st1tGG8WSpBekkiGqynbP4lbYBcqtDjn8ALiM/uMv6LHmyBR+QKf+SFjE8DZcvSX+F1yb8DQdtPimDdpa4lk=
+Received: from BN9PR03CA0595.namprd03.prod.outlook.com (2603:10b6:408:10d::30)
+ by SA0PR12MB4494.namprd12.prod.outlook.com (2603:10b6:806:94::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 01:23:07 +0000
+Received: from LV8PEPF0000005F.namprd02.prod.outlook.com
+ (2603:10b6:408:10d:cafe::39) by BN9PR03CA0595.outlook.office365.com
+ (2603:10b6:408:10d::30) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 01:23:05 +0000
+ 30 Nov 2026 01:23:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- DM3PEPF000265B2.mail.protection.outlook.com (10.167.23.41) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ LV8PEPF0000005F.mail.protection.outlook.com (10.167.245.137) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Mon, 30 Nov 2026 01:23:04 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 01:23:06 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 19:23:04 -0600
+ 2026 19:23:06 -0600
 Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 19:23:04 -0600
+ 2026 19:23:06 -0600
 Received: from AB350-desktop.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 19:23:03 -0600
+ Transport; Sun, 29 Nov 2026 19:23:05 -0600
 From: <vitaly.prosyak@amd.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: Vitaly Prosyak <vitaly.prosyak@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Alex Deucher
  <alexander.deucher@amd.com>, Jesse Zhang <jesse.zhang@amd.com>, "Claude
  Sonnet 5" <noreply@anthropic.com>
-Subject: [PATCH 1/9] tests/amdgpu/amd_fuzzing_kfd: fix skip==2 permissive
- IOCTL handling
-Date: Sun, 29 Nov 2026 20:17:35 -0500
-Message-ID: <20261130012256.65432-1-vitaly.prosyak@amd.com>
+Subject: [PATCH 3/9] tests/amdgpu/amd_fuzzing: support uint8_t fields in ioctl
+ field-case helper
+Date: Sun, 29 Nov 2026 20:17:37 -0500
+Message-ID: <20261130012256.65432-3-vitaly.prosyak@amd.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130012256.65432-1-vitaly.prosyak@amd.com>
+References: <20261130012256.65432-1-vitaly.prosyak@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265B2:EE_|PH7PR12MB6419:EE_
-X-MS-Office365-Filtering-Correlation-Id: c61dc2a1-7b53-473b-9c33-08df4e807bd0
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005F:EE_|SA0PR12MB4494:EE_
+X-MS-Office365-Filtering-Correlation-Id: a6950362-e5a5-4c67-8cf3-08df4e807cee
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|18002099003|6123799006;
-X-Microsoft-Antispam-Message-Info: crIzLOBrfLZX0AwwSnBXi4NF33B0Bz57tV59M2OvMlDCCNRbwMQb+UugCeZ40lHkJ8otho23wv2AuYgDykKKeHuXamCEobC7Nn+Mnl8W1zmUNGoq1r17D1hJOBO1N1037SOCwtc7VhmHTGwGw1to1dE3aRvHnDGSPQ8ja3XxaFpVOi7O9rdm36oSyKcmzY7gH656EqnSisRExdoUwK50N/fN/EG1SHtdyqg40GjfaZT/XnI0xqi95F6Md5lQdcaAA+ZVSXze6lDG4iwngHKzClQj5ongtp3oXU4XRZXm1ge9dM6/blfBbl/XRSpkSf8HyeS6CyprzlAK4AHiN1h5YBUSgTv+NbaLikD6r1gzXeFw4KQgnRDvlKtvvFttNQsdCE6FU5VGeyR93WXEY+ypSM4FGNG0lkle+uaGZPAwUoaHLILeawZYpnX+jRPvXmOzqswUGTxhFvmv5+0ZY96rS/5mMgt0DXX/H5gti1aITKSRiBOTa3tLtFSjfleMvXIUYVwdBh9gb6LimFgRoVJPh3U4tUlDUoppcqWUY7SyqAeO2Qw+6Na7IQllVTem6djab2upsM0tC9tPSLUxjPZ7lbKOrwkyLQiFtJxq0NEcHUvFg95sK+QOfPUBlwJNAbi1Uj+QzaFN7M1Ml2CGtRzhvM0jnrPQluE2rHuVTZWOj1dsBAgevmLr2p/tILpzSwEczauEfHP0cvLH7hyso0vKDw==
+ ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|6123799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022105027099003|261022113327099003|261022115727099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: V+hx+Q0+/Wpok755/noatEl6d2cu5AKq+4xhqup2yUf5VmpDDjIJ655PN/chA/ZhMSqtOm8z1UHYSkMYOP2IdjPUPvaS2sRromuezQcSW+OkeToOtvbmDL7/woMi7pwe0ia7LIv2zAx2/QZ2bvRKT83huzdoFI39QE5ZPVOTYI0A9T1+Tm60RxRD+IZf2zDykm14CZl7gzdq/1OoXPalEqJMpgrBjtl4LBkZTPK92g+TjLjHHphGaPKu/fvYPitetz22EQd4Z1wrR7/wZOxOugfn+fBwi3qCKfFdXeRgvmRj3P6y5X4xKRSrH+tPo31iay/4JHWxwhU6IJkeOmTDMejxqm6eiWu+DVSWlanIWR6DAk+7TteoNnndQUfzZ13oyr0SDj/VmELUBbNdjMH0CuYjRZSAWJFiPd+5azLiVAiFqRdNSVXqbY1YX6pTvBt2zXRITBXY82G5IyRMkZeBSbyOD8XIn4qFsbzWVUDX745HC9N1/wfPqJCtlwmq0d28xS0qJJHyvkh8CiXJ/g7A7/siE95zmRRCXlhk35FXNaOmba9UR1Z4XcDrUX4v6ZWlDwfNdZzgMCJJ4vxbzqc2JB4s9BkmjzL7ee1YuKy58wS1MOu4bRn2bSKzXVtFmkQSoTQQnz44jO4evQysOPSG30vxbk98GoVjtg4rzLDt40oDE2hQl7wbtT3zAW8dlNumuDa3J/5d7vs/oZ64XTu50w==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(6123799006);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(6123799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022113327099003)(261022115727099003)(261022075727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: kxzpqVu7ayCMfIK1tIE70HNVZz0r9up19YqqwGOewBS/ra+M8Al2nZW/ga9i0tZeT2p7vfdE3T/ejXRSMFU351x09+Bc8LUjY1mP8hd7GMdpk0NIijzDlQKIDh6uy9tobye0hmaLmirKV6d/cebI3gv60+30zDopWwKnKs+tAYkI4EakP390RBH0URJtmryC/jOWO7ZLfJyCq27HmcVpDu6v7riY0L7mdICH5OQlZV/I+vyzeHaKDVnTsDpAmFb68PgQNOPqsoDABzVGYwW16zfbUa/2TqQr+UC9hlO/lTip3HE3Nr9ctOMMWr3T31Lg3YkD3QsHVpEwFuQZuZsLA2ihPPlunId7/VPtsVuAq/E00UjLM/U7DhZbZYuqWevE2PxLiR4PaYsg2bk/sMmk0LZoN7UdSeFACIcsXwhq1Yr0KK0Rjtuji/9XKW1+GCy3
+X-MS-Exchange-AntiSpam-MessageData-0: LjTlRnQ5xYrKOirz4w3AXY4fiUEV5Z64RQZUeODPLyTxr20EquT7tzZhYpaS25SIwj090BrVNfATyE+wET8se/CLAboYzXsAp5Eu7QNNlhxnKIV9a7jjK+KZWxK8Nw9SZzw87JGAuQq9S4l85upbjXyUzl94TLXYed+i9NYyZQiQtAgS4bn0rJpQuhLKj1g8Wo6qkk5nQUrDfr8girQc0zrLCUuhPE5zAkhbJtuVa9yKGCcnopxA/VQKGQZ/KRp6olZJ4zG4YGz9UqoLCFPgFklpHS6huXfS1bgdRIF9mG4NmwH6ao7YdQZpSVPEV3FLst0tslycdUO0HJyrgL5XL41+kt/OcdiGIHKZnaTpRIEXvm2z74deFoy561Hx2CVvBOqi7xU3LSzv/x6AQtmf6kPIkpPfbuf4SmyaxBl+aZcWtXsw8D8gYAObTVgQ3GPh
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:23:04.9022 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c61dc2a1-7b53-473b-9c33-08df4e807bd0
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:23:06.8250 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a6950362-e5a5-4c67-8cf3-08df4e807cee
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B2.namprd02.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF0000005F.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6419
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4494
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,20 +123,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Vitaly Prosyak <vitaly.prosyak@amd.com>
 
-kfd_ioctl_test.skip already documented three states (0 = test,
-1 = deprecated/dangerous, 2 = permissive/read-only) and the table had
-skip=2 entries for GET_VERSION, GET_CLOCK_COUNTERS, and SET_XNACK_MODE,
-but test_kfd_ioctl() checked "if (test->skip)", returning early for
-any nonzero value. That skipped skip=2 entries just like skip=1 ones,
-making the skip==2 permissive-result branch further down in the same
-function unreachable dead code. Fix the check to "skip == 1" so only
-deprecated/dangerous entries are skipped outright.
-
-Runtime-verified: before this fix, GET_VERSION/GET_CLOCK_COUNTERS/
-SET_XNACK_MODE ran 0 of 6 fuzz patterns (immediate skip); after, all
-three run all 6 patterns and report the permissive-result policy
-correctly.
-
+write_field_value() only handles 2/4/8-byte fields; struct
+drm_amdgpu_profiler_args (added next) is entirely __u8 fields (op,
+reserve, perfcount_enable), so add a 1-byte branch. Purely additive,
+no behavior change for existing callers.
 
 Cc: Christian König <christian.koenig@amd.com>
 Cc: Alex Deucher <alexander.deucher@amd.com>
@@ -142,31 +134,45 @@ Cc: Jesse Zhang <jesse.zhang@amd.com>
 Signed-off-by: Vitaly Prosyak <vitaly.prosyak@amd.com>
 Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- tests/amdgpu/amd_fuzzing_kfd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tests/amdgpu/amd_fuzzing.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/tests/amdgpu/amd_fuzzing_kfd.c b/tests/amdgpu/amd_fuzzing_kfd.c
-index 9d5735f12..f2e43da7f 100644
---- a/tests/amdgpu/amd_fuzzing_kfd.c
-+++ b/tests/amdgpu/amd_fuzzing_kfd.c
-@@ -28,7 +28,7 @@ struct kfd_ioctl_test {
- 	unsigned long request;
- 	const char *name;
- 	size_t arg_size;
--	int skip;  /* 1 = deprecated/dangerous, 0 = test */
-+	int skip;  /* 0 = test, 1 = deprecated/dangerous, 2 = permissive/read-only */
- };
+diff --git a/tests/amdgpu/amd_fuzzing.c b/tests/amdgpu/amd_fuzzing.c
+index 7b0f816fe..43e6b5636 100644
+--- a/tests/amdgpu/amd_fuzzing.c
++++ b/tests/amdgpu/amd_fuzzing.c
+@@ -217,7 +217,7 @@ amd_gem_create_fuzzing(int fd)
+  *
+  * - case_name: test case label shown in assertion logs.
+  * - offset: byte offset of target field in the ioctl argument struct/union.
+- * - width: field width in bytes (currently 2/4/8).
++ * - width: field width in bytes (currently 1/2/4/8).
+  * - value: invalid value to inject into that field.
+  */
+ struct amd_ioctl_field_case {
+@@ -231,7 +231,7 @@ struct amd_ioctl_field_case {
+  * Helper for field-level negative ioctl tests.
+  *
+  * It writes one invalid test value into a selected input field
+- * (uint16_t/uint32_t/uint64_t) at the given offset inside the ioctl
++ * (uint8_t/uint16_t/uint32_t/uint64_t) at the given offset inside the ioctl
+  * argument buffer. The caller prepares a mostly-valid baseline struct,
+  * then mutates exactly one field per case before invoking the ioctl.
+  *
+@@ -241,6 +241,13 @@ struct amd_ioctl_field_case {
+ static void
+ write_field_value(uint8_t *buf, const struct amd_ioctl_field_case *field)
+ {
++	if (field->width == sizeof(uint8_t)) {
++		uint8_t value = (uint8_t)field->value;
++
++		memcpy(buf + field->offset, &value, sizeof(value));
++		return;
++	}
++
+ 	if (field->width == sizeof(uint16_t)) {
+ 		uint16_t value = (uint16_t)field->value;
  
- #define KFD_IOCTL_NOARG(num, name, skip_flag) \
-@@ -188,7 +188,7 @@ static void test_kfd_ioctl(int fd, const struct kfd_ioctl_test *test)
- 	int fail_count = 0;
- 	enum fuzz_pattern pattern;
- 
--	if (test->skip) {
-+	if (test->skip == 1) {
- 		igt_info("Skipping deprecated/dangerous IOCTL: %s\n", test->name);
- 		return;
- 	}
 -- 
 2.56.1
 
