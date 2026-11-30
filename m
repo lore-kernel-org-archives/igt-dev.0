@@ -2,60 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BC6606A31C
-	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EABF606A31C
+	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 16:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HccgtZG4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dLkLhWf1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06B7D10F21C;
-	Mon, 30 Nov 2026 16:01:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CD71010F236
- for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 16:00:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B89F310F21B;
+	Mon, 30 Nov 2026 16:03:00 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1BD0C10E90C
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 16:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796054453; x=1827590453;
+ t=1796054496; x=1827590496;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=WyTcFwq9UmfoNI/7S0+FTMOZH9br7mljyAxdKiV/jyM=;
- b=HccgtZG4ahm0hHLF57+zrTUV0JDWbzYdrvluFGzsgJvZ0WJYwlpgLdea
- R5krxLeW0GFF9HTvzf59fitSxVJaRAjCyRil6o4DpJUCG4PrdVjxFA0KA
- lyF/qT8n/54Tzw6Vv9ucTHNez/AuROE7tK1yveWiLbGOyc1r/fHyJRL4Y
- XSCYwb/UBtRe4CJ0IUqTLs2y6kQEA16r4IdpdqbKn+no6R0fJOnxHs92a
- pjdDdHg3mJgJIWPT/LuqVAlDJFWR1t9S2pd23B4wz7v9uXjn5wHTZzm/5
- 53M6g8vbundtkgi9XiD5npwvoI8WZsWzOEs5Y04eztyH5kJNtJQL3E4GE A==;
-X-CSE-ConnectionGUID: pfnUW+dySbir3QkcOWcm6Q==
-X-CSE-MsgGUID: MwMobLhVTu2U+WdnRd1b7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4856674"
+ bh=1L9N1T0Hk3jygniTJ550Zk4IKs3fJvHU1v4ULcm3cMU=;
+ b=dLkLhWf1GEjWCiDYdYQm5zPspac1CHpXI96lv/A4lMeDRicSv3xPJHkT
+ xxGyVadt0A87uM6NwgG1dACvX4NCFbkB8Wijzt+eoOcvANZZz8loG87Xo
+ X8iOiQppml28/184mN+TjACM6sabODY+McjyM6QcwyUKgx8j7h4+JQLiB
+ iW2rhPFqVlnNOj4wM0XfcKMFemoWOSmvG7g0Qe0Xcvb6DnqEUcCX52kj9
+ hgqQYpgBpr9Ti42tnmzIkOf0iP/urOViWDGX+xQg29ZxyitKSG8Isr836
+ pynujLyGE5WSTbzOR/nhSD3vj/tVLHE1dCKEE9W+zArLBZnZyDYMc99Ng g==;
+X-CSE-ConnectionGUID: Kz9nG+44S3K8OQpiiP4kUw==
+X-CSE-MsgGUID: CgJeer/mSKeWeuzq8tQduA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4780659"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4856674"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 08:00:43 -0800
-X-CSE-ConnectionGUID: LpOXG/mhTaOM6I2q1AA77g==
-X-CSE-MsgGUID: yS4bbEaeT+WBc1nhnaAFtw==
+   d="scan'208";a="4780659"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 08:01:35 -0800
+X-CSE-ConnectionGUID: bdQ0i0NqTpGwkg2TvL0Ftw==
+X-CSE-MsgGUID: zc2lG+UFR+ulrygFuNzY4Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13200709"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="12812900"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 08:00:42 -0800
-Date: Mon, 30 Nov 2026 17:00:21 +0100
+ 30 Nov 2026 08:01:33 -0800
+Date: Mon, 30 Nov 2026 17:01:29 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: "Francis, David" <David.Francis@amd.com>
-Cc: "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
-Subject: Re: [PATCH v6 1/2] include: Add GEM_CHANGE_HANDLE to drm.h
-Message-ID: <z6xthnt6bs2h7bssxcrjbfr4sj7blurttskunpbfjqu6lm5jj5@tjqszf325pb4>
+To: David Francis <David.Francis@amd.com>
+Cc: igt-dev@lists.freedesktop.org, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
+ Christian Konig <christian.koenig@amd.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ Vitaly Prosyak <vitaly.prosyak@amd.com>
+Subject: Re: [PATCH v6 2/2] tests/intel: Add edge case and race condition
+ tests for GEM_CHANGE_HANDLE
+Message-ID: <7tanubauuwenv7m74ex277c27aepbtwpo33nzcods2czeqdujp@3zcr4gmx4sbb>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- "Francis, David" <David.Francis@amd.com>,
- "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
+ David Francis <David.Francis@amd.com>, igt-dev@lists.freedesktop.org, 
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
+ Christian Konig <christian.koenig@amd.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ Vitaly Prosyak <vitaly.prosyak@amd.com>
 References: <20261125144110.2198338-1-David.Francis@amd.com>
- <jsd24hhfbwpyfwzdjqawqlsfyahebkasxszqt3po55z4nixbzn@grm3ytmb2tw3>
- <CHAPR12MB999247ED138C5D8A304D46AB60EF422@CHAPR12MB999247.namprd12.prod.outlook.com>
+ <20261125144110.2198338-2-David.Francis@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CHAPR12MB999247ED138C5D8A304D46AB60EF422@CHAPR12MB999247.namprd12.prod.outlook.com>
+In-Reply-To: <20261125144110.2198338-2-David.Francis@amd.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,113 +82,63 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Francis,,
-On 2026-11-26 at 19:51:55 +0000, Francis, David wrote:
-> >> https://lore.kernel.org/dri-devel/20250717143556.857893-2-David.Francis@amd.com/
-> >
-> >imho you should resend this as now it is over a year old.
+Hi David,
+On 2026-11-25 at 09:41:10 -0500, David Francis wrote:
+> Add a GPU-agnostic GEM_CHANGE_HANDLE tests. These test for basic
+> functionality, edge cases, and race conditions of this ioctl against
+> itself, gem close, gem create, and prime import and export.
 > 
-> To be clear this is already merged. All this code is copied from the upstream version of drm.h
+> GEM_CHANGE_HANDLE is currently wired to drm_invalid_op in DRM core. This IGT
+> coverage is a prerequisite for validating the eventual kernel-side ioctl
+> implementation and makes fixing its security bugs safer.
 > 
-> >> +#define DRM_IOCTL_GEM_CHANGE_HANDLE    DRM_IOWR(0xD2, struct drm_gem_change_handle)
-> >
-> >Should this be 0xD1? imho drm ioctl numbers should be consecutive.
+> v2: Small cleanups, including cutting some includes and no assert in threads
+> v3: Skip if ioctl disabled
+> v4: hop around randomly on race tests
+> v5: Add fcntl include
+> v6: split into two patches
+> 
+> Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Cc: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+> Cc: Christian Konig <christian.koenig@amd.com>
+> Cc: Simona Vetter <simona@ffwll.ch>
+> Cc: Alex Deucher <alexander.deucher@amd.com>
+> Signed-off-by: Vitaly Prosyak <vitaly.prosyak@amd.com>
+> Signed-off-by: David Francis <David.Francis@amd.com>
+> Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> ---
+>  tests/intel/gem_change_handle.c | 726 ++++++++++++++++++++++++++++++++
+>  tests/meson.build               |   1 +
+>  2 files changed, 727 insertions(+)
+>  create mode 100644 tests/intel/gem_change_handle.c
 
-I merged full sync with kernel. Btw the gap in testing should be
-closed by those proposing new extensions to drm or their teams.
+Applied, thank you all!
 
 Regards,
 Kamil
 
 > 
-> There is also a 0xD1 (DRM_IOCTL_SET_CLIENT_NAME), which has no igt tests.
-> I could update the whole file to match current upstream drm.h but didn't want to upset any custom changes
-> in this file that I didn't know about (and possibly couldn't test)
-> 
-> Thanks
-> David Francis
-> 
-> ________________________________________
-> From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-> Sent: Thursday, November 26, 2026 2:41 PM
-> To: Francis, David
-> Cc: igt-dev@lists.freedesktop.org
-> Subject: Re: [PATCH v6 1/2] include: Add GEM_CHANGE_HANDLE to drm.h
-> 
-> Hi David,
-> On 2026-11-25 at 09:41:09 -0500, David Francis wrote:
-> > This ioctl was added in kernel patch
-> > https://lore.kernel.org/dri-devel/20250717143556.857893-2-David.Francis@amd.com/
-> 
-> imho you should resend this as now it is over a year old.
-> 
-> >
-> > It provides an interface to change the handle of a gem object.
-> >
-> > To test it, we need this interface
-> >
-> > Signed-off-by: David Francis <David.Francis@amd.com>
-> > ---
-> >  include/drm-uapi/drm.h | 23 +++++++++++++++++++++++
-> >  1 file changed, 23 insertions(+)
-> >
-> > diff --git a/include/drm-uapi/drm.h b/include/drm-uapi/drm.h
-> > index baa620e3f..cf131da24 100644
-> > --- a/include/drm-uapi/drm.h
-> > +++ b/include/drm-uapi/drm.h
-> > @@ -619,6 +619,21 @@ struct drm_gem_open {
-> >       __u64 size;
-> >  };
-> >
-> > +/**
-> > + * struct drm_gem_change_handle - Argument for &DRM_IOCTL_GEM_CHANGE_HANDLE ioctl.
-> > + * @handle: The handle of a gem object.
-> > + * @new_handle: An available gem handle.
-> > + *
-> > + * This ioctl changes the handle of a GEM object to the specified one.
-> > + * The new handle must be unused. On success the old handle is closed
-> > + * and all further IOCTL should refer to the new handle only.
-> > + * Calls to DRM_IOCTL_PRIME_FD_TO_HANDLE will return the new handle.
-> > + */
-> > +struct drm_gem_change_handle {
-> > +     __u32 handle;
-> > +     __u32 new_handle;
-> > +};
-> > +
-> >  /**
-> >   * DRM_CAP_DUMB_BUFFER
-> >   *
-> > @@ -1296,6 +1311,14 @@ extern "C" {
-> >   */
-> >  #define DRM_IOCTL_MODE_CLOSEFB               DRM_IOWR(0xD0, struct drm_mode_closefb)
-> >
-> > +/**
-> > + * DRM_IOCTL_GEM_CHANGE_HANDLE - Move an object to a different handle
-> > + *
-> > + * Some applications (notably CRIU) need objects to have specific gem handles.
-> > + * This ioctl changes the object at one gem handle to use a new gem handle.
-> > + */
-> > +#define DRM_IOCTL_GEM_CHANGE_HANDLE    DRM_IOWR(0xD2, struct drm_gem_change_handle)
-> 
-> Should this be 0xD1? imho drm ioctl numbers should be consecutive.
-> 
-> Can you just sync drm.h with kernel drm-next commit a1b6cf8e5e7e
-> ("drm: uapi: Use SPDX in DRM core uAPI headers")
-> 
-> While at this, please also try to write it in format similar to igt
-> commit a31c48a76e8849084afd70331484a019d55d82f8 ("drm-uapi/xe: sync with kernel f99a05cc0b85")
-> e.g. write out which changes are there since last sync and
-> use as subject 'drm-uapi/drm: sync with kernel a1b6cf8e5e7e'.
-> 
-> 
-> Regards,
-> Kamil
-> 
-> 
-> > +
-> >  /*
-> >   * Device specific ioctls should only be in their respective headers
-> >   * The device specific ioctl range is from 0x40 to 0x9f.
-> > --
-> > 2.34.1
-> >
+> diff --git a/tests/intel/gem_change_handle.c b/tests/intel/gem_change_handle.c
+> new file mode 100644
+> index 000000000..06dddfe89
+> --- /dev/null
+> +++ b/tests/intel/gem_change_handle.c
+> @@ -0,0 +1,726 @@
+> +// SPDX-License-Identifier: MIT
+> +/*
+> + * Copyright 2026 Advanced Micro Devices, Inc.
+> + * Copyright 2026 Intel Corporation
+> + *
+> + * GPU-agnostic race condition tests for GEM_CHANGE_HANDLE ioctl
+> + *
+> + * NOTE: This test is located in tests/intel/ directory because:
+> + * 1. All gem_* tests are traditionally placed in tests/intel/ regardless
+> + *    of GPU vendor, following IGT convention for GEM-related tests
+> + * 2. The test uses i915/gem.h and i915/gem_create.h for GEM object creation
+> + *    on Intel platforms, though it works vendor-agnostically via DRM core
+> + * 3. Some subtest designs (noop-same-handle, invalid-*, edge-*, functional-*)
+> + *    were proposed by Simona Vetter (Intel), hence Intel copyright header
+> + *
+> + */
+[cut]
