@@ -2,155 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C37A606A31C
-	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 08:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A98F606A31C
+	for <igt-dev@archiver.kernel.org>; Mon, 30 Nov 2026 09:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHJUYG1G
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nH4XW9v8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F26DC10E193;
-	Mon, 30 Nov 2026 08:18:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2063210EDE7;
+	Mon, 30 Nov 2026 09:26:11 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5D3DA10E193
- for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 08:17:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 755AF10EDEC
+ for <igt-dev@lists.freedesktop.org>; Mon, 30 Nov 2026 09:25:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796026625; x=1827562625;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=Suw/4yAyZzLMA1WqjA/aCaYZgCPLj9UFYaduhh+0jFE=;
- b=BHJUYG1G+AQtsEExIsQ2eJoGqXpzbnSDly6Uwl9vtVI/Mtj1Meify5kw
- Ypma8r/hUkLEnHDJIxln2mJlKx3B+gwLUgU0ZWzJVlk96QBNgb+N5eSRw
- rUaSpYRBATWij97syRQ79N67x+/21g1YX2RBXdQVwSFZcLgtdhS4U/UKl
- 1bQ64xkFLAJJgz7Qvaafw0KRnWM3aOrTi49pEAm01FLIR4Suh2o3eBGk3
- e3bwSwVTH/fVaVu2tfYzXVk+fIK0Tq6BYoFQ8FUxESK/GVVFmOLyUiAg+
- iPCQYWmUNYNklzg8YB34o4BQfIZgtfjavhBH8Mr64wS71PRs9KL/LSYZY w==;
-X-CSE-ConnectionGUID: KsIp9HtQT2SoXi7rsoUHoQ==
-X-CSE-MsgGUID: VyBf5caFTjOk7ejTB4FsfA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4758417"
+ t=1796030704; x=1827566704;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=WWjyOVznlEDCa1fWspkMYKM7T5sboUNGgf0FTS4eOY4=;
+ b=nH4XW9v8EeXOKWw6ffAo2tHf4jgiTULYEK1gGeigO7b7NbD4nHYB2dhh
+ Q1WTBNnWAIkLtGUxt8N6/I6vlSK9weN4OVSHPszYN7Dl9D/bJpasf9eRP
+ ieQlQi73Vgs73SaYcMay1nzNIHZaFd+izv3BZaTPj4kKjOb4Qj34VAZKP
+ kJh/2fVZvacxFEHffjwsJK+KIJdxD1372jc1lEK/LgfWgUkXbDbhHUNZU
+ W6UmIav0/txkhPIXJg3qwhqgBTzMUiIb5kFXYeDwWgbMy8lUolroyYkEw
+ DyoWS2Vop+QSZeOyfFLC4oIVf0PTpD3l8vAjBkfH1TcTLl+SFMFe0kVwu g==;
+X-CSE-ConnectionGUID: TQrwDx83TnadP6cOKlmr1g==
+X-CSE-MsgGUID: TEiq1uVcT9aFFlWIghZD/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4767906"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4758417"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+   d="scan'208";a="4767906"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 00:17:04 -0800
-X-CSE-ConnectionGUID: wXizKtyFQ/WjUsn3vCgPoQ==
-X-CSE-MsgGUID: wrUOh35DQ0mLrdcTziWxOg==
+ 30 Nov 2026 01:24:42 -0800
+X-CSE-ConnectionGUID: lg3LKdYxSXOT8zpMc3r2Jg==
+X-CSE-MsgGUID: xz+iiyrYT3eL4g+ZlVe1MA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="14624388"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 00:17:04 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="13058276"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 01:24:41 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:17:03 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 30 Nov 2026 01:24:40 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 00:17:03 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.17) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 01:24:40 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.16) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:17:02 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 01:24:39 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sDkf8MYo80EjKzvPpBx7sjj18APxrur9wtZxR0BSW88b6UaB1Hq051dUbur3xrFLzpkBhSJvbYq4r97zz3wo0SiFNIqfhFFL9OOHcSEQQCM7xdfnCtIXXlvrnvdn2jfJNLRpK05qtgbFTMxapUAhi8vXAuP/83iM+GO99Q/nk1e3CC3ymidiQoxynIiQDmKa9uQ0Ni8RCYav93w0tE/YFhj671b90SArcd9hSRxfjyb+YUeVBRwv5P0GkWC0YXTnKpqG/FSvhKOIgAVQdW/EoslRL811fr7xddkRrJvgmvhb4BZHTr2385FuX/cdZjVBiZbM3Yh23mV5VJIsVP3jEw==
+ b=DFxbTZKwqeXeeBHfCTPsNF73Mp9Dyqa0y2oFhwqxWe63Gk+KKxzJJ/8Sw728bXZjCKaVkwe0/19Ti8wxpZ3hH9Je3+uNoqpomGGUWtl0naqkKMdbiJL63BnKfMXA1X3wE13U+FyMQSpblCLfk2Z8G2wNuvAxDopDUQmAVfhQrIdDmGvLKi1z/GTOqFGFte8SzK/FfSZuj9WN7y6IBL3QMExaRkCl0d+XAR9Wb62+8m5LOreguWJSzMUWQbZlHLEMtvuoMJ/w9Q51xoE7H53bkeifAjjbQ5n/YyVmiwjbjWdMjpPakRCeDzAhv2jatuAbVOYU+nZKwtHGo83MQRjZQg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Suw/4yAyZzLMA1WqjA/aCaYZgCPLj9UFYaduhh+0jFE=;
- b=YC01l8uN2hLng6EnhLl6I+YayD9A1KEKOfqz/c5Wdzgzd8h55qssxP2sAv7BkH8+FjvzY4wJruyzg2CxZ09p4Ytwll+gMYh/RmOxeC+UOCDd4bWK/oAW+e6YTO27LhuJDbMXFeENI9PKrdwmCr1WesvR3MInw2zqyto/N8hGJUvJDUsAnQAE0PQvzh+wIEMUbbHmrR3JoyHGiC3mODatP1wqdS3qgvJvWqvBy6IHqjoEIBEQExIJ3Y7Q7J+ALncZWHS90PPHHXofkmwbT5voZ0/0hYfLRQDIti6ZkB+xi9vrcAP3rMOzPMxnEV4GY5vN3L+z5Zys3Sz7VrEOQ4Sz8A==
+ bh=WWjyOVznlEDCa1fWspkMYKM7T5sboUNGgf0FTS4eOY4=;
+ b=Tmrvm3SIeJ4HXu6dCcAxfI33XGKoziY/YWJ50xK+F0TGL/hX1hDUnj597Y4yD5KWGqBEVrMsZV+/ndDY1wbfCThS2W+LhplGQlwRTCis+9S2FK+pgJlJvtdQkqbsRe1ws/VdQxgeugCAlEtrOzeVgmEszRxTZdvi/w3cKqFOydtPSB7Xipb78kbxaeh2sFc2GpLu6GbF1iDud8SKsdN9kBDBDAaxnjGSbA+m2UGfbdTuUPYt0plElPLlehBii3u8ETRTStBrzVFG/RHC/KOw1mJZGmfcpiOAYGMpq8t94JvPN2g9Dwq/KtNUY90z5jW/ePQrGyXil3CzrqLw5A3IsQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH0PR11MB5690.namprd11.prod.outlook.com (2603:10b6:610:ed::9)
- by MW3PR11MB4666.namprd11.prod.outlook.com (2603:10b6:303:56::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 08:16:55 +0000
-Received: from CH0PR11MB5690.namprd11.prod.outlook.com
- ([fe80::d0b2:7271:ad7e:cb1a]) by CH0PR11MB5690.namprd11.prod.outlook.com
- ([fe80::d0b2:7271:ad7e:cb1a%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:16:55 +0000
-Message-ID: <4fcef696-55a4-456d-923b-1f140810b96a@intel.com>
-Date: Mon, 30 Nov 2026 13:46:49 +0530
+Received: from DM4PR11MB6407.namprd11.prod.outlook.com (2603:10b6:8:b4::11) by
+ CY8PR11MB7315.namprd11.prod.outlook.com (2603:10b6:930:9e::15) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Mon, 30 Nov 2026 09:24:38 +0000
+Received: from DM4PR11MB6407.namprd11.prod.outlook.com
+ ([fe80::26bd:1704:645f:7fd4]) by DM4PR11MB6407.namprd11.prod.outlook.com
+ ([fe80::26bd:1704:645f:7fd4%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:24:37 +0000
+Message-ID: <ea6fb1e9-4694-4246-a6b5-3380eb7f1984@intel.com>
+Date: Mon, 30 Nov 2026 14:54:30 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH i-g-t] intel-ci: Block unsupported tiled plane scaling
- tests on NVL
-To: Swati Sharma <swati2.sharma@intel.com>, <igt-dev@lists.freedesktop.org>
-References: <20261130053013.2568740-1-swati2.sharma@intel.com>
+Subject: Re: [PATCH i-g-t 1/2] tests/intel/xe_configfs: Avoid leaking configfs
+ device groups
+To: Soham Purkait <soham.purkait@intel.com>, <igt-dev@lists.freedesktop.org>, 
+ <riana.tauro@intel.com>, <badal.nilawar@intel.com>,
+ <kamil.konieczny@intel.com>
+CC: <anshuman.gupta@intel.com>
+References: <20261127102438.2249575-4-soham.purkait@intel.com>
+ <20261127102438.2249575-5-soham.purkait@intel.com>
 Content-Language: en-US
-From: Karthik B S <karthik.b.s@intel.com>
-In-Reply-To: <20261130053013.2568740-1-swati2.sharma@intel.com>
+From: "Anirban, Sk" <sk.anirban@intel.com>
+In-Reply-To: <20261127102438.2249575-5-soham.purkait@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0244.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:223::15) To CH0PR11MB5690.namprd11.prod.outlook.com
- (2603:10b6:610:ed::9)
+X-ClientProxiedBy: MA5P287CA0172.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1af::16) To DM4PR11MB6407.namprd11.prod.outlook.com
+ (2603:10b6:8:b4::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR11MB5690:EE_|MW3PR11MB4666:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07f25e0a-2e29-47d7-8a94-08df4eba4b9d
+X-MS-TrafficTypeDiagnostic: DM4PR11MB6407:EE_|CY8PR11MB7315:EE_
+X-MS-Office365-Filtering-Correlation-Id: 15b0a16a-29c3-4438-f41d-08df4ec3c135
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|1800799024|23010399003|42112799006|10067099003|56012099006|261026121527099003|261022075727099003|261021121427099003|261102123227099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info: El2Lq0EWaVq8ig12Z/flluYIaBLYk+GY2gTvhRDi6Wf0x5GAyxTyDaZM0ZG7t0ziqv1DUgFn8HA8hUHheTq4IJVXlCAyDvNk7xhjEVabKR9xVqRyCQgcvxIyMK/cuRfQHRuZJ//8+2SfpHQ3eZqQyy0bAKeFL+IGkH6tghu5jgeYtVhzvNyIE8uiOo+EttbOmSekfH0St8k7t5Vut5HSMVC/godVQlm5ZRdC2kE+3OV0DLZ8PBE3rAdxwchya/yl5qQqzxUS33tUSQ8IQU0wKUIxJv0mH0gMEMYC5k+DBj0lX729ePnDjuPO5UPObNna8UbLxxWQw7koe3n0WPu1FiAXlU1nkabrHn1f13El/2AiTJY5tKdTSewlCf18cu1N8cbAeZvQcpF7UahfKMo/ifiFd3gOjh3XA4AtyxLEWWJm9ckYttYATdnQN7qkqt0ABw0WU+t22JUx2H2U2VSDEh5TAWFxoW5WaGLfx5Su90l9mnOQHQl8eAzZfG0WKzxY7gCwaSINXZPlWnp3arysGMHbMfLmMl27OrI5nvvBfRtEn4Zy38RqKSstrFhbX6NEjRhCvtvEsvJHYkYkQ6OKhBkXiaytxxvC/IRIMAvz4rZmtxxnp7nPL6UA5b+LXM4tqNJVaFM40SmWWy+Hw1LttPLjMKlqpZ0N07ZTB1buVrs=
+ ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: ItzyOucw6xNn44fdHmCfCIyQEOloW7Uol3Io5pA5r/pfiJZ+SXuDU8YVG+yBaUkhdUEdG8tYQJ6a466poNiihLtbdNxGIhnLYkTijxFJ1dRZkMr07l3GWDRTzb8sgJ1ylq/RLpEB1s4WPID1vXHdDUOmwL5QrlJXUm2tEV8Kpk1iUiCjS3Clhw3nH2A6Hy4/vvRZXQB6H+HjvGBzeRLjE1ifXx1wUa8GjHuFb0Rwj5ndCzWHD03g0m+JLG7kTVgUiYS0qZhaTFLmaOsSeJVyGi3u2u8urPrXaM22jOvNtqwxP+1p0Y25M7UPWk3Xb406oUncMpC9+tWGRLJ0d/K7avqv2dAYAWokmzP1/6ow0wz5mze8j5cqD8DaJUWWRJp1nzPMU+n+EtK5ySBK7zZlMhQnuq8LWhh7pP9ALcyTJRvG55xVIyWzvmn4Nl//tj8U9gHjiLBM6tXRw8YY3swbTXtgEnEJK4YqPoaDpGM9kGfb/ml3UvdTFr8Ph3C2ikyy3WJw/0beij3n0qY+fKgLAcaKV00unCi3eR4dCMICfxQ7G6l7Qutzu2QsrSajQGP+V5KdQgOoo8CX19V5LbcAl19PwWheAyiCKOToxeIzR/FUAJgiyBB0A1qhtA7jomrK7H3JLDhXtXe6tUln5mQ90SbGaoN1IhDodv4GVhVvNQQ=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH0PR11MB5690.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(42112799006)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
+ IPV:NLI; SFV:NSPM; H:DM4PR11MB6407.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021121427099003)(261021123027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y1ZTL0tXb2tVemJkZE54d0FjN1I3VVQ3bElIc0NLQU5uSk5pUVdsalZOaTVm?=
- =?utf-8?B?UW9zYzhYRm5uZWVpSjhjTU9FTmw4RGxmZU5ObmtUT1lnZkRObGtzZTJodFUz?=
- =?utf-8?B?SnhJY3F6SnYxVDN4cGpMYzZMWUdxOThKZXRTMEJpSDVVMVlrdUQxNHhIYTB5?=
- =?utf-8?B?MWZnYmRjQnN4d0RleGlpdG5RZWFxa1M3Uml2Q0U5WEJFT0hkdCt3TmQ2QTBF?=
- =?utf-8?B?MnFodkhpNGlIemRscmloN2xYVVBaZXFFb05INzhxajE0UjJGQ2FlL0V0ZHhm?=
- =?utf-8?B?cUZjcWc1SlB6V1B2YWJWUUVBMjFqWWc1SnB4UkxMWldndkpMWnlNRFpadllv?=
- =?utf-8?B?UzNmSUlZMSs2SUZ6eVhUWjFFbElzUmdLTDJuRDFGM2YrQTRSNDNkTC9FVmhp?=
- =?utf-8?B?bVE1WkJNWFlBY1RLK0F2RmNaandMTXpBVlVKR1ozV1NndnE5ZE1xaXczL0Vy?=
- =?utf-8?B?ZWlYbStET1dxU2E0Qlo3MmkveXhiY3lOTFVKSVp5aDcwejczajRlNWxLQXRl?=
- =?utf-8?B?djBoajd1eWxhVlk0aGdYK1BlZXFpcmpJbVdrdkxlVnVuMlhFZ3NCN2xQMlRi?=
- =?utf-8?B?Y3kvTFUyWW55dEZLVS90VEptWWNKVHAzcHAyNEI3UUV0NzFiQTdOSG5jdlhO?=
- =?utf-8?B?QjQ3bWtHZnZEMGxWSkExejVrU1orNmhZSUVVazFLUlJmMGNCL1hjeFI5Zm9p?=
- =?utf-8?B?NXhQRmZadFp6ZlZNcndSVVlhT3BjYVlhZ3R6bGcwK2xGS2RsbmFvSlYxNWZD?=
- =?utf-8?B?U1R1cEhxcU8wdHF6dnFpWE5Hb2xQdWF0enhaTHBRY2ZISytkNjVpcUZmNHhI?=
- =?utf-8?B?SkhOcTlNN3J6RGoyeEJYdHlmQ0JNNjZTTWQ3OEJ0bGkxRVJid2VxOGE2QU9u?=
- =?utf-8?B?bWpJZWtIMDhudlVQZVBEalBERHNrSFRWS3NiRFcvRVBCYUQwQkliRXZ1UDU3?=
- =?utf-8?B?NzIzUUNSc0psMW1QRVpVZUdIcnZmNnRrbld3WklSc1djbHJvNzZIRGRDbEpH?=
- =?utf-8?B?UE9IaDc2RmlOanpkVk9Hc1hvMHVZT2ZjM2hnMC9hYTQ4dk13NkZKZkVoL3Mr?=
- =?utf-8?B?UktheGRRSmliYjlhTWgwS0ZLTnF5RkNRcVptL21zRDlpeW5JdFBuRWVhZ2xK?=
- =?utf-8?B?NUhpSnlOQUtYV1QzVDFCQkFldmJDbFZrdDFoaURIelRwRFVyOW9uMVNOSHRK?=
- =?utf-8?B?UXhKdUNGdUQvbnhvRTlrZHdpVWlhV3FPRWozbjJQUnFkY1labDFzUXdKdUUx?=
- =?utf-8?B?OStCWk05SWpKOFRCWXRjbkR5alhIdTZMT252TmtHb3BMdnAxVkNuc3FZditk?=
- =?utf-8?B?TjRxTjlKVVE0VVF5L1BiaUdVdS9veGg4OS9jT2Zock0zM2ZUekx6ZEE0OUpp?=
- =?utf-8?B?b2thb2NpK3krbXd3Z1JKL29xM2xJelEweGkzNEpXd3NLdndFUzNlSnFGYkRk?=
- =?utf-8?B?MWFPV2pCd0V5czZJalMrb3FzY1c2alZ3Yk11V0cydVpKOXBtdzVWUStOLzBK?=
- =?utf-8?B?UFVoNTVBVnBtdzd4UmI4MERjUjRCdjFkUE12WlArLzhIRFdjQmRoRVFIMjJv?=
- =?utf-8?B?NFptVzRBcE8xSmhvOWwxSHpTTkZ5eUJOZS9hT1ZOZ2ZFeFpNM0c5V0tENUls?=
- =?utf-8?B?NjF1Z2tYRkRtcDlNTU5tZ2I4NjlxNDJqTHJEblR5RGptaU9vNkcrSW1UZEtu?=
- =?utf-8?B?RURHQ2xkY1E4MERyOFcwaURFb1JuSjBXbSt5YVZ1S1ZjUyt6SGczNTlyV2xs?=
- =?utf-8?B?NTg3K05qK2w4aXVuMmx4TkZVSE9oMW9QSGY1aFFSVXBlVk42eFJCWXp2ZUdo?=
- =?utf-8?B?WWJtRzc1TWNaNnM4MVZEV216c0JYOVZDNzRETVhJSlVKU3Y3OGxpUjdkR3Ax?=
- =?utf-8?B?ZEgvbVlzVmNvdE5NeDV6Yng2MFFmeUpLRnVoVVJoSk16Y1VoNlNBd0xSTXI2?=
- =?utf-8?B?NUdJZFJOM3QvSTJ3OFRMVEkvZ0JUQ2lnZE1rZ3BsZ3hqZjVOQXZCakRpamVy?=
- =?utf-8?B?Y2luOUR5YjV1L0VhK1RtZ0dBRENzWUFpZjN2UjE3SE54ZUJ1NHl1OXJPdlVY?=
- =?utf-8?B?bk5reE4yYUF4U3EwNW0zUmZaR0FqdEtJeVc1bmpGNnZiYjllTmJwRFVOYk0v?=
- =?utf-8?B?YVhzY2lZOTNGYjhYTWJRVXFYT2NLMllBUlJWNUtrK2tRRFNnaHVYNThHRFNH?=
- =?utf-8?B?ajkyc1B0bENPZkVqdGtSUHV4MzZuTHV2UFNmdGxXT25mY3NGa2R5TmE1UFJS?=
- =?utf-8?B?QTd5SktJYis1aE5TQWtqckRzTG1ua2hNZ0V3cEcvV0ZENDBwbzhITUhJSkkx?=
- =?utf-8?B?elh3T2xWOVlYOHp2aklxekMweUU4emNYbFNDZmFWb0JIWVk3K2FnUT09?=
-X-Exchange-RoutingPolicyChecked: A3SM7oZqLPaYhkk7MAhf6hGuNf0hOFGcuC3rQ096qi2ohOmKdIqIOje8xOqARiBa38AGeI6FYtgxOqHGuIxYBu/3wM+eel8rNHfSHY8gy0oHVbPVlQC3Lh7hYlQHOSoa7jj7jegTLj4m3hQwh4y2Ephclikhrm7KBtBkKCg49LJctL5tqcVjg7g2eTEQvyovMBEXQ9bcTW68LI9tcZzwt8TWk7BrBb4zWOAfzOiABGczxJJxNEg4R4rpKUXplwG512GUNdCm9XFFaO5VgLdYkrARuXamEfYsWCnxjs2kU/x6CvXF285dv0a1wS9FGM6SLZoPl7t4Q7wlrgSeC503AA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07f25e0a-2e29-47d7-8a94-08df4eba4b9d
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR11MB5690.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2MvbmFHR3FnVmY4SDFna0F1aGp0eW5nV0xXMGRvVmFCRkMwYUNDK21ubUVG?=
+ =?utf-8?B?UUxUVGFUMDFOcmV4dW4wSVErcVo4SDhrdUxRU2h6WGVDVndHZTgwNDBaemVh?=
+ =?utf-8?B?WWthNHVWb05VRnAzSWlydkZuc3YwWlRPVmNwaCsvbFA4VVZDY1hVSFNkRDVm?=
+ =?utf-8?B?dDF6WWZhMGFWMTRnV29TRTkwdlZBQ21YMzhRWWdIUjYvRkk1T3R1enp0aTRG?=
+ =?utf-8?B?bFY1YU5UWlZPd3ZMQ2VnRmtpUmk3V0d1MnhEN2dTMUVkVFpvSzkvZnptNCt1?=
+ =?utf-8?B?SmpxaWNyeG5hQXlpZFlvQjlHRWJGNng4am9zdUNrWmxQd3FoSS9JN2ZtLzl4?=
+ =?utf-8?B?dVI4YXVuZjYwdUZ6K1liekxGRVV0anpGOUExUVQ4SHh0WmJCcC9SNEJTVkI1?=
+ =?utf-8?B?QzBnamtZeUp5eDdBRW9HZE85NDVGWUFQUnhNKzhVNEZGWlVSRW8zcllLNnNM?=
+ =?utf-8?B?UUtldUxiSlJ5LzVIalN2YVJ2Vm1MN0RnK09TK1dhY3ozU0VwWnJyZ2FOYmVw?=
+ =?utf-8?B?bHBVTWxhS3pFcUdDSEx6bDlpYjZmaXdFZHJlRzVtNkpEMDdtWGE0WmdJNHlJ?=
+ =?utf-8?B?dEtlWUNiNkFseVpqMzVtMTlJOHQvVDVHL1ByV2xrU3NBTnlHWVIzZUZzV0tC?=
+ =?utf-8?B?WC9WVkZHeEM0NVp3eVU5ZGczZnRZbFRXbjVwcUh5UHlEYnBKL3hibmh0UDZv?=
+ =?utf-8?B?WTAzdzg5UUgyL216d05Vdm8rblJ3UWpoN01jZENqZ1AvSkRNOHZ0bk56cjNW?=
+ =?utf-8?B?Y0pac21iVmtMREl5alY0TjcvK2QrQjRRa0ExSXZ1VWpBN1I2Z3BPaVU0Mjcv?=
+ =?utf-8?B?ZE5BaXlwcXlsazd5UVdOMFRVa054QWlaUkkzODB6bVhRZC9hZUhXZC9YUjhi?=
+ =?utf-8?B?WTRjSHMvUFY5cmxRWkJzY3JFV0h5eXB4TXFZTUVmdERncHdUVFdJSlhlR3Zo?=
+ =?utf-8?B?Zkx0enRVNmRaM1pDb21vaCt6VXRaSXRhTkJkRHRJRXBGR09kVE03SkdyaWMv?=
+ =?utf-8?B?MVNITENNT0Q4NGRjcE9sU01YdFphdlB5RC93NFR0SkJoNmFLR29yemsybHNS?=
+ =?utf-8?B?a0xHaHNjQjlLdnhxR0JtWHZJcDNPTHVIdDZNTnZnVFU5RzhQSXFPWmxXTm1L?=
+ =?utf-8?B?YlpjbVNCaXc5angrSzF1dERYT25VNWdWMmRkeUxuTGlWU2tSS2taT011dHB0?=
+ =?utf-8?B?ckNvTmVaKzJZS2NWRTdUdTNLc2hzaUF4dFZrUFVhR29ENVBHanFJanljMmVa?=
+ =?utf-8?B?SUQzZXJza2Q0aFZ4UzZIRGRVTjhtMlJqS05ub2hZczBsMjhoOWtqWm5jOFFL?=
+ =?utf-8?B?dlFLNTlGTTNTUUJSYjByTGQxbXZhK3EyNGZCL1FqU0JFVXc3S0xFeUVIb3ph?=
+ =?utf-8?B?dTgyZjQzdm1mM2FlRDFrY20xTHJqaDJvS3VZeGxTcW1yTVBkeFp1ZTlDQVls?=
+ =?utf-8?B?QjR1cDV0Q0NBZ1FGYlh0akFpd0tzR3RRcE91L2RGZHZUU1pzZVJ2VUpLUmRF?=
+ =?utf-8?B?ZUg2a3ZpVTZ6UEc3dUJXMHExS0Z3TTlYZENadVFTZy9sNGZTejhoSTgrMHBn?=
+ =?utf-8?B?S3hLMDM0VFU2WnVUc0pXUUl4L1gwbUx2dVdZYXZYZDUwT2FoME0xMGZwYmEr?=
+ =?utf-8?B?ankvbkpZVmUrajZpSms0ckthUE9oaU5rMUJHU3VkZ0ROdEh4L2pLa05hNlRJ?=
+ =?utf-8?B?WFZZSENhc0NMMkNMU0tzUUVGb1E3VUp4dDdOZUlVRHg1QzdrWEJhbEQ2cGlF?=
+ =?utf-8?B?K3FEeC9qVGFCdk5sZFNrYXJUMklVNFBRN1lRdkY5bkgrV3lpUlRBL1ZPNHU2?=
+ =?utf-8?B?SUpkbDBoczhZNzRaTXhoYW42VkFxTERLOE5JWnlrNWo1R0lrbFRvQ0Vwc1Nw?=
+ =?utf-8?B?N012bXl1T0l2ZmRPS3FYVFBiYlNML3NsejBLUXVodFhXbjJTZTVSazlnM1pG?=
+ =?utf-8?B?dTVFNVNqTlBScWZtK0tLczFjdGJncVZPRHY2eEs0NFY4V2NtUzBnVzRnUFRO?=
+ =?utf-8?B?SDVkQ0c4TnhWQmJwL3MyZnU2VSs1U1VGQkhJRWNsMGlFUTFSMGl0SDg0MFVt?=
+ =?utf-8?B?ZUg3dk9vNzEzUllkVDhNWVZyODNMaVpMaWJOTTNqOXYvMnhTeUw0cW1wRmFM?=
+ =?utf-8?B?eEM0R1ZTNGtCR2tqNmp1S0Y4eXk0MnNTWHJodmxMQmw1dnFHa25leHdFejA3?=
+ =?utf-8?B?L2I4bTZ6ZG9ONGlxVnVkVm55SzkwaVRoZkFxeVBscWVTbEZvekhLRWdmdy9E?=
+ =?utf-8?B?MVNITGlMZURoWFBlVE8rOW81Ym1YcTJVUHZnaER6VFN2QkhxNmhjMmJPbE1j?=
+ =?utf-8?B?UUJJdE5hbkErUFBLTTFuZlRpc1RjNi8yc3RHWC9kU3hpWWROdWk1Zz09?=
+X-Exchange-RoutingPolicyChecked: kBQfLjyrR2NM2BCDgib95oHQ0e567tEKxFNVJkYNcQFElR52X+aTrX4CjC9FRaZYfWkXzsotgdI7FaZIBAfaJskRONsylbdUse++Fz81gyROklSf6EmpautdqNm2wnKL17BtMXua3cQOYBPbEkid1JBDf57nfyMEsj6EPR+gQhgpw3ErfwBqjTTWCPCf78pxBgb/v4TW6NTGW903Fh/dYM4EXOGsVQtqWPmzAxvDRibLuPTQf1npF4pHP0t2zRhLGHsSHkkbD90+PilUDRGWEEZQXFekyl908exD+3lPe/WHx731FGgxg2Q7WD5JtanWaxslRD/tTRIw2aT6UaEbZw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 15b0a16a-29c3-4438-f41d-08df4ec3c135
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6407.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:16:55.0450 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:24:37.8606 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PufCxTrWJG7VP0Mg0k02DkSDnVknH/Jmj9Ku1TlOh6jIyzrl9NVTuzfcn+Gd5098hNQksTkp2Vs46RKFR7+R2g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR11MB4666
+X-MS-Exchange-CrossTenant-UserPrincipalName: +pDL9nstcWH/h5zvOBgbnKH9MqAjjc3M/lU7MPqilKBbMFqaJQbhTWnJUAi+Mf33OypbVeX2dihEKoERmL+ciw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR11MB7315
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -171,45 +175,214 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Swati,
+Hi
 
-On 30-11-2026 11:00, Swati Sharma wrote:
-> Block plane scaling CRC tests using X, Y and Yf tiling, which
-> are not supported on NVL.
+On 27-11-2026 15:54, Soham Purkait wrote:
+> Reuse pre-existing groups without removing them, and clean up
+> test-created groups and fds in the configfs tests.
 >
-> Signed-off-by: Swati Sharma <swati2.sharma@intel.com>
+> v1:
+>   - Split the patch. (Anirban)
+>   - Rectify function description. (Anirban)
+>   - Remove blank line. (Anirban)
+>
+> Signed-off-by: Soham Purkait <soham.purkait@intel.com>
 > ---
->   tests/intel-ci/xe.nvl.display.blocklist.txt | 2 ++
->   1 file changed, 2 insertions(+)
+>   lib/igt_configfs.c        |  6 ++-
+>   tests/intel/xe_configfs.c | 87 +++++++++++++++++++++------------------
+>   2 files changed, 51 insertions(+), 42 deletions(-)
 >
-> diff --git a/tests/intel-ci/xe.nvl.display.blocklist.txt b/tests/intel-ci/xe.nvl.display.blocklist.txt
-> index 05c9f7f5c..571e2c759 100644
-> --- a/tests/intel-ci/xe.nvl.display.blocklist.txt
-> +++ b/tests/intel-ci/xe.nvl.display.blocklist.txt
-> @@ -11,6 +11,7 @@ igt@kms_flip_scaled_crc@.*(yf|y)tile.*
->   igt@kms_addfb_basic@addfb25-y-tiled-small-legacy
->   igt@kms_pipe_stress@stress-xrgb8888-(y|yf)tiled
->   igt@kms_plane@pixel-format-(y|yf)-tiled.*
-> +igt@kms_plane_scaling@plane-(downscale|upscale)-max-crc(-rotation-(180|270|90))?-(y|yf)-tiled$
+> diff --git a/lib/igt_configfs.c b/lib/igt_configfs.c
+> index 7bbeca746..0783127dc 100644
+> --- a/lib/igt_configfs.c
+> +++ b/lib/igt_configfs.c
+> @@ -92,7 +92,8 @@ int igt_configfs_open(const char *name)
+>    * igt_configfs_create_device_group: create or reuse a device's configfs group
+>    * @configfs_fd: configfs directory fd
+>    * @name: name of the device group
+> - * @preexisting: set to true when @name already existed
+> + * @preexisting: optional, may be NULL. If non-NULL, set to true when @name
+> + * already existed, false otherwise
+>    *
+>    * Creates the configfs group @name under @configfs_fd. If the group already
+>    * exists, it is opened and reused instead.
+> @@ -106,6 +107,9 @@ int igt_configfs_create_device_group(int configfs_fd, const char *name,
+>   	mode_t mode = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+>   	int device_fd;
+>   
+> +	if (preexisting)
+> +		*preexisting = false;
+> +
+>   	device_fd = igt_fs_create_dir(configfs_fd, name, mode);
+>   	if (device_fd == -EEXIST) {
+>   		if (preexisting)
+> diff --git a/tests/intel/xe_configfs.c b/tests/intel/xe_configfs.c
+> index 161262a1a..3ebd8fc07 100644
+> --- a/tests/intel/xe_configfs.c
+> +++ b/tests/intel/xe_configfs.c
+> @@ -26,7 +26,8 @@
+>   static char bus_addr[NAME_MAX];
+>   static struct pci_device *pci_dev;
+>   static char *snd_driver;
+> -
+> +static int configfs_fd = -1;
+> +static int configfs_group_fd = -1;
+>   static bool configfs_group_preexisting;
+>   
+>   static bool check_registers(const uint32_t reg[], const uint32_t val[],
+> @@ -54,18 +55,36 @@ out:
+>   	return ret;
+>   }
+>   
+> -static void restore(int sig)
+> +static void close_configfs_group(void)
+> +{
+> +	if (configfs_group_fd < 0)
+> +		return;
+> +
+> +	igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_group_fd,
+> +					configfs_group_preexisting);
+> +	configfs_group_fd = -1;
+> +	configfs_group_preexisting = false;
+> +}
+> +
+> +static int create_configfs_group(void)
+>   {
+> -	int configfs_fd;
+> +	close_configfs_group();
+> +	configfs_group_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> +							     &configfs_group_preexisting);
+>   
+> +	return configfs_group_fd;
+> +}
+> +
+> +static void restore(int sig)
+> +{
+>   	igt_audio_driver_unload(&snd_driver);
+>   	igt_kmod_unbind("xe", bus_addr);
+>   
+> -	/* Drop all custom configfs settings from subtests */
+> -	configfs_fd = igt_configfs_open("xe");
+> -	if (configfs_fd >= 0 && !configfs_group_preexisting)
+> -		igt_fs_remove_dir(configfs_fd, bus_addr);
+> -	close(configfs_fd);
+> +	close_configfs_group();
+> +	if (configfs_fd >= 0) {
+> +		close(configfs_fd);
+> +		configfs_fd = -1;
+> +	}
+>   
+>   	/* Bind again a clean driver with no custom settings */
+>   	igt_kmod_bind("xe", bus_addr);
+> @@ -378,7 +397,7 @@ static void set_bus_addr(int fd)
+>   
+>   int igt_main()
+>   {
+> -	int fd, configfs_fd, configfs_device_fd;
+> +	int fd, configfs_device_fd;
+>   	bool is_vf_device;
+>   	bool has_survivability;
+>   	const char *engine = NULL;
+> @@ -414,81 +433,67 @@ int igt_main()
+>   	igt_subtest("survivability-mode") {
+>   		igt_require(has_survivability);
+>   		igt_require_f(!is_vf_device, "survivability mode not supported in VF\n");
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_survivability_mode(configfs_device_fd);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate engines_allowed with invalid options");
+>   	igt_subtest("engines-allowed-invalid") {
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_engines_allowed_invalid(configfs_device_fd);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate engines_allowed");
+>   	igt_subtest("engines-allowed") {
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_engines_allowed(configfs_device_fd);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate gt_types_allowed");
+>   	igt_subtest("gt-types-allowed") {
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_gt_types_allowed(configfs_device_fd);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate ctx_restore_post_bb with invalid options");
+>   	igt_subtest("ctx-restore-post-bb-invalid") {
+>   		igt_skip_on_f(is_vf_device, "MMIO register readback not possible on VF\n");
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_ctx_restore_invalid(configfs_device_fd, "post");
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate ctx_restore_post_bb");
+>   	igt_subtest("ctx-restore-post-bb") {
+>   		igt_skip_on_f(is_vf_device, "MMIO register readback not possible on VF\n");
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_ctx_restore(configfs_device_fd, "post", engine);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate ctx_restore_mid_bb with invalid options");
+>   	igt_subtest("ctx-restore-mid-bb-invalid") {
+>   		igt_skip_on_f(is_vf_device, "MMIO register readback not possible on VF\n");
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_ctx_restore_invalid(configfs_device_fd, "mid");
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_describe("Validate ctx_restore_mid_bb");
+>   	igt_subtest("ctx-restore-mid-bb") {
+>   		igt_skip_on_f(is_vf_device, "MMIO register readback not possible on VF\n");
+> -		configfs_device_fd = igt_configfs_create_device_group(configfs_fd, bus_addr,
+> -								      &configfs_group_preexisting);
+> +		configfs_device_fd = create_configfs_group();
+>   		test_ctx_restore(configfs_device_fd, "mid", engine);
+> -		igt_configfs_close_device_group(configfs_fd, bus_addr, configfs_device_fd,
+> -						configfs_group_preexisting);
+> +		close_configfs_group();
+>   	}
+>   
+>   	igt_fixture() {
+> +		close_configfs_group();
+>   		close(configfs_fd);
+> +		configfs_fd = -1;
+>   	}
+>   }
+LGTM.
 
-Nit: Maybe we could just add like below to simplify, as rotation doesn't 
-really matter here as we're having a blanket block for tiling?
-
-igt@kms_plane_scaling@plane-.*-max-crc.*-(y|yf)-tiled$
-igt@kms_plane_scaling@plane-.*-max-crc.*-x-tiled$
-
-Could be updated while merging.
-
-Reviewed-by: Karthik B S <karthik.b.s@intel.com>
-
->   ##############################################################################
->   # Valid skip: Test skip due to hybrid config requirement
->   ##############################################################################
-> @@ -113,6 +114,7 @@ igt@kms_rotation_crc@primary-4-tiled-reflect-x.*
->   igt@kms_(plane_lowres|plane_multiple|rotation_crc|big_fb|flip_scaled_crc)@.*(x-tile|xtile|tiling-x).*
->   igt@kms_pipe_stress@stress-xrgb8888-xtiled
->   igt@kms_plane@pixel-format-x-tiled.*
-> +igt@kms_plane_scaling@plane-(downscale|upscale)-max-crc(-rotation-180)?-x-tiled$
->   ##############################################################################
->   # Valid skip: DRRS not supported on LNL+
->   ##############################################################################
+Reviewed-by: Sk Anirban <sk.anirban@intel.com>
