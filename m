@@ -2,16 +2,16 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9B1606A32E
-	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 20:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBA3606A31A
+	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 20:16:30 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E32610FCAF;
-	Tue,  1 Dec 2026 20:15:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA89110FCB4;
+	Tue,  1 Dec 2026 20:16:30 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D5FB810FCB3;
- Tue,  1 Dec 2026 20:14:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F0AB110FCB4;
+ Tue,  1 Dec 2026 20:15:26 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============9159653163356422690=="
+ boundary="===============8451216711272561245=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_tests/intel/i915=5Fpm=5Fr?=
@@ -19,8 +19,8 @@ Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_tests/intel/i915=5Fp
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Hiresh Kumar Yadav" <hiresh.kumar.yadav@intel.com>
 Cc: igt-dev@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 20:14:27 -0000
-Message-ID: <179615606786.20666.7098297152419306247@8b00d9f022d5>
+Date: Tue, 01 Dec 2026 20:15:26 -0000
+Message-ID: <179615612697.20669.12945124377967745828@8b00d9f022d5>
 X-Patchwork-Hint: ignore
 References: <20261201173002.582665-1-hiresh.kumar.yadav@intel.com>
 In-Reply-To: <20261201173002.582665-1-hiresh.kumar.yadav@intel.com>
@@ -42,7 +42,7 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============9159653163356422690==
+--===============8451216711272561245==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -176,7 +176,7 @@ Build changes
 
 For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16248/index.html
 
---===============9159653163356422690==
+--===============8451216711272561245==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -314,4 +314,4 @@ Content-Transfer-Encoding: 7bit
 </body>
 </html>
 
---===============9159653163356422690==--
+--===============8451216711272561245==--
