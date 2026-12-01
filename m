@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33ABB606A320
-	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 01:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D67606A31A
+	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 01:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PrUfIUn2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5xsjPYa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D706810E33C;
-	Tue,  1 Dec 2026 01:17:59 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 977A510E088
- for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 01:14:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6DBA510E1EC;
+	Tue,  1 Dec 2026 01:18:57 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E7CBD10E1EC
+ for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 01:14:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796087669; x=1827623669;
+ t=1796087672; x=1827623672;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=EcEHB5DWcYjdaeAOVYp1NxOJkEtZ6p82HKXuifL3NOI=;
- b=PrUfIUn2fhmqX5a4h1Cz9dB4M64DBaV6YLJCj352f3MzFdyvoUY7f6vq
- 2CTPOAc7oYN9+9RL67HyRVniWF6FxuDU2GnnjKNSS2yDQYhakR3psxsgQ
- dxV+xdrCEK9D1btW9rMSxYlzeJ2iaCP9jzSm8QVg3xFq0ZVwkQo8Bum9O
- /jaMoG6JSeskAx9lRmwJpNdcuj67A2F/sHWZDW6jvEca4jSPKxS8xCgND
- h6NvU6MrQVzbfz3HZII+X6tps58Pd5WF+V7xW0xuPmTLxuvqXFwCjOtPu
- nImdMnKOXcEjPBI8MvLuKwrZVEqSwmW1yClfefMpH8gKpTu6zS4PGWI5d Q==;
-X-CSE-ConnectionGUID: 1d/FhvtXRE2xdk1tPxGmuA==
-X-CSE-MsgGUID: F3oWay1cR7CIlrVp9089Gw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4826951"
+ bh=H2IJ8X7GPHEqbCXjR2kcNnzBPtDmU7VpIVvgwu5m1Wo=;
+ b=F5xsjPYaU0SWy64xOJUv6Jk8vbSB+E8kHcNogmYKRmveTzJHn0UBtS6e
+ WRjVMIppO5bB3gRjnorDEsIxfgwXKxB+u0hFozgtlCAL4M1LaHk+W5Wwg
+ nhnPBGJDiyV9zoDgySUchsYxSkDxM8exMsG3FbynhqpQooXyaAvPqP3hE
+ X/qLvYDiiaRtxiUXKenoJxWvI/BhS4zAH+9ui3qPbCaVVPxAkETpa7WwC
+ AFFGpwXCYOCLe2PF/kTMNdkh144IAwo6c8SVVupzPKVThqv9MvPb1Uyt0
+ FvE29rAP1Xw4rlqRbu7h9RbG8ecV3IULc7xRRyNSY5zmUgD8EoQaKm1vC Q==;
+X-CSE-ConnectionGUID: OA3ZGd5IQpmOOyYwzJs43g==
+X-CSE-MsgGUID: ChJSd+SRRuCu2bMsbN5mqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5008990"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4826951"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 17:14:28 -0800
-X-CSE-ConnectionGUID: 8yCE44DPSo22T8Ce9M6apQ==
-X-CSE-MsgGUID: 1VirYNf2Ta2RzPtbNmNUNA==
+   d="scan'208";a="5008990"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 17:14:30 -0800
+X-CSE-ConnectionGUID: Fzs7ood2RAae3zsyMmUh1g==
+X-CSE-MsgGUID: DvPsbapqS6yLXEONnvb9ZA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="12886596"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 17:14:28 -0800
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13218693"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 17:14:29 -0800
 Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 17:14:27 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 17:14:29 -0800
 Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 17:14:27 -0800
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 17:14:29 -0800
 Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.60) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 17:14:26 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 17:14:28 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZAPuhhBEt9xlVnlrAaBtCSV3cQcl34xFc/45158QIVnV38sxQhxMBm4v7/wKlvXBhuv2w/6GNyp7sAs6D8nfoQ7lgST/ydb3/Sl9xkPe32kEyVgneTIgA58cCHBMPQf+S9PNbZlfl5T9Jc3KTr9OrK4zIA6zjDHZAWfL1iMxkmdbair5RwW9N5/61Juj5vm6KvMSyGygEUka1ZC+bHG4Lbm0S4TlTYwrvgg8X8erGEox0GC9nBbtOiSW/qEnUT+9nyJ9TpNbfN0ChInzbw+M+vBk7smQKeRgXJQ5R9lahvOla9ECqPsuEqrDEQAL4q7H9R30/2hD2jujiVmEHfqUXA==
+ b=m4PkK20hsDKX6ugFgt0qYS+UjXr84ZVIuDaZcE6pGZGltwYguef5hfuuJU2kuKLitbSt5uBwy3wGItHaOkdJWzKnfX4nawWVUbhoELZ375nWsY36it0AOy1m+TEwXDy6hKLwMTbLy6Wjm7uptAEY1tHoUK9btSBDQGfXk9rVf1tEh7w+DNFGx+XkXO36sD8Gkm5ANWcqsVmYRM6vew2FcA8AzEjEKS6po8WxnwS1JpK80ei6FKjPdCmcj9VzkeV0q8R/J6hfFEOQG/BCoYtr6sUlrTJc2pLdhnjqiA4IS+/2tpnKNgvlNdIp31yiXgE0C3pFKz7xxCAdT+v7pG2+xA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EcEHB5DWcYjdaeAOVYp1NxOJkEtZ6p82HKXuifL3NOI=;
- b=pdCFdWlaMcQDQo8+nDJ0MdCTLwBrTavkApe9QW9pMx+g1grnqSNPq19SySNInqs4zPGX8qrqzwp7qo/M5Ia1NpVJ5ea2eSAxkkEO1m7b4+jWtPTzfdz+PTa3m12uTMD8fiVXfNmGP56aRFNGr+tygBKjiY6Bpwn8WMXHkGKWeI8wwyBByujcGo6kMq5J/Ql8rybgghJNG0mH3amL/YVfclivtYZwR2N4wuYPZ1ewJJO6sYm1yfEBY+ljwNuOecqndF8Vxl+RxrEFti6lf3AkcYI1Nua5P5zSTDWrzJ9i66vgx2hb6uGDY+lY6AmhiaO1eRSRgMrJWyHjoKtTSjL4JA==
+ bh=H2IJ8X7GPHEqbCXjR2kcNnzBPtDmU7VpIVvgwu5m1Wo=;
+ b=Z6ktkcSy6q31nQxMBkDLNgqvapUPWOl1hgVE8iVfMkZGVGx8+lQjOV2Npt7J0pgrKQqPWHya+0BmM60JlVQfPy9QASZRU7I0dswu1+dA/qjWaI5VQdyWas04JOsO0ZyuhecQ6fbtaHt4MVnfBUltkBXT6GuAsMMNzu/cymVDNsJ6KSVExnXwiFy9mUYAqMDnUiAna9jz92NTUfYdq1DVukt3a49tu28FVCoHQL/hufgmO7nho1fTY5q5yULVc2snaRX5SqW7Pl1dsW6Q+4+XvAJ5sOAV4WebBS3Jfcd51AvW3nyUtbtnTvW50kdFPJWNTk3obXfFl7olL/v6VerZCw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,81 +67,81 @@ Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
  DM4PR11MB7374.namprd11.prod.outlook.com (2603:10b6:8:102::11) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Tue, 1 Dec 2026 01:14:17 +0000
+ 15.21.662.12; Tue, 1 Dec 2026 01:14:20 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 01:14:17 +0000
+ 01:14:19 +0000
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: <kamil.konieczny@linux.intel.com>, <sebastian.brzezinka@intel.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>, Zack McKevitt
  <zachary.mckevitt@oss.qualcomm.com>, Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Subject: [PATCH i-g-t v5 06/11] lib/igt_drm_ras_nl: Add telemetry helpers
-Date: Mon, 30 Nov 2026 20:14:01 -0500
-Message-ID: <cdc5cfc2c882d43127b213138bea7c5d5be0991b.1796078753.git.rodrigo.vivi@intel.com>
+Subject: [PATCH i-g-t v5 07/11] tools/drm_ras: Show and set telemetry fields
+Date: Mon, 30 Nov 2026 20:14:02 -0500
+Message-ID: <9e71dbd666b24f0612af711a812867221a380502.1796078753.git.rodrigo.vivi@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796078753.git.rodrigo.vivi@intel.com>
 References: <cover.1796078753.git.rodrigo.vivi@intel.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BY5PR04CA0007.namprd04.prod.outlook.com
- (2603:10b6:a03:1d0::17) To DS7PR11MB5990.namprd11.prod.outlook.com
+X-ClientProxiedBy: BY5PR04CA0013.namprd04.prod.outlook.com
+ (2603:10b6:a03:1d0::23) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM4PR11MB7374:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1044a6be-fd8f-4e4e-2b02-08df4f486b96
+X-MS-Office365-Filtering-Correlation-Id: d5d07f1d-9b5e-41f1-f507-08df4f486d10
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|261009223027099003|18002099003|22082099003|6133799003|261022105027099003|10067099003|11063799006|56012099006|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261028144727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: N/wMyecoY8vHHvTPaL34GuC1KbM0MP+W4fPGGEBd9rGQe/WM7Ej7lN26QWPs1rWL1n8Gkj2Vc+i0CjRZlVN+pjBDbnf0uBcdBET96ODcJ6jdOpjyzzczNCgohpBCOqQJl/Fs25LlFT7T5+3Poy04MNq37H6iaKLmzFTJSh7Ir2M39Lk9XFnRpRUEN3joFxOPrWqrqHlvDUnSJAhRgw6+3/gqxBzqTU79E8QHxv+NKzHJz41JcFN8CGZtDuq5EoiMNs6ZznLTh0aRTfg2LCyhMQK0vRoVnEw+mOEifYG5Gfzn8yl+FPAJFZb8jhqlMaTVoDdL3heWGED90hzTTcqM6gooqDq2AxqGikso89CtkAaMvJlAd5q270OmnyrjSOgTx0rZKlA6zUiQ8TWqHLUjsoAY4bUFJeK9YQ/28uPWpOPBjV4Q5HYMgjN/e24dlWLtJmXhNe2kgXNq7IIkJ9JTzTB0Iwsq6yYM7aoi5/MFh9GonnydYtjUvPFyD5AqnEA+hObyTWa/DZDdYpQzqlUh/bmdfzfTzvkuG5r1nJEV2yRksmdeAcO0vTZ/bPlmJ10+xF6/WbLgg45+SvW1a1YeyrqqsRD3V2wcagdfIEtgDcblHxZabG3q8BIvmAaVPY4KGSuRYI/QD6a9Q0cJjJkdiDey9pgrmsyfSg7AbFSwG0g=
+ ARA:13230040|23010399003|1800799024|366016|376014|261009223027099003|18002099003|22082099003|6133799003|261022105027099003|10067099003|11063799006|56012099006|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: z/44ziZ0iFF+0W66zZKkf0shZAooAHM54A0WX/EGcrx7X8NW5gise3JaKe9D6W18rQpNDZaExyhMTkm3uzDKOvfJiBj8CWoz5qyXVU0Gt3AllNqs/4uppa9n6+U1d6zXicx/RMMHbt5L+3w9CJUoSE8jAlbRcZa7/DZUaOdHRuzijkVlePKXrYLsgQ693p1lyGpM+mtyvelzs0Gmyj8TGo9VTcMr8CBrIqUyneVETeauXunVgQXJEqV4Gsepjfk0SFlTB2wvIf6jDwcmVI33jyn7KucChEamAgZayorpcSbOFnp7VkBgiKBtADA0avimcz6ygJHTuvBwxqSNu2sMdpQnfsTnbkRpNfLNg+Mi5axoug6NizvPh1HHHEvn7Ge7pFTvrgGmwP/FCbhKKFWC6WfhmrFa3C/0n+GpEHaJJK/12FCNGV+PBFb0aOUg/j+lXLHcobuyaLwJfZayyJjK3sBtbuuGuz7gVf8hQPbxyZqj00wIwcrSn7kGJMmXAxqhwAjQwbVijXy+usZWivMrApcTcQJPMaDSEsBEEtxApQSvMkNWfb1wSCYJG42BeiYjBaiSy5L4QW0yW+twJpl7xou1re1FlOh9FE7pgLNrm8pzuR96ykuWih60emUUtX/j6keYeE3+B9zoMUUPm9oXR8p3lAXOi0Lk+SHPN5howNA=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261009223027099003)(18002099003)(22082099003)(6133799003)(261022105027099003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261028144727099003)(261026121527099003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261009223027099003)(18002099003)(22082099003)(6133799003)(261022105027099003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?DraltNq4eOTaP7FyGTk0liI9Qgpx8CzvzHYjN4qxECcynawnxv+0hh+NaIR3?=
- =?us-ascii?Q?PajWJE/VitGk2XpaI9XnX7PkAv7BVTALRbbk+3Hshk97a6iOL/YNSWZzcZo+?=
- =?us-ascii?Q?RTkMHfI3i5+m652/6OVIMOYX1P865XX0DGXZLaPSIcoT2b3n/qbKXLwEvqgu?=
- =?us-ascii?Q?dumeYksQk2IaUlBnyTioqiWpb8IOvKGekeBS+TD0oooSKUAltB8+70S6Zq5n?=
- =?us-ascii?Q?IKxZxQhYESX9m/vj9q+OoTbcsDwEwCnUzmED+SKWP9LJf5OVKQa1yIVC/iTO?=
- =?us-ascii?Q?Zby9aMlRzfeQcQP47A7c7R4wTFu5Q8ZBG4VKiAuos3cMwL61YHN2xHyX1/6b?=
- =?us-ascii?Q?1qqqWs92sbtmfca8+JWdfjZ6EXpoP96ZYrPclZnX6z/kZTAMPDLPpzbty9Sr?=
- =?us-ascii?Q?8wo1vYdW6tK/A8VrAULJo4+P7RHiPht2WBVQ+nw+y7hHqsoeJTPvQYguw2hF?=
- =?us-ascii?Q?tbxT5r01OqD1YbNsECZfrhuXoRXvkmZBYrorCU9MqQPx1GZPbsxXtg1UkcsD?=
- =?us-ascii?Q?lWmHLS37OIJbITewtRXGG0TfhCCYxFcU9f9CRyb0R1wUF1Kr3ycIWzl8H+c0?=
- =?us-ascii?Q?q++0J1KC6zYMoLtlGTMfpj+/5Jy67emNaflgYRL3RUsK0KFXpWlFg+ByGxSl?=
- =?us-ascii?Q?X4WgJU2K28xzwcX/05eRDDsWNwAYm2gOpiKKnbyEWV5aEGiQC6TQdm/Nd1Z7?=
- =?us-ascii?Q?7/nhWAlfqtqXmLKC8vQxIOOUIhLViIe34DgMiaGk4bhQ2/GbMErNNoa5ZRJJ?=
- =?us-ascii?Q?/lsR+bhHol8U41Ha2BuxVqkzUbGYu4NsHvwc5i97/0nvytdf2jRYql82nZe/?=
- =?us-ascii?Q?ObU5eleOFMWsmrgrJCJRwYMYTjdv+vUwTVjqRwfpQJfAaFKYnFtSAzxeM5gD?=
- =?us-ascii?Q?Zr1rtzqcGC/ctgAfc6JzsDDWYiX0V+EibQAxnoWpSt0ewbSUPfN4sMcpEQah?=
- =?us-ascii?Q?xwci/DDyde/5TK6pAbFqVU0RqRvEy0tdrNvXuIcX0WdjQs134ZDBSNtjS/YX?=
- =?us-ascii?Q?7o4IM4XrDFn9Pnpqj6I0Zo/vGZmeUqyQopSmon3bYtGCpVEIWRnYTJ1AZmLn?=
- =?us-ascii?Q?auAY5WEa2rqWvNK4Optv/OujLFA6AiemaZS+PpW934SLRhswUDVvEMh96mjD?=
- =?us-ascii?Q?ZJ3zM7qIALXKYW11yoM765yDwjYv1BN5CljUp8lz1Z5vpVfz2xSvbac3e9F4?=
- =?us-ascii?Q?IQ4N7hQSpazlRINLVH7pPr5pEFvoQRgUXnrNB+AqjrzXd+k/FH1H/89eCJzr?=
- =?us-ascii?Q?eMir9MAvMJC8wC3UoRZzaDFJwApvOqcmSy+54QnXwPmvVphYiCtc5sL4NJ4x?=
- =?us-ascii?Q?Sk8k9sTOd2AcwoFFLDnF2knjmyvBv6OiwajSslZfbBQQBdVWy6LccbOZ1UIC?=
- =?us-ascii?Q?vZcftD3Ej4qxtUlhBG9N3Rma2Rq51AJNgdGp/7CHLEFSWVg/vMmdhQFTL2CL?=
- =?us-ascii?Q?oVilm5lPm06pygHL5n3S3c1uj/3ctfkWeaAp8zrjiUHbtemEYwRmNlGHGFDH?=
- =?us-ascii?Q?oremVCqSijPrLB3YN2E5gdaBH6BeYfYGEOILqDyAZWgufO1I7I1LzRIP9AP+?=
- =?us-ascii?Q?7E2TVJVfXS4g5j1GHdvBT75KY7Us7a7JNG+y2nf0O6febp8v1JP7/H4hwRi5?=
- =?us-ascii?Q?Bfc+k41KWqcHia0j5WEdHKGP6eM423IC9sZN0QypDdA0qKW7HHDmbUcfEdsc?=
- =?us-ascii?Q?JvyHq89qZ/E9IItgx+pufKvQ8fnm371X/smrCqeQU5HWH3t3XMZcDh638/Gl?=
- =?us-ascii?Q?L3pQa1WK7g=3D=3D?=
-X-Exchange-RoutingPolicyChecked: alkU0Lj8rqKb6hRNPX+PB2/FF/IYOk5c0Vfdy5aBKxqYXD422Ek3i4Oju6piDsbe9bsxPCN5Pk7j5sXFqDqQbtxXLl70Bh+ZMEFmvbadn1eoM/ZN35b+dE3CWqh4c3oQ1Px+/MzjUYPDv6qBTEcrtwRagIxfeG8kyNZzZjwV+RHn7V26qQay6abYtzh8+64QENIKsfDFd0ve+KMQFmh4yur+x7N3aOubc8i220Lth0ecsboePfnHP5wT93AewU2OIDrdShRJK1YxogMKQoqeYNl+8A+RDWml12Aq4LRNWrN8PoMIXwKJrQ7k1vxwN4uwG817i+rdBJ/r2Th5PDAsRA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1044a6be-fd8f-4e4e-2b02-08df4f486b96
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+/f13Z9mqIgygYNdaAbAReJuPIjWGs25kbCcT7q8xaKmcEEICn+hQX/6RUTE?=
+ =?us-ascii?Q?XjdiAVqhn2xAyNg+1mPNq1qn6q8/AkvEacfYen8bWYrfQz0d5liEyXfoqavB?=
+ =?us-ascii?Q?AOsy368+/NaH+g8fuLa3u8qFAudjJSGRo9D28uu+6q0kbKDqRzTxwFKisPNt?=
+ =?us-ascii?Q?vF8zdo9XxzXMv+oHDenfytnW/YNKFy6Ailtip7efi7DANkRpAyN47dRz+76I?=
+ =?us-ascii?Q?4QA0EIrALOhj5HZMJe8pV0xmiFOOI/cVFQ7TnnysASdB13UVAEqZeYqkZCyC?=
+ =?us-ascii?Q?XN1uLxsB8WuPKrMFQRG77EBGlPICD38ugTpmrUV8L/kyi+prUFNbakfBMy/H?=
+ =?us-ascii?Q?s/XEtNNk4ErIkL2cuQfvrnftfrYS1E5DH2emtNdTYg5U698PDW0uLZXPB2Fr?=
+ =?us-ascii?Q?f7J2EaitdwiiT4YHHpWEEhzTAC/LWvjdS0PHxGppKblK91IO70rKJ1w+sdPf?=
+ =?us-ascii?Q?Bu+DoCyp6a5MqEB2DmJrUAJscJJqaimI7kHsBspZKAAU8zDFV/EmbA3VrWmN?=
+ =?us-ascii?Q?RvYeHSV+P3kokjJ91kxbqL0h3zv0/gqzMH3H0THzQmpW5ohHIL6LhKNmwr/i?=
+ =?us-ascii?Q?0CvR7b5yfDNqf05L9WZ2JX8Ocq7Wt7L6asG0gBHfLYc8QqNXWvzjxeb4WDTV?=
+ =?us-ascii?Q?rdQpnVKgJjboMvKklWlAtvPEdtk+k8VKWINW+rDs5BAanBcOf619k2cEUHgj?=
+ =?us-ascii?Q?MiAKoHBF6Muj1aMzw2WzSGR7NN+P+MZTYgGZLgO0uMYAGC42m/rdgJlnDm0d?=
+ =?us-ascii?Q?jcZm48x/O4Y4SBXWbEGUmMejt2VcgMlribHiFwk2HfPhivTF6F3Flg4hwGMU?=
+ =?us-ascii?Q?KXUJaI07icGP+PsaWcm8UDCIlPQAY4vp4QJDtAVjt2sNaAPuktjw7rGL7eo7?=
+ =?us-ascii?Q?84+s2ar7Zbq65utufaNhrVKAuFV4Jqfx+2w++Pp0W7XdBSIJgUoGM5+djQqK?=
+ =?us-ascii?Q?6iOJ3I6DyN81h1qqCSibA3r1Uf6b/mpRzQbRwtQQpTEtuEb3PJ8sc06cXlkl?=
+ =?us-ascii?Q?UX0x9+QRYhrcijCzIDQqU/2gYbKMJlgUxZTvAYV/0SBSlBH2oo2pMb4WE4jo?=
+ =?us-ascii?Q?FWvaekUvwQCnCSQjny76hw4TZ1Mp/wEHk2E/ALv/AoSzU7AxRFtVJlGHk5Qg?=
+ =?us-ascii?Q?X2iLCkKHfBXup87m8BJ7ZuAurpQNaAxqhzqLBOY3gvNsFNFHJ7PTZ96cr8uv?=
+ =?us-ascii?Q?hch2m7rRGOJmGbYIExABbuMO6PhzD/oZS0yjXkUMHoJbqsM5gQAm7s6hpFvL?=
+ =?us-ascii?Q?SMm74m8gpeRIpYI4DPPEEczvthq1dTkBegP6c7Um2TEYT/5VWFczWmF7d5Ik?=
+ =?us-ascii?Q?mOjR9rL9pLqnS5pKBvJyE1xh7CMvqd0vuqKGTes8wrTXBJC7QWt+EXY5W2OZ?=
+ =?us-ascii?Q?lRqYA7TV3A3YSO2YKThyjzBrLLeRjSkgOqIDSPMlAnfeko6WcLNvPTOojIjf?=
+ =?us-ascii?Q?5zD8rku1QIKH/+R/9oK1lJZGzZkYNHDVdQoF0zfhETIMJ9R0B/+KlxzTdUl9?=
+ =?us-ascii?Q?++ub8o6ILa5eODPU6rRhqk5RP+76NdRfYMrp7dqPuNXGTampxo+pMYPdq3CH?=
+ =?us-ascii?Q?0PVJSIRJDiu0H/Tv3PAQbC5XyrJe5uGfWezGfFkrs7v4FDzkofumN1d/X0zc?=
+ =?us-ascii?Q?AUYxRx0NBw8MN/lpOPlERvcGwaSieDy7ownlB0TJq5WpjxvIci2xg8E9LBy8?=
+ =?us-ascii?Q?pdMoNpClyZMeHLU8nNyAnYvLKehzvdQeDE1ZfjZFOQGCok37lyXJlnGF3pLS?=
+ =?us-ascii?Q?EKS1Flrreg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: acDa+lodRibMDjAmk30b/XPSiI7dMqnhoma8Ot3nHGcPFOkgLtE5MVk+BafIJDLVk0SxpO1OqCYhSoRRGa4hqcdO0ecUilHFL39XViSwuKL9XIhsLH0djlaO3gUDwAelboxTdZr7fQ2+L0jb88GxMItzPHQBrzEXfNKgl4LIafvViIDxhS8Y3ga5+D0Qjg0FSEc4eyS6pQJ/6vwY8L/dX8SlIwLspYqwdBE2LitVaOn3TBVBpsiK3w4qxWTtF3WiWM3YhLcNgcHs+aUr3H0Egxvb2tB6aGF0nrUeMqWwDFNQLTKIOb7Fbg4kXoD74b4iDI459DTxWx+PEyJsj3Tscw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d5d07f1d-9b5e-41f1-f507-08df4f486d10
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:14:17.3637 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:14:19.8827 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 80Ap52W/WSfEA4ugppY8KnXjpW203QExuNEuVv3nP8dIyI7pumUtfiQBNUvNXy9zmK/o+nNEX/IkxUrvIvO40g==
+X-MS-Exchange-CrossTenant-UserPrincipalName: Roap6BPpq844u+/V8fhzLFNxggi+esa7XMl7tAj0p6G/xH0ThIsZ+hT70i4vBAF486uQYWp6NzO4CAH35LVFXA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB7374
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -162,302 +162,220 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add igt_drm_ras_nl_list_telemetry_fields(), igt_drm_ras_nl_telemetry_get()
-and igt_drm_ras_nl_telemetry_set() for telemetry nodes. The request
-helper is split so that requests can carry more than the node ID.
+For telemetry nodes, show one line per field with its ID, name, access
+mode and, for readable fields, its current value or the status reported
+by the device. Add -s <field>=<value> to write a field:
+
+  # drm_ras -n <node-id>
+  # drm_ras -n <node-id> -s <field>=<value>
 
 v3:
- - Move nla_get_sint_any() next to nla_get_uint_any() (Zack).
- - Initialize the reply value and status before the request (Zack).
+ - Align the field columns (Zack).
+ - Return the error of a failed read, after listing all the fields (Zack).
 
 Cc: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
 Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Tested-by: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
 Reviewed-by: Zack McKevitt <zachary.mckevitt@oss.qualcomm.com>
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- lib/igt_drm_ras_nl.c | 199 ++++++++++++++++++++++++++++++++++++++++---
- lib/igt_drm_ras_nl.h |  21 +++++
- 2 files changed, 207 insertions(+), 13 deletions(-)
+ tools/drm_ras.c | 127 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 121 insertions(+), 6 deletions(-)
 
-diff --git a/lib/igt_drm_ras_nl.c b/lib/igt_drm_ras_nl.c
-index 282648f55..177d2bc88 100644
---- a/lib/igt_drm_ras_nl.c
-+++ b/lib/igt_drm_ras_nl.c
-@@ -661,6 +661,17 @@ int igt_drm_ras_nl_wait_for_error_report_event(struct igt_drm_ras_nl_context *ct
- 	return 0;
- }
+diff --git a/tools/drm_ras.c b/tools/drm_ras.c
+index f70970319..bcb0558f1 100644
+--- a/tools/drm_ras.c
++++ b/tools/drm_ras.c
+@@ -5,6 +5,7 @@
  
-+static uint64_t nla_get_uint_any(const struct nlattr *attr)
-+{
-+	return nla_len(attr) == sizeof(uint32_t) ? nla_get_u32(attr) : nla_get_u64(attr);
-+}
-+
-+static int64_t nla_get_sint_any(const struct nlattr *attr)
-+{
-+	return nla_len(attr) == sizeof(int32_t) ? (int32_t)nla_get_u32(attr) :
-+						  (int64_t)nla_get_u64(attr);
-+}
-+
- struct request_state {
- 	struct igt_drm_ras_nl_context *ctx;
- 	bool done;
-@@ -699,24 +710,35 @@ static int request_dump_intr_cb(struct nl_msg *msg, void *arg)
- 	return NL_OK;
- }
+ #include <errno.h>
+ #include <getopt.h>
++#include <inttypes.h>
+ #include <stdbool.h>
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -17,6 +18,7 @@
  
--/* Send @cmd and feed each reply to @parse until the reply, dump or ACK completes */
--static int request(struct igt_drm_ras_nl_context *ctx, uint8_t cmd, int flags,
--		   int node_attr, uint32_t node_id, nl_recvmsg_msg_cb_t parse, void *arg)
-+static int request_alloc(struct igt_drm_ras_nl_context *ctx, uint8_t cmd, int flags,
-+			 struct nl_msg **msg)
-+{
-+	if (!ctx || !ctx->sock || ctx->family_id < 0)
-+		return -EINVAL;
-+
-+	*msg = nlmsg_alloc();
-+	if (!*msg)
-+		return -ENOMEM;
-+
-+	if (!genlmsg_put(*msg, NL_AUTO_PORT, NL_AUTO_SEQ, ctx->family_id, 0,
-+			 flags | NLM_F_ACK, cmd, DRM_RAS_FAMILY_VERSION)) {
-+		nlmsg_free(*msg);
-+		return -ENOMEM;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Send @msg and feed each reply to @parse until the reply, dump or ACK completes */
-+static int request_send(struct igt_drm_ras_nl_context *ctx, struct nl_msg *msg,
-+			nl_recvmsg_msg_cb_t parse, void *arg)
- {
- 	struct request_state st = { .ctx = ctx };
--	struct nl_msg *msg;
- 	struct nl_cb *cb;
- 	int ret;
- 
--	if (!ctx || !ctx->sock || ctx->family_id < 0)
--		return -EINVAL;
--
--	msg = nlmsg_alloc();
- 	cb = nl_cb_alloc(NL_CB_DEFAULT);
--	if (!msg || !cb ||
--	    !genlmsg_put(msg, NL_AUTO_PORT, NL_AUTO_SEQ, ctx->family_id, 0,
--			 flags | NLM_F_ACK, cmd, DRM_RAS_FAMILY_VERSION) ||
--	    (node_attr && nla_put_u32(msg, node_attr, node_id))) {
-+	if (!cb) {
- 		ret = -ENOMEM;
- 		goto out;
- 	}
-@@ -734,12 +756,30 @@ static int request(struct igt_drm_ras_nl_context *ctx, uint8_t cmd, int flags,
- 		ret = nl_recvmsgs(ctx->sock, cb);
- 
- 	ret = st.error ?: (ret < 0 ? normalize_nl_error(ret) : 0);
-+	nl_cb_put(cb);
- out:
- 	nlmsg_free(msg);
--	nl_cb_put(cb);
- 	return ret;
- }
- 
-+static int request(struct igt_drm_ras_nl_context *ctx, uint8_t cmd, int flags,
-+		   int node_attr, uint32_t node_id, nl_recvmsg_msg_cb_t parse, void *arg)
-+{
-+	struct nl_msg *msg;
-+	int ret;
-+
-+	ret = request_alloc(ctx, cmd, flags, &msg);
-+	if (ret)
-+		return ret;
-+
-+	if (node_attr && nla_put_u32(msg, node_attr, node_id)) {
-+		nlmsg_free(msg);
-+		return -ENOMEM;
-+	}
-+
-+	return request_send(ctx, msg, parse, arg);
-+}
-+
- struct node_list {
- 	igt_drm_ras_node_fn fn;
- 	void *data;
-@@ -829,3 +869,136 @@ int igt_drm_ras_nl_list_error_counters(struct igt_drm_ras_nl_context *ctx, uint3
- 	return request(ctx, DRM_RAS_CMD_GET_ERROR_COUNTER, NLM_F_DUMP,
- 		       DRM_RAS_A_ERROR_COUNTER_ATTRS_NODE_ID, node_id, error_counter_cb, &list);
- }
-+
-+struct telemetry_field_list {
-+	igt_drm_ras_telemetry_field_fn fn;
-+	void *data;
-+};
-+
-+static int telemetry_field_cb(struct nl_msg *msg, void *arg)
-+{
-+	struct nlattr *tb[DRM_RAS_A_TELEMETRY_ATTRS_MAX + 1];
-+	struct telemetry_field_list *list = arg;
-+	struct igt_drm_ras_telemetry_field field = {};
-+
-+	if (genlmsg_parse(nlmsg_hdr(msg), 0, tb, DRM_RAS_A_TELEMETRY_ATTRS_MAX, NULL) ||
-+	    !tb[DRM_RAS_A_TELEMETRY_ATTRS_FIELD])
-+		return NL_SKIP;
-+
-+	field.field = nla_get_uint_any(tb[DRM_RAS_A_TELEMETRY_ATTRS_FIELD]);
-+	if (tb[DRM_RAS_A_TELEMETRY_ATTRS_FIELD_NAME])
-+		nla_strlcpy(field.name, tb[DRM_RAS_A_TELEMETRY_ATTRS_FIELD_NAME],
-+			    sizeof(field.name));
-+	if (tb[DRM_RAS_A_TELEMETRY_ATTRS_MODE])
-+		field.mode = nla_get_uint_any(tb[DRM_RAS_A_TELEMETRY_ATTRS_MODE]);
-+
-+	list->fn(&field, list->data);
-+
-+	return NL_OK;
-+}
-+
-+/**
-+ * igt_drm_ras_nl_list_telemetry_fields - Call @fn for each telemetry field of a node
-+ * @ctx: initialized DRM RAS netlink context
-+ * @node_id: telemetry node ID
-+ * @fn: called once per field
-+ * @data: passed to @fn
-+ *
-+ * Returns: 0 on success, negative errno otherwise.
-+ */
-+int igt_drm_ras_nl_list_telemetry_fields(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+					 igt_drm_ras_telemetry_field_fn fn, void *data)
-+{
-+	struct telemetry_field_list list = { fn, data };
-+
-+	return request(ctx, DRM_RAS_CMD_TELEMETRY_LIST_FIELDS, NLM_F_DUMP,
-+		       DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID, node_id, telemetry_field_cb, &list);
-+}
-+
-+struct telemetry_reply {
-+	int64_t *value;
-+	int64_t *status;
-+};
-+
-+static int telemetry_reply_cb(struct nl_msg *msg, void *arg)
-+{
-+	struct nlattr *tb[DRM_RAS_A_TELEMETRY_ATTRS_MAX + 1];
-+	struct telemetry_reply *reply = arg;
-+
-+	if (genlmsg_parse(nlmsg_hdr(msg), 0, tb, DRM_RAS_A_TELEMETRY_ATTRS_MAX, NULL))
-+		return NL_SKIP;
-+
-+	if (reply->value && tb[DRM_RAS_A_TELEMETRY_ATTRS_VALUE])
-+		*reply->value = nla_get_sint_any(tb[DRM_RAS_A_TELEMETRY_ATTRS_VALUE]);
-+	if (reply->status && tb[DRM_RAS_A_TELEMETRY_ATTRS_STATUS])
-+		*reply->status = nla_get_sint_any(tb[DRM_RAS_A_TELEMETRY_ATTRS_STATUS]);
-+
-+	return NL_OK;
-+}
-+
-+static int telemetry_request(struct igt_drm_ras_nl_context *ctx, uint8_t cmd, uint32_t node_id,
-+			     uint64_t field, const int64_t *value, struct telemetry_reply *reply)
-+{
-+	struct nl_msg *msg;
-+	int ret;
-+
-+	if (reply->value)
-+		*reply->value = 0;
-+	if (reply->status)
-+		*reply->status = -1;
-+
-+	ret = request_alloc(ctx, cmd, 0, &msg);
-+	if (ret)
-+		return ret;
-+
-+	if (nla_put_u32(msg, DRM_RAS_A_TELEMETRY_ATTRS_NODE_ID, node_id))
-+		goto err;
-+
-+	if (nla_put_u64(msg, DRM_RAS_A_TELEMETRY_ATTRS_FIELD, field))
-+		goto err;
-+
-+	if (value && nla_put_u64(msg, DRM_RAS_A_TELEMETRY_ATTRS_VALUE, *value))
-+		goto err;
-+
-+	return request_send(ctx, msg, telemetry_reply_cb, reply);
-+
-+err:
-+	nlmsg_free(msg);
-+	return -ENOMEM;
-+}
-+
-+/**
-+ * igt_drm_ras_nl_telemetry_get - Read a telemetry field
-+ * @ctx: initialized DRM RAS netlink context
-+ * @node_id: telemetry node ID
-+ * @field: telemetry field to read
-+ * @value: set to the value read, only meaningful when @status is 0
-+ * @status: set to the status reported by the device, -1 if not reported
-+ *
-+ * Returns: 0 if the read was performed, negative errno otherwise.
-+ */
-+int igt_drm_ras_nl_telemetry_get(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				 uint64_t field, int64_t *value, int64_t *status)
-+{
-+	struct telemetry_reply reply = { value, status };
-+
-+	return telemetry_request(ctx, DRM_RAS_CMD_TELEMETRY_GET, node_id, field, NULL, &reply);
-+}
-+
-+/**
-+ * igt_drm_ras_nl_telemetry_set - Write a telemetry field
-+ * @ctx: initialized DRM RAS netlink context
-+ * @node_id: telemetry node ID
-+ * @field: telemetry field to write
-+ * @value: value to write
-+ * @status: set to the status reported by the device, -1 if not reported
-+ *
-+ * Returns: 0 if the write was performed, negative errno otherwise.
-+ */
-+int igt_drm_ras_nl_telemetry_set(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				 uint64_t field, int64_t value, int64_t *status)
-+{
-+	struct telemetry_reply reply = { NULL, status };
-+
-+	return telemetry_request(ctx, DRM_RAS_CMD_TELEMETRY_SET, node_id, field, &value, &reply);
-+}
-diff --git a/lib/igt_drm_ras_nl.h b/lib/igt_drm_ras_nl.h
-index 4980904f8..1b2a8f164 100644
---- a/lib/igt_drm_ras_nl.h
-+++ b/lib/igt_drm_ras_nl.h
-@@ -95,9 +95,23 @@ struct igt_drm_ras_error_counter {
- 	uint32_t value;
+ static const char * const node_types[] = {
+ 	[DRM_RAS_NODE_TYPE_ERROR_COUNTER] = "error-counter",
++	[DRM_RAS_NODE_TYPE_TELEMETRY] = "telemetry",
  };
  
-+/**
-+ * struct igt_drm_ras_telemetry_field - DRM RAS telemetry field
-+ */
-+struct igt_drm_ras_telemetry_field {
-+	/** @field: Field ID, as defined by the device uAPI */
-+	uint64_t field;
-+	/** @name: Field name */
-+	char name[IGT_DRM_RAS_NAME_LEN];
-+	/** @mode: Supported access modes (enum drm_ras_telemetry_field_mode bits) */
-+	uint64_t mode;
+ #define name_of(names, i) \
+@@ -41,6 +43,101 @@ static void print_error_counter(const struct igt_drm_ras_error_counter *counter,
+ 	printf("%u\t%s\t%u\n", counter->id, counter->name, counter->value);
+ }
+ 
++struct telemetry_fields {
++	struct igt_drm_ras_telemetry_field *field;
++	int count;
 +};
 +
- typedef void (*igt_drm_ras_node_fn)(const struct igt_drm_ras_node *node, void *data);
- typedef void (*igt_drm_ras_error_counter_fn)(const struct igt_drm_ras_error_counter *counter,
- 					     void *data);
-+typedef void (*igt_drm_ras_telemetry_field_fn)(const struct igt_drm_ras_telemetry_field *field,
-+					       void *data);
- 
- void igt_drm_ras_nl_cleanup(struct igt_drm_ras_nl_context *ctx);
- int igt_drm_ras_nl_init(struct igt_drm_ras_nl_context *ctx);
-@@ -112,4 +126,11 @@ int igt_drm_ras_nl_list_nodes(struct igt_drm_ras_nl_context *ctx,
- int igt_drm_ras_nl_list_error_counters(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
- 				       igt_drm_ras_error_counter_fn fn, void *data);
- 
-+int igt_drm_ras_nl_list_telemetry_fields(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+					 igt_drm_ras_telemetry_field_fn fn, void *data);
-+int igt_drm_ras_nl_telemetry_get(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				 uint64_t field, int64_t *value, int64_t *status);
-+int igt_drm_ras_nl_telemetry_set(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				 uint64_t field, int64_t value, int64_t *status);
++static void add_telemetry_field(const struct igt_drm_ras_telemetry_field *field, void *data)
++{
++	struct telemetry_fields *fields = data;
++	struct igt_drm_ras_telemetry_field *f;
 +
- #endif /* IGT_DRM_RAS_NL_H */
++	f = realloc(fields->field, (fields->count + 1) * sizeof(*f));
++	if (!f) {
++		perror("realloc");
++		exit(EXIT_FAILURE);
++	}
++
++	fields->field = f;
++	fields->field[fields->count++] = *field;
++}
++
++static const char *field_mode(uint64_t mode)
++{
++	bool read = mode & DRM_RAS_TELEMETRY_FIELD_MODE_READ;
++	bool write = mode & DRM_RAS_TELEMETRY_FIELD_MODE_WRITE;
++
++	return read && write ? "rw" : read ? "r" : write ? "w" : "-";
++}
++
++static int show_telemetry(struct igt_drm_ras_nl_context *ctx, uint32_t id)
++{
++	struct telemetry_fields fields = {};
++	int64_t value, status;
++	int i, len, width = 0;
++	int ret;
++
++	ret = igt_drm_ras_nl_list_telemetry_fields(ctx, id, add_telemetry_field, &fields);
++	if (ret)
++		goto out;
++
++	for (i = 0; i < fields.count; i++) {
++		len = strlen(fields.field[i].name);
++		if (len > width)
++			width = len;
++	}
++
++	for (i = 0; i < fields.count; i++) {
++		const struct igt_drm_ras_telemetry_field *f = &fields.field[i];
++		int err;
++
++		printf("%" PRIu64 "\t%-*s  %-2s", f->field, width, f->name, field_mode(f->mode));
++
++		if (f->mode & DRM_RAS_TELEMETRY_FIELD_MODE_READ) {
++			err = igt_drm_ras_nl_telemetry_get(ctx, id, f->field, &value, &status);
++			if (err) {
++				printf("  %s", strerror(-err));
++				ret = err;
++			} else if (status) {
++				printf("  status %" PRId64, status);
++			} else {
++				printf("  %" PRId64, value);
++			}
++		}
++
++		printf("\n");
++	}
++
++out:
++	free(fields.field);
++
++	return ret;
++}
++
++static int set_telemetry(struct igt_drm_ras_nl_context *ctx, uint32_t id, const char *arg)
++{
++	int64_t value, status;
++	uint64_t field;
++	char *end;
++	int ret;
++
++	field = strtoull(arg, &end, 0);
++	if (end == arg || *end != '=')
++		return -EINVAL;
++
++	arg = end + 1;
++	value = strtoll(arg, &end, 0);
++	if (end == arg || *end)
++		return -EINVAL;
++
++	ret = igt_drm_ras_nl_telemetry_set(ctx, id, field, value, &status);
++	if (!ret && status)
++		printf("status %" PRId64 "\n", status);
++
++	return ret;
++}
++
+ static int show_node(struct igt_drm_ras_nl_context *ctx, uint32_t id)
+ {
+ 	struct igt_drm_ras_node node = { .id = id };
+@@ -55,6 +152,8 @@ static int show_node(struct igt_drm_ras_nl_context *ctx, uint32_t id)
+ 		return -ENOENT;
+ 	case DRM_RAS_NODE_TYPE_ERROR_COUNTER:
+ 		return igt_drm_ras_nl_list_error_counters(ctx, id, print_error_counter, NULL);
++	case DRM_RAS_NODE_TYPE_TELEMETRY:
++		return show_telemetry(ctx, id);
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -62,28 +161,35 @@ static int show_node(struct igt_drm_ras_nl_context *ctx, uint32_t id)
+ 
+ static void usage(const char *name)
+ {
+-	printf("Usage: %s [-n <node-id>]\n"
++	printf("Usage: %s [-n <node-id> [-s <field>=<value>]]\n"
+ 	       "List the DRM RAS nodes, or show the content of one node.\n"
+-	       "  -n, --node <node-id>  show the error counters of a node\n"
+-	       "  -h, --help            show this help\n", name);
++	       "  -n, --node <node-id>         show the error counters or telemetry fields\n"
++	       "                               of a node\n"
++	       "  -s, --set <field>=<value>    write a telemetry field of the node\n"
++	       "  -h, --help                   show this help\n", name);
+ }
+ 
+ int main(int argc, char **argv)
+ {
+ 	static const struct option opts[] = {
+ 		{ "node", required_argument, NULL, 'n' },
++		{ "set", required_argument, NULL, 's' },
+ 		{ "help", no_argument, NULL, 'h' },
+ 		{ }
+ 	};
+ 	struct igt_drm_ras_nl_context ctx;
++	const char *set = NULL;
+ 	long node = -1;
+ 	int c, ret;
+ 
+-	while ((c = getopt_long(argc, argv, "n:h", opts, NULL)) != -1) {
++	while ((c = getopt_long(argc, argv, "n:s:h", opts, NULL)) != -1) {
+ 		switch (c) {
+ 		case 'n':
+ 			node = strtol(optarg, NULL, 0);
+ 			break;
++		case 's':
++			set = optarg;
++			break;
+ 		case 'h':
+ 			usage(argv[0]);
+ 			return EXIT_SUCCESS;
+@@ -93,11 +199,20 @@ int main(int argc, char **argv)
+ 		}
+ 	}
+ 
++	if (set && node < 0) {
++		usage(argv[0]);
++		return EXIT_FAILURE;
++	}
++
+ 	if (igt_drm_ras_nl_init(&ctx))
+ 		return EXIT_FAILURE;
+ 
+-	ret = node < 0 ? igt_drm_ras_nl_list_nodes(&ctx, print_node, NULL) :
+-			 show_node(&ctx, node);
++	if (set)
++		ret = set_telemetry(&ctx, node, set);
++	else if (node < 0)
++		ret = igt_drm_ras_nl_list_nodes(&ctx, print_node, NULL);
++	else
++		ret = show_node(&ctx, node);
+ 	if (ret)
+ 		fprintf(stderr, "%s\n", strerror(-ret));
+ 	else if (ctx.dump_interrupted)
 -- 
 2.56.0
 
