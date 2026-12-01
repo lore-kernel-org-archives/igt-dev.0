@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738EC606A31A
-	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 01:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133F0606A320
+	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 01:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XrcdVtaU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GiokG+XY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2143710E354;
-	Tue,  1 Dec 2026 01:23:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B868810E354;
+	Tue,  1 Dec 2026 01:24:39 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1865D10E354
- for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 01:14:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A5C110E088
+ for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 01:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796087673; x=1827623673;
+ t=1796087675; x=1827623675;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=WLasNQrz6BxjKksQy1I59Ckyc3I17aLNl1w6ccDsLRM=;
- b=XrcdVtaUk/oQs1NntaVRbGInaT1d7Bq+FGsCnScoiuE944Y62jMcHBH0
- 2tczoR+2wC3iPYxiXUCY8jYvKA+vVl0x5J628P5HbXbhQ56cXQYnkEfWL
- nbY4N8h95qzchy02aBeu+KqoReLKYvPbrxmHO5DTRH5VlDq1PL7DXbhST
- craH3GY3zKbxYCGB0yDTXq3bU2qX7NF276C9Myggy+Ke1suDWZgSwqLtg
- FlUBkZhMxe5tuOU3WWny77p2eqp0LagvXFoZi+kDv38Wt31SMS4QCIGWR
- N4tQqi42AMmmnW9wukvoqTnzdXbkZlWfwaIhgd2Xkuaw1sq1sEvwR2HoD Q==;
-X-CSE-ConnectionGUID: 5Sbp3HE+T4mYRM3PmVXebA==
-X-CSE-MsgGUID: aUbTTEAxSU6Dl3PZ9J1OIQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5008994"
+ bh=m+4xKRsaA8wR7gswH4U74s4kGSD5NQegDGlCz3LKRzo=;
+ b=GiokG+XY2BTAsFV7/WgFzJZdWm/64e/MRP9BiwWF+GYLmxTZ+nDYXkrd
+ bOADttUPiCr9jPuCgTU0DSXsHjbQzLeXcU3RCUQlxa2MODQyt0xgaAoI4
+ vVhiZhK8Jl8kp+34YJZ+ZTLfIqrHLtJrPIlKcmWrTewyKo1L+k0s+vugu
+ 7PPw8dfNHK3en1BP+JKY7Qme71yaKvCuEiNimi7sHtxAyPoxlNzg9FpPt
+ M5CyAhq344DnEVJ0rr6w5wwj936yvajO5QY/g+nvgHGrL4MzUqh7o/R4v
+ BqIgEZmF6IqoC4edhX/UzOZ8CoUQtjotUTp0rW6OUU5fmRAvJGNebx4R8 g==;
+X-CSE-ConnectionGUID: qYcoB7MfT/SMqcz5mN/8OQ==
+X-CSE-MsgGUID: 5j65RllJRoKWIjL//RGmyw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5008997"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="5008994"
+   d="scan'208";a="5008997"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 17:14:32 -0800
-X-CSE-ConnectionGUID: 4D30c3g3QKqiQdBHwWFkNw==
-X-CSE-MsgGUID: fvBctTsYQJCtR7p54fprlg==
+ 30 Nov 2026 17:14:33 -0800
+X-CSE-ConnectionGUID: 81WNKrZBTByR20XXdrVUuA==
+X-CSE-MsgGUID: wMsl6QseQCOjn7x3ff6gnw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13218702"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13218706"
 Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 17:14:31 -0800
+ 30 Nov 2026 17:14:32 -0800
 Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
  ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 17:14:30 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 17:14:32 -0800
 Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 17:14:30 -0800
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 17:14:32 -0800
 Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.60) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 17:14:29 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 17:14:31 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Mp4UV5CyFi6FmPhjCEpFXCV/6VurIHhmjjX9lO3TAcl/OOnDlPhgRnY84fV/IKwo9z3zitMXWpWXCRhj/kHZwCYYB1Eh5r91tnz84dioArRHp69mBOI6NPvd8IAvb8KkgHrH7sbwVyc1kDjWB8kaPcL0zNTy3hVpHtwqN7DvVayO4i+clz15b9M7uDYKuXAynqEY+YhQE1B/4WSv3hsdcr+oPL15/lIRTp4U3gQZ6je0C/wF/fdFkgYAa2BQQhde/hl/BrjEOIBFGagxW5TvSQnQD5CtTDVi3FL7bRCDufBuSv9MDfu8RpLhNBiU7XtlxmwU5CB0eh3l/N6JLaHxtw==
+ b=H9iwMZjV7dRjpHUuTnt3E7Jnx1HsGIbMfwd0KbQex1kMzZPbxBu7kDI6T/0gzrJ6tBgR0CtmutpcJKgg2EZyEQ2qtD9uXxG/xmE4O78CaExXh5U7npZkdlhGGaMa/MSimL8en+AVi1fx9294Wq6jygMpH37DgXUqrIMBS2QFOQURm5wBujIe49WmQfRo2s7aEb0VwYmCcMZLo4XqLt7AVg07gOwG4abJuZabjwzqVsdhK3ElJ+4THAVLaICb6Drd1Tr2sQqbL1F5xPDzm+Is1vsq5FwcEnJkWtafyv4XD2lzn6Q7qCRMik/aK9L/lrn8jEa8XpXQ+/fvMz/fBGOO3g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WLasNQrz6BxjKksQy1I59Ckyc3I17aLNl1w6ccDsLRM=;
- b=jsJXT2BdCNTcqsm3yQy4WAZTU3OstORAoTOpjPehdIIA/xBuDv76y8xdqn7IQXPDxFekkjn2KyIvibnGJphtpAV4W9CTg3aXCngg54qXde/8uCHP342AGFCBrRGK9DeTaMIsPqPs9ouOanQlIazPN1xvsSxSuNrh3o6ZdEEghs5sIAVKxIjHOHHsvOQfW/w9DUk9EWsTrKSgY6wAJvxNbiB0lo40srbvbvu0LCU4X4mGK0UPay5hsoSmGuvRLiUbdLsd4KfAt8ye9uZb9supkXC02svNUctwaArDSgbDK8VRL8cjqanq9XBgnEALJwFM9kIagxCiWTwnrG2rQREibg==
+ bh=m+4xKRsaA8wR7gswH4U74s4kGSD5NQegDGlCz3LKRzo=;
+ b=d5unzIonzWF1T41jQXlvqaUqpntyTJIS2Iv8J3QsJTCJsyscDzS1DJSI/e9E+uR+DRGK5JsETTxxAqVX5lMBH9joqtbzNlXC95dUg6ZRBO8bNU1Asc5yDvdRT2Gxg9PhXS3YxQOYPx6K+F8esFwtHvKtkra8QLYSy0X841OmI725sItDW9T3VmaF0uTyVa1IITJEQI/TT/WRgbwa0J+kZVTJVMBlBR9+QHquO9XGGOJeXJBBjMLprV3dOVbz/sgkVd7JFCoC4NgoiwTUBZIx5C0dQFy5YRaEhrSyM5a4fnJCqqbMGmP3siRGSnSR+uwRb2LgZNwaQNsjjShf6S5Buw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -67,80 +67,80 @@ Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
  DM4PR11MB7374.namprd11.prod.outlook.com (2603:10b6:8:102::11) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Tue, 1 Dec 2026 01:14:24 +0000
+ 15.21.662.12; Tue, 1 Dec 2026 01:14:27 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 01:14:24 +0000
+ 01:14:27 +0000
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: <kamil.konieczny@linux.intel.com>, <sebastian.brzezinka@intel.com>,
  Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH i-g-t v5 09/11] lib/igt_drm_ras_nl: Add retired pages helpers
-Date: Mon, 30 Nov 2026 20:14:04 -0500
-Message-ID: <accaaaf5904b0f00f1fbe67c3801eb80a43b785a.1796078753.git.rodrigo.vivi@intel.com>
+Subject: [PATCH i-g-t v5 10/11] tools/drm_ras: Show retired pages
+Date: Mon, 30 Nov 2026 20:14:05 -0500
+Message-ID: <6222201946fdb9b0d5d1864599e44a082f38acaa.1796078753.git.rodrigo.vivi@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796078753.git.rodrigo.vivi@intel.com>
 References: <cover.1796078753.git.rodrigo.vivi@intel.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR03CA0077.namprd03.prod.outlook.com
- (2603:10b6:a03:331::22) To DS7PR11MB5990.namprd11.prod.outlook.com
+X-ClientProxiedBy: SJ0PR13CA0063.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c4::8) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM4PR11MB7374:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7feeb222-b8f5-4712-2291-08df4f487015
+X-MS-Office365-Filtering-Correlation-Id: 92d3f3af-f8aa-4fc1-de9f-08df4f4871d0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|261009223027099003|18002099003|22082099003|6133799003|10067099003|11063799006|56012099006|261022075727099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: FzXOag2sjluOEfxjJwlPZyNZ3O4tWr0HV1/bJU1VY4zkc7iAT8V+azfBTDC4Ip3SYQqSCVNu3rAleKb6we8wYTbYA91AaCS7q4vHlFlSRZ2sPCYzbc4LS0QvkROO9V9r62ZSi7TWQFFghw5HGThuZdbTPtEED7gG8Kcay3hrmg9fQhkIMHS1uYYv9U4fgGXtC23ayxSYwV+S5kPrNot/2W9FVwSSUIaTsnhYsd/c+LiGBXm+vyTKRNpFfQApjDySDRWD+xxTnYLT6tyhvxPrfRs4h6PpsNnR9Ee95IGoolFfDw9BAdZVgXZASKo5n+z1P7fSxc4ct54kOLZdE6s6SP24rGFEit4NJc+sRUWkuNlicntCPqD+EK4ghyGvm/rsIgebtzEnOniwen7nysVbSFBb4V6h6kU6+nji1x1plljWsqMArTvkkwIimXbXSnDz6BkRFFJ19DW86v4yEoWqruLyo2qRRI+uo1ufdgbSQ4T2Ie78CSJJB4SBVsPmnNXq40alOGwXsBpUW4btJ5jW+oYFJGz0bHlOlm3CCGJ2k8Lo+iX8fDgPAgNWvXRd02JkwtDxc0EtfScSNZavZE4fhGmBUWZFczSKhmX8mgapwpcbuFXw6ikUqOa0Y+HZRMeesAkKH3vCrbfyKjH1zw8kIAbVdfrnMg6TPwOj+gCFu5A=
+ ARA:13230040|23010399003|1800799024|366016|376014|261009223027099003|18002099003|22082099003|6133799003|261022105027099003|10067099003|11063799006|56012099006|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: DAo+1LTvHQ6DBRbmVVR0I7m4C+aRVU1+WXZRw+cKYxwpi5xWUmIrYLIhkoUYumZZv8JivOnSy2+rbG/V0f5d6fDn0yjx8wlLIR4rLZ9pwXSiuhdscT9H1iE19QzdChMEpy/9acfdiUSXTexuhwJSEo8bzaJqpDQ7TXAX4s820OcVdKHPELFTw63Qu+7H+m1Lspr+cdZ8un4XzcE1JjmMvZHaJAEQ1Obbxv2G+gqIch8I5IRf5aHjbxErmYq7RDXZX7mBbe+Yv4vIgBKDge1S0TY6JzUyXlvukD+2Pm3A55I+m/qHps0yXQwogN3Um93lUW+zWNGp+0oUeSgIF7ytMQakZkeZ0FZsOHWmQ3rP8zNc787gpKHU1iwdWZ2kAd012iiubj7TwHd3GlYFUAg4HYLHIISMqWxFFFS2QDqf4PgRlyiNf1SDooSiy66EOaZt5ZnT2b12lVheLwIMowbA3E+Qz38/9+Nkksjnku5UbKhbVKS1S64iSWGjeUNDOc0yqKWGEqkE0XwiVIcrmPCVyn7RzubWjWA4q4KwI1hPw940x73hLBjyWzDi14boY0kkkW9FA6HbJj4vpX2vThbfR1wwu5rVwBq+XzP07JphAGxJ8TWghKHEgBTvgc5toobd1bpvELxY3U66VU5SKwk2u2xW+SgvQcqEz1SiKLF9SS0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261009223027099003)(18002099003)(22082099003)(6133799003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261102123227099003)(261021121427099003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261009223027099003)(18002099003)(22082099003)(6133799003)(261022105027099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2scxx9JvH4WjoYrz4whvOYq3nUuU75k4FJRAK2OJFXDvqNKLwONPJhm/NU3Y?=
- =?us-ascii?Q?QkODQwE7PT/qB4YSFQGNHlyXVjkPA5euTZNHSR7etLdkV8gNnnvmm61tFGQg?=
- =?us-ascii?Q?Dwagd+dOMZF1alMl5WMjs/mxgUTr9N6mLhRe0qtYckGWD6FPwbbCOBLtR9JR?=
- =?us-ascii?Q?lnZMCuq1ypXqK92POiEo6r1qLZDDKHc+ZZ9hGNQmNP1shoZiFPbvgs0AIOxX?=
- =?us-ascii?Q?Vr0kprTYf3BJLDJlbc94kxdrNsnUzdHqDbND2cEs3tEDIwMmBLvAKlqM4hWD?=
- =?us-ascii?Q?Yg9PDiPWNeJqGM2+9at7nAUViHvn5QhAq0AWjrmZAT2VbXJLZ7n4pRWmwX1x?=
- =?us-ascii?Q?q5xMHq9uyil9H5fdhXJ2CNEHjzdyPIfY/g9oTV2C3N6VeSUzEs4I6JzCVnPO?=
- =?us-ascii?Q?NnMpVTxoPKYE7914m85lfv7BRsC65ZWFw2GpgGbVu0kh0pL+pE2omGXa/1CI?=
- =?us-ascii?Q?jjo0czZE5dm4oR+Teul1Lw3rob9HOMQcyR7zMlgtsqrqKrlnQKD+AYuebwHQ?=
- =?us-ascii?Q?jAA44fudqyV1vSYvEjha2sEui9dGjbsBTBBm2uJwH54z6VCHSSe0gcjxpS+2?=
- =?us-ascii?Q?pmO3+jrvkdRrHO8R64pNd+oNOUWvqIxZ+d+o+VXYdGMnM62YvqPHIExSymiR?=
- =?us-ascii?Q?NXv+zGw85WZCQxH/9kV2W8/NZm8aB83NanrxBGJhF1hkCLD1c1j0fVqyjto8?=
- =?us-ascii?Q?7iTocK0aUuza/Ce6uFxfY6D0GhDhB1g+9Q+SKW99kC8kTEzl/k1zyIkcpp4Y?=
- =?us-ascii?Q?kuGTgx9pZPJ+Y543QDuOE7p0gg5q2Kjoqfuc9Qk8JrR2rwEXmE/j1lfnIasY?=
- =?us-ascii?Q?SbY0bBkZuSZoJTo971sGnWUtQDlO+XOB0r6o6qyvh2s0HTeZB0xBmoxTECb+?=
- =?us-ascii?Q?vN6wyMxwZdmvR0hD7YPdoIeamGnnKPsEtCHZlDIiEYg1nMUxNHzpF8noMuG+?=
- =?us-ascii?Q?KTUz+he96cnwLMybCiOueac7pZWOuuee2nqKAiFPwDnyWQbysyVf+/gjCmph?=
- =?us-ascii?Q?GxwWEU1a7ChHlHsAZMcpw/LZiXYPmUaXSEg5I2/TXO+GS3IKh/VOYgKowPh+?=
- =?us-ascii?Q?JPAVwZbcK5jrVpKW/7b+21BzkgxUiFJteWgD+MKuGR/7IgwdiL/oyv5jltue?=
- =?us-ascii?Q?M7qB51YKo/UpBeObRmAtOO6YtSDK8zXUBxYT+cEe/SFdATFVy5jAgcqM1c2O?=
- =?us-ascii?Q?qPl8wTSGmtLDWzxYYg+Ikgi84mth/debF1R6TCjuRzMQsUPU21f5XtRKV0xG?=
- =?us-ascii?Q?7LUUfdwSWwyjmrhL6uq/ShpyOp7IBBoS693Qq+W2gejK37ErGx3QRgx6Ucac?=
- =?us-ascii?Q?kNdLo2VPPrDx9KF7pEQuXtMC/MqRfoxeVYCrA6Add5yi9ZT3dSTquQDyFG5/?=
- =?us-ascii?Q?WyTls8qdPwy15pMrU6YOEy5fXmwP0Zba/gbVrxlwJZJYHFtrBRA+KPmnq0rm?=
- =?us-ascii?Q?nAZML0FNaCQs6AZwIWC+HBYo8zoMh+yzhfwpG0sbRKEJsE2jHmviCdTLLGeR?=
- =?us-ascii?Q?P3zTV9aeWSSYG8ZcvVlQdhTw3XNobZLMpodaXCcn0/XBR2o691E7S8Bsew2I?=
- =?us-ascii?Q?lF4Hrn/CrrdOT4q8nUvicUdKg3KVVB9yhhyhXwsr0PpmwECm2dEMQ3kjvDV+?=
- =?us-ascii?Q?wFVs+FqCfeQu2oDKY47p9Qb8/TsKPUyXjGanZ2x/5sISFWhOOu1B26FQ5Ihc?=
- =?us-ascii?Q?WuLk0JOd/eVQaqQPlBn6vwSjb58/e/9M3ma3VuxabKoY6mqg9wHUMvbUCNBO?=
- =?us-ascii?Q?G2iSQ6/G3A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: aqnU9/9PeKCo1rei7C4B+L01K9n4dnUqBM1JKnGJmNO0cz5+ux7mQ5XNs0pmOJ8LYErLoLaOm6eW9Wx4EpmZmdS1KY6WCWD+o4VBjgluQI4NDpZmgLCBZgCNLGudVBSxoXjoiXA95QgaSLLCdjXoz/rRdZkCnbcOhotjbtGO3YBuu0a762csCqHYc46C9iDxeLNUxNnQHmeH/7UXJFkPXL2iVX0gQOg7QSy+mR4E2lRxdiE9s8i8PnAIsKCCWL22D/CYi3ckfOx7s5wp/Gr8uPmI/o7g0tGyXXw8zQkODo98MnUpOWIxZTWGlrVkwRi5ixBMmiCbFE3yPp49BJb/1Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7feeb222-b8f5-4712-2291-08df4f487015
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?1ILiMewaxGHNtLXAdaUIbu5xTwupyXjKGpobYaVXsYGGsCHPtHY/mCJJd4E4?=
+ =?us-ascii?Q?avYMnFAEhPszBWMZhgzhab2VZG08yUNha8/9y2le9JrxCOSpZDfHsAIAz4NJ?=
+ =?us-ascii?Q?kHoRngsz2nLmc9GRaFXQI4pbeV4KaIRq2YShG0M0rxJqlvt5djgombxVz2+w?=
+ =?us-ascii?Q?GWG3Me4ho7C37t/zbROuytwrQv8SKk8G4B6uf+odrG0jSKrfcEOmz1VbKRf9?=
+ =?us-ascii?Q?hV3kVD93TWEj+lgSosBEJ6nCzA/EgIlg08rhW0mhJEjOq13J2kIREFijWnzU?=
+ =?us-ascii?Q?DXBnkmOL1avfDEniPciRdPduQZk2+sjL1g2xNiuWPgFZ94QThxw5Mq/JKPmP?=
+ =?us-ascii?Q?AZJj7qQgavKkmt5x4Z8BKHcK874TQ9dZu9JHEyoDwkbOwRBq2dZIzOuplgZw?=
+ =?us-ascii?Q?CpGquuvgzN4cuXPwqfDWQ78weS2St2bzOAwftWgp2XmrwzUI7VGwRdNxlg5v?=
+ =?us-ascii?Q?df2QAc/78zN57uZZaKDy5hI4wgPBWgR0v0sVd2jBSwo6qAN/fHScoR5/U34C?=
+ =?us-ascii?Q?ATn6RHGkxaXPSAl1dT08B/ssqeo5suUfYahfjku6Wc44qxgBzYuw+Z2tGANY?=
+ =?us-ascii?Q?T2eD7i53gx01q6b+xNoUb0LowMnhsp1OF1nCPCTqRwowc2HelVObZJzPKYoJ?=
+ =?us-ascii?Q?DvmxAMywGroJZQ1r3B8zfDdWTonYwSbs7BASA6KoTIW3Y97hapNo8aPjS2Sy?=
+ =?us-ascii?Q?u8eNbeRn5H9gnOaBW9CCGDI5W5wuC4fX8Ahzu7Sc+s9QKBCYSgBnsM6LKwk1?=
+ =?us-ascii?Q?H1/hjNsyVzRXfed2q/EOUxato39DYJAYSAp/7DsBia+4GqlrG0YQ+2jfhbpl?=
+ =?us-ascii?Q?ly/lrrlNbnS/aFJrxoNurkLU1eHuEZF/nz4XFbNQO+Jy/N/IaYXWp9ZQtXnl?=
+ =?us-ascii?Q?I/iOp5FK07FJ0noBphxiiuRsoJh7lJP6CIjW4XMdypTqUwwXoUb82V4WDMpU?=
+ =?us-ascii?Q?DNDAsZCBabeA4gDJnLqx+6sUOS5cKJT/qB4VohKfUr0Y98P1DmZboq3cMHF9?=
+ =?us-ascii?Q?q0GVG+ENX0SdwJ7FTV0ljuK/oDtyjSPD/jbm9CGjBeVgotFWRDZVccH7AYrD?=
+ =?us-ascii?Q?Q6Kyu869y3Oo/U83ZXvm0VmpGzv9hN7SAUvZ45+vnmBaBdB6TtxQS4ynHtGq?=
+ =?us-ascii?Q?4l6F3o/SEifjzRfDsd4hZXhRxp6sL5orgr3AQFNOdCJB01JEFfbCC1xPanIG?=
+ =?us-ascii?Q?1jmIk8FStfSVCZL3qKyn2+IUzJe2VuqQ2CM22gHK3Ry3MVrrmrb1PH7fqkLC?=
+ =?us-ascii?Q?LzFkpEL5QQvPWZ5lthZvwIpyrGEEccmKUA+M5QcuKXFAEfcpuk4Dvgx4qN0M?=
+ =?us-ascii?Q?kSWM+L+XPoLfDG6yEzSgGV4zTicvo/4Vk5hPPv4xtU+j1fIf1ilIE3oFBsBA?=
+ =?us-ascii?Q?JTAAeRQUjgttXkkhTotaNOSSjStVv/u3dUJRKZG/H0fnesYFy2xfPZCyO1E+?=
+ =?us-ascii?Q?rOHBjLfl5+5VWTUsem6tOgPlwjXL2q4g26b1/q2vPIFHVUnfPTpTzRBqYj36?=
+ =?us-ascii?Q?+d21xsjACMGTKQxJGzef6RspwU+EGdPRmN2EbBddbeHXhxm57DTT2kF8EYWb?=
+ =?us-ascii?Q?WQIyO02IndPHiyME4lymIknygBqLdLHr2wJcudLV3LuncYWqEBFvkfJkX9gu?=
+ =?us-ascii?Q?57ux3kF/8v2OFCQ7hRfBeyOm3MA9X0ECG8Ua/Ce3QrnK8OVxo+KmxQolnyEz?=
+ =?us-ascii?Q?uvd/gGZ37i/eZKBGdSY6ms1+V+oHEemCy4IxbDxWYJmNRSCJPz8CY/PEbewZ?=
+ =?us-ascii?Q?JanQXr8Hmg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: JpoBoCAHzXySR5whYfGsT1hAz4RAErPJkB4iB21HTx3Lc+6igb+XKnHUg9LU37TdlTvJJ51LLn1uI2MLUJqCBlRhvIB9WQV0tNKSnjB5cg4jKOQ1s9M4yKEnS3t2qe9gJnui0i1iZFOTgtOj1VLn2FKKYq8xsMybQnRMRORHJuRyELCZsDu8HKmwXom3dhd+nvxVcTYid/B9E1jd1uN+/wdJ/2wwCWqXT50EWMwOpaEP/4yQVVd5K/z47QR6loC8EZ/ssXSXE2LyOSHKE+hE+py9bFh9A748xmo1RZInjCI2mjgf71bPBTI2BQcJtJh2nSDzWOenB2TfrMfqH7pcgg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 92d3f3af-f8aa-4fc1-de9f-08df4f4871d0
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:14:24.8665 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:14:27.7480 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8bx5HLUHGrhbbt+OOAc/FJ8FpsujchgmBu6PVtYbforb//DSow9iXqdlyX5CHgA9UTj8tabYl1HFJDPv//2pjA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0oPd4rlQ0hAy6UsxDqMNPoM3R1aWPk5j0AmX//i/K7UQkBuWigem7sCTiEHLEe8Lg1IIKt5psG6ddHsV/oHBNQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB7374
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -161,139 +161,86 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add igt_drm_ras_nl_get_retired_pages_info() and
-igt_drm_ras_nl_list_retired_pages() for retired-pages nodes.
+For retired-pages nodes, show the maximum number of pages that can be
+retired and one line per retired page with its address, size and
+status:
+
+  # drm_ras -n 2
+  max-pages: 64
+  0x00000002fb5bb000	0x1000	retired
+
+Tested on BMG with simulated retired pages.
 
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- lib/igt_drm_ras_nl.c | 76 ++++++++++++++++++++++++++++++++++++++++++++
- lib/igt_drm_ras_nl.h | 18 +++++++++++
- 2 files changed, 94 insertions(+)
+ tools/drm_ras.c | 33 +++++++++++++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
 
-diff --git a/lib/igt_drm_ras_nl.c b/lib/igt_drm_ras_nl.c
-index 177d2bc88..45173bfcc 100644
---- a/lib/igt_drm_ras_nl.c
-+++ b/lib/igt_drm_ras_nl.c
-@@ -1002,3 +1002,79 @@ int igt_drm_ras_nl_telemetry_set(struct igt_drm_ras_nl_context *ctx, uint32_t no
- 
- 	return telemetry_request(ctx, DRM_RAS_CMD_TELEMETRY_SET, node_id, field, &value, &reply);
- }
-+
-+static int retired_pages_info_cb(struct nl_msg *msg, void *arg)
-+{
-+	struct nlattr *tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX + 1];
-+	uint64_t *max_pages = arg;
-+
-+	if (genlmsg_parse(nlmsg_hdr(msg), 0, tb, DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX, NULL) ||
-+	    !tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES])
-+		return NL_SKIP;
-+
-+	*max_pages = nla_get_uint_any(tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX_PAGES]);
-+
-+	return NL_OK;
-+}
-+
-+/**
-+ * igt_drm_ras_nl_get_retired_pages_info - Get the retired page limits of a node
-+ * @ctx: initialized DRM RAS netlink context
-+ * @node_id: retired-pages node ID
-+ * @max_pages: set to the maximum number of pages that can be retired
-+ *
-+ * Returns: 0 on success, negative errno otherwise.
-+ */
-+int igt_drm_ras_nl_get_retired_pages_info(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+					  uint64_t *max_pages)
-+{
-+	return request(ctx, DRM_RAS_CMD_GET_RETIRED_PAGES_INFO, 0,
-+		       DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID, node_id,
-+		       retired_pages_info_cb, max_pages);
-+}
-+
-+struct retired_page_list {
-+	igt_drm_ras_retired_page_fn fn;
-+	void *data;
+diff --git a/tools/drm_ras.c b/tools/drm_ras.c
+index bcb0558f1..3daf8c0da 100644
+--- a/tools/drm_ras.c
++++ b/tools/drm_ras.c
+@@ -19,6 +19,13 @@
+ static const char * const node_types[] = {
+ 	[DRM_RAS_NODE_TYPE_ERROR_COUNTER] = "error-counter",
+ 	[DRM_RAS_NODE_TYPE_TELEMETRY] = "telemetry",
++	[DRM_RAS_NODE_TYPE_RETIRED_PAGES] = "retired-pages",
 +};
 +
-+static int retired_page_cb(struct nl_msg *msg, void *arg)
-+{
-+	struct nlattr *tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX + 1];
-+	struct retired_page_list *list = arg;
-+	struct igt_drm_ras_retired_page page;
-+
-+	if (genlmsg_parse(nlmsg_hdr(msg), 0, tb, DRM_RAS_A_RETIRED_PAGE_ATTRS_MAX, NULL) ||
-+	    !tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS] ||
-+	    !tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE] ||
-+	    !tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS])
-+		return NL_SKIP;
-+
-+	page.address = nla_get_uint_any(tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_ADDRESS]);
-+	page.size = nla_get_uint_any(tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_SIZE]);
-+	page.status = nla_get_u32(tb[DRM_RAS_A_RETIRED_PAGE_ATTRS_STATUS]);
-+
-+	list->fn(&page, list->data);
-+
-+	return NL_OK;
-+}
-+
-+/**
-+ * igt_drm_ras_nl_list_retired_pages - Call @fn for each retired page of a node
-+ * @ctx: initialized DRM RAS netlink context
-+ * @node_id: retired-pages node ID
-+ * @fn: called once per page, in increasing address order
-+ * @data: passed to @fn
-+ *
-+ * @ctx->dump_interrupted tells whether the list changed while it was read.
-+ *
-+ * Returns: 0 on success, negative errno otherwise.
-+ */
-+int igt_drm_ras_nl_list_retired_pages(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				      igt_drm_ras_retired_page_fn fn, void *data)
-+{
-+	struct retired_page_list list = { fn, data };
-+
-+	return request(ctx, DRM_RAS_CMD_GET_RETIRED_PAGES, NLM_F_DUMP,
-+		       DRM_RAS_A_RETIRED_PAGE_ATTRS_NODE_ID, node_id, retired_page_cb, &list);
-+}
-diff --git a/lib/igt_drm_ras_nl.h b/lib/igt_drm_ras_nl.h
-index 1b2a8f164..1abbbcdb4 100644
---- a/lib/igt_drm_ras_nl.h
-+++ b/lib/igt_drm_ras_nl.h
-@@ -107,11 +107,25 @@ struct igt_drm_ras_telemetry_field {
- 	uint64_t mode;
++static const char * const page_status[] = {
++	[DRM_RAS_RETIRED_PAGE_STATUS_RETIRED] = "retired",
++	[DRM_RAS_RETIRED_PAGE_STATUS_PENDING] = "pending",
++	[DRM_RAS_RETIRED_PAGE_STATUS_FAILED] = "failed",
  };
  
-+/**
-+ * struct igt_drm_ras_retired_page - DRM RAS retired page
-+ */
-+struct igt_drm_ras_retired_page {
-+	/** @address: Device address of the page */
-+	uint64_t address;
-+	/** @size: Size of the page in bytes */
-+	uint64_t size;
-+	/** @status: Retirement status (enum drm_ras_retired_page_status) */
-+	uint32_t status;
-+};
+ #define name_of(names, i) \
+@@ -43,6 +50,26 @@ static void print_error_counter(const struct igt_drm_ras_error_counter *counter,
+ 	printf("%u\t%s\t%u\n", counter->id, counter->name, counter->value);
+ }
+ 
++static void print_retired_page(const struct igt_drm_ras_retired_page *page, void *data)
++{
++	printf("0x%016" PRIx64 "\t0x%" PRIx64 "\t%s\n", page->address, page->size,
++	       name_of(page_status, page->status));
++}
 +
- typedef void (*igt_drm_ras_node_fn)(const struct igt_drm_ras_node *node, void *data);
- typedef void (*igt_drm_ras_error_counter_fn)(const struct igt_drm_ras_error_counter *counter,
- 					     void *data);
- typedef void (*igt_drm_ras_telemetry_field_fn)(const struct igt_drm_ras_telemetry_field *field,
- 					       void *data);
-+typedef void (*igt_drm_ras_retired_page_fn)(const struct igt_drm_ras_retired_page *page,
-+					    void *data);
- 
- void igt_drm_ras_nl_cleanup(struct igt_drm_ras_nl_context *ctx);
- int igt_drm_ras_nl_init(struct igt_drm_ras_nl_context *ctx);
-@@ -132,5 +146,9 @@ int igt_drm_ras_nl_telemetry_get(struct igt_drm_ras_nl_context *ctx, uint32_t no
- 				 uint64_t field, int64_t *value, int64_t *status);
- int igt_drm_ras_nl_telemetry_set(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
- 				 uint64_t field, int64_t value, int64_t *status);
-+int igt_drm_ras_nl_get_retired_pages_info(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+					  uint64_t *max_pages);
-+int igt_drm_ras_nl_list_retired_pages(struct igt_drm_ras_nl_context *ctx, uint32_t node_id,
-+				      igt_drm_ras_retired_page_fn fn, void *data);
- 
- #endif /* IGT_DRM_RAS_NL_H */
++static int show_retired_pages(struct igt_drm_ras_nl_context *ctx, uint32_t id)
++{
++	uint64_t max_pages;
++	int ret;
++
++	ret = igt_drm_ras_nl_get_retired_pages_info(ctx, id, &max_pages);
++	if (!ret)
++		printf("max-pages: %" PRIu64 "\n", max_pages);
++	else if (ret != -EOPNOTSUPP)
++		return ret;
++
++	return igt_drm_ras_nl_list_retired_pages(ctx, id, print_retired_page, NULL);
++}
++
+ struct telemetry_fields {
+ 	struct igt_drm_ras_telemetry_field *field;
+ 	int count;
+@@ -154,6 +181,8 @@ static int show_node(struct igt_drm_ras_nl_context *ctx, uint32_t id)
+ 		return igt_drm_ras_nl_list_error_counters(ctx, id, print_error_counter, NULL);
+ 	case DRM_RAS_NODE_TYPE_TELEMETRY:
+ 		return show_telemetry(ctx, id);
++	case DRM_RAS_NODE_TYPE_RETIRED_PAGES:
++		return show_retired_pages(ctx, id);
+ 	default:
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -163,8 +192,8 @@ static void usage(const char *name)
+ {
+ 	printf("Usage: %s [-n <node-id> [-s <field>=<value>]]\n"
+ 	       "List the DRM RAS nodes, or show the content of one node.\n"
+-	       "  -n, --node <node-id>         show the error counters or telemetry fields\n"
+-	       "                               of a node\n"
++	       "  -n, --node <node-id>         show the error counters, telemetry fields or\n"
++	       "                               retired pages of a node\n"
+ 	       "  -s, --set <field>=<value>    write a telemetry field of the node\n"
+ 	       "  -h, --help                   show this help\n", name);
+ }
 -- 
 2.56.0
 
