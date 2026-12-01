@@ -2,61 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B88F606A31A
-	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 21:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0E8606A333
+	for <igt-dev@archiver.kernel.org>; Tue,  1 Dec 2026 21:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XW0eFxoB
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lL2q2wAp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1CD0810E440;
-	Tue,  1 Dec 2026 21:52:43 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 84D3310EA98
- for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 21:50:41 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-93f33438950so2028126485a.1
- for <igt-dev@lists.freedesktop.org>; Tue, 01 Dec 2026 13:50:41 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 70AE310E440;
+	Tue,  1 Dec 2026 21:53:39 +0000 (UTC)
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CCB8010EA9A
+ for <igt-dev@lists.freedesktop.org>; Tue,  1 Dec 2026 21:50:42 +0000 (UTC)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-9210bbc04abso231253906d6.2
+ for <igt-dev@lists.freedesktop.org>; Tue, 01 Dec 2026 13:50:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796161840; x=1796766640;
+ d=google.com; s=20260707; t=1796161842; x=1796766642;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=oV/dUGSt1sbUHv8S7n6FdHbEEmYyI/IYTmRb8uobLWE=;
- b=XW0eFxoBUl2cHpuYtf/LGDsDp50Xwa2R9QzGgcwDi4NlgApPLi/2ZCBgOgbbNsHWcy
- INRKFavLRu2rYZ9onNzCz0VVFK+wOYqERUnDZWi2aGPlPN7OufWnSbiuOXia9hR/SDaJ
- dLxvGbyXRF7CGQ0UbFI6uGf5Z+ib3bDBhqV5r8Eh8yn0Q+whVxVFq+/MWiBlXKgjSGyA
- sKgKn9C+1gZq6IVBSzRqVVCUchLJuIvANgB0ORDuPLrg6raWhN77CyeR1lmdQIwzZtGs
- d22LKg9egKdrir1Pt/WpUAIp7npey3C7j3SajF5CUu4ceYIQy7dQWZkV7pudSURP+spH
- IWAQ==
+ :content-type; bh=J4RrkUVEfrkG5+nNxZjqByooxXimBhXrNDztIBshM/0=;
+ b=lL2q2wApq2NZCDFzJte8NmCj7F1G7i9uZSpw/VLug7PIOeCqBFJwJmDpTYSUrtw1Pg
+ aMgcu2Wp9WgVncMxlhhL5+uM7UOzFPxYzBBdUwbNY26aaB3+fqo3ujRtQVcULpCtd25G
+ il92d1FCysIJNG2MrlA6vCAYRxihg/PMoloWc4YJQX+rT74wKmII8sPYctIGOWl24/tE
+ /Ol9BJLV0M+fxsmtsXhb6MF4Kn8x6BOLscJJBYbGONeQvMPNC5pCaDsdqopmzVU4b686
+ kif1PWCuOXU9Ueyyj5hyg0qBd4M4hX69exyMOZIArzWkHjG2fAxEYJnPDH5Vd7A6ty9B
+ /Iqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796161840; x=1796766640;
+ d=1e100.net; s=20260707; t=1796161842; x=1796766642;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oV/dUGSt1sbUHv8S7n6FdHbEEmYyI/IYTmRb8uobLWE=;
- b=jdgTME2/bmSVEVgP/HfeUUcfoJmysCweewzpcfLhV+oyxZvwkVL63w6wC0h6QN5ERj
- eFwDwoeBGMopdt+fZPUytewEOGBnCyQjj48t84aANn2nCFZ/3n0B9NxHX/+Yz96WFwfj
- hOfawoBhv49TgVEnQ27xkYDg2g6EULk25r8BIDxF0biZEb11ZR/fU+1vED17jR8wwVTm
- ImU65LTTH0OpdG0SEwLayt9VdRPNq9dAmLMNYQOudZS+E4CQAhBv1WLLAY3fwQNdUKds
- xX2T+i8UNJwoFMFPLDdjFJoosNhKzG/hCz4SWOW2ierd4OWY2HDJ2UxhREU+BbZGgyaA
- UUUw==
-X-Gm-Message-State: APuU4Z+MLc/XquCs3m+7Q/8l7+0JXve5ngnFd4rqSoIVSCRenMarOeaJ
- b02whhwWwzrYUEKBFHbZFHq2/XwOgVBwNYHg1Cm23hWCswV0ZvwIWvpZmUI0JpmNIVevpFNY8tC
- 3tVgpJsI2X0ykLA/jYd4AURZE1hLYlkGzc3BqHig/q6iNwaJKvp70oyoUmNtOBV2xdZGKaV+j7c
- R5yLx8BFUHhFZuzyU0jw3vTNWW7UJo8aOf6iwE2FtLz7VGprRBS0EsgRdr
-X-Received: from qknsu12.prod.google.com ([2002:a05:620a:4b4c:b0:93e:a14:eff7])
+ bh=J4RrkUVEfrkG5+nNxZjqByooxXimBhXrNDztIBshM/0=;
+ b=QAhEBKnnma+5CzEhLBwGzc+iYtNU47dmEruVxKIIT76GguzyZNrFmmt7BU0cqlc8Rg
+ bDzpX+Qr628RFWAnC+jksWw7n4Mcwlxdrrof4JsC/QgyIF6gqVL58lTpChvyJGQy3PsA
+ ESKRRhTUt62/Q0KeNy+1gQdEL/165WzbTjmmq5QDCoF5fPBA/fC412fSkfEL6YI4RAv0
+ yYp7+6k0DgQAoMoerTzoSxkaShKqkHnWEl+3TERx5a5XZ5G9eV4jB+90+VqlEi8F+4fT
+ x/KG848ofuppEBx8Bzp5tfdpjH9FlDSmrOvrtGasbRGfivZ0r+FOs45UXblsw5Xfhst4
+ m1sA==
+X-Gm-Message-State: APuU4Z+wp9sLrLhMe5dzUGEEOX9bYuUSW2s5OWNnblD9SccfeM6UEVvo
+ 45ETnvAzN5DcMXQdXCabS0XG7GybVtoAOroiTb/Llo1/9E0XmyqMvftilMMH2wptctE1QNJUrvH
+ OQ7qzgnG1AWTLQOaNiqxv3SUi7XgdVZSH1cXDejZN6+HzUlOb+Z30pRvrwC5lqBfZgHr/iY5vsK
+ 5N+/X51ZcEshGP3AS19pCJBpUPVv/CeQawyaUnl54BYvxnsnZdaEdl8ObD
+X-Received: from qvsr1.prod.google.com ([2002:a05:6214:10c1:b0:921:c28e:1776])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:45a2:b0:947:7f5e:2b62 with SMTP id
- af79cd13be357-949ba9a0713mr6845502885a.37.1796161839946; 
- Tue, 01 Dec 2026 13:50:39 -0800 (PST)
-Date: Tue,  1 Dec 2026 16:50:36 -0500
+ 2002:a05:6214:6206:b0:91c:52f2:b469 with SMTP id
+ 6a1803df08f44-92134aae832mr523330326d6.15.1796161841316; 
+ Tue, 01 Dec 2026 13:50:41 -0800 (PST)
+Date: Tue,  1 Dec 2026 16:50:37 -0500
 In-Reply-To: <20261201215037.3329830-1-gildekel@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261201215037.3329830-1-gildekel@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201215037.3329830-2-gildekel@google.com>
-Subject: [PATCH i-g-t v3 1/2] lib/igt_kms: Reset leftover COLOR_PIPELINE
+Message-ID: <20261201215037.3329830-3-gildekel@google.com>
+Subject: [PATCH i-g-t v3 2/2] lib/igt_kms: Reset connector Colorspace
 From: Gil Dekel <gildekel@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Gil Dekel <gildekel@google.com>, Melissa Wen <mwen@igalia.com>, 
@@ -84,29 +84,16 @@ X-Spam-Status: No, score=-26.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The plane COLOR_PIPELINE property is only visible to clients that set
-DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE. Most tests don't, so a pipeline
-left active by the previous KMS client stays applied to every plane
-they scan out, and IGT has no way to see it. igt_plane_reset() already
-resets COLOR_PIPELINE, but only when the test enabled the cap before
-igt_display_require().
+igt_display_reset() leaves the connector Colorspace property alone, so
+tests inherit whatever the previous KMS client set. After a compositor
+that drove an HDR eDP panel exits, the connector can stay at
+BT2020_RGB. The next test then sends BT.2020 colorimetry to the sink
+while it renders plain sRGB content.
 
-The kernel keeps plane state when a client closes its fd, so a color
-pipeline a compositor selected stays active after it exits unless it
-puts the planes back to Bypass first. Anything a test then scans out
-on those planes goes through that color transform. On an xe laptop,
-two planes were still on non-Bypass pipelines after the compositor was
-stopped.
-
-In igt_display_require(), before the planes are initialized, turn the
-cap on for a moment and commit COLOR_PIPELINE = 0 plane by plane for
-every plane where it isn't 0, stopping at the first -EACCES if the
-caller is not DRM master. Warn on other commit failures without
-aborting so one bad plane can't block resetting the rest. Then turn
-the cap off again unless a plane already exposed COLOR_PIPELINE, which
-means the caller had enabled it: with the cap on the kernel hides
-COLOR_ENCODING and COLOR_RANGE from property enumeration, which tests
-that don't use color pipelines still rely on.
+Track Colorspace as IGT_CONNECTOR_COLORSPACE and set it back to
+"Default" in igt_output_reset(), next to HDR_OUTPUT_METADATA. Use
+igt_output_try_prop_enum() so a driver whose enum lacks "Default" can't
+abort the reset.
 
 Cc: Melissa Wen <mwen@igalia.com>
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
@@ -118,109 +105,56 @@ Signed-off-by: Gil Dekel <gildekel@google.com>
 ---
 
 Notes:
-    v3 (Melissa):
-    - Reset leaked planes plane-by-plane directly and stop on -EACCES.
-    - Log leaked resets with igt_info(), non-EACCES failures with
-      igt_warn(), and -EACCES with igt_debug().
-    - Correct commit message and comment: cap hides (not rejects) legacy
-      COLOR_ENCODING and COLOR_RANGE from property enumeration.
-    v2:
-    - Reuse plane_resources from igt_display_require() without helper
-      functions or temporary id arrays.
+    v3: No code changes; rebased on master and added Kamil to Cc.
+    v2: No changes.
 
- lib/igt_kms.c | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ lib/igt_kms.c | 6 ++++++
+ lib/igt_kms.h | 1 +
+ 2 files changed, 7 insertions(+)
 
 diff --git a/lib/igt_kms.c b/lib/igt_kms.c
-index 9c4c9b8ff..b88c33d99 100644
+index b88c33d99..d554d42e9 100644
 --- a/lib/igt_kms.c
 +++ b/lib/igt_kms.c
-@@ -3126,6 +3126,74 @@ static int crtc_pipe_compare(const void *_a, const void *_b)
- 	return a->hardware_pipe - b->hardware_pipe;
+@@ -759,6 +759,7 @@ const char * const igt_connector_prop_names[IGT_NUM_CONNECTOR_PROPS] = {
+ 	[IGT_CONNECTOR_WRITEBACK_FB_ID] = "WRITEBACK_FB_ID",
+ 	[IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR] = "WRITEBACK_OUT_FENCE_PTR",
+ 	[IGT_CONNECTOR_DITHERING_MODE] = "dithering mode",
++	[IGT_CONNECTOR_COLORSPACE] = "Colorspace",
+ };
+ 
+ const char * const igt_rotation_names[] = {
+@@ -2779,6 +2780,10 @@ static void igt_output_reset(igt_output_t *output)
+ 	if (igt_output_has_prop(output, IGT_CONNECTOR_DITHERING_MODE))
+ 		igt_output_set_prop_enum(output, IGT_CONNECTOR_DITHERING_MODE,
+ 					 "off");
++
++	if (igt_output_has_prop(output, IGT_CONNECTOR_COLORSPACE))
++		igt_output_try_prop_enum(output, IGT_CONNECTOR_COLORSPACE,
++					 "Default");
  }
  
-+/*
-+ * Put every plane COLOR_PIPELINE back to Bypass (0).
-+ *
-+ * COLOR_PIPELINE is only visible with DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE,
-+ * so a pipeline left active by a previous client (e.g. a compositor that
-+ * was killed) is invisible to IGT and alters every plane it scans out.
-+ * Enable the cap just for this reset, then drop it again unless the
-+ * caller had already enabled it: with the cap set the kernel hides
-+ * COLOR_ENCODING and COLOR_RANGE from property enumeration, which legacy
-+ * tests rely on.
-+ */
-+static void igt_reset_plane_color_pipelines(int drm_fd,
-+					    const drmModePlaneRes *plane_res)
-+{
-+	bool cap_was_set = false;
-+
-+	for (int i = 0; i < plane_res->count_planes; i++) {
-+		if (kmstest_get_property(drm_fd, plane_res->planes[i],
-+					 DRM_MODE_OBJECT_PLANE,
-+					 "COLOR_PIPELINE", NULL, NULL, NULL)) {
-+			cap_was_set = true;
-+			break;
-+		}
-+	}
-+
-+	if (!cap_was_set &&
-+	    drmSetClientCap(drm_fd, DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE, 1))
-+		return;
-+
-+	for (int i = 0; i < plane_res->count_planes; i++) {
-+		drmModeAtomicReq *req;
-+		uint32_t prop_id;
-+		uint64_t value;
-+		int ret;
-+
-+		if (!kmstest_get_property(drm_fd, plane_res->planes[i],
-+					  DRM_MODE_OBJECT_PLANE,
-+					  "COLOR_PIPELINE",
-+					  &prop_id, &value, NULL) || !value)
-+			continue;
-+
-+		req = drmModeAtomicAlloc();
-+		igt_assert(req);
-+		igt_assert_lte(0, drmModeAtomicAddProperty(req,
-+							   plane_res->planes[i],
-+							   prop_id, 0));
-+		ret = drmModeAtomicCommit(drm_fd, req,
-+					  DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
-+		drmModeAtomicFree(req);
-+		if (ret == -EACCES) {
-+			igt_debug("Skipping COLOR_PIPELINE reset: %s\n",
-+				  strerror(-ret));
-+			break;
-+		}
-+		if (ret)
-+			igt_warn("Plane %u: failed to reset COLOR_PIPELINE %" PRIu64
-+				 " to Bypass: %s\n",
-+				 plane_res->planes[i], value, strerror(-ret));
-+		else
-+			igt_info("Plane %u: reset leaked COLOR_PIPELINE %" PRIu64
-+				 " to Bypass\n",
-+				 plane_res->planes[i], value);
-+	}
-+
-+	if (!cap_was_set)
-+		drmSetClientCap(drm_fd, DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE, 0);
-+}
-+
  /**
-  * igt_display_require:
-  * @display: a pointer to an #igt_display_t structure
-@@ -3214,6 +3282,10 @@ void igt_display_require(igt_display_t *display, int drm_fd)
- 	plane_resources = drmModeGetPlaneResources(display->drm_fd);
- 	igt_assert(plane_resources);
+@@ -2794,6 +2799,7 @@ static void igt_output_reset(igt_output_t *output)
+  *   %IGT_CONNECTOR_CONTENT_PROTECTION (if applicable)
+  *   %IGT_CONNECTOR_HDR_OUTPUT_METADATA (if applicable)
+  * - %IGT_CONNECTOR_DITHERING_MODE (if applicable)
++ * - %IGT_CONNECTOR_COLORSPACE (if applicable)
+  * - igt_output_override_mode() to default.
+  *
+  * For pipes:
+diff --git a/lib/igt_kms.h b/lib/igt_kms.h
+index 29a4e96fc..eee56f21d 100644
+--- a/lib/igt_kms.h
++++ b/lib/igt_kms.h
+@@ -203,6 +203,7 @@ enum igt_atomic_connector_properties {
+        IGT_CONNECTOR_WRITEBACK_FB_ID,
+        IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
+        IGT_CONNECTOR_DITHERING_MODE,
++	IGT_CONNECTOR_COLORSPACE,
+        IGT_NUM_CONNECTOR_PROPS
+ };
  
-+	/* Before igt_crtc_init(), so plane props are read with the caller's caps. */
-+	if (display->is_atomic)
-+		igt_reset_plane_color_pipelines(drm_fd, plane_resources);
-+
- 	display->n_planes = plane_resources->count_planes;
- 	display->planes = calloc(display->n_planes, sizeof(igt_plane_t));
- 	igt_assert_f(display->planes, "Failed to allocate memory for %d planes\n", display->n_planes);
 -- 
 Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
 
