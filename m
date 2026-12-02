@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC7C606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 04:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE37606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 04:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YrMDmBqy
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SY2INjEw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 68CA310E02B;
-	Wed,  2 Dec 2026 04:22:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E95AE10E02B;
+	Wed,  2 Dec 2026 04:23:04 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3144710E42A
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 04:18:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9AB5C10E60E
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 04:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796185096; x=1827721096;
+ t=1796185100; x=1827721100;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=n6kcMwesXNIyVy9kfKyTadjxLXTtLDCnmXejUC9VYzQ=;
- b=YrMDmBqyQFKLYbH3F8Sw5AGl+Fl/X6HzzKJtGDyMq7C9uPrNdpJzXQaH
- TKxPaI9EuaXpELa7xXPY53DQoz5u8zLMKSAVPxQ8S9uVuTeXYgFJOlIwK
- de8vVcwTvCFsShc77DGdmtnTBoh9pslstIDHtG1NI3gFEMj4bln0lfqe5
- 4HZ57SIkd9Cd74AO3edBT4kng+Ailkbj6PP5CJ8DFG9jYQEo626eaJRbP
- tYi2baWrXvzS31w+7aASLAtD9kklFPXQKixOa7eTOux1+58YLIxur2+bB
- Rf2hNLkedivZZskblwrhydimFNZa20UPyWufF6NVhT7RpEi1saTnMizE6 w==;
-X-CSE-ConnectionGUID: Ot2aUxtHSRy8/TaYNLx7pw==
-X-CSE-MsgGUID: 6/kdz+jZQD+SgqHmJE0bGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4996797"
+ bh=ZFZ+Zd6qh424dpBuPu+FDSu6p2Cqy9tpoTeuToTL+uU=;
+ b=SY2INjEwk3HVfKbjTYKLcjWK274wSXCxI+PRUJDEAw7bzHQxWJO/avdj
+ 84ElZbVPM1AcSdXcwz0yv3/WpPuRM0RvR/JXGDu4YX95ijgCpgGluKpTD
+ K/okHmjjeKuC89YO0nLsO3Fw9igPxPG2jDWL45BXhTKfBF0B4PBZHnWQG
+ P0nvqh9IU2Ps+A3v451cJ2494PYSZiSCnZYIZ7ZHJz2JJh12iwdNBXipU
+ SOQEwI4PA39Wssad2mTOAJMQwcl+A3PLl3+EoJH1P+1nYMRrLvN4nEmRx
+ StqxC25MMBkyrDIoa5WghxaG4M17R6t+jau5w3oLi8wSVI2eDqdW+D0zI Q==;
+X-CSE-ConnectionGUID: N6MLEIZOQTaAtdJ0ysv1cg==
+X-CSE-MsgGUID: m8qjqBEhQECs0cxd1UYgSA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4996798"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4996797"
+   d="scan'208";a="4996798"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  01 Dec 2026 20:18:11 -0800
-X-CSE-ConnectionGUID: W+Y8yM7xQZ6rtM3h29l+PA==
-X-CSE-MsgGUID: aDJx5uP4TIirVBzncNvvOQ==
+X-CSE-ConnectionGUID: ZCltiERnSgWej/SbXtT+WQ==
+X-CSE-MsgGUID: eh8sTEpNQR+bdFTfl3yowA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13288861"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13288865"
 Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
- by orviesa003.jf.intel.com with ESMTP; 01 Dec 2026 20:18:10 -0800
+ by orviesa003.jf.intel.com with ESMTP; 01 Dec 2026 20:18:11 -0800
 From: Sobin Thomas <sobin.thomas@intel.com>
 To: igt-dev@lists.freedesktop.org, nishit.sharma@intel.com,
  priyanka.dandamudi@intel.com
 Cc: matthew.brost@intel.com,
 	kamil.konieczny@intel.com
-Subject: [PATCH i-g-t v9 4/6] tests/intel: Add array-of-binds random-size
- allocation tests
-Date: Wed,  2 Dec 2026 04:18:07 +0000
-Message-ID: <20261202041809.713401-5-sobin.thomas@intel.com>
+Subject: [PATCH i-g-t v9 5/6] tests/intel: Add threaded random-size allocation
+ stress tests
+Date: Wed,  2 Dec 2026 04:18:08 +0000
+Message-ID: <20261202041809.713401-6-sobin.thomas@intel.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261202041809.713401-1-sobin.thomas@intel.com>
 References: <20261202041809.713401-1-sobin.thomas@intel.com>
@@ -71,316 +71,260 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add new array-binds-rand-sizes-* subtests that allocate batches of
-random-sized BOs and bind them using a single array-of-binds operation.
+Add a new TYPE_THREAD test mode that creates a worker thread per
+available engine and performs random-sized BO allocations concurrently.
 
-The new tests allocate 10 BOs per batch and exercise both aligned and
-unaligned bind addresses. This extends existing eviction coverage by
-verifying that BOs with varying sizes can be bound, managed and evicted
-correctly when submitted as a single bind array rather than individual
-bind operations.
+Each thread creates its own VM and execution queue and exercises the
+existing allocation path with both aligned and unaligned bind addresses.
+Additional variants cover leaked bindings.
 
-Introduce alloc_random_size_bos_array_bind(), which mirrors the existing
-random-size allocation flow while grouping multiple BOs into a single
-array bind submission. This is particularly useful for eviction testing
-where a set of BOs needs to be resident or evicted as a unit.
-
-The tests are intended to provide additional coverage for array-of-binds
-handling under random allocation patterns and VRAM pressure scenarios.
+These tests provide additional stress coverage for concurrent BO
+allocation and VM bind activity across multiple engines.
 
 v6:
-- Replaced n_batches with loop variable i ( Priyanka)
-v7:
-- Optimized alloc_rand_size_bos function
-v8:
-- Added the test for evict in matrix for array-of-binds
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+- Use rand_r(seed) instead of rand(). (Priyanka)
+- Advance bind VA per transaction. (Priyanka)
+- Use engines[i] instead of engines [i%n_found]. (Priyanka)
+
 Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
 ---
- tests/intel/xe_bo_alloc.c | 160 +++++++++++++++++++++++++++++++-------
- 1 file changed, 134 insertions(+), 26 deletions(-)
+ tests/intel/xe_bo_alloc.c | 167 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 164 insertions(+), 3 deletions(-)
 
 diff --git a/tests/intel/xe_bo_alloc.c b/tests/intel/xe_bo_alloc.c
-index 2d96177f5..2183dad16 100644
+index 2183dad16..bb87c20fd 100644
 --- a/tests/intel/xe_bo_alloc.c
 +++ b/tests/intel/xe_bo_alloc.c
-@@ -20,6 +20,7 @@
+@@ -15,6 +15,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <sys/mman.h>
++#include <pthread.h>
  
- #include "lib/igt_syncobj.h"
- #include "lib/intel_reg.h"
-+#include "lib/intel_pat.h"
+ #include "igt.h"
  
- #include "xe/xe_ioctl.h"
- #include "xe/xe_query.h"
-@@ -28,6 +29,7 @@
- #define BO_BIND_BASE_ADDR	0x1a0000ull
+@@ -30,6 +31,8 @@
  #define SZ_4K_SHIFT	12
  #define MAX_ALLOCATIONS 50000
-+#define N_BOS_PER_BIND	10
+ #define N_BOS_PER_BIND	10
++#define GB(x) (1024ULL * 1024ULL * 1024ULL * (x))
++#define THREAD_VA_STRIDE GB(1)
  
  /**
   * SUBTEST: all-sizes-once
-@@ -53,6 +55,20 @@
-  * SUBTEST: rand-sizes-evict
-  * Description: Allocate and retain random-sized BOs until VRAM is overcommitted, then validate them
+@@ -69,6 +72,27 @@
+  * Description: Allocate and retain batches of 10 random-sized BOs, each bound
+  * as a single array of binds, until VRAM is overcommitted, then validate them.
   * Test category: functionality test
 + *
-+ * SUBTEST: array-binds-rand-sizes-10
-+ * Description: Bind 10 batches of 10 random-sized BOs, each batch as a single array VM_BIND
-+ * Test category: functionality test
++ * SUBTEST: threads-rand-sizes-50
++ * Description: Create and bind 50 random-sized BOs from the size table on each
++ * engine, one thread per engine.
++ * Test category: stress test
 + *
-+ * SUBTEST: array-binds-rand-sizes-10-unaligned
-+ * Description: Bind 10 batches of 10 random-sized BOs, each batch as a single array VM_BIND,
-+ * with bind addresses unaligned to BO size
-+ * Test category: functionality test
++ * SUBTEST: threads-rand-sizes-50-unaligned
++ * Description: Create and bind 50 random-sized BOs from the size table on each
++ * engine, one thread per engine, with bind addresses unaligned to BO size.
++ * Test category: stress test
 + *
-+ * SUBTEST: array-binds-rand-sizes-evict
-+ * Description: Allocate and retain batches of 10 random-sized BOs, each bound
-+ * as a single array of binds, until VRAM is overcommitted, then validate them.
-+ * Test category: functionality test
++ * SUBTEST: threads-leak-binding-rand-sizes-50
++ * Description: Create and bind 50 random-sized BOs from the size table on
++ * each engine, one thread per engine, leaving the binding in place.
++ * Test category: stress test
++ *
++ * SUBTEST: threads-leak-binding-rand-sizes-50-unaligned
++ * Description: Create and bind 50 random-sized BOs from the size table on
++ * each engine, one thread per engine, leaving the binding in place, with
++ * bind address unaligned to BO size.
++ * Test category: stress test
   */
  
  #define N_ALLOC_SIZES	256
-@@ -66,6 +82,7 @@ static uint64_t *alloc_sizes;
- enum test_type {
+@@ -83,6 +107,7 @@ enum test_type {
  	TYPE_ALL_SIZES,
  	TYPE_RANDOM_SIZE,
-+	TYPE_ARRAY_BIND,
+ 	TYPE_ARRAY_BIND,
++	TYPE_THREAD,
  };
  
  struct test_case {
-@@ -85,6 +102,7 @@ struct bo_group {
- #define LEAK_BO			(0x1 << 1)
- #define EVICT			(0x1 << 2)
- #define UNALIGNED		(0x1 << 3)
-+#define ARRAY_BIND		(0x1 << 4)
+@@ -129,6 +154,20 @@ struct batch_data {
+ 	uint32_t data;
+ };
  
++struct thread_data {
++	uint64_t va_base;
++	pthread_t thread;
++	pthread_mutex_t *mutex;
++	pthread_cond_t *cond;
++	struct drm_xe_engine_class_instance *hwe;
++	int fd;
++	int count;
++	uint32_t vm;
++	uint32_t flags;
++	unsigned int seed;
++	bool *go;
++};
++
  /*
-  * Represents a single BO under test: its reserved VA range, the BO handle,
-@@ -214,7 +232,7 @@ static void bo_alloc_release_va(struct bo_alloc *b)
-  * non-evict BOs are created VM-private, evict BOs are created external so
-  * they can be freely rebound after being evicted.
-  */
--static void create_bo_arr(int fd, uint32_t vm, struct bo_alloc *bos,  int n_bos, uint16_t gt_id,
-+static void create_bo_arr(int fd, uint32_t vm, struct bo_alloc *bos, int n_bos, uint16_t gt_id,
- 			  uint32_t flags, uint64_t start_va)
- {
- 	uint64_t alignment = xe_get_default_alignment(fd);
-@@ -244,11 +262,7 @@ static void create_bo_arr(int fd, uint32_t vm, struct bo_alloc *bos,  int n_bos,
- 	}
+  * Reserve a chunk of process address space to use as the VM bind address
+  * for a BO, and hand back a pointer inside it aligned either to bo_size
+@@ -687,6 +726,106 @@ static void all_sizes_once(int fd, struct drm_xe_engine_class_instance *hwe)
+ 	xe_vm_destroy(fd, vm);
  }
  
--/*
-- * BIND step: bind one or more BOs as a single array-of-binds ioctl call
-- * (see __xe_vm_bind_array() above), replacing the previous open-coded
-- * xe_vm_bind_sync() called once per BO.
-- */
-+/* Bind BOs one VM_BIND each; signal only after the last */
- static int test_bind_individual(int fd, uint32_t vm, struct bo_alloc *bos, int n_bos)
- {
- 	struct drm_xe_sync sync = {
-@@ -298,8 +312,79 @@ static int test_bind_individual(int fd, uint32_t vm, struct bo_alloc *bos, int n
- 	return 0;
- }
- 
-+/*
-+ * Binds all BOs with a single array of binds VM BIND ioctl
-+ * (n_bos must be greater than 1). Returns -ENOMEM/-ENOSPC
-+ * to the caller under memory pressure; any other error
-+ * fails the test.
-+ */
-+static int test_bind_array(int fd, uint32_t vm,
-+			   struct bo_alloc *bos, int n_bos)
++static void *bo_alloc_thread_fn(void *data)
 +{
-+	struct drm_xe_vm_bind_op *bind_ops;
-+	struct drm_xe_sync sync = {
-+		.type = DRM_XE_SYNC_TYPE_SYNCOBJ,
-+		.flags = DRM_XE_SYNC_FLAG_SIGNAL,
-+		.handle = syncobj_create(fd, 0),
-+	};
-+	int i, ret;
++	struct thread_data *t = data;
++	uint32_t q;
++	uint64_t va = t->va_base;
++	int i;
 +
-+	igt_assert(n_bos > 0);
++	pthread_mutex_lock(t->mutex);
++	while (!*t->go)
++		pthread_cond_wait(t->cond, t->mutex);
++	pthread_mutex_unlock(t->mutex);
 +
-+	bind_ops = calloc(n_bos, sizeof(*bind_ops));
-+	igt_assert(bind_ops);
++	q = xe_exec_queue_create(t->fd, t->vm, t->hwe, 0);
 +
-+	for (i = 0; i < n_bos; i++) {
-+		igt_assert_f(bos[i].bo,
-+			     "BO[%d] was not created before bind\n", i);
++	for (i = 0; i < t->count; ++i) {
++		uint64_t size = alloc_sizes[rand_r(&t->seed) % N_ALLOC_SIZES];
 +
-+		igt_assert_f(bos[i].bo_size,
-+			     "BO[%d] has zero size\n", i);
-+
-+		bind_ops[i] = (struct drm_xe_vm_bind_op) {
-+			.obj = bos[i].bo,
-+			.obj_offset = 0,
-+			.range = bos[i].bo_size,
-+			.addr = bos[i].gpu_va,
-+			.op = DRM_XE_VM_BIND_OP_MAP,
-+			.flags = 0,
-+			.pat_index = intel_get_pat_idx_wb(fd),
-+		};
-+
-+		igt_debug("Bind op[%d]: bo=%u size=%#llx addr=%#llx\n",
-+			  i,
-+			  bos[i].bo,
-+			  (unsigned long long)bos[i].bo_size,
-+			  (unsigned long long)bos[i].gpu_va);
++		test_alloc_size(t->fd, t->vm, q, t->hwe->gt_id,
++				size, t->flags, va);
++		va += size;
 +	}
 +
-+	ret = __xe_vm_bind_array(fd, vm, 0, bind_ops, n_bos, &sync, 1);
-+	if (ret) {
-+		if (ret == -ENOMEM || ret == -ENOSPC) {
-+			igt_info("Out of memory while bind %d", ret);
-+			goto out;
-+		}
++	xe_exec_queue_destroy(t->fd, q);
 +
-+		igt_assert_f(false, "Array VM_BIND failed: ret=%d (%s)\n",
-+			     ret, strerror(-ret));
-+	}
-+
-+	igt_assert_f(syncobj_wait(fd, &sync.handle, 1,
-+				  INT64_MAX, 0, NULL),
-+		     "Timed out waiting for array VM_BIND\n");
-+
-+out:
-+	syncobj_destroy(fd, sync.handle);
-+	free(bind_ops);
-+
-+	return ret;
++	return NULL;
 +}
 +
- static int test_bind(int fd, uint32_t vm, struct bo_alloc *bos, int n_bos, uint32_t flags)
- {
-+	if ((flags & ARRAY_BIND) && n_bos > 1)
-+		return test_bind_array(fd, vm, bos, n_bos);
++static void run_threaded_bo_alloc_test(int fd, int count, uint32_t flags)
++{
++	struct drm_xe_engine_class_instance *hwe;
++	struct drm_xe_engine_class_instance **engines;
++	struct thread_data *threads_data;
++	pthread_mutex_t mutex;
++	pthread_cond_t cond;
++	bool begin_work = false;
++	int n_found = 0, n_threads = 0, i, ret;
 +
- 	return test_bind_individual(fd, vm, bos, n_bos);
- }
- 
-@@ -496,19 +581,27 @@ static struct bo_alloc *test_alloc_size(int fd, uint32_t vm, uint32_t q,
- static void validate_bo_leak(int fd, uint32_t vm, struct bo_alloc *bos,
- 			     int n_bos, uint32_t flags)
- {
--	int i;
-+	int i, ret;
- 
- 	for (i = 0; i < n_bos; ++i)
- 		check_exec_data(bos[i].map, bos[i].bo_size >> SZ_4K_SHIFT);
- 
--	/* Rebind to force migration back to VRAM, rechec */
-+	/* Rebind to force migration back to VRAM and re-read through the CPU
-+	 * mapping to confirm contents survived the eviction.
-+	 */
- 	if (flags & EVICT) {
--		igt_assert_eq(test_bind(fd, vm, bos, n_bos, flags), 0);
-+		ret = test_bind(fd, vm, bos, n_bos, flags);
-+		if (ret == -ENOMEM || ret == -ENOSPC) {
-+			igt_info("Rebind of %d BOs failed: %d (%s), skipping\n",
-+				 n_bos, ret, strerror(-ret));
-+		} else {
-+			igt_assert_eq(ret, 0);
- 
--		for (i = 0; i < n_bos; ++i)
--			check_exec_data(bos[i].map, bos[i].bo_size >> SZ_4K_SHIFT);
-+			for (i = 0; i < n_bos; ++i)
-+				check_exec_data(bos[i].map, bos[i].bo_size >> SZ_4K_SHIFT);
- 
--		test_unbind(fd, vm, bos, n_bos);
-+			test_unbind(fd, vm, bos, n_bos);
-+		}
- 	}
- 
- 	for (i = 0; i < n_bos; ++i)
-@@ -531,14 +624,16 @@ static void check_leak_multi_group(int fd, uint32_t vm, struct bo_group **groups
- }
- 
- static void alloc_rand_size_bos(int fd, struct drm_xe_engine_class_instance *hwe,
--				int count, uint64_t vram_target, uint32_t flags)
-+				int count, int n_per_bind, uint64_t vram_target,
-+				uint32_t flags)
- {
- 	struct bo_group **leaks = NULL;
- 	uint32_t vm, q;
--	uint64_t vram_used = 0, bo_size;
-+	uint64_t vram_used = 0;
- 	int i, max_batches = (count == -1) ? MAX_ALLOCATIONS : count;
- 
--	igt_assert(count > 0 || (flags & EVICT && flags & LEAK_BO));
-+	igt_assert(n_per_bind > 0 && n_per_bind <= N_BOS_PER_BIND);
-+	igt_assert(count > 0 || ((flags & EVICT) && (flags & LEAK_BO)));
- 	leaks = malloc(sizeof(*leaks) * max_batches);
- 	igt_assert(leaks);
- 
-@@ -546,20 +641,25 @@ static void alloc_rand_size_bos(int fd, struct drm_xe_engine_class_instance *hwe
- 	q = xe_exec_queue_create(fd, vm, hwe, 0);
- 
- 	for (i = 0; i < count || vram_used < vram_target; ++i) {
--		struct bo_alloc *bo;
--
--		bo_size = alloc_sizes[rand() % N_ALLOC_SIZES];
-+		uint64_t sizes[N_BOS_PER_BIND];
-+		struct bo_alloc *bos;
-+		int j;
- 
- 		igt_assert(i < max_batches);
--		bo = test_alloc_sizes(fd, vm, q, hwe->gt_id, &bo_size, 1, flags, BO_BIND_BASE_ADDR);
--		if (bo) {
++	igt_assert(!(flags & LEAK_BO));
++	xe_for_each_engine(fd, hwe)
++		n_found++;
 +
-+		for (j = 0; j < n_per_bind; ++j)
-+			sizes[j] = alloc_sizes[rand() % N_ALLOC_SIZES];
++	igt_assert(n_found > 0);
 +
-+		bos = test_alloc_sizes(fd, vm, q, hwe->gt_id, sizes, n_per_bind, flags,
-+				       BO_BIND_BASE_ADDR);
-+		if (bos) {
- 			leaks[i] = malloc(sizeof(*leaks[i]));
- 			igt_assert(leaks[i]);
++	engines = calloc(n_found, sizeof(*engines));
++	igt_assert(engines);
++
++	i = 0;
++	xe_for_each_engine(fd, hwe)
++		engines[i++] = hwe;
++
++	threads_data = calloc(n_found, sizeof(*threads_data));
++	igt_assert(threads_data);
++
++	ret = pthread_mutex_init(&mutex, NULL);
++	igt_assert_eq(ret, 0);
++	ret = pthread_cond_init(&cond, NULL);
++	igt_assert_eq(ret, 0);
++
++	for (i = 0; i < n_found; ++i) {
++		threads_data[i].mutex = &mutex;
++		threads_data[i].cond = &cond;
++		threads_data[i].hwe = engines[i];
++		threads_data[i].fd = fd;
++		threads_data[i].count = count;
++		threads_data[i].vm = xe_vm_create(fd, 0, 0);
++		threads_data[i].flags = flags;
++		threads_data[i].go = &begin_work;
++		threads_data[i].seed = i + 1;
++		threads_data[i].va_base = BO_BIND_BASE_ADDR + (uint64_t)i * THREAD_VA_STRIDE;
++		ret = pthread_create(&threads_data[i].thread, NULL, bo_alloc_thread_fn,
++				     &threads_data[i]);
++		igt_assert_eq(ret, 0);
++		n_threads++;
++	}
++	ret = pthread_mutex_lock(&mutex);
++	igt_assert_eq(ret, 0);
++	begin_work = true;
++	ret = pthread_cond_broadcast(&cond);
++	igt_assert_eq(ret, 0);
++	ret = pthread_mutex_unlock(&mutex);
++	igt_assert_eq(ret, 0);
++
++	for (i = 0; i < n_threads; ++i) {
++		ret = pthread_join(threads_data[i].thread, NULL);
++		igt_assert_eq(ret, 0);
++	}
++
++	for (i = 0; i < n_found; ++i) {
++		if (threads_data[i].vm)
++			xe_vm_destroy(fd, threads_data[i].vm);
++	}
++
++	ret = pthread_cond_destroy(&cond);
++	igt_assert_eq(ret, 0);
++	ret = pthread_mutex_destroy(&mutex);
++	igt_assert_eq(ret, 0);
++	free(threads_data);
++	free(engines);
++}
++
+ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ {
+ 	struct drm_xe_engine_class_instance *hwe;
+@@ -750,7 +889,12 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ /*
+  * Data-driven subtest matrix.
+  *
+- * Each entry becomes a subtest with one dynamic child per GT.
++ * TYPE_ALL_SIZES / TYPE_RANDOM_SIZE / TYPE_ARRAY_BIND entries become a
++ * subtest with one dynamic child per GT
++ *
++ * TYPE_THREAD entries are plain subtests: run_threaded_bo_alloc_test()
++ * already spawn one thread per engine, so it covers every engine
++ * by itself.
+  */
  
--			leaks[i]->bos = bo;
--			leaks[i]->n_bos = 1;
--
--			vram_used += bo->bo_size;
-+			leaks[i]->bos = bos;
-+			leaks[i]->n_bos = n_per_bind;
-+			for (j = 0; j < n_per_bind; ++j)
-+				vram_used += bos[j].bo_size;
- 		} else {
- 			leaks[i] = NULL;
- 		}
-@@ -578,7 +678,7 @@ static void all_sizes_once(int fd, struct drm_xe_engine_class_instance *hwe)
- 	int i;
- 
- 	vm = xe_vm_create(fd, 0, 0);
--	q =  xe_exec_queue_create(fd, vm, hwe, 0);
-+	q = xe_exec_queue_create(fd, vm, hwe, 0);
- 
- 	for (i = 0; i < N_ALLOC_SIZES; ++i)
- 		test_alloc_size(fd, vm, q, hwe->gt_id, alloc_sizes[i], 0, BO_BIND_BASE_ADDR);
-@@ -634,7 +734,11 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
- 				all_sizes_once(fd, hwe);
- 				break;
- 			case TYPE_RANDOM_SIZE:
--				alloc_rand_size_bos(fd, hwe, t->count, vram_target, t->flags);
-+				alloc_rand_size_bos(fd, hwe, t->count, 1, vram_target, t->flags);
-+				break;
-+			case TYPE_ARRAY_BIND:
-+				alloc_rand_size_bos(fd, hwe, t->count, N_BOS_PER_BIND,
-+						    vram_target, t->flags);
- 				break;
- 			default:
- 				igt_assert_f(0, "Unhandled test type %d\n", t->type);
-@@ -656,6 +760,10 @@ static const struct test_case test_matrix[] = {
- 	{ "rand-sizes-100-unaligned", 100, UNALIGNED, TYPE_RANDOM_SIZE, false },
- 	{ "rand-sizes-leak-100", 100, LEAK_BO, TYPE_RANDOM_SIZE, false },
- 	{ "rand-sizes-evict", -1, LEAK_BO | EVICT, TYPE_RANDOM_SIZE, true },
-+	{ "array-binds-rand-sizes-10", 10, ARRAY_BIND | LEAK_BO, TYPE_ARRAY_BIND, true },
-+	{ "array-binds-rand-sizes-10-unaligned", 10, ARRAY_BIND | LEAK_BO | UNALIGNED,
-+	   TYPE_ARRAY_BIND, true },
-+	{ "array-binds-rand-sizes-evict", -1, ARRAY_BIND | LEAK_BO | EVICT, TYPE_ARRAY_BIND, true },
+ static const struct test_case test_matrix[] = {
+@@ -764,6 +908,11 @@ static const struct test_case test_matrix[] = {
+ 	{ "array-binds-rand-sizes-10-unaligned", 10, ARRAY_BIND | LEAK_BO | UNALIGNED,
+ 	   TYPE_ARRAY_BIND, true },
+ 	{ "array-binds-rand-sizes-evict", -1, ARRAY_BIND | LEAK_BO | EVICT, TYPE_ARRAY_BIND, true },
++	{ "threads-rand-sizes-50", 50, 0, TYPE_THREAD, false },
++	{ "threads-rand-sizes-50-unaligned", 50, UNALIGNED, TYPE_THREAD, false },
++	{ "threads-leak-binding-rand-sizes-50", 50, LEAK_BINDING, TYPE_THREAD, false },
++	{ "threads-leak-binding-rand-sizes-50-unaligned", 50, LEAK_BINDING | UNALIGNED,
++	   TYPE_THREAD, false },
  };
  
  int igt_main()
+@@ -778,8 +927,20 @@ int igt_main()
+ 	for (i = 0; i < ARRAY_SIZE(test_matrix); ++i) {
+ 		const struct test_case *t = &test_matrix[i];
+ 
+-		igt_subtest_with_dynamic_f("%s", t->name)
+-			run_gt_dynamic_subtests(fd, t);
++		switch (t->type) {
++		case TYPE_THREAD:
++			igt_subtest_f("%s", t->name)
++				run_threaded_bo_alloc_test(fd, t->count, t->flags);
++			break;
++		case TYPE_ALL_SIZES:
++		case TYPE_RANDOM_SIZE:
++		case TYPE_ARRAY_BIND:
++			igt_subtest_with_dynamic_f("%s", t->name)
++				run_gt_dynamic_subtests(fd, t);
++			break;
++		default:
++			igt_assert_f(0, "Unhandled test type %d\n", t->type);
++		}
+ 	}
+ 
+ 	igt_fixture() {
 -- 
 2.55.0
 
