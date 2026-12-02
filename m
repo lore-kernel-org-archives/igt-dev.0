@@ -2,53 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11682606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C575E606A323
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h1sQy3SA
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qk9i+Vc2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6FBD10E259;
-	Wed,  2 Dec 2026 16:23:21 +0000 (UTC)
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9AC210E259
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 16:22:17 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796228536; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=k8MvYdkYFXcbxG9unJunp8daNj5VApSdi7GmSUWTIch4lhpddNYn0u9yCsmbL8uU08+wsbLeizYagM2Ca6N2e/GxSSvXryUau1P/izQbexNqIfbDyDEb1pUll3cmgZe+CVyj+38Mh5zw/0VHb+ti3D9ech4eQyqa905ZBzORKM0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796228536;
- h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc;
- bh=0NKbULm7GpxDENHs2l3g7Rg+Av7DwODJ9DGVzcUREW4=; 
- b=eZPhVOl2z16YKxIOBf8y+JwwFer7u1eDa2DhM2JucGsyKys3Zh/Nq8EYq4oHylGYQNe4NiZ/llk/rXIt62Ar0QQsGSqqwl3sfwA8lUJV3pzbICp0TbC2ACYjk1wHu7VxZiuVx0BMcWKz1HDmqXnjtRHSAMYAQdvlysGMkxEnNQ0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=simon.zeni@collabora.com;
- dmarc=pass header.from=<simon.zeni@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=h1sQy3SAFJ9CuylK6udkkpdnrqGrVuJ4MQQwCKXCvz2QIig0gatERImDHmgGnWIr34+hc0gLAJvolOeYg/7NLVwrFm7+Ubn8MvK2KNMIVURAmRMQf21UzhDRhVa43ACp263hcyRqBnnhzY4yQESmlAzKUdYRiYTPz3xcIUywM+M=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=0NKbULm7GpxDENHs2l3g7Rg+Av7DwODJ9DGVzcUREW4=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796228532754108.80967051801713; 
- Wed, 2 Dec 2026 08:22:12 -0800 (PST)
-Message-ID: <ebb261a9-5fdc-4415-a6c9-ef4d3ec4da3c@collabora.com>
-Date: Wed, 2 Dec 2026 11:22:10 -0500
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B8D610E602;
+	Wed,  2 Dec 2026 16:52:35 +0000 (UTC)
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [148.251.105.195])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A214D1123A7
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 16:51:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1796230285;
+ bh=bnjOy4Vm74nB6dSuw36jmYLHHO1Sl7YDbpG/6wWuihg=;
+ h=From:To:Cc:Subject:Date:From;
+ b=qk9i+Vc21w2l6zOmEocNGqLGA5my9JORCbefZhJQYfEC8rTxebZdJpg3Apj4g5Dyj
+ xFCYNUrpfzGDd0LY32c9+PPDIjCMgsv/lThUnweAakGDuikMjZIjiU5QRQRF61NJfW
+ 1X3kTWAaRpfKbDgr+PzL0RFkjNKqFTun8Q4N6Frsl7RNp5QLctpv/eowSgG+K1MfKM
+ /taihR8if7Z0Yl3mjdfIlSFdlHpHFXh2r6nWlLrx+Kg6XR7BXP9vYpUbdmPmZGvtp7
+ YJP5wDUf4KSmcB7LFQ/e1qwKTKIkHPnWHimrv3z/u1yrOGuqE8pqptFixD0QTQufdg
+ nq4v7VDfERNDw==
+Received: from vileplume (unknown [100.64.0.123])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: simonz)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 397F817E0657;
+ Wed, 02 Dec 2026 17:51:23 +0100 (CET)
+From: simon.zeni@collabora.com
+To: igt-dev@lists.freedesktop.org
+Cc: kamil.konieczny@linux.intel.com, karthik.b.s@intel.com,
+ swati2.sharma@intel.com, adrinael@adrinael.net,
+ juhapekka.heikkila@gmail.com, Simon Zeni <simon.zeni@collabora.com>
+Subject: [PATCH i-g-t 0/3] Add support for DRM_FORMAT_Y8 in tests/kms_plane
+Date: Wed,  2 Dec 2026 11:51:04 -0500
+Message-ID: <20261202165111.33166-1-simon.zeni@collabora.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH i-g-t v2 1/3] drm_uapi/fourcc: sync with drm-next 601c30449
-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- igt-dev@lists.freedesktop.org
-References: <20261126195103.53198-1-simon.zeni@collabora.com>
- <nakh6ourw42ochojlcecex7mke2z4towicltheunltzughoxyi@wvwde7yan4ur>
-Content-Language: en-US
-From: Simon Zeni <simon.zeni@collabora.com>
-Organization: Collabora
-In-Reply-To: <nakh6ourw42ochojlcecex7mke2z4towicltheunltzughoxyi@wvwde7yan4ur>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,47 +52,47 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kamil,
+From: Simon Zeni <simon.zeni@collabora.com>
 
-I will send a v3 later today with the change to the commit title and a 
-proper cover letter. I tested these changes with a patch to the VKMS 
-driver that I sent to the dri-devel mailing list, I'll make the link 
-between the two contributions.
+This series adds support for the greyscale format DRM_FORMAT_Y8 in the kms_plane test. A sync with
+drm-next was required to bring in the new format value into the codebase.
+
+The Y8 format is converted into RGB24 and back with a dedicated functions. For the function
+converting to RGB24 a neutral chroma value of 128 is used for the for U and V components.
+
+In the kms_plane test a new greyscale CRC has been introduced to, the existing reference CRCs
+(simple and multiple) could not be reused due to their use of colours. I went with a pure grey
+colour for this case, but maybe more grey-ish colours could be use in a follow up, to draw multiple
+rectangles like it's done in `draw_entire_color_array`.
+
+I have validated this change with the VKMS driver and this patch [1], which adds Y8 support to
+the driver.
 
 Cheers,
 
 Simon
 
-On 12/2/26 9:06 AM, Kamil Konieczny wrote:
-> Hi simon.zeni,
-> On 2026-11-26 at 14:50:57 -0500, simon.zeni@collabora.com wrote:
-> 
-> one nit:
-> 
-> [PATCH i-g-t v2 1/3] drm_uapi/fourcc: sync with drm-next 601c30449
-> 
-> It should be s/drm_uapi/drm-uapi/
-> 
-> No need for resend, you can correct it in v3 or at merge time.
-> Btw I can merge it beforehand, then will you resend rest?
-> 
-> Also, it could help to create cover letter and add there
-> few devs on cc, for example:
-> 
-> Cc: Karthik B S <karthik.b.s@intel.com>
-> Cc: Swati Sharma <swati2.sharma@intel.com>
-> Cc: Petri Latvala <adrinael@adrinael.net>
-> Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
-> 
-> Also add a contex how did you tested this and/or if any kernel
-> changes are needed.
-> 
-> Regards,
-> Kamil
+[1]: https://lore.kernel.org/dri-devel/20261125200007.60636-1-simon.zeni@collabora.com/T/#u
+
+Simon Zeni (3):
+  drm-uapi/fourcc: sync with drm-next 601c30449
+  lib/igt_fb: add support for DRM_FORMAT_Y8
+  tests/kms_plane: compare DRM_FORMAT_Y8 plane with greyscale reference
+    CRC
+
+ include/drm-uapi/drm_fourcc.h | 465 ++++++++++++++++++++++++++++++----
+ lib/igt_color_encoding.c      |   1 +
+ lib/igt_fb.c                  | 117 +++++++++
+ tests/kms_plane.c             |  58 ++++-
+ 4 files changed, 592 insertions(+), 49 deletions(-)
+
+-- 
+2.53.0
+
