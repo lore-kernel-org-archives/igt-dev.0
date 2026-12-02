@@ -2,93 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D986606A323
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 06:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C335606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 06:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=u7fgJOJR
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=O1fuIS9d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3041110E446;
-	Wed,  2 Dec 2026 06:35:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1084210EAA1;
+	Wed,  2 Dec 2026 06:36:25 +0000 (UTC)
 Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
  [91.207.212.86])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B32110EA0B
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 06:34:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27E2010E446
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 06:34:22 +0000 (UTC)
 Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
  by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
- 6B25RBHA3291345
- for <igt-dev@lists.freedesktop.org>; Wed, 2 Dec 2026 06:34:19 GMT
+ 6B24vetx3237300
+ for <igt-dev@lists.freedesktop.org>; Wed, 2 Dec 2026 06:34:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
- :content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=dk201812; bh=3yZjGxN0EjsaC6RvJHJtenR
- 5hFfesOlXzeCW3FVs4FE=; b=u7fgJOJRftPo/qXLEMBoSFhrbTO7qXjF3OUkjIf
- 3+H/3DZR2zvnnOlXNfJlW2H4mvrpDOffOGU0IxADNSb9FWmcqV3qI4XtbTfs74jC
- x1mKC1EnPj8XDQNXzyiWhkrgqqIRKByzUkZbyRNdm0T2xn5dama4+QfVz46SPagO
- BwRxs8m67DDjWM8h8we2Pqg0gFo9GdKe8k+xTgkuRyaTG2LsrvXIM5uOyQzpETPb
- BBBLLaVGJelwoZtn2PaIqS/Vw2PFIBkzvYuWE1LcjOU1Mo2IvyRlhr5jKnp4L7Sh
- voMQyt1VZQVt298xbO2VVooddEEkZwhFbEUldhs3pOQ2Y4g==
+ :content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=dk201812; bh=K
+ u3QJc3dJaqIQ5rvSi989KorZO1NWWDAeOTF+Wzq4X4=; b=O1fuIS9dnu1D1hVFF
+ rerxHkBzLa3CxyXqZF1kgOOKOJVq92eTla4bpiVAoaMIWf340qDhWT0u/U2cZQr6
+ JxZGCErJsBbC4AguRookhi84hHzKsE2wtojFOr/o4QiGtcdBMufRElw7cTMSEerP
+ xOke4GocZR+8r1KnpPYnL9JeKlvHySf21bkDPWmRsNf2cRuT7mNZPyCi7eH7z851
+ Pi1OLjJLw7y4cpxCkBmHJqvxHeknz3PPZwWPgBgCxH9zotLDu5dn0Hl1dKBD9Ons
+ ntSU8unRt06kQz88Ar/YwahZzqsK7JO6mq9/6J2psbS3GEeNoCxDa9v4FKAS9C+C
+ 5lKiw==
 Received: from hhmail01.hh.imgtec.org
  (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
- by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp71-1
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp72-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
  key_exchange=secp384r1)
- for <igt-dev@lists.freedesktop.org>; Wed, 02 Dec 2026 06:34:19 +0000 (GMT)
+ for <igt-dev@lists.freedesktop.org>; Wed, 02 Dec 2026 06:34:20 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:34:17 +0000
+ 2026 06:34:19 +0000
 From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Subject: [PATCH i-g-t 0/3] tests/imagination: Add padding field validation
- test for IOCTLs
-Date: Wed, 2 Dec 2026 12:04:04 +0530
-Message-ID: <20261202-padding_test-v1-0-250ffd4c6da2@imgtec.com>
+Date: Wed, 2 Dec 2026 12:04:05 +0530
+Subject: [PATCH i-g-t 1/3] tests/imagination: Add padding field validation
+ for map/unmap IOCTLs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAN27D2sC/yXMQQqAIBCF4avErBO0sEVXiQjTqaaFhWMRSHfPa
- vPgW7w/AWMgZGiLBAFPYtp8hioLsIvxMwpy2VDJqlF5xG6cIz8PETkKXWtTayWdHC3kyx5wouv
- Ldf1vPsYVbXwbcN8PlHWUgXAAAAA=
-X-Change-ID: 20261202-padding_test-535a3510d0bc
+Message-ID: <20261202-padding_test-v1-1-250ffd4c6da2@imgtec.com>
+References: <20261202-padding_test-v1-0-250ffd4c6da2@imgtec.com>
+In-Reply-To: <20261202-padding_test-v1-0-250ffd4c6da2@imgtec.com>
 To: Development mailing list for IGT GPU Tools <igt-dev@lists.freedesktop.org>
 CC: Alessio Belle <alessio.belle@imgtec.com>, Brajesh Gupta
  <brajesh.gupta@imgtec.com>, Luigi Santivetti <luigi.santivetti@imgtec.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=863;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2128;
  i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=p0VHosfkrDj+wa/Gzgb8vhrQfmkSiN6FDckQh8QC900=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrD7vns5An0Pn3JNuk584w7/INepD114IQZqgqY
- sYY+RL0pRWJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaw+75wAKCRDQJndZfgLx
- cEpHD/9jI7ZqL6fF67meCeoeCAXCdNtmasNlFrex/CKAT/lQy8l1IJvO+EJqm+rJetsHMgXFL9U
- zl7/F7On7uD8XAk728uHO0wbT+9XoAiPV7iYB/vzViPFbvxLiYZkQj6ZT0Or/be+MJDAmHPnX33
- tOVgu1U71orwsTt4o/NwBN/TEG8G/c5BgXXw3DSQ5tzJTj6oiE4qi+erKmzhSaQq95YjG8Z7CoB
- 6wMLsZeg2PION/lnuYZMZ1EaBifmwfpMesRxumKT/07wKWrf5rxmvlETmu+miZsHO/3LkpuxYQv
- mg8MGdPMhkapgbmJ7eEjHfq+ilFvf8zIbQmGO2W2lrLEJun6VmLYU/bR3a6nIXt6zoLOMD7xK1M
- kxJFqtPSoyAFAzrkt09tQCvI17iAOQ9hDf2MFZi1+HGFFavxa5rJSDRvFBhVdo9u8IgnlAtMypC
- W1vDqhXW066jjDeGX2gGos/tUKygEIt5wl+Fwmlj/rsd+Z+ftIq0HV0KOeHuuEGQVUlmeaTNsql
- SUj+dz6o5cdgONun7iMsknmx4rQ0js0QwZ7a3IPUXg5TQmX4LinegotzqjthLZKjzweA/nnfmzK
- fecQohUFS6/dQg1Rmly90LBiVbEFYncV4WA9AlWVAuujVbXtSdLWuX7TkCsEbbzZOeWfQuR6BQF
- SAoVteAUpbQRUfw==
+ bh=XRHbdylWQLyzdy6Tj7oacQXAMOT2Hedy3pKTgCWg//s=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrD7voNuPUAnw4a4G1j3LvESFqNM9ni/S8HtB3h
+ KVXZc+bWOeJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaw+76AAKCRDQJndZfgLx
+ cPMdEACtyw5ymbwEEhdhWSiqrOmgkD4pzNhxlldoiw5jFw7BQNgFO+fy8B1yIGIc+WHgKQRTYFh
+ +6H3FQBlL7/T1Qv7d6lngE3lbSETMxifA6ag5Ro7Pbnzc1Q0ZGnxotqPQWmIX702778IBydR5W4
+ U/c1DOOdZys6LU/xAWP1WG5RVD1F6EPwhQSe+3k7EUIsZVdsqH96bPSXD0sSV43YeXnAApEW1We
+ 8YfFC69TVJlPzfvI9GhxpJKQPF1ngUhrqw0RcBADeXgyGELIwKdXtLcJ05qaSBZ/8kMleJIoCL2
+ hf1ipJG4EgXTh3pWEDvKA55I7vDIbEU5E947lYmx2f3AREJmvieJgEaG18O+ekU4ZA2MTpZ3ObB
+ qW71GieoiXUWQuAfny+9HvRLD7bc4MhHupWxfsaaqFGbG+HwAYZU+vtgn0ZlfpTctvRt1ww9Oj6
+ fnS48UhDpMHfRH4hw5pyWFhbSYMEMWCqN4JDn9aWLRyhpRxpNzRhd+mRzzCVnmvkdWWpOaomDFP
+ hjgMhAO9EjFXdWASsKDzMAJK4OZTU4eKl47DFnzjqRPJBusJFEJFU3NMe2ZQorwJBLsGHF9+MC+
+ +iNA4MA+4ppsql0hFUFsXpZagEzAkE8foDorKHST1ztQuhwLHGdOQlvpPJt1P99WHaeU/yNkeL+
+ z1ejhUtT0TRT7Ug==
 X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
  fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Proofpoint-ORIG-GUID: r1z1Vh92W1AD2Nvtnuf9F3_2HrOcPaY4
-X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbbeb cx=c_pps
+X-Proofpoint-ORIG-GUID: JMjhDaRjAiUagfob70-s96ZtTpuK-I13
+X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbbec cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=WO9614h-XRAr9F1rkGsA:9 a=QEXdDO2ut3YA:10
+ a=r_1tXGB3AAAA:8 a=mYvKyNLRXnVQnTT9hXkA:9 a=QEXdDO2ut3YA:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: r1z1Vh92W1AD2Nvtnuf9F3_2HrOcPaY4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXzPMQmmBYaKaT
- Bwgf9+br9nirbHsc6dXSl52/pAnsOiCIl/AFMaLTDlwXKw5MVIepbuaNBDkGStizx0hbqBPnuQe
- GHNSsEr/dtPrJhD6bPIaqCX9OOF0eDw14rDNQLAg0b8kgrXoyDOXLgggH5JzcFzt8qdWc3ywtyy
- sn5KDsqQGxERL2Fz0pj4NbsghZ1zRnSZfpDstZAMeFbJ9w2TAgz6F5KN+wg/8CXmotkYWz3kadb
- L/C4Xlz/FWEZUoFyHzgpTO3QcfnP9ATsJrPDJDZfNyKdLKR/ZWfRQGLgchTNcfs4Flgmwo+cTiP
- miGUWHkluaVYdLwBFW4O95gNqH3fN3IW9pWVhddWpN+R+XjwHDmHx22q3BnO9Ka3MhLR/ZXJFHQ
- xkpCJ8i8srI0lLSKOKN3GU1u3BVbU1Cq3YJf0X5rMYUUVGDGTNUjtdmkU9aTmEVPX8DEWBXep87
- E9Qhi055tIfeic5gOQQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXz1HE1B00S0v0
- IGlWmv4CRdKNjfc9zRVh3oYjjQ8QkzG3r7OCtgNEvLW4Eq6upUc/JGDzFMyNNGGiX0gWG6QFZJs
- +NB1FfhTDYW/U281/EGxcIDg3Okj/G8=
+X-Proofpoint-GUID: JMjhDaRjAiUagfob70-s96ZtTpuK-I13
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXwVDrt6rnTEgk
+ joO9D0JseMr9lb4vN/lWGIOSPurEco00zrzwWQCfMvBgN+wQdz0EOqOCVPAtegeIh2ILqddwygG
+ XKjZrdecDlPjFiy4f+tu+8EYK1zMjdTppBG4pSctWT4QjvwfshlKItCkr9LxCLIWyuCsZSkDHXS
+ RXdJN9UuevXX+Jl9kes+wZ3f6VeDvjtOA3oPwrqlBNEK7bSSVUb/TXFIdAnEPf4+TiMIQTUxFpo
+ V4Iq8gfji5V7WYzr2jzNtPySreTP5jdtYpSWsY8NZEqApsbh8s+KzfsASUPAt+cRr8FfLRADlhw
+ A/E5P6mYYhsSWmu/fLQo3vMNESkOkuLCBGGhKuewhhCBOAs78Me0ru6Guiinf1VEBB9otmbN5HP
+ Rbwcfuop4L+rN6gHDWbEEDCEokg1UdUX3QCoiEY9c+E6Y7685xA4tu17bK4XhOUPybG4tdx0o+G
+ N/W6Mp/rP3miNhyC2Ow==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX7+DPVenL6bD4
+ VqqOaossSufP7x52XcD9Pst5bcj5dXbMHHmuV210nX9qmAR6DvFbLyJ0aj67DQsgmPuRjRVWcsC
+ PxiOjp+uT+3Rx8TTsOOatPAaxbAU9eg=
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,28 +106,71 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series adds missing non-zero padding field validation for
-following IOCTLs:
-- FW and GPU info query
-- Context destroy
-- Map/Unmap
+Add a new subtest to validate map and unmap IOCTLs failure for a
+non-zero padding field.
 
 Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
-Brajesh Gupta (3):
-      tests/imagination: Add padding field validation for map/unmap IOCTLs
-      tests/imagination: Add padding field validation for destroy context IOCTL
-      tests/imagination: Validate padding fields in FW/GPU info IOCTLs
+ tests/imagination/pvr_vm_map.c | 47 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
- tests/imagination/pvr_dev_query.c   | 19 +++++++++++++++
- tests/imagination/pvr_submit_jobs.c | 12 ++++++++++
- tests/imagination/pvr_vm_map.c      | 47 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 78 insertions(+)
----
-base-commit: 91236650591c0a835f3c12e0bd0db402a72682e8
-change-id: 20261202-padding_test-535a3510d0bc
+diff --git a/tests/imagination/pvr_vm_map.c b/tests/imagination/pvr_vm_map.c
+index c74cc4f62..dc6d1d6f5 100644
+--- a/tests/imagination/pvr_vm_map.c
++++ b/tests/imagination/pvr_vm_map.c
+@@ -190,4 +190,51 @@ int igt_main()
+ 			remap_range(fd, addr, size, addr + size / 2, size / 4);
+ 		}
+ 	}
++
++	igt_describe("Padding field validation for map IOCTL");
++	igt_subtest("map-padding-non-zero-failure") {
++		size_t bo_size = LEAK_BO_SIZE;
++		const uint64_t addr = align_up(heap.base, SZ_2M) + SZ_1M;
++		const uint32_t handle = igt_pvr_ioctl_create_bo(fd, &bo_size);
++		const uint32_t vm_ctx = igt_pvr_ioctl_create_vm_context(fd, 0);
++
++		struct drm_pvr_ioctl_vm_map_args map_arg = {
++			.vm_context_handle = vm_ctx,
++			.flags = 0,
++			.device_addr = addr,
++			.handle = handle,
++			.offset = 0,
++			.size = bo_size,
++			._padding_14 = 1,
++		};
++
++		do_ioctl_err(fd, DRM_IOCTL_PVR_VM_MAP, &map_arg, EINVAL);
++
++		gem_close(fd, handle);
++		igt_pvr_ioctl_destroy_vm_context(fd, vm_ctx, 0);
++	}
++
++	igt_describe("Padding field validation for unmap IOCTL");
++	igt_subtest("unmap-padding-non-zero-failure") {
++		size_t bo_size = LEAK_BO_SIZE;
++		const uint64_t addr = align_up(heap.base, SZ_2M) + SZ_1M;
++		const uint32_t handle = igt_pvr_ioctl_create_bo(fd, &bo_size);
++		const uint32_t vm_ctx = igt_pvr_ioctl_create_vm_context(fd, 0);
++
++		struct drm_pvr_ioctl_vm_unmap_args unmap_arg = {
++			.vm_context_handle = vm_ctx,
++			._padding_4 = 1,
++			.device_addr = addr,
++			.size = bo_size,
++		};
++
++		igt_pvr_ioctl_vm_map(fd, vm_ctx, handle, addr, 0, bo_size);
++		do_ioctl_err(fd, DRM_IOCTL_PVR_VM_UNMAP, &unmap_arg, EINVAL);
++
++		/* Unmap the memory */
++		igt_pvr_ioctl_vm_unmap(fd, vm_ctx, addr, bo_size);
++
++		gem_close(fd, handle);
++		igt_pvr_ioctl_destroy_vm_context(fd, vm_ctx, 0);
++	}
+ }
 
-Best regards,
---  
-Brajesh Gupta <brajesh.gupta@imgtec.com>
+-- 
+2.43.0
 
