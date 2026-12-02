@@ -2,41 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E1F606A325
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED884606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fOk9xwFl
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ESu0UNCw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7047C10E5BC;
-	Wed,  2 Dec 2026 16:53:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7B1910E5BC;
+	Wed,  2 Dec 2026 16:54:27 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9562F10E5BC
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 16:51:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4947910E502
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 16:51:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796230312;
- bh=YcPzJXkJUWXtKy/68Bc2VaG5USY9XVybfKlRdGPT6vE=;
+ s=mail; t=1796230315;
+ bh=2rGLwbdqVDVwadDaLrf/jgeNvuQ6BUAVdAvOWMY/RE0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=fOk9xwFlV2Yac6yvb12xolUfCcNfA3eh30tcoidb7Y/sqhWmsuh+PB3/A3s1soAAK
- 837IJEWnE76aw2nmgNH3Ro3QKtmzF7Q7lR1xuXJJHjwYPGpiEsQ7kgInhtrGl6mjYi
- +pB+UaIoMWmokQOkuYfBGUg4WeyVZb2CVMOgh2xP/ux9iKPI5/XyPT+X+URI93Jcri
- wcXulEdfiVfZgtc9LxhTtBarW/SESWbITIM7k8NP69aH/r1IyxhDMQRCdIMTw8HN/R
- iIcLWbgFv7rcWKGjk4a/2EfdNxMdEA7D6Zws9uUstseitzyK66WZLwCom8X3UnV/L3
- DpOZctqxlONow==
+ b=ESu0UNCwkqCZxHq2ephhXmSI711MTOlNFAUbxPJca09QfqDSUz+dUoYFQbJBUqOUC
+ hMpYQQ8Tw71pTV8quKCJLptCblHzZjVOoirLZoQLif9jt8010K65BGMCr/15m3PUq0
+ R66o47/OQ+FcIDWmh45h631WTXjhOYS6uKxx+9WDVQH+sRuJlQzAGe57lasIKcXknT
+ Q1ZjO2FzfxoYAXC/Ub+zBbKNVFBHt/khteQkd96MBKB6+/vtYv8ps64ClHX0MT8LNZ
+ 0Y9spJhZorQ4CNm3vhmSs8lLcA57tM70BEmxsG5dZ6VkolE9xlGNPaj8PCBDhC6M5w
+ AfE6MR13+2vhw==
 Received: from vileplume (unknown [100.64.0.123])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: simonz)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 3AC6717E0397;
- Wed, 02 Dec 2026 17:51:49 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id ACBB517E03D4;
+ Wed, 02 Dec 2026 17:51:52 +0100 (CET)
 From: simon.zeni@collabora.com
 To: igt-dev@lists.freedesktop.org
 Cc: kamil.konieczny@linux.intel.com, karthik.b.s@intel.com,
  swati2.sharma@intel.com, adrinael@adrinael.net,
  juhapekka.heikkila@gmail.com, Simon Zeni <simon.zeni@collabora.com>
-Subject: [PATCH i-g-t 2/3] lib/igt_fb: add support for DRM_FORMAT_Y8
-Date: Wed,  2 Dec 2026 11:51:06 -0500
-Message-ID: <20261202165111.33166-3-simon.zeni@collabora.com>
+Subject: [PATCH i-g-t 3/3] tests/kms_plane: compare DRM_FORMAT_Y8 plane with
+ greyscale reference CRC
+Date: Wed,  2 Dec 2026 11:51:07 -0500
+Message-ID: <20261202165111.33166-4-simon.zeni@collabora.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202165111.33166-1-simon.zeni@collabora.com>
 References: <20261202165111.33166-1-simon.zeni@collabora.com>
@@ -63,212 +64,121 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Simon Zeni <simon.zeni@collabora.com>
 
-This adds support for the greyscale format DRM_FORMAT_Y8 along with dedicated functions to convert
-pixels in this format to RGB24 and vice-versa. The function `convert_y_to_rgb24` assumes a neutral
-chroma value of 128 for both the U and V components.
+The format DRM_FORMAT_Y8 is a specific YUV format that can't properly represent colours, so
+comparing the tested plane against the existing reference CRC would yield a mismatch warning.
+
+This introduced a new capture format CRC consisting of a solid grey colour aimed specifically at
+greyscale colours which can't represent the full colour spectrum.
 
 Signed-off-by: Simon Zeni <simon.zeni@collabora.com>
 ---
- lib/igt_color_encoding.c |   1 +
- lib/igt_fb.c             | 117 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 118 insertions(+)
+ tests/kms_plane.c | 58 +++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 56 insertions(+), 2 deletions(-)
 
-diff --git a/lib/igt_color_encoding.c b/lib/igt_color_encoding.c
-index 1d01c7eb0..479e5478c 100644
---- a/lib/igt_color_encoding.c
-+++ b/lib/igt_color_encoding.c
-@@ -151,6 +151,7 @@ static const struct color_encoding_format {
- 	{ DRM_FORMAT_YVU420, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
- 	{ DRM_FORMAT_YVU422, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
- 	{ DRM_FORMAT_YVU444, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
-+	{ DRM_FORMAT_Y8, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f},
- 	{ DRM_FORMAT_YUYV, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
- 	{ DRM_FORMAT_YVYU, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
- 	{ DRM_FORMAT_UYVY, 255.f, 16.f, 235.f, 16.f, 128.f, 240.f },
-diff --git a/lib/igt_fb.c b/lib/igt_fb.c
-index e993d7d71..5242d4961 100644
---- a/lib/igt_fb.c
-+++ b/lib/igt_fb.c
-@@ -347,6 +347,11 @@ static const struct format_desc_struct {
- 	  .num_planes = 1, .plane_bpp = { 64, },
- 	  .hsub = 1, .vsub = 1,
- 	},
-+	{ .name = "Y8", .depth = 8, .drm_id = DRM_FORMAT_Y8,
-+	  .cairo_id = CAIRO_FORMAT_RGB24, .convert = true,
-+	  .num_planes = 1, .plane_bpp = { 8, },
-+	  .hsub = 1, .vsub = 1,
-+	},
- 	{ .name = "XV30", .depth = -1, .drm_id = DRM_FORMAT_XVYU2101010,
- 	  .cairo_id = CAIRO_FORMAT_RGB96F, .convert = true,
- 	  .num_planes = 1, .plane_bpp = { 32, },
-@@ -1215,6 +1220,11 @@ static void clear_yuv_buffer(struct igt_fb *fb)
- 		       0x80,
- 		       plane_size[2]);
- 		break;
-+	case DRM_FORMAT_Y8:
-+		memset(ptr + fb->offsets[0],
-+		       full_range ? 0x00 : 0x10,
-+		       plane_size[0]);
-+		break;
- 	}
- 
- 	igt_fb_unmap_buffer(fb, ptr);
-@@ -3772,6 +3782,10 @@ static void get_yuv_parameters(struct igt_fb *fb, struct yuv_parameters *params)
- 	igt_assert(igt_format_is_yuv(fb->drm_format));
- 
- 	switch (fb->drm_format) {
-+	case DRM_FORMAT_Y8:
-+		params->ay_inc = 1;
-+		break;
-+
- 	case DRM_FORMAT_NV12:
- 	case DRM_FORMAT_NV16:
- 	case DRM_FORMAT_NV21:
-@@ -3819,6 +3833,10 @@ static void get_yuv_parameters(struct igt_fb *fb, struct yuv_parameters *params)
- 	}
- 
- 	switch (fb->drm_format) {
-+	case DRM_FORMAT_Y8:
-+		params->ay_stride = fb->strides[0];
-+		break;
-+
- 	case DRM_FORMAT_NV12:
- 	case DRM_FORMAT_NV16:
- 	case DRM_FORMAT_NV21:
-@@ -3858,6 +3876,10 @@ static void get_yuv_parameters(struct igt_fb *fb, struct yuv_parameters *params)
- 	}
- 
- 	switch (fb->drm_format) {
-+	case DRM_FORMAT_Y8:
-+		params->y_offset = fb->offsets[0];
-+		break;
-+
- 	case DRM_FORMAT_NV12:
- 	case DRM_FORMAT_NV16:
- 		params->y_offset = fb->offsets[0];
-@@ -4099,6 +4121,94 @@ static void convert_rgb24_to_yuv(struct fb_convert *cvt)
- 	}
+diff --git a/tests/kms_plane.c b/tests/kms_plane.c
+index 388b869ea..0c6b98321 100644
+--- a/tests/kms_plane.c
++++ b/tests/kms_plane.c
+@@ -789,6 +789,36 @@ static void capture_format_crcs_single(data_t *data, igt_crtc_t *crtc,
+ 	igt_pipe_crc_get_current(data->drm_fd, data->pipe_crc, &crc[0]);
  }
  
-+static void convert_y_to_rgb24(struct fb_convert *cvt)
++static void capture_format_crcs_greyscale(data_t *data, igt_crtc_t *crtc,
++					  igt_plane_t *plane,
++					  uint32_t format, uint64_t modifier,
++					  int width, int height,
++					  enum igt_color_encoding encoding,
++					  enum igt_color_range range,
++					  igt_crc_t crc[], struct igt_fb *fb)
 +{
-+	int i, j;
-+	uint8_t bpp = 4;
-+	uint8_t *y;
-+	uint8_t *rgb24 = cvt->dst.ptr;
-+	unsigned int rgb24_stride = cvt->dst.fb->strides[0];
-+	struct igt_mat4 m = igt_ycbcr_to_rgb_matrix(cvt->src.fb->drm_format,
-+						    cvt->dst.fb->drm_format,
-+						    cvt->src.fb->color_encoding,
-+						    cvt->src.fb->color_range);
-+	uint8_t *buf;
-+	struct yuv_parameters params = { };
++	struct igt_fb old_fb = *fb;
++	const color_t grey = { 0.5f, 0.5f, 0.5f };
 +
-+	igt_assert(cvt->dst.fb->drm_format == DRM_FORMAT_XRGB8888 &&
-+		   cvt->src.fb->drm_format == DRM_FORMAT_Y8);
++	prepare_format_color(data, plane, format, modifier,
++			     width, height, encoding, range, &grey, fb, false);
 +
-+	buf = convert_src_get(cvt);
-+	get_yuv_parameters(cvt->src.fb, &params);
-+	y = buf + params.y_offset;
++	igt_display_commit2(&data->display, data->display.is_atomic ?
++			    COMMIT_ATOMIC : COMMIT_UNIVERSAL);
 +
-+	for (i = 0; i < cvt->dst.fb->height; i++) {
-+		const uint8_t *y_tmp = y;
-+		uint8_t *rgb_tmp = rgb24;
++	igt_remove_fb(data->drm_fd, &old_fb);
 +
-+		for (j = 0; j < cvt->dst.fb->width; j++) {
-+			struct igt_vec4 rgb, yuv;
++	/*
++	 * On MediaTek hardware, CRC generation needs time to stabilize after
++	 * a pixel format change. Wait for at least one vblank to ensure the
++	 * CRC hardware has updated for the new format.
++	 */
++	if (is_mtk_device(data->drm_fd))
++		igt_wait_for_vblank(crtc);
 +
-+			yuv.d[0] = *y_tmp;
-+			yuv.d[1] = 128.f;
-+			yuv.d[2] = 128.f;
-+			yuv.d[3] = 1.0f;
-+
-+			rgb = igt_matrix_transform(&m, &yuv);
-+			write_rgb(rgb_tmp, &rgb);
-+
-+			rgb_tmp += bpp;
-+			y_tmp += params.ay_inc;
-+		}
-+
-+		rgb24 += rgb24_stride;
-+		y += params.ay_stride;
-+	}
-+
-+	convert_src_put(cvt, buf);
++	igt_pipe_crc_get_current(data->drm_fd, data->pipe_crc, &crc[0]);
 +}
 +
-+static void convert_rgb24_to_y(struct fb_convert *cvt)
-+{
-+	int i, j;
-+	uint8_t *y;
-+	const uint8_t *rgb24 = cvt->src.ptr;
-+	uint8_t bpp = 4;
-+	unsigned rgb24_stride = cvt->src.fb->strides[0];
-+	struct igt_mat4 m = igt_rgb_to_ycbcr_matrix(cvt->src.fb->drm_format,
-+						    cvt->dst.fb->drm_format,
-+						    cvt->dst.fb->color_encoding,
-+						    cvt->dst.fb->color_range);
-+	struct yuv_parameters params = { };
+ static void capture_format_crcs_multiple(data_t *data, igt_crtc_t *crtc,
+ 					 igt_plane_t *plane,
+ 					 uint32_t format, uint64_t modifier,
+@@ -939,6 +969,13 @@ static bool test_format_plane_colors(data_t *data, igt_crtc_t *crtc,
+ 					     width, height, encoding, range, crc,
+ 					     fb);
+ 		total_crcs = data->num_colors;
++	} else if (format == DRM_FORMAT_Y8) {
++		capture_format_crcs_greyscale(data,
++					   crtc,
++					   plane, format,
++					   modifier,
++					   width, height, encoding, range, crc,
++					   fb);
+ 	} else {
+ 		capture_format_crcs_single(data,
+ 					   crtc,
+@@ -1049,6 +1086,7 @@ static bool test_format_plane_yuv(data_t *data, igt_crtc_t *crtc,
+ 
+ enum crc_set {
+ 	SINGLE_CRC_SET,
++	GREYSCALE_CRC_SET,
+ 	MULTIPLE_CRC_SET,
+ 	MAX_CRC_SET,
+ };
+@@ -1133,6 +1171,7 @@ static void test_format_plane(data_t *data, igt_crtc_t *crtc,
+ 	struct igt_vec tested_formats;
+ 	struct format_mod ref = {};
+ 	struct format_mod f = {};
++	enum crc_set set;
+ 	igt_crc_t* crcset;
+ 	bool result = true;
+ 
+@@ -1178,6 +1217,14 @@ static void test_format_plane(data_t *data, igt_crtc_t *crtc,
+ 				   IGT_COLOR_YCBCR_LIMITED_RANGE,
+ 				   ref_crc[SINGLE_CRC_SET], &fb);
+ 
++	capture_format_crcs_greyscale(data,
++				   crtc,
++				   plane, ref.format,
++				   ref.modifier,
++				   width, height, IGT_COLOR_YCBCR_BT709,
++				   IGT_COLOR_YCBCR_LIMITED_RANGE,
++				   ref_crc[GREYSCALE_CRC_SET], &fb);
 +
-+	igt_assert(cvt->src.fb->drm_format == DRM_FORMAT_XRGB8888 &&
-+		   cvt->dst.fb->drm_format == DRM_FORMAT_Y8);
-+
-+	get_yuv_parameters(cvt->dst.fb, &params);
-+	y = cvt->dst.ptr + params.y_offset;
-+
-+	for (i = 0; i < cvt->dst.fb->height; i++) {
-+		const uint8_t *rgb_tmp = rgb24;
-+		uint8_t *y_tmp = y;
-+
-+		for (j = 0; j < cvt->dst.fb->width; j++) {
-+			struct igt_vec4 rgb;
-+			struct igt_vec4 yuv;
-+
-+			read_rgb(&rgb, rgb_tmp);
-+			yuv = igt_matrix_transform(&m, &rgb);
-+
-+			rgb_tmp += bpp;
-+
-+			*y_tmp = clamp8(yuv.d[0]);
-+			y_tmp += params.ay_inc;
+ 	capture_format_crcs_multiple(data,
+ 				     crtc,
+ 				     plane, ref.format,
+@@ -1219,8 +1266,15 @@ static void test_format_plane(data_t *data, igt_crtc_t *crtc,
+ 				continue;
+ 		}
+ 
+-		crcset = ref_crc[use_multiple_colors(data, f.format) ?
+-				 MULTIPLE_CRC_SET : SINGLE_CRC_SET];
++		if (use_multiple_colors(data, f.format)) {
++			set = MULTIPLE_CRC_SET;
++		} else if (f.format == DRM_FORMAT_Y8) {
++			set = GREYSCALE_CRC_SET;
++		} else {
++			set = SINGLE_CRC_SET;
 +		}
 +
-+		rgb24 += rgb24_stride;
-+		y += params.ay_stride;
-+	}
-+}
-+
- static void read_rgbf(struct igt_vec4 *rgb, const float *rgb24)
- {
- 	rgb->d[0] = rgb24[0];
-@@ -4637,6 +4747,9 @@ static void fb_convert(struct fb_convert *cvt)
- 		case DRM_FORMAT_YVYU:
- 			convert_yuv_to_rgb24(cvt);
- 			return;
-+		case DRM_FORMAT_Y8:
-+			convert_y_to_rgb24(cvt);
-+			return;
- 		}
- 	} else if (cvt->src.fb->drm_format == DRM_FORMAT_XRGB8888) {
- 		switch (cvt->dst.fb->drm_format) {
-@@ -4661,6 +4774,9 @@ static void fb_convert(struct fb_convert *cvt)
- 		case DRM_FORMAT_YVYU:
- 			convert_rgb24_to_yuv(cvt);
- 			return;
-+		case DRM_FORMAT_Y8:
-+			convert_rgb24_to_y(cvt);
-+			return;
- 		}
- 	} else if (cvt->dst.fb->drm_format == IGT_FORMAT_FLOAT) {
- 		switch (cvt->src.fb->drm_format) {
-@@ -5259,6 +5375,7 @@ bool igt_format_is_yuv(uint32_t drm_format)
- 	case DRM_FORMAT_UYVY:
- 	case DRM_FORMAT_VYUY:
- 	case DRM_FORMAT_XYUV8888:
-+	case DRM_FORMAT_Y8:
- 		return true;
- 	default:
- 		return false;
++		crcset = ref_crc[set];
+ 
+ 		if (igt_format_is_yuv(f.format))
+ 			result &= test_format_plane_yuv(data,
 -- 
 2.53.0
 
