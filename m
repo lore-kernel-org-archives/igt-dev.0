@@ -2,28 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B4E606A32D
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67340606A322
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:24:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m70u2vfN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0E1B10E3F0;
-	Wed,  2 Dec 2026 13:22:09 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 87BDA10E41D;
- Wed,  2 Dec 2026 13:21:07 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============1479926405573995284=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 196D31121A9;
+	Wed,  2 Dec 2026 13:24:43 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5661A10E41D
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 13:23:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796217820; x=1827753820;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=/shKEARFxmsQrI/qP1Tb7NLqB2j0oGL4a/GOtRySmu4=;
+ b=m70u2vfN4G7mHgNeTtfC6e+GEipOo/L09ILfD9mDrjgfh8xRTyGns4Jz
+ uTQ01uH38cVsm5k/ytqQiy8tirRwTudtzNuBju6uEanMy3PGa9IJ9+N7s
+ O/ipodJBXHEvAhN6TDPbqUtCOQ/sKH6gn9tO+FO23dd5Zb4abiO11ONa8
+ v10sxyehhoQLkgXWGmhSWD1Ebmg0EzBWs4iA1eEvuBP2c7qywCriKO2+X
+ r4T4IhyRgheyj6fa8uVYFXHdjDnoowMGVW351kBzRFeEzUIxqCZwXsrbB
+ 6hzhCUIDqajTnYmXdXHcDxW6NkRtB3ohej0/HBVtWrWboiVRtoBNnNeKi g==;
+X-CSE-ConnectionGUID: IyGKDOvjRkKsZThEiwgS6A==
+X-CSE-MsgGUID: kjQd6CMQS4ueDUNu2zWz8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5054313"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5054313"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 05:23:40 -0800
+X-CSE-ConnectionGUID: 1vLYd5wzS1GJ3SirNs9Nqg==
+X-CSE-MsgGUID: ds1adafWSJuxBz/RIXUT8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13503558"
+Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 05:23:39 -0800
+Date: Wed, 2 Dec 2026 14:23:17 +0100
+From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+To: Lin Tzu Yang <rongh7426@gmail.com>
+Cc: igt-dev@lists.freedesktop.org, Swati Sharma <swati2.sharma@intel.com>, 
+ Karthik B S <karthik.b.s@intel.com>
+Subject: Re: [PATCH i-g-t v2 2/2] tests/kms_bw: Skip when pipe CRCs aren't
+ supported
+Message-ID: <yjjwrhwl6pw4xqqkfshszcqxyn55xi7vrs3xzxvyamrwuuonvg@dae2ljfgobm2>
+Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
+ Lin Tzu Yang <rongh7426@gmail.com>, igt-dev@lists.freedesktop.org, 
+ Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>
+References: <20261202101647.945186-1-rongh7426@gmail.com>
+ <20261202101647.945186-2-rongh7426@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/gem=5Fuserptr?=
- =?utf-8?q?=5Fblits=3A_Prevent_skips_and_failures_in_the_test?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Krzysztof Karas" <krzysztof.karas@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 13:21:07 -0000
-Message-ID: <179621766754.26015.14014939664765990601@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261202100746.785372-1-krzysztof.karas@intel.com>
-In-Reply-To: <20261202100746.785372-1-krzysztof.karas@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261202101647.945186-2-rongh7426@gmail.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,133 +67,67 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1479926405573995284==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Lin,
+On 2026-12-02 at 18:16:47 +0800, Lin Tzu Yang wrote:
+> Every subtest collects pipe CRCs, but the test never checks that the
+> driver supports them. On a driver without CRC support each subtest that
+> gets past the mode checks fails in pipe_crc_new() instead of skipping.
+> On a Raspberry Pi 5 (vc4) that is 32 failures:
+> 
+>   (kms_bw) igt_pipe_crc-CRITICAL: Failed assertion: pipe_crc->ctl_fd != -1
+>   (kms_bw) igt_pipe_crc-CRITICAL: Last errno: 2, No such file or directory
+>   Subtest linear-tiling-1-displays-target-1920x1080p: FAIL
+> 
+> Add igt_require_pipe_crc() to the fixture, as other CRC-based tests do.
+> 
+> Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39): 32 fail and
+> 96 skip before, all 128 subtests skip after with "crtc-0/crc/control"
+> missing.
+> 
+> Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 
-== Series Details ==
+Applied both, thanks!
 
-Series: tests/intel/gem_userptr_blits: Prevent skips and failures in the test
-URL   : https://patchwork.freedesktop.org/series/180273/
-State : success
-
-== Summary ==
-
-CI Bug Log - changes from XEIGT_9221_BAT -> XEIGTPW_16252_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (14 -> 12)
-------------------------------
-
-  Missing    (2): bat-bmg-vm bat-ptl-vm 
-
-Known issues
-------------
-
-  Here are the changes found in XEIGTPW_16252_BAT that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
-   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGT_9221/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
-
-  
-  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+btw no need for test as it was already tested by series
+https://patchwork.freedesktop.org/series/179773/
 
 
-Build changes
--------------
+Regards,
+Kamil
 
-  * IGT: IGT_9221 -> IGTPW_16252
-  * Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -> xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
-
-  IGTPW_16252: 16252
-  IGT_9221: 9221
-  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116
-  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html
-
---===============1479926405573995284==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/intel/gem_userptr_blits: Prevent skips and failures in the test</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180273/">https://patchwork.freedesktop.org/series/180273/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from XEIGT_9221_BAT -&gt; XEIGTPW_16252_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (14 -&gt; 12)</h2>
-<p>Missing    (2): bat-bmg-vm bat-ptl-vm </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in XEIGTPW_16252_BAT that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@core_hotunplug@unbind-rebind:<ul>
-<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGT_9221/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9221 -&gt; IGTPW_16252</li>
-<li>Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -&gt; xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af</li>
-</ul>
-<p>IGTPW_16252: 16252<br />
-  IGT_9221: 9221<br />
-  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116<br />
-  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af</p>
-
-</body>
-</html>
-
---===============1479926405573995284==--
+> ---
+> v2:
+> - Move the note about AI use below the --- line, and use my full name
+>   in the author and Signed-off-by (Kamil).
+> - Add Kamil's Reviewed-by.
+> 
+> This change was written with the help of an AI coding assistant
+> (Claude); the test runs were done on real hardware.
+> 
+>  tests/kms_bw.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/tests/kms_bw.c b/tests/kms_bw.c
+> index 10bb520..a56b4ee 100644
+> --- a/tests/kms_bw.c
+> +++ b/tests/kms_bw.c
+> @@ -336,6 +336,7 @@ int igt_main()
+>  		igt_display_require(&data.display, data.fd);
+>  		igt_require(data.display.is_atomic);
+>  		igt_display_require_output(&data.display);
+> +		igt_require_pipe_crc(data.fd);
+>  
+>  	}
+>  
+> -- 
+> 2.51.1.windows.1
+> 
