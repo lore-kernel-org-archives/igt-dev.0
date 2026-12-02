@@ -2,71 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACF2606A334
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 10:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE8D606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 10:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AgdzScQO
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+VmzoMi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E82E1120A0;
-	Wed,  2 Dec 2026 10:17:56 +0000 (UTC)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B4B6510E435
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 10:16:51 +0000 (UTC)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f0634667aaso51785685ad.0
- for <igt-dev@lists.freedesktop.org>; Wed, 02 Dec 2026 02:16:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 93CCA1120A0;
+	Wed,  2 Dec 2026 10:18:53 +0000 (UTC)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com
+ [209.85.214.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 26DAE112092
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 10:16:53 +0000 (UTC)
+Received: by mail-pl1-f180.google.com with SMTP id
+ d9443c01a7336-2f07a960666so99833725ad.1
+ for <igt-dev@lists.freedesktop.org>; Wed, 02 Dec 2026 02:16:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796206611; x=1796811411; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=U9npN8yOYsqmR+GLQTF3jKjC2KKc/Lf9kLxvSjieqec=;
- b=AgdzScQOgKUh0abiXAPsGx6uu9AnmOBrrcRmjM+wiNdW9EQUQmGQPHdAxJPDuGbY81
- B+S047st4xIVCx2nA2dCkpaIjT1DJ6LniCH9PeZmzqQbMIRU9VQRsczIv497s1BZCe6r
- 94iKUoZGzog9AZ0kcz3/E07qfNCcE2uwpjigryfZ8xzJS6++7eZw6vzeGLY9+qOc1M+c
- vAVkCG9fCyrf1iNQWKjunXN6UfPpumFAVvQCw7dhr3PCyPbDgqZkAZ378Pf0eMs10s7+
- KIEe3hSSlqwFOpEdHzszB3Bsk3hT5MGYALokXLHAvsIdrpkGFZpyTFBVrXZOr8nJBQ6r
- 2AOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796206611; x=1796811411;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796206613; x=1796811413; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=U9npN8yOYsqmR+GLQTF3jKjC2KKc/Lf9kLxvSjieqec=;
- b=Oa9lzyBZkBbvhEqysBW9L2ghl2JTbqp4RnSiuu7ByvM06XxO4uQKj/j30LN6IlTz3q
- je2EwLOCkIzbqDf0ioZ4fpJYwifRYFJYdAq5ps26rl7GvU9UQq3CpJTR7+4psWosnpsD
- cZ5PPg0+IRIT08spWQTqwaGkUXG5kgzjqoRi/0XJjYsoOo0JnIWCp/fZY98qA2Ubxc3h
- fO18bP+XBEwli3Bow27athGEVbP/Htov2OI2X9EXpGokoMPzOqAdaHQuW0J8QoxAOYZ+
- spxsiLuR9czY4awX5VPB44H4d+cdRsObWdGyxsTpEUFU2np7oT9ZaLkYg6EmBzOY+BWR
- Tj7w==
-X-Gm-Message-State: APuU4Z8VuJuIIHkg6+I07pxjvzvkF0K0zrPhNb0wuDLMfXA2FqgA7i+6
- /NIH7I3JgLQwkMFS2VfQ9cYdmR8OKqiaBSpTRBfC25+ZgFnv/AAlnkhF5RZd6Fqu
-X-Gm-Gg: AZFdTZfHZt48zldge4HY8bn1IUnoBpcqrovIRfMpYVB1mx17vOTrD75IuesKoQN9enT
- 7ibBGmutyfG876YVz07M1IATnvHuRJgRxVpVwnReBMqEMOZmF8CaIL9SyHvkNmtSM+MToutgitq
- CN5fIwYDM13fPnISD1o4yC+nstGI4VCptCcfsmMPzy1iukobTCNmYRXDFFRYo02UTjQ6gIhYQgs
- WKygY/3O6WgeiN6Slg8w4Wrmh4rcNpm4xYG1PQTf3fNqLfsUB94U1LFHd2qKkiyKzjRhQuvXJhZ
- HW2ABXqycFqokGmugd9MUT0CTTMiKamQlaKl9S6aV/RvgvL/ifS8T4jVGTksAvaEaOOt/jc6Cdq
- kalSHuyjv0zUvQmlgjcp+q2c5dXbblVD/KJZI5RwYtnk6Oj51wuF+Nc5JC4FEfGgYz/3rUGBXXj
- 9PI/iUaEkl1EVx3Cn7uVSzmydc2yL2YcA82ibtH4fJm6IvN+GNYRUfS7JKpHv8JpiNyyDRw3gkv
- GF5eJxeyvlGkszwh9TX/UesXmFe1CcWT3ALsjxQy4G0ixIhOLByC2JlAwvNHJ9MwfY1vPyk7WH4
- wAXQVpt/GZNlTgpy4/PZeQ7k7lzJNuA9zPL7eXn+a5v7/BE2oe1bQf/ZR9wy+HtGN9M+si4X524
- BtClInBI=
-X-Received: by 2002:a17:902:cf09:b0:2f0:d976:655a with SMTP id
- d9443c01a7336-2f0d9767e3amr185632795ad.9.1796206610859; 
- Wed, 02 Dec 2026 02:16:50 -0800 (PST)
+ bh=5YVkm5A1RE6s3DZP2Ijc/SuHhLfOiFXT1MaCAcEtBrM=;
+ b=h+VmzoMiDvDH/SAT+YT3zhtxa71J/kahPfT+caYcSvQ71Vv0feLipAPhqz8kbiNAZR
+ Adw6eKUfiwciL47Lwq4XVibqn2/m1Ug2LORk1r3Mfvu0OObJElvz+M9dXGpcELr0yRH7
+ ZpsWqz88v0iKmL35HUtM0hhBi7w7pggiG270/Ock+gmEpryqS/xNxrg590ZhZLevYOka
+ nul2AVhxNypABwx5vjZoCNjHD5NWs4gRecEn4+OLh0JLlUx45ADB2F9ji0xKmjz7N7Tx
+ c9cr9czWhmH48JRNmnL5U2tp7ok2wFFpua+G4vao1XX8C/pY+HQGaGreazo7VKV4Zng2
+ 43+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796206613; x=1796811413;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=5YVkm5A1RE6s3DZP2Ijc/SuHhLfOiFXT1MaCAcEtBrM=;
+ b=fxGg+ikjk/SYSSIMeyi1N3FCNCC0HwW2NjMY381RU8ASaH+h75Sax96jWBurmQt5Mj
+ htkmkjipHJghPu5oYuZ2m5wVM2BOnIJN07ExE4geMuJbCD9b6GwD9pekGw/jjbbDbn7u
+ 5tT5hKPu3TwfM2LvAbWCO1+eZD4aI645CLuNpNBLlC8/g9sKycGpyOYC4WQdtXPE0U+N
+ Dpg+FDNnKxOMCH6T9a4h8vbEG8kXvsTmFR4yudQ+KtK4jMHhO/YGZpY1KECKsoXIbTYl
+ ZE9GyW5lYg2c5br/MtFDHWcR51S5fbtQHL6lQ/Pl/VULc/LCH9HmoL1OrMPYbdMQhmx6
+ 0ghw==
+X-Gm-Message-State: APuU4Z/5GJ8wXXVpAMYCcH8bTMoX38cnleng9J8iCzQm0/5JWtXb67Qd
+ TLdLzH9e5UOYMTuesCaBl9OytD1RPm9JE6BWeutUBT/x5GrPrNNySoFCEi9mWr0G
+X-Gm-Gg: AZFdTZc39EMlk+JnzXL2IaaprCmW6XBQQ1WNJigd7L3dy/k2X/enEcJdk+T4EFg/01K
+ JiDXrpUZj/4204jGXxIuWVbIsqrOb4S1P4HkKS+eo2l1jT9uzVgFUTP/WCatEiBa59163CFRwja
+ YhD2+LS+bXMexSVOnDU0WhX3gub9RZzdsefXfBICS04yF00Wch6/9fbI1IVgQTVoD+EwN8AA7yH
+ Y43WQd+R4HRQaQ6/Cm8DRMo5IHg68iJbb3gMLO6FpuEuuYz8o38H7I/AZx38KXG4eQTTqA5sQ+S
+ HpDwIeYgoxb9x4b+MAJFiaF8eGBgSx9k6hbXUEyashD1ZriUEPfwEkljv3r1DjaGtzYHVZLQkR6
+ Bui5anm3qfGJRfCdPtHHNMsoUVGQEOCZH6niraOo3OLFipjyg6UL+GrLqsvHiTI7+jItwwMftyW
+ d0nAPqoHUCLCPmbuxSRLA8kvkhECkXDSPTdYfbT5pbWyBhGpZ+oCYgOzcIWU+omsNl3zLhkS9Lg
+ XZX+Vn4QOMd1oPbYVOJXkCl62kHAjlt1Dm0rxhGWx6T7mwZ6a5v1pCvg+CXDJ6Ftsl8N4eB743E
+ 3hXe5o7jpAEbfAXzUbtX9Yij5ajbB9pQEqNaZ6JduFbd4WsJXB6GmUxi3EDrMIcLmdhyc7ES9H7
+ 85/5GF2A=
+X-Received: by 2002:a17:902:ef45:b0:2cc:6018:f030 with SMTP id
+ d9443c01a7336-2f03f0fc429mr426353945ad.14.1796206612349; 
+ Wed, 02 Dec 2026 02:16:52 -0800 (PST)
 Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net.
  [36.226.254.86]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f120016sm199988505ad.58.2026.12.02.02.16.49
+ d9443c01a7336-2f03f120016sm199988505ad.58.2026.12.02.02.16.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:16:50 -0800 (PST)
+ Wed, 02 Dec 2026 02:16:51 -0800 (PST)
 From: Lin Tzu Yang <rongh7426@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>
-Subject: [PATCH i-g-t v2 1/2] tests/kms_bw: Check is_atomic, not its address
-Date: Wed,  2 Dec 2026 18:16:46 +0800
-Message-ID: <20261202101647.945186-1-rongh7426@gmail.com>
+Subject: [PATCH i-g-t v2 2/2] tests/kms_bw: Skip when pipe CRCs aren't
+ supported
+Date: Wed,  2 Dec 2026 18:16:47 +0800
+Message-ID: <20261202101647.945186-2-rongh7426@gmail.com>
 X-Mailer: git-send-email 2.51.1.windows.1
+In-Reply-To: <20261202101647.945186-1-rongh7426@gmail.com>
+References: <20261202101647.945186-1-rongh7426@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -89,9 +93,20 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The fixture has igt_require(&data.display.is_atomic), which is always
-true, so the test also runs on drivers without atomic modesetting
-support. Test the value instead.
+Every subtest collects pipe CRCs, but the test never checks that the
+driver supports them. On a driver without CRC support each subtest that
+gets past the mode checks fails in pipe_crc_new() instead of skipping.
+On a Raspberry Pi 5 (vc4) that is 32 failures:
+
+  (kms_bw) igt_pipe_crc-CRITICAL: Failed assertion: pipe_crc->ctl_fd != -1
+  (kms_bw) igt_pipe_crc-CRITICAL: Last errno: 2, No such file or directory
+  Subtest linear-tiling-1-displays-target-1920x1080p: FAIL
+
+Add igt_require_pipe_crc() to the fixture, as other CRC-based tests do.
+
+Tested on a Raspberry Pi 5 (Raspberry Pi OS kernel 6.18.39): 32 fail and
+96 skip before, all 128 subtests skip after with "crtc-0/crc/control"
+missing.
 
 Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
@@ -102,24 +117,23 @@ v2:
 - Add Kamil's Reviewed-by.
 
 This change was written with the help of an AI coding assistant
-(Claude).
+(Claude); the test runs were done on real hardware.
 
- tests/kms_bw.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests/kms_bw.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/tests/kms_bw.c b/tests/kms_bw.c
-index ea7cf7b..10bb520 100644
+index 10bb520..a56b4ee 100644
 --- a/tests/kms_bw.c
 +++ b/tests/kms_bw.c
-@@ -334,7 +334,7 @@ int igt_main()
- 		kmstest_set_vt_graphics_mode();
- 
+@@ -336,6 +336,7 @@ int igt_main()
  		igt_display_require(&data.display, data.fd);
--		igt_require(&data.display.is_atomic);
-+		igt_require(data.display.is_atomic);
+ 		igt_require(data.display.is_atomic);
  		igt_display_require_output(&data.display);
++		igt_require_pipe_crc(data.fd);
  
  	}
+ 
 -- 
 2.51.1.windows.1
 
