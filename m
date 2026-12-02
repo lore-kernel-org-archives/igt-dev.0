@@ -2,28 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F678606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 05:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D986606A323
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 06:35:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=u7fgJOJR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B7E5610E1D9;
-	Wed,  2 Dec 2026 05:22:08 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCF3710E1E7;
- Wed,  2 Dec 2026 05:21:08 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5901097784854413042=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3041110E446;
+	Wed,  2 Dec 2026 06:35:28 +0000 (UTC)
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com
+ [91.207.212.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B32110EA0B
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 06:34:21 +0000 (UTC)
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+ by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id
+ 6B25RBHA3291345
+ for <igt-dev@lists.freedesktop.org>; Wed, 2 Dec 2026 06:34:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+ :content-transfer-encoding:content-type:date:from:message-id
+ :mime-version:subject:to; s=dk201812; bh=3yZjGxN0EjsaC6RvJHJtenR
+ 5hFfesOlXzeCW3FVs4FE=; b=u7fgJOJRftPo/qXLEMBoSFhrbTO7qXjF3OUkjIf
+ 3+H/3DZR2zvnnOlXNfJlW2H4mvrpDOffOGU0IxADNSb9FWmcqV3qI4XtbTfs74jC
+ x1mKC1EnPj8XDQNXzyiWhkrgqqIRKByzUkZbyRNdm0T2xn5dama4+QfVz46SPagO
+ BwRxs8m67DDjWM8h8we2Pqg0gFo9GdKe8k+xTgkuRyaTG2LsrvXIM5uOyQzpETPb
+ BBBLLaVGJelwoZtn2PaIqS/Vw2PFIBkzvYuWE1LcjOU1Mo2IvyRlhr5jKnp4L7Sh
+ voMQyt1VZQVt298xbO2VVooddEEkZwhFbEUldhs3pOQ2Y4g==
+Received: from hhmail01.hh.imgtec.org
+ (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+ by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp71-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT
+ key_exchange=secp384r1)
+ for <igt-dev@lists.freedesktop.org>; Wed, 02 Dec 2026 06:34:19 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 06:34:17 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Subject: [PATCH i-g-t 0/3] tests/imagination: Add padding field validation
+ test for IOCTLs
+Date: Wed, 2 Dec 2026 12:04:04 +0530
+Message-ID: <20261202-padding_test-v1-0-250ffd4c6da2@imgtec.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_Add_BO_Allocation_and_VM_?=
- =?utf-8?q?Bind_stress_infra_=28rev8=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Sobin Thomas" <sobin.thomas@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 05:21:08 -0000
-Message-ID: <179618886883.22897.11193449509895240526@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261202041809.713401-1-sobin.thomas@intel.com>
-In-Reply-To: <20261202041809.713401-1-sobin.thomas@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN27D2sC/yXMQQqAIBCF4avErBO0sEVXiQjTqaaFhWMRSHfPa
+ vPgW7w/AWMgZGiLBAFPYtp8hioLsIvxMwpy2VDJqlF5xG6cIz8PETkKXWtTayWdHC3kyx5wouv
+ Ldf1vPsYVbXwbcN8PlHWUgXAAAAA=
+X-Change-ID: 20261202-padding_test-535a3510d0bc
+To: Development mailing list for IGT GPU Tools <igt-dev@lists.freedesktop.org>
+CC: Alessio Belle <alessio.belle@imgtec.com>, Brajesh Gupta
+ <brajesh.gupta@imgtec.com>, Luigi Santivetti <luigi.santivetti@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=863;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=p0VHosfkrDj+wa/Gzgb8vhrQfmkSiN6FDckQh8QC900=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrD7vns5An0Pn3JNuk584w7/INepD114IQZqgqY
+ sYY+RL0pRWJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaw+75wAKCRDQJndZfgLx
+ cEpHD/9jI7ZqL6fF67meCeoeCAXCdNtmasNlFrex/CKAT/lQy8l1IJvO+EJqm+rJetsHMgXFL9U
+ zl7/F7On7uD8XAk728uHO0wbT+9XoAiPV7iYB/vzViPFbvxLiYZkQj6ZT0Or/be+MJDAmHPnX33
+ tOVgu1U71orwsTt4o/NwBN/TEG8G/c5BgXXw3DSQ5tzJTj6oiE4qi+erKmzhSaQq95YjG8Z7CoB
+ 6wMLsZeg2PION/lnuYZMZ1EaBifmwfpMesRxumKT/07wKWrf5rxmvlETmu+miZsHO/3LkpuxYQv
+ mg8MGdPMhkapgbmJ7eEjHfq+ilFvf8zIbQmGO2W2lrLEJun6VmLYU/bR3a6nIXt6zoLOMD7xK1M
+ kxJFqtPSoyAFAzrkt09tQCvI17iAOQ9hDf2MFZi1+HGFFavxa5rJSDRvFBhVdo9u8IgnlAtMypC
+ W1vDqhXW066jjDeGX2gGos/tUKygEIt5wl+Fwmlj/rsd+Z+ftIq0HV0KOeHuuEGQVUlmeaTNsql
+ SUj+dz6o5cdgONun7iMsknmx4rQ0js0QwZ7a3IPUXg5TQmX4LinegotzqjthLZKjzweA/nnfmzK
+ fecQohUFS6/dQg1Rmly90LBiVbEFYncV4WA9AlWVAuujVbXtSdLWuX7TkCsEbbzZOeWfQuR6BQF
+ SAoVteAUpbQRUfw==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Proofpoint-ORIG-GUID: r1z1Vh92W1AD2Nvtnuf9F3_2HrOcPaY4
+X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbbeb cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=WO9614h-XRAr9F1rkGsA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: r1z1Vh92W1AD2Nvtnuf9F3_2HrOcPaY4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXzPMQmmBYaKaT
+ Bwgf9+br9nirbHsc6dXSl52/pAnsOiCIl/AFMaLTDlwXKw5MVIepbuaNBDkGStizx0hbqBPnuQe
+ GHNSsEr/dtPrJhD6bPIaqCX9OOF0eDw14rDNQLAg0b8kgrXoyDOXLgggH5JzcFzt8qdWc3ywtyy
+ sn5KDsqQGxERL2Fz0pj4NbsghZ1zRnSZfpDstZAMeFbJ9w2TAgz6F5KN+wg/8CXmotkYWz3kadb
+ L/C4Xlz/FWEZUoFyHzgpTO3QcfnP9ATsJrPDJDZfNyKdLKR/ZWfRQGLgchTNcfs4Flgmwo+cTiP
+ miGUWHkluaVYdLwBFW4O95gNqH3fN3IW9pWVhddWpN+R+XjwHDmHx22q3BnO9Ka3MhLR/ZXJFHQ
+ xkpCJ8i8srI0lLSKOKN3GU1u3BVbU1Cq3YJf0X5rMYUUVGDGTNUjtdmkU9aTmEVPX8DEWBXep87
+ E9Qhi055tIfeic5gOQQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXz1HE1B00S0v0
+ IGlWmv4CRdKNjfc9zRVh3oYjjQ8QkzG3r7OCtgNEvLW4Eq6upUc/JGDzFMyNNGGiX0gWG6QFZJs
+ +NB1FfhTDYW/U281/EGxcIDg3Okj/G8=
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,269 +99,36 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5901097784854413042==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+This patch series adds missing non-zero padding field validation for
+following IOCTLs:
+- FW and GPU info query
+- Context destroy
+- Map/Unmap
 
-== Series Details ==
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+Brajesh Gupta (3):
+      tests/imagination: Add padding field validation for map/unmap IOCTLs
+      tests/imagination: Add padding field validation for destroy context IOCTL
+      tests/imagination: Validate padding fields in FW/GPU info IOCTLs
 
-Series: Add BO Allocation and VM Bind stress infra (rev8)
-URL   : https://patchwork.freedesktop.org/series/172310/
-State : success
+ tests/imagination/pvr_dev_query.c   | 19 +++++++++++++++
+ tests/imagination/pvr_submit_jobs.c | 12 ++++++++++
+ tests/imagination/pvr_vm_map.c      | 47 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+---
+base-commit: 91236650591c0a835f3c12e0bd0db402a72682e8
+change-id: 20261202-padding_test-535a3510d0bc
 
-== Summary ==
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
-CI Bug Log - changes from IGT_9221 -> IGTPW_16250
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/index.html
-
-Participating hosts (38 -> 38)
-------------------------------
-
-  Additional (1): bat-jsl-5 
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16250 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@fbdev@info:
-    - fi-hsw-4770:        [PASS][1] -> [SKIP][2] ([i915#1849] / [i915#2582])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-hsw-4770/igt@fbdev@info.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-hsw-4770/igt@fbdev@info.html
-
-  * igt@fbdev@nullptr:
-    - fi-hsw-4770:        [PASS][3] -> [SKIP][4] ([i915#2582]) +3 other tests skip
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-hsw-4770/igt@fbdev@nullptr.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-hsw-4770/igt@fbdev@nullptr.html
-
-  * igt@gem_huc_copy@huc-copy:
-    - bat-jsl-5:          NOTRUN -> [SKIP][5] ([i915#2190])
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@gem_huc_copy@huc-copy.html
-
-  * igt@gem_lmem_swapping@parallel-random-engines:
-    - bat-jsl-5:          NOTRUN -> [SKIP][6] ([i915#4613]) +3 other tests skip
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@gem_lmem_swapping@parallel-random-engines.html
-
-  * igt@intel_hwmon@hwmon-read:
-    - bat-jsl-5:          NOTRUN -> [SKIP][7] ([i915#7707]) +1 other test skip
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@intel_hwmon@hwmon-read.html
-
-  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
-    - bat-jsl-5:          NOTRUN -> [SKIP][8] ([i915#4103]) +1 other test skip
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
-
-  * igt@kms_dsc@dsc-basic:
-    - bat-jsl-5:          NOTRUN -> [SKIP][9] ([i915#16361])
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_dsc@dsc-basic.html
-
-  * igt@kms_force_connector_basic@force-load-detect:
-    - bat-jsl-5:          NOTRUN -> [SKIP][10] ([i915#17452])
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_force_connector_basic@force-load-detect.html
-
-  * igt@kms_pm_backlight@basic-brightness:
-    - bat-jsl-5:          NOTRUN -> [SKIP][11] ([i915#15205])
-   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_pm_backlight@basic-brightness.html
-
-  * igt@kms_psr@psr-primary-page-flip:
-    - bat-jsl-5:          NOTRUN -> [SKIP][12] ([i915#1072]) +3 other tests skip
-   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_psr@psr-primary-page-flip.html
-
-  * igt@kms_setmode@basic-clone-single-crtc:
-    - bat-jsl-5:          NOTRUN -> [SKIP][13] ([i915#3555])
-   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_setmode@basic-clone-single-crtc.html
-
-  
-#### Possible fixes ####
-
-  * igt@kms_pipe_crc_basic@read-crc:
-    - fi-cfl-8109u:       [DMESG-WARN][14] ([i915#15673]) -> [PASS][15] +48 other tests pass
-   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-
-  
-  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
-  [i915#15205]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15205
-  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
-  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
-  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
-  [i915#1849]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849
-  [i915#2190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190
-  [i915#2582]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582
-  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
-  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
-  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
-  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9221 -> IGTPW_16250
-  * Linux: CI_DRM_19647 -> CI_DRM_19650
-
-  CI-20190529: 20190529
-  CI_DRM_19647: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux
-  CI_DRM_19650: 51fc35d2a44b7a10d2cc97e229b8d2c8f737f337 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16250: 16250
-  IGT_9221: 9221
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/index.html
-
---===============5901097784854413042==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>Add BO Allocation and VM Bind stress infra (rev8)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/172310/">https://patchwork.freedesktop.org/series/172310/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9221 -&gt; IGTPW_16250</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/index.html</p>
-<h2>Participating hosts (38 -&gt; 38)</h2>
-<p>Additional (1): bat-jsl-5 <br />
-  Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16250 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@fbdev@info:</p>
-<ul>
-<li>fi-hsw-4770:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-hsw-4770/igt@fbdev@info.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-hsw-4770/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849">i915#1849</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@fbdev@nullptr:</p>
-<ul>
-<li>fi-hsw-4770:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-hsw-4770/igt@fbdev@nullptr.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-hsw-4770/igt@fbdev@nullptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_huc_copy@huc-copy:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@gem_huc_copy@huc-copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190">i915#2190</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@intel_hwmon@hwmon-read:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_dsc@dsc-basic:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_force_connector_basic@force-load-detect:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_backlight@basic-brightness:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15205">i915#15205</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-primary-page-flip:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_psr@psr-primary-page-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_setmode@basic-clone-single-crtc:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/bat-jsl-5/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@kms_pipe_crc_basic@read-crc:<ul>
-<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9221/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16250/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> +48 other tests pass</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9221 -&gt; IGTPW_16250</li>
-<li>Linux: CI_DRM_19647 -&gt; CI_DRM_19650</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19647: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  CI_DRM_19650: 51fc35d2a44b7a10d2cc97e229b8d2c8f737f337 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16250: 16250<br />
-  IGT_9221: 9221</p>
-
-</body>
-</html>
-
---===============5901097784854413042==--
