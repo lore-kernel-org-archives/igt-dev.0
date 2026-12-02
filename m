@@ -2,59 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AE9606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27A2606A322
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Zc7bdwDe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m+7jNU2X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A949D1121D2;
-	Wed,  2 Dec 2026 13:28:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D4F911121D2
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 13:27:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 75D0510FF60;
+	Wed,  2 Dec 2026 13:34:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BFBAD10E59E
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 13:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796218022; x=1827754022;
+ t=1796218430; x=1827754430;
  h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=sMkfG4RNxeRftJT/6O8JKuukJnTIpEcQptdUwD6gkZM=;
- b=Zc7bdwDegXsDsmsZ15HNvidQglvbfaqJ3LjJhp2E9M5yrNxVYeMAdnCh
- Cib+FW2KtGhUKhavSCnAkP3R1J9eS/08Ezy6vMYVrPwwkWyWa1srOZGS9
- gK78cgOvoqVdJjphouzNV1ML6odMfoU9YzURoi0uocxPaq1k3Kb09rM5w
- nrs1rwMzf9cmveOjsxzB3/+bMftIDGsLO/ayNYxi2PRhKQ2mMNHVzr/6y
- BR/3imKH8jQCOmtfyr20/YA9uxnwunSO7WIE6dSNXcIVGc/6Baz2J99Rl
- 9jS1yOiOZM8Rt98CCrS+3k67iCbI/DdEq23u9LfIWF2hEyyWN7tKvrFfL g==;
-X-CSE-ConnectionGUID: qAv+JoYdQeWF+NvbBzU4sQ==
-X-CSE-MsgGUID: ujAN2UrmSiWNptHZWdMqbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5214350"
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=h8A3QOvTeaeh/efRDEfLYiQYNohTNbJPbDaAku8+WRw=;
+ b=m+7jNU2XEg0auGlpPaBSQKCawVOhLTbAtUh7x/nfPSAtKE8/LTYjOKc+
+ bXfmdcI7b4WN3nqn7qcPhHu7JNsBN3XpAKhdhBZnKU6DBVvtMhw3krACG
+ uaJD0R5DaE4pUEuXmQyBkKa9do55w7FKFetMl7eSUyevJ0aoOThfktMhF
+ q34vLXHLmvmR+uOOfi336y16gNnRbzvL62exoVQ99O+bFQ7hthaIMb1or
+ iyYHYmkS6W4LCIc4ftnou5KO7rtL1HeGOyhjCeUYFs2x3h5UtzPcY4igA
+ 9hscRDOxxR1XAQNkRXvAvuGhRgZufOUn4i7m1zr3UwLJ/fwc+WgmhWBuG w==;
+X-CSE-ConnectionGUID: 5gN7dHHYSfmcO2FZ/kAyWg==
+X-CSE-MsgGUID: +U+tbEAlTIKudKFQBIfUlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183322"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5214350"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:27:02 -0800
-X-CSE-ConnectionGUID: vC8AV2X0QOuJCGXb+heI/g==
-X-CSE-MsgGUID: kYPmvvixSIyIR2XxW6Xlcw==
+   d="scan'208";a="5183322"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 05:33:50 -0800
+X-CSE-ConnectionGUID: Y9VFkUtXTTSHUVDtb24Agw==
+X-CSE-MsgGUID: 52huFxF8RdO9ssRGT9IUAA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15286348"
-Received: from black.igk.intel.com ([10.91.253.5])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 05:27:00 -0800
-Date: Wed, 2 Dec 2026 14:26:56 +0100
-From: Raag Jadav <raag.jadav@intel.com>
-To: Sk Anirban <sk.anirban@intel.com>
-Cc: igt-dev@lists.freedesktop.org, anshuman.gupta@intel.com,
- badal.nilawar@intel.com, riana.tauro@intel.com,
- karthik.poosa@intel.com, soham.purkait@intel.com,
- mallesh.koujalagi@intel.com, hiresh.kumar.yadav@intel.com
-Subject: Re: [PATCH] tests/intel/xe_wedged: Fix DEVPATH check for cold-reset
- wedge
-Message-ID: <axAcoOrZqsJBnHnU@black.igk.intel.com>
-References: <20261202115748.775971-2-sk.anirban@intel.com>
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13380790"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.149])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 05:33:48 -0800
+Date: Wed, 2 Dec 2026 14:33:44 +0100
+From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
+To: Krzysztof Karas <krzysztof.karas@intel.com>
+Cc: igt-dev@lists.freedesktop.org, Andi Shyti <andi.shyti@linux.intel.com>, 
+ Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
+ Krzysztof Niemiec <krzysztof.niemiec@intel.com>
+Subject: Re: [PATCH i-g-t 2/2] tests/intel/gem_userptr_blits: Use proper
+ offsets as hints for relocations
+Message-ID: <3tchhs5f2lxeodisdpeokwnbendbncjsnfmlcqdz6bjxdrg3gk@wmzdjpi7b3y4>
+References: <20261202100746.785372-1-krzysztof.karas@intel.com>
+ <20261202100746.785372-3-krzysztof.karas@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202115748.775971-2-sk.anirban@intel.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202100746.785372-3-krzysztof.karas@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,109 +76,72 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 05:27:49PM +0530, Sk Anirban wrote:
-> The cold-reset-wedged subtest validated the uevent DEVPATH by
-> looking for the device's PCI BDF in it.
+On Wed, Dec 02, 2026 at 10:07:46AM +0000, Krzysztof Karas wrote:
+> copy() writes dst/src_offset into the batch, but sets
+> presumed_offset to 0 in both relocation entries. If eviction is
+> disabled and another object is still present at the hinted
+> address, from a previous copy() call for example, then
+> ev_pin_vma() falls back to binding at the first available slot,
+> which could be at offset 0. Later, the kernel sees that the
+> target object is present at the presumed_offset == 0, so it
+> skips patching the addresses in the batch. Then, blitter reads
+> from or writes to the stale addresses, where another object
+> resides, so the data lands at a different destination than
+> expected. This is detected in test_coherency() -> check_gpu()
+> when running coherency-sync subtest and reported as test failure
+> due to a value mismatch.
 > 
-> Recent kernel RAS changes moved probe-time error processing to an
-> earlier point in device initialization. A cold-reset wedge is now
-> declared before the DRM device is registered, so the uevent
-> DEVPATH no longer contains the PCI hierarchy. It holds only the
-> card node, e.g. "DEVPATH=/card0".
+> Match the presumed_offset with the actual values set in the
+> batch, as blit() already does.
 > 
-> Drop the BDF match and compare the last DEVPATH component with
-> the card name predicted before rebind.
-> 
-> Signed-off-by: Sk Anirban <sk.anirban@intel.com>
+> Fixes: b696705a6fb8 ("tests/gem_userptr_blits: Adopt to use allocator")
+> Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
+
+IMO if kernel decides to select different offset than proposed
+in obj.offset and we got relocations enabled it should perform
+relocation always, regardless presumed_offset value.
+
+But if kernel can pin some object at offset 0 and it will compare
+
+if (!DBG_FORCE_RELOC &&
+	    gen8_canonical_addr(i915_vma_offset(target->vma)) == reloc->presumed_offset)
+		return 0;
+
+presumed_offset == 0 will prevent to update batch.
+
+So for this patch:
+
+Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+
+--
+Zbigniew
+
 > ---
->  tests/intel/xe_wedged.c | 39 ++++++++++++++++++++++++++++++++-------
->  1 file changed, 32 insertions(+), 7 deletions(-)
+>  tests/intel/gem_userptr_blits.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> diff --git a/tests/intel/xe_wedged.c b/tests/intel/xe_wedged.c
-> index c67a4dda5..07e04927b 100644
-> --- a/tests/intel/xe_wedged.c
-> +++ b/tests/intel/xe_wedged.c
-> @@ -93,7 +93,27 @@ static void force_wedged(int fd)
->  	sleep(1);
->  }
+> diff --git a/tests/intel/gem_userptr_blits.c b/tests/intel/gem_userptr_blits.c
+> index 6d4c09da8..5f7340a16 100644
+> --- a/tests/intel/gem_userptr_blits.c
+> +++ b/tests/intel/gem_userptr_blits.c
+> @@ -279,7 +279,7 @@ static int copy(int fd, uint32_t dst, uint32_t src)
+>  	reloc[0].target_handle = dst;
+>  	reloc[0].delta = 0;
+>  	reloc[0].offset = 4 * sizeof(batch[0]);
+> -	reloc[0].presumed_offset = 0;
+> +	reloc[0].presumed_offset = dst_offset;
+>  	reloc[0].read_domains = I915_GEM_DOMAIN_RENDER;
+>  	reloc[0].write_domain = I915_GEM_DOMAIN_RENDER;
 >  
-> -static void wait_for_wedged_uevent(struct udev_monitor *mon)
-> +/*
-> + * The card index may change across rebind and the bound device is wedged, so
-> + * predict it: DRM reuses the lowest minor that is not held by another device.
-> + */
-> +static void predict_card_name_after_rebind(char *card, size_t len)
-> +{
-> +	char path[PATH_MAX], real[PATH_MAX];
-> +	unsigned int idx;
-> +
-> +	for (idx = 0; idx < 64; idx++) {
-
-Curious, why 64?
-
-> +		snprintf(path, sizeof(path), "/sys/class/drm/card%u", idx);
-> +
-> +		/* Free slot, or our own card which gets released by the unbind */
-> +		if (!realpath(path, real) || strstr(real, pci_slot))
-
-This may seem to work but looks a bit fragile. Let me think of something.
-
-Raag
-
-> +			break;
-> +	}
-> +
-> +	snprintf(card, len, "card%u", idx);
-> +}
-> +
-> +static void wait_for_wedged_uevent(struct udev_monitor *mon, const char *card)
->  {
->  	struct udev_device *dev;
->  	const char *prop_val;
-> @@ -118,9 +138,10 @@ static void wait_for_wedged_uevent(struct udev_monitor *mon)
+> @@ -288,7 +288,7 @@ static int copy(int fd, uint32_t dst, uint32_t src)
+>  	reloc[1].offset = 7 * sizeof(batch[0]);
+>  	if (intel_gen(intel_get_drm_devid(fd)) >= 8)
+>  		reloc[1].offset += sizeof(batch[0]);
+> -	reloc[1].presumed_offset = 0;
+> +	reloc[1].presumed_offset = src_offset;
+>  	reloc[1].read_domains = I915_GEM_DOMAIN_RENDER;
+>  	reloc[1].write_domain = 0;
 >  
->  		if (prop_val && !strcmp(prop_val, "cold-reset")) {
->  			event_received = true;
-> -			igt_assert_f(dev_path && strstr(dev_path, pci_slot),
-> -				     "Expected bus address '%s' to be part of DEVPATH '%s'",
-> -				     pci_slot, dev_path);
-> +			igt_assert_f(dev_path &&
-> +				     !strcmp(strrchr(dev_path, '/') + 1, card),
-> +				     "Expected '%s' in DEVPATH '%s'",
-> +				     card, dev_path);
->  			udev_device_unref(dev);
->  			break;
->  		}
-> @@ -415,6 +436,7 @@ int igt_main()
->  
->  	igt_subtest_f("cold-reset-wedged") {
->  		struct udev_monitor *mon;
-> +		char card[NAME_MAX];
->  
->  		errno = 0;
->  		igt_skip_on_f(!IS_CRESCENTISLAND(intel_get_drm_devid(fd)),
-> @@ -430,15 +452,18 @@ int igt_main()
->  		ignore_wedged_in_dmesg();
->  		mon = igt_watch_uevents();
->  
-> +		predict_card_name_after_rebind(card, sizeof(card));
-> +
->  		drm_close_driver(fd);
->  		igt_kmod_rebind("xe", pci_slot);
-> -		wait_for_wedged_uevent(mon);
-> +		wait_for_wedged_uevent(mon, card);
->  		/*
-> -		 * Rebind to restore device operation. The first wedge decrements
-> +		 * Bind again to restore device operation. The first wedge decrements
->  		 * times to zero, disabling further fault injection even though
->  		 * probability remains at 100.
->  		 */
-> -		igt_kmod_rebind("xe", pci_slot);
-> +		igt_kmod_bind("xe", pci_slot);
-> +
->  		fd = drm_open_driver(DRIVER_XE);
->  		test_spinner_after_recovery(fd);
->  	}
 > -- 
-> 2.43.0
+> 2.34.1
 > 
