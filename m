@@ -2,28 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14DF606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11682606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 16:23:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=h1sQy3SA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66315112356;
-	Wed,  2 Dec 2026 16:10:36 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BEDC112356;
- Wed,  2 Dec 2026 16:09:35 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============6609177089078689035=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6FBD10E259;
+	Wed,  2 Dec 2026 16:23:21 +0000 (UTC)
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
+ [165.173.180.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9AC210E259
+ for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 16:22:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796228536; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=k8MvYdkYFXcbxG9unJunp8daNj5VApSdi7GmSUWTIch4lhpddNYn0u9yCsmbL8uU08+wsbLeizYagM2Ca6N2e/GxSSvXryUau1P/izQbexNqIfbDyDEb1pUll3cmgZe+CVyj+38Mh5zw/0VHb+ti3D9ech4eQyqa905ZBzORKM0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796228536;
+ h=Content-Type:Content-Transfer-Encoding:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc;
+ bh=0NKbULm7GpxDENHs2l3g7Rg+Av7DwODJ9DGVzcUREW4=; 
+ b=eZPhVOl2z16YKxIOBf8y+JwwFer7u1eDa2DhM2JucGsyKys3Zh/Nq8EYq4oHylGYQNe4NiZ/llk/rXIt62Ar0QQsGSqqwl3sfwA8lUJV3pzbICp0TbC2ACYjk1wHu7VxZiuVx0BMcWKz1HDmqXnjtRHSAMYAQdvlysGMkxEnNQ0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=collabora.com;
+ spf=pass  smtp.mailfrom=simon.zeni@collabora.com;
+ dmarc=pass header.from=<simon.zeni@collabora.com>
+DKIM-Signature: a=rsa-sha256;
+ b=h1sQy3SAFJ9CuylK6udkkpdnrqGrVuJ4MQQwCKXCvz2QIig0gatERImDHmgGnWIr34+hc0gLAJvolOeYg/7NLVwrFm7+Ubn8MvK2KNMIVURAmRMQf21UzhDRhVa43ACp263hcyRqBnnhzY4yQESmlAzKUdYRiYTPz3xcIUywM+M=;
+ c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
+ bh=0NKbULm7GpxDENHs2l3g7Rg+Av7DwODJ9DGVzcUREW4=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796228532754108.80967051801713; 
+ Wed, 2 Dec 2026 08:22:12 -0800 (PST)
+Message-ID: <ebb261a9-5fdc-4415-a6c9-ef4d3ec4da3c@collabora.com>
+Date: Wed, 2 Dec 2026 11:22:10 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel/i915=5Fhangma?=
- =?utf-8?q?n=3A_Add_engine-error-state-skipped-capture_=28rev4=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Sebastian Brzezinka" <sebastian.brzezinka@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 16:09:35 -0000
-Message-ID: <179622777517.27387.10210503906384679325@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261118120112.5434-1-sebastian.brzezinka@intel.com>
-In-Reply-To: <20261118120112.5434-1-sebastian.brzezinka@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH i-g-t v2 1/3] drm_uapi/fourcc: sync with drm-next 601c30449
+To: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
+ igt-dev@lists.freedesktop.org
+References: <20261126195103.53198-1-simon.zeni@collabora.com>
+ <nakh6ourw42ochojlcecex7mke2z4towicltheunltzughoxyi@wvwde7yan4ur>
+Content-Language: en-US
+From: Simon Zeni <simon.zeni@collabora.com>
+Organization: Collabora
+In-Reply-To: <nakh6ourw42ochojlcecex7mke2z4towicltheunltzughoxyi@wvwde7yan4ur>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,135 +59,48 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6609177089078689035==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Kamil,
 
-== Series Details ==
+I will send a v3 later today with the change to the commit title and a 
+proper cover letter. I tested these changes with a patch to the VKMS 
+driver that I sent to the dri-devel mailing list, I'll make the link 
+between the two contributions.
 
-Series: tests/intel/i915_hangman: Add engine-error-state-skipped-capture (rev4)
-URL   : https://patchwork.freedesktop.org/series/178889/
-State : success
+Cheers,
 
-== Summary ==
+Simon
 
-CI Bug Log - changes from IGT_9222 -> IGTPW_16253
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/index.html
-
-Participating hosts (39 -> 38)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16253 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live:
-    - fi-bsw-n3050:       [PASS][1] -> [ABORT][2] ([i915#17765] / [i915#17881]) +1 other test abort
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9222/fi-bsw-n3050/igt@i915_selftest@live.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/fi-bsw-n3050/igt@i915_selftest@live.html
-
-  
-  [i915#17765]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765
-  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9222 -> IGTPW_16253
-
-  CI-20190529: 20190529
-  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16253: 16253
-  IGT_9222: 9222
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/index.html
-
---===============6609177089078689035==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/intel/i915_hangman: Add engine-error-state-skipped-capture (rev4)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/178889/">https://patchwork.freedesktop.org/series/178889/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9222 -&gt; IGTPW_16253</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/index.html</p>
-<h2>Participating hosts (39 -&gt; 38)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16253 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@i915_selftest@live:<ul>
-<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9222/fi-bsw-n3050/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16253/fi-bsw-n3050/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765">i915#17765</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a>) +1 other test abort</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9222 -&gt; IGTPW_16253</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16253: 16253<br />
-  IGT_9222: 9222</p>
-
-</body>
-</html>
-
---===============6609177089078689035==--
+On 12/2/26 9:06 AM, Kamil Konieczny wrote:
+> Hi simon.zeni,
+> On 2026-11-26 at 14:50:57 -0500, simon.zeni@collabora.com wrote:
+> 
+> one nit:
+> 
+> [PATCH i-g-t v2 1/3] drm_uapi/fourcc: sync with drm-next 601c30449
+> 
+> It should be s/drm_uapi/drm-uapi/
+> 
+> No need for resend, you can correct it in v3 or at merge time.
+> Btw I can merge it beforehand, then will you resend rest?
+> 
+> Also, it could help to create cover letter and add there
+> few devs on cc, for example:
+> 
+> Cc: Karthik B S <karthik.b.s@intel.com>
+> Cc: Swati Sharma <swati2.sharma@intel.com>
+> Cc: Petri Latvala <adrinael@adrinael.net>
+> Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+> 
+> Also add a contex how did you tested this and/or if any kernel
+> changes are needed.
+> 
+> Regards,
+> Kamil
