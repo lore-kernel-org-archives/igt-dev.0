@@ -2,61 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D90606A323
-	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 12:41:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aW9Esu0d
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B4E606A32D
+	for <igt-dev@archiver.kernel.org>; Wed,  2 Dec 2026 13:22:09 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C427B11219F;
-	Wed,  2 Dec 2026 12:40:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1EFC10E598
- for <igt-dev@lists.freedesktop.org>; Wed,  2 Dec 2026 12:39:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796215195; x=1827751195;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=mqhsKV4s/nPoIcESSV2P6jykh8ByrYDUBXfjJkZkbsw=;
- b=aW9Esu0d/9ReF9UiDF+t7LVIp5PvWXEo+/s9bTq0p5eqjfGFZrQK2JDN
- RXR1t39WMVSZfx4BNyYO+3sJs304ubCAjO6kEP0o8eV4xfxheBZdpRFUv
- PqlDZryLSN5ueSkurPdnig7+XfjWsiS7RPEQQH5xNGubFyyVY+QH3eFsc
- O84COxwTazSkKxIt6uIFdGb9Pp0z+cGpliuArrFhJVOVvIbvuXvJ7OjZi
- Ey3rJ+ORRBNNTonLtgqVuxSl1KgtDUMbRjCTgsGjfAVLmNVnV7tWoIzn0
- E4w1nts50F3NCem6z+Eb0stVrM69Beco0Y5kZpnhfmY/EtBwL/PIWJBAJ A==;
-X-CSE-ConnectionGUID: vlAYfBplQICRq2SSRoEk1g==
-X-CSE-MsgGUID: tasD77zNTby9kpWvpGgJHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5101212"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5101212"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:39:54 -0800
-X-CSE-ConnectionGUID: Esv3UItqT/O6/iSt7wFr0w==
-X-CSE-MsgGUID: 4/GMQk4oR6Ox/x5+Qt0SSw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13814366"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.149])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 04:39:52 -0800
-Date: Wed, 2 Dec 2026 13:39:48 +0100
-From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
-To: Krzysztof Karas <krzysztof.karas@intel.com>
-Cc: igt-dev@lists.freedesktop.org, Andi Shyti <andi.shyti@linux.intel.com>, 
- Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
- Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
- Krzysztof Niemiec <krzysztof.niemiec@intel.com>
-Subject: Re: [PATCH i-g-t 1/2] tests/intel/gem_userptr_blits: Ensure memory
- requirements can be satisfied
-Message-ID: <jikrtudemulii5eiwl5v3dotktjly6t4p4e5tgi2m3sncmkxkb@kb4a4h5atnwq>
-References: <20261202100746.785372-1-krzysztof.karas@intel.com>
- <20261202100746.785372-2-krzysztof.karas@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0E1B10E3F0;
+	Wed,  2 Dec 2026 13:22:09 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87BDA10E41D;
+ Wed,  2 Dec 2026 13:21:07 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============1479926405573995284=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202100746.785372-2-krzysztof.karas@intel.com>
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/gem=5Fuserptr?=
+ =?utf-8?q?=5Fblits=3A_Prevent_skips_and_failures_in_the_test?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Krzysztof Karas" <krzysztof.karas@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 13:21:07 -0000
+Message-ID: <179621766754.26015.14014939664765990601@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261202100746.785372-1-krzysztof.karas@intel.com>
+In-Reply-To: <20261202100746.785372-1-krzysztof.karas@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,61 +34,133 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 10:07:45AM +0000, Krzysztof Karas wrote:
-> Currently, test_coherency() may require up to 150% of total
-> RAM causing SKIPs. This is happening because the buffer count
-> may be set to 3/4 of memory and then doubled when passed to
-> igt_require_memory() in test_coherency() function.
-> 
-> Detect this condition and reduce the number of used buffers
-> to fit into available memory.
-> 
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17433
-> Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-> ---
->  tests/intel/gem_userptr_blits.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/tests/intel/gem_userptr_blits.c b/tests/intel/gem_userptr_blits.c
-> index d8d227100..6d4c09da8 100644
-> --- a/tests/intel/gem_userptr_blits.c
-> +++ b/tests/intel/gem_userptr_blits.c
-> @@ -1719,8 +1719,16 @@ static int test_coherency(int fd, int count)
->  	uint32_t *cpu, *cpu_val;
->  	uint32_t *gpu, *gpu_val;
->  	uint32_t start = 0;
-> +	uint64_t avail_ram;
->  	int i, ret;
->  
-> +	avail_ram = igt_get_avail_ram_mb();
-> +
-> +	if (count > avail_ram * 3 / 8) {
-> +		igt_info("Reducing buffer count to fit inside available RAM\n");
-> +		count = avail_ram * 3 / 8;
-> +	}
+--===============1479926405573995284==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Looking at commit 863c0730f3aa695f2e968e1f38e0f36c4f8af310 I got
-impression we want to enter swap for eviction.
+== Series Details ==
 
-I may be wrong but for this particular case buffer count should
-be bigger than RAM size / buffer size (for example RAM + SWAP/3
-/ buffer size if it exists). Otherwise we don't have eviction at all.
+Series: tests/intel/gem_userptr_blits: Prevent skips and failures in the test
+URL   : https://patchwork.freedesktop.org/series/180273/
+State : success
 
---
-Zbigniew
+== Summary ==
 
-> +
->  	igt_info("Using 2x%d 1MiB buffers\n", count);
->  	igt_require_memory(2*count, sizeof(linear), CHECK_RAM);
->  
-> -- 
-> 2.34.1
-> 
+CI Bug Log - changes from XEIGT_9221_BAT -> XEIGTPW_16252_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (14 -> 12)
+------------------------------
+
+  Missing    (2): bat-bmg-vm bat-ptl-vm 
+
+Known issues
+------------
+
+  Here are the changes found in XEIGTPW_16252_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@core_hotunplug@unbind-rebind:
+    - bat-bmg-1:          [PASS][1] -> [ABORT][2] ([Intel XE#9841])
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGT_9221/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html
+
+  
+  [Intel XE#9841]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9221 -> IGTPW_16252
+  * Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -> xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
+
+  IGTPW_16252: 16252
+  IGT_9221: 9221
+  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116
+  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html
+
+--===============1479926405573995284==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/gem_userptr_blits: Prevent skips and failures in the test</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180273/">https://patchwork.freedesktop.org/series/180273/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9221_BAT -&gt; XEIGTPW_16252_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 12)</h2>
+<p>Missing    (2): bat-bmg-vm bat-ptl-vm </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in XEIGTPW_16252_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@core_hotunplug@unbind-rebind:<ul>
+<li>bat-bmg-1:          <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGT_9221/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16252/bat-bmg-1/igt@core_hotunplug@unbind-rebind.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9841">Intel XE#9841</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9221 -&gt; IGTPW_16252</li>
+<li>Linux: xe-6273-84c2801ba68c91f613802f666010676d07847116 -&gt; xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af</li>
+</ul>
+<p>IGTPW_16252: 16252<br />
+  IGT_9221: 9221<br />
+  xe-6273-84c2801ba68c91f613802f666010676d07847116: 84c2801ba68c91f613802f666010676d07847116<br />
+  xe-6278-f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af</p>
+
+</body>
+</html>
+
+--===============1479926405573995284==--
