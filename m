@@ -2,58 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD69606A322
-	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 16:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3007C606A322
+	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 16:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BXlBpj6Y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SY+qCXzv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 31C5810E781;
-	Thu,  3 Dec 2026 16:20:41 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 419B210E781
- for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 16:19:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D7FC21129CB;
+	Thu,  3 Dec 2026 16:21:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C21D10E781
+ for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 16:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796314774; x=1827850774;
+ t=1796314804; x=1827850804;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=MEjn0V+c4lQQz717Jp7GvFYXOpXSNFQVobwAcfGkTE4=;
- b=BXlBpj6YaC+tiYiS92IF+799q5EZOJ0kt9pPWJ5OzSq2Sr6RQ2ucwOUQ
- jLWx/NskJ4a5tiI/Ny7h8mod/IYi0V2fH1E8lsoefuEj5NWtRJHhJTQzE
- 0fCmt5WSce+hHihxJbUiNNlzu/956n83YriwisLyTnNKJPL4Pl+gk/7Dt
- 20hTiRXNWwnAHjmjNIohhMUkP6BxWQ4OorlIZ9nOBQvJ1MFEhV6iboW83
- ihabo3gcitti5+jeyO6EeeDCp2ICLPTFkqCisnpfjxoKk53wuz6HKewcf
- Bd3Btwi7HOspXi87hBORJu+YjbgKimxcB4dgzf5exetpYVzKR9YTKBTuK w==;
-X-CSE-ConnectionGUID: wxsm8827S6m7XLMKe1WErQ==
-X-CSE-MsgGUID: dfhUHF1FTuGI0cekvwq2EQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5297887"
+ bh=drxZIxsAUTAM2/NSgFmfe+fRx0AkYfo4j0VwyDLx5rY=;
+ b=SY+qCXzvBS85Ea7oYoz031IMZ2SLARtV8zlb2MT33B+5rlXybJR38vte
+ CR9v8yE23OGIvecMLr21eroBy8SWg5KF46gCiW8eKtHAtBlnw4Lgm9xxy
+ 8bNBYBHIa5c2P4O6IUrVEVBd2uvoQguinBgBmwjikWYZezyBSnoS9824f
+ 1uFQ+/H4e1pUvgcHQRZb4W1foB2Q1PLfrUv1ZklP/8iZ7VcMId4BqvvCA
+ s4gAQDMWLnb2RTXZ6PGsTyjC23NzbE0A6usKI6RrwM9r91SRMWxWIghkj
+ eaQ+7z/jY+IQ4MxUKyNm+B+RYVGbRGMhk9TIzH/+YkVe1hnaYq8wWFyec Q==;
+X-CSE-ConnectionGUID: 3obo/acDS12OGVUgh7sW2g==
+X-CSE-MsgGUID: nUdHgVbYSnStdOFd12XGDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5179131"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5297887"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 08:19:33 -0800
-X-CSE-ConnectionGUID: oJmqV80+Q32fpvWcLRuwXA==
-X-CSE-MsgGUID: FGkUuHDXT4CFCyzTBblAfA==
+   d="scan'208";a="5179131"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 08:20:04 -0800
+X-CSE-ConnectionGUID: wdQapmGBQNyq/G3yiRWcFA==
+X-CSE-MsgGUID: kObesxPmSWSiaCbqGLP6Mg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="15596469"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="13771656"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 08:19:32 -0800
-Date: Thu, 3 Dec 2026 17:19:14 +0100
+ 03 Dec 2026 08:20:02 -0800
+Date: Thu, 3 Dec 2026 17:19:59 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: nishit.sharma@intel.com
-Cc: igt-dev@lists.freedesktop.org
-Subject: Re: [PATCH] tests/intel/xe_exec_multi_queue: Limit driver debug logs
- in CI runs
-Message-ID: <eb24f6orswu2f4sbqv6f6oiugrtjmtj4nvlo6rhi6yo52wnykp@vmpr3sr67z4j>
+To: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
+Cc: igt-dev@lists.freedesktop.org, anshuman.gupta@intel.com, 
+ sk.anirban@intel.com
+Subject: Re: [PATCH] tests/intel/xe_err_injection: Ignore correctable error
+ messages in dmesg
+Message-ID: <pncbq7n5opgll7pdieux7r6puhg5rzoy6anu2dmhtfciwjnyub@sdbc4waxgjzf>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- nishit.sharma@intel.com, igt-dev@lists.freedesktop.org
-References: <20261203053712.458944-1-nishit.sharma@intel.com>
+ Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>,
+ igt-dev@lists.freedesktop.org, anshuman.gupta@intel.com, 
+ sk.anirban@intel.com
+References: <20261203134024.2439400-1-ravi.kishore.koppuravuri@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203053712.458944-1-nishit.sharma@intel.com>
+In-Reply-To: <20261203134024.2439400-1-ravi.kishore.koppuravuri@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,61 +75,55 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi nishit.sharma,
-On 2026-12-03 at 05:37:12 +0000, nishit.sharma@intel.com wrote:
-> From: Nishit Sharma <nishit.sharma@intel.com>
+Hi Ravi,
+On 2026-12-03 at 19:10:24 +0530, Ravi Kishore Koppuravuri wrote:
+> The correctable error injection subtests deliberately trigger errors
+> that the driver logs at error level with SIGID=203, e.g.:
 > 
-> The subtests involved migration generates a DRM_UT_DRIVER debug
-> message for each migrated chunk, exceeding the CI runner's log-size
-> limit on large-VRAM devices.
+>   [drm] *ERROR* SIGID=203 CORRECTED (010200180000000100000000)
+>   [Hardware Error]: CORE_COMPUTE: error detected
 > 
-> Signed-off-by: Nishit Sharma <nishit.sharma@intel.com>
-> ---
->  tests/intel/xe_exec_multi_queue.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+> Emit an ignore-dmesg regex matching these messages so igt_runner does
+> not treat the expected logs as failures. Use a dedicated helper rather
+> than the AER one, as no AER recovery is involved here.
 > 
-> diff --git a/tests/intel/xe_exec_multi_queue.c b/tests/intel/xe_exec_multi_queue.c
-> index b9f72968b..a34a23e4d 100644
-> --- a/tests/intel/xe_exec_multi_queue.c
-> +++ b/tests/intel/xe_exec_multi_queue.c
-> @@ -14,6 +14,7 @@
->  #include "igt.h"
->  #include "xe_drm.h"
->  #include "igt_core.h"
-> +#include "igt_sysfs.h"
->  #include "lib/igt_syncobj.h"
->  
->  #include "xe/xe_ioctl.h"
-> @@ -1106,10 +1107,23 @@ int igt_main()
->  		{ NULL },
->  	};
->  	int fd, gt, class;
-> +	int dir;
->  
->  	igt_fixture() {
->  		fd = drm_open_driver(DRIVER_XE);
->  		igt_require(xe_has_multi_queue_engine(fd));
-> +
-> +		dir = igt_sysfs_drm_module_params_open();
-> +		if (dir >= 0) {
-> +			int debug_mask = igt_drm_debug_mask_get(dir);
-> +			unsigned int bit_to_clear = DRM_UT_DRIVER;
-> +
-> +			close(dir);
-> +			if (debug_mask > 0 && (debug_mask & bit_to_clear)) {
-> +				igt_install_exit_handler(igt_drm_debug_mask_reset_exit_handler);
-> +				update_debug_mask_if_ci(debug_mask & ~bit_to_clear);
-> +			}
-> +		}
+> Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
 LGTM
 Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 
 Regards,
 Kamil
 
+> ---
+>  tests/intel/xe_err_injection.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/tests/intel/xe_err_injection.c b/tests/intel/xe_err_injection.c
+> index 74ae9b243..78974ee3c 100644
+> --- a/tests/intel/xe_err_injection.c
+> +++ b/tests/intel/xe_err_injection.c
+> @@ -286,6 +286,12 @@ static void ignore_aer_in_dmesg(void)
+>  	igt_emit_ignore_dmesg_regex(aer_msg);
+>  }
+>  
+> +/* Dmesg regex to inform igt_runner not to treat the expected correctable error messages as failures */
+> +static void ignore_corr_err_in_dmesg(void)
+> +{
+> +	igt_emit_ignore_dmesg_regex("SIGID=203 CORRECTED");
+> +}
+> +
+>  static bool uncorr_error_recovered;
+>  
+>  /**
+> @@ -470,6 +476,8 @@ static void test_inject_core_compute_corr_error(struct xe_mmio *mmio, int fd,
+>  		}
 >  	}
 >  
->  	igt_subtest_f("sanity")
+> +	ignore_corr_err_in_dmesg();
+> +
+>  	for (uint32_t i = 0; i < ntimes; i++) {
+>  		igt_debug("****** Injection iteration: %u ***********\n", i + 1);
+>  		inject_core_compute_corr_error(mmio, fd);
 > -- 
-> 2.43.0
+> 2.34.1
 > 
