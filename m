@@ -2,57 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD11606A32C
-	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 21:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33B9606A322
+	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 22:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pe51M5e8
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TKeaYUko
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E83BA112BF8;
-	Thu,  3 Dec 2026 21:03:33 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 586D410E734
- for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 21:02:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57E8110EB72;
+	Thu,  3 Dec 2026 22:21:13 +0000 (UTC)
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D1AD10EB72
+ for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 22:20:07 +0000 (UTC)
+Received: by mail-dl1-f50.google.com with SMTP id
+ a92af1059eb24-1ae7fc5681dso586c88.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 03 Dec 2026 14:20:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796336406; cv=none;
+ d=google.com; s=arc-20260327;
+ b=SJACsHJZ1Okj+D1MzxP7w+lwxTT/BPtzdMPwDo+i0EwPARro07YCX3vzjRuBrOKFXD
+ rTYWE5rkWL1yd/HrmlOmlxL3dKOjJMslEih7rKt5BzMh/VcetKIrZ5ztBVXfLeh/OGQm
+ b3aflDACUNZtmBkbA1swdObpE2B5oeNYtaK4wD6PBdYpdBQLMotEZjEs+WW4cpk84oHs
+ wrTeixWf6Zm25OZbJU0HbQBi7rV5q8jc+DLJp3XXyxXq0ppLdtwKBI63e4OEh+Es3RMS
+ QLJINVv0bMR2dC0fhsztOyEnrr/l8MCJ9lxGARVF88JgsNZW2UAqC+U4xRbn6Sb3E9li
+ piOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:references
+ :in-reply-to:dkim-signature;
+ bh=Wu7+FTj54epHtx7xZIfZ6ITX1jiZF0lEdDY+bZdd+aQ=;
+ fh=JyXPOAuNHPP1NCZE778qcMov+/HBZ4ewg42L7rcEtNc=;
+ b=PhSWxKxjIVdZGyXiUgAx3rHGxH1lZmydGp5UuktQaz2IoFhN7adx2yvF3FnGXlL7ij
+ 1mEpCbiqozqX5RPyiAFqeGbBU/d5xz2naLGSM0/AbjEs7+fexAhLBrFfoWnRo9bGKdWn
+ MFmPcaCHELSST07rwpyfFvowtTcF2YSWxzRNS1OyapJjKtH9sne9yZINBLRkRx3kfLxC
+ tNJDyXze+e4JvXBb9pfB/LLFFEHTnQ2tAnMdxSlVgQh7HQdzaygbDH0/LfID0G76Bpve
+ VOVJabRlOK7yl4CW0iqDDvt+nnAZu/zWzp3NB354m+uFxYdm6ksyj0xGMiGYoqkJTOXh
+ 4iig==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796331737; x=1827867737;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=sH15x4/uZorTU/IEx9wnpXPl4Ep9jmn5se29qzxK/tc=;
- b=Pe51M5e8zc/j6gygOui5Gypat48xQBPNJVeDtNZaZ4PDg7n24gvYEfQT
- 4KaKBVtK0UYjSOFGEKx4pm1mvx5896boRvVu1uTzBFAfUC/Zt8l0aNFhu
- fPgeKVofz3Oobov8Lmi3L1nxsJFSIbD2betZ/m7unwtzsnopyzpA6+nMU
- +qc0NEHHogc0mHUhx4/DOR3UZF820upKXhkdMOt6RWSwm/hF1YH3V8F1r
- rUUbHmjB30Xhs+44F0xCghlVt0XGo55zbghbz8sNjV0H30L7UwkbNzzEX
- kBzGfUSldV8++bqLJm6w4kjtT0oRemQBuwigXobhh+nbAg45tMFl1EzXV g==;
-X-CSE-ConnectionGUID: MPBDz3maTAG8Xuk6L+1VFw==
-X-CSE-MsgGUID: dDI9hY8ESTaknZDPTZaKlg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5243110"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5243110"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 13:02:16 -0800
-X-CSE-ConnectionGUID: mNacqCbwT3iKRizaE6Wzsw==
-X-CSE-MsgGUID: uNmnpZqIRz+9q4DTyeVNdg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14480844"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.62])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 13:02:11 -0800
-From: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
- =?UTF-8?q?=C5=81ukasz=20=C5=81aguna?= <lukasz.laguna@intel.com>
-Subject: [PATCH i-g-t] tools/intel_reg: Dead code removal
-Date: Thu,  3 Dec 2026 22:02:05 +0100
-Message-ID: <20261203210204.1530249-2-zbigniew.kempczynski@intel.com>
-X-Mailer: git-send-email 2.43.0
+ d=google.com; s=20260707; t=1796336406; x=1796941206;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Wu7+FTj54epHtx7xZIfZ6ITX1jiZF0lEdDY+bZdd+aQ=;
+ b=TKeaYUkoXmQFIWmt+mjrmuMYlOw9MyBCOjz3D2BdQNYY2YlflANPYnIa1m/xyzU2+o
+ tvkzP5k3ttBxTcmPuizCEoX3UEmr7Bm3eUk9nNRUy9HcN/CBhiQUgha5zpv9WZH422KG
+ 3sM8I0IEitIWnhQywOwFZAAvl5hJtzKXmvOP+lghVqthfrqcOh2XwnJ2xP0QOR5aFFJu
+ XdqloYc49MLLjeHIudOJN/RpAIbdpqMwWfomIzoJlxSdV8iQLxfxq4lxYwoTosrQePEx
+ E7XrQMUluKVKUUceHulQoHoNGwW3MT9ZXHDEzzSqFdXI74rtlIsS6KQ6iUCo2jr/gtpG
+ P2VQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796336406; x=1796941206;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Wu7+FTj54epHtx7xZIfZ6ITX1jiZF0lEdDY+bZdd+aQ=;
+ b=UotZCgEaIu4zeetelsL5IyokLaVRnJQK58xp3ZKf+uncT/e+LO91V5AfP/BIDrVxpY
+ aytZxy3FYExNziKM+3Bo2B0JYPWmwkqLJeCnTlh/LQs7NKcjXjf/kAdNGGx62YB5nR67
+ peYkulWrRihZN1YYKYm6ijQlcoxQdTUWNd3If9XVzBnudwmHaQUIi4mdzoXfHoz/hRgv
+ O8mHU1hI/oy1hra+zMlisUFhqYXODSuiRCa8mKPSpWGuYWV1O8vthyaq27A0aaFKtXz5
+ SJmllgNddPi8+udRU5Dn+vkmITje8yLwwWTxXfhKnEIRflwsFwqBzcJ1uscnhlRt0Nvv
+ givQ==
+X-Gm-Message-State: APuU4Z/uLN7fJ69asBw0rziyqaviuOdMXjYrNdWxd9ZvztlBaOOWL4sG
+ T3t+U9NFtvZKnD9H4wXNmh5ac/lrSE6QSSbNswGcf8mkf/gP1bzxQZajhw2xnV5Fy3paLvdNhNo
+ YiQ0UCj+iwMZZss/hCAqGOtc0B4EmaHKJPAyTm/te
+X-Gm-Gg: AZFdTZfAIEKqoPmmaPHi9KFQZdcFSUCXg13n1/qGg5KlwOmqw2W9P2nQEZU3C22xL4I
+ P8F2kXYorq52xZVPJYErQzi4rR6qi0elsBeErGGyeELhCNQIz1016eSfkuhSz2D1Pyl+3Az9ego
+ BgP2jYYPJlzu0UcgZ5SwH5O9xFCqN5iGrcnLAO3/zGL2653jLISrQRcgKKvqxjFKWFtFeCwsatk
+ TFZz2I+1PYnfeUIxnsCEkKPKMEcAiKe11i66yQ5OEtIjwDdLN5MLNpqJodOXCVUmZTV85a2EfX/
+ 3y9CGLlxY0l3ysyMiy0Bvhtg5KHdMJ/puK6RPinu4pUOJlEWv/kb8YC3EyptRUoAqLbd8HfuGHz
+ 0EzIg0HlJA9lwe+tI/zDQELx7mP/Mbe0t6wj0WePj+5kEGMWGa8vUYfrMzAaPD8M6ApofKa5dY+
+ +EoXBmDj7iFGIR
+X-Received: by 2002:a05:701b:420b:20b0:1b5:d768:1402 with SMTP id
+ a92af1059eb24-1b5d76815e7mr52671c88.11.1796336405836; Thu, 03 Dec 2026
+ 14:20:05 -0800 (PST)
+Received: from 913411032810 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 3 Dec 2026 14:20:05 -0800
+In-Reply-To: <20261203165233.770085-1-contact@emersion.fr>
+References: <20261203165233.770085-1-contact@emersion.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Gil Dekel <gildekel@google.com>
+Date: Thu, 3 Dec 2026 14:20:05 -0800
+X-Gm-Features: Aa3M54oeuDq_tdO8_vo_Uq-3v1wuu4xsTsM5SGONB-xiB-6o0KUPP3KMNfa1AEs
+Message-ID: <CA++eeRMJ8R2EQQrPfmPw55iir4xco=ReihNv1goR+WUZTqQf9w@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] lib/igt_hdr: switch to libdisplay-info for EDID
+ parsing
+To: Simon Ser <contact@emersion.fr>
+Cc: igt-dev@lists.freedesktop.org, Jani Nikula <jani.nikula@intel.com>, 
+ Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>, 
+ Mark Yacoub <markyacoub@google.com>,
+ Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
+ Ryszard Knop <ryszard.knop@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,40 +103,21 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Likely there was some overlook during review process but executing
-device scan is unnecessary when using pciaccess library.
+Hi Simon,
 
-Remove igt_devices_scan() and igt_devices_free() as they are not
-needed to call pciaccess functions.
+Thanks for fixing the edid_blob leak in v3. This looks good to me.
 
-Cc: Łukasz Łaguna <lukasz.laguna@intel.com>
-Signed-off-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
----
- tools/intel_reg.c | 2 --
- 1 file changed, 2 deletions(-)
+Reviewed-by: Gil Dekel <gildekel@google.com>
 
-diff --git a/tools/intel_reg.c b/tools/intel_reg.c
-index 49afe91c080..aa81bc8161e 100644
---- a/tools/intel_reg.c
-+++ b/tools/intel_reg.c
-@@ -1220,10 +1220,8 @@ static bool find_dev_from_slot(struct pci_device **pci_dev, char *opt_slot)
- 		return false;
- 	}
- 
--	igt_devices_scan();
- 	*pci_dev = pci_device_find_by_slot(bdf.domain, bdf.bus, bdf.dev, bdf.func);
- 	ret = is_intel_card_valid(*pci_dev);
--	igt_devices_free();
- 
- 	if (!ret)
- 		fprintf(stderr, "Cannot find PCI card given by slot '%s'\n", opt_slot);
--- 
-2.43.0
+I'll follow up with a Tested-by soon, though no need to wait on that if
+it's ready to land.
 
+Thanks,
+Gil
