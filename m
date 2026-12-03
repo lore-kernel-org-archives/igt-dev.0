@@ -2,96 +2,160 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E01B606A322
-	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 22:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450A1606A32D
+	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 22:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=prhsj8Tg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WGz7HUF5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E286710EB5D;
-	Thu,  3 Dec 2026 22:22:11 +0000 (UTC)
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 57FA510EB72
- for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 22:20:19 +0000 (UTC)
-Received: by mail-dl1-f54.google.com with SMTP id
- a92af1059eb24-150ef97e790so1319c88.1
- for <igt-dev@lists.freedesktop.org>; Thu, 03 Dec 2026 14:20:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796336419; cv=none;
- d=google.com; s=arc-20260327;
- b=dXpkBp5QHpjVpHfr0X25Jt03p2Jw0UBeKA6Gvmg2EPKqOe9GNmFGkTOlhmlWJhcDH8
- 6pm2u4S5syD2ApK5s3JGXECr4aC+fyII2nJ05Exmr5oYondFu8LcXSvzlKrBt9d/6ToS
- G5MLpa8jhx2iQyk6lr9hIJwdU7DlK3QC5LXYSI7tfYgilqc7KvUNVUcxZwQB2fYIwpIq
- /TEqgfBxvtQvg4HnJLC0G0noZyW7aW+NGSyVYRE4kttXZTNBM6VkFMKI0YwaJmxaWSaY
- UvVgxOdUMpKBtRNWxVKncXfQ+ui1fKwOp7aaKcZDwKNp2ibKm29ZT5nvpi330sNjvvMm
- lXpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:references
- :in-reply-to:dkim-signature;
- bh=Pgk+xzQ+R+vdTZHrbGoBogg73PZqizuBWxe3kjzBCjw=;
- fh=JyXPOAuNHPP1NCZE778qcMov+/HBZ4ewg42L7rcEtNc=;
- b=NLlKxFdmvshx/LB4sv+Uw5mKfsdihTHmY4x3BS/caj5XTJKYLy/cbRMLLCghY/1U1U
- jztSMqt/huhhOm/qz9+S63/XIqrOw9J5o4k6aJRlWbEP5kNSwITZYWahDGm6iuHsMFiR
- 8JlgXqMawYso/3xfvfNc984kRVvkTQ3WoPI8IyEMsgHZdu/dxCG7yu+JUVd9UH2Guiv7
- u0QPtCboxAM33r0ACBYwzK3C60kOnzmle667zACQDNt7vzP/iEejPRzO8DOJTLQh5Kq3
- K23F4kYqy+JjCEw4RqKP9KO2Fk8Fei5tFv7jNk/SjS7CSI0xVsIhpxURpE4nrkTViG7w
- LSKQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id E71CA10E617;
+	Thu,  3 Dec 2026 22:39:10 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A75B10EB8D;
+ Thu,  3 Dec 2026 22:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796336419; x=1796941219;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Pgk+xzQ+R+vdTZHrbGoBogg73PZqizuBWxe3kjzBCjw=;
- b=prhsj8TgzfYiBPLI9iefVqpUxcSNEjngb4UMUuyJ5XzHEiJXpHC7jPgp7WQm3n7s/q
- vRJlrgQSXjL92NGb9Ymm/A0ukubcBS4i91zqRvwkMzIZQ/o7nmkmUHKTJ1gzCu1tI2iD
- jutIyqBDJsqUgaVwWnt8vpMa1T5X60RMeaUUB/yJueCvCaIgdtGX8bRoGbSOLVLONPBe
- tApQFHf9sdwXcq/G0eX+ITox5QCm6BAhU9GT3PE5oV4It2tzann9Lu7zUluFfM8r9UCc
- fKyINqsvxC0rNyZPlb96oTTHuhAFE6C7O3AFtKoRatfrEQIvmPgzgRz/jbxMfUSBNfMH
- 3IlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796336419; x=1796941219;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=Pgk+xzQ+R+vdTZHrbGoBogg73PZqizuBWxe3kjzBCjw=;
- b=VTCjLC79yJ1406U3Xj1WQsQeiBMjqTlY7rYSrPw7CmRoQ06nFKbQr/85rsIuO611tb
- +uoNvCX4e9iE43f0zxGC90AIr73fqzXwCk+QQq23BJ3LUCNQKzopnwrLTFDcqmARdeM/
- sXrhq+3DAx3l0ZcPxDcEfn2TMI6fu9aXvf9cwUzi5oVz1JYUrHpaws6uPzVMP2/1oHTz
- qJhsfNhw/UGly1aPiZgR/nH19SlMvN+9nG8kZJIWnpNjl5YUF9LEqUTLnJqmL1lsfHUf
- gpRAnxZ9iB/HwEj8Nu6FBQK4B326r3iVTEPP8LpP8l0Q9PJBQDrs/+sPf5Qzm4mF0k76
- HQ9g==
-X-Gm-Message-State: APuU4Z8QJpMQBNrXA+G39QJk2j1mCcz7TZeCtgObPccJa2IDPyv2L4LO
- FKr5pODbpYsMIraslgRhVgJl3hboizuo9yMmdJN/+w4VPsGnttzAqxWdxEjcrZO5XOEtmirlDcV
- wbbugl7KAxgBxoYPbk/+qMnD/Okkj/iJxrdW9Hu52
-X-Gm-Gg: AZFdTZdVlkHfeqEzNEQWlwiLK6FNDjMWOgEPayMgvIt1YnVP7DtnSLmd0TovmDFIbSh
- 2Is9fjKr5UoA3PbbaauhJYuBhjtA4go5vHnETlOAUEtg2qZKw7XP77cG6ZpprZfLm8clU//cg3L
- JT0ga8ankOiR9DOwXTbn7YtqnJqf84/KJ3cFQKS6Gn+n57E2OOLpootPds9Ru6eecVmo3lnkS3P
- p/ZIRlAP+HujuGX6hOpuiaAwd9DRbuI5ZD0C5+LRamQqVkuNH0e3VcvbsevXIheQUZxznE/+P4u
- /AF++oW6qXDK+Hyq8xuuqGDsKKClYPuaf41Q+KuyH0IlBMwJLl/N6uQQxQK++0LhvnADAP4DgzU
- a1zMbj5CuDntW/KsWC0QlfioQoexvbn5ORXBZlKcyY7l1GSW9YhwjgyrDk7bTmAyK/qiDUaNwSJ
- 4l9vCZH0jIdptI
-X-Received: by 2002:a05:701a:cc96:10b0:14e:e4bf:7974 with SMTP id
- a92af1059eb24-1b5d754a167mr73488c88.4.1796336417586; Thu, 03 Dec 2026
- 14:20:17 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 3 Dec 2026 16:20:17 -0600
-In-Reply-To: <20261203165233.770085-2-contact@emersion.fr>
-References: <20261203165233.770085-1-contact@emersion.fr>
- <20261203165233.770085-2-contact@emersion.fr>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796337482; x=1827873482;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=nUMSlUk6ywaD9gd8c/SvXrnKEOvHGEZjXMFF+uCKPgk=;
+ b=WGz7HUF54G05h9bgubGsetoKHuIZP1NFXcnK3whkuVHR5l4Xiskz2b7I
+ Xbbow9RQonjGeUxWnCiEZNYeW8ng1agasAl0VYm3xZCZfZnOjoYqSRHmv
+ 9rEdxsTz8ZbbqCRULE0eQ+WJydi9sqPel6YkHAX6akaJyh1LT0v2V5916
+ OzI8wwGJBUsX9wZPteYdUrwlRgw5qvpQPiJC6BpIC8K5cmDqw4PvtdFFq
+ w4pLVCm3aJlIk6PwAr5tm+k3CKqZxYKes1FTZJCh+p9V9FUHO4QqUAMM5
+ DHKfhFsEb2L8OW0HF1D+so0htCrV9dPjOLcP3cgXkwmnb2byG5CdDPAPb w==;
+X-CSE-ConnectionGUID: eIdAFI5ATLCIOTETKutTAA==
+X-CSE-MsgGUID: wUShKEpKRJiSGS+1/O454g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5330597"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5330597"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 14:38:00 -0800
+X-CSE-ConnectionGUID: k8br8mGOTxiEyWAUVYS4dw==
+X-CSE-MsgGUID: +ce5bBTCS4OjfTIYS7w4PA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14169053"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 14:38:00 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 14:37:59 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 14:37:59 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.8) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 14:37:58 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kaf2CIxjlcpoo+R3mCr9mUs4IXixQZqh25XzIF/rtl03TXu7gZhiXSbKHzgAKnf6kN+e6yJXhpxaTPXJvVlBgQLzRrNAXRxEY6wRo0Ccxk4Bq9RLX7TatyibcWZ/WHz7DPSVVxvI3tDXbuzzaznGnLVcRo3cfYeCiAM47zrcm7Yq1vHNDpIKC40Dg3ww9DBGHLZV03Mid/YKx6Xc7y2d5ZPB1LE5Gn51iaHCN+km6jSmLLYkQiC1w4frwIP/V1/lQfgPaTgjs6hvtQ3+aUDRyZAqJSZm1/Ro9vWTUzyqmkJxhl51xtCSL98054XRr2kH6YB6MfbuOMnpJ3UvSq+9hQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nUMSlUk6ywaD9gd8c/SvXrnKEOvHGEZjXMFF+uCKPgk=;
+ b=ej7RD529GRwkISqCI62LX3Ea9d6YSpVi6j0RbtWbRsmpVKwtHtcC6FEiwIVp0JG0BtUyKhWxmyG0YKFQlc6wUb5WsShH/KbeqVusBAuBCnPlBfjXj1yDrIYd1S3HJ0ekDSWjZ3vWfvRgj9NtwPSryrIvHw5NQqi5k/936FGLzXoiB5d9HbSNIynMkQ49NHn8DRE+dn+UxgalrMAHiw3XP9hFYJ1Z4M+xJIWJqsLtiWT3TJN0EXqhKTPJXknueVHKXOjUqHCobf95fHSQPu8kefyBEV0b8CioH4iDTKVS3fLYIpo7WuKr9nVbsrsA35uXIfd8BY+QmeozOexAVoJbDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB183078.namprd11.prod.outlook.com
+ (2603:10b6:408:417::8) by IA3PR11MB9111.namprd11.prod.outlook.com
+ (2603:10b6:208:57d::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 22:37:51 +0000
+Received: from LV2PR11MB183078.namprd11.prod.outlook.com
+ ([fe80::74b6:e45c:3f37:ff0f]) by LV2PR11MB183078.namprd11.prod.outlook.com
+ ([fe80::74b6:e45c:3f37:ff0f%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 22:37:49 +0000
+Message-ID: <b32c0988-ad3a-4529-ae5a-f33fa088a72e@intel.com>
+Date: Thu, 3 Dec 2026 14:37:48 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 i-g-t 1/2] lib/xe_gt: Add function to toggle efficient
+ freq
+To: "Anirban, Sk" <sk.anirban@intel.com>, <intel-gfx@lists.freedesktop.org>,
+ <igt-dev@lists.freedesktop.org>
+References: <20261113021149.3941522-3-vinay.belgaumkar@intel.com>
+ <eaadf3ef-9dc3-4536-86e8-2641366e955d@intel.com>
+Content-Language: en-US
+From: "Belgaumkar, Vinay" <vinay.belgaumkar@intel.com>
+In-Reply-To: <eaadf3ef-9dc3-4536-86e8-2641366e955d@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BYAPR01CA0050.prod.exchangelabs.com (2603:10b6:a03:94::37)
+ To LV2PR11MB183078.namprd11.prod.outlook.com
+ (2603:10b6:408:417::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Gil Dekel <gildekel@google.com>
-Date: Thu, 3 Dec 2026 16:20:17 -0600
-X-Gm-Features: Aa3M54oPkvzT4DcReIlLc2uFGZbJ7Dx8BJ3xKSlJHETvHC2JFIU3SZKsZSy8Dlg
-Message-ID: <CA++eeRPw7VvMacZe5bav-C8_u4nHQU95oH7jf66HChEMc5SM6Q@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] meson: require libdisplay-info v0.4.0
-To: Simon Ser <contact@emersion.fr>
-Cc: igt-dev@lists.freedesktop.org, Jani Nikula <jani.nikula@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>, 
- Mark Yacoub <markyacoub@google.com>,
- Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- Ryszard Knop <ryszard.knop@intel.com>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB183078:EE_|IA3PR11MB9111:EE_
+X-MS-Office365-Filtering-Correlation-Id: 231a593b-ebdf-4e4a-f95f-08df518e0f6c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261009223027099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: PnAleOnI6qlJODKeHEjaCBC+KhgidFNvHdZBtwMUx8Ah7LN8T0RCIKTQczFdxcgG4Z5unaGXfQiRVE4/SVUqbRK9fSYgx5IyOBiKjwRmPDG4sFX2QbJXR3mTqCnNpNhkPg0BLLzQEcq/Vhqs8ob2+zbeXZh92E49h7Xi0bwzpselCadnLaKkpdkGubE1cM5k8rk+H6Fw+DPCKCkd412ImrpBBk3eZghMdkzVfiL3x+leJGI43Edh3OPjTH7eJ6JL+XFzilKj6UKpY6ZswLVVfcdYhzO1gmmVhy6YyrDp7XMDOdjo/5DIQMVQ7W+/thT6l/Y6qPQ6sPg0u4Twnm/m+RNlBFshzmSMQ0Auxj3A7RF/jslH2g6svp1tY+MaCEL3h/z1DwBmUTHqOBZZ34TM9pDNAqQ0iJKEzObjzIGFb71BXmpFjJQ66c6jEbNgJ3C3svSJojm/hLUj91yNJMg+P6Yx0vC6fx33lsLaxTib5Xw1FndlIMkO5Yub+fzyMQ2Q5iNTdFeQzUax+jZZkTwmZqu3E6d/3/kyBCVR4xlnUJIuzRH94x/Jy4lGTVrpDvp5hmsWOsAIaQa8SFhYJsBMQSA2tIvxqBJNbT1a6MGTBYaPsYijB8LEKEFiPnzQ7wYw
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV2PR11MB183078.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QXRYdlJaSjdxWUllNkxMYlp6V0ViNXRxcWgwb3lubDRuR2NyQVlFMHZNamZE?=
+ =?utf-8?B?eXVMQURyTlZHeVpnWmVUTENFanBNblJVaDNEeVFkcEJVZWZqbC9MZ0pnU2xZ?=
+ =?utf-8?B?N05XVVVHNS9GWGdXcXkxSXZpYithNmVJMXJOTlY4Y0x4VVc4SENMb2cvOWNE?=
+ =?utf-8?B?WnRUU1VPd1RZcDhoM0E3OTdrUzAycmhTS0JjSWhkc1RlY3NuVFVRUXlYMDBG?=
+ =?utf-8?B?QXZMcnk2VnVpbXkrQWh4WUVtb1pjbUhzTndnK0JldWZMY29CYW1zd0pXdlJ2?=
+ =?utf-8?B?MzRTUGI5eW1VMW0vMDc1RklteDlwOXZxWDQvNXZNVWc5a0pyVlRQeGJFU1Zo?=
+ =?utf-8?B?OW54Z1dWTFlxSmpiR0tBQTg4VVZZYUwrYTVVbkh0TytZTnZBMXJEQUZmdkpZ?=
+ =?utf-8?B?MXdJRjBtcXpjOC9zYU1qL1pBaHJiS1IvUUVTdFNBQ3VWU0ttcERSVVpLU29l?=
+ =?utf-8?B?c01FcU83M2FuRkF6bDlpYXpjN3psNFZzRkcybCtrZ0M0dnFjNksybnc4UHYz?=
+ =?utf-8?B?eXh6WW91a1dleG9ndXBlNW5CVFlCdFgvM3FoSXRUZTkwNnFwa2E3NVZ1cmRJ?=
+ =?utf-8?B?akNaQVdTVVE3MXhKV3Q2YkFPVHRNTTBZRlJvRitGWituVEJON3NSYjQ1dXNj?=
+ =?utf-8?B?Uk1vZTlJRlJ3Q0t0T0JPZXpob25jeHFKZDlGMXo4aHBrK2F2ZkVOc0FuTjI3?=
+ =?utf-8?B?bkdWeVJKWGxNZWNaK3RMSnhJN1FZbEJIcTRucmd1WWl6bERDWTFBUzJLL3lE?=
+ =?utf-8?B?SXl3RnBtalBBUitIWG9ZQmxhcTR5OFM0NXYzbE92djd2VllhRXA2bWJmLzRI?=
+ =?utf-8?B?TU5aZFBmNVpDTmllcGs5OVI1RytNcjdxUEhSVWxxa0ZvOStyQ0R4M2kzY2hD?=
+ =?utf-8?B?KzFZdmVhV3hxR1ZyYlhtTnZMb05jcUxtV096cityV0VtbXR3NmJGbldLTFVE?=
+ =?utf-8?B?cUhiekU3YXQrMzd2azFtTG95OGx6VVUydFpld0ptc0dxTWNJM3dzSWxIUTlx?=
+ =?utf-8?B?S1BkN0xiYlpEekV2a0cxZVhxaExVSCtrRzNwOWp5N2FlVWV5bDRCeCtkM3B2?=
+ =?utf-8?B?dnl3d0NIQzNaTDdrUHpxeEhaZTRIQk9xMG9wZDhVUU5ZN2tING4wSDlMY2RY?=
+ =?utf-8?B?c3hSTjhEZmFzdDJnQnZlQnF1N3RKQmd2Z0drTkUzQ3BzeTcyZ3FmNmNCMkJu?=
+ =?utf-8?B?eWdGdi9TMHdaWFNXOHM3ZGhLR2NFc2pYZXd5dVE2VUd3VzlaWTloSTlwdm1H?=
+ =?utf-8?B?d040K3laM1RLTXZsVlFuNkozSno5NEVJVDFVdkp1MUR5a3ZCVXhIRWNlSnJ5?=
+ =?utf-8?B?Tk1aMXhJWFp1K0EyV0loK3VaOTFFR2lQR25Ld2dFZStGZHFqTkE5cXpDMEU2?=
+ =?utf-8?B?cWprNWo2M0QxRy9yMVp5aERqWUh6cUJOMU1xRlB4ZmlPOG5KeGlhK2JXQ3Fa?=
+ =?utf-8?B?M2RSQlhrMElYVUhMb2dTQkZnaE1JcW95UGlwc0VjL1FqMUQwc0ZNcngyeHZT?=
+ =?utf-8?B?cE02WWNyRWd0VVJMc1Zjc0orZ2RmekJvQkdLUUVXVlEwbEtBN2hSa2lRWEZG?=
+ =?utf-8?B?bXYyUS93a0krRFV6OVlvb1pQR2pGUnZXNWc1eklpM0V1aVdmTDkvNFlPZ2hp?=
+ =?utf-8?B?ZWxrMmsxRGxJd3hDdHBZTjgxcEtXSGxGbUpEek43SHdZaGVVaEJsWm53R1o1?=
+ =?utf-8?B?ZXE4bnYwZWpYWjZyM296TEVyTU1Oc05UcVVTamdjVEhvUHhsck13anBIWWFp?=
+ =?utf-8?B?bTJ6dTRlOTJaTW5PaHEwWWpxWUZ0R0ZRbXFrKzljcjJBVkEwKzBwZlFUOHdZ?=
+ =?utf-8?B?ZTBQRXFzWENxVytQQmVEdDkxODBRRVlPb280eXBrNXBGT2tNNWdTSXlrYUtQ?=
+ =?utf-8?B?eitHdm5oakJ5TWUvb3JvWThhYm4zM2daZWRHa2hBZWxuZDljZUpkajJIUlRB?=
+ =?utf-8?B?UFRDa3ZIYnlReGxCZVRkRThtNTJESzU1V3FDLzNoaXZQaEk5eVVNNFVqTGRr?=
+ =?utf-8?B?d3NCamZJeFBKNWpMaG9qRkxzaWRueW9UU0ZzMTE3NzB1cFk4K0pwbmUxWGo2?=
+ =?utf-8?B?dW5hdkExdTFDVkFnUDVkeS9nS0VJTHRFWWt2UytMNnk0OG8yRnk1ekFSSms3?=
+ =?utf-8?B?elBSRStwaDkwL2ZrV3MyTHlRQ3pOb2tLakN4SzRWNUJTdHZOSS9nditmRUF2?=
+ =?utf-8?B?TFBYVmFSWnQxcGNkNjdMM2lFK3c0bWlUNGYzanBUNjJSVHBPMHZiVWc1R3pY?=
+ =?utf-8?B?VnF6S0lCUzFLSHVicG9raC9jUHRhSXFuRTRQcHFMVWRqZTUzREdEQ1ZMWGNm?=
+ =?utf-8?B?WGxrM0dlZXpJZmxLU1M3U3VlampJblJCY2FVeVR4aDd4TXphNHhDLzgzc09z?=
+ =?utf-8?Q?sRaH+oUAB/67aU8o=3D?=
+X-Exchange-RoutingPolicyChecked: AwTOFE77RqJ+8sLnHNwRH5MmKFm4HeVGoYWVG47UAg8X6go1g60HJ1YWZAWl8b/f6kVVD9skSdCaZNQvrRtQ1WCFC/jNJPctKK4LViLU61GzRG7Yv6vQudmpBwsf2UQ43gFqEGita2CMePs11budyn2iVjNHagXCWlm9s5xanWl8OxADoGZuiowCiDI66dsQgxjMgtYSu5xFL1ZaUhV7Luw2tDuDWpggOKabqQOjkMewnNqh4sYm1VixIukVhJqShwhqKYiCtzc9V0Syqh4bCj5aKNh4xUmGh9yDGNIHTEftB6vizc95HB1kKkVtHYQRPUodhakph/m7GSeTEFxWAw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 231a593b-ebdf-4e4a-f95f-08df518e0f6c
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB183078.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:37:49.7204 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hhosFuBsFAq2aePRp/aPNkGP79OXmYe5QfqZUuP1r/r7hAyUIc58IL5vlE4mnzh3y9X8i2miuMP8PgXvKbP26lz1lj0OA6eJ6pFOdbCIa+E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9111
+X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,28 +167,136 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Simon,
 
-Looks good to me.
+On 12/3/2026 9:38 AM, Anirban, Sk wrote:
+> Hi Vinay,
+>
+> On 13-11-2026 07:41, Vinay Belgaumkar wrote:
+>> This writes to the use_rpe sysfs interface to toggle the use
+>> of GT efficient frequency. The KMD patch that introduces this
+>> sysfs is at: https://patchwork.freedesktop.org/series/178352/
+>>
+>> v2: Address review comments (Anirban)
+>>
+>> Cc: Sk Anirban <sk.anirban@intel.com>
+>> Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+>> ---
+>>   lib/xe/xe_gt.c | 59 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>>   lib/xe/xe_gt.h |  2 ++
+>>   2 files changed, 61 insertions(+)
+>>
+>> diff --git a/lib/xe/xe_gt.c b/lib/xe/xe_gt.c
+>> index 1f0b77986..6f33df890 100644
+>> --- a/lib/xe/xe_gt.c
+>> +++ b/lib/xe/xe_gt.c
+>> @@ -345,6 +345,65 @@ int xe_gt_set_freq(int fd, int gt_id, const char 
+>> *freq_name, uint32_t freq)
+>>       return ret;
+>>   }
+>>   +/**
+>> + * xe_gt_set_use_rpe:
+>> + * @fd: pointer to xe drm fd
+> The Xe DRM file descriptor.
+ok.
+>> + * @gt_id: GT id
+>> + * @val: Value to set use_rpe
+>> + *
+>> + * Set use_rpe. Function will assert if the sysfs node is
+>> + * not found.
+> There is no assert for the sysfs node operation in the set function.
+See  igt_assert_lte(0, gt_fd); below.
+>> + *
+>> + * Return: success or failure
+>> + */
+>> +int xe_gt_set_use_rpe(int fd, int gt_id, uint32_t val)
+>> +{
+>> +    int ret = -EAGAIN;
+>> +    int gt_fd;
+>> +
+>> +    gt_fd = xe_sysfs_gt_open(fd, gt_id);
+>> +    igt_assert_lte(0, gt_fd);
+>> +
+>> +    while (ret == -EAGAIN)
+>> +        ret = igt_sysfs_printf(gt_fd, "freq0/use_rpe", "%u", val);
+> Better if we limit the retry limit here.
+ok. There are other places in xe lib where we need to fix this as well.
+>> +
+>> +    close(gt_fd);
+>> +
+>> +    return ret;
+>> +}
+>> +
+>> +/**
+>> + * xe_gt_get_use_rpe:
+>> + * @fd: pointer to xe drm fd
+> same
+>> + * @gt_id: GT id
+>> + *
+>> + * Get use_rpe. Function will assert if the sysfs node is
+>> + * not found.
+>> + *
+>> + * Return: use_rpe value
+>> + */
+>> +uint32_t xe_gt_get_use_rpe(int fd, int gt_id)
+>> +{
+>> +    int err = -EAGAIN;
+>> +    int gt_fd;
+>> +    uint32_t use_rpe;
+>> +
+>> +    igt_debug("Opening attr: %s\n", "freq0/rpe");
+> It should be freq0/use_rpe also I feel sassing a fixed string through 
+> %s is not required.
+>> +    gt_fd = xe_sysfs_gt_open(fd, gt_id);
+>> +    igt_assert_lte(0, gt_fd);
+>> +
+>> +    while (err == -EAGAIN)
+>> +        err = igt_sysfs_scanf(gt_fd, "freq0/use_rpe", "%u", &use_rpe);
+>
+> igt_sysfs_scanf never returns -EAGAIN so the loop will be executed 
+> only once in all the cases.
 
-Reviewed-by: Gil Dekel <gildekel@google.com>
-
-Two minor non-blocking notes in case they come up in CI:
-- .gitignore doesn't currently ignore subprojects/* (with
-  !subprojects/*.wrap), so a fallback clone leaves an untracked
-  subprojects/libdisplay-info/ directory.
-- build:tests-fedora-oldest-meson currently tests against meson 0.52.1;
-  until Fedora ships libdisplay-info 0.4.0, falling back to the wrap
-  there will hit libdisplay-info's meson_version >= 0.60.0 requirement.
-
-I'll follow up with a Tested-by soon.
+igt_sysfs_scanf() and igt_sysfs_printf() both use openat(), which in 
+some rare scenarios, can return -EAGAIN. But this gets absorbed by our 
+internal functions, so I will just remove this check for both get/set.
 
 Thanks,
-Gil
+
+Vinay.
+
+>
+> Thanks,
+> Anirban
+>
+>> +
+>> +    igt_assert_eq(err, 1);
+>> +
+>> +    igt_debug("gt%d: use_rpe %u\n", gt_id, use_rpe);
+>> +
+>> +    close(gt_fd);
+>> +
+>> +    return use_rpe;
+>> +}
+>> +
+>>   /**
+>>    * xe_gt_get_freq:
+>>    * @fd: pointer to xe drm fd
+>> diff --git a/lib/xe/xe_gt.h b/lib/xe/xe_gt.h
+>> index 9ef15d7dd..7f824ca63 100644
+>> --- a/lib/xe/xe_gt.h
+>> +++ b/lib/xe/xe_gt.h
+>> @@ -29,4 +29,6 @@ int xe_gt_count_engines_by_class(int fd, int gt, 
+>> int class);
+>>     int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, 
+>> uint32_t freq);
+>>   uint32_t xe_gt_get_freq(int fd, int gt_id, const char *freq_name);
+>> +uint32_t xe_gt_get_use_rpe(int fd, int gt_id);
+>> +int xe_gt_set_use_rpe(int fd, int gt_id, uint32_t val);
+>>   #endif
