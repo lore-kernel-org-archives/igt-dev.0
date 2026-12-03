@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9865606A332
-	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 16:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F018606A6A4
+	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 17:03:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=emersion.fr header.i=@emersion.fr header.a=rsa-sha256 header.s=protonmail2 header.b=jjo75STE
+	dkim=pass (2048-bit key, unprotected) header.d=emersion.fr header.i=@emersion.fr header.a=rsa-sha256 header.s=protonmail2 header.b=QMGcL1Qb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 529E410E7CE;
-	Thu,  3 Dec 2026 16:54:59 +0000 (UTC)
-Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch
- [109.224.244.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E8B110E7CE
- for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 16:53:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C376112AD2;
+	Thu,  3 Dec 2026 17:03:24 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D33FF112AA9
+ for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 17:02:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=emersion.fr;
- s=protonmail2; t=1796316781; x=1796575981;
- bh=lO9NCia0E6SBvml4t/wDyX4O+Aoqo9I+yAoOsy3gRUA=;
+ s=protonmail2; t=1796316794; x=1796575994;
+ bh=kwlLrpZ4vM+27lXbAjBroV0H7nT+ZHaGBA4Af0EqqD8=;
  h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
  Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
  Message-ID:BIMI-Selector;
- b=jjo75STEHA9/JQwxYyePuxtNN2Var2z6uYMYDqNa+5HucZJquYUJthEa1tU9sPk+X
- C0NotVXaQexfnpRpuO3uISHa6LbqgbUlhcj+CEqsM5CXDDct3sSM4MmDZWn1PST6DU
- dowb+dllzsdEa/VWkuC1oxFubGjYRYhQV67Lijo4bYBzrrxDUjH5AKAthxU5eIJXPD
- sP6p6Z3+ecKyo30T1LYyBvOArtrMf0FW12EvufPvGGX1P0YuLNe6UAeFpevjDOqav8
- E7qq4/wSDlTZh/TzzqfYv+jcngdTJv5n0FytOGmUIUmxd1xcRKy3/KMDm53vWToCeg
- eDCYOmXWPbgWg==
-Date: Thu, 03 Dec 2026 16:52:55 +0000
-To: igt-dev@lists.freedesktop.org
+ b=QMGcL1QbqZ2S9taDXEvVWM6yPC2ob9oKCgjoYNs8gVcDer4qxtic7xOTBoQNXuUew
+ ZBgoysDs5WOaBK+E6X1EeTanePk5Gj2LiFG47kjcDC9NqPUX72iYaFP78bekhJCOpP
+ xQ8pR6RJlhrUQag76C7mtaashTxKGwsYB0Q7CmaKPTG9D3rqiypvVSXxCCM9TqXEl3
+ Xm6TsEUV0ZVY//rMpbf1hJE7QzsOPNUmvw7RM1HSXXBniVl0MX/SEjP1dn8A1KinLE
+ J+deVij5MkL4nS18njWKtiJlg+dJHmAFEcmVsIn9sncTH7q8ODO3Fib7L/PMM9NYDT
+ TEVJ3Gy8iX6UA==
+Date: Thu, 03 Dec 2026 16:53:10 +0000
+To: Gil Dekel <gildekel@google.com>
 From: Simon Ser <contact@emersion.fr>
-Cc: Gil Dekel <gildekel@google.com>, Jani Nikula <jani.nikula@intel.com>,
+Cc: igt-dev@lists.freedesktop.org, Jani Nikula <jani.nikula@intel.com>,
  Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>,
  Mark Yacoub <markyacoub@google.com>,
  Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Ryszard Knop <ryszard.knop@intel.com>
-Subject: [PATCH v3 2/2] meson: require libdisplay-info v0.4.0
-Message-ID: <20261203165233.770085-2-contact@emersion.fr>
-In-Reply-To: <20261203165233.770085-1-contact@emersion.fr>
-References: <20261203165233.770085-1-contact@emersion.fr>
+Subject: Re: [PATCH v2 1/2] lib/igt_hdr: switch to libdisplay-info for EDID
+ parsing
+Message-ID: <6y8bG0hTiqlvTiUgwCaRJKF2QrtZ6ImM5DYm7-o7LnRwIryGKc70nVtK4AFNPAGE6FtNZ6EMXj_oTdJRM-JVYkGMCaeqy9-MNwUAWaJrJ28=@emersion.fr>
+In-Reply-To: <CA++eeRNy4W7NuFXWwi1PX32a1toc5VZ8zYixv=MUEGtd1tOH_A@mail.gmail.com>
+References: <20261126100201.606756-1-contact@emersion.fr>
+ <CA++eeRNy4W7NuFXWwi1PX32a1toc5VZ8zYixv=MUEGtd1tOH_A@mail.gmail.com>
 Feedback-ID: 1358184:user:proton
-X-Pm-Message-ID: 17b463649cdae86aa4bb8343a1d1fa931af69bdf
+X-Pm-Message-ID: 697780cccc527460109cac8605e7af56996aa15c
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -54,77 +55,25 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This version looks up CTA extension blocks nested inside a DisplayID
-extension block. This is required for upcoming tests leveraging
-igt_hdr helpers.
+On Tuesday, December 1st, 2026 at 21:26, Gil Dekel <gildekel@google.com> wr=
+ote:
 
-On systems not shipping a new enough libdisplay-info, a wrap file [1] is
-provided so that Meson can automatically download and link to an
-up-to-date subproject [2]. This eases developer setup when IGT is built
-on distributions such as Debian. This behavior is typically disabled
-when packaging software via the wrap_mode=3Dnodownload option (see e.g.
-the arch-meson wrapper [3] used for Arch Linux packaging).
+> On Thu, Nov 26, 2026 at 10:02:12AM +0000, Simon Ser wrote:
+> > +=09info =3D di_info_parse_edid(edid_blob->data, edid_blob->length);
+> > +=09if (!info) {
+> > +=09=09igt_warn("Failed to parse EDID for output %s\n", output->name);
+> > +=09=09return ret;
+> > +=09}
+>=20
+> This returns early without calling drmModeFreePropertyBlob(edid_blob).
+> Jumping via goto out (placed right before drmModeFreePropertyBlob)
+> would keep the cleanup in one place.
 
-A slightly newer commit is pulled in by the wrap to avoid compiling
-a bunch of unnecessary v4l-utils code when libdisplay-info is used
-as a subproject [4].
-
-v2: new commit (Gil)
-
-[1]: https://mesonbuild.com/Wrap-dependency-system-manual.html
-[2]: https://mesonbuild.com/Subprojects.html
-[3]: https://gitlab.archlinux.org/archlinux/packaging/packages/meson/-/blob=
-/9fe4433580978cc020c813019b77238ce65ab38d/arch-meson#L19
-[4]: https://gitlab.freedesktop.org/emersion/libdisplay-info/-/merge_reques=
-ts/219
-
-Signed-off-by: Simon Ser <contact@emersion.fr>
-Cc: Gil Dekel <gildekel@google.com>
-Cc: Jani Nikula <jani.nikula@intel.com>
-Cc: Swati Sharma <swati2.sharma@intel.com>
-Cc: Karthik B S <karthik.b.s@intel.com>
-Cc: Mark Yacoub <markyacoub@google.com>
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Cc: Ryszard Knop <ryszard.knop@intel.com>
----
- meson.build                      | 2 +-
- subprojects/libdisplay-info.wrap | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
- create mode 100644 subprojects/libdisplay-info.wrap
-
-diff --git a/meson.build b/meson.build
-index e7c685116b13..ead7be9c5eb0 100644
---- a/meson.build
-+++ b/meson.build
-@@ -151,7 +151,7 @@ build_info +=3D 'Valgrind annotations: @0@'.format(valg=
-rind.found())
- cairo =3D dependency('cairo', version : '>1.12.0', required : true)
- libpci =3D dependency('libpci', required : true)
- libudev =3D dependency('libudev', required : true)
--libdisplay_info =3D dependency('libdisplay-info', required : true)
-+libdisplay_info =3D dependency('libdisplay-info', version : '>=3D0.4.0', r=
-equired : true)
- glib =3D dependency('glib-2.0', required : true)
-=20
- libtsi =3D cc.find_library('TSI', required : false)
-diff --git a/subprojects/libdisplay-info.wrap b/subprojects/libdisplay-info=
-.wrap
-new file mode 100644
-index 000000000000..6a771b10030f
---- /dev/null
-+++ b/subprojects/libdisplay-info.wrap
-@@ -0,0 +1,3 @@
-+[wrap-git]
-+url =3D https://gitlab.freedesktop.org/emersion/libdisplay-info.git
-+revision =3D 548330bca9bd3c6518cf4c6b38c954cfaabe782d
---=20
-2.56.1
-
-
+Oh, good catch! Fixed in v3.
