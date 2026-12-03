@@ -2,66 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DED606A322
-	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 11:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4670A606A333
+	for <igt-dev@archiver.kernel.org>; Thu,  3 Dec 2026 12:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nKhzpKwv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iPcGQ5wB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97B2010E04B;
-	Thu,  3 Dec 2026 11:52:04 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 784DC10E04B
- for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 11:50:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB49210E70B;
+	Thu,  3 Dec 2026 12:34:49 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ECF7810E6DA
+ for <igt-dev@lists.freedesktop.org>; Thu,  3 Dec 2026 12:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796298658; x=1827834658;
+ t=1796301224; x=1827837224;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=fUmtCMzTUs3GZIXBfRczaDHQ11WoMCa8iC46wOz85gc=;
- b=nKhzpKwvfRc0lYH+w6bevNPOfqTScrmsu0DyxoAG+KEc/uIZKNI4WGgY
- XGHtBNi/SjT+AWfTnzOl1LkXqAwr6qhVi+8fl/umdp0z3P82G2YuahMDj
- Z7K6QHYNqNtgljT7SydsWPJmzgdBIIrzVe5SA/V62bCAh1YC2jr/pW4BU
- vmMhf4k+T0HBibn3gXt3Ts4a8epgOZuajflt38bttpZxEz7v71Gx4SmFm
- LLWIcQmviQULeQ90H+AL/qcFOFrhjTrMkyT4PlFIzMFE31GaVQ1uHOhAs
- j9mdKlgZefV+mnZ28gkRUoetTiWSvfc6Q1TMQB3IFsTrK+lRbZrEb0ddU Q==;
-X-CSE-ConnectionGUID: pwgLEo/HTd2uAydR9llQhA==
-X-CSE-MsgGUID: hSBeMBsTQrec0+lXaTbOZA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5116818"
+ bh=BIsosJj/TIs9HO0TUQ/rf5inSjebXMVv7piuARTRtLY=;
+ b=iPcGQ5wBnzPRmYF9pwPtcC4Msn88QOEDKZ7FW3fvTkVR3Hxz3SFuq8RL
+ UxLdjLl5m4qYv+onkVdIq71//NhUfc1GjvlTn5ZsJL9+Tij1uOjRisWwE
+ fbP9pXt8kpNRlDUS1sezlkB7dn9rcmAXmuT7EJcCRs/cWJazeCIcCc54D
+ Pr6UYLg3dPwdcyaCfPUDBqlIFoOIDcLQmj5X7LNuellYQFRALk05sONrg
+ Ev3+8OxgqcViz7grEFGVS1GfXvFdWLpMqx/uGXKyER0rpT7ti216qo2Ct
+ XWrYA0zChmZLEZ0YRRAAmq55WYGyURwcrEpKmPOuvMk092PebAbuXGmOm g==;
+X-CSE-ConnectionGUID: BEk1n0kpSLSOII9V21KcUw==
+X-CSE-MsgGUID: cGmqNbSeSgaP1dKMz5IP/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5170076"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5116818"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 03:50:53 -0800
-X-CSE-ConnectionGUID: GvzFjSyFQJiL6QhUkhZl2g==
-X-CSE-MsgGUID: vX9hHK9+SOyjWJbEjg+2Eg==
+   d="scan'208";a="5170076"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 04:33:40 -0800
+X-CSE-ConnectionGUID: f22CmcYLSEeWmmjXY08KBg==
+X-CSE-MsgGUID: a+0aWNo3SKmI2+EuIIroDA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="13659493"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="14117019"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 03:50:52 -0800
-Date: Thu, 3 Dec 2026 12:50:31 +0100
+ 03 Dec 2026 04:33:39 -0800
+Date: Thu, 3 Dec 2026 13:33:32 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: Jakub Kolakowski <jakub1.kolakowski@intel.com>
-Cc: igt-dev@lists.freedesktop.org, Ramadevi Gandi <ramadevi.gandi@intel.com>,
- Srinivasula Reddy Pondugula <p.srinivasula.reddy@intel.com>, 
- Adam Miszczak <adam.miszczak@linux.intel.com>,
- Lukasz Laguna <lukasz.laguna@intel.com>, 
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: Re: [i-g-t v2] tests/intel-ci: Update VF and VM blocklists
-Message-ID: <gtlbrgpcwmrvvh5urh34ecv7nlmtdw4lfiahyib62l4syg6qia@22t75lsr3teg>
+To: Gil Dekel <gildekel@google.com>
+Cc: igt-dev@lists.freedesktop.org, Swati Sharma <swati2.sharma@intel.com>, 
+ Karthik B S <karthik.b.s@intel.com>, Jani Nikula <jani.nikula@intel.com>, 
+ Mark Yacoub <markyacoub@google.com>
+Subject: Re: [PATCH i-g-t] tests/kms_hdr: Use /dev/kmsg in invalid-hdr
+Message-ID: <gkqkwavr4ty76yu47zbw2dn4hy27npx4ibw5uzqge4yp6qbrm3@5rnajtzr7yph>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- Jakub Kolakowski <jakub1.kolakowski@intel.com>, igt-dev@lists.freedesktop.org, 
- Ramadevi Gandi <ramadevi.gandi@intel.com>,
- Srinivasula Reddy Pondugula <p.srinivasula.reddy@intel.com>, 
- Adam Miszczak <adam.miszczak@linux.intel.com>,
- Lukasz Laguna <lukasz.laguna@intel.com>, 
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-References: <20261202182457.2162202-1-jakub1.kolakowski@intel.com>
+ Gil Dekel <gildekel@google.com>, igt-dev@lists.freedesktop.org, 
+ Swati Sharma <swati2.sharma@intel.com>, Karthik B S <karthik.b.s@intel.com>, 
+ Jani Nikula <jani.nikula@intel.com>, Mark Yacoub <markyacoub@google.com>
+References: <20261124194438.314352-1-gildekel@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261202182457.2162202-1-jakub1.kolakowski@intel.com>
+In-Reply-To: <20261124194438.314352-1-gildekel@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -80,90 +75,137 @@ X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jakub,
-On 2026-12-02 at 18:24:57 +0000, Jakub Kolakowski wrote:
-> Add tests related to survivability mode and HWMON. Also add selected
-> xe_pmu tests.
-
-imho block also recent xe_pmt test.
+Hi Gil,
+On 2026-11-24 at 14:44:38 -0500, Gil Dekel wrote:
+> invalid-hdr checks that the kernel rejected the EOTF by running
+> system("dmesg|tail -n 1000|grep -E \"Unknown EOTF [0-9]+\""). That grep
+> also matches "Unknown EOTF" lines left in the ring buffer by earlier
+> format iterations, the preceding TEST_ONLY check, or other outputs, so
+> it can pass when the commit under test logged nothing; conversely,
+> verbose DRM_UT_KMS modeset logs after infoframe setup can push the line
+> past tail -n 1000. It also requires sh, dmesg, tail, and grep on the
+> target.
+> 
+> Open /dev/kmsg with O_NONBLOCK and seek to SEEK_END right before the
+> HDR metadata commit (skipping if /dev/kmsg is inaccessible). After the
+> commit, read records until EAGAIN, continue past EPIPE if older records
+> were overwritten, and assert that a record logged during this commit
+> contains "Unknown EOTF <n>".
+> 
+> Cc: Swati Sharma <swati2.sharma@intel.com>
+> Cc: Karthik B S <karthik.b.s@intel.com>
+> Cc: Jani Nikula <jani.nikula@intel.com>
+> Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Cc: Mark Yacoub <markyacoub@google.com>
+> Assisted-by: Claude:claude-fable-5.2
+> Signed-off-by: Gil Dekel <gildekel@google.com>
+> ---
+LGTM
+Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 
 Regards,
 Kamil
 
 > 
-> v2: update patch to be able to apply it on top of new changes
+> Notes:
+>     Resent standalone after withdrawing patches 1/3 and 2/3 of the HDR
+>     DisplayID series in favor of Simon Ser's libdisplay-info conversion:
+>     https://lists.freedesktop.org/archives/igt-dev/2026-November/118994.html
+>     
+>     Changes since patch 3/3 of that series:
+>     - Skip cleanly on EACCES/EPERM/ENOENT when opening /dev/kmsg in
+>       restricted environments.
 > 
-> Cc: Ramadevi Gandi <ramadevi.gandi@intel.com>
-> Cc: Srinivasula Reddy Pondugula <p.srinivasula.reddy@intel.com>
-> Cc: Adam Miszczak <adam.miszczak@linux.intel.com>
-> Cc: Lukasz Laguna <lukasz.laguna@intel.com>
-> Cc: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-> Signed-off-by: Jakub Kolakowski <jakub1.kolakowski@intel.com>
-> ---
->  tests/intel-ci/xe.sriov-vf.blocklist.txt | 12 +++++++++++-
->  tests/intel-ci/xe.sriov-vm.blocklist.txt | 12 +++++++++++-
->  2 files changed, 22 insertions(+), 2 deletions(-)
+>  tests/kms_hdr.c | 51 ++++++++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 50 insertions(+), 1 deletion(-)
 > 
-> diff --git a/tests/intel-ci/xe.sriov-vf.blocklist.txt b/tests/intel-ci/xe.sriov-vf.blocklist.txt
-> index ea0f478f4..38a279d2f 100644
-> --- a/tests/intel-ci/xe.sriov-vf.blocklist.txt
-> +++ b/tests/intel-ci/xe.sriov-vf.blocklist.txt
-> @@ -10,7 +10,8 @@ igt@xe_module_load@.*
->  #
->  igt@sriov_basic.*
->  igt@xe_eudebug_sriov.*
-> -igt@xe_pmu@.*fn-engine-activity.*
-> +igt@xe_pmu@.*engine-activity-.*
-> +igt@xe_pmu@gt-c6-idle
->  igt@xe_sriov.*
->  #
->  # display related tests
-> @@ -58,6 +59,15 @@ igt@xe_pmu@gt-frequency
->  #
->  igt@xe_query@.*cs-cycles
->  #
-> +# survivability mode is not supported in VF.
-> +#
-> +igt@xe_configfs@survivability-mode
-> +igt@xe_survivability@.*
-> +#
-> +# HWMON is not supported inside VF.
-> +#
-> +igt@intel_hwmon@hwmon-(read|write)
-> +#
->  # Tests that need to be executed in VM instead.
->  #
->  igt@xe_live_ktest.*
-> diff --git a/tests/intel-ci/xe.sriov-vm.blocklist.txt b/tests/intel-ci/xe.sriov-vm.blocklist.txt
-> index 09b3540aa..4eac304f7 100644
-> --- a/tests/intel-ci/xe.sriov-vm.blocklist.txt
-> +++ b/tests/intel-ci/xe.sriov-vm.blocklist.txt
-> @@ -11,7 +11,8 @@ igt@xe_ccs@suspend-resume
->  #
->  igt@sriov_basic.*
->  igt@xe_eudebug_sriov.*
-> -igt@xe_pmu@.*fn-engine-activity.*
-> +igt@xe_pmu@.*engine-activity-.*
-> +igt@xe_pmu@gt-c6-idle
->  igt@xe_sriov.*
->  #
->  # display related tests
-> @@ -59,6 +60,15 @@ igt@xe_pmu@gt-frequency
->  #
->  igt@xe_query@.*cs-cycles
->  #
-> +# survivability mode is not supported in VF.
-> +#
-> +igt@xe_configfs@survivability-mode
-> +igt@xe_survivability@.*
-> +#
-> +# HWMON is not supported inside VF.
-> +#
-> +igt@intel_hwmon@hwmon-(read|write)
-> +#
->  # driver rejects attempts to set wedged_mode=2 on a VF
->  #
->  igt@xe_wedged@wedged-at-any-timeout
+> diff --git a/tests/kms_hdr.c b/tests/kms_hdr.c
+> index e23d5e469..e273c6932 100644
+> --- a/tests/kms_hdr.c
+> +++ b/tests/kms_hdr.c
+> @@ -29,6 +29,8 @@
+>   */
+>  
+>  #include "igt.h"
+> +#include <ctype.h>
+> +#include <errno.h>
+>  #include <fcntl.h>
+>  #include <termios.h>
+>  #include <unistd.h>
+> @@ -354,6 +356,46 @@ static void adjust_brightness(data_t *data, uint32_t flags)
+>  	igt_assert_eq(igt_backlight_write(context.old, "brightness", &context), 0);
+>  }
+>  
+> +/*
+> + * Opens /dev/kmsg positioned at its end, so that only kernel messages
+> + * logged after this call are read back.
+> + */
+> +static int kmsg_open_at_end(void)
+> +{
+> +	int fd = open("/dev/kmsg", O_RDONLY | O_NONBLOCK);
+> +
+> +	if (fd < 0 && (errno == EACCES || errno == EPERM || errno == ENOENT))
+> +		igt_skip("Cannot open /dev/kmsg: %s\n", strerror(errno));
+> +	igt_assert_f(fd >= 0, "Failed to open /dev/kmsg: %s\n", strerror(errno));
+> +	igt_assert(lseek(fd, 0, SEEK_END) >= 0);
+> +
+> +	return fd;
+> +}
+> +
+> +/* Returns true if a record read from @kmsg_fd contains "Unknown EOTF <n>". */
+> +static bool kmsg_has_unknown_eotf(int kmsg_fd)
+> +{
+> +	static const char pattern[] = "Unknown EOTF ";
+> +	char buf[8192];
+> +	ssize_t len;
+> +
+> +	for (;;) {
+> +		const char *match;
+> +
+> +		/* Each read() returns one record, EAGAIN once drained. */
+> +		len = read(kmsg_fd, buf, sizeof(buf) - 1);
+> +		if (len < 0 && errno == EPIPE)
+> +			continue; /* Older records were overwritten, keep going. */
+> +		if (len <= 0)
+> +			return false;
+> +
+> +		buf[len] = '\0';
+> +		match = strstr(buf, pattern);
+> +		if (match && isdigit((unsigned char)match[sizeof(pattern) - 1]))
+> +			return true;
+> +	}
+> +}
+> +
+>  static void test_static_toggle(data_t *data, igt_crtc_t *crtc,
+>  			       uint32_t format, uint32_t flags)
+>  {
+> @@ -361,6 +403,7 @@ static void test_static_toggle(data_t *data, igt_crtc_t *crtc,
+>  	struct hdr_output_metadata hdr;
+>  	igt_crc_t ref_crc, new_crc;
+>  	int afb_id;
+> +	int kmsg_fd = -1;
+>  
+>  	/* 10-bit formats are slow, so limit the size. */
+>  	afb_id = igt_create_fb(data->fd, 512, 512,
+> @@ -392,11 +435,17 @@ static void test_static_toggle(data_t *data, igt_crtc_t *crtc,
+>  	}
+>  
+>  	/* Apply HDR metadata and 10bpc. We expect a modeset for entering. */
+> +	if (flags & TEST_INVALID_HDR)
+> +		kmsg_fd = kmsg_open_at_end();
+>  	igt_hdr_set_metadata(data->output, &hdr);
+>  	igt_output_set_prop_value(data->output, IGT_CONNECTOR_MAX_BPC, 10);
+>  	igt_display_commit_atomic(display, DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
+>  	if (flags & TEST_INVALID_HDR) {
+> -		igt_assert_eq(system("dmesg|tail -n 1000|grep -E \"Unknown EOTF [0-9]+\""), 0);
+> +		bool logged = kmsg_has_unknown_eotf(kmsg_fd);
+> +
+> +		close(kmsg_fd);
+> +		igt_assert_f(logged,
+> +			     "Kernel did not log \"Unknown EOTF\" for invalid HDR metadata\n");
+>  		return;
+>  	}
+>  
 > -- 
-> 2.43.0
+> Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
 > 
