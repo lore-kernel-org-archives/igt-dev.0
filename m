@@ -2,65 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F62606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 17:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BCA606A32F
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 18:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jXIEJ0ob
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PeW9grGV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08B4A1130DA;
-	Fri,  4 Dec 2026 17:50:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6445D1130BE
- for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796406040; x=1827942040;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=NkJOEkCY53HtGL9tHPfI+hr2f5kwm1/nZrEKoO7/Zsw=;
- b=jXIEJ0obc2jyhc44g/NWyek0S1BsStA9kXMFmD7x4JktLFxTSIB90Ngp
- iSBpeNH/xwlxajCZWwDO1B9i74MeZ3GgXbnSHwbSILVi50z9VNA18x+VP
- TDREauM09qwEKSTdmBX0KuBaHg5OH2F9tnC590qw5Ld9L4HyHF6b70tcl
- 6a0myaNx8swM3BShr4bf105LuIa+AQ9B+AheO+gTrgDc1LnqnQKXuMZfd
- iJBPix3xDiLTLOeP91SMxVyMFiR7Kkp3dK2h9SCjODEGWlkUrhr4n5oMn
- tlce1mr/ZjMLehiZumXnBfsRBfmGVLZukBKVvwzPCNv2OCluGG1Okq9dN g==;
-X-CSE-ConnectionGUID: /wx/EhEySh2dX1aK36xRQg==
-X-CSE-MsgGUID: 0RxPfRUUSli6rywfKGCVIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5405700"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5405700"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:40 -0800
-X-CSE-ConnectionGUID: 8FXh7GR9R6+8JlgAcRyEng==
-X-CSE-MsgGUID: 41tz3sMeRxGe07Pfy8gXzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14035455"
-Received: from dev-417.igk.intel.com ([10.91.214.181])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:39 -0800
-From: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Karthik B S <karthik.b.s@intel.com>,
- Swati Sharma <swati2.sharma@intel.com>,
- =?UTF-8?q?Juha-Pekka=20Heikkil=C3=A4?= <juhapekka.heikkila@gmail.com>,
- Jani Nikula <jani.nikula@intel.com>,
- =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>,
- =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
-Subject: [PATCH i-g-t v11 8/9] tests/intel/kms_ccs: limit #pipes tested during
- suspend
-Date: Fri,  4 Dec 2026 18:40:15 +0100
-Message-ID: <20261204174016.1914923-9-michal.grzelak@linux.intel.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
-References: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B9781130F0;
+	Fri,  4 Dec 2026 18:06:41 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D46510EC5E
+ for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 18:05:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
+ :From:Date:MIME-Version:From:Reply-To;
+ bh=SRMZZ+DjM5kM9l8DnGxd2K2UBbcZI2gIjsJplZUPaKE=; t=1796407536; x=2111767536; 
+ b=PeW9grGVYVA4vBAchttGyxwUuFGV3YiXSnxNDuiZRPRKeiLYwnVEGjJv9DdqbUjsZnzq8ClLQG5
+ 1+SJEm4hoQZPpz8mu+WnzcQJpWk4+snINWVUUephO6N9fNaAIoGtpY8ozBmuqW+gVVNaaVLhPSnDs
+ j0UMLHTQVvXuL3O5vhC4kGJHUJyYM5huVMvKcvqvjiUbRYoMlcLPWGb3Y0G52yh1ou/ayUmyXSwH5
+ 4phehTYG6+jsyvkzrLTnpXx6Xk0IjqdbElO7J5ii+2QY+lOvYJWHZLOIT7rRSUqISQyq/AeTRNE+b
+ hIgo3BIyzaKdHMdv/YAmnnBisAAPz5mgZznA==;
+Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
+ by fanzine2.igalia.com with esmtps 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <mwen@igalia.com>) id 1xZXf4-00000002BuV-0jZk;
+ Fri, 04 Dec 2026 19:05:34 +0100
+Received: from webmail.service.igalia.com ([192.168.21.45])
+ by mail.igalia.com with esmtp (Exim) id 1xZXf3-000000093jO-3VlB;
+ Fri, 04 Dec 2026 19:05:34 +0100
+Received: from [127.0.0.1] (helo=webmail.igalia.com)
+ by webmail.service.igalia.com with esmtp (Exim 4.98.2)
+ (envelope-from <mwen@igalia.com>) id 1xZXf3-00000001CUW-1RSV;
+ Fri, 04 Dec 2026 19:05:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173,
- 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316
-Content-Transfer-Encoding: 8bit
+Date: Fri, 04 Dec 2026 17:05:33 -0100
+From: Melissa Wen <mwen@igalia.com>
+To: Gil Dekel <gildekel@google.com>
+Cc: igt-dev@lists.freedesktop.org, Chaitanya Kumar Borah
+ <chaitanya.kumar.borah@intel.com>, Swati Sharma <swati2.sharma@intel.com>,
+ Kamil Konieczny <kamil.konieczny@linux.intel.com>, Mark Yacoub
+ <markyacoub@google.com>
+Subject: Re: [PATCH i-g-t v3 2/2] lib/igt_kms: Reset connector Colorspace
+In-Reply-To: <20261201215037.3329830-3-gildekel@google.com>
+References: <20261201215037.3329830-1-gildekel@google.com>
+ <20261201215037.3329830-3-gildekel@google.com>
+Message-ID: <be3c1b4aa16b7ed41c979427a4590cbb@igalia.com>
+X-Sender: mwen@igalia.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: -48
+X-Spam-Bar: ----
+X-Rspamd-Score: -3.0
+X-Rspamd-Action: no action
+X-Rspamd-Bar: ---
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -72,60 +67,90 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Limit execution of suspend tests to first and last active pipe unless
-using `extended` flag. This reduces default execution time of the test.
-In turn this can lower chances of hitting CI timeout.
+On 01-12-2026 20:50, Gil Dekel wrote:
+> igt_display_reset() leaves the connector Colorspace property alone, so
+> tests inherit whatever the previous KMS client set. After a compositor
+> that drove an HDR eDP panel exits, the connector can stay at
+> BT2020_RGB. The next test then sends BT.2020 colorimetry to the sink
+> while it renders plain sRGB content.
+> 
+> Track Colorspace as IGT_CONNECTOR_COLORSPACE and set it back to
+> "Default" in igt_output_reset(), next to HDR_OUTPUT_METADATA. Use
+> igt_output_try_prop_enum() so a driver whose enum lacks "Default" can't
+> abort the reset.
+> 
+> Cc: Melissa Wen <mwen@igalia.com>
+> Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+> Cc: Swati Sharma <swati2.sharma@intel.com>
+> Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Cc: Mark Yacoub <markyacoub@google.com>
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Gil Dekel <gildekel@google.com>
+> ---
+> 
+> Notes:
+>     v3: No code changes; rebased on master and added Kamil to Cc.
+>     v2: No changes.
+> 
+>  lib/igt_kms.c | 6 ++++++
+>  lib/igt_kms.h | 1 +
+>  2 files changed, 7 insertions(+)
+> 
+> diff --git a/lib/igt_kms.c b/lib/igt_kms.c
+> index b88c33d99..d554d42e9 100644
+> --- a/lib/igt_kms.c
+> +++ b/lib/igt_kms.c
+> @@ -759,6 +759,7 @@ const char * const igt_connector_prop_names[IGT_NUM_CONNECTOR_PROPS] = {
+>  	[IGT_CONNECTOR_WRITEBACK_FB_ID] = "WRITEBACK_FB_ID",
+>  	[IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR] = "WRITEBACK_OUT_FENCE_PTR",
+>  	[IGT_CONNECTOR_DITHERING_MODE] = "dithering mode",
+> +	[IGT_CONNECTOR_COLORSPACE] = "Colorspace",
+>  };
+>  
+>  const char * const igt_rotation_names[] = {
+> @@ -2779,6 +2780,10 @@ static void igt_output_reset(igt_output_t *output)
+>  	if (igt_output_has_prop(output, IGT_CONNECTOR_DITHERING_MODE))
+>  		igt_output_set_prop_enum(output, IGT_CONNECTOR_DITHERING_MODE,
+>  					 "off");
+> +
+> +	if (igt_output_has_prop(output, IGT_CONNECTOR_COLORSPACE))
+> +		igt_output_try_prop_enum(output, IGT_CONNECTOR_COLORSPACE,
+> +					 "Default");
+>  }
+>  
+>  /**
+> @@ -2794,6 +2799,7 @@ static void igt_output_reset(igt_output_t *output)
+>   *   %IGT_CONNECTOR_CONTENT_PROTECTION (if applicable)
+>   *   %IGT_CONNECTOR_HDR_OUTPUT_METADATA (if applicable)
+>   * - %IGT_CONNECTOR_DITHERING_MODE (if applicable)
+> + * - %IGT_CONNECTOR_COLORSPACE (if applicable)
+>   * - igt_output_override_mode() to default.
+>   *
+>   * For pipes:
+> diff --git a/lib/igt_kms.h b/lib/igt_kms.h
+> index 29a4e96fc..eee56f21d 100644
+> --- a/lib/igt_kms.h
+> +++ b/lib/igt_kms.h
+> @@ -203,6 +203,7 @@ enum igt_atomic_connector_properties {
+>         IGT_CONNECTOR_WRITEBACK_FB_ID,
+>         IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
+>         IGT_CONNECTOR_DITHERING_MODE,
+> +	IGT_CONNECTOR_COLORSPACE,
 
-Alternatively test could be run on first and last CRTC; but due to pipe
-reordering, this would result in using arbitrary pipes. Thus set first
-and last pipe as the only available in suspend resume case.
+Nit: weird indentation.
 
-v10->v11
-- use bitmask instead of bools' array (Jani)
+Other from that,
 
-v8->v9
-- fix extra long opts string (JP)
+Reviewed-by: Melissa Wen <mwen@igalia.com>
 
-v7->v8
-- use pipe mask (Jani)
+Thanks!
 
-v6->v7
-- use first and last hardware pipe instead of CRTCs (J-P, Jani)
-
-v5->v6
-- describe how pipe reordering affects the test (Jani)
-
-v3->v4
-- set `first' and `last' indices outside of crtc loop (Thasleem)
-
-Reviewed-by: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
-Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
----
- tests/intel/kms_ccs.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/tests/intel/kms_ccs.c b/tests/intel/kms_ccs.c
-index 44e7907974..82ab7e17eb 100644
---- a/tests/intel/kms_ccs.c
-+++ b/tests/intel/kms_ccs.c
-@@ -946,6 +946,10 @@ static uint32_t get_crtc_index_mask(data_t *data)
- 		crtc_index_mask |= 1 << crtc->crtc_index;
- 	}
- 
-+	if (data->all_crtcs && first_pipe_crtc)
-+		crtc_index_mask = 1 << first_pipe_crtc->crtc_index |
-+				  1 << last_pipe_crtc->crtc_index;
-+
- 	return crtc_index_mask;
- }
- 
--- 
-2.45.2
-
+>         IGT_NUM_CONNECTOR_PROPS
+>  };
