@@ -2,161 +2,121 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559F6606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 13:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D10606A322
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 14:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gSWBF2ZW
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0DaWJch/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0ECD210EB84;
-	Fri,  4 Dec 2026 13:25:55 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F3F510E6EC
- for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 13:24:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796390690; x=1827926690;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=bbalnEFmbaes58+kNWLDZzfoChfkQQG8h8aVX0+YW94=;
- b=gSWBF2ZWWee3TIxfyAX9F/+JsfWShERQNdQFip/WaBY6e9uQxjNQcUrx
- yoLykJnJT6g3fM4hso05w9WnsQSmkXTo8R2TkMARz+DwA/b2BNc0z6l3P
- /G9hxv1KzNat+av4mvPKLpT2OQ5C+NC9pdkrgtl+ozma5soy8rtMP+kFW
- KWLH9HKcFs4iu3vBV0mJ60UugArqP9SYtP9IPwqyHXKnLW6r9RaCEUU3L
- cquDs+X55L8ZE40BgKSs5qX9KpVxdA3hDW9e7658owcLaRqzkKRYwXTUP
- dmqUTWoLdwEAroeKulMWUo7f9YFs3KbgrV9941e+ecVIL6sU/ARMmoY49 Q==;
-X-CSE-ConnectionGUID: ZMKSRvf3S9KZpdlDtt9zyQ==
-X-CSE-MsgGUID: 8+sCvav3R4uYTAcWJNm/mg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5229059"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5229059"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 05:24:42 -0800
-X-CSE-ConnectionGUID: UIjNWObISYOt0acQS7iU4A==
-X-CSE-MsgGUID: SycLYl+pQzW0MQZMQfrI6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14275798"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 05:24:42 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:24:41 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 05:24:41 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.2) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 05:24:40 -0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id C97A110E897;
+	Fri,  4 Dec 2026 14:41:40 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010046.outbound.protection.outlook.com [52.101.61.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B3CE010E873
+ for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 14:40:35 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=khVXizBQ2aWFVNEu6WlkJj5TTF/xz+gfp1yyvcy/GZ6Enu6Eo91tMTD35CSPwY+bGUCZWGI9mXqe/YvoL0ViRF7yn6iKGX9qhC2aORcL1efHJ5YA/b+mOeIQPjkVB4SbKwZIhyLtYLIkB0726KVSmSXCWR8NLjGxNOjS1z2NpxisxXDNybdlmkHhfzgfhTS2Udt6HHgmmH6Y3yYYbggC/d6A6abK5yxmE0pwuYlQ5bnYaQObYH+bS9xshNq05RuzqSmPfYYOTjKkbUt4YAX9P66i75tU8K1GVIEvsNWCnDbdABYBJj5Bpn8Sez7+2llmBbK+y0j/i0uku/y0om6vLQ==
+ b=VNsCt2qBa4TbYnTEz/cB4hlIhxOEBTsoYpTsaUfFTb8nq7iOwo2NqWBlP1w6DBaAOR49j8zyzSvNtjpOc+QNI6pOKWkoH824j0RIl/QV+QgzggOSuL+/JoaQAP49wQbJu2SOCbxVEsZpC00V2b8Sg7cFKX+HIy6XFT1i5AozjSPr9zzAkM5ADZbeveWt80rdx5c8D6zZIYvJfb+4B3LddFoBKNg+Xms7zqWTsEeiWtUIuG8sU2TerKogNzUADYl3YzeCsprnhayQnVPX6zINEdclFJhZaPRcTJOgpeuK8LpyQi8wMp1sFyaFQajsdAuk8cnuPTOniGgdIG7uj8R4zg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bbalnEFmbaes58+kNWLDZzfoChfkQQG8h8aVX0+YW94=;
- b=A1uNMdW0YsWtqgGAxluls/DPpZPX8lFwKEq+C29jjOgr8sNgT778/LueiAGmIVp52aKGMji2gk1D/FWFZWNkyIAufK/qJfOAT84k6WUhXIQ5fhv4yE1Fg9/uOWh+rt31wCHCkL1GcLOhU5R1dqX/uNbM8zpO0aCPIDr/R/4eOHucl8kI5u/UgATWUR367K6AHbvdpobfWnopezPqamcmuC+r58tejowhQ0Q0+BS7GujVvwjvA0NzevFunyUq3aYl1jf6pgAJLc2eGEVfzGqc8Vs/8dv4Agt0GCkiMeCcgvhY57iN9vz/nGV3+7ucfKXsBC2hdsVlASNLRNAawOkOjw==
+ bh=fke+A1AE9aSvMJt1sohQ6gZ4dwUQOs/8ogWN7UMnQ0w=;
+ b=BA/p96laS+4jnw7hEscwHrYZLevfKI1xyMDfVIMXEN4XUyWKw77AWJtRcjvEZjqAntwzizfIpR9CoBDhL2QkDb2vVIA92bTRE79BRMkeMvwZjX2MVGjpncVO5yNRrsiezytr0rpg9i2xNeA0L9k5v70jMzkek9sfaPQWYJccIPDoD3KIdi0YJqm2VrOYCuvx3KqaX++uLPc0uEUcdLzAtpk+v+doLYkNFsCJXKcy39P3mQ+Y9P4xXTVDJBvMY5Ng/D27LOkEEOrpp6qYd2T5Dq5Rd1zQg0TgsTLKqOaScNHcrYpYZt51UL6fSLwBHee/EjksEAM57+0V2m1fDf9dCA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH7PR11MB6403.namprd11.prod.outlook.com (2603:10b6:510:1f9::9)
- by DS6PR11MB446038.namprd11.prod.outlook.com (2603:10b6:8:468::21)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 13:24:32 +0000
-Received: from PH7PR11MB6403.namprd11.prod.outlook.com
- ([fe80::4c70:d60c:f6a0:e1b7]) by PH7PR11MB6403.namprd11.prod.outlook.com
- ([fe80::4c70:d60c:f6a0:e1b7%5]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 13:24:31 +0000
-Message-ID: <86466cc6-35a8-44db-a9d1-8fcca64b23ed@intel.com>
-Date: Fri, 4 Dec 2026 18:54:24 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH i-g-t v3] tests/intel/i915_pm_rpm: Print reason for
- skipping PC8 subtest
-To: Hiresh Kumar Yadav <hiresh.kumar.yadav@intel.com>,
- <igt-dev@lists.freedesktop.org>
-CC: <anshuman.gupta@intel.com>, <badal.nilawar@intel.com>,
- <riana.tauro@intel.com>, <karthik.poosa@intel.com>, <raag.jadav@intel.com>,
- <soham.purkait@intel.com>, <mallesh.koujalagi@intel.com>
-References: <20261201173002.582665-1-hiresh.kumar.yadav@intel.com>
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fke+A1AE9aSvMJt1sohQ6gZ4dwUQOs/8ogWN7UMnQ0w=;
+ b=0DaWJch/sIw5Sq+25uYm7tvA8XWMm4pWmmhgQLXgDXPzy4hg3bojn27JrA8rqwJvnf+lfRmwJp4uR8Hv50N+wQb+2oIv6CQOWtQmq7/E9PED+cOdDCMoTK1UjWodmecU6fn5+KCa1mFpL/xbKh8thyLKn2NgDNtxeSx6FbndeeE=
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::7) by EAYPR12MB999155.namprd12.prod.outlook.com
+ (2603:10b6:303:2be::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 14:40:31 +0000
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74]) by CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 14:40:30 +0000
+From: "Francis, David" <David.Francis@amd.com>
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
+Subject: Re: [PATCH i-g-t 05/10] tests/amd/criu: Add some basic test cases
+Thread-Topic: [PATCH i-g-t 05/10] tests/amd/criu: Add some basic test cases
+Thread-Index: AQHdYv3kheY8dAVlfUegrWJOZNjEArdL+ov+gADmDQCAAFPxhw==
+Date: Fri, 4 Dec 2026 14:40:30 +0000
+Message-ID: <CHAPR12MB9992475853BE7A3A694D8FB07CEF4A2@CHAPR12MB999247.namprd12.prod.outlook.com>
+References: <20261023145032.22650-1-tvrtko.ursulin@igalia.com>
+ <20261023145032.22650-6-tvrtko.ursulin@igalia.com>
+ <CHAPR12MB99924787C3868A45CABBC23EDCEF4B2@CHAPR12MB999247.namprd12.prod.outlook.com>
+ <6049e88a-7051-47ad-91a1-232db42f74c8@igalia.com>
+In-Reply-To: <6049e88a-7051-47ad-91a1-232db42f74c8@igalia.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: "Anirban, Sk" <sk.anirban@intel.com>
-In-Reply-To: <20261201173002.582665-1-hiresh.kumar.yadav@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0173.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1a9::7) To PH7PR11MB6403.namprd11.prod.outlook.com
- (2603:10b6:510:1f9::9)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-04T14:40:29.869Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|EAYPR12MB999155:EE_
+x-ms-office365-filtering-correlation-id: 61703ff6-8686-45f5-db3a-08df52148bc0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|376014|4143699003|6133799003|22082099003|18002099003|261009223027099003|261022113327099003|261028144727099003|56012099006|11063799006|260925022911599003|261022105027099003|260925021311599003|10067099003|260925021911599003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|38070700021|261022075727099003;
+x-microsoft-antispam-message-info: n2KBVJ0OF8cHyo+PK75/k6v2+cuCGc8ttd6DSo4gnzXjpzWoZZwfg9cQuGXSy4iQgQfT5b1MI/ZLqRDxb0YA98L0growp2xMlsMde6aD+h9HQ0mGRRVNOzuMB3gQjiL0zZ/9d5Q5T/AjyOfr1Rxl3e/oy2MFPrwWiqNLn4t8blEjZqwjkFXMroN0MJJnBKOVpGuA420Fp7DYMlZ6sn7MxUO9f7HarFkuZReJ6a9p8ZgjXlph7IJrkaZeuL/XycSbHe/QsVDnuXA9Er7E8wa+EsxpN10CKrkGcnLkn3MDDXjxE2UkTBd+eKcEeaNwgLLoMZAVvcNtVc0tHl7RjV0p0wGb80MrabKaYyLQHegAqrFTzR3Z+4Mp+H5Vn9pQlE08NQIXJaOHdZyinipzucrjJxbmcicrS0efM6l41pimwFE2EpPfYuXyRo2r6dw05fupTbVPiNolMFgG2iG++YlUubpySolm8D0s58hfIxSefFc5o6tQUJAw4422VdtWbQ0xXk1A05ESzfC4Jk7p6U1dijrHQIbYjEn3PO+citKtbQwCZjaRVCMv0A+BBj7m1LvVEZgCCIyjtD+wRkwfqA9rgYZFBgPhUbKfIE/B6ZTIAJl2Ws63dNMg8d1TDoF06bJkWJm3D4ifoLY3UUmqtzYoufDMBGH/JHlVn8qkknPQQ3i+hKZcbTE0ro/eEfdZjnMcIUDCq5tVbmNH/pf5BJgkMxr4BPH8VxjY7SIf451+o10=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHAPR12MB999247.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(6133799003)(22082099003)(18002099003)(261009223027099003)(261022113327099003)(261028144727099003)(56012099006)(11063799006)(260925022911599003)(261022105027099003)(260925021311599003)(10067099003)(260925021911599003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(38070700021)(261022075727099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?urwp8Q/M+ChGi81BY/ZvNU7k3o1B473vyzwBCeNKGixr/tZkIW4QuFerG62o?=
+ =?us-ascii?Q?R7mTJUzLaxExgAQDcV36uvg6YUZ97ye81dymSRbSAGiin/ZRW0S6bmVNd/sz?=
+ =?us-ascii?Q?jdh5tnNyuDLxd4i2ENGJCUZ62TuGDlEU0Ai+R4wPFZXsZF2IZ18K0msCORdH?=
+ =?us-ascii?Q?lPn09GW9Oa74kl3uRiO549aST+/mj2EZGLH7v+G4uaxvcUUWqrUzQ12a+lkp?=
+ =?us-ascii?Q?GKqLP5ZAVctegqT6pkBkdeWHutfndCWTN4m9d58NYVLI4RTQXydnJKAshk8l?=
+ =?us-ascii?Q?ZTqbfoFe9Alis6IcRIuqJ1nP94q8cxStGpsr6WsryRYv6GmoLh5PCLjdwvp0?=
+ =?us-ascii?Q?cWko6ADrRZx6sl+MuVyA2Pks4naLROErDw8cP4/BJrWsuN9Qx7+qwaqy5UdH?=
+ =?us-ascii?Q?yqmTTYmRFBQfLQvEiiOUdzqnzGccFei5Ntyh++lECVq33ubPcJNmQ5FXNXR+?=
+ =?us-ascii?Q?DYVuXyIPv44fqdPRn6KYkFm9mFWf6SAxWgzi/uVFFCl0NRwcmzsQG1556CCG?=
+ =?us-ascii?Q?cOmUg31kCQ2jVOblov7IsLk8b2L4mAxmvSD278DxG6C2tkq/L0kqlB0w+OEC?=
+ =?us-ascii?Q?YGQoFFDyjcBGh7uzDjW2tj4m+bKjJgaCgzRKEltgy51udXsaLpC3ugCS9eko?=
+ =?us-ascii?Q?PXkr1pCNlUDhURLND49zvfT3pHK6UWnzg9vpfFJvqinI9qeyzZnSOF3+Mtz5?=
+ =?us-ascii?Q?lgv9rn+Zne9J78VqW7Vek4DijIYMFrqm6O6g2wmRLjkZRCBPdtRndfo+F1kS?=
+ =?us-ascii?Q?SeaYIWm6vB9aq7KFAPVR39gxdo0tTaEhIjZZcdOZXd632fQzvNKU6tRtyg+b?=
+ =?us-ascii?Q?wk67ymYEA//QjO5kd8iPaY2FpofmRMr9h0wKOipUaB7pQoDN/EYyGI5ull9t?=
+ =?us-ascii?Q?tm7gLDavXmHjmFeRpn5NxAUhQqpEHAL9O60OeD/l3pzE95jNmTLNw0EziEXs?=
+ =?us-ascii?Q?vzPP1xJ0ccIlurMuRgQGk6g3bQ3qElITe4k9OQJtcCKj4/hsVWeny4L02Gf0?=
+ =?us-ascii?Q?SloMMP+PRm7i8lgYbGuE46yjq0qEoA4WxOeOUFUi1R62ils25Fo7OgBv6Xhu?=
+ =?us-ascii?Q?Ny/U+jp88RKAVXREPHzLKkZwuJRK31ld8hFhnqEddc7eE5u1VgED6WC5HRKd?=
+ =?us-ascii?Q?9kQqw2lC7xEQn1OC7R82YB+sxwNZ/OSNv0pJjeOxRob1pcxd7g2Sjx29NNVu?=
+ =?us-ascii?Q?W9ylX7N2vOpw9vFiFWA5anlGVIeezsWgjno7Oj0E/1RB1xw/BhvhxpTsOsRu?=
+ =?us-ascii?Q?kl8ec8aHblyCaxhr6l+rFl4xvW5O4q3Jy2QFM/s/mfuDNmZsphvSrCUNaTSC?=
+ =?us-ascii?Q?ORD86/mzpkJbssy7OO3qIRBkEFHagH7sZ6L9qjKATtuQhlbKbfjYCD66IwK1?=
+ =?us-ascii?Q?YCCuuTd9ZZ3PUSY5AwIlTEUhyq7seDMWKZ6rsWIUm3SDvzjx6zrjsVB4JXYu?=
+ =?us-ascii?Q?76SqlBH3KHkKpPIGU+5fcu5a332rI2poY+hfK3rFUvQPa7PCvjXwOz7YlJtc?=
+ =?us-ascii?Q?TvSw/KeuUxzoyBYOPvNLbxXTt0V7WGy7bNn1Y3mQovYwESWLjhYV3vZB0C0+?=
+ =?us-ascii?Q?3S+04Uptc5EjP/8jqD3kIWPpHxLcpP2jtZqko92AESDQSofPqRlJrJHqCXBF?=
+ =?us-ascii?Q?itCJ2GXW86rSHajwv/8v1rUjkG+xnsu6HJTPxcl0rnGj/3s47cMMrBJbm6HZ?=
+ =?us-ascii?Q?3/f11YBvhfS4vtVjPS2wdlhQPXifTrWSAiBjW2KhWpGgwKhK?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR11MB6403:EE_|DS6PR11MB446038:EE_
-X-MS-Office365-Filtering-Correlation-Id: b50827a7-c018-4bfd-191e-08df5209ee2c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261026121527099003|261022113327099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: FDWD4VexMXfur0c8u20Ftrd/FZU8+Q0Zi16KrcosGS1/ej5rl9fqaUDB4UocnqC6p8QX0pAb12gwf851d+sj1jhEoIAF0i97Kmg+fefeqNJloVrFjPZv2PdDx3UKOjyW40Csdk2IEU4KR+NVUPto377i2FQNlzYrkcPk295Ewr5qXkQrAceQiqizNO4PBqfIfwpruzwoF6ooRne2niwFtLyz0396ST2aOG8i9f50jGz9x6/iv8x5Bg4NdxcXZ0mWNb2sRy/P1ktUXFo3lurqXNGBrKZMWEH/uKD8FkyLXdc+Gt95zSn5AqosG07iyARgaSIVhIo6745cebJny8QemoNhm4+7ogNXlqMfdJoI6VW3H9GkZEruKYdXqHyyaks9nZ7sPqrt7HdZXaIa3BS3b1mWzRrJU/aXPr0whR/mqKPxm0GFQ3Dm5jYFH5OHkOhFD6mENT6u4KEY6CMqqO110l8tjdn8m91xU6uQFuvqtnTAMUpR6CHQCpNkRGs//z2bm/sdxuqw7axmqntD2hnvDvh3WLixx87XUarPV90aIaF8Qpa3DelQFRJKkHXgBHVeVjK4C0rJKB8ubhTZMWleqzNgEVmuvoe7eFTn/5T6X8oWHLxYHhEeOFAAWyu76Io9nWNdE0PjPIV125geDDKmHxijPnw7BWX/bS5ZQLVekyU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR11MB6403.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261026121527099003)(261022113327099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aFpiMGpDMlFGM3pYV0J4dExkeWk1TXAyUitkb3N1OGNoSkJZcXc2NWZFQVp1?=
- =?utf-8?B?amtqOXRPVXRMQkFmbGk4Qy9pMWdTbHlUWERqTnNhenRIVkk2VUwrdU9MOGVi?=
- =?utf-8?B?eDhCSFplT1VlaFlLeEVOUEVObHJsYXZ0endVck5YTGMyWWRDb3EzRkNtNERs?=
- =?utf-8?B?bXppa0NkSkU0bm41RXlEcUkwbmxXYjZ6ZU9MUmdnaVFNVGVMZnVtSlNLWUMr?=
- =?utf-8?B?Z0I2UnY1MzdDTFVnTWhPZ3lJay9LNlZCZlFVN1A1QnZhSUY2V2pHQitYa0FY?=
- =?utf-8?B?UUc1aUJUbWhVVTUrcUdpN1ZCRzVkMEkzemVCY21wbFUwYitNMC9YZUJMNUdK?=
- =?utf-8?B?NmFUSzh6ek1WTnVHSENQcnM3aFlwRHFYcmZDc0Y0d0ludUl3d3RKVTg3YWhz?=
- =?utf-8?B?bmhaR0ZiVjRJeUljdldGRHRKeDduY3VsR1NRc0dtd1ZLU0pNc1NSN0R3cjZO?=
- =?utf-8?B?VUtvNXhhaG5GYkFRSTZhTTdKVzhJYlN2dEdkTW9zZzE0UERDYzl4ckIwc2Nz?=
- =?utf-8?B?WUVLSm9Yci9XTmh0U0dsdmhMNzM4MGR3NWVkY0hKbFMrTXBCZHhRNEZCc0FQ?=
- =?utf-8?B?MUVjUktLUzljbjhsanJQS0JWWlNtZEJPQTgxMTkyQm5udjc2eG1TZGJPZlAv?=
- =?utf-8?B?Vk5PQmJwYlNzV21NbitQTFh1V3Fib1hKdk5yQmRSL2RrVTdRWndUUGI0QlZ6?=
- =?utf-8?B?ZzkyQzJieWdYSU1KVHZKLzJOaWgvQ3FKMjFYWEtQb3VaYkp6Rk1ENDhrSmpE?=
- =?utf-8?B?ZW0xd0xPSUZXSmdLM00zYkhMMjZCRXdKMEk1dUEwY0QxenBVdzFuSFd1aTRV?=
- =?utf-8?B?Qndja2xoTVJNQVBnN3AwU3JjZytENk43cjRiOXFtRURqQllDTjJhajZBU28y?=
- =?utf-8?B?TWtUMVFjTkl0alRnQkZlaG05cUZwbUp5dkJvU2VkbU1GcHdWMTAzYzBMZi9r?=
- =?utf-8?B?bEx6RW5jdW9wRkZTdDVneHZBZFlpeEVOSURvcmlEamIvaGlaVXBkZ0NYNkw1?=
- =?utf-8?B?M3pHWm9jQ0pXRlpCWFZlMXB0TkZRQm5ialZJUXdlZVRjVG4vaDlLTmh3M0Vq?=
- =?utf-8?B?d2tqbEhYSTNOVTBkczVQeUtOa29SV1crWUtBcGVKYUdsMEliSHNrb1Fmdk4y?=
- =?utf-8?B?VmQ5WXpZU3FjbnJDRmt1Mld4dFB2VFR3bTZROEN1ZUhVOVp4WDhJR29VZllw?=
- =?utf-8?B?MS9NSDRmOVhrTXZoUlJtUlZobE12WmZOTW1ZUHlSVkRQOThYYWw0eGZCOWhi?=
- =?utf-8?B?MUVmYW1lNnVJVUdLUFVPd1UxOGhZRjFqTFBZakNxNGk4THA3WERHOURTUmpF?=
- =?utf-8?B?cUlQeHJ6ZDg1TkExcStpU2NxVHVxM0dsYXNsL3htTEtOekdnRXliSGdmL1FM?=
- =?utf-8?B?WU9QVW9JVFFQWk9WNEZWQzBRbWdLa1RlL2FsS01PcWx0bkk5TFpiems0ekpj?=
- =?utf-8?B?UXJEM3NtdGhSM1hTTHIvSXdKK253S1ZlODBENUllKzdKd2VUUHFkUTBEK2U2?=
- =?utf-8?B?cllta0QyZXo0ZjBUc0dYdTBKclR1UnhEbzhiOU9Nc3NOOWM3Y055U0Q4RFdV?=
- =?utf-8?B?RmoyVXl3MVZTbnNJbUNvLzFyZ2x6VDNzUS9SMlorOVlNeGJ4YzhFMEdKSmxr?=
- =?utf-8?B?T3dkODJWM0tDN2JoNkl5aVF0ZEpqVytEOGFTckJxS0IxMEJPdFZQZWFia09F?=
- =?utf-8?B?WnMwbWRxOVFKSTEwSkNNbW92RWFDcy9EdHJXd0RqaEJCdElNR1hialJHOTFk?=
- =?utf-8?B?ZHR1MTdvNGZCUk85M1dVSDZySTJBeDR2NldMR2xQUlU3M1B2N3Rvc25HMjNU?=
- =?utf-8?B?MXN1VmNTSEJkU3V3UWdQbkRCUmRlZG9lZ3hCbDJZdkRoZ0dEbE1lY1k3bVVi?=
- =?utf-8?B?dkNrQ2swdEpmUWF0NjZvb0tOcFBCOHViSEFIZ1ZOd1p6VnFzdVJoaExqTWxx?=
- =?utf-8?B?VWs4cndVVUNvMVVaTlZTY2xqVTA2b0l0T2ZKN2F4d2RmeWVyc0tMYmFiNW51?=
- =?utf-8?B?RStDTFFXZnhIVXpvb1RySEpNVGplemtMY1hva0toOE8zSFVsOWdEU2lGZFFD?=
- =?utf-8?B?UzN3V3pSWlpBUklpVmtjN0dLejkxa21NdmQ1ZlNZbHlrWGY0VGJNbkxFZ1VZ?=
- =?utf-8?B?WDdqaWZzRDczSzZ6MjkrZjdCcXZxb3EyMmJWN0wxdkhsOGVROWdvaXJ3UThu?=
- =?utf-8?B?RjZDUjlQWHNRMGFMUk04T0dSUUg3SS9RNkt5dGlPTWZ6Q3MxVnU1UlRXNS9O?=
- =?utf-8?B?YUpyUUZITjBvRU1NOWc2L0FMb3cxMEdxQkltR1VzMkI0RW9qMjlLTTFiSEI5?=
- =?utf-8?B?akQ4cE4wS25uY3p0M1FpSEMwVGtxeTB3ZFZCWGRZenplWkdUbVF4QT09?=
-X-Exchange-RoutingPolicyChecked: OmneEuaBLx8WngwVfRq9bZxvKhurkLssheyOSAdmtWOJsrL2gEH3yXTg6pZDCvVDW3TH7hsIeNRX2hhnb9gcHwY7BY//XUHSuicRVG4kevRVvE+flJcIckfQIrF1qj4PfTLSCL93rh/aAKte/jo2cj8Wa6WgsievSF9jirmp/qAC3mXTs/KtRmWW78y9NA/WYdK3jTg2R5Kcft28Vr8jjj1SgEXf93on37Ssb6dPnmSWN35iWpFg5pLEK/n9gEfxEtN9kx1fCkvvb3EWJ2eBJ7BVXtB8jvxkjcTDUL9LPGVa7EsmMUddBqmSJRdntDB+ZeMoAF6RJndomjwVsq3QEw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b50827a7-c018-4bfd-191e-08df5209ee2c
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR11MB6403.namprd11.prod.outlook.com
+X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:24:31.7613 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qExKhkzAAmMuRZTYvw8ariDZVZO2lCn4xjC9BXN5qjXPOXqdkBxA5/3pLMpFFDW+uQIdUrx7k1/wGsFHxtdNIQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB446038
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999247.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61703ff6-8686-45f5-db3a-08df52148bc0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 14:40:30.6768 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KxEvb+Ci+xl/iZlFXRVdb5EPnB5ayWL/3QgDOGv8ELxOEK2FWlP7DKLeRBqHEJBk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR12MB999155
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -168,101 +128,258 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hiresh,
+>They are laid out in the series of increasing complexity and my kernel
+>series cover letter has a description on how I use them. For example the
+>most complex scenario (last patch), which uses all the new UAPI:
 
-On 01-12-2026 23:00, Hiresh Kumar Yadav wrote:
-> gem-execbuf-stress-pc8 skips with only "Test requirement: has_pc8",
-> which doesn't tell the user why PC8+ support is unavailable.
+Ah, I misunderstood. I thought these tests were meant to be run on their ow=
+n, not run in combination with CRIU.
+
+I have been doing similar things with my own ad hoc tests, I think standard=
+izing those is a good idea.
+
+David Francis
+
+________________________________________
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Sent: Friday, December 4, 2026 4:39 AM
+To: Francis, David; igt-dev@lists.freedesktop.org
+Subject: Re: [PATCH i-g-t 05/10] tests/amd/criu: Add some basic test cases
+
+
+On 03/12/2026 19:57, Francis, David wrote:
+> Looking over these tests, I'm not sure this is a sensible way
+> of organizing the test suite. Because amd-side CRIU
+> mostly just uses the existing create-foo interfaces, this is a lot
+> of creating things and then confirming that they're created.
 >
-> Record the specific reason in setup_pc8() (unsupported platform,
-> PC8+ residency MSRs not readable, or package C-states limited by
-> BIOS) and print it when skipping.
+> Might be better organized by component so all these create,
+> change, list, and free interfaces can be tested individually against
+> each other and for all their corner cases.
+
+You mean patches 5-10 in this series are questionable for you?
+
+And by component you mean like patches 1-4?
+
+If so then yes, we can discuss patches 5-10 as they are the manual
+tests. But also if we don't have them what is the way to ensure no
+regressions in the whole checkpoint and restore flow? Punting the
+problem to some other test suite? IMO it is super required to have
+something like this somewhere.
+
+They are laid out in the series of increasing complexity and my kernel
+series cover letter has a description on how I use them. For example the
+most complex scenario (last patch), which uses all the new UAPI:
+
+Terminal 1:
+
+$ sudo ~/build-holo/tests/amdgpu/amd_criu --r busy-client-content
+IGT-Version: 2.3-ge37a85b91 (x86_64) (Linux: 7.1.0-rc2-cfs x86_64)
+Using IGT_SRANDOM=3D1779805687 for randomisation
+Opened device: /dev/dri/renderD128
+Starting subtest: busy-client-content
+Start checkpointing within 10 seconds...
+
+Now switch to terminal 2:
+
+$ sudo /usr/local/sbin/criu dump -t `pgrep amd_criu | head -1` \
+   -L /usr/local/lib/criu/ -vvv -o criu.log -j --link-remap
+--tcp-established \
+   --file-locks --ext-unix-sk
+
+Back to terminal 1:
+
+...
+Killed # This is normal - CRIU dump has saved and terminated the process
+
+Back to terminal 2, lets restore it:
+
+$ sudo /usr/local/sbin/criu restore  -L /usr/local/lib/criu/ -vvv \
+   -o restore.log --shell-job --link-remap --tcp-established --file-locks
+   --ext-unix-sk
+Subtest busy-client-content: SUCCESS (10.739s)
+
+And that is it. Client which was busy looping submitting a SDMA_NOP IB
+was successfuly checkpointed and restored to completion. It both ran for
+the remainder of the indented duration and we checked buffer content was
+as expected at the end.
+
+Regards,
+
+Tvrtko
+
+> ________________________________________
+> From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> Sent: Friday, October 23, 2026 10:50 AM
+> To: igt-dev@lists.freedesktop.org
+> Cc: Francis, David; Tvrtko Ursulin
+> Subject: [PATCH i-g-t 05/10] tests/amd/criu: Add some basic test cases
 >
-> v2:
-> - Drop unreachable skip reason (Anirban)
-> - Use neutral reason when PC8+ C-states aren't enabled (Anirban)
-> - Drop cause when residency MSRs are unreadable (Anirban)
-> - Removed printing platform/codename (Anirban)
+> Add a new test with some basic test cases to aid and verifiy the
+> development of amdgpu CRIU plugin and respecitve kernel interfaces.
 >
-> v3:
-> - Reword skip reason (Anirban)
+> Subtests are laid out in the increasing order of complexity.
 >
-> Signed-off-by: Hiresh Kumar Yadav <hiresh.kumar.yadav@intel.com>
+> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 > ---
->   tests/intel/i915_pm_rpm.c | 22 +++++++++++++++++-----
->   1 file changed, 17 insertions(+), 5 deletions(-)
+>   tests/amdgpu/amd_criu.c  | 123 +++++++++++++++++++++++++++++++++++++++
+>   tests/amdgpu/meson.build |   1 +
+>   2 files changed, 124 insertions(+)
+>   create mode 100644 tests/amdgpu/amd_criu.c
 >
-> diff --git a/tests/intel/i915_pm_rpm.c b/tests/intel/i915_pm_rpm.c
-> index b4da27b21..510f4623c 100644
-> --- a/tests/intel/i915_pm_rpm.c
-> +++ b/tests/intel/i915_pm_rpm.c
-> @@ -131,6 +131,7 @@ enum plane_type {
->   int drm_fd, msr_fd, pc8_status_fd;
->   int debugfs;
->   bool has_runtime_pm, has_pc8;
-> +static const char *pc8_skip_reason;
->   struct mode_set_data ms_data;
->   
->   /* Stuff used when creating FBs and mode setting. */
-> @@ -222,15 +223,24 @@ static bool supports_pc8_plus_residencies(void)
->   
->   	rc = pread(msr_fd, &val, sizeof(uint64_t), MSR_PC8_RES);
->   	if (rc != sizeof(val))
-> -		return false;
-> +		goto no_msr;
->   	rc = pread(msr_fd, &val, sizeof(uint64_t), MSR_PC9_RES);
->   	if (rc != sizeof(val))
-> -		return false;
-> +		goto no_msr;
->   	rc = pread(msr_fd, &val, sizeof(uint64_t), MSR_PC10_RES);
->   	if (rc != sizeof(val))
-> +		goto no_msr;
+> diff --git a/tests/amdgpu/amd_criu.c b/tests/amdgpu/amd_criu.c
+> new file mode 100644
+> index 000000000000..453c53d9a7df
+> --- /dev/null
+> +++ b/tests/amdgpu/amd_criu.c
+> @@ -0,0 +1,123 @@
+> +// SPDX-License-Identifier: MIT
+> +/*
+> + * Copyright (c) 2026 Valve Corporation
+> + */
 > +
-> +	if (!igt_pm_pc8_plus_residencies_enabled(msr_fd)) {
-> +		pc8_skip_reason = "PC8+ package C-state support unknown (BIOS-limited or MSR unreadable)";
->   		return false;
-> +	}
->   
-> -	return igt_pm_pc8_plus_residencies_enabled(msr_fd);
-> +	return true;
+> +#include "igt.h"
+> +#include "drmtest.h"
 > +
-> +no_msr:
-> +	pc8_skip_reason = "PC8/PC9/PC10 residency MSRs not readable";
-> +	return false;
->   }
->   
->   static uint64_t get_residency(uint32_t type)
-> @@ -550,8 +560,10 @@ static void setup_pc8(void)
->   	has_pc8 = false;
->   
->   	/* Only Haswell supports the PC8 feature. */
-> -	if (!IS_HASWELL(ms_data.devid) && !IS_BROADWELL(ms_data.devid))
-> +	if (!IS_HASWELL(ms_data.devid) && !IS_BROADWELL(ms_data.devid)) {
-> +		pc8_skip_reason = "PC8+ residency is only supported on Haswell/Broadwell";
->   		return;
-> +	}
->   
->   	/* Make sure our Kernel supports MSR and the module is loaded. */
->   	igt_require(modprobe("msr") == 0);
-> @@ -1147,7 +1159,7 @@ gem_execbuf_stress_subtest(int rounds, int wait_flags,
->   	igt_require_gem(drm_fd);
->   
->   	if (wait_flags & WAIT_PC8_RES)
-> -		igt_require(has_pc8);
-> +		igt_require_f(has_pc8, "%s\n", pc8_skip_reason);
->   
->   	i = 0;
->   	batch_buf[i++] = MI_NOOP;
-
-Reviewed-by: Sk Anirban <sk.anirban@intel.com>
-
-Please reply to the failure mails to get the patch merged.
+> +#include <amdgpu.h>
+> +#include <amdgpu_drm.h>
+> +
+> +static void wait_checkpoint(void)
+> +{
+> +       igt_info("Waiting for checkpoint or key...\n");
+> +       getchar();
+> +}
+> +
+> +#define BUFFER_SIZE    4096
+> +
+> +#define CREATE_BO      (1 << 0)
+> +#define MAP_BO         (1 << 1)
+> +#define MMAP_BO                (1 << 2)
+> +#define DO_FORK                (1 << 3)
+> +
+> +static void basic(amdgpu_device_handle dev, unsigned int flags)
+> +{
+> +       amdgpu_bo_handle bo;
+> +       amdgpu_va_handle va;
+> +       uint64_t gva;
+> +       void *addr;
+> +       int ret;
+> +
+> +       if (flags & CREATE_BO) {
+> +               struct amdgpu_bo_alloc_request alloc =3D {
+> +                       .alloc_size =3D BUFFER_SIZE,
+> +                       .preferred_heap =3D AMDGPU_GEM_DOMAIN_GTT,
+> +               };
+> +               ret =3D amdgpu_bo_alloc(dev, &alloc, &bo);
+> +               igt_assert_eq(ret, 0);
+> +       }
+> +
+> +       if (flags & MAP_BO) {
+> +               ret =3D amdgpu_va_range_alloc(dev, amdgpu_gpu_va_range_ge=
+neral,
+> +                                           BUFFER_SIZE, 0, 0, &gva, &va,=
+ 0);
+> +               igt_assert_eq(ret, 0);
+> +
+> +               ret =3D amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0,
+> +                                     AMDGPU_VA_OP_MAP);
+> +               igt_assert_eq(ret, 0);
+> +       }
+> +
+> +       if (flags & MMAP_BO) {
+> +               ret =3D amdgpu_bo_cpu_map(bo, &addr);
+> +               igt_assert_eq(ret, 0);
+> +       }
+> +
+> +       if (flags & DO_FORK) {
+> +               struct igt_helper_process child =3D {};
+> +
+> +               igt_fork_helper(&child)
+> +                       wait_checkpoint();
+> +
+> +               igt_wait_helper(&child);
+> +       } else {
+> +               wait_checkpoint();
+> +       }
+> +
+> +       if (flags & MMAP_BO)
+> +               amdgpu_bo_cpu_unmap(bo);
+> +
+> +       if (flags & MAP_BO) {
+> +               amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0, AMDGPU_VA_OP_=
+UNMAP);
+> +               amdgpu_va_range_free(va);
+> +       }
+> +
+> +       if (flags & CREATE_BO)
+> +               amdgpu_bo_free(bo);
+> +}
+> +
+> +int igt_main()
+> +{
+> +       amdgpu_device_handle dev;
+> +       int fd =3D -1;
+> +
+> +       igt_fixture() {
+> +               uint32_t major, minor;
+> +               int err;
+> +
+> +               fd =3D drm_open_driver_render(DRIVER_AMDGPU);
+> +
+> +               err =3D amdgpu_device_initialize(fd, &major, &minor, &dev=
+);
+> +               igt_require(err =3D=3D 0);
+> +       }
+> +
+> +       igt_describe("Open render node and initialize libdrm only");
+> +       igt_subtest("open")
+> +               basic(dev, 0);
+> +
+> +       igt_describe("Create one buffer object");
+> +       igt_subtest("one-bo")
+> +               basic(dev, CREATE_BO);
+> +
+> +       igt_describe("Map one buffer object");
+> +       igt_subtest("map-one")
+> +               basic(dev, CREATE_BO | MAP_BO);
+> +
+> +       igt_describe("Mmap one buffer object");
+> +       igt_subtest("mmap-one")
+> +               basic(dev, CREATE_BO | MMAP_BO);
+> +
+> +       igt_describe("Map and mmap one buffer object");
+> +       igt_subtest("map-and-mmap-one")
+> +               basic(dev, CREATE_BO | MAP_BO | MMAP_BO);
+> +
+> +       igt_describe("Map and mmap one buffer object, then fork");
+> +       igt_subtest("map-mmap-fork")
+> +               basic(dev, CREATE_BO | MAP_BO | MMAP_BO | DO_FORK);
+> +
+> +       igt_fixture() {
+> +               amdgpu_device_deinitialize(dev);
+> +               drm_close_driver(fd);
+> +       }
+> +}
+> diff --git a/tests/amdgpu/meson.build b/tests/amdgpu/meson.build
+> index a915cf66a268..aa8a80354898 100644
+> --- a/tests/amdgpu/meson.build
+> +++ b/tests/amdgpu/meson.build
+> @@ -12,6 +12,7 @@ if libdrm_amdgpu.found()
+>                            'amd_color',
+>                            'amd_cross_gpu_sync',
+>                            'amd_cp_dma_misc',
+> +                         'amd_criu',
+>                            'amd_cs_nop',
+>                            'amd_cursor_overlay',
+>                            'amd_deadlock',
+> --
+> 2.56.0
+>
 
