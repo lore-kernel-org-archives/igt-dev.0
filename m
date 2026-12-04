@@ -2,58 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6C4606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 20:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212CE606A32C
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 23:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jfm8oT9f
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=anVUZMJf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47F7B10E894;
-	Fri,  4 Dec 2026 20:51:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A03BD10EC04;
- Fri,  4 Dec 2026 20:49:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796417395; x=1827953395;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=OLc0XLV4lW3HThn0pqt4Z0l8RVIbCVwUk+4XgdAQ4+o=;
- b=jfm8oT9fejX07fyAbrfNHhyNN5MquzLh7gSi1ay5chk78zM+lnZPRSB6
- 3IYqscY+TNSjKKaczB0hW22qKW2a7XRkKfCLk2odycKmH9N3q36yff5nL
- Pq1i/VmFVULq8ZTfaTuBrdz9RDWJYN5KRDTxeTVtjdevtPE6n/9TaLrEp
- l1ma7XOUl4Z0ODCQxfI2/zb0Lw+S2SvqCZTv1UGvS2ZKv7GyWHUfOQG5A
- zLqzxiRTv/1Ig9JYgzsU8q4upfonYZFZacuB9rF53yrn0kTZQ2V9DhRl3
- P4dXB+e0YbjdQCYpLRkHG0Xh+4QL5IqvtJW1jvHS8B6v1Uhlg0LZulyuE Q==;
-X-CSE-ConnectionGUID: kF4Jlo6oQ56Y3Fk8X6tf8w==
-X-CSE-MsgGUID: uXJf8JPWT3KEx2/BQBwMJw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="161219"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="161219"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 12:49:55 -0800
-X-CSE-ConnectionGUID: 3piNXCCETdqDrAN6n+lojQ==
-X-CSE-MsgGUID: LvDM4ExdQxu6e4sRgt8q/g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14325695"
-Received: from vbelgaum-desk1.fm.intel.com ([10.121.64.203])
- by fmviesa009.fm.intel.com with ESMTP; 04 Dec 2026 12:49:54 -0800
-From: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	igt-dev@lists.freedesktop.org
-Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
- Sk Anirban <sk.anirban@intel.com>
-Subject: [PATCH v4 i-g-t 2/2] tests/intel/xe_gt_freq: Disable efficient freq
- using sysfs
-Date: Fri,  4 Dec 2026 12:49:26 -0800
-Message-ID: <20261204204924.2529951-4-vinay.belgaumkar@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204204924.2529951-3-vinay.belgaumkar@intel.com>
-References: <20261204204924.2529951-3-vinay.belgaumkar@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A80E210ECE0;
+	Fri,  4 Dec 2026 23:37:37 +0000 (UTC)
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65C2010ECEC
+ for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 23:36:27 +0000 (UTC)
+Received: by mail-yw1-f199.google.com with SMTP id
+ 00721157ae682-8b51464f007so18102177b3.0
+ for <igt-dev@lists.freedesktop.org>; Fri, 04 Dec 2026 15:36:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796427386; x=1797032186;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=gX5XUUSRLgMigqM3jk/zaaQW1qwojMuL+pdBMsiTqiA=;
+ b=anVUZMJfaaZh1a63+9xXmNqcA7KyJWpRkcqcIda9A/MNY1OaY9EU1Mt4kx1ZlDosEL
+ lgyxuARKVrWQDmgLHamh4OkqOYZTGbImmfVgJCLbNcdEcg+HTR99M37ek/z5bFTBzYiR
+ wf/GwkWFXGXV9ezA3KuhV2saFmMmV3g7+VTwECSfl3AfyF3+sJnq88GI4ZH3M47x1X28
+ 043A2gtNvNdTExukJdrctGJILYJz+OfTqL59HmoQJP82g2APKpagfOokgDWgi3oDrAQ/
+ 1AaE3LrZI1fHd4/K+2pZ0ypSkwRRWm0FBgbXRUqcfx0Dfr7quFAB6lKGUehJ9bTggs1g
+ /8Iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796427386; x=1797032186;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=gX5XUUSRLgMigqM3jk/zaaQW1qwojMuL+pdBMsiTqiA=;
+ b=P9i129AwPC+9U4c+uhxGbfMKeEXZrMLPnKHaoOYwqMRIgKXjnWkDtb485l5yyD4wtw
+ DXZBGQwBf3QbdTkKxqKWIO8wiak8JcezMD+MIjz2GicYZn7ieVNcoOqCYv5Un53R05PM
+ CEsT6zJa8NIPfuyCEuljjXki0EMtAuhFHirNPuTulsE8+CMYDvvVR7FqpCCcDA491RML
+ isr8CPMNidfch33sFdXVhLq1tSHCjAuIntm1TpDVY1exYorekelIsiZA485yrqq2BVrp
+ dWlY+Q/0Jhb0NE3G5mLyEAAdB9Ti9gFcS2rUdTQyEkCV5OP2G88U82njnRM4Yx74hFIT
+ YTQg==
+X-Gm-Message-State: AB4q+uE1EX3GKMrfLU+tr0ITEYQMnARRjoFpdCiaRTdAMuly8uX/EVzT
+ B6p9HTTkUpWXuxnpcx99SGmER/lk8YTDokIuAfTdznjVZTo6m1cHtHT7zmUCcHX/dqcv8REz0F0
+ ck3upTGM9Fb/MfT3hdGLMANCZ9GSj7lfgXTrIFaprJVG65PCgCFrKoAhW9uXSM/AsfrMn729IQq
+ 42KTSsCQL/zxWCqxNvniuE4hOCexg0KIQzgnOqSpNxV3IE6eOA7QvQ7DRs
+X-Received: from yxdv8.prod.google.com ([2002:a05:690e:448:b0:67d:a647:6387])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:690e:1301:b0:67d:ab98:e89b with SMTP id
+ 956f58d0204a3-67f724c4eb4mr1322628d50.114.1796427385683; 
+ Fri, 04 Dec 2026 15:36:25 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:36:22 -0500
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204233624.2091892-1-gildekel@google.com>
+Subject: [PATCH i-g-t v4 0/2] lib/igt_kms: Reset leftover color state
+From: Gil Dekel <gildekel@google.com>
+To: igt-dev@lists.freedesktop.org
+Cc: Gil Dekel <gildekel@google.com>, Melissa Wen <mwen@igalia.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Swati Sharma <swati2.sharma@intel.com>, 
+ Kamil Konieczny <kamil.konieczny@linux.intel.com>,
+ Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,74 +74,50 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With a sysfs interface available to disable RPe now, we should disable RPe
-and then proceed with the test. Before this sysfs was added, reducing min
-freq below RPe would automatically disable RPe. Now that we have a dedicated
-sysfs interface, use it. Tests that reduce GT freq below RPe should now
-directly disable RPe instead.
+A KMS client that exits without cleaning up can leave plane color
+pipelines and connector colorimetry set, and IGT inherits that state
+without always being able to see it. Patch 1 resets COLOR_PIPELINE to
+Bypass even for tests that never enable the color pipeline client cap.
+Patch 2 resets the connector Colorspace property to Default.
 
-v2: Init ptr to NULL (Anirban)
-v3: Rename use_rpe to ignore_eff_freq
+v4:
+- Patch 2/2: match surrounding indentation in
+  enum igt_atomic_connector_properties (Melissa Wen).
+- Rebased on master and collected Melissa's Reviewed-by tags on both
+  patches.
+v3:
+- Patch 1/2: reset leaked planes plane-by-plane directly and stop on
+  -EACCES; log leaked resets with igt_info(), non-EACCES failures with
+  igt_warn(), and -EACCES with igt_debug(); correct commit message and
+  comment on hiding vs. rejecting legacy properties (Melissa Wen).
+- Rebased on master and sent as a fresh thread so Patchwork keeps both
+  patches together in one series; added Kamil to Cc.
+v2:
+- Patch 1/2: reuse plane_resources from igt_display_require() without
+  helper functions or temporary id arrays.
 
-Cc: Sk Anirban <sk.anirban@intel.com>
-Reviewed-by: Sk Anirban <sk.anirban@intel.com>
-Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
----
- tests/intel/xe_gt_freq.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Cc: Melissa Wen <mwen@igalia.com>
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Cc: Swati Sharma <swati2.sharma@intel.com>
+Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+Cc: Mark Yacoub <markyacoub@google.com>
 
-diff --git a/tests/intel/xe_gt_freq.c b/tests/intel/xe_gt_freq.c
-index ab1c30ea1..a54b32c9e 100644
---- a/tests/intel/xe_gt_freq.c
-+++ b/tests/intel/xe_gt_freq.c
-@@ -387,6 +387,7 @@ int igt_main()
- 	struct drm_xe_engine_class_instance *hwe;
- 	uint32_t *stash_min, *stash_max;
- 	int max_gt;
-+	u32 *stash_ignore_eff_freq = NULL;
- 
- 	igt_fixture() {
- 		fd = drm_open_driver(DRIVER_XE);
-@@ -397,10 +398,17 @@ int igt_main()
- 		/* The defaults are the same. Stashing the gt0 is enough */
- 		stash_min = (uint32_t *) malloc(sizeof(uint32_t) * (max_gt + 1));
- 		stash_max = (uint32_t *) malloc(sizeof(uint32_t) * (max_gt + 1));
-+		if (xe_sysfs_gt_has_node(fd, 0, "freq0/ignore_eff_freq"))
-+			stash_ignore_eff_freq = (uint32_t *) malloc(sizeof(uint32_t) * (max_gt + 1));
- 
- 		xe_for_each_gt(fd, gt) {
- 			stash_min[gt] = xe_gt_get_freq(fd, gt, "min");
- 			stash_max[gt] = xe_gt_get_freq(fd, gt, "max");
-+			/* Disable use of efficient freq */
-+			if (stash_ignore_eff_freq) {
-+				stash_ignore_eff_freq[gt] = xe_gt_get_ignore_eff_freq(fd, gt);
-+				xe_gt_set_ignore_eff_freq(fd, gt, 1);
-+			}
- 		}
- 		errno = 0;
- 	}
-@@ -481,9 +489,13 @@ int igt_main()
- 		xe_for_each_gt(fd, gt) {
- 			xe_gt_set_freq(fd, gt, "max", stash_max[gt]);
- 			xe_gt_set_freq(fd, gt, "min", stash_min[gt]);
-+			if (stash_ignore_eff_freq)
-+				xe_gt_set_ignore_eff_freq(fd, gt, stash_ignore_eff_freq[gt]);
- 		}
- 		free(stash_min);
- 		free(stash_max);
-+		if (stash_ignore_eff_freq)
-+			free(stash_ignore_eff_freq);
- 		drm_close_driver(fd);
- 	}
- }
+Gil Dekel (2):
+  lib/igt_kms: Reset leftover COLOR_PIPELINE
+  lib/igt_kms: Reset connector Colorspace
+
+ lib/igt_kms.c | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/igt_kms.h |  1 +
+ 2 files changed, 79 insertions(+)
+
 -- 
-2.53.0
+Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
 
