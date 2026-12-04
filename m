@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2682606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 17:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4734606A32F
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 17:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HevgqUP5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gn2u8BeK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0AEC1130BE;
-	Fri,  4 Dec 2026 17:44:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5BC4A10EB8B;
+	Fri,  4 Dec 2026 17:45:20 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8127112EE1
- for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D696D10EC44
+ for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796406031; x=1827942031;
+ t=1796406033; x=1827942033;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Ldp3lXmNX0hGRe8Cn01egcbBue/nNjteug6+GQUlPNE=;
- b=HevgqUP5u0CVNA3E6c6w0kTBMNai1Pqi/aZkn/w/cprkeaPdU0SpcmJd
- 5WaYuk0UUGJDQryCLsy5L4lEiZ45V+RvDYpruUL1l2wbXWUAlW1nzSlSp
- Pya74KKr/hvBek+Uz1z+PMLzWSTti7YQS3bj+Ys9gNd8Yw3W6QAmveOCB
- kf3NF9Ff62HgHqn8Madpd28l1i9chbQVjNWsPnc6NMh+Kl/mwYxgvh6RV
- J2ck3tTjZggd40NqbNUBzVKKsTXsZ8KIrJ11nSucLn5UbEVvE0kO5nZCe
- TabXVCEleRok6Em1TXF5IhDt4ZeQyWQtwD+aiiNjWSmNxi76YhX0SOTuT w==;
-X-CSE-ConnectionGUID: +dek/vx7R4WCCBgSNdNIwg==
-X-CSE-MsgGUID: zQwGvhQZSp2H/FBAffG24g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5405682"
+ bh=uoqCky0QcZ1QtOubnGtE7bmOZ3coQ16Ux4KVKpJi/g8=;
+ b=gn2u8BeK6P99OxFuJIfP8NqvE9TysDabIDCMi05116OMnZ/OuJ0fv8rx
+ dF9A6msCsRPjLjGFbTN3lKlE4nG8XiQa4CNLBBld5hkHqJBotA4ToWKxb
+ 7R8eZUKZYyNWA6o5gCBQB7Vnc5Hd9FCtxWHBqJG9MoCKPIhyqqAkUzNyA
+ Gr89SgiVNvIdzGGWo2h2T9u01gG9RgczIACgCJ3+8O0f/KLovasnwukPx
+ yGpivD7+faWDPXXUMAJlkUnT0zZ4qJnt7iC9y//dNJC+dBfRKzImwnN5D
+ wKbrsotvOWcfINbJyufpw5JT4dq5m6qMGGBAWs6eKmC0xiFKBS9Nd7hWC Q==;
+X-CSE-ConnectionGUID: Qm4rIhRwTwWHxOJ3xdaIGg==
+X-CSE-MsgGUID: JITN1MJrTW6IEPQs6hPudQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5405686"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5405682"
+   d="scan'208";a="5405686"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:31 -0800
-X-CSE-ConnectionGUID: HB24WRJKTiKQANsXqf1hsw==
-X-CSE-MsgGUID: s1YTOka9RhGtyhqhX2PsqA==
+ 04 Dec 2026 09:40:33 -0800
+X-CSE-ConnectionGUID: J5GtOIWPQU2qJIqHtyh6Gw==
+X-CSE-MsgGUID: gxGLwdoVROyVezqxjWxv1g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14035417"
+   d="scan'208";a="14035420"
 Received: from dev-417.igk.intel.com ([10.91.214.181])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:29 -0800
+ 04 Dec 2026 09:40:31 -0800
 From: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Karthik B S <karthik.b.s@intel.com>,
@@ -48,10 +48,10 @@ Cc: Karthik B S <karthik.b.s@intel.com>,
  Jani Nikula <jani.nikula@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
-Subject: [PATCH i-g-t v11 3/9] tests/kms_async_flips: limit #pipes tested
- during suspend
-Date: Fri,  4 Dec 2026 18:40:10 +0100
-Message-ID: <20261204174016.1914923-4-michal.grzelak@linux.intel.com>
+Subject: [PATCH i-g-t v11 4/9] tests/kms_vblank: limit #outputs tested during
+ suspend
+Date: Fri,  4 Dec 2026 18:40:11 +0100
+Message-ID: <20261204174016.1914923-5-michal.grzelak@linux.intel.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
 References: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
@@ -79,61 +79,97 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test suspend on first and last pipe by default.
+We are iterating through each output while testing suspend. This results
+in extended execution time. In turn this leads to hitting CI enforced
+timeout.
 
-Alternatively test could be run on first and last CRTC; but due to pipe
-reordering, this would result in using arbitrary pipes. Thus set first
-and last pipe as the only available in suspend resume case.
-
-v10->v11
-- use bitmask instead of bools' array (Jani)
-
-v7->v8
-- use pipe mask (Jani)
-
-v6->v7
-- use hardware pipe instead of CRTC (J-P, Jani)
-
-v5->v6
-- describe how pipe reordering affects the test (Jani)
+By default limit number of tested outputs to 2. Test each connected
+output when passing command-line parameter.
 
 v3->v4
-- use crtc instead of display->crtcs (Thasleem)
-- use proper logic operator (Thasleem)
+- reset output_count inside dynamic subtest (Thasleem)
+- fix help string's description (Thasleem)
 
-v2->v3
-- add missing S-O-B
+v1->v2
+- fix off-by-one error (Thasleem)
+- reset output_count before subtest (Thasleem)
 
+Reviewed-by: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
 Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
 ---
- tests/kms_async_flips.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ tests/kms_vblank.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/tests/kms_async_flips.c b/tests/kms_async_flips.c
-index 3312c2188a..29f7b5dcbe 100644
---- a/tests/kms_async_flips.c
-+++ b/tests/kms_async_flips.c
-@@ -305,6 +305,10 @@ static uint32_t get_crtc_index_mask(data_t *data)
- 		crtc_index_mask |= 1 << crtc->crtc_index;
- 	}
+diff --git a/tests/kms_vblank.c b/tests/kms_vblank.c
+index 018bc6f6ee..a73f87cee7 100644
+--- a/tests/kms_vblank.c
++++ b/tests/kms_vblank.c
+@@ -109,7 +109,10 @@ typedef struct {
+ #define RPM	0x80
+ } data_t;
  
-+	if (data->suspend_resume && first_pipe_crtc)
-+		crtc_index_mask = 1 << first_pipe_crtc->crtc_index |
-+				  1 << last_pipe_crtc->crtc_index;
++#define OUTPUT_LIMIT 2
 +
- 	return crtc_index_mask;
+ static bool all_pipes;
++static bool all_outputs;
+ static int active_crtcs[IGT_MAX_PIPES];
+ static uint32_t last_crtc_index;
+ 
+@@ -476,6 +479,7 @@ static void vblank_ts_cont(data_t *data, int fd, int nchildren)
+ static void run_subtests(data_t *data)
+ {
+ 	igt_crtc_t *crtc;
++	int output_count = 0;
+ 	const struct {
+ 		const char *name;
+ 		void (*func)(data_t *, int, int);
+@@ -515,7 +519,14 @@ static void run_subtests(data_t *data)
+ 
+ 			igt_describe("Check if test run while hanging by introducing NOHANG flag.");
+ 			igt_subtest_with_dynamic_f("%s-%s", f->name, m->name) {
++				output_count = 0;
++
+ 				for_each_connected_output(&data->display, data->output) {
++					if (!all_outputs && (m->flags & SUSPEND) && output_count >= OUTPUT_LIMIT) {
++						igt_info("Skipping output %s\n", data->output->name);
++						continue;
++					}
++
+ 					for_each_crtc(&data->display, crtc) {
+ 						if(!igt_crtc_connector_valid(crtc, data->output))
+ 							continue;
+@@ -538,6 +549,8 @@ static void run_subtests(data_t *data)
+ 							run_test(data, f->func);
+ 						}
+ 					}
++
++					output_count++;
+ 				}
+ 			}
+ 
+@@ -630,6 +643,9 @@ static int opt_handler(int opt, int opt_index, void *data)
+ 		case 'e':
+ 			all_pipes = true;
+ 			break;
++		case 'o':
++			all_outputs = true;
++			break;
+ 		default:
+ 			return IGT_OPT_HANDLER_ERROR;
+ 	}
+@@ -638,9 +654,10 @@ static int opt_handler(int opt, int opt_index, void *data)
  }
  
-@@ -1222,8 +1226,8 @@ int igt_main()
+ const char *help_str =
+-	"  -e \tRun on all pipes. (By default subtests will run on two pipes)\n";
++	"  -e \tRun on all pipes. (By default subtests will run on two pipes)\n"
++	"  -o \tRun on all outputs. (By default subtests will run on two outputs)\n";
  
- 	igt_describe("Verify the async flip functionality after suspend and resume cycle");
- 	igt_subtest_with_dynamic("async-flip-suspend-resume") {
--		test_init_ops(&data);
- 		data.suspend_resume = true;
-+		test_init_ops(&data);
- 		run_test(&data, test_async_flip);
- 		data.suspend_resume = false;
- 	}
+-int igt_main_args("e", NULL, help_str, opt_handler, NULL)
++int igt_main_args("eo", NULL, help_str, opt_handler, NULL)
+ {
+ 	igt_crtc_t *crtc;
+ 	int fd;
 -- 
 2.45.2
 
