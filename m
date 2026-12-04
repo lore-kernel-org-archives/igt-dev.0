@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBC9606A32D
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 17:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AECC606A322
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 17:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Cnr3ZGDk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MCEx9u0D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5F3BE1130CA;
-	Fri,  4 Dec 2026 17:41:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 011E210E708;
+	Fri,  4 Dec 2026 17:42:29 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C647112F9D
- for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39B6C1130E5
+ for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 17:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796406025; x=1827942025;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=fvsR+5y5jbZ/HNf/AMZ2SIjHv3pI38Zt7OhIsPG37ZQ=;
- b=Cnr3ZGDkmv/XzA1wSyayYIvmTmi97kUKmviO/KjOVoma7KMIJOHUzvgq
- g2FKARdi/ubCLn9/hWEPJmyKwTWUqWXKue3prrYjS5oS+edhHzTsA2TwH
- 1jFEpcIT/eXf2bjBfIEDNs4HGT6sKbYL43wwePpmyW6ovgCyGAG5t7acC
- SsgWfY2OCXrV1yls9MYk6irrzfMf/g/VGJWY4KjcO9o/tXxTHDyyDtsCq
- UU8j3AOhw5tdByjGNEiEQdSlLtVQZjGhS/glPhwaXPAJDfw2JjdWvqaeQ
- OZZWn0rLHNx0+pWoWqXMb0DwMEydhGcI11fA6wK4QRg2YRUUScpzLtSRt Q==;
-X-CSE-ConnectionGUID: XEY2/RnNQXaMXh4WZjP9vw==
-X-CSE-MsgGUID: mI/KHtIwTKiReqgu2Ltf+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5405675"
+ t=1796406027; x=1827942027;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=oT8e+WANsrjaSTEgz9dnMJbq6DuUpyU7MnjpVB80/YE=;
+ b=MCEx9u0DlXOlX+JUIdfspcRAXID5ruNj6BGE88Nw7O+mgMLiNXzhWKTL
+ BtxkJu9VH4lwf+1gQf/7dpjafYMaPdrSR+InPXJ8p+iBgulM8NI3QzFAP
+ 2F2DaP5UDSPy6F3m+E6ODPpxK5dL8azKxtPWRXSq/1nSTDKwUMahTltL7
+ oPFNmK7YWc8d5SGeWywQ5btGjvLrILZKXve8dsg97yB806VvuCdm02nge
+ XkzkHBxBdtYFWGycH8uMw7EbzYlQ1LfIK/P1XZ3BQ6MRZz6Vf/+ceKom0
+ +kMCdbwAlQgUoNPlbobNV8qIdgTCk1rWZ/UzfTkQXWzHW1tGNeRucoAQF A==;
+X-CSE-ConnectionGUID: I4V9ZtPhTX+adarHYNn6kg==
+X-CSE-MsgGUID: iueK7MuOSFeXtVL3QSyqXA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5405679"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5405675"
+   d="scan'208";a="5405679"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:25 -0800
-X-CSE-ConnectionGUID: we7gPS3jQg2lpo9JXGMoTg==
-X-CSE-MsgGUID: LXe88FGPQUyTA8P9/ylYig==
+ 04 Dec 2026 09:40:27 -0800
+X-CSE-ConnectionGUID: XuWYxEC3QsqFMwmcDZyB6A==
+X-CSE-MsgGUID: TMac7O/JQpa7GoUIV1V6IA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14035397"
+   d="scan'208";a="14035405"
 Received: from dev-417.igk.intel.com ([10.91.214.181])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 09:40:23 -0800
+ 04 Dec 2026 09:40:25 -0800
 From: =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Karthik B S <karthik.b.s@intel.com>,
@@ -48,10 +48,13 @@ Cc: Karthik B S <karthik.b.s@intel.com>,
  Jani Nikula <jani.nikula@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>,
  =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@linux.intel.com>
-Subject: [PATCH i-g-t v11 0/9] tests: limiting suspend tests
-Date: Fri,  4 Dec 2026 18:40:07 +0100
-Message-ID: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
+Subject: [PATCH i-g-t v11 1/9] tests/kms_async_flips: split outer test loop
+ into two
+Date: Fri,  4 Dec 2026 18:40:08 +0100
+Message-ID: <20261204174016.1914923-2-michal.grzelak@linux.intel.com>
 X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
+References: <20261204174016.1914923-1-michal.grzelak@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -69,54 +72,105 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Next version of [1]. Took into consideration Jani's comments from [2].
+for_each_crtc_with_valid_output() iterates over every crtc with
+connected output. Split it into two loops. This is needed to handle
+cases per output.
 
-BR,
-Michał
+v3->v4
+- break outer loop as well (Thasleem)
+- add missing space (Thasleem)
 
-[1] https://lore.kernel.org/igt-dev/20261117151326.2074274-1-michal.grzelak@linux.intel.com/
-[2] https://lore.kernel.org/igt-dev/6676344cae734db2fddb0783bdeb9712a4d0f963@intel.com/
-
+Reviewed-by: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+Signed-off-by: Michał Grzelak <michal.grzelak@linux.intel.com>
 ---
-Changelog:
-v10->v11
-- use bitmask instead of bools' array (Jani)
+ tests/kms_async_flips.c | 63 ++++++++++++++++++++++-------------------
+ 1 file changed, 34 insertions(+), 29 deletions(-)
 
-v9->v10
-- clear array of available pipes before each recomputation (J-P)
-
-v8->v9
-- fix extra long opts string for kms_ccs (JP)
-
-v7->v8
-- use pipe mask (Jani)
-- add 2 new patches
-
-
-Michał Grzelak (9):
-  tests/kms_async_flips: split outer test loop into two
-  tests/kms_async_flips: set bitmask for available hardware pipes
-  tests/kms_async_flips: limit #pipes tested during suspend
-  tests/kms_vblank: limit #outputs tested during suspend
-  tests/intel/kms_ccs: split outer test loop into two
-  tests/intel/kms_ccs: limit #outputs tested during suspend
-  tests/intel/kms_ccs: set bitmask for available hardware pipes
-  tests/intel/kms_ccs: limit #pipes tested during suspend
-  tests/kms_hdr: run on 3 outputs when testing suspend
-
- tests/intel/kms_ccs.c   | 108 +++++++++++++++++++++++++++++-----------
- tests/kms_async_flips.c |  94 +++++++++++++++++++++++-----------
- tests/kms_hdr.c         |  30 ++++++++++-
- tests/kms_vblank.c      |  21 +++++++-
- 4 files changed, 190 insertions(+), 63 deletions(-)
-
+diff --git a/tests/kms_async_flips.c b/tests/kms_async_flips.c
+index ef4b28eb52..8884efd8ba 100644
+--- a/tests/kms_async_flips.c
++++ b/tests/kms_async_flips.c
+@@ -877,39 +877,44 @@ static void run_test(data_t *data, void (*test)(data_t *))
+ 	if (data->atomic_path)
+ 		require_atomic_async_cap(data);
+ 
+-	for_each_crtc_with_valid_output(display, crtc, data->output) {
+-		data->crtc = crtc;
+-		igt_display_reset(display);
++	for_each_connected_output(display, data->output) {
++		for_each_crtc(&data->display, crtc) {
++			if (!igt_crtc_connector_valid(crtc, data->output))
++				continue;
+ 
+-		igt_output_set_crtc(data->output,
+-				    crtc);
+-		if (!intel_pipe_output_combo_valid(display))
+-			continue;
++			data->crtc = crtc;
++			igt_display_reset(display);
+ 
+-		test_init(data);
++			igt_output_set_crtc(data->output,
++					    crtc);
++			if (!intel_pipe_output_combo_valid(display))
++				continue;
+ 
+-		if (data->linear_modifier)
+-			data->modifier = DRM_FORMAT_MOD_LINEAR;
+-		else
+-			data->modifier = default_modifier(data);
+-
+-		igt_require(igt_format_mods_has_modifier(&data->plane->format_mods_async,
+-							 data->modifier));
+-
+-		igt_dynamic_f("pipe-%s-%s", igt_crtc_name(crtc),
+-			      data->output->name) {
+-			/*
+-			 * FIXME: joiner+async flip is busted currently in KMD.
+-			 * Remove this check once the issues are fixed in KMD.
+-			 */
+-			igt_skip_on_f(is_joiner_mode(data->drm_fd, data->output),
+-				      "Skipping, async flip not supported on joiner mode\n");
+-			test_init_fbs(data);
+-			test(data);
++			test_init(data);
++
++			if (data->linear_modifier)
++				data->modifier = DRM_FORMAT_MOD_LINEAR;
++			else
++				data->modifier = default_modifier(data);
++
++			igt_require(igt_format_mods_has_modifier(&data->plane->format_mods_async,
++								 data->modifier));
++
++			igt_dynamic_f("pipe-%s-%s", igt_crtc_name(crtc),
++				      data->output->name) {
++				/*
++				 * FIXME: joiner+async flip is busted currently in KMD.
++				 * Remove this check once the issues are fixed in KMD.
++				 */
++				igt_skip_on_f(is_joiner_mode(data->drm_fd, data->output),
++					      "Skipping, async flip not supported on joiner mode\n");
++				test_init_fbs(data);
++				test(data);
++			}
++			/* Restrict to single pipe in simulation */
++			if (data->single_pipe)
++				return;
+ 		}
+-		/* Restrict to single pipe in simulation */
+-		if (data->single_pipe)
+-			break;
+ 	}
+ }
+ 
 -- 
 2.45.2
 
