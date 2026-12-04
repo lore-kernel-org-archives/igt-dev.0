@@ -2,28 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED12606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 00:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D0C606A322
+	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 01:05:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BZGSXjQC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 506E310E133;
-	Fri,  4 Dec 2026 00:36:23 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F044D10E133;
- Fri,  4 Dec 2026 00:35:24 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4410208287964438800=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id ACD6710EB80;
+	Fri,  4 Dec 2026 01:05:00 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5F8A10E6E2;
+ Fri,  4 Dec 2026 01:03:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796346233; x=1827882233;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=oqtgey4r8kj413hzAu808qcfPEENu5B86jFLHT5rPHQ=;
+ b=BZGSXjQCq/o+1XqV3OPjlhyXgmcVRQA9koDiqFAWaGyJ/AkZYfWFoUYM
+ 9SzwxRtfhRy8M/kU4oGnqcmqb1j1edHaXDlvekCUVlWjQy5E5DMr/UDQb
+ 2fne1jH0512+NnlXTu0GDWeLZ3RX7jXsujh8GSTtx3opK1wq9H83q34a1
+ MtYI63zb2s3f5tojI8jDGwfC6qfg6RU7nGR5FkEuResi0oL5HlkP8UlJn
+ coYoxkWCdNaGSJC0DWUTCKiIpQG3JJFrJzAAdZThiBYo4UJR0E5BU9dKn
+ XuLATnoPHMEYisMPVKA52TbEKf0CixmIUJZGK84zEuPOid4CDYsCKLQZ5 A==;
+X-CSE-ConnectionGUID: OmX5F1YZTXil8xLOVhzj4g==
+X-CSE-MsgGUID: VNEFPzm+Sm6I0ZyPhyq2Mg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5332675"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5332675"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 17:03:19 -0800
+X-CSE-ConnectionGUID: PLcj7J9HQy+2yM647/UwyQ==
+X-CSE-MsgGUID: 0HqOutULT5ardj6s3XCl9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14320579"
+Received: from vbelgaum-desk1.fm.intel.com ([10.121.64.203])
+ by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 17:03:19 -0800
+From: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	igt-dev@lists.freedesktop.org
+Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
+ Sk Anirban <sk.anirban@intel.com>
+Subject: [PATCH v3 i-g-t 1/2] lib/xe_gt: Add function to toggle efficient freq
+Date: Thu,  3 Dec 2026 17:03:05 -0800
+Message-ID: <20261204010304.2453454-3-vinay.belgaumkar@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel-ci=3A_Update_VF?=
- =?utf-8?q?_and_VM_blocklists_=28rev3=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jakub Kolakowski" <jakub1.kolakowski@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 04 Dec 2026 00:35:24 -0000
-Message-ID: <179634452497.38463.13310440873810395766@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203165759.1289743-1-jakub1.kolakowski@intel.com>
-In-Reply-To: <20261203165759.1289743-1-jakub1.kolakowski@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,114 +61,107 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4410208287964438800==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+This writes to the ignore_eff_freq sysfs interface to toggle the use
+of GT efficient frequency. The KMD patch that introduces this
+sysfs is at: https://patchwork.freedesktop.org/series/178352/
 
-== Series Details ==
+v2: Address review comments (Anirban)
+v3: Doc fixes and skip retries (Anirban), renamme from
+use_rpe to ignore_eff_freq.
 
-Series: tests/intel-ci: Update VF and VM blocklists (rev3)
-URL   : https://patchwork.freedesktop.org/series/166584/
-State : success
+Cc: Sk Anirban <sk.anirban@intel.com>
+Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+---
+ lib/xe/xe_gt.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/xe/xe_gt.h |  2 ++
+ 2 files changed, 57 insertions(+)
 
-== Summary ==
+diff --git a/lib/xe/xe_gt.c b/lib/xe/xe_gt.c
+index 1f0b77986..a884dfd4d 100644
+--- a/lib/xe/xe_gt.c
++++ b/lib/xe/xe_gt.c
+@@ -345,6 +345,61 @@ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq)
+ 	return ret;
+ }
+ 
++/**
++ * xe_gt_set_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ * @val: Value to set ignore_eff_freq
++ *
++ * Set ignore_eff_freq. Function will assert if the sysfs node is
++ * not found.
++ *
++ * Return: success or failure
++ */
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val)
++{
++	int ret = -EAGAIN;
++	int gt_fd;
++
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_printf(gt_fd, "freq0/ignore_eff_freq", "%u", val);
++	close(gt_fd);
++
++	return ret;
++}
++
++/**
++ * xe_gt_get_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ *
++ * Get ignore_eff_freq. Function will assert if the sysfs node is
++ * not found.
++ *
++ * Return: ignore_eff_freq value
++ */
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id)
++{
++	int ret;
++	int gt_fd;
++	uint32_t ignore_eff_freq;
++
++	igt_debug("Opening attr: freq0/ignore_eff_freq\n");
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_scanf(gt_fd, "freq0/ignore_eff_freq", "%u", &ignore_eff_freq);
++	igt_assert_eq(ret, 1);
++
++	igt_debug("gt%d: ignore_eff_freq %u\n", gt_id, ignore_eff_freq);
++
++	close(gt_fd);
++
++	return ignore_eff_freq;
++}
++
+ /**
+  * xe_gt_get_freq:
+  * @fd: pointer to xe drm fd
+diff --git a/lib/xe/xe_gt.h b/lib/xe/xe_gt.h
+index 9ef15d7dd..4b7109e48 100644
+--- a/lib/xe/xe_gt.h
++++ b/lib/xe/xe_gt.h
+@@ -29,4 +29,6 @@ int xe_gt_count_engines_by_class(int fd, int gt, int class);
+ 
+ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq);
+ uint32_t xe_gt_get_freq(int fd, int gt_id, const char *freq_name);
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id);
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val);
+ #endif
+-- 
+2.53.0
 
-CI Bug Log - changes from XEIGT_9224_BAT -> XEIGTPW_16262_BAT
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  
-
-Participating hosts (13 -> 12)
-------------------------------
-
-  Missing    (1): bat-ptl-1 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * IGT: IGT_9224 -> IGTPW_16262
-  * Linux: xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5 -> xe-6293-f9b8124c80c95744f0510148991dab1a3befffab
-
-  IGTPW_16262: 16262
-  IGT_9224: 9224
-  xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5: f360b5218783450630793ca7a462fdcff2dfd2e5
-  xe-6293-f9b8124c80c95744f0510148991dab1a3befffab: f9b8124c80c95744f0510148991dab1a3befffab
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16262/index.html
-
---===============4410208287964438800==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/intel-ci: Update VF and VM blocklists (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/166584/">https://patchwork.freedesktop.org/series/166584/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16262/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16262/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from XEIGT_9224_BAT -&gt; XEIGTPW_16262_BAT</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<h2>Participating hosts (13 -&gt; 12)</h2>
-<p>Missing    (1): bat-ptl-1 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>IGT: IGT_9224 -&gt; IGTPW_16262</li>
-<li>Linux: xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5 -&gt; xe-6293-f9b8124c80c95744f0510148991dab1a3befffab</li>
-</ul>
-<p>IGTPW_16262: 16262<br />
-  IGT_9224: 9224<br />
-  xe-6291-f360b5218783450630793ca7a462fdcff2dfd2e5: f360b5218783450630793ca7a462fdcff2dfd2e5<br />
-  xe-6293-f9b8124c80c95744f0510148991dab1a3befffab: f9b8124c80c95744f0510148991dab1a3befffab</p>
-
-</body>
-</html>
-
---===============4410208287964438800==--
