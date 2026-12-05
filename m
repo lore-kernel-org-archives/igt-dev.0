@@ -2,73 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF677606A33F
-	for <igt-dev@archiver.kernel.org>; Sat,  5 Dec 2026 04:07:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU1xTiEE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AB0606A684
+	for <igt-dev@archiver.kernel.org>; Sat,  5 Dec 2026 04:19:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7F5810E206;
-	Sat,  5 Dec 2026 04:07:03 +0000 (UTC)
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6DDB910E206
- for <igt-dev@lists.freedesktop.org>; Sat,  5 Dec 2026 04:03:18 +0000 (UTC)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-946038e22f5so344856385a.0
- for <igt-dev@lists.freedesktop.org>; Fri, 04 Dec 2026 20:03:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796443397; x=1797048197;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=bKjb9m0fYefi/mcvS3cHvADkwMMcrTXnUJo+EcN733s=;
- b=XU1xTiEEUDFmC3Y/gHUs/qFQnjN4MihNgf3kRKVQclX84LUyR0aXoZdqs3o32QzQr4
- Wdw0tR+sE7MAB9Snt0BtKdGAF6lSaIJnu8v7RNV9xj35GlpdGWiRhl2Hsz7LVa6/78Sq
- aLQo4MvUizZZPZquXo+rNFnD/pqEFtCG5JzF48Q0kWWlmuh8HJ1aU6Oxu3fw0wBiNc0B
- nvMi2XOVFxcOrMhpG0gbM2O7uIzMWZJgVU/oL6P+bp6U5njDSC2wcu+0SaJ6rnLkorTo
- fn3E+Np1BsYDYzOPy3jQVCnGBKz51NmRXHgG+YcN2EyrjBXF9PeSd6fPU3OWgkI+ucro
- RvJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796443397; x=1797048197;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bKjb9m0fYefi/mcvS3cHvADkwMMcrTXnUJo+EcN733s=;
- b=n/pQKFH/GmoQDLoXTRlY1akoCODrrpnfT6n2CLKwimomYq1dEuyivKjNS2A6wu1IsR
- y4uOuCCdHOAnVbIh0+4YeeNaUUrcmfads3+bxVPL+ZS29iTvdtq0COpLbVRw1iKrOP1f
- vqIiOSQ+QH9wX+xU2cyqixtqzn9Pt2QlIaf/+2b8DN+kVmXiWxpRX+W8BPblNRpNNaCz
- TTwgcv4/vK7s4WIczXMOlkZf5JOBm+ftmxQqAf2yLSHszZRPFNhALxTfP2bpepqmcOU0
- ERWt94/TyjFovcGGUvHHAgZH8IClV6rphIdIvrQsZRtG6sqYH7ITggBvG61m7dThY5VC
- yzlA==
-X-Gm-Message-State: APuU4Z/iB0vTpxzpejq8tsPL71RK+/g5ny6yP2BoP7PXaJeH5wQjJwaz
- Pd82E6C7wOBNqTcLBSHWrWchmFlR8HWxAZU/q4iFq5MMv1Pg0Uk3WsEqo8zAxeYso67vAv1mZzg
- owgZ+vTIdwWy0a4rp41UCQKXkHVChCTHz4UpAQuGgYj6MnBuc3opyhYJPtbEQjyN34qYds2kqqn
- RJHHinIaYdg/F/w0g4BeeklK1GEe1Cx2Ohp+nl38yXQOoLZerwZ3xgj7hD
-X-Received: from qknyf5.prod.google.com ([2002:a05:620a:3bc5:b0:93f:2194:e3a7])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:6c0a:b0:94a:889:5a33 with SMTP id
- af79cd13be357-94a827c22cbmr641662985a.30.1796443396980; 
- Fri, 04 Dec 2026 20:03:16 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:03:12 -0500
-In-Reply-To: <20261205040312.350521-1-gildekel@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D306C10E6D2;
+	Sat,  5 Dec 2026 04:19:34 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C812210E0C1;
+ Sat,  5 Dec 2026 04:18:34 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6747980299281550406=="
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261205040312.350521-1-gildekel@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205040312.350521-3-gildekel@google.com>
-Subject: [PATCH i-g-t v4 2/2] tests/kms_setmode: Skip non-scanout sinks
-From: Gil Dekel <gildekel@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Gil Dekel <gildekel@google.com>, Karthik B S <karthik.b.s@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>, 
- Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Jani Nikula <jani.nikula@intel.com>, 
- Melissa Wen <mwen@igalia.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Alex Hung <alex.hung@amd.com>,
- Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, 
- Mark Yacoub <markyacoub@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel-ci=3A_block_x?=
+ =?utf-8?q?e=5Fvm=40bind-array-enobufs?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: shivtej.eknath.patil@intel.com
+Cc: igt-dev@lists.freedesktop.org
+Date: Sat, 05 Dec 2026 04:18:34 -0000
+Message-ID: <179644431481.46207.405903931866920639@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261204091141.466350-1-shivtej.eknath.patil@intel.com>
+In-Reply-To: <20261204091141.466350-1-shivtej.eknath.patil@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,127 +34,296 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unlike tests that iterate igt_display_t outputs via
-igt_output_is_connected(), kms_setmode enumerates raw drmModeRes
-connector combinations directly on a legacy DRM fd. On drivers that
-expose writeback or non-scanout VIRTUAL connectors alongside physical
-displays, kms_setmode pairs those connectors with CRTCs and fails its
-legacy modeset combinations.
+--===============6747980299281550406==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Initialize a temporary igt_display_t once in kms_setmode's fixture to
-record output->non_scanout_sink for each connector ID, drop
-DRM_CLIENT_CAP_ATOMIC afterwards so legacy setcrtc behavior is
-preserved, and skip non-scanout connectors in get_connectors().
+== Series Details ==
 
-Cc: Karthik B S <karthik.b.s@intel.com>
-Cc: Swati Sharma <swati2.sharma@intel.com>
-Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Cc: Jani Nikula <jani.nikula@intel.com>
-Cc: Melissa Wen <mwen@igalia.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Alex Hung <alex.hung@amd.com>
-Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Cc: Mark Yacoub <markyacoub@google.com>
-Assisted-by: Claude:claude-fable-5.2
-Signed-off-by: Gil Dekel <gildekel@google.com>
----
+Series: tests/intel-ci: block xe_vm@bind-array-enobufs
+URL   : https://patchwork.freedesktop.org/series/180528/
+State : success
 
-Notes:
-    v4:
-    - No code changes; rebased on master and expanded Cc list.
-    v3:
-    - Split out from patch 1/2 into its own patch (Jani).
-    - Match connectors by KMS connector ID via for_each_output().
+== Summary ==
 
- tests/kms_setmode.c | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+CI Bug Log - changes from IGT_9228 -> IGTPW_16269
+====================================================
 
-diff --git a/tests/kms_setmode.c b/tests/kms_setmode.c
-index 702261581..cc1b6edc7 100644
---- a/tests/kms_setmode.c
-+++ b/tests/kms_setmode.c
-@@ -92,6 +92,7 @@
- 
- static int drm_fd;
- static drmModeRes *drm_resources;
-+static bool *non_scanout_sink;
- static int filter_test_id;
- static bool dry_run;
- static bool extended = false;
-@@ -895,6 +896,9 @@ static int get_connectors(drmModeRes *resources, int *connector_idxs,
- 		igt_assert_lt(connector_idx, resources->count_connectors);
- 		connector_id = resources->connectors[connector_idx];
- 
-+		if (non_scanout_sink[connector_idx])
-+			goto err;
-+
- 		if (get_one_connector(resources, connector_id, &cconfs[i]) < 0)
- 			goto err;
- 
-@@ -1047,6 +1051,36 @@ static void restore_cpu_deep_sleep_at_exit(int sig)
- 	igt_pm_enable_cpu_deep_sleep();
- }
- 
-+/*
-+ * kms_setmode enumerates connectors directly on a legacy fd; run
-+ * igt_display_require() once in the fixture to classify non-scanout
-+ * sinks, then drop DRM_CLIENT_CAP_ATOMIC again.
-+ */
-+static void find_non_scanout_sinks(void)
-+{
-+	igt_display_t display;
-+	igt_output_t *output;
-+
-+	non_scanout_sink = calloc(drm_resources->count_connectors,
-+				  sizeof(*non_scanout_sink));
-+	igt_assert(non_scanout_sink);
-+	if (dry_run || !drm_resources->count_connectors ||
-+	    !drm_resources->count_crtcs)
-+		return;
-+
-+	igt_display_require(&display, drm_fd);
-+	for (int i = 0; i < drm_resources->count_connectors; i++) {
-+		for_each_output(&display, output) {
-+			if (output->id == drm_resources->connectors[i]) {
-+				non_scanout_sink[i] = output->non_scanout_sink;
-+				break;
-+			}
-+		}
-+	}
-+	igt_display_fini(&display);
-+	drmSetClientCap(drm_fd, DRM_CLIENT_CAP_ATOMIC, 0);
-+}
-+
- static int opt_handler(int opt, int opt_index, void *data)
- {
- 	switch (opt) {
-@@ -1103,6 +1137,8 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
- 		drm_resources = drmModeGetResources(drm_fd);
- 		igt_require(drm_resources);
- 
-+		find_non_scanout_sinks();
-+
- 		max_dotclock = igt_get_max_dotclock(drm_fd);
- 	}
- 
-@@ -1143,6 +1179,7 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
- 	}
- 
- 	igt_fixture() {
-+		free(non_scanout_sink);
- 		drmModeFreeResources(drm_resources);
- 		drm_close_driver(drm_fd);
- 	}
--- 
-Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/index.html
+
+Participating hosts (39 -> 39)
+------------------------------
+
+  Additional (1): bat-adls-6 
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in IGTPW_16269 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - bat-adls-6:         NOTRUN -> [SKIP][1] ([i915#4613]) +3 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html
+
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][2] ([i915#15656])
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@gem_tiled_pread_basic@basic.html
+
+  * igt@intel_hwmon@hwmon-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][3] ([i915#7707]) +1 other test skip
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@intel_hwmon@hwmon-read.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - bat-adls-6:         NOTRUN -> [SKIP][4] ([i915#4103]) +1 other test skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+
+  * igt@kms_dsc@dsc-basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][5] ([i915#16361])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-adls-6:         NOTRUN -> [SKIP][6] ([i915#17452])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pm_backlight@basic-brightness:
+    - bat-adls-6:         NOTRUN -> [SKIP][7] ([i915#5354])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html
+
+  * igt@kms_psr@psr-primary-mmap-gtt:
+    - bat-adls-6:         NOTRUN -> [SKIP][8] ([i915#1072] / [i915#9732]) +3 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-adls-6:         NOTRUN -> [SKIP][9] ([i915#3555])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][10] ([i915#17448] / [i915#3291]) +2 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@prime_vgem@basic-fence-read.html
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][11] -> [DMESG-WARN][12] ([i915#13400])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/bat-rpls-4/igt@vgem_basic@unload.html
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_selftest@live@sanitycheck:
+    - fi-kbl-7567u:       [DMESG-WARN][13] ([i915#13735]) -> [PASS][14] +79 other tests pass
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_busy@basic@flip:
+    - fi-kbl-7567u:       [DMESG-WARN][15] ([i915#13735] / [i915#180]) -> [PASS][16]
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - fi-kbl-7567u:       [DMESG-WARN][17] ([i915#13735] / [i915#15673] / [i915#180]) -> [PASS][18] +52 other tests pass
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  
+  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+
+
+Build changes
+-------------
+
+  * CI: CI-20190529 -> None
+  * IGT: IGT_9228 -> IGTPW_16269
+  * Linux: CI_DRM_19674 -> CI_DRM_19675
+
+  CI-20190529: 20190529
+  CI_DRM_19674: a7d5d527e32a2e5e2340a39958360b5fb80c7205 @ git://anongit.freedesktop.org/gfx-ci/linux
+  CI_DRM_19675: 5a3f33f625394c8c075d93226cc6d71c25985615 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGTPW_16269: 16269
+  IGT_9228: 9228
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/index.html
+
+--===============6747980299281550406==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel-ci: block xe_vm@bind-array-enobufs</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180528/">https://patchwork.freedesktop.org/series/180528/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from IGT_9228 -&gt; IGTPW_16269</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/index.html</p>
+<h2>Participating hosts (39 -&gt; 39)</h2>
+<p>Additional (1): bat-adls-6 <br />
+  Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in IGTPW_16269 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-mmap-gtt:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-adls-6/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> +79 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_busy@basic@flip:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9228/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16269/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> +52 other tests pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>CI: CI-20190529 -&gt; None</li>
+<li>IGT: IGT_9228 -&gt; IGTPW_16269</li>
+<li>Linux: CI_DRM_19674 -&gt; CI_DRM_19675</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19674: a7d5d527e32a2e5e2340a39958360b5fb80c7205 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  CI_DRM_19675: 5a3f33f625394c8c075d93226cc6d71c25985615 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGTPW_16269: 16269<br />
+  IGT_9228: 9228</p>
+
+</body>
+</html>
+
+--===============6747980299281550406==--
