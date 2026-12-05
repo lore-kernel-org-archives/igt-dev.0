@@ -2,61 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1C5606A335
-	for <igt-dev@archiver.kernel.org>; Sat,  5 Dec 2026 04:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF677606A33F
+	for <igt-dev@archiver.kernel.org>; Sat,  5 Dec 2026 04:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qSXsRnJ4
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XU1xTiEE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2782E10E206;
-	Sat,  5 Dec 2026 04:06:07 +0000 (UTC)
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE6CD10E4BE
- for <igt-dev@lists.freedesktop.org>; Sat,  5 Dec 2026 04:03:16 +0000 (UTC)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-55d2c5f10ddso36146341cf.0
- for <igt-dev@lists.freedesktop.org>; Fri, 04 Dec 2026 20:03:16 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7F5810E206;
+	Sat,  5 Dec 2026 04:07:03 +0000 (UTC)
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
+ [209.85.222.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6DDB910E206
+ for <igt-dev@lists.freedesktop.org>; Sat,  5 Dec 2026 04:03:18 +0000 (UTC)
+Received: by mail-qk1-f200.google.com with SMTP id
+ af79cd13be357-946038e22f5so344856385a.0
+ for <igt-dev@lists.freedesktop.org>; Fri, 04 Dec 2026 20:03:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796443396; x=1797048196;
+ d=google.com; s=20260707; t=1796443397; x=1797048197;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=SqvidzbT3F8ofOYxIOI96Pq9aA2VHUZ+9OsryvUfr7U=;
- b=qSXsRnJ4mW/85fP770L7jEYelk4XKqHCml+bF2QKwdBhdDMXaGdIegQM3TFQDW2vMe
- qAvr55PFRTXGeiHFIRgGDoWKFaJAgBw5566f/MP1vq6a4UanMmME5ft0w+fa0LZe+Kum
- /B8RqK71GfHWMMPcCh9KA1+yMnLJ4SqL5Y1JQQEp5YB7c+fP0KHffDPI4iX4y/KId5VG
- EnAJCA4qT5HjD1X8HpfF7GRRGN7CFp8qH1XFiKyCN0DfjPpEsi3HeocnuyPakRQIvJ1q
- t1DJ+6l6T37jT3L6a/MJO5u3+SIWBOxgSoVizOZe3qz/uNWkFLAwN+pTuxfbwZfomQFx
- sSvw==
+ :content-type; bh=bKjb9m0fYefi/mcvS3cHvADkwMMcrTXnUJo+EcN733s=;
+ b=XU1xTiEEUDFmC3Y/gHUs/qFQnjN4MihNgf3kRKVQclX84LUyR0aXoZdqs3o32QzQr4
+ Wdw0tR+sE7MAB9Snt0BtKdGAF6lSaIJnu8v7RNV9xj35GlpdGWiRhl2Hsz7LVa6/78Sq
+ aLQo4MvUizZZPZquXo+rNFnD/pqEFtCG5JzF48Q0kWWlmuh8HJ1aU6Oxu3fw0wBiNc0B
+ nvMi2XOVFxcOrMhpG0gbM2O7uIzMWZJgVU/oL6P+bp6U5njDSC2wcu+0SaJ6rnLkorTo
+ fn3E+Np1BsYDYzOPy3jQVCnGBKz51NmRXHgG+YcN2EyrjBXF9PeSd6fPU3OWgkI+ucro
+ RvJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796443396; x=1797048196;
+ d=1e100.net; s=20260707; t=1796443397; x=1797048197;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=SqvidzbT3F8ofOYxIOI96Pq9aA2VHUZ+9OsryvUfr7U=;
- b=Uf1dW39G6hHOuDzyGRPUVFKRuOTnxxK9kZ0+BfaG54YOi0TjKAC/7S94MlKRg3I+GB
- 1uNaiEvZnd/eReQiNiPiTH1H6kLaKSrvSN5MnvDYpTWH/aww+x9KvEYEzSj30QcISip0
- EHv/wOWG0RQVLbNN6IHWsFG/8GLyaRUbBkKuhjU7vBWsU3zNw/VmE87QNkCWdOOPz0RW
- R+KDNZmzpNyC95a2fKCZKSQ6nsc8CMkFFOfZ/UJF0x9ABNEwToBGP+INNP2Eiwnj89aM
- dzU8n9w0PLhaXOCrMnhnE6QEAmxCXU7CikXUYMsYzuUWHqc6s3CCdQq8OzpDzuzCosUi
- 2mBw==
-X-Gm-Message-State: APuU4Z/VH8CVf85+hlDwG7X7NAEHImq4ZpvfY3K1DWPIbgWe3GGAyhXP
- nTiM5aav/UnTCzNiPR+MfFkn0cEwKFihmp9a8Cps60EfrBTK/a65zmw+92VW9sbQy9Nk7P/18PX
- U8JY/OG1lrXcAAxYjqAEWyLZZaC2230nWZy3uW0SNDIKbbJ2faKgfo2gJzzBekiYmJsJSc3/vP4
- E9UN/DgebQZloaqEzKyzzmheEfsdaI6bmPucOYyobLWx+6rrOxHJv25hgD
-X-Received: from qtof16.prod.google.com ([2002:ac8:4650:0:b0:54b:8874:80c0])
+ bh=bKjb9m0fYefi/mcvS3cHvADkwMMcrTXnUJo+EcN733s=;
+ b=n/pQKFH/GmoQDLoXTRlY1akoCODrrpnfT6n2CLKwimomYq1dEuyivKjNS2A6wu1IsR
+ y4uOuCCdHOAnVbIh0+4YeeNaUUrcmfads3+bxVPL+ZS29iTvdtq0COpLbVRw1iKrOP1f
+ vqIiOSQ+QH9wX+xU2cyqixtqzn9Pt2QlIaf/+2b8DN+kVmXiWxpRX+W8BPblNRpNNaCz
+ TTwgcv4/vK7s4WIczXMOlkZf5JOBm+ftmxQqAf2yLSHszZRPFNhALxTfP2bpepqmcOU0
+ ERWt94/TyjFovcGGUvHHAgZH8IClV6rphIdIvrQsZRtG6sqYH7ITggBvG61m7dThY5VC
+ yzlA==
+X-Gm-Message-State: APuU4Z/iB0vTpxzpejq8tsPL71RK+/g5ny6yP2BoP7PXaJeH5wQjJwaz
+ Pd82E6C7wOBNqTcLBSHWrWchmFlR8HWxAZU/q4iFq5MMv1Pg0Uk3WsEqo8zAxeYso67vAv1mZzg
+ owgZ+vTIdwWy0a4rp41UCQKXkHVChCTHz4UpAQuGgYj6MnBuc3opyhYJPtbEQjyN34qYds2kqqn
+ RJHHinIaYdg/F/w0g4BeeklK1GEe1Cx2Ohp+nl38yXQOoLZerwZ3xgj7hD
+X-Received: from qknyf5.prod.google.com ([2002:a05:620a:3bc5:b0:93f:2194:e3a7])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:124d:b0:55d:5ba6:bf25 with SMTP id
- d75a77b69052e-55e37bff0bcmr67880291cf.0.1796443395581; 
- Fri, 04 Dec 2026 20:03:15 -0800 (PST)
-Date: Fri,  4 Dec 2026 23:03:11 -0500
+ 2002:a05:620a:6c0a:b0:94a:889:5a33 with SMTP id
+ af79cd13be357-94a827c22cbmr641662985a.30.1796443396980; 
+ Fri, 04 Dec 2026 20:03:16 -0800 (PST)
+Date: Fri,  4 Dec 2026 23:03:12 -0500
 In-Reply-To: <20261205040312.350521-1-gildekel@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261205040312.350521-1-gildekel@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205040312.350521-2-gildekel@google.com>
-Subject: [PATCH i-g-t v4 1/2] lib/igt_kms: Skip non-scanout connectors
+Message-ID: <20261205040312.350521-3-gildekel@google.com>
+Subject: [PATCH i-g-t v4 2/2] tests/kms_setmode: Skip non-scanout sinks
 From: Gil Dekel <gildekel@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Gil Dekel <gildekel@google.com>, Karthik B S <karthik.b.s@intel.com>, 
@@ -88,41 +88,17 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igt_output_is_connected() trusts connector status and mode count alone,
-assuming every DRM_MODE_CONNECTED connector with modes is a scanout
-display. That breaks when a driver exposes a non-scanout connector, such
-as a writeback connector or a non-scanout DRM_MODE_CONNECTOR_VIRTUAL
-endpoint alongside physical outputs: generic KMS tests select that
-connector and fail their first modeset with -EINVAL because no
-destination buffer is attached. For example, Qualcomm's downstream msm
-SDE driver exposes its writeback output as an always-connected VIRTUAL
-connector alongside physical eDP and DP connectors.
+Unlike tests that iterate igt_display_t outputs via
+igt_output_is_connected(), kms_setmode enumerates raw drmModeRes
+connector combinations directly on a legacy DRM fd. On drivers that
+expose writeback or non-scanout VIRTUAL connectors alongside physical
+displays, kms_setmode pairs those connectors with CRTCs and fails its
+legacy modeset combinations.
 
-Commit 321448df7fc9 ("lib/igt_kms: Do not treat writeback and virtual
-connectors as connected") skipped all virtual connectors:
-https://lore.kernel.org/igt-dev/20260819190740.1392859-1-markyacoub@google.com/
-That broke VKMS, which only exposes virtual connectors, and was
-reverted:
-https://lore.kernel.org/igt-dev/20260828-vkms_virtual_output_fix-v1-1-789718f4cb00@igalia.com/
-
-In igt_display_reset_outputs(), classify each output via standard KMS
-uAPI:
-- DRM_MODE_CONNECTOR_WRITEBACK connectors, and any connector exposing
-  WRITEBACK_FB_ID, are marked non_scanout_sink.
-- Devices with only virtual connectors (VKMS, virtio-gpu, vmwgfx) skip
-  probing (0 extra ioctls) and keep all virtual connectors as displays.
-- Physical-only drivers (i915, xe, amdgpu, nouveau, upstream msm) also
-  skip probing (0 extra ioctls).
-- Only when a connected VIRTUAL connector coexists with physical
-  connectors on the same device, test-commit (DRM_MODE_ATOMIC_TEST_ONLY)
-  a linear XRGB8888 primary plane on each compatible CRTC once during
-  igt_display_reset_outputs(), marking non_scanout_sink only if every
-  CRTC rejects it. If atomic is unavailable or the caller is not DRM
-  master (-EACCES), keep the connector.
-
-igt_output_is_connected() skips outputs with non_scanout_sink set, while
-writeback tests (kms_writeback, kms_colorop) walk for_each_output()
-directly and still find writeback connectors.
+Initialize a temporary igt_display_t once in kms_setmode's fixture to
+record output->non_scanout_sink for each connector ID, drop
+DRM_CLIENT_CAP_ATOMIC afterwards so legacy setcrtc behavior is
+preserved, and skip non-scanout connectors in get_connectors().
 
 Cc: Karthik B S <karthik.b.s@intel.com>
 Cc: Swati Sharma <swati2.sharma@intel.com>
@@ -140,184 +116,90 @@ Signed-off-by: Gil Dekel <gildekel@google.com>
 
 Notes:
     v4:
-    - No code changes; rebased on master.
-    - Reframed commit message around non-scanout connectors in general,
-      with downstream msm SDE as an example; expanded Cc list.
+    - No code changes; rebased on master and expanded Cc list.
     v3:
-    - Split kms_setmode changes into patch 2/2 (Jani).
-    - Use for_each_output() in igt_display_reset_outputs() (Jani).
-    - Clarify driver motivation and zero-ioctl CI path in commit
-      message (Jani).
-    v2:
-    - Replace custom libdrm dumb-buffer probing with an
-      igt_display_t/igt_fb TEST_ONLY probe.
+    - Split out from patch 1/2 into its own patch (Jani).
+    - Match connectors by KMS connector ID via for_each_output().
 
- lib/igt_kms.c | 86 +++++++++++++++++++++++++++++++++++++++++++++++++--
- lib/igt_kms.h |  8 +++--
- 2 files changed, 88 insertions(+), 6 deletions(-)
+ tests/kms_setmode.c | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/lib/igt_kms.c b/lib/igt_kms.c
-index 9c4c9b8ff..2866cbc82 100644
---- a/lib/igt_kms.c
-+++ b/lib/igt_kms.c
-@@ -2839,6 +2839,7 @@ void igt_display_reset(igt_display_t *display)
+diff --git a/tests/kms_setmode.c b/tests/kms_setmode.c
+index 702261581..cc1b6edc7 100644
+--- a/tests/kms_setmode.c
++++ b/tests/kms_setmode.c
+@@ -92,6 +92,7 @@
  
- static void igt_fill_plane_format_mod(igt_display_t *display, igt_plane_t *plane);
- static void igt_fill_display_format_mod(igt_display_t *display);
-+static int igt_atomic_commit(igt_display_t *display, uint32_t flags, void *user_data);
+ static int drm_fd;
+ static drmModeRes *drm_resources;
++static bool *non_scanout_sink;
+ static int filter_test_id;
+ static bool dry_run;
+ static bool extended = false;
+@@ -895,6 +896,9 @@ static int get_connectors(drmModeRes *resources, int *connector_idxs,
+ 		igt_assert_lt(connector_idx, resources->count_connectors);
+ 		connector_id = resources->connectors[connector_idx];
  
- static bool igt_crtc_has_valid_output(igt_crtc_t *crtc)
- {
-@@ -2899,6 +2900,53 @@ static void igt_handle_spurious_hpd(igt_display_t *display)
- 	dump_connector_attrs();
++		if (non_scanout_sink[connector_idx])
++			goto err;
++
+ 		if (get_one_connector(resources, connector_id, &cconfs[i]) < 0)
+ 			goto err;
+ 
+@@ -1047,6 +1051,36 @@ static void restore_cpu_deep_sleep_at_exit(int sig)
+ 	igt_pm_enable_cpu_deep_sleep();
  }
  
-+static bool connector_type_is_physical(uint32_t connector_type)
++/*
++ * kms_setmode enumerates connectors directly on a legacy fd; run
++ * igt_display_require() once in the fixture to classify non-scanout
++ * sinks, then drop DRM_CLIENT_CAP_ATOMIC again.
++ */
++static void find_non_scanout_sinks(void)
 +{
-+	return connector_type != DRM_MODE_CONNECTOR_VIRTUAL &&
-+	       connector_type != DRM_MODE_CONNECTOR_WRITEBACK;
-+}
-+
-+/* Probe whether a VIRTUAL connector accepts a primary-plane scanout modeset. */
-+static bool virtual_output_can_scanout(igt_display_t *display,
-+				       igt_output_t *output)
-+{
-+	drmModeModeInfo *mode = igt_output_get_mode(output);
-+	struct igt_fb fb;
-+	igt_crtc_t *crtc;
-+	int ret = -ENODEV;
-+
-+	if (!display->is_atomic || !mode ||
-+	    igt_create_fb(display->drm_fd, mode->hdisplay, mode->vdisplay,
-+			  DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR, &fb) <= 0)
-+		return true;
-+
-+	for_each_crtc(display, crtc) {
-+		igt_plane_t *primary, *orig_ref;
-+
-+		if (!(output->config.valid_crtc_index_mask &
-+		      (1 << crtc->crtc_index)))
-+			continue;
-+
-+		igt_output_set_crtc(output, crtc);
-+		primary = igt_output_get_plane_type(output,
-+						    DRM_PLANE_TYPE_PRIMARY);
-+		orig_ref = primary->ref->ref;
-+		igt_plane_set_fb(primary, &fb);
-+		ret = igt_atomic_commit(display,
-+					DRM_MODE_ATOMIC_TEST_ONLY |
-+					DRM_MODE_ATOMIC_ALLOW_MODESET,
-+					NULL);
-+		igt_plane_set_fb(primary, NULL);
-+		igt_plane_set_crtc(orig_ref, orig_ref->crtc);
-+		igt_output_set_crtc(output, NULL);
-+		if (!ret || ret == -EACCES)
-+			break;
-+	}
-+
-+	igt_remove_fb(display->drm_fd, &fb);
-+	return !ret || ret == -EACCES;
-+}
-+
- /**
-  * igt_display_reset_outputs:
-  * @display: a pointer to an initialized #igt_display_t structure
-@@ -2908,9 +2956,11 @@ static void igt_handle_spurious_hpd(igt_display_t *display)
-  */
- void igt_display_reset_outputs(igt_display_t *display)
- {
++	igt_display_t display;
 +	igt_output_t *output;
- 	igt_crtc_t *crtc;
- 	int i;
- 	drmModeRes *resources;
-+	bool has_physical = false;
- 
- 	/* Clear any existing outputs*/
- 	if (display->n_outputs) {
-@@ -2937,9 +2987,10 @@ void igt_display_reset_outputs(igt_display_t *display)
- 		     display->n_outputs);
- 
- 	for (i = 0; i < display->n_outputs; i++) {
--		igt_output_t *output = &display->outputs[i];
- 		drmModeConnector *connector;
- 
-+		output = &display->outputs[i];
 +
- 		/*
- 		 * We don't assign each output a pipe unless
- 		 * a CRTC is set with igt_output_set_crtc().
-@@ -2963,9 +3014,38 @@ void igt_display_reset_outputs(igt_display_t *display)
- 	 * display. */
- 	igt_display_reset(display);
- 
--	for_each_crtc(display, crtc) {
--		igt_output_t *output;
-+	/* Classify non-scanout sinks before igt_output_is_connected() below. */
-+	for_each_output(display, output) {
-+		drmModeConnector *c = output->config.connector;
- 
-+		if (c && connector_type_is_physical(c->connector_type)) {
-+			has_physical = true;
-+			break;
++	non_scanout_sink = calloc(drm_resources->count_connectors,
++				  sizeof(*non_scanout_sink));
++	igt_assert(non_scanout_sink);
++	if (dry_run || !drm_resources->count_connectors ||
++	    !drm_resources->count_crtcs)
++		return;
++
++	igt_display_require(&display, drm_fd);
++	for (int i = 0; i < drm_resources->count_connectors; i++) {
++		for_each_output(&display, output) {
++			if (output->id == drm_resources->connectors[i]) {
++				non_scanout_sink[i] = output->non_scanout_sink;
++				break;
++			}
 +		}
 +	}
++	igt_display_fini(&display);
++	drmSetClientCap(drm_fd, DRM_CLIENT_CAP_ATOMIC, 0);
++}
 +
-+	for_each_output(display, output) {
-+		drmModeConnector *c = output->config.connector;
-+
-+		if (!c)
-+			continue;
-+
-+		if (c->connector_type == DRM_MODE_CONNECTOR_WRITEBACK ||
-+		    output->props[IGT_CONNECTOR_WRITEBACK_FB_ID]) {
-+			output->non_scanout_sink = true;
-+		} else if (c->connector_type == DRM_MODE_CONNECTOR_VIRTUAL &&
-+			   has_physical &&
-+			   c->connection == DRM_MODE_CONNECTED &&
-+			   c->count_modes) {
-+			output->non_scanout_sink =
-+				!virtual_output_can_scanout(display, output);
-+			if (output->non_scanout_sink)
-+				igt_info("%s: not a scanout sink, not used as a display\n",
-+					 output->name);
-+		}
-+	}
-+
-+	for_each_crtc(display, crtc) {
- 		if (!igt_crtc_has_valid_output(crtc))
- 			continue;
- 
-diff --git a/lib/igt_kms.h b/lib/igt_kms.h
-index 29a4e96fc..924499f35 100644
---- a/lib/igt_kms.h
-+++ b/lib/igt_kms.h
-@@ -514,6 +514,7 @@ typedef struct {
- 	struct kmstest_connector_config config;
- 	char *name;
- 	bool force_reprobe;
-+	bool non_scanout_sink;
- 	igt_crtc_t *pending_crtc;
- 	bool use_override_mode;
- 	drmModeModeInfo override_mode;
-@@ -670,14 +671,15 @@ void igt_wait_for_vblank_ts_seq(igt_crtc_t *crtc, uint64_t *ts_ns, unsigned int
-  * igt_output_is_connected:
-  * @output: #igt_output_t to check.
-  *
-- * Returns: True if given @output's connection status is CONNECTED,
-- * else False.
-+ * Returns: True if given @output is a scanout sink whose connection
-+ * status is CONNECTED, else False.
-  */
- static inline bool igt_output_is_connected(igt_output_t *output)
+ static int opt_handler(int opt, int opt_index, void *data)
  {
- 	/* Something went wrong during probe? */
- 	if (!output->config.connector ||
--	    !output->config.connector->count_modes)
-+	    !output->config.connector->count_modes ||
-+	    output->non_scanout_sink)
- 		return false;
+ 	switch (opt) {
+@@ -1103,6 +1137,8 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
+ 		drm_resources = drmModeGetResources(drm_fd);
+ 		igt_require(drm_resources);
  
- 	if (output->config.connector->connection == DRM_MODE_CONNECTED)
++		find_non_scanout_sinks();
++
+ 		max_dotclock = igt_get_max_dotclock(drm_fd);
+ 	}
+ 
+@@ -1143,6 +1179,7 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
+ 	}
+ 
+ 	igt_fixture() {
++		free(non_scanout_sink);
+ 		drmModeFreeResources(drm_resources);
+ 		drm_close_driver(drm_fd);
+ 	}
 -- 
 Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
 
