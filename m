@@ -2,69 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1892E606A322
-	for <igt-dev@archiver.kernel.org>; Fri,  4 Dec 2026 23:39:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GeXijY4b
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF36606A322
+	for <igt-dev@archiver.kernel.org>; Sat,  5 Dec 2026 00:42:29 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BB79D10ECF0;
-	Fri,  4 Dec 2026 23:39:33 +0000 (UTC)
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8B3A010ECE0
- for <igt-dev@lists.freedesktop.org>; Fri,  4 Dec 2026 23:36:29 +0000 (UTC)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55d7544d113so31853321cf.1
- for <igt-dev@lists.freedesktop.org>; Fri, 04 Dec 2026 15:36:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427388; x=1797032188;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=NJR+BQsYuUxbrsO3jxCWtYcj5/qjZuci50jKyPmk7u4=;
- b=GeXijY4bPotiLctxVPusR8Q53/C9TjLJMtX3aWoiZLSoCVjATgCgbi38lsrX6+CFtG
- /J7W+UPj2NXtSrJJgOnsoJCXTFt5+qDewd8JP8N6uLA3Uj1D9JUzsrM+z1G4vSwY3pWn
- eY94/fcgA/Uagb128889u8EmK5lznrd8uXr7KE/dRsUoHVfWufc93v6EiV8+00F2hikG
- nwAZntaFIS8zeKuzDrnfrHSfO772OjAO99uhgqnCwA+GN9KHNizBw7tT7GbrHiCeo9mV
- uQzzL+eWrvPDvOXMa0iCcKZxjdLhV4aC50F671A1wUvhYEDxbIPDkO9uMymoR/FGfJ1C
- oZZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427388; x=1797032188;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=NJR+BQsYuUxbrsO3jxCWtYcj5/qjZuci50jKyPmk7u4=;
- b=VXLPzQKbdBchiW0i0IfbeDoG8Gi7PjzalAjQTzHf2kosejDh1JSITpNb3scu48qwvI
- LSeIvmLzYzYRdpH3FHD28Tt7k8pxm0cdKTs7tZ8RCubtPq8tWlC/v7Iih4yZMr9JNJfo
- CvOS8CzuSgNN1yYYR+s3iht1XpoVKenA5tvUau/56/O50HWjR2RvwUl+Yhnx4rP7W3ki
- PmFYz1BXKGZca0T9LzpK54gdHyiU9HEeSAFLER09ekRXL1bjwuIK7f5HC/lPC5ewIXQ6
- VRgCKIXC4zliRSHrWXFyMp6tG5kkAbUDTj/tsvsqK/uhkrnKStE1goOTdTg859cEyhTf
- RaOg==
-X-Gm-Message-State: APuU4Z8+OeEpiYjeYUMjfnrB8DoBjqApHpr2mPQrTtre5bySkjfk2rev
- PXD54HuWlN+3yihLzvjSIOvVjfqUqszc7JKzRojylrr3p8OBEYwMKAqEoX3q44buNOxeOCxPIWE
- cx+Z+FX9YOb6whdDgOrXxwkrrtLVkeNU8h3TW6BomeSuy3mjMWABMlBsolZ31z+XxR1yHX0Sy/t
- W/6SrTnfnJPwUsbSbe35mrJ95opJf8UCfyjo5kHVPlLo7+Xn7s6Hc6weod
-X-Received: from qvnx11.prod.google.com ([2002:a0c:e78b:0:b0:921:d257:5da9])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:5448:b0:55d:81ee:539 with SMTP id
- d75a77b69052e-55e385b042dmr56409231cf.10.1796427388318; 
- Fri, 04 Dec 2026 15:36:28 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:36:24 -0500
-In-Reply-To: <20261204233624.2091892-1-gildekel@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 742A411320C;
+	Sat,  5 Dec 2026 00:42:29 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 03A0D10ED32;
+ Sat,  5 Dec 2026 00:41:24 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8557533943619354448=="
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261204233624.2091892-1-gildekel@google.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204233624.2091892-3-gildekel@google.com>
-Subject: [PATCH i-g-t v4 2/2] lib/igt_kms: Reset connector Colorspace
-From: Gil Dekel <gildekel@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Gil Dekel <gildekel@google.com>, Melissa Wen <mwen@igalia.com>, 
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Swati Sharma <swati2.sharma@intel.com>, 
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Mark Yacoub <markyacoub@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Fdefrag=3A_?=
+ =?utf-8?q?Exercise_the_Xe_page-defragmentation_worker_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Matthew Brost" <matthew.brost@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Sat, 05 Dec 2026 00:41:24 -0000
+Message-ID: <179643128400.45095.6917491201411814433@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261204002254.4185509-1-matthew.brost@intel.com>
+In-Reply-To: <20261204002254.4185509-1-matthew.brost@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,88 +34,114 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igt_display_reset() leaves the connector Colorspace property alone, so
-tests inherit whatever the previous KMS client set. After a compositor
-that drove an HDR eDP panel exits, the connector can stay at
-BT2020_RGB. The next test then sends BT.2020 colorimetry to the sink
-while it renders plain sRGB content.
+--===============8557533943619354448==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Track Colorspace as IGT_CONNECTOR_COLORSPACE and set it back to
-"Default" in igt_output_reset(), next to HDR_OUTPUT_METADATA. Use
-igt_output_try_prop_enum() so a driver whose enum lacks "Default" can't
-abort the reset.
+== Series Details ==
 
-Cc: Melissa Wen <mwen@igalia.com>
-Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Cc: Swati Sharma <swati2.sharma@intel.com>
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Cc: Mark Yacoub <markyacoub@google.com>
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Gil Dekel <gildekel@google.com>
-Reviewed-by: Melissa Wen <mwen@igalia.com>
----
+Series: tests/intel/xe_defrag: Exercise the Xe page-defragmentation worker (rev3)
+URL   : https://patchwork.freedesktop.org/series/169723/
+State : success
 
-Notes:
-    v4: Match enum indentation in lib/igt_kms.h and add Melissa's R-b.
-    v3: No code changes; rebased on master and added Kamil to Cc.
-    v2: No changes.
+== Summary ==
 
- lib/igt_kms.c | 6 ++++++
- lib/igt_kms.h | 1 +
- 2 files changed, 7 insertions(+)
+CI Bug Log - changes from XEIGT_9228_BAT -> XEIGTPW_16266_BAT
+====================================================
 
-diff --git a/lib/igt_kms.c b/lib/igt_kms.c
-index b88c33d99..d554d42e9 100644
---- a/lib/igt_kms.c
-+++ b/lib/igt_kms.c
-@@ -759,6 +759,7 @@ const char * const igt_connector_prop_names[IGT_NUM_CONNECTOR_PROPS] = {
- 	[IGT_CONNECTOR_WRITEBACK_FB_ID] = "WRITEBACK_FB_ID",
- 	[IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR] = "WRITEBACK_OUT_FENCE_PTR",
- 	[IGT_CONNECTOR_DITHERING_MODE] = "dithering mode",
-+	[IGT_CONNECTOR_COLORSPACE] = "Colorspace",
- };
- 
- const char * const igt_rotation_names[] = {
-@@ -2779,6 +2780,10 @@ static void igt_output_reset(igt_output_t *output)
- 	if (igt_output_has_prop(output, IGT_CONNECTOR_DITHERING_MODE))
- 		igt_output_set_prop_enum(output, IGT_CONNECTOR_DITHERING_MODE,
- 					 "off");
-+
-+	if (igt_output_has_prop(output, IGT_CONNECTOR_COLORSPACE))
-+		igt_output_try_prop_enum(output, IGT_CONNECTOR_COLORSPACE,
-+					 "Default");
- }
- 
- /**
-@@ -2794,6 +2799,7 @@ static void igt_output_reset(igt_output_t *output)
-  *   %IGT_CONNECTOR_CONTENT_PROTECTION (if applicable)
-  *   %IGT_CONNECTOR_HDR_OUTPUT_METADATA (if applicable)
-  * - %IGT_CONNECTOR_DITHERING_MODE (if applicable)
-+ * - %IGT_CONNECTOR_COLORSPACE (if applicable)
-  * - igt_output_override_mode() to default.
-  *
-  * For pipes:
-diff --git a/lib/igt_kms.h b/lib/igt_kms.h
-index 29a4e96fc..4e4005665 100644
---- a/lib/igt_kms.h
-+++ b/lib/igt_kms.h
-@@ -203,6 +203,7 @@ enum igt_atomic_connector_properties {
-        IGT_CONNECTOR_WRITEBACK_FB_ID,
-        IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
-        IGT_CONNECTOR_DITHERING_MODE,
-+       IGT_CONNECTOR_COLORSPACE,
-        IGT_NUM_CONNECTOR_PROPS
- };
- 
--- 
-Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9228 -> IGTPW_16266
+  * Linux: xe-6300-abdce4d362f3afbd89257034cb82d284112bab2d -> xe-6301-a7d5d527e32a2e5e2340a39958360b5fb80c7205
+
+  IGTPW_16266: 16266
+  IGT_9228: 9228
+  xe-6300-abdce4d362f3afbd89257034cb82d284112bab2d: abdce4d362f3afbd89257034cb82d284112bab2d
+  xe-6301-a7d5d527e32a2e5e2340a39958360b5fb80c7205: a7d5d527e32a2e5e2340a39958360b5fb80c7205
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16266/index.html
+
+--===============8557533943619354448==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/xe_defrag: Exercise the Xe page-defragmentation worker (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/169723/">https://patchwork.freedesktop.org/series/169723/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16266/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16266/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9228_BAT -&gt; XEIGTPW_16266_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9228 -&gt; IGTPW_16266</li>
+<li>Linux: xe-6300-abdce4d362f3afbd89257034cb82d284112bab2d -&gt; xe-6301-a7d5d527e32a2e5e2340a39958360b5fb80c7205</li>
+</ul>
+<p>IGTPW_16266: 16266<br />
+  IGT_9228: 9228<br />
+  xe-6300-abdce4d362f3afbd89257034cb82d284112bab2d: abdce4d362f3afbd89257034cb82d284112bab2d<br />
+  xe-6301-a7d5d527e32a2e5e2340a39958360b5fb80c7205: a7d5d527e32a2e5e2340a39958360b5fb80c7205</p>
+
+</body>
+</html>
+
+--===============8557533943619354448==--
