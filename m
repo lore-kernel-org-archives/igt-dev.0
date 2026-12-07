@@ -2,107 +2,106 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1CC606A69B
-	for <igt-dev@archiver.kernel.org>; Mon,  7 Dec 2026 14:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BF0606A321
+	for <igt-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:06:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C9r7kuOH
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=thyj8z8X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4287A10E33A;
-	Mon,  7 Dec 2026 14:54:53 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012021.outbound.protection.outlook.com
- [40.93.195.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 83F6D10E33A
- for <igt-dev@lists.freedesktop.org>; Mon,  7 Dec 2026 14:53:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BBA110EACB;
+	Mon,  7 Dec 2026 15:06:46 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013067.outbound.protection.outlook.com
+ [40.93.201.67])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8287410E9CF
+ for <igt-dev@lists.freedesktop.org>; Mon,  7 Dec 2026 15:05:38 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sKbUr4Dwn4L6MiqMZZFGSCcGOnA45HL8Q3mB0v0MqNvhe/LMFBUAm18Rsu3fHK5dcOtKX70P3NWQOveDx3c9QYGRsEQLBT4qCJX4cojVFNWE93tzQ71uhYdCcYuCxVj5cgy2x7vWow9trC7Q+5+9uqTxmMczSMellkY2KxL2E17gnZy2KQoUXI7ioh8Mux12QBesHykSASPLdVNWyRT4O1XMZ7+44w6x8M9ex7S44iJO4798l9NXEWS/fCuXMxs2iY4qxy8B3bs5LuA9YnE9QY+7yFP8Djsmb9r1CdxYOwmHHKkqkHJWCbUpD/9+hzXBGweghyyiBGUA0ebb0eHHQA==
+ b=PKo7H18nw2CffzC4ozbg7GM6FcCT0LVfrubQGOLftjR3XYGitY51NROknkRGEaXeWzd37NZ2ymdX8tl539o0JULuB9MgpYxL2cW01kqJkTI46zKJvjXjiLQEPeGMNdXO+8TjUXnIsKGM0+sRmaBTTsVs6HV6abLZvsRoWpIirVHuzCRZR/+uMganSWUzxYz7Zqp0ADzlaz30Dg53Y8lua74ry+tJMuDXGQ4qxzCgmvN0LpV2fzIjid4MIyskjhmZSovwQgPMzaks4HPQwTdsjreK4ea/pgfTN2a0H1FVe5J03VxkNx9cv5CQOvrAWurg37uWvJPlz4jE8qyDueMZxA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OIrDj4bLJpLscW41IQqkKXDwzHJGjWmFmMfzxZJNE3c=;
- b=DKPgdNUmtYjEqLePITNzCyuTkvjOKVUYbfzuBVGrZzXm9k8uz32StNuWT3lbUJ77XYz1aVcgB+kMnyfSRNvBt9/WZqzHTjzmo3ApI/7MbSVKCbaRNuLGF486XtbAIVldtQPKhMzHiVy7vuZX9y//vWVxnaCvcvsiOKRrWXhorFGBInuyPulONAgb3OBzu/T2LTlkGDJ/BDhpx/gyfy2TdYIuQJ/zt87S4FTrFBgEyj75pt+p9mmc8y3gqfWcWJ1bYLKKuF+UoLTxs+bjiK4QuyjL61/cJFW8Kv7PdBwDVrl+0cYSb6dPyev1biiEYw6IIiKOGAzjfJ5rVVp0Ed6oow==
+ bh=/sgQwrkj6eeARWW9GD4lvi5Y119WdeVDuRPvxKLzjyA=;
+ b=CBvI9mUYo9g9UQPnRJwTAlqMSMxHN05zWCLTq/gPGknhwHC02rdi38y+z6orASCgL/0mxhplG4Q4izYW4a+yydl1kUh/Gh0jmd7cO4SkzSNDZ16iwLeY2CW2PHYSU0HSeUAdDSWbB81S4ESYdtDSHrGL7I36t3yGoYCMtTNW0jybgZhK4S+sGhIGWJFJ5iuyfFd8cf3o/1wlnCGql5LrIJepG9GA0SGplBfAvtNOGogrVI9WQ9nDFIXTmA9C37Oq+99zWKSS8OanOsxZGVM+akKCBmgQ5ZJuGq1Eoow/KwUjkNDeufEXEub0Hy2ypmLHJEO2Uqt8o1ogF9FjoyQksA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OIrDj4bLJpLscW41IQqkKXDwzHJGjWmFmMfzxZJNE3c=;
- b=C9r7kuOH7mMPAETSbuQ2uU1ijcRpWqz5e1FIvCy5uZ22ymCAHi2FniO9diMKeYJq3P8SWUuzL78CdGb9gWfmlhIf83wLD0lMZHnv9SavxRABzHgKomtcPck0piSyy1PM5YdsRky8aDntEINy8prXTEfhOzIJeGM2CceTZ8ej3w4=
+ bh=/sgQwrkj6eeARWW9GD4lvi5Y119WdeVDuRPvxKLzjyA=;
+ b=thyj8z8XcUMy24lcqi56s6EWrm1movLsawMCZWc1Vi1TZ7JNBbYTHzxOdnmiQLY8ktnOfxil67da/+r/l+bGJi2gEGv4eGzY7Ph4+3O7qLu2vE+WggEupAR8rzwvaYo+WZPQ/mMxJW9lb5Iav1Isg4LaXUoO6ZBliH4TxP5Kqiw=
 Received: from CHAPR12MB999247.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::7) by IA4PR12MB897148.namprd12.prod.outlook.com
- (2603:10b6:207:141::21) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:610:2ff::7) by CH8PR12MB9744.namprd12.prod.outlook.com
+ (2603:10b6:610:27a::7) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:53:40 +0000
+ 2026 15:05:34 +0000
 Received: from CHAPR12MB999247.namprd12.prod.outlook.com
  ([fe80::d727:e84d:1883:b74]) by CHAPR12MB999247.namprd12.prod.outlook.com
  ([fe80::d727:e84d:1883:b74%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:53:40 +0000
+ 15:05:34 +0000
 From: "Francis, David" <David.Francis@amd.com>
 To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
-Subject: Re: [PATCH i-g-t 06/10] tests/amd/criu: Test with more than one buffer
-Thread-Topic: [PATCH i-g-t 06/10] tests/amd/criu: Test with more than one
- buffer
-Thread-Index: AQHdYv3kmTtCzdG5Xk+MpCxFYy9GLLdR72i/
-Date: Mon, 7 Dec 2026 14:53:40 +0000
-Message-ID: <CHAPR12MB999247BFCB507958B3BDB1D8BFEF572@CHAPR12MB999247.namprd12.prod.outlook.com>
+Subject: Re: [PATCH i-g-t 07/10] tests/amd/criu: Add userptr tests
+Thread-Topic: [PATCH i-g-t 07/10] tests/amd/criu: Add userptr tests
+Thread-Index: AQHdYv3j0j+4iD9rME+MQtk3rAEY2rdR8rEu
+Date: Mon, 7 Dec 2026 15:05:34 +0000
+Message-ID: <CHAPR12MB99924758CD75AA1550F354CC6BEF572@CHAPR12MB999247.namprd12.prod.outlook.com>
 References: <20261023145032.22650-1-tvrtko.ursulin@igalia.com>
- <20261023145032.22650-7-tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261023145032.22650-7-tvrtko.ursulin@igalia.com>
+ <20261023145032.22650-8-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261023145032.22650-8-tvrtko.ursulin@igalia.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-07T14:53:39.699Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-07T15:05:34.099Z;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
  General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|IA4PR12MB897148:EE_
-x-ms-office365-filtering-correlation-id: 20acdf3e-7410-4079-1298-08df5471e18e
+x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|CH8PR12MB9744:EE_
+x-ms-office365-filtering-correlation-id: a4849767-0603-40cf-946c-08df54738b47
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|38070700021|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|11063799006|4143699003;
-x-microsoft-antispam-message-info: aCUpMJQHzNU0VlJ+VspQx9APaD2cG3w4TNyhUwBWNRbgvVhR5FlmCGnRniB7lET/wVS8PKzpL3z6eIh5cy8brZUX4kGDG2oYZZynOCjk6RtL+KsJylFFsGxFFSK+TpvPsWNJmZzu2hO6meA7kqkqAyt/o6NipovPWM3W8A8Cd1fHw43ap4PLMR1+xRFXOjFTTZ35XNkgw7JhR5i5mJdqi/fCbPNgQbv4YjXZUUJ92WbwLd72OnVxaNKifOT7f69NLwUFeMhAkS++d7yks/Lq4btNwk6AAeT/jxcPx1AMCpNiMRRiDY/pfjk7iprXz8lAkDzcBvSsX9owpGJ7LDfFjWjyrQJLiYBkoe5ec5qyaUWJK0lqQ9waSo7fWOIzMlVDUlKal2ZnYj89J3j5l1i+0Wsfu6kJ5gXmY1So/ejzD7voJDp69248i+sC9jelMbhh04O2KFS+Y6ykaTVG22qHlgBJwZsthe9vBKXFuZ/QNiOxYWY2GUFJNTjcFnyq2/RfpegW81sjcgijyEtgd/7BrdMD1FRtst+RMi6V/+g0JBWVLkksG4E6Cr782npZTrubXwDNPnvd2QC9xm39ZyOVsMRSgGSlYIlGMlZ1OywgO/Jx7ua/AR/crP/yAykCDzxBe1aTKuJHIgvyXSaiuAVurGrxfK1GIXG1Q712u0lqjCVu6LAyvHY3ooWlVHhRn2dbFz0cjJLvnFwO83iWrSd5Wb0qlN3ZrWPG0+hJB79jLxc=
+ ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|22082099003|18002099003|261021123027099003|56012099006|10067099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261009223027099003|38070700021;
+x-microsoft-antispam-message-info: bcq4mTebUBlFWimG9qS6jjVM2d37fmA5Lc9Rt41jdiho1EoxtjncNd6RG/0yXt/wewAb5zdie8sFtpBp0Umc2A7YidUOCPNazr1SG1YSOUfsIpAGEEb2sUFZ9xnBB34EwV3GrA66O/SJ94dRs6wim5drptga9sKQaTDJIHu30EWf+CJQnVIDIEuJWeA6yTxsldwtTjXMtEhPLuMh4qxK1VCY0Hm/ctLK+CKNNEabM7bnSN+2JoPiOlOoaHOehEGUMcFW5c/WaRPigTx274+/Lw0MY5NLUH1yWfRCNMVklvUn3Rs1t76ntGwCmGnyC1HvtzGr6hH3fG/C3byWYPrYkIg4ixBKOtdbudqGcvDB4jHv+d5kL9zcutkJL8uG+L9oIRllawFLhrTjRSmBfeszK93VJoKRluwaJXIFM3rQV/+KMEOe9hOc8PPOvEiyhIwXlbqlqdRx0mpmAf+7oERHS99gmgIdKmDoVdvdJNtCmnS37PpcNhMRQBIeZLBNNjYUCWLtHmmLDXrlC104znWmsFjxd7ZbUlcbMJL3a0ZNSaSDciDFMoDEPPlBq+cklbCfAv9LHCzQRohjgXImm/dPWlWvAajJydzv4fLFyxcm/8l3I75PV0EFPoIVYnTkDnwxxC6jcOyJ3COdAUMp3i6tPe71hiBmGAgwTnE8QikPB7gIE06xjSQ/PX06lm/DIdAUURtLlHZzokbZOI+ntYBvtFedGrQrUjPAkY5A0O5gCy0=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CHAPR12MB999247.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(11063799006)(4143699003);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(22082099003)(18002099003)(261021123027099003)(56012099006)(10067099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261009223027099003)(38070700021);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?RvkBuUcu8s8Ijpgc+knyGAJwR3b8Ph5HHG7i80bjxsZlL3tO7UNYHqHmHz1V?=
- =?us-ascii?Q?FHPkBuj3RlVDftvJBGpQzjUlxoqtuEtHm/c3r26cyVUws5uV227I9E2fuWhd?=
- =?us-ascii?Q?X/qt7UhSHODD0GH8cheSm5a0eFf4qMi2Skddq/DZnMTCgLiAA5vR08CFXwTv?=
- =?us-ascii?Q?BblUBUX7TJ8KkA4TR69YOUFQKDFDiUq3H34+CmfilwG3ASk0cp68ORWJbbSG?=
- =?us-ascii?Q?AsHgGAJFSjSCpmKXBjvenKrsRqIQctD4zgQ0wzJCxI7Y+ZIcMNF4hyVbMzL+?=
- =?us-ascii?Q?KxYS07l0l89f7dnHsuEgtuOzBpierbSU4Pzh1jhcVNiUoPR3RzOHpT5Rdr48?=
- =?us-ascii?Q?RgCggW2aHc+EnBPxnd8PpgFGubVH8IaZhN28xzqEhPz2xqGYEQYPBOY6nvDM?=
- =?us-ascii?Q?U5fkBhWsfxyaMwX43HpaoCDhs/tRDi9K47gBHssSHcfTNd+IXAb55LT1v4TL?=
- =?us-ascii?Q?URHPgDXkb3bojXkBW6ws83677Usp/8gorP73MpHlzscGZtch0J+RLa7F53PN?=
- =?us-ascii?Q?BN8xIgU5ddhRM48QZ33tvLRZJCmQ6G1dRp0O2mfIe+HchilCu26FcEd1HFoa?=
- =?us-ascii?Q?KFph9sYBtdHbka+yU/xXojnhS7CCDLSUox3s2jCo0bTIOoJnhzKQM4xH5MtW?=
- =?us-ascii?Q?0EPvKF8rFyf8fIp0RuIhvGCP4QTC0oYqWlEnXoelGAWkGIzMTFggiaK+s/7V?=
- =?us-ascii?Q?0g16vdNmQaIAQevuOGA6fXtQ60e0kQEKtkloyWHkLkTIRC0ZmkIpYc1yfWI2?=
- =?us-ascii?Q?Bm/538XfvuqDUh7Og/9qkEKM/L39BsFnBrr2/j4Zjtb7yovYRl5CsJgCRBSj?=
- =?us-ascii?Q?I6aRNz6j4iKO6X8FX312a5FbIexd+NXqdKFk/JuKGr0xe7i/uJUOD4qHvlhr?=
- =?us-ascii?Q?mTMKtC4/+CFOscAZY63quWJbQLDM2KlHTbuInB1GJPXDbsCnWW2uz+eQbu6q?=
- =?us-ascii?Q?C9O6VtqiWcTx9TyP01wZrx1fc2i3ohM7YKAjr8nYMbpjpCNZjlSsyL6FhkPd?=
- =?us-ascii?Q?zS1+WdaJpzB9Mu274PJxCAXFekvVAZYTimE0vLXrf5k5ZwqI/YQeL+9/WhqN?=
- =?us-ascii?Q?rHhoWpmNZcTmYb5QZv8QciGwhManKXqglSrXdKYQUVQVyqy6VUAfqk3ygaUL?=
- =?us-ascii?Q?fBFlq2Uqwj2eKnxVkw/JsD8n6EMp934t6wYEbsxNh/QB5AXJ+c+8nT2k3s+O?=
- =?us-ascii?Q?K+XffLF8dANGNkq4t0ui3GDvgvMN593cwdyb7pZYx/YQUjdAlj/Vd9C8yd4M?=
- =?us-ascii?Q?qi/hA8OXWEBV7Se3cPJ/lRfwokQC/sTyDxz74wqVvV+tjIMlsN5p/ahrMZCk?=
- =?us-ascii?Q?vmHaM2rpIRtPy22BYxoQT46LR3CiaeOV9Ww/cPs4RHUE578gklHTaro49G2D?=
- =?us-ascii?Q?9lUgIjytC5FfzJbuuWIAZE1NzI1lYwFC0+2YgCKYYXkwGmcHNVjzVIzxeRXV?=
- =?us-ascii?Q?2wDZCB30KjsjG0HJkZR/YM/caU3/sF9BnzfEMKx1iyjtMyZnk2Jfz+4z+xHu?=
- =?us-ascii?Q?sfBB2QpEsJENheOfVxOJ7140oLMNZZ6qcFNRor5BRI8CPM5OHe10lbpYxuwR?=
- =?us-ascii?Q?jx+aS1/pzfAcH+0XKXIR0kzvrMpqzeqwNWveG3XB36WsoycLe4Wsg7DQwoZl?=
- =?us-ascii?Q?MpXpOTkOW3BFMHtSy8AvxM7fab3KhctlMAPdAaWZDi72GgfvJASozKvp+eOa?=
- =?us-ascii?Q?9nq/1JmKieaTI2r20emI46ntmtdhh7sfjQ4h9VAnyxNVRiV8?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?IcZ90Cc0f2NzLJoirXCyU8rAxhcRUYMOB+H2hoMboAe1WNrcdeJe6mHBDIaU?=
+ =?us-ascii?Q?2Ns2gYzQh+BL663DqrEWOH2Faryqz0J+QjWe8QzAvZD++HMf5BruUSpSiwcq?=
+ =?us-ascii?Q?2I2/WvTRg6mVWFx4E1Knn4wmXPZ6L7ZiZW+Fqsy5n+bn/OyYJAvXiGYNW3H4?=
+ =?us-ascii?Q?f50DpjKqBEfu4FA3GL3Emu7aiFUgOxNnBjwys3mdFJtpuul5p8x01YeeCgBp?=
+ =?us-ascii?Q?pNPoxxICzzpsbGBkz4rNCKFb9Lt2o/ALWKyRcsLqZAwYsiQH2mkxZDn4INz2?=
+ =?us-ascii?Q?5JsGbrMwGARJhUnhsh7+OxK8MiyCbDNs+RqgoredR3Kkw0q6xh0S2PR4qc3d?=
+ =?us-ascii?Q?nidmFNYBW4dvDvojR1ErXpoM9TBZJPFvH1uKe6x8KmSxYQ5iBkVqtCeHT06/?=
+ =?us-ascii?Q?i9rcFb1bto07yUhCpMC7Hw665z8m8Hsm1RVvnCF/gzWJvsDwg/jBETvaWEG7?=
+ =?us-ascii?Q?jVyPmmC/PDuqzvmebV3tpgwOXVTewhmLt54ipEWeFvW11uu0IIZULtYYwh4V?=
+ =?us-ascii?Q?Tju/MLYgGpk8Es6+l2P5HiWSrfpnbYQIryw8seARRoLYL/9A2Hy+Cr6mF8nJ?=
+ =?us-ascii?Q?EekehzJX5zEXJqv8wgt9Tbzb2PkB2YIxa9x0nx/qeQeoq0pmjDgl//wMdXcw?=
+ =?us-ascii?Q?EztteveB04ol9Vbj8yEe1bWM6jR3oVRJWbyN/jVlLFNvMOs2zuerPA0cK2yG?=
+ =?us-ascii?Q?kiMsJTATCzl9WgKhwg6EVVehYWUclZWzDE1Pltt1NUcnBbY7hGT/0F6rRry5?=
+ =?us-ascii?Q?s9B+Uv5m6ytB7kxhVR7ktEANYRpX3KEZWnBDsrtLgN7kE8W/R20HE5Vs1AaV?=
+ =?us-ascii?Q?TDLiOWE7eu5+iYMaN6v7LZa0Eo98H/35AiEZNuicDQxO51W/Md0OEEtUPbSN?=
+ =?us-ascii?Q?bvGzAnkUYfS7wRYIMysb0MiCKk0ty0Bq1rcmBiZ/1a3HAM3xd0Op6DbmvcL4?=
+ =?us-ascii?Q?bbIe05fNL+TXbUG8zeeV/403gBDO2e/tNPhi9F44WedvoNWEkWTtXEDQrqqb?=
+ =?us-ascii?Q?7adPlUJYvlWFW7NZgoDMK2Ul5O9eWup+2cXfpriFG5LNHwIOI4uI3TSFLecN?=
+ =?us-ascii?Q?Egvy1ep1VKMH6yPKei9CVRUSbyttXZgBaXDYhz2HRC8kDGfSMdtES8+bApPB?=
+ =?us-ascii?Q?Dzc6wbEFpafK8ChgTvMol7hF7Z//z14dz3xLzucmjZ1qcFAZFtACK88qcpYQ?=
+ =?us-ascii?Q?N2C5riWIc7iJzrp/qSrOeLS21tqp5n5d6Bd8IYBFll/tWHyBKiFaADstRHXp?=
+ =?us-ascii?Q?Yj2Ucc9dg9XO6otkbY2ldibDkLG/uGjFYCQVwp6FDXXQvuo4ekvDW+VIh7tQ?=
+ =?us-ascii?Q?1cIAyHo+S/UDxu2nS+QTovSG+iSOB4EdRyPwnC7Htfq1EANM4aZpTSAKP5B+?=
+ =?us-ascii?Q?qsn0TfQtqg+apRhN1R2CRhi7AwGErj2Uy1AUbXEHIEal1KQnT3b6W6hoX5xX?=
+ =?us-ascii?Q?bJqPsdT2cFWcDdOlxKdAUVIoOC1QEJGtG6QzbF8z/AlX0JDyYTakekhin0Su?=
+ =?us-ascii?Q?Daqm0JWAtK5xbW6PzEsVeFUNf40BOkghr+w9lPS1BOeY8R8yp9uje2oDFfn+?=
+ =?us-ascii?Q?jbO2u1zkvLxIoKGf71WV0Qc7qIowNvk4Ux7Rg6scGcEgUn+8wUlCXjSXLmk2?=
+ =?us-ascii?Q?iPbNtMXY+5YWlcRPjVDKmWu6wHqn7lDXoZXFi59HlwOEX8mlJWlPZXwGL2UO?=
+ =?us-ascii?Q?s3LvfdLPnp47o3oj5rArdYcCMqdx0KGXUhtj41CG9X37jdNR?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -110,13 +109,13 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999247.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20acdf3e-7410-4079-1298-08df5471e18e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 14:53:40.1522 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a4849767-0603-40cf-946c-08df54738b47
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 15:05:34.4585 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: yecGz5sq4SS64N2jTFejSYxGmnCESo8UWKVkV7TrhEQiC7H69xItnUHT/mdLCh2Z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB897148
+X-MS-Exchange-CrossTenant-userprincipalname: Ow6nIAVLkxh/7MkTS6Z1fuFHuhcSktty2z9GxGALPcnZ2baseTEP1PS5mzaBNLSP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9744
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -135,7 +134,7 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Makes sense to me
+Also looks good to me
 
 Patch is
 Reviewed-by: David Francis <David.Francis@amd.com>
@@ -145,130 +144,202 @@ From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Sent: Friday, October 23, 2026 10:50 AM
 To: igt-dev@lists.freedesktop.org
 Cc: Francis, David; Tvrtko Ursulin
-Subject: [PATCH i-g-t 06/10] tests/amd/criu: Test with more than one buffer
+Subject: [PATCH i-g-t 07/10] tests/amd/criu: Add userptr tests
 
-Add a subtest which creates and maps multiple buffer objects.
+Add a subtest which instantiates an userptr buffer object and the second
+one which verifies the object is accessible post restore both from the CPU
+and from the GPU.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 ---
- tests/amdgpu/amd_criu.c | 62 ++++++++++++++++++++++++++++-------------
- 1 file changed, 42 insertions(+), 20 deletions(-)
+ tests/amdgpu/amd_criu.c | 115 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 106 insertions(+), 9 deletions(-)
 
 diff --git a/tests/amdgpu/amd_criu.c b/tests/amdgpu/amd_criu.c
-index 453c53d9a7df..c37ab9c4758b 100644
+index c37ab9c4758b..c9e3f2592c92 100644
 --- a/tests/amdgpu/amd_criu.c
 +++ b/tests/amdgpu/amd_criu.c
-@@ -21,37 +21,48 @@ static void wait_checkpoint(void)
- #define MAP_BO         (1 << 1)
+@@ -9,6 +9,9 @@
+ #include <amdgpu.h>
+ #include <amdgpu_drm.h>
+
++#include "lib/amdgpu/amd_memory.h"
++#include "lib/amdgpu/amd_sdma.h"
++
+ static void wait_checkpoint(void)
+ {
+        igt_info("Waiting for checkpoint or key...\n");
+@@ -22,24 +25,42 @@ static void wait_checkpoint(void)
  #define MMAP_BO                (1 << 2)
  #define DO_FORK                (1 << 3)
-+#define MULTI_BO       (1 << 4)
+ #define MULTI_BO       (1 << 4)
++#define TEST_USERPTR   (1 << 5)
++#define POST_TOUCH     (1 << 6)
++#define POST_SUBMIT    (1 << 7)
 
  static void basic(amdgpu_device_handle dev, unsigned int flags)
  {
--       amdgpu_bo_handle bo;
--       amdgpu_va_handle va;
--       uint64_t gva;
-+       const int num_bos =3D (flags & MULTI_BO) ? 10 : 1;
-+       amdgpu_bo_handle bo[10];
-+       amdgpu_va_handle va[10];
-+       uint64_t gva[10];
-        void *addr;
--       int ret;
-+       int i, ret;
+        const int num_bos =3D (flags & MULTI_BO) ? 10 : 1;
+        amdgpu_bo_handle bo[10];
+        amdgpu_va_handle va[10];
++       void *userptr[10];
+        uint64_t gva[10];
+-       void *addr;
++       long page_size;
++       void *addr[10];
+        int i, ret;
 
-        if (flags & CREATE_BO) {
-                struct amdgpu_bo_alloc_request alloc =3D {
-                        .alloc_size =3D BUFFER_SIZE,
-                        .preferred_heap =3D AMDGPU_GEM_DOMAIN_GTT,
-                };
--               ret =3D amdgpu_bo_alloc(dev, &alloc, &bo);
--               igt_assert_eq(ret, 0);
++       page_size =3D sysconf(_SC_PAGESIZE);
++       igt_assert(page_size > 0);
 +
-+               for (i =3D 0; i < num_bos; i++) {
-+                       ret =3D amdgpu_bo_alloc(dev, &alloc, &bo[i]);
-+                       igt_assert_eq(ret, 0);
-+               }
-        }
-
-        if (flags & MAP_BO) {
--               ret =3D amdgpu_va_range_alloc(dev, amdgpu_gpu_va_range_gene=
-ral,
--                                           BUFFER_SIZE, 0, 0, &gva, &va, 0=
+        if (flags & CREATE_BO) {
+-               struct amdgpu_bo_alloc_request alloc =3D {
+-                       .alloc_size =3D BUFFER_SIZE,
+-                       .preferred_heap =3D AMDGPU_GEM_DOMAIN_GTT,
+-               };
+-
+                for (i =3D 0; i < num_bos; i++) {
+-                       ret =3D amdgpu_bo_alloc(dev, &alloc, &bo[i]);
++                       if (flags & TEST_USERPTR) {
++                               ret =3D posix_memalign(&userptr[i], page_si=
+ze,
++                                                    BUFFER_SIZE);
++                               igt_assert_eq(ret, 0);
++                               ret =3D amdgpu_create_bo_from_user_mem(dev,
++                                                                    userpt=
+r[i],
++                                                                    BUFFER=
+_SIZE,
++                                                                    &bo[i]=
 );
--               igt_assert_eq(ret, 0);
-+               for (i =3D 0; i < num_bos; i++) {
-+                       ret =3D amdgpu_va_range_alloc(dev,
-+                                                   amdgpu_gpu_va_range_gen=
-eral,
-+                                                   BUFFER_SIZE, 0, 0, &gva=
-[i],
-+                                                   &va[i], 0);
-+                       igt_assert_eq(ret, 0);
-
--               ret =3D amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0,
--                                     AMDGPU_VA_OP_MAP);
--               igt_assert_eq(ret, 0);
-+                       ret =3D amdgpu_bo_va_op(bo[i], 0, BUFFER_SIZE, gva[=
-i], 0,
-+                                             AMDGPU_VA_OP_MAP);
-+                       igt_assert_eq(ret, 0);
-+               }
++                       } else {
++                               struct amdgpu_bo_alloc_request alloc =3D {
++                                       .alloc_size =3D BUFFER_SIZE,
++                                       .preferred_heap =3D AMDGPU_GEM_DOMA=
+IN_GTT,
++                               };
++
++                               ret =3D amdgpu_bo_alloc(dev, &alloc, &bo[i]=
+);
++                       }
+                        igt_assert_eq(ret, 0);
+                }
         }
+@@ -60,7 +81,7 @@ static void basic(amdgpu_device_handle dev, unsigned int =
+flags)
 
         if (flags & MMAP_BO) {
--               ret =3D amdgpu_bo_cpu_map(bo, &addr);
--               igt_assert_eq(ret, 0);
-+               for (i =3D 0; i < num_bos; i++) {
-+                       ret =3D amdgpu_bo_cpu_map(bo[i], &addr);
-+                       igt_assert_eq(ret, 0);
-+               }
+                for (i =3D 0; i < num_bos; i++) {
+-                       ret =3D amdgpu_bo_cpu_map(bo[i], &addr);
++                       ret =3D amdgpu_bo_cpu_map(bo[i], &addr[i]);
+                        igt_assert_eq(ret, 0);
+                }
         }
-
-        if (flags & DO_FORK) {
-@@ -65,16 +76,23 @@ static void basic(amdgpu_device_handle dev, unsigned in=
-t flags)
+@@ -76,6 +97,70 @@ static void basic(amdgpu_device_handle dev, unsigned int=
+ flags)
                 wait_checkpoint();
         }
 
--       if (flags & MMAP_BO)
--               amdgpu_bo_cpu_unmap(bo);
-+       if (flags & MMAP_BO) {
-+               for (i =3D 0; i < num_bos; i++)
-+                       amdgpu_bo_cpu_unmap(bo[i]);
-+       }
-
-        if (flags & MAP_BO) {
--               amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0, AMDGPU_VA_OP_UN=
-MAP);
--               amdgpu_va_range_free(va);
-+               for (i =3D 0; i < num_bos; i++) {
-+                       amdgpu_bo_va_op(bo[i], 0, BUFFER_SIZE, gva[i], 0,
-+                                       AMDGPU_VA_OP_UNMAP);
-+                       amdgpu_va_range_free(va[i]);
++       if (flags & POST_TOUCH) {
++               igt_require(flags & (TEST_USERPTR | MMAP_BO));
++
++               if (flags & TEST_USERPTR) {
++                       for (i =3D 0; i < num_bos; i++)
++                               memset(userptr[i], 0, BUFFER_SIZE);
 +               }
++
++               if (flags & MMAP_BO) {
++                       for (i =3D 0; i < num_bos; i++)
++                               memset(addr[i], 0, BUFFER_SIZE);
++               }
++       }
++
++       if (flags & POST_SUBMIT) {
++               struct amdgpu_cs_ib_info ib =3D {};
++               struct amdgpu_cs_request cs =3D {};
++               amdgpu_context_handle context;
++               amdgpu_bo_list_handle bo_list;
++               amdgpu_bo_handle handles[num_bos + 1];
++               amdgpu_bo_handle ib_handle;
++               amdgpu_va_handle va_handle;
++               uint32_t *ib_cpu;
++               uint64_t ib_mc;
++
++               ret =3D amdgpu_cs_ctx_create(dev, &context);
++               igt_assert_eq(ret, 0);
++
++               ret =3D amdgpu_bo_alloc_and_map(dev, 4096, 4096,
++                                             AMDGPU_GEM_DOMAIN_GTT, 0,
++                                             &ib_handle, (void **)&ib_cpu,
++                                             &ib_mc, &va_handle);
++               igt_assert_eq(ret, 0);
++
++               for (i =3D 0; i < num_bos; i++)
++                       handles[i] =3D bo[i];
++               handles[i] =3D ib_handle;
++
++               ret =3D amdgpu_bo_list_create(dev, num_bos + 1, handles, NU=
+LL,
++                                           &bo_list);
++               igt_assert_eq(ret, 0);
++
++               *ib_cpu =3D SDMA_NOP;
++
++               ib.ib_mc_address =3D ib_mc;
++               ib.size =3D 1;
++
++               cs.ip_type =3D AMDGPU_HW_IP_DMA;
++               cs.number_of_ibs =3D 1;
++               cs.ibs =3D &ib;
++               cs.resources =3D bo_list;
++
++               ret =3D amdgpu_cs_submit(context, 0, &cs, 1);
++               igt_assert_eq(ret, 0);
++
++               amdgpu_bo_unmap_and_free(ib_handle, va_handle, ib_mc, 4096)=
+;
++
++               ret =3D amdgpu_bo_list_destroy(bo_list);
++               igt_assert_eq(ret, 0);
++
++               ret =3D amdgpu_cs_ctx_free(context);
++               igt_assert_eq(ret, 0);
++       }
++
+        if (flags & MMAP_BO) {
+                for (i =3D 0; i < num_bos; i++)
+                        amdgpu_bo_cpu_unmap(bo[i]);
+@@ -90,8 +175,12 @@ static void basic(amdgpu_device_handle dev, unsigned in=
+t flags)
         }
 
--       if (flags & CREATE_BO)
--               amdgpu_bo_free(bo);
-+       if (flags & CREATE_BO) {
-+               for (i =3D 0; i < num_bos; i++)
-+                       amdgpu_bo_free(bo[i]);
-+       }
+        if (flags & CREATE_BO) {
+-               for (i =3D 0; i < num_bos; i++)
++               for (i =3D 0; i < num_bos; i++) {
+                        amdgpu_bo_free(bo[i]);
++
++                       if (flags & TEST_USERPTR)
++                               free(userptr[i]);
++               }
+        }
  }
 
- int igt_main()
-@@ -112,6 +130,10 @@ int igt_main()
-        igt_subtest("map-and-mmap-one")
-                basic(dev, CREATE_BO | MAP_BO | MMAP_BO);
+@@ -118,6 +207,14 @@ int igt_main()
+        igt_subtest("one-bo")
+                basic(dev, CREATE_BO);
 
-+       igt_describe("Map and mmap multiple buffer objects");
-+       igt_subtest("map-and-mmap-multiple")
-+               basic(dev, CREATE_BO | MAP_BO | MMAP_BO | MULTI_BO);
++       igt_describe("Create one userptr object");
++       igt_subtest("one-userptr")
++               basic(dev, CREATE_BO | TEST_USERPTR);
 +
-        igt_describe("Map and mmap one buffer object, then fork");
-        igt_subtest("map-mmap-fork")
-                basic(dev, CREATE_BO | MAP_BO | MMAP_BO | DO_FORK);
++       igt_describe("Submit with one userptr object");
++       igt_subtest("submit-one-userptr")
++               basic(dev, CREATE_BO | TEST_USERPTR | POST_TOUCH | POST_SUB=
+MIT);
++
+        igt_describe("Map one buffer object");
+        igt_subtest("map-one")
+                basic(dev, CREATE_BO | MAP_BO);
 --
 2.56.0
 
