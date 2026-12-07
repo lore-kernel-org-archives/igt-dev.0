@@ -2,46 +2,121 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF125606A31D
-	for <igt-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CDB606A31D
+	for <igt-dev@archiver.kernel.org>; Mon,  7 Dec 2026 15:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=czczfM1t
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KMi/e6W4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8260F10F417;
-	Mon,  7 Dec 2026 15:39:10 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2772010F417
- for <igt-dev@lists.freedesktop.org>; Mon,  7 Dec 2026 15:38:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=jmK76PZLYwcjBPfLeRUWiQl2V451LR8jMqsd5EuyMIA=; t=1796657882; x=2112017882; 
- b=czczfM1t9BBCBzaTjz4Bn9oSAPE8WwgIWoh8K641dQyxAtUHcbhKIlpap/v4QM23728LKUykmEW
- fAn2D0IuHfADSQ/nA0/f+yUIt62UoVzc+gEIImnf8VGikhXhxoSQ5+Hn8OvDCdlmN8Ju3vf7NAaaD
- NaOlrHVUo3hFMxRLV8YVLLr8QdwjgwNDnyfGSsZV5pDaX9MUdVQKK0+92mPheBmavwNmREdawUirn
- iUhZztIjAZ0/mTYNrSqUJDFHtQxpwuW88n++c464yypNRxj+/Dg0WCC/wEgYvvbXUkOKYTVh/dG74
- S3LalA+UCPksyRo6yIxnyv7w4sRAcXTY/34g==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xaamu-000000035ei-1Iwi; Mon, 07 Dec 2026 16:38:00 +0100
-Message-ID: <91bd4402-8ee2-4ee6-b967-7b36409f4476@igalia.com>
-Date: Mon, 7 Dec 2026 15:37:58 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F5A810F417;
+	Mon,  7 Dec 2026 15:40:08 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010000.outbound.protection.outlook.com [52.101.46.0])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E96D910F417
+ for <igt-dev@lists.freedesktop.org>; Mon,  7 Dec 2026 15:38:25 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z2bt+nv1hJzkXnJ0CPHRgbFYYQSyS87pPOwdL8FxywpdNLf8MYfXdtMnU8knSr3RK+chenwC0MwMxQAS836rlLBJ07UBgpLL4ESKH2qE7c0mUh3kmujIPiaszsEwk7lmKG0E7N5G7cYgQ67AHavbJZO00PSrWn0GEA6LyqV3G5eyKzJrsUdLZa4kZ5MyUGhFq6bI9WpF/XjaeCw6RItOyO7YJ5ydk6XgA0KruO8K1KAzfmauKGOf9S50iERFqWTsd1Uu9y8vykqb6U+4acOsKivDxZoVwa8bX9uHEzvHosRIKsnwfpw6MLBXTylXUspFs9Go4LbvAahBia0hIlIN1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=F9Db7HHZLA75B61TVjwCON/noLbQdtd2DFGVWVYxdnM=;
+ b=pL78Yd2raOtu1H3mAAcscj8j8492ZObYeDLKO3VxjDOmTM1HOQmWnX/cilFoTF5nT3VT+haQvOJM6IvPyRULhzrArMFQ0LdUqBpUgIrSJFotTTS4oo7epaP3mpxgK3UJ4jmvtHkLPjLtedbxm63YlYpUEgmhqxBF9zMvlNe2l7qL8TGb5vnDe+dnj0vI63ITGQ/3b6y4Orbt9XP4UtWJAcasT3YHUPyQ9h/SEgGY2Cv9/PyNEa6kRPorw7nu2xyfazFMEMU+WcLhnIhG8RY3h0oR0A8NZEYYgHmePsKqbmrJ3lhQ8wMVTjMfqEgct3VnUgETIOHiEqiXQHECChiUyA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=F9Db7HHZLA75B61TVjwCON/noLbQdtd2DFGVWVYxdnM=;
+ b=KMi/e6W4mlkEHefeP5jy/5S3nnJQ1fB5xKgf/x4/a3hptVktAa+DGIR5IphSKUQi92sG0TrcMHx6d548SnhRUp1yMLeWbEYQgqLp2oQlLRONnep92x9MEDlFW3JhfRsaipu4PnKrQwDmpqgZ3GFKEm+ph3lMA2DjprdZ3X4btpU=
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::7) by PH0PR12MB8174.namprd12.prod.outlook.com
+ (2603:10b6:510:298::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 15:38:16 +0000
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74]) by CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 15:38:13 +0000
+From: "Francis, David" <David.Francis@amd.com>
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
+Subject: Re: [PATCH i-g-t 09/10] tests/amd/criu: Add a busy client test
+Thread-Topic: [PATCH i-g-t 09/10] tests/amd/criu: Add a busy client test
+Thread-Index: AQHdYv3se/nw0Spl4UqRUUdQ1Hcn0LdR9nQQgAAEWgCAAAD1rg==
+Date: Mon, 7 Dec 2026 15:38:13 +0000
+Message-ID: <CHAPR12MB9992470CB36608E6D487C62802EF572@CHAPR12MB999247.namprd12.prod.outlook.com>
+References: <20261023145032.22650-1-tvrtko.ursulin@igalia.com>
+ <20261023145032.22650-10-tvrtko.ursulin@igalia.com>
+ <CHAPR12MB9992477F53434773613014595FEF572@CHAPR12MB999247.namprd12.prod.outlook.com>
+ <654f2125-06b5-49bf-8522-bcbe38e04eb3@igalia.com>
+In-Reply-To: <654f2125-06b5-49bf-8522-bcbe38e04eb3@igalia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-07T15:38:13.039Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|PH0PR12MB8174:EE_
+x-ms-office365-filtering-correlation-id: 9b822f2b-d971-4d67-18d9-08df54781aef
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|38070700021|22082099003|10067099003|56012099006|261021121427099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|18002099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: aX1dq/Jt6cw7tBqXwtjQxLsrHrXu9pwweDID1rV6fWqYfLQsdLeE6r0uULd0aIZ0rgnqO1DU2p0LN26Fz094IL5E8zSz19LFDgWUEcFiTj/fAEjyUtwxEEwbS6dkS29zSCOHJfMO+ki8ILtWX63RQvJvOmXRPBviW49PzV4VCRIQCQ92tfeHVDrJfo6RfedqnMqhLHOZ03l/y1/n+Hds2YbozIun/gD5CFa7ej+pJPDr18/W59o/nIV1805wWmVLgI+uYK7u20WWF0IBnzufAwLMUCJayk8a1KS13VN0EHSWs69J2N33OrD1W6sMhWrSjdTDUSSp2LhJ8QJADaJVPYa3pRwa+n6R51vukP2Tz/nIuGGcY6hGA8TCNooY4XODOqv9zSbLtb7sM9AjnlxqLCK+6XD1vbpaWGHzSjBsjOcWW2dDSBsi6qDq8lRWUaN6nr+HI/L7uszJdqwUClB3xEGa5l7oi+cg9J3lgj9GyU8doaxzQKCL7UtiiBBJbJKauoqQAh2PbHq+cLfOAjc68HfnOBXFVr2+8zU7S91VT1DiXakAKstEdNJHVvbBTB5wFyMjC/sfUAZ4Fs0iBBADs6ODCo7Kqln+iRXdqe8KM8obVGiHunIwyZL7fEAgFGlInnbJ51VEQc+YmV2C9KDZ0j+lRAA7HvfAvhlJZirPJXNXIGKpEpaYq7N1aXIyHE6g5yFx6yYMM689dhkjGA9jOa/RlCsQi+OEB8kLyh9bHQk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHAPR12MB999247.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(38070700021)(22082099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?5MbnoTrudMK+y0As5ei7d9px6Zh/wL0jOExl9qjw+TwUwdr/QLwTdQVtfgGN?=
+ =?us-ascii?Q?VxGA4/4p1bMAT1MjH4wx4xwO9vO2ohSV5FdkeolCWw9d8Gd9JK3LRvnO9Tg4?=
+ =?us-ascii?Q?I1i9YgP38S4pJaepxuGCQutje5ZUyuuRC53WtTBCu15fNTmjEw9KKAF+b9OM?=
+ =?us-ascii?Q?9kH2amgpRsVg5Og3leDeAb5JpYIF/qTh521L+hO3BvnbWwQ4q+NdB3Y5gUad?=
+ =?us-ascii?Q?xXPqenebCnDHa6WJvLkvU2cEOsOI49Dy6CCHSVc6AaK2VpGn5HkD2a9T0eNi?=
+ =?us-ascii?Q?qATew+FvKLE3oOiiYJGxsDuO//3Nzanxo4A9yiqFwkqm3ClyAQqXjUomZuP0?=
+ =?us-ascii?Q?k7z8bvzlCokjNc6f/8cdRDf1nwXFR7zl/xqP5frCmqznXDBgATfKBi/h3h1Z?=
+ =?us-ascii?Q?l96Xy9G8DYOfYTsSOhGz5L5xlv9zOa8Xq5BQF4OBRhQlXCat+q88BBAMPPjz?=
+ =?us-ascii?Q?KT2TBqXuxLmOTNvJ6YmPH9YPucN36eNbObKpdPiToiXtznNa8GufUBb0XEHj?=
+ =?us-ascii?Q?Ty4QBfJ7UgV9iWxxypWKFdrbNoXTwJfZ5SgmR70NJCmOTI62zAdEQ5/KRVPH?=
+ =?us-ascii?Q?zg//EBu8FitoO/As4zQPJAtDvc60v4eevU1cBtoOg2y22TxxP7oBIu4GKOUe?=
+ =?us-ascii?Q?o4hhvJxETm0gKKEWYqcZ6UCL4/Fgg9AAZBiDJ1GRNmVtiJvpNSyRyOfJ3bjt?=
+ =?us-ascii?Q?8qsLvWyDMH59NcIBjgEvT8WrIWGmgCC6bjkhQOBdf9cy+FziOjWZtUD6LBgO?=
+ =?us-ascii?Q?yhJTnGe5ma3ZtrNH7FWeuaZxalBDc6+z/N/QbMjloQNrFaENGrIqLacPQ31j?=
+ =?us-ascii?Q?jqSGg4rySo0lHoLttAV3fGbcNoHYm5DSKQQcjwlAQdSW6Doc09XlaI0820sK?=
+ =?us-ascii?Q?FkPL367J0YwAwXdJc3zYOd8M5vmDxJPaJz/33n3ubmVmDYL/+NTaCNDTfbVu?=
+ =?us-ascii?Q?IruEJM+deKlWNrFvoTxFi8pvlqd4cuxeiMBuwr4x+pg4bwcVQ/Y+4vuoj2bk?=
+ =?us-ascii?Q?TgJnQyY23yYqiFIFD6oZP7x8raGIDq90xzg1Yfpr7w+H7WQwaMgL7Cbm+8ki?=
+ =?us-ascii?Q?S92Yv0lU5v+tC+C03UVGbrTq4E1Wa6JUgjIKjSBj4NnTLxzLdMjOku7nMlT8?=
+ =?us-ascii?Q?ksXckUAtzBFry78kAqooEjVT9/amS2v75scvgZGz161PwbekAPhYB9CNNQUS?=
+ =?us-ascii?Q?iRw9WLfbXq/Qe1LNlNUS02ujcGTwa0GbdpE7ETSH/ofvTljgMEg/zD8VKrfl?=
+ =?us-ascii?Q?swJOWw0O01MRSThso8BdGHQElOO1u6IF6Ggi6tJ2yR84CjBF0S4nMYkmpI8d?=
+ =?us-ascii?Q?A6ZbqDgxc14+qVCqPdw2N6S0cAVCpAIUlEa7X6nkY9B25NuUwO8xpwvwMArH?=
+ =?us-ascii?Q?hxHEgvBnoMaxMT4QcfKMvPWkV7G7Ohx8WfcSEfMEBcifCsGbDSsuACDXxjdY?=
+ =?us-ascii?Q?Npq8g3h7U5iVIQL4cTh4xfxUVeifxA5u2wBQSPWt7IIUq2b8BS44cnDUmkuB?=
+ =?us-ascii?Q?qpJX2k0ck2acoXoc1f1K1owps6edJhBkWnyVYaAwRPhrgngp+8f2KC5cWmYC?=
+ =?us-ascii?Q?lnaQpprqXFHmE989G+aQb6HlGVzTillJmLA0a3RHYLucJy/e926HxHInbZ6m?=
+ =?us-ascii?Q?zkDbHx7M089v5XuVqZBNDMSw7cCARMOwVLZbSgpgI327KXCusP1tBg4scwR6?=
+ =?us-ascii?Q?3oVIndNQmKixln0yd+LU2k7E/Id0OKaYDZBrAs8NDwahlww1?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] tests/amdgpu: Tests for amdgpu userq list and change
-To: "Francis, David" <David.Francis@amd.com>,
- "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>
-References: <20261116195250.1455010-1-David.Francis@amd.com>
- <CHAPR12MB99924717CD985FF56BDF4445C2EF572@CHAPR12MB999247.namprd12.prod.outlook.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <CHAPR12MB99924717CD985FF56BDF4445C2EF572@CHAPR12MB999247.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999247.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b822f2b-d971-4d67-18d9-08df54781aef
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 15:38:13.3840 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Gsk2wB9tyYyt3z4SCcGVvasTcjJo2SXcC2IMk7KYTvYAOMrQqs0dlMo1QIqeZo/5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8174
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,853 +128,141 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+>static const unsigned int busy_client_timeout =3D 10;
+>
+>static void busy_client(..)
+>{
+I usually use a define but this is a nitpick either way
 
-On 07/12/2026 15:33, Francis, David wrote:
-> This has been up for a few weeks now without comment; may I request a review?
+Any option, including how is was originally, is fine.
 
-Of course, on it. Looks like it got burried on the mailing list without 
-an explicit cc. At least I can't find it in my inboxes.
+David Francis
+
+________________________________________
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Sent: Monday, December 7, 2026 10:34 AM
+To: Francis, David; igt-dev@lists.freedesktop.org
+Subject: Re: [PATCH i-g-t 09/10] tests/amd/criu: Add a busy client test
+
+
+On 07/12/2026 15:18, Francis, David wrote:
+>> +       const unsigned int timeout =3D 10;
+> Could this be moved to a define outside the function
+> for better visibility?
+
+It could but it only applies to that one test so I don't see the
+attractiveness.
+
+static const unsigned int busy_client_timeout =3D 10;
+
+static void busy_client(..)
+{
+
+Like this okay for you?
 
 Tvrtko
 
-> The kernel patches that these are the tests for have themselves been reviewed.
 > ________________________________________
-> From: Francis, David <David.Francis@amd.com>
-> Sent: Monday, November 16, 2026 2:52 PM
+> From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+> Sent: Friday, October 23, 2026 10:50 AM
 > To: igt-dev@lists.freedesktop.org
-> Cc: Francis, David
-> Subject: [PATCH v3] tests/amdgpu: Tests for amdgpu userq list and change
-> 
-> Two new amdgpu userq interfaces are being added -
-> AMDGPU_USERQ_OP_LIST and AMDGPU_USERQ_OP_CHANGE_ID.
-> 
-> Add tests for edge cases and race conditions
-> 
-> v2: Various fixes and clarifications
-> v3: Use random for race thread; add tests for listing mixed queues
-> 
-> Signed-off-by: David Francis <David.Francis@amd.com>
+> Cc: Francis, David; Tvrtko Ursulin
+> Subject: [PATCH i-g-t 09/10] tests/amd/criu: Add a busy client test
+>
+> Add a test which checks whether a client which is constantly submitting
+> no-op jobs can be checkpointed and restored undisturbed.
+>
+> Contrary to previous tests it requires the checkpointing to be started
+> within a ten second window from executing the test.
+>
+> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 > ---
->   include/drm-uapi/amdgpu_drm.h |  58 ++-
->   tests/amdgpu/amd_userq.c      | 691 ++++++++++++++++++++++++++++++++++
->   tests/amdgpu/meson.build      |   1 +
->   3 files changed, 748 insertions(+), 2 deletions(-)
->   create mode 100644 tests/amdgpu/amd_userq.c
-> 
-> diff --git a/include/drm-uapi/amdgpu_drm.h b/include/drm-uapi/amdgpu_drm.h
-> index ca24519c7..fdbd4d39b 100644
-> --- a/include/drm-uapi/amdgpu_drm.h
-> +++ b/include/drm-uapi/amdgpu_drm.h
-> @@ -326,10 +326,13 @@ union drm_amdgpu_ctx {
->   };
-> 
->   /* user queue IOCTL operations */
-> -#define AMDGPU_USERQ_OP_CREATE 1
-> -#define AMDGPU_USERQ_OP_FREE   2
-> +#define AMDGPU_USERQ_OP_CREATE         1
-> +#define AMDGPU_USERQ_OP_FREE           2
-> +#define AMDGPU_USERQ_OP_LIST           3
-> +#define AMDGPU_USERQ_OP_CHANGE_ID      4
-> 
->   /* queue priority levels */
-> +/* low < normal low < normal high < high */
->   #define AMDGPU_USERQ_CREATE_FLAGS_QUEUE_PRIORITY_MASK  0x3
->   #define AMDGPU_USERQ_CREATE_FLAGS_QUEUE_PRIORITY_SHIFT 0
->   #define AMDGPU_USERQ_CREATE_FLAGS_QUEUE_PRIORITY_NORMAL_LOW 0
-> @@ -365,6 +368,9 @@ struct drm_amdgpu_userq_in {
->           * and doorbell_offset in the doorbell bo.
->           */
->          __u32   doorbell_offset;
-> +       /**
-> +        * @flags: flags used for queue parameters
-> +        */
->          __u32 flags;
->          /**
->           * @queue_va: Virtual address of the GPU memory which holds the queue
-> @@ -406,6 +412,15 @@ struct drm_amdgpu_userq_in {
->          __u64 mqd_size;
->   };
-> 
-> +struct drm_amdgpu_userq_change_id_in {
-> +       /** AMDGPU_USERQ_OP_CHANGE_ID */
-> +       __u32   op;
-> +       /** Queue id of some queue */
-> +       __u32   queue_id;
-> +       /** Queue id to change that queue to */
-> +       __u32   new_queue_id;
-> +};
-> +
->   /* The structure to carry output of userqueue ops */
->   struct drm_amdgpu_userq_out {
->          /**
-> @@ -417,9 +432,48 @@ struct drm_amdgpu_userq_out {
->          __u32 _pad;
->   };
-> 
-> +struct drm_amdgpu_userq_list_entry {
-> +       /** Userspace pointer to buffer holding mqd */
-> +       __u64   mqd_data;
-> +       /**
-> +        *  In: Size of mqd_data user-allocated buffer.
-> +        *  Out: If mqd_data was insufficiently large, the
-> +        * size it needs to be.
-> +        */
-> +       __u32   mqd_size;
-> +
-> +       /** Definitions same as drm_amdgpu_userq_in */
-> +       __u32   queue_id;
-> +       __u32   ip_type;
-> +       __u32   doorbell_handle;
-> +       __u32   doorbell_offset;
-> +       __u32   flags;
-> +       __u64   queue_va;
-> +       __u64   queue_size;
-> +       __u64   rptr_va;
-> +       __u64   wptr_va;
-> +};
-> +
-> +struct drm_amdgpu_userq_list_in_out {
-> +       /**
-> +        * For operation AMDGPU_USERQ_OP_LIST: User will provide a buffer, which the
-> +        * driver will fill with information about all of that process's queues on this device.
-> +        */
-> +       /** AMDGPU_USERQ_OP_LIST */
-> +       __u32   op;
-> +       /** Size of entries buffer / Number of handles in process
-> +        * (if larger than size of buffer, must retry)
-> +        */
-> +       __u32   num_entries;
-> +       /* User pointer to array of drm_amdgpu_userq_list_entry */
-> +       __u64   entries;
-> +};
-> +
->   union drm_amdgpu_userq {
->          struct drm_amdgpu_userq_in in;
->          struct drm_amdgpu_userq_out out;
-> +       struct drm_amdgpu_userq_change_id_in change_in;
-> +       struct drm_amdgpu_userq_list_in_out list_in_out;
->   };
-> 
->   /* GFX V11 IP specific MQD parameters */
-> diff --git a/tests/amdgpu/amd_userq.c b/tests/amdgpu/amd_userq.c
-> new file mode 100644
-> index 000000000..e781d64bd
-> --- /dev/null
-> +++ b/tests/amdgpu/amd_userq.c
-> @@ -0,0 +1,691 @@
-> +// SPDX-License-Identifier: MIT
-> +/*
-> + * Copyright 2026 Advanced Micro Devices, Inc.
-> + */
-> +
-> +#include "igt.h"
-> +#include <amdgpu_drm.h>
-> +#include <amdgpu.h>
-> +#include <time.h>
-> +#include <sys/ioctl.h>
-> +#include "lib/amdgpu/amd_ip_blocks.h"
-> +#include "lib/amdgpu/amd_memory.h"
-> +#include "lib/amdgpu/amd_PM4.h"
-> +#include "lib/amdgpu/compute_utils/amd_dispatch.h"
-> +#include "lib/amdgpu/compute_utils/amd_dispatch_helpers.h"
-> +#include "lib/amdgpu/shaders/amd_shaders.h"
-> +#include "lib/amdgpu/compute_utils/amd_shared_dispatch.h"
-> +
-> +#define RACE_DURATION_SEC 1
-> +
-> +static int amd_userq_change(int fd, uint32_t queue_id, uint32_t new_queue_id)
+>   tests/amdgpu/amd_criu.c | 57 +++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 57 insertions(+)
+>
+> diff --git a/tests/amdgpu/amd_criu.c b/tests/amdgpu/amd_criu.c
+> index 5596b7dac4fa..490661dd4f22 100644
+> --- a/tests/amdgpu/amd_criu.c
+> +++ b/tests/amdgpu/amd_criu.c
+> @@ -220,6 +220,59 @@ static void context_rename(amdgpu_device_handle dev)
+>          igt_assert_eq(ret, 0);
+>   }
+>
+> +static void busy_client(amdgpu_device_handle dev)
 > +{
-> +       union drm_amdgpu_userq userq = {0};
-> +
-> +       userq.change_in.op = AMDGPU_USERQ_OP_CHANGE_ID;
-> +       userq.change_in.queue_id = queue_id;
-> +       userq.change_in.new_queue_id = new_queue_id;
-> +
-> +       return ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +}
-> +
-> +static int amd_userq_free(int fd, uint32_t queue_id)
-> +{
-> +       union drm_amdgpu_userq userq = {0};
-> +
-> +       userq.in.op = AMDGPU_USERQ_OP_FREE;
-> +       userq.in.queue_id = queue_id;
-> +
-> +       return ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +}
-> +
-> +static void
-> +test_list_handles(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int *ip_types, int num_qs)
-> +{
-> +       const struct amdgpu_ip_block_version *compute_ip_block = get_ip_block(device, AMD_IP_COMPUTE);
-> +       const struct amdgpu_ip_block_version *gfx_ip_block = get_ip_block(device, AMD_IP_GFX);
-> +       const struct amdgpu_ip_block_version *sdma_ip_block = get_ip_block(device, AMD_IP_DMA);
-> +       struct drm_amdgpu_userq_mqd_compute_gfx11 *compute_mqds;
-> +       struct drm_amdgpu_userq_mqd_gfx11 *gfx_mqds;
-> +       struct drm_amdgpu_userq_mqd_sdma_gfx11 *sdma_mqds;
-> +       struct drm_amdgpu_userq_list_entry *entries;
-> +       struct amdgpu_ring_context *ring_contexts;
-> +       union drm_amdgpu_userq userq;
-> +       int ret, i;
-> +
-> +       igt_assert(num_qs > 0);
-> +
-> +       ring_contexts = calloc(num_qs, sizeof(struct amdgpu_ring_context));
-> +       igt_assert(ring_contexts);
-> +
-> +       entries = calloc(num_qs, sizeof(struct drm_amdgpu_userq_list_entry));
-> +       igt_assert(entries);
-> +
-> +       /* Only a third of these will be used */
-> +       compute_mqds = calloc(num_qs, sizeof(struct drm_amdgpu_userq_mqd_compute_gfx11));
-> +       igt_assert(compute_mqds);
-> +       gfx_mqds = calloc(num_qs, sizeof(struct drm_amdgpu_userq_mqd_gfx11));
-> +       igt_assert(gfx_mqds);
-> +       sdma_mqds = calloc(num_qs, sizeof(struct drm_amdgpu_userq_mqd_sdma_gfx11));
-> +       igt_assert(sdma_mqds);
-> +
-> +       /* Create queues */
-> +       for (i = 0; i < num_qs; i++) {
-> +               igt_assert(ip_types[i] == AMD_IP_COMPUTE || ip_types[i] == AMD_IP_GFX || ip_types[i] == AMD_IP_DMA);
-> +
-> +               if (ip_types[i] == AMD_IP_COMPUTE)
-> +                       compute_ip_block->funcs->userq_create(device, &ring_contexts[i], compute_ip_block->type);
-> +               else if (ip_types[i] == AMD_IP_GFX)
-> +                       gfx_ip_block->funcs->userq_create(device, &ring_contexts[i], gfx_ip_block->type);
-> +               else if (ip_types[i] == AMD_IP_DMA)
-> +                       sdma_ip_block->funcs->userq_create(device, &ring_contexts[i], sdma_ip_block->type);
-> +       }
-> +
-> +       /* List with num_entries less than number of queues, gives number of queues */
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, num_qs);
-> +
-> +       /* List with correct number of entries but mqd size 0, gives mqd size */
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = num_qs;
-> +       userq.list_in_out.entries = (uint64_t)entries;
-> +       for (i = 0; i < num_qs; i++)
-> +               entries[i].mqd_size = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, num_qs);
-> +       for (i = 0; i < num_qs; i++) {
-> +               if (ip_types[i] == AMD_IP_COMPUTE)
-> +                       igt_assert_eq(entries[i].mqd_size, sizeof(struct drm_amdgpu_userq_mqd_compute_gfx11));
-> +               else if (ip_types[i] == AMD_IP_GFX)
-> +                       igt_assert_eq(entries[i].mqd_size, sizeof(struct drm_amdgpu_userq_mqd_gfx11));
-> +               else if (ip_types[i] == AMD_IP_DMA)
-> +                       igt_assert_eq(entries[i].mqd_size, sizeof(struct drm_amdgpu_userq_mqd_sdma_gfx11));
-> +       }
-> +
-> +       /* List with correct number of entries and mqd size, gives queue information */
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = num_qs;
-> +       userq.list_in_out.entries = (uint64_t)entries;
-> +       for (i = 0; i < num_qs; i++) {
-> +               if (ip_types[i] == AMD_IP_COMPUTE) {
-> +                       entries[i].mqd_size = sizeof(struct drm_amdgpu_userq_mqd_compute_gfx11);
-> +                       entries[i].mqd_data = (uint64_t)&compute_mqds[i];
-> +               } else if (ip_types[i] == AMD_IP_GFX) {
-> +                       entries[i].mqd_size = sizeof(struct drm_amdgpu_userq_mqd_gfx11);
-> +                       entries[i].mqd_data = (uint64_t)&gfx_mqds[i];
-> +               } else if (ip_types[i] == AMD_IP_DMA) {
-> +                       entries[i].mqd_size = sizeof(struct drm_amdgpu_userq_mqd_sdma_gfx11);
-> +                       entries[i].mqd_data = (uint64_t)&sdma_mqds[i];
-> +               }
-> +       }
-> +
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +
-> +       for (i = 0; i < num_qs; i++) {
-> +               igt_assert(entries[i].queue_id > 0);
-> +               igt_assert_eq(entries[i].ip_type, ip_types[i]);
-> +               igt_assert(entries[i].doorbell_handle > 0);
-> +               igt_assert_eq(entries[i].flags, 0);
-> +
-> +               igt_assert(entries[i].queue_va > 0);
-> +               igt_assert_eq(entries[i].queue_size, 0x100000);
-> +               igt_assert(entries[i].rptr_va > 0);
-> +               igt_assert(entries[i].wptr_va > 0);
-> +
-> +               if (ip_types[i] == AMD_IP_COMPUTE) {
-> +                       igt_assert(compute_mqds[i].eop_va > 0);
-> +                       compute_ip_block->funcs->userq_destroy(device, &ring_contexts[i], compute_ip_block->type);
-> +               } else if (ip_types[i] == AMD_IP_GFX) {
-> +                       igt_assert(gfx_mqds[i].shadow_va > 0);
-> +                       igt_assert(gfx_mqds[i].csa_va > 0);
-> +                       gfx_ip_block->funcs->userq_destroy(device, &ring_contexts[i], gfx_ip_block->type);
-> +               } else if (ip_types[i] == AMD_IP_DMA) {
-> +                       igt_assert(sdma_mqds[i].csa_va > 0);
-> +                       sdma_ip_block->funcs->userq_destroy(device, &ring_contexts[i], sdma_ip_block->type);
-> +               }
-> +       }
-> +
-> +       free(ring_contexts);
-> +       free(entries);
-> +       free(compute_mqds);
-> +       free(gfx_mqds);
-> +       free(sdma_mqds);
-> +}
-> +
-> +static void
-> +test_list_zero(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info)
-> +{
-> +       union drm_amdgpu_userq userq;
+> +       struct amdgpu_cs_fence fence_status =3D {
+> +               .ip_type =3D AMDGPU_HW_IP_DMA,
+> +       };
+> +       struct amdgpu_cs_ib_info ib =3D {};
+> +       struct amdgpu_cs_request cs =3D {};
+> +       const unsigned int timeout =3D 10;
+> +       amdgpu_context_handle context;
+> +       amdgpu_bo_handle ib_handle;
+> +       amdgpu_va_handle va_handle;
+> +       uint32_t *ib_cpu, expired;
+> +       uint64_t ib_mc;
 > +       int ret;
 > +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
+> +       ret =3D amdgpu_cs_ctx_create(dev, &context);
 > +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, 0);
-> +}
+> +       fence_status.context =3D context;
 > +
-> +static void
-> +test_list_bad_entries(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context ring_context = {0};
-> +       union drm_amdgpu_userq userq;
-> +       int ret;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context, ip_block->type);
-> +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, 1);
-> +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 1;
-> +       /* entries pointer is NULL, should EFAULT */
-> +       userq.list_in_out.entries = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EFAULT);
-> +
-> +       ip_block->funcs->userq_destroy(device, &ring_context, ip_block->type);
-> +}
-> +
-> +static void
-> +test_list_bad_mqd(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct drm_amdgpu_userq_list_entry entry = {0};
-> +       struct amdgpu_ring_context ring_context = {0};
-> +       union drm_amdgpu_userq userq;
-> +       int ret;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context, ip_block->type);
-> +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, 1);
-> +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 1;
-> +       userq.list_in_out.entries = (uint64_t)&entry;
-> +       entry.mqd_size = 0;
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert_eq(ret, 0);
-> +       igt_assert_eq(userq.list_in_out.num_entries, 1);
-> +       if (ip_type == AMD_IP_COMPUTE)
-> +               igt_assert_eq(entry.mqd_size, sizeof(struct drm_amdgpu_userq_mqd_compute_gfx11));
-> +       else if (ip_type == AMD_IP_GFX)
-> +               igt_assert_eq(entry.mqd_size, sizeof(struct drm_amdgpu_userq_mqd_gfx11));
-> +       else if (ip_type == AMD_IP_DMA)
-> +               igt_assert_eq(entry.mqd_size, sizeof(struct drm_amdgpu_userq_mqd_sdma_gfx11));
-> +
-> +       userq.list_in_out.op = AMDGPU_USERQ_OP_LIST;
-> +       userq.list_in_out.num_entries = 1;
-> +       userq.list_in_out.entries = (uint64_t)&entry;
-> +       /* mqd pointer is NULL, should EFAULT */
-> +       entry.mqd_data = 0;
-> +
-> +       ret = ioctl(fd, DRM_IOCTL_AMDGPU_USERQ, &userq);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EFAULT);
-> +
-> +       ip_block->funcs->userq_destroy(device, &ring_context, ip_block->type);
-> +}
-> +
-> +static void
-> +test_change_handle(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context ring_context = {0};
-> +       int queue_id, new_queue_id, ret;
-> +
-> +       /* create a queue */
-> +       ip_block->funcs->userq_create(device, &ring_context, ip_block->type);
-> +
-> +       /* change its queue id */
-> +       queue_id = ring_context.queue_id;
-> +       new_queue_id = queue_id + 1;
-> +
-> +       ret = amd_userq_change(fd, queue_id, new_queue_id);
+> +       ret =3D amdgpu_bo_alloc_and_map(dev, 4096, 4096,
+> +                                     AMDGPU_GEM_DOMAIN_GTT,
+> +                                     AMDGPU_GEM_CREATE_VM_ALWAYS_VALID,
+> +                                     &ib_handle, (void **)&ib_cpu,
+> +                                     &ib_mc, &va_handle);
 > +       igt_assert_eq(ret, 0);
 > +
-> +       /* try to free with old queue id (should fail) */
-> +       ret = amd_userq_free(fd, queue_id);
-> +       igt_assert_neq(ret, 0);
-> +       igt_assert_eq(errno, ENOENT);
+> +       *ib_cpu =3D SDMA_NOP;
 > +
-> +       /* free with new queue id (should succeed) */
-> +       ret = amd_userq_free(fd, new_queue_id);
+> +       ib.ib_mc_address =3D ib_mc;
+> +       ib.size =3D 1;
+> +
+> +       cs.ip_type =3D AMDGPU_HW_IP_DMA;
+> +       cs.number_of_ibs =3D 1;
+> +       cs.ibs =3D &ib;
+> +
+> +       igt_info("Start checkpointing within %u seconds...\n", timeout);
+> +       igt_until_timeout(timeout) {
+> +               ret =3D amdgpu_cs_submit(context, 0, &cs, 1);
+> +               igt_assert_eq(ret, 0);
+> +               fence_status.fence =3D cs.seq_no;
+> +       }
+> +
+> +       ret =3D amdgpu_cs_query_fence_status(&fence_status,
+> +                                          AMDGPU_TIMEOUT_INFINITE, 0,
+> +                                          &expired);
 > +       igt_assert_eq(ret, 0);
-> +}
+> +       igt_assert_eq(expired, 1);
 > +
-> +static void
-> +test_change_invalid_old(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info)
-> +{
-> +       int ret;
-> +
-> +       /* Attempt to change a queue that doesn't exist */
-> +       ret = amd_userq_change(fd, 0xDEAD, 0xBEEF);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EINVAL);
-> +}
-> +
-> +static void
-> +test_change_new_handle_occupied(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context ring_context_1 = {0}, ring_context_2 = {0};
-> +       int queue_id_1, queue_id_2, ret;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context_1, ip_block->type);
-> +
-> +       queue_id_1 = ring_context_1.queue_id;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context_2, ip_block->type);
-> +
-> +       queue_id_2 = ring_context_2.queue_id;
-> +
-> +       /* Changing a queue to an id already in use gives EBUSY; both queues should be unaffected */
-> +       ret = amd_userq_change(fd, queue_id_1, queue_id_2);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EBUSY);
-> +
-> +       ret = amd_userq_free(fd, queue_id_1);
+> +       ret =3D amdgpu_cs_ctx_free(context);
 > +       igt_assert_eq(ret, 0);
 > +
-> +       ret = amd_userq_free(fd, queue_id_2);
-> +       igt_assert_eq(ret, 0);
+> +       amdgpu_bo_unmap_and_free(ib_handle, va_handle, ib_mc, 4096);
 > +}
-> +
-> +static void
-> +test_change_new_handle_zero(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context ring_context = {0};
-> +       int queue_id, ret;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context, ip_block->type);
-> +
-> +       queue_id = ring_context.queue_id;
-> +
-> +       /* 0 is not a valid queue id */
-> +       ret = amd_userq_change(fd, queue_id, 0);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EINVAL);
-> +
-> +       ret = amd_userq_free(fd, queue_id);
-> +       igt_assert_eq(ret, 0);
-> +}
-> +
-> +static void
-> +test_change_new_handle_too_big(amdgpu_device_handle device, int fd, const struct amdgpu_gpu_info *gpu_info, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context ring_context = {0};
-> +       int queue_id, ret;
-> +
-> +       ip_block->funcs->userq_create(device, &ring_context, ip_block->type);
-> +
-> +       queue_id = ring_context.queue_id;
-> +
-> +       /* The maximum queue ID is 512 */
-> +       ret = amd_userq_change(fd, queue_id, 10000);
-> +       igt_assert(ret != 0);
-> +       igt_assert(errno == EINVAL);
-> +
-> +       ret = amd_userq_free(fd, queue_id);
-> +       igt_assert_eq(ret, 0);
-> +}
-> +
-> +struct change_id_thread_data {
-> +       int fd;
-> +       uint32_t ids[4];
-> +       bool running;
-> +       int ip_type;
-> +       int unexpected_errno;
-> +       amdgpu_device_handle device;
-> +       pthread_barrier_t barrier;
-> +};
-> +
-> +static void set_up_context(struct change_id_thread_data *data, amdgpu_device_handle device, int fd, int ip_type)
-> +{
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(device, ip_type);
-> +       struct amdgpu_ring_context *ring_context_1, *ring_context_2;
-> +
-> +       ring_context_1 = calloc(1, sizeof(*ring_context_1));
-> +       igt_assert(ring_context_1);
-> +
-> +       ip_block->funcs->userq_create(device, ring_context_1, ip_block->type);
-> +
-> +       data->ids[0] = ring_context_1->queue_id;
-> +
-> +       ring_context_2 = calloc(1, sizeof(*ring_context_2));
-> +       igt_assert(ring_context_2);
-> +
-> +       ip_block->funcs->userq_create(device, ring_context_2, ip_block->type);
-> +
-> +       data->ids[1] = ring_context_2->queue_id;
-> +
-> +       igt_assert(data->ids[0] != 0);
-> +       igt_assert(data->ids[1] != 0);
-> +
-> +       data->fd = fd;
-> +       data->ip_type = ip_type;
-> +       data->device = device;
-> +       data->ids[2] = max(data->ids[0], data->ids[1]) + 0x10;
-> +       data->ids[3] = max(data->ids[0], data->ids[1]) + 0x20;
-> +       data->unexpected_errno = 0;
-> +       __atomic_store_n(&data->running, true, __ATOMIC_RELEASE);
-> +
-> +       pthread_barrier_init(&data->barrier, NULL, 2);
-> +}
-> +
-> +static void *change_id_thread(void *arg)
-> +{
-> +       struct change_id_thread_data *data = arg;
-> +       uint32_t *h = data->ids;
-> +       int ret;
-> +
-> +       pthread_barrier_wait(&data->barrier);
-> +
-> +       while (__atomic_load_n(&data->running, __ATOMIC_ACQUIRE)) {
-> +               int from = h[rand() % 4];
-> +               int to = h[rand() % 4];
-> +
-> +               ret = amd_userq_change(data->fd, from, to);
-> +               /*
-> +                * Expected errors:
-> +                * - EINVAL: old id invalid
-> +                * - EBUSY: target id occupied
-> +                */
-> +               if (ret != 0 && errno != EINVAL && errno != EBUSY && from != to)
-> +                       data->unexpected_errno = errno;
-> +
-> +               sched_yield();
-> +       }
-> +
-> +       return NULL;
-> +}
-> +
-> +static void *close_recreate_thread(void *arg)
-> +{
-> +       struct change_id_thread_data *data = arg;
-> +       const struct amdgpu_ip_block_version *ip_block = get_ip_block(data->device, data->ip_type);
-> +       struct amdgpu_ring_context ring_context;
-> +       union drm_amdgpu_userq userq;
-> +       uint32_t *h = data->ids;
-> +       int id, ret, i = 0;
-> +
-> +       pthread_barrier_wait(&data->barrier);
-> +
-> +       while (__atomic_load_n(&data->running, __ATOMIC_ACQUIRE)) {
-> +               /* Close a queue; keep trying until success */
-> +               while (true) {
-> +                       memset(&userq, 0, sizeof(userq));
-> +                       ret = amd_userq_free(data->fd, h[i]);
-> +                       if (ret == 0)
-> +                               break;
-> +
-> +                       i = (i + 1) % 4;
-> +
-> +                       if (!__atomic_load_n(&data->running, __ATOMIC_ACQUIRE))
-> +                               return NULL;
-> +               }
-> +
-> +               /* Create a queue */
-> +               memset(&ring_context, 0, sizeof(ring_context));
-> +
-> +               ip_block->funcs->userq_create(data->device, &ring_context, ip_block->type);
-> +
-> +               id = ring_context.queue_id;
-> +
-> +               /* If the opened id isn't one of the four ones being
-> +                * shuffled, change it in. Keep trying until success.
-> +                */
-> +               if (id != h[0] && id != h[1] && id != h[2] && id != h[3]) {
-> +                       while (true) {
-> +                               memset(&userq, 0, sizeof(userq));
-> +
-> +                               ret = amd_userq_change(data->fd, id, h[i]);
-> +                               if (ret == 0)
-> +                                       break;
-> +
-> +                               if (ret != 0 && errno != EINVAL && errno != EBUSY)
-> +                                       data->unexpected_errno = errno;
-> +
-> +                               i = (i + 1) % 4;
-> +
-> +                               if (!__atomic_load_n(&data->running, __ATOMIC_ACQUIRE))
-> +                                       return NULL;
-> +                       }
-> +               }
-> +
-> +               sched_yield();
-> +       }
-> +
-> +       return NULL;
-> +}
-> +
-> +static void test_race_change_change(amdgpu_device_handle device, int fd, int ip_type)
-> +{
-> +       pthread_t thread_change_1, thread_change_2;
-> +       struct change_id_thread_data data = {0};
-> +       int num_ids, ret;
-> +
-> +       set_up_context(&data, device, fd, ip_type);
-> +
-> +       /* Start both threads simultaneously */
-> +       igt_assert_eq(pthread_create(&thread_change_1, NULL, change_id_thread, &data), 0);
-> +       igt_assert_eq(pthread_create(&thread_change_2, NULL, change_id_thread, &data), 0);
-> +
-> +       /* Let them race */
-> +       sleep(RACE_DURATION_SEC);
-> +
-> +       __atomic_store_n(&data.running, false, __ATOMIC_RELEASE);
-> +       pthread_join(thread_change_1, NULL);
-> +       pthread_join(thread_change_2, NULL);
-> +
-> +       pthread_barrier_destroy(&data.barrier);
-> +
-> +       igt_assert_eq(data.unexpected_errno, 0);
-> +
-> +       /* Exactly two queues should still exist */
-> +       num_ids = 0;
-> +       for (int i = 0; i < 4; i++) {
-> +               ret = amd_userq_free(fd, data.ids[i]);
-> +
-> +               if (ret == 0) {
-> +                       num_ids += 1;
-> +               } else {
-> +                       igt_assert_eq(errno, ENOENT);
-> +               }
-> +       }
-> +       igt_assert_eq(num_ids, 2);
-> +}
-> +
-> +static void test_race_change_create_free(amdgpu_device_handle device, int fd, int ip_type)
-> +{
-> +       pthread_t thread_change, thread_close_create;
-> +       struct change_id_thread_data data = {0};
-> +       int num_ids, ret;
-> +
-> +       set_up_context(&data, device, fd, ip_type);
-> +
-> +       /* Start both threads simultaneously */
-> +       igt_assert_eq(pthread_create(&thread_change, NULL, change_id_thread, &data), 0);
-> +       igt_assert_eq(pthread_create(&thread_close_create, NULL, close_recreate_thread, &data), 0);
-> +
-> +       /* Let them race */
-> +       sleep(RACE_DURATION_SEC);
-> +
-> +       __atomic_store_n(&data.running, false, __ATOMIC_RELEASE);
-> +       pthread_join(thread_change, NULL);
-> +       pthread_join(thread_close_create, NULL);
-> +
-> +       pthread_barrier_destroy(&data.barrier);
-> +
-> +       igt_assert_eq(data.unexpected_errno, 0);
-> +
-> +       /* Depending on where the close - open thread was when it exited, one or two queues may exist */
-> +       num_ids = 0;
-> +       for (int i = 0; i < 4; i++) {
-> +               ret = amd_userq_free(fd, data.ids[i]);
-> +
-> +               if (ret == 0) {
-> +                       num_ids += 1;
-> +               } else {
-> +                       igt_assert_eq(errno, ENOENT);
-> +               }
-> +       }
-> +       igt_assert(num_ids >= 1 && num_ids <= 2);
-> +}
-> +
-> +int igt_main()
-> +{
-> +       const char *env = getenv("AMDGPU_ENABLE_USERQTEST");
-> +       struct amdgpu_gpu_info gpu_info = {0};
-> +       bool userq_arr_cap[AMD_IP_MAX] = {0};
-> +       amdgpu_device_handle device;
-> +       int fd, r;
-> +
-> +       igt_fixture() {
-> +               uint32_t major, minor;
-> +               int err;
-> +
-> +               fd = drm_open_driver(DRIVER_AMDGPU);
-> +               err = amdgpu_device_initialize(fd, &major, &minor, &device);
-> +               igt_require(err == 0);
-> +
-> +               r = amdgpu_query_gpu_info(device, &gpu_info);
-> +               igt_assert_eq(r, 0);
-> +
-> +               r = setup_amdgpu_ip_blocks(major, minor, &gpu_info, device);
-> +               igt_assert_eq(r, 0);
-> +
-> +               asic_userq_readiness(device, userq_arr_cap);
-> +
-> +               igt_require(env && atoi(env));
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for a single compute queue");
-> +       igt_subtest("userq-list-compute") {
-> +               int ip_types[] = {AMD_IP_COMPUTE};
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 1);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for a single dma queue");
-> +       igt_subtest("userq-list-dma") {
-> +               int ip_types[] = {AMD_IP_DMA};
-> +               igt_require(userq_arr_cap[AMD_IP_DMA]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 1);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for a single gfx queue");
-> +       igt_subtest("userq-list-gfx") {
-> +               int ip_types[] = {AMD_IP_GFX};
-> +               igt_require(userq_arr_cap[AMD_IP_GFX]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 1);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for four compute queues");
-> +       igt_subtest("userq-list-compute-multiple") {
-> +               int ip_types[] = {AMD_IP_COMPUTE, AMD_IP_COMPUTE, AMD_IP_COMPUTE, AMD_IP_COMPUTE};
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 4);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for four dma queues");
-> +       igt_subtest("userq-list-dma-multiple") {
-> +               int ip_types[] = {AMD_IP_DMA, AMD_IP_DMA, AMD_IP_DMA, AMD_IP_DMA};
-> +               igt_require(userq_arr_cap[AMD_IP_DMA]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 4);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for four gfx queues");
-> +       igt_subtest("userq-list-gfx-multiple") {
-> +               int ip_types[] = {AMD_IP_GFX, AMD_IP_GFX, AMD_IP_GFX, AMD_IP_GFX};
-> +               igt_require(userq_arr_cap[AMD_IP_GFX]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 4);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for three queues of different types");
-> +       igt_subtest("userq-list-mixed-multiple") {
-> +               int ip_types[] = {AMD_IP_GFX, AMD_IP_DMA, AMD_IP_COMPUTE};
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               igt_require(userq_arr_cap[AMD_IP_DMA]);
-> +               igt_require(userq_arr_cap[AMD_IP_GFX]);
-> +               test_list_handles(device, fd, &gpu_info, ip_types, 3);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST success case for no queues at all");
-> +       igt_subtest("userq-list-zero")
-> +               test_list_zero(device, fd, &gpu_info);
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST fail case where user entries allocation is invalid");
-> +       igt_subtest("userq-list-bad-entries") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_list_bad_entries(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_LIST fail case where user mqd allocation is invalid");
-> +       igt_subtest("userq-list-bad-mqd") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_list_bad_mqd(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_CHANGE_ID for a single compute queue");
-> +       igt_subtest("userq-change-compute") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_change_handle(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_CHANGE_ID fail case for changing a nonexistent queue");
-> +       igt_subtest("userq-change-invalid-old")
-> +               test_change_invalid_old(device, fd, &gpu_info);
-> +
-> +       igt_describe("Test AMDGPU_USERQ_CHANGE_ID failure changing to a new handle in use");
-> +       igt_subtest("userq-change-new-handle-occupied") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_change_new_handle_occupied(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_CHANGE_ID changing a handle to zero");
-> +       igt_subtest("userq-change-new-handle-zero") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_change_new_handle_zero(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Test AMDGPU_USERQ_CHANGE_ID changing a handle to a value greater than the maximum queue id");
-> +       igt_subtest("userq-change-new-handle-too-big") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_change_new_handle_too_big(device, fd, &gpu_info, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Race condition test: AMDGPU_USERQ_CHANGE_ID vs itself");
-> +       igt_subtest("userq-race-change-change") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_race_change_change(device, fd, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_describe("Race condition test: AMDGPU_USERQ_CHANGE_ID vs create / free queues");
-> +       igt_subtest("userq-race-change-create-free") {
-> +               igt_require(userq_arr_cap[AMD_IP_COMPUTE]);
-> +               test_race_change_create_free(device, fd, AMD_IP_COMPUTE);
-> +       }
-> +
-> +       igt_fixture() {
-> +               amdgpu_device_deinitialize(device);
-> +               drm_close_driver(fd);
-> +       }
-> +}
-> \ No newline at end of file
-> diff --git a/tests/amdgpu/meson.build b/tests/amdgpu/meson.build
-> index 08206f8c8..24f7a3ba0 100644
-> --- a/tests/amdgpu/meson.build
-> +++ b/tests/amdgpu/meson.build
-> @@ -41,6 +41,7 @@ if libdrm_amdgpu.found()
->                            'amd_ras',
->                            'amd_replay',
->                            'amd_security',
-> +                         'amd_userq',
->                            'amd_uvd_dec',
->                            'amd_uvd_enc',
->                            'amd_vce_enc',
+>
+>   int igt_main()
+>   {
+> @@ -284,6 +337,10 @@ int igt_main()
+>          igt_subtest("context-rename")
+>                  context_rename(dev);
+>
+> +       igt_describe("Busy client test");
+> +       igt_subtest("busy-client")
+> +               busy_client(dev);
+> +
+>          igt_fixture() {
+>                  amdgpu_device_deinitialize(dev);
+>                  drm_close_driver(fd);
 > --
-> 2.34.1
-> 
+> 2.56.0
+>
 
