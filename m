@@ -2,56 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0EF606A680
-	for <igt-dev@archiver.kernel.org>; Mon,  7 Dec 2026 19:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1327F606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 02:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a0vqyYSh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L+xkNF9g
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A38BC10EADA;
-	Mon,  7 Dec 2026 19:50:49 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5FEC410EADA
- for <igt-dev@lists.freedesktop.org>; Mon,  7 Dec 2026 19:49:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D8C7710E3BD;
+	Tue,  8 Dec 2026 02:51:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F62310E3BD
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 02:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796672986; x=1828208986;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=3A5FE2IH2AMbAoq1RIuRVOYFTJHgEEpM8ap36pCe6Ww=;
- b=a0vqyYSh97LUS/LplVGVukSbthiLkxPuTbil/1FtUQnTVRPsW+9OSGfy
- mczRcyglHga3oyjpiROQEqd174cFU90KL1G38+TTfrG+jm0VC3DoobTbA
- BkvNJEQx7JUjHvzzMpKRXMSWWlPhc14/RqFLtIDaKkYC0a7+U6uxaulol
- qkxabNFTt0HHHp1WLv2tnBKz3erCDYvdYa5X7KgmrigyJ8n6uKyiyhbbl
- Cy7COcq+XbsZMGUktbKJeXbX+Rnrm33xc5Uqx/+DuzcRJHjy7/mpW+AOL
- n9g+dr6wweya4f+T+WuFsies3g39wGkSm22vj4ZtVOxSDjy6LBZZVfkMH Q==;
-X-CSE-ConnectionGUID: g7QaXejbRFidhI4lpqwmMA==
-X-CSE-MsgGUID: Y2iFFxd8QB+QErGFiXVmxw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605412"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5605412"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:49:46 -0800
-X-CSE-ConnectionGUID: PxdN6cSLR1ap55IzTLsCQg==
-X-CSE-MsgGUID: J8tFCivBQMGz5iepLG9Gkg==
+ t=1796698235; x=1828234235;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=grjoTI7QCIOm+jCw6/aD0PpYd4Iwr6aucb0C000pQgA=;
+ b=L+xkNF9gQhoe8wKvEhlPNmc/yrF9K7zvW3WEMa/GGUst4CSevT9eLRxr
+ IVo3xXSMWNb06EIa/Qe4n7pZ4fKet8e8Q790/FDDQF2rU2/FlFgYMfFMR
+ gp1wYgFazjpG8mkT4v8zHCsUzdwK3JhpOlkkUBw0dsjpb9bVY0+9zGver
+ M/HAHuBDQbrkDjzrMSXNR3qnVYxV9CEuTVw4/l39F4WyG0cW87JRhCw9S
+ ri9to3J9kfvojuL6ENb+MjtAA+NEldakn/0rD+me88/K6nyNDmXJQP8Ub
+ OHuROCpvgltId7j1jg9C+Zfd5+DYzDZuD2VVGRzUhtNMaAhKq5dqehyRA g==;
+X-CSE-ConnectionGUID: iGCQm5P8Qumt81PIDtSprg==
+X-CSE-MsgGUID: /WC3QtusRvaMecbVtVHhuA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5490063"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5490063"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 18:49:16 -0800
+X-CSE-ConnectionGUID: gH5IlP8yQOWc3ukizk2TAg==
+X-CSE-MsgGUID: /FGcLqrNSw++9wVWR1MD2Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6240039"
-Received: from hrotuna-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.37])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:49:31 -0800
-From: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15073749"
+Received: from shawnle1-z890-eagle-wifi7.itwn.intel.com ([10.225.64.208])
+ by orviesa001.jf.intel.com with ESMTP; 07 Dec 2026 18:49:15 -0800
+From: Lee Shawn C <shawn.c.lee@intel.com>
 To: igt-dev@lists.freedesktop.org
-Cc: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
- Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Subject: [PATCH i-g-t] lib/igt_core: Reinit mutexes in igt_fork
-Date: Mon,  7 Dec 2026 20:49:25 +0100
-Message-ID: <20261207194924.3230955-2-zbigniew.kempczynski@intel.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Naladala Ramanaidu <ramanaidu.naladala@intel.com>,
+ Lee Shawn C <shawn.c.lee@intel.com>
+Subject: [PATCH v12 1/2] Revert "tests/kms_vrr: Start virtual RR test above
+ midpoint to avoid mode fallback"
+Date: Tue,  8 Dec 2026 02:47:22 +0000
+Message-ID: <20261208024723.1497959-2-shawn.c.lee@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208024723.1497959-1-shawn.c.lee@intel.com>
+References: <20261208024723.1497959-1-shawn.c.lee@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -64,152 +64,46 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Library mutexes are prone to be passed in locked state during fork.
-IGT uses igt_fork helper so there'a good place to reinit them and
-avoid hitting deadlock.
+This reverts commit 862eb176244feac8ee711f381fe1be1fdc6a7ede.
 
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Signed-off-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+The following patch will do full range testing. So no need to start at midpoint.
+
+Cc: Naladala Ramanaidu <ramanaidu.naladala@intel.com>
+Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
+Reviewed-by: Naladala Ramanaidu <ramanaidu.naladala@intel.com>
 ---
- lib/igt_core.c          | 19 ++++++++++++++-----
- lib/igt_dummyload.c     |  3 +++
- lib/intel_allocator.c   |  6 ++++++
- lib/intel_allocator.h   |  1 +
- lib/intel_batchbuffer.c |  6 ++++++
- lib/intel_batchbuffer.h |  2 ++
- 6 files changed, 32 insertions(+), 5 deletions(-)
+ tests/kms_vrr.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/lib/igt_core.c b/lib/igt_core.c
-index c02fc5f96b8..733138f5be2 100644
---- a/lib/igt_core.c
-+++ b/lib/igt_core.c
-@@ -2690,6 +2690,18 @@ static void children_exit_handler(int sig)
- }
+diff --git a/tests/kms_vrr.c b/tests/kms_vrr.c
+index a02106fa7599..0102afe203dc 100644
+--- a/tests/kms_vrr.c
++++ b/tests/kms_vrr.c
+@@ -1023,16 +1023,7 @@ test_seamless_virtual_rr_basic(data_t *data, igt_crtc_t *crtc,
+ 	/* Switch to Virtual RR */
+ 	virtual_mode = *igt_output_get_mode(output);
  
- static pthread_mutex_t print_mutex = PTHREAD_MUTEX_INITIALIZER;
-+static pthread_mutex_t pci_system_mutex = PTHREAD_MUTEX_INITIALIZER;
-+
-+/* Group shared mutexes to be reinitialized after fork */
-+static void reinit_fork_mutexes(void)
-+{
-+	pthread_mutex_init(&print_mutex, NULL);
-+	pthread_mutex_init(&pci_system_mutex, NULL);
-+	pthread_mutex_init(&ahnd_map_mutex, NULL);
-+	pthread_mutex_init(&log_buffer_mutex, NULL);
-+	intel_allocator_reinit_mutex();
-+	intel_bb_reinit_mutex();
-+}
+-	/*
+-	 * Start virtual RR testing from above the midpoint of the VRR range when multiple
+-	 * modes are available. This avoids the driver mode adjustment. which can cause an
+-	 * unintended clock change.
+-	 */
+-	vrefresh = (output->config.connector->count_modes > 1) ?
+-		   (((data->range.max + data->range.min) / 2) + step_size) :
+-		   data->range.min + step_size;
+-
+-	for ( ; vrefresh < data->range.max; vrefresh += step_size) {
++	for (vrefresh = data->range.min + step_size; vrefresh < data->range.max; vrefresh += step_size) {
+ 		virtual_rr_vrr_range_mode(&virtual_mode, vrefresh);
  
- bool __igt_fork(void)
- {
-@@ -2720,9 +2732,7 @@ bool __igt_fork(void)
- 		igt_assert(0);
- 	case 0:
- 		test_child = true;
--		pthread_mutex_init(&print_mutex, NULL);
--		pthread_mutex_init(&ahnd_map_mutex, NULL);
--		pthread_mutex_init(&log_buffer_mutex, NULL);
-+		reinit_fork_mutexes();
- 		ahnd_map = igt_map_create(igt_map_hash_64, igt_map_equal_64);
- 		child_pid = getpid();
- 		child_tid = -1;
-@@ -2781,7 +2791,7 @@ bool __igt_multi_fork(void)
- 		test_multi_fork_child = true;
- 		snprintf(log_prefix, LOG_PREFIX_SIZE, "<g:%d> ", num_test_multi_fork_children - 1);
- 		num_test_multi_fork_children = 0; /* only parent should care */
--		pthread_mutex_init(&print_mutex, NULL);
-+		reinit_fork_mutexes();
- 		child_pid = getpid(); /* for allocator */
- 		child_tid = -1; /* for allocator */
- 		exit_handler_count = 0;
-@@ -3647,7 +3657,6 @@ void igt_srandom(void)
- 
- /* IGT wrappers around libpciaccess init/cleanup functions */
- static bool pci_system_initialized;
--static pthread_mutex_t pci_system_mutex = PTHREAD_MUTEX_INITIALIZER;
- 
- void igt_pci_system_cleanup(void)
- {
-diff --git a/lib/igt_dummyload.c b/lib/igt_dummyload.c
-index cc0b4ac3bb7..500a7a3fa51 100644
---- a/lib/igt_dummyload.c
-+++ b/lib/igt_dummyload.c
-@@ -717,6 +717,9 @@ void igt_unshare_spins(void)
- {
- 	struct igt_spin *it, *n;
- 
-+	/* Reinit mutex as its state might be locked during fork */
-+	pthread_mutex_init(&list_lock, NULL);
-+
- 	/* Disable the automatic termination on inherited spinners */
- 	igt_list_for_each_entry_safe(it, n, &spin_list, link)
- 		IGT_INIT_LIST_HEAD(&it->link);
-diff --git a/lib/intel_allocator.c b/lib/intel_allocator.c
-index 55728057a0b..859b5308808 100644
---- a/lib/intel_allocator.c
-+++ b/lib/intel_allocator.c
-@@ -143,6 +143,12 @@ static struct igt_map *handles;
- static struct igt_map *ctx_map;
- static struct igt_map *vm_map;
- static pthread_mutex_t map_mutex = PTHREAD_MUTEX_INITIALIZER;
-+
-+/* Reinit mutex as its state might be locked during fork */
-+void intel_allocator_reinit_mutex(void)
-+{
-+	pthread_mutex_init(&map_mutex, NULL);
-+}
- #define GET_MAP(vm) ((vm) ? vm_map : ctx_map)
- 
- static bool multiprocess;
-diff --git a/lib/intel_allocator.h b/lib/intel_allocator.h
-index 9cd83ea2700..d13bca52c5f 100644
---- a/lib/intel_allocator.h
-+++ b/lib/intel_allocator.h
-@@ -164,6 +164,7 @@ struct intel_allocator {
- };
- 
- void intel_allocator_init(void);
-+void intel_allocator_reinit_mutex(void);
- bool __intel_allocator_multiprocess_prepare(void);
- void __intel_allocator_multiprocess_start(void);
- bool intel_allocator_multiprocess_start(void);
-diff --git a/lib/intel_batchbuffer.c b/lib/intel_batchbuffer.c
-index 05e6eaf350d..3be3d7f7472 100644
---- a/lib/intel_batchbuffer.c
-+++ b/lib/intel_batchbuffer.c
-@@ -69,6 +69,12 @@ static bool intel_bb_do_tracking;
- static IGT_LIST_HEAD(intel_bb_list);
- static pthread_mutex_t intel_bb_list_lock = PTHREAD_MUTEX_INITIALIZER;
- 
-+/* Reinit mutex as its state might be locked during fork */
-+void intel_bb_reinit_mutex(void)
-+{
-+	pthread_mutex_init(&intel_bb_list_lock, NULL);
-+}
-+
- #define CMD_POLY_STIPPLE_OFFSET       0x7906
- 
- #define CHECK_RANGE(x) do { \
-diff --git a/lib/intel_batchbuffer.h b/lib/intel_batchbuffer.h
-index 0993d33b7d3..fc7c5b1d7d4 100644
---- a/lib/intel_batchbuffer.h
-+++ b/lib/intel_batchbuffer.h
-@@ -312,6 +312,8 @@ struct intel_bb {
- 	uint64_t user_fence_value;
- };
- 
-+void intel_bb_reinit_mutex(void);
-+
- struct intel_bb *
- intel_bb_create_full(int fd, uint32_t ctx, uint32_t vm,
- 		     const intel_ctx_cfg_t *cfg, uint32_t size, uint64_t start,
+ 		igt_info("Requesting Virtual Mode with Refresh Rate (%u Hz): \n", vrefresh);
 -- 
-2.43.0
+2.53.0
 
