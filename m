@@ -2,69 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3D0606A31D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 22:36:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jLIBVK45
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935F6606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 23:41:07 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C321110FB77;
-	Tue,  8 Dec 2026 22:36:07 +0000 (UTC)
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 94D4510FB77
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 22:35:02 +0000 (UTC)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-536778a8137so1803851cf.2
- for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 14:35:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796769301; x=1797374101;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=P69BLrFpUM5pnYHzBAfYWUTTzFFJNruIavAFtBbbiYs=;
- b=jLIBVK451I9c4c+0OMgJUYzkd7PXC5ymCC/woayo3R1X3jst0VSIPkmsiujHbsmbNX
- wjPRpyx+eR30Y8RnklJjXql/39l6jJDKx9eOXo+4LGOGWCuHBSfo8fj95DRzbdQCzUIV
- 6mCjWgw1ogwEyhlzh//Xyy4lRf0jU1xG95JR9jNgp86MrO0QWpZC2nTfPZWKWNP3k0bv
- B1ql8vxJEIxU06Q9KAR3Oqp5w+xNIZrOAB0Yne/46W4I7QqzxUG2sQLiKpQkPCvMaAvC
- dOImmGMxuY+Ytc0hBYxzcvy9vmBjZQzi5YnTlJeZwZtBkR/5Tez8vHl0PI1mec+zO9mw
- T8Hw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796769301; x=1797374101;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=P69BLrFpUM5pnYHzBAfYWUTTzFFJNruIavAFtBbbiYs=;
- b=YnCO6AYtvzItpPh74iYe0QKg0NQJpGRcduzsfcp8VIbemsYoJ1MPppsU/wsQnr30zE
- Uu3sFyU1ovA6U7rLMnvd9h4SrYVTRJzYRYOrtBIth3BFlttPPqwYIY4JV6oKZO5br6WZ
- A9eVEFxwyfKKe7VcyYwPlhwWmqOUqc+bX53vWijoJ1w4jmC6NdXWZW6UINOpYEW/E7cH
- WJ2k6XzAWrSXwdemcTk6m1ylQiVTdhY+zTb2VPwF96vQF7Cxzz3xmBpEZOafCZVCz20I
- xfzKB7X8Xvr85b1DiZrica9uXgSRG8EOYKyhx0JSotzu9gOZ/mVkgGo2JbGj82TlU6AO
- VWzA==
-X-Gm-Message-State: APuU4Z+K8EfpI9Il+PEsu6WX6N+VEKy1Bb+YCYrGg8mvRsqlSQGYBtBC
- 6n3b/+uhhD3rES0jXzu9d+2WrS1nqbTQ4dr6dfKd564xmIqIFRLb678d6/O5hsQ+7b3y4jedeHI
- VyQHOdoR0BkTbeA==
-X-Received: from qtcpf18-n2.prod.google.com
- ([2002:a05:622a:e092:20b0:536:6a6b:927c])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:1f1a:b0:55d:3201:308f with SMTP id
- d75a77b69052e-55e7d8cb409mr8326371cf.9.1796769300985; 
- Tue, 08 Dec 2026 14:35:00 -0800 (PST)
-Date: Tue,  8 Dec 2026 17:34:59 -0500
-In-Reply-To: <20261208214736.2122879-3-markyacoub@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 47A0910E551;
+	Tue,  8 Dec 2026 23:41:07 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 072DF10E551;
+ Tue,  8 Dec 2026 23:40:04 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6392250715949218066=="
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261208214736.2122879-1-markyacoub@google.com>
- <20261208214736.2122879-3-markyacoub@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208223459.618751-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t v4 2/3] tests/kms_plane_multiple: Fix FB leaks,
- seed, and latent 2-display bugs
-From: Gil Dekel <gildekel@google.com>
-To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org, ville.syrjala@linux.intel.com, 
- jani.nikula@intel.com, swati2.sharma@intel.com, karthik.b.s@intel.com, 
- kamil.konieczny@linux.intel.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=97_Xe=2ECI=2EFULL=3A_failure_for_tests/intel/xe=5Fexec=5Fth?=
+ =?utf-8?q?reads=3A_Extend_fence_timeout_on_VF?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Adam Miszczak" <adam.miszczak@linux.intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Tue, 08 Dec 2026 23:40:04 -0000
+Message-ID: <179677320401.7666.14937873626777261827@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <20261208091914.1805526-1-adam.miszczak@linux.intel.com>
+In-Reply-To: <20261208091914.1805526-1-adam.miszczak@linux.intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -75,33 +34,126 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+--===============6392250715949218066==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 4:47 PM Mark Yacoub <markyacoub@google.com> wrote:
->
-> v4:
-> - Drop redundant igt_pipe_crc_stop() calls before igt_pipe_crc_free()
->   (Gil Dekel).
-> - Use igt_display_try_commit2() + igt_warn_on_f() in test_fini() so a
->   cleanup commit failure does not assert outside igt_dynamic_f()
->   (Gil Dekel).
-> - Paint background from rect_x[primary->index], rect_y[primary->index]
->   in create_fb_for_mode_position() (Gil Dekel).
+== Series Details ==
 
-LGTM. Re-tested v4 (tiling-none, tiling-4, and 2x-tiling-none with
---seed 1) on a 3-display xe laptop (eDP + 2 DP); all passed.
+Series: tests/intel/xe_exec_threads: Extend fence timeout on VF
+URL   : https://patchwork.freedesktop.org/series/180783/
+State : failure
 
-Reviewed-by: Gil Dekel <gildekel@google.com>
-Tested-by: Gil Dekel <gildekel@google.com>
+== Summary ==
 
-Thanks,
-Gil
+CI Bug Log - changes from XEIGT_9230_FULL -> XEIGTPW_16281_FULL
+====================================================
+
+Summary
+-------
+
+  **FAILURE**
+
+  Serious unknown changes coming with XEIGTPW_16281_FULL absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in XEIGTPW_16281_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
+
+  
+
+Participating hosts (3 -> 0)
+------------------------------
+
+  ERROR: It appears as if the changes made in XEIGTPW_16281_FULL prevented too many machines from booting.
+
+  Missing    (3): shard-bmg shard-ptl shard-lnl 
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9230 -> IGTPW_16281
+  * Linux: xe-6315-4facfa2aafd88f63ccce935155178fe247d44e18 -> xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2
+
+  IGTPW_16281: a8b2824c53af4b2f3e495f761f9a39fc8c1698a9 @ https://gitlab.freedesktop.org/drm/igt-gpu-tools.git
+  IGT_9230: 9230
+  xe-6315-4facfa2aafd88f63ccce935155178fe247d44e18: 4facfa2aafd88f63ccce935155178fe247d44e18
+  xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2: 8619e57e096e7b8a811045e25d7c244d49dfc8a2
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16281/index.html
+
+--===============6392250715949218066==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/xe_exec_threads: Extend fence timeout on VF</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180783/">https://patchwork.freedesktop.org/series/180783/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16281/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16281/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9230_FULL -&gt; XEIGTPW_16281_FULL</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with XEIGTPW_16281_FULL absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in XEIGTPW_16281_FULL, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<h2>Participating hosts (3 -&gt; 0)</h2>
+<p>ERROR: It appears as if the changes made in XEIGTPW_16281_FULL prevented too many machines from booting.</p>
+<p>Missing    (3): shard-bmg shard-ptl shard-lnl </p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9230 -&gt; IGTPW_16281</li>
+<li>Linux: xe-6315-4facfa2aafd88f63ccce935155178fe247d44e18 -&gt; xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2</li>
+</ul>
+<p>IGTPW_16281: a8b2824c53af4b2f3e495f761f9a39fc8c1698a9 @ https://gitlab.freedesktop.org/drm/igt-gpu-tools.git<br />
+  IGT_9230: 9230<br />
+  xe-6315-4facfa2aafd88f63ccce935155178fe247d44e18: 4facfa2aafd88f63ccce935155178fe247d44e18<br />
+  xe-6322-8619e57e096e7b8a811045e25d7c244d49dfc8a2: 8619e57e096e7b8a811045e25d7c244d49dfc8a2</p>
+
+</body>
+</html>
+
+--===============6392250715949218066==--
