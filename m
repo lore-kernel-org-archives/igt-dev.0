@@ -2,70 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A211C606A31D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 19:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5119C606A32D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 19:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TbNPQk7V
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC3Un+03
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 583E510E80F;
-	Tue,  8 Dec 2026 19:18:03 +0000 (UTC)
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5118910EA67
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 19:16:49 +0000 (UTC)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55d3e7ba879so2217751cf.2
- for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 11:16:49 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F3FAD10EB4B;
+	Tue,  8 Dec 2026 19:41:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DA9810EB38
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 19:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796757408; x=1797362208;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=VnzOc6iIQL+9MM4HmryEefuyb9uG4FzfGWEoAnwB970=;
- b=TbNPQk7VtPwxJlSi6NLP39DrHpu0SoqQeQPfrQt/5kClsov/JoZb5xF0UdZ4sb0S7L
- DATql2dDFDXwn6T5rfUr1bgvdi2vLNKhTc68RLJZywrJ2+85SVBMpPNae/2GKyF/SbL/
- tvcuE/nI39n77RSv70jWdAeYN5zA3qTXjlNSoDTPzyb6sWF5Oe3SHT+Uoc4Zk3TfC5FV
- IFY6VHatPMPGSdztWkLPQGP3U+qmTOKsO2tr95fCHtswwNdLBIAxfiLy4AmSrl+P7aAe
- aSiAT8KdBLeZGm+icCj6ZYdse5Yopp/KCpqO2w7TcxVtrJ82kqyiv+aLFhjJJYESzc88
- 3A3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796757408; x=1797362208;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=VnzOc6iIQL+9MM4HmryEefuyb9uG4FzfGWEoAnwB970=;
- b=C9VLvB60+4e14dtux0ahC9ytWIt+mkOrS3s3A/knuRWueUKGtRwghFAggJ4EDiqTMZ
- sLA6GT39HGz7Kd10wbk9TJtJ/QzmX4oPI5bb0m7wVp2VCcb5Zgyh5P4SEn5cX9DHpLNE
- xVFXK0hUIFLHKTx7jR03f/QtxHWpyqvciO8IZCBB0a7VxglwAqck8RehsyxYY+9fJcJs
- uXKK9t0hdWTh9hwQ+elfQFIUzsfnqMTsNkI4IbPOKRCtBg+sylBzSLS9+HKRLdhcNA0q
- FGpcqiBlgAgUnZNc8MN6LEavsrDlYGhhtHr4mMZscGFb+13tSKDSCtoFyqfnWcR5XF6L
- SsnA==
-X-Forwarded-Encrypted: i=1;
- AL+hErH/1dfHqkLZxjhG+JRS+II4zeVhUMd6A/if/4KHi0OMAnONaWTHMSLMT8/RYROL85L60jbzD9Ab@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/V44SEWTkg8alWHp94ow3IynFk3U5wSyPFa+5jLrmA3Qv1ioha
- /wKthD6PdY8W6mlLc+ILbmAojuogGPKyLYjdXtgVmX9J2Vgmn0tdKFXGmbOXPi/VNJI6DdphQTF
- t3/rTp+K1ZtDgMw==
-X-Received: from qtxl20.prod.google.com ([2002:a05:622a:514:b0:536:29e6:695a])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:2609:b0:536:9743:791d with SMTP id
- d75a77b69052e-55e7da7728amr476641cf.44.1796757407674; 
- Tue, 08 Dec 2026 11:16:47 -0800 (PST)
-Date: Tue,  8 Dec 2026 14:16:45 -0500
-In-Reply-To: <20261203232516.819283-1-contact@emersion.fr>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796758822; x=1828294822;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=62Y/osGp5IBWcNVbgpmZlPwUtGLNuP5dQWXW1pRFaTU=;
+ b=GC3Un+03MirSpY/Tq9kNETEnlN61951S7x5jGmh6miv6GDj61NsTVQUR
+ 8l7VAwZT+BQ72DicNa0F6IHtCi9m8S9YF2EdCXi/PuJn457KM1abuIS7S
+ ocYxjIorXQfvjHoYbS6X8yCmC1quW17JtOB4Bb5edixHkUAFoD+AI2/Ha
+ EO7W34nNBeQwBK0JcE/Ub/thLbr19ZjRpoDzOICz4sQ+14L7gJXFKOEbI
+ w1tl5Jp218HbdK6wkbWjuAVhhbJgPA7lI5gXH5JyIZBKcdRTuMHsNAtly
+ FZCMO/L2NAcMf1Q2JbA5/THMOktCY9VtDaCQ27KYCCmfq0Gt0trRXDY+l g==;
+X-CSE-ConnectionGUID: WDQ6j+pmRZGTUlPMMGwpsQ==
+X-CSE-MsgGUID: Vkuv1juYSaqfU0aj0u+6hg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5795271"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5795271"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 11:40:16 -0800
+X-CSE-ConnectionGUID: 1xMoETX/TOm1CToHJA40WA==
+X-CSE-MsgGUID: wHfIIAaBQL63qQ3CHUd8Lg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15667283"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.1])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 11:40:14 -0800
+From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+To: igt-dev@lists.freedesktop.org
+Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
+ =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>,
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Subject: [PATCH i-g-t v4] tools/intel_gpu_top: Create fall through for VMs
+ with passthrough
+Date: Tue,  8 Dec 2026 20:40:03 +0100
+Message-ID: <20261208194003.182695-1-kamil.konieczny@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261203232516.819283-1-contact@emersion.fr>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208191645.3907612-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t v4 1/2] lib/igt_hdr: switch to libdisplay-info for
- EDID parsing
-From: Gil Dekel <gildekel@google.com>
-To: Simon Ser <contact@emersion.fr>, igt-dev@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@intel.com>, Swati Sharma <swati2.sharma@intel.com>,
- Karthik B S <karthik.b.s@intel.com>, Mark Yacoub <markyacoub@google.com>, 
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Ryszard Knop <ryszard.knop@intel.com>, I915-ci-infra@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,36 +66,77 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kamil, Ryszard, all,
+When using Virtual Machine/QEMU with vfio and iGPU passthrough
+in new kernels, when only one GPU is present, the iGPU could be
+undetected as new kernel could remap it in VM into BDF different
+from expected 0000:00:02.0. That results with a wrong sysfs path
+and prevents intel_gpu_top from running.  Create a fall through
+for such cases.
 
-Friendly ping on v4, which still LGTM. I also tested 1/2 against
-libdisplay-info v0.4.0 with kms_hdr on a DisplayID 2.0 nested-CTA HDR
-eDP panel alongside CTA-861 external displays (invalid-metadata-sizes
-flipped from SKIP to PASS on eDP-1, and invalid-hdr now properly skips
-it as HDR).
+v2: add missing free, change description and subject (Kamil)
+v3: fix typo and use /sys/devices/ (Sebastian)
+  improve description (Zbigniew)
 
-Tested-by: Gil Dekel <gildekel@google.com>
+Cc: "Zbigniew Kempczyński" <zbigniew.kempczynski@intel.com>
+Cc: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Closes: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/work_items/191
+Signed-off-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Tested-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+---
+ tools/intel_gpu_top.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Patchwork still shows no CI checks for this series:
-https://patchwork.freedesktop.org/series/180480/
+diff --git a/tools/intel_gpu_top.c b/tools/intel_gpu_top.c
+index 027041684..6155272eb 100644
+--- a/tools/intel_gpu_top.c
++++ b/tools/intel_gpu_top.c
+@@ -2331,6 +2331,25 @@ static char *tr_pmu_name(struct igt_device_card *card)
+ 	return device;
+ }
+ 
++static char *get_pmu_device(struct igt_device_card *card)
++{
++	char *pci_slot_name = card->pci_slot_name;
++
++	if (pci_slot_name[0] && !is_igpu_pci(pci_slot_name)) {
++		char buf[128], *pmu_device;
++		int ret;
++
++		pmu_device = tr_pmu_name(card);
++		ret = snprintf(buf, sizeof(buf), "/sys/devices/%s/events", pmu_device);
++		if (ret > 0 && ret < sizeof(buf) && !access(buf, F_OK))
++			return pmu_device;
++
++		free(pmu_device);
++	}
++
++	return strdup("i915");
++}
++
+ static void interactive_stdin(void)
+ {
+ 	struct termios termios = { };
+@@ -2757,10 +2776,7 @@ int main(int argc, char **argv)
+ 		goto exit;
+ 	}
+ 
+-	if (card.pci_slot_name[0] && !is_igpu_pci(card.pci_slot_name))
+-		pmu_device = tr_pmu_name(&card);
+-	else
+-		pmu_device = strdup("i915");
++	pmu_device = get_pmu_device(&card);
+ 
+ 	codename = igt_device_get_pretty_name(&card, false);
+ 
+-- 
+2.55.0
 
-One build note from local Fedora container testing: neither
-Dockerfile.build-fedora (Fedora 44 ships 0.3.0 < 0.4.0) nor
-Dockerfile.build-debian-* (bookworm lacks libdisplay-info-dev in default
-repos) installs git, so meson's [wrap-git] fallback fails with:
-"Git program not found, cannot download libdisplay-info.wrap via git."
-Switching to [wrap-file] or adding git to the containers should avoid
-that.
-
-Could someone review 2/2 and check why CI has not triggered?
-
-Thanks,
-Gil
