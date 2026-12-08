@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5119C606A32D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 19:41:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GC3Un+03
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F338606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 19:48:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F3FAD10EB4B;
-	Tue,  8 Dec 2026 19:41:28 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DA9810EB38
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 19:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796758822; x=1828294822;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=62Y/osGp5IBWcNVbgpmZlPwUtGLNuP5dQWXW1pRFaTU=;
- b=GC3Un+03MirSpY/Tq9kNETEnlN61951S7x5jGmh6miv6GDj61NsTVQUR
- 8l7VAwZT+BQ72DicNa0F6IHtCi9m8S9YF2EdCXi/PuJn457KM1abuIS7S
- ocYxjIorXQfvjHoYbS6X8yCmC1quW17JtOB4Bb5edixHkUAFoD+AI2/Ha
- EO7W34nNBeQwBK0JcE/Ub/thLbr19ZjRpoDzOICz4sQ+14L7gJXFKOEbI
- w1tl5Jp218HbdK6wkbWjuAVhhbJgPA7lI5gXH5JyIZBKcdRTuMHsNAtly
- FZCMO/L2NAcMf1Q2JbA5/THMOktCY9VtDaCQ27KYCCmfq0Gt0trRXDY+l g==;
-X-CSE-ConnectionGUID: WDQ6j+pmRZGTUlPMMGwpsQ==
-X-CSE-MsgGUID: Vkuv1juYSaqfU0aj0u+6hg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5795271"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5795271"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 11:40:16 -0800
-X-CSE-ConnectionGUID: 1xMoETX/TOm1CToHJA40WA==
-X-CSE-MsgGUID: wHfIIAaBQL63qQ3CHUd8Lg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15667283"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost)
- ([10.245.245.1])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 11:40:14 -0800
-From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>,
- Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Subject: [PATCH i-g-t v4] tools/intel_gpu_top: Create fall through for VMs
- with passthrough
-Date: Tue,  8 Dec 2026 20:40:03 +0100
-Message-ID: <20261208194003.182695-1-kamil.konieczny@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5119A10EAD4;
+	Tue,  8 Dec 2026 19:48:35 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 019ED10FDB2;
+ Tue,  8 Dec 2026 19:47:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7569847527535055141=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tools/gputop=3A_add_i915_?=
+ =?utf-8?q?PMU_engine_monitoring_=28rev4=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Sebastian Brzezinka" <sebastian.brzezinka@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Tue, 08 Dec 2026 19:47:33 -0000
+Message-ID: <179675925398.6932.12884065990753717755@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <cover.1796734916.git.sebastian.brzezinka@intel.com>
+In-Reply-To: <cover.1796734916.git.sebastian.brzezinka@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,78 +34,137 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When using Virtual Machine/QEMU with vfio and iGPU passthrough
-in new kernels, when only one GPU is present, the iGPU could be
-undetected as new kernel could remap it in VM into BDF different
-from expected 0000:00:02.0. That results with a wrong sysfs path
-and prevents intel_gpu_top from running.  Create a fall through
-for such cases.
+--===============7569847527535055141==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-v2: add missing free, change description and subject (Kamil)
-v3: fix typo and use /sys/devices/ (Sebastian)
-  improve description (Zbigniew)
+== Series Details ==
 
-Cc: "Zbigniew Kempczyński" <zbigniew.kempczynski@intel.com>
-Cc: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Closes: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/work_items/191
-Signed-off-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Tested-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
-Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
----
- tools/intel_gpu_top.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+Series: tools/gputop: add i915 PMU engine monitoring (rev4)
+URL   : https://patchwork.freedesktop.org/series/174991/
+State : success
 
-diff --git a/tools/intel_gpu_top.c b/tools/intel_gpu_top.c
-index 027041684..6155272eb 100644
---- a/tools/intel_gpu_top.c
-+++ b/tools/intel_gpu_top.c
-@@ -2331,6 +2331,25 @@ static char *tr_pmu_name(struct igt_device_card *card)
- 	return device;
- }
- 
-+static char *get_pmu_device(struct igt_device_card *card)
-+{
-+	char *pci_slot_name = card->pci_slot_name;
-+
-+	if (pci_slot_name[0] && !is_igpu_pci(pci_slot_name)) {
-+		char buf[128], *pmu_device;
-+		int ret;
-+
-+		pmu_device = tr_pmu_name(card);
-+		ret = snprintf(buf, sizeof(buf), "/sys/devices/%s/events", pmu_device);
-+		if (ret > 0 && ret < sizeof(buf) && !access(buf, F_OK))
-+			return pmu_device;
-+
-+		free(pmu_device);
-+	}
-+
-+	return strdup("i915");
-+}
-+
- static void interactive_stdin(void)
- {
- 	struct termios termios = { };
-@@ -2757,10 +2776,7 @@ int main(int argc, char **argv)
- 		goto exit;
- 	}
- 
--	if (card.pci_slot_name[0] && !is_igpu_pci(card.pci_slot_name))
--		pmu_device = tr_pmu_name(&card);
--	else
--		pmu_device = strdup("i915");
-+	pmu_device = get_pmu_device(&card);
- 
- 	codename = igt_device_get_pretty_name(&card, false);
- 
--- 
-2.55.0
+== Summary ==
 
+CI Bug Log - changes from IGT_9230 -> IGTPW_16282
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in IGTPW_16282 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@i915_selftest@live:
+    - bat-adlp-9:         [INCOMPLETE][1] -> [PASS][2] +1 other test pass
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9230/bat-adlp-9/igt@i915_selftest@live.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/bat-adlp-9/igt@i915_selftest@live.html
+
+  
+
+
+Build changes
+-------------
+
+  * CI: CI-20190529 -> None
+  * IGT: IGT_9230 -> IGTPW_16282
+  * Linux: CI_DRM_19688 -> CI_DRM_19694
+
+  CI-20190529: 20190529
+  CI_DRM_19688: 4facfa2aafd88f63ccce935155178fe247d44e18 @ git://anongit.freedesktop.org/gfx-ci/linux
+  CI_DRM_19694: d52bbaad80e189ccef72ab1af00dd7187078d48b @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGTPW_16282: 116b57f5b23d0f1c19245d9ee6223b2002c25fd4 @ https://gitlab.freedesktop.org/drm/igt-gpu-tools.git
+  IGT_9230: 9230
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/index.html
+
+--===============7569847527535055141==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tools/gputop: add i915 PMU engine monitoring (rev4)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/174991/">https://patchwork.freedesktop.org/series/174991/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from IGT_9230 -&gt; IGTPW_16282</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in IGTPW_16282 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@i915_selftest@live:<ul>
+<li>bat-adlp-9:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9230/bat-adlp-9/igt@i915_selftest@live.html">INCOMPLETE</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16282/bat-adlp-9/igt@i915_selftest@live.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>CI: CI-20190529 -&gt; None</li>
+<li>IGT: IGT_9230 -&gt; IGTPW_16282</li>
+<li>Linux: CI_DRM_19688 -&gt; CI_DRM_19694</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19688: 4facfa2aafd88f63ccce935155178fe247d44e18 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  CI_DRM_19694: d52bbaad80e189ccef72ab1af00dd7187078d48b @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGTPW_16282: 116b57f5b23d0f1c19245d9ee6223b2002c25fd4 @ https://gitlab.freedesktop.org/drm/igt-gpu-tools.git<br />
+  IGT_9230: 9230</p>
+
+</body>
+</html>
+
+--===============7569847527535055141==--
