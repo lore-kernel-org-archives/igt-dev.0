@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B96606A31D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA5E606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 09:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EDmDjG/h
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QRrKhezM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD04710F8B9;
-	Tue,  8 Dec 2026 09:50:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6947D10F860;
+	Tue,  8 Dec 2026 09:51:52 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61FB310F860
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 09:49:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B69410F8C1
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 09:49:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796723387; x=1828259387;
+ t=1796723398; x=1828259398;
  h=from:to:cc:subject:date:message-id:mime-version:
  content-transfer-encoding;
- bh=h44nLxaNHAJM9A6RtD5qAJ9zpXl9B8NhitMLt55EQUg=;
- b=EDmDjG/hWExJYoVsVKzjdvnz3mTsLAPH3IIuYntzeNirknoDYB9McZ3H
- V+VTvFKxzSO1Kaf3lmrmR/dgiopo2kYQ9TK0ZMywpz/pIXzBEHbm6G8kb
- F/wV1Q/U0U++VjNXg6s5W7eJOoyo5HA/hzZmRFh9KuXyQnlG/Z/3+y0Xt
- bS0CqzJWALW0Iw2m451NYmwMIpO05u0t05uQa7gmJr4n//fTtaJ8ObjDo
- duAJx7hQt/mrnkTHaWHg0rS6ZqGHsrEvgV2QEpbPeRqRFqUMT1c1BqVDc
- bqQQd/EYszDv83Li5Kp5c7Ekq+2BOgeeXoI26y9SwIfH509mDuVTbQiN+ A==;
-X-CSE-ConnectionGUID: zTFAFzwPSvWS3AEQ5+KqbA==
-X-CSE-MsgGUID: fSSfAuoHTSamKz5Pd5z1pg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5737056"
+ bh=nX54wk9TwIeH3T65EC54VvbLvjtkpEjlEh22z9aHlMs=;
+ b=QRrKhezMhxoj2Z9Q+sfzrA+r2AAN6iC8nHpjU1MjzSVQ9IKog2uEQz2D
+ /vBwUUJ5O9H5Ez4agwCIjMvFkhK1Dln/V+/VFoc0V/K4CsuGpUv5QT+Tr
+ 9trCsOd95PY1n5DJ8zuGEvb5j1VSNESV6PhgkQ95ycyZwaQbUYhTza3uq
+ m8enDHIzZKNNzABwO0/6LqnWl4radthCinYdwQQMGgKLuSLOgxwouOIcy
+ v1i7gvNv96BoKNryUVA13sY5cAm90EZR2Btb1D+G7Ifft9uHR7G8oCDc7
+ G5FlgxvMI/fogq+2ZmU9+8xlA5IOyHNbEclCS/A8/XnF6nXwqTp0KCQoW g==;
+X-CSE-ConnectionGUID: NNIw9UuqR3SMgAuYMKspSw==
+X-CSE-MsgGUID: k5UJS6hHTPiarmwBuvmi7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5737062"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5737056"
+   d="scan'208";a="5737062"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 01:49:47 -0800
-X-CSE-ConnectionGUID: ULxtCIBbTsWG6HG6bw1N3g==
-X-CSE-MsgGUID: yJOgVhXwQV+ec9k/pP0Dww==
+ 08 Dec 2026 01:49:58 -0800
+X-CSE-ConnectionGUID: 4u7o6y8USu2m2wQpjzpEPQ==
+X-CSE-MsgGUID: rji8C+DLQu2hbmBMYvfs6Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14941223"
+   d="scan'208";a="14941241"
 Received: from dut2116bmgfrd.iind.intel.com ([10.223.34.13])
- by orviesa002.jf.intel.com with ESMTP; 08 Dec 2026 01:49:46 -0800
+ by orviesa002.jf.intel.com with ESMTP; 08 Dec 2026 01:49:57 -0800
 From: nishit.sharma@intel.com
 To: igt-dev@lists.freedesktop.org,
 	tejas.upadhyay@intel.com
 Cc: kamil.konieczny@linux.intel.com
-Subject: [PATCH 1/3] tests/intel/xe_err_injection: Add L2 correctable
- injection for VRAM
-Date: Tue,  8 Dec 2026 09:49:44 +0000
-Message-ID: <20261208094944.517788-1-nishit.sharma@intel.com>
+Subject: [PATCH 2/3] tests/intel/xe_err_injection: Add L2 correctable
+ injection coverage for SRAM
+Date: Tue,  8 Dec 2026 09:49:55 +0000
+Message-ID: <20261208094955.517803-1-nishit.sharma@intel.com>
 X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -72,375 +72,30 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Nishit Sharma <nishit.sharma@intel.com>
 
 Add targeted L2 bank single-bit ECC injection cases for compute workloads
-using VRAM-backed buffers. Verify that each correctable error is counted
+using SRAM-backed buffers. Verify that each correctable error is counted
 while the victim workload completes with intact data and its queue remains
-unbanned;
+unbanned.
 
 Signed-off-by: Nishit Sharma <nishit.sharma@intel.com>
 ---
- tests/intel/xe_err_injection.c | 335 +++++++++++++++++++++++++++++++++
- 1 file changed, 335 insertions(+)
+ tests/intel/xe_err_injection.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/tests/intel/xe_err_injection.c b/tests/intel/xe_err_injection.c
-index 74ae9b243..f4239a875 100644
+index f4239a875..ffdd60e58 100644
 --- a/tests/intel/xe_err_injection.c
 +++ b/tests/intel/xe_err_injection.c
-@@ -21,6 +21,7 @@
- 
- #include "igt.h"
- #include "lib/igt_drm_ras_nl.h"
-+#include "lib/igt_syncobj.h"
- #include "lib/intel_chipset.h"
- #include "lib/intel_reg.h"
- #include "lib/intel_compute.h"
-@@ -562,6 +563,332 @@ static void inject_error(enum xe_err_injection_type injection, struct xe_mmio *m
- 	}
- }
- 
-+#define DEV_ERR_STAT_FATAL		0x100174
-+#define DEV_ERR_STAT_NONFATAL		0x100178
-+#define DEV_ERR_STAT_CORRECTABLE	0x10017C
-+
-+#define RAS_BO_SIZE		SZ_16K
-+#define RAS_BO_ADDR		0x1a0000
-+#define RAS_DATA_OFFSET		0x2000
-+#define RAS_NUM_DWORDS		256
-+#define RAS_PATTERN		0xc0ffee00
-+#define RAS_QUIET_MS		(5 * 1000)
-+#define VRAM_BAD_PAGES		"vram_bad_pages"
-+
-+enum ras_sev {
-+	RAS_SEV_CE,	/* corrected and counted, no reset */
-+	RAS_SEV_LOCAL,	/* engine reset, only the submitting context fails */
-+	RAS_SEV_GLOBAL,	/* AER and SBR of the whole device */
-+};
-+
-+struct ras_inj {
-+	const char *name;
-+	uint32_t reg;
-+	uint32_t val;
-+	uint32_t sts;
-+	bool rmw;
-+	uint16_t fw_block;
-+	uint16_t fw_sub_block;
-+	uint16_t fw_type;
-+	enum ras_sev sev;
-+	uint32_t node_id;
-+	bool smem;
-+	uint16_t engine_class;
-+};
-+
-+static const struct ras_inj ras_injs[] = {
-+	{ .name = "l2_data_ce_vram", .reg = XE_L2_BANK_ERR_INJ,
+@@ -601,6 +601,10 @@ static const struct ras_inj ras_injs[] = {
+ 	  .val = XE_L2_BANK_DATA_1BIT_ERR_INJ_CONFIG, .sev = RAS_SEV_CE,
+ 	  .node_id = NODE_ID_CORRECTABLE_ERROR,
+ 	  .engine_class = DRM_XE_ENGINE_CLASS_COMPUTE },
++	{ .name = "l2_data_ce_sram", .reg = XE_L2_BANK_ERR_INJ,
 +	  .val = XE_L2_BANK_DATA_1BIT_ERR_INJ_CONFIG, .sev = RAS_SEV_CE,
-+	  .node_id = NODE_ID_CORRECTABLE_ERROR,
++	  .node_id = NODE_ID_CORRECTABLE_ERROR, .smem = true,
 +	  .engine_class = DRM_XE_ENGINE_CLASS_COMPUTE },
-+};
-+
-+struct ras_ctx {
-+	uint32_t vm;
-+	uint32_t bo;
-+	uint32_t q;
-+	uint32_t syncobj;
-+	uint32_t *map;
-+};
-+
-+static void ras_ctx_init(int fd, struct ras_ctx *c,
-+			 struct drm_xe_engine_class_instance *eci, bool smem)
-+{
-+	c->vm = xe_vm_create(fd, 0, 0);
-+	c->bo = xe_bo_create(fd, c->vm, RAS_BO_SIZE,
-+			     smem ? system_memory(fd) : vram_if_possible(fd, eci->gt_id),
-+			     smem ? 0 : DRM_XE_GEM_CREATE_FLAG_NEEDS_VISIBLE_VRAM);
-+	c->map = xe_bo_map(fd, c->bo, RAS_BO_SIZE);
-+	xe_vm_bind_sync(fd, c->vm, c->bo, 0, RAS_BO_ADDR, RAS_BO_SIZE);
-+	c->q = xe_exec_queue_create(fd, c->vm, eci, 0);
-+	c->syncobj = syncobj_create(fd, 0);
-+}
-+
-+static void ras_ctx_fini(int fd, struct ras_ctx *c)
-+{
-+	syncobj_destroy(fd, c->syncobj);
-+	xe_exec_queue_destroy(fd, c->q);
-+	munmap(c->map, RAS_BO_SIZE);
-+	gem_close(fd, c->bo);
-+	xe_vm_destroy(fd, c->vm);
-+}
-+
-+static uint32_t *ras_ctx_data(struct ras_ctx *c)
-+{
-+	return c->map + RAS_DATA_OFFSET / 4;
-+}
-+
-+static int ras_ctx_exec(int fd, struct ras_ctx *c)
-+{
-+	struct drm_xe_sync sync = {
-+		.type = DRM_XE_SYNC_TYPE_SYNCOBJ,
-+		.flags = DRM_XE_SYNC_FLAG_SIGNAL,
-+		.handle = c->syncobj,
-+	};
-+	struct drm_xe_exec exec = {
-+		.exec_queue_id = c->q,
-+		.num_syncs = 1,
-+		.syncs = to_user_pointer(&sync),
-+		.address = RAS_BO_ADDR,
-+		.num_batch_buffer = 1,
-+	};
-+	int ret;
-+
-+	syncobj_reset(fd, &c->syncobj, 1);
-+	ret = __xe_exec(fd, &exec);
-+	if (ret)
-+		return ret;
-+
-+	igt_assert(syncobj_wait(fd, &c->syncobj, 1, INT64_MAX, 0, NULL));
-+
-+	return 0;
-+}
-+
-+static int ras_ctx_store(int fd, struct ras_ctx *c, uint32_t pattern)
-+{
-+	int b = 0;
-+
-+	memset(ras_ctx_data(c), 0, RAS_NUM_DWORDS * 4);
-+	for (int i = 0; i < RAS_NUM_DWORDS; i++) {
-+		uint64_t addr = RAS_BO_ADDR + RAS_DATA_OFFSET + i * 4;
-+
-+		c->map[b++] = MI_STORE_DWORD_IMM_GEN4;
-+		c->map[b++] = addr;
-+		c->map[b++] = addr >> 32;
-+		c->map[b++] = pattern + i;
-+	}
-+	c->map[b++] = MI_BATCH_BUFFER_END;
-+
-+	return ras_ctx_exec(fd, c);
-+}
-+
-+static int ras_ctx_mismatches(struct ras_ctx *c, uint32_t pattern)
-+{
-+	uint32_t *data = ras_ctx_data(c);
-+	int bad = 0;
-+
-+	for (int i = 0; i < RAS_NUM_DWORDS; i++) {
-+		if (data[i] == pattern + i)
-+			continue;
-+		if (!bad)
-+			igt_debug("first mismatch at dword %d: 0x%08x != 0x%08x\n",
-+				  i, data[i], pattern + i);
-+		bad++;
-+	}
-+
-+	return bad;
-+}
-+
-+static bool ras_ctx_banned(int fd, struct ras_ctx *c)
-+{
-+	struct drm_xe_exec_queue_get_property args = {
-+		.exec_queue_id = c->q,
-+		.property = DRM_XE_EXEC_QUEUE_GET_PROPERTY_BAN,
-+	};
-+
-+	do_ioctl(fd, DRM_IOCTL_XE_EXEC_QUEUE_GET_PROPERTY, &args);
-+
-+	return args.value;
-+}
-+
-+static struct drm_xe_engine_class_instance *ras_engine(int fd, uint16_t class)
-+{
-+	struct drm_xe_engine_class_instance *hwe;
-+
-+	xe_for_each_engine(fd, hwe)
-+		if (hwe->engine_class == class)
-+			return hwe;
-+
-+	igt_skip("No %s engine\n", xe_engine_class_string(class));
-+	return NULL;
-+}
-+
-+static uint32_t ras_counter(uint32_t node_id)
-+{
-+	int value = get_counter(node_id, ERROR_ID_CORE_COMPUTE);
-+
-+	igt_assert_f(value >= 0, "Failed to read the counter of node %u\n", node_id);
-+
-+	return value;
-+}
-+
-+/* FW reports the error to the driver asynchronously, so poll until it lands */
-+static uint32_t ras_counter_wait(uint32_t node_id, uint32_t before, int timeout_ms)
-+{
-+	struct igt_drm_ras_nl_context ctx;
-+	struct timespec start = {};
-+	uint32_t value;
-+
-+	igt_assert_lte(0, igt_drm_ras_nl_init(&ctx));
-+	ctx.node_id = node_id;
-+	ctx.error_id = ERROR_ID_CORE_COMPUTE;
-+
-+	igt_nsec_elapsed(&start);
-+	do {
-+		igt_assert_lte(0, igt_drm_ras_nl_get_error_counter(&ctx));
-+		if (ctx.error_value != before)
-+			break;
-+		usleep(100 * 1000);
-+	} while (igt_nsec_elapsed(&start) < (uint64_t)timeout_ms * 1000000);
-+
-+	value = ctx.error_value;
-+	igt_debug("node %u counter %u after %.1f ms\n", node_id, value,
-+		  igt_nsec_elapsed(&start) / 1e6);
-+	igt_drm_ras_nl_cleanup(&ctx);
-+
-+	return value;
-+}
-+
-+static void ras_log_info(struct xe_mmio *mmio, const char *when)
-+{
-+	igt_debug("%s: DEV_ERR_STAT fatal=0x%08x nonfatal=0x%08x corr=0x%08x\n", when,
-+		  xe_mmio_read32(mmio, DEV_ERR_STAT_FATAL),
-+		  xe_mmio_read32(mmio, DEV_ERR_STAT_NONFATAL),
-+		  xe_mmio_read32(mmio, DEV_ERR_STAT_CORRECTABLE));
-+}
-+
-+static void ras_arm(struct xe_mmio *mmio, const struct ras_inj *inj)
-+{
-+	igt_assert_f(acquire_steering_semaphore(mmio),
-+		     "Timed out acquiring steering semaphore\n");
-+
-+	/* Unicast, so a single instance gets the error */
-+	xe_mmio_write32(mmio, XE_MC_PKT_CTRL_MGSR_3D_ADDRESS, 0x0);
-+	if (inj->rmw)
-+		modify_reg_bit(mmio, inj->reg, inj->val, true);
-+	else
-+		xe_mmio_write32(mmio, inj->reg, inj->val);
-+
-+	modify_reg_bit(mmio, XE_MC_PKT_CTRL_MGSR_3D_ADDRESS,
-+		       XE_MC_PKT_CTRL_MGSR_3D_VALUE, true);
-+
-+	release_steering_semaphore(mmio);
-+}
-+
-+static void ras_inject(int fd, struct xe_mmio *mmio, const struct ras_inj *inj)
-+{
-+	if (inj->reg) {
-+		ras_arm(mmio, inj);
-+		return;
-+	}
-+}
-+
-+static void ras_check_fresh_ctx(int fd, struct drm_xe_engine_class_instance *eci,
-+				bool smem)
-+{
-+	struct ras_ctx fresh;
-+
-+	ras_ctx_init(fd, &fresh, eci, smem);
-+	igt_assert_eq(ras_ctx_store(fd, &fresh, RAS_PATTERN + 2), 0);
-+	igt_assert_eq(ras_ctx_mismatches(&fresh, RAS_PATTERN + 2), 0);
-+	ras_ctx_fini(fd, &fresh);
-+}
-+
-+/**
-+ * SUBTEST: inject_targeted
-+ * Description:	Arm one error source of the RAS SAS GT error table, consume
-+ *		it with a single store batch from a victim VM, and check the
-+ *		containment of its severity:
-+ *		correctable	- victim data intact, queue not banned, counter +1
-+ *		local		- victim queue fails, a bystander VM on the same
-+ *				  engine class completes, counter +1, no SBR
-+ *		global		- AER recovery, counter +1, new queues work
-+ * Functionality: error injection
-+ */
-+static void test_inject_targeted(int fd, struct xe_mmio *mmio,
-+				 const struct ras_inj *inj)
-+{
-+	struct drm_xe_engine_class_instance *eci;
-+	struct ras_ctx victim, bystander;
-+	uint32_t before, after;
-+	int fw_handle, ret;
-+	bool wl = true;
-+
-+	igt_require_f(!inj->reg || inj->val,
-+		      "%s: injection value not known yet\n", inj->name);
-+
-+	eci = ras_engine(fd, inj->engine_class);
-+
-+	ras_ctx_init(fd, &victim, eci, inj->smem);
-+	ras_ctx_init(fd, &bystander, eci, inj->smem);
-+
-+	before = ras_counter(inj->node_id);
-+	ignore_aer_in_dmesg();
-+	fw_handle = acquire_forcewake(fd);
-+	ras_log_info(mmio, "before injection");
-+
-+	/* Arm injection seq */
-+	ras_inject(fd, mmio, inj);
-+
-+	/* EU traffic through LSC and L2 consumes the armed error, a CS store does not */
-+	if (inj->engine_class == DRM_XE_ENGINE_CLASS_COMPUTE) {
-+		wl = xe_run_intel_compute_kernel_on_engine(fd, eci, NULL,
-+							   inj->smem ? EXECENV_PREF_SYSTEM :
-+							   EXECENV_PREF_VRAM_IF_POSSIBLE);
-+		igt_debug("%s: compute workload %s\n", inj->name, wl ? "passed" : "failed");
-+	}
-+
-+	ret = ras_ctx_store(fd, &victim, RAS_PATTERN);
-+	ras_log_info(mmio, "after injection");
-+	/* Keep the GT awake until FW has collected the error */
-+	if (inj->sev != RAS_SEV_GLOBAL) {
-+		after = ras_counter_wait(inj->node_id, before, RAS_QUIET_MS);
-+		ras_log_info(mmio, "after counter wait");
-+	}
-+
-+	release_forcewake(fw_handle);
-+
-+	switch (inj->sev) {
-+	case RAS_SEV_CE:
-+		igt_assert_eq(ret, 0);
-+		igt_assert_eq(ras_ctx_mismatches(&victim, RAS_PATTERN), 0);
-+		igt_assert(!ras_ctx_banned(fd, &victim));
-+		break;
-+	case RAS_SEV_LOCAL:
-+		igt_assert_f(ret || ras_ctx_banned(fd, &victim) ||
-+			     ras_ctx_mismatches(&victim, RAS_PATTERN),
-+			     "%s did not reach the victim context\n", inj->name);
-+		igt_assert_eq(ras_ctx_store(fd, &bystander, RAS_PATTERN + 1), 0);
-+		igt_assert_eq(ras_ctx_mismatches(&bystander, RAS_PATTERN + 1), 0);
-+		igt_assert(!ras_ctx_banned(fd, &bystander));
-+		break;
-+	case RAS_SEV_GLOBAL:
-+		print_aer_recovery_status();
-+		break;
-+	}
-+
-+	after = ras_counter(inj->node_id);
-+	igt_info("%s: counter before=%u after=%u\n", inj->name, before, after);
-+	igt_assert_f(after == before + 1, "%s: expected exactly one error, got %u\n",
-+		     inj->name, after - before);
-+
-+	if (inj->sev == RAS_SEV_GLOBAL)
-+		ras_check_fresh_ctx(fd, eci, inj->smem);
-+
-+	ras_ctx_fini(fd, &bystander);
-+	ras_ctx_fini(fd, &victim);
-+}
-+
- int igt_main()
- {
- 	int fd;
-@@ -608,6 +935,14 @@ int igt_main()
- 	igt_subtest("inject_core_compute_corr_error_once")
- 		inject_error(XE_CORE_COMPUTE_CORR_ERR_INJ_ONCE, &mmio, fd);
+ };
  
-+	igt_describe("Arm one error source, consume it from a single victim VM and "
-+		     "check the containment the RAS SAS gives for its severity.");
-+		igt_subtest_with_dynamic("inject_targeted") {
-+			for (int i = 0; i < ARRAY_SIZE(ras_injs); i++)
-+				igt_dynamic(ras_injs[i].name)
-+					test_inject_targeted(fd, &mmio, &ras_injs[i]);
-+		}
-+
- 	igt_fixture() {
- 		xe_mmio_access_fini(&mmio);
- 		drm_close_driver(fd);
+ struct ras_ctx {
 -- 
 2.43.0
 
