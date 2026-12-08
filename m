@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8F0606A31D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 13:18:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76172606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 13:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LGurkYLK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jhYxEEPZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0289110FA15;
-	Tue,  8 Dec 2026 13:18:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2837510FAA6;
+	Tue,  8 Dec 2026 13:19:27 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD63710FA52
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 13:08:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65F0A10FA0F
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 13:08:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796735323; x=1828271323;
+ t=1796735339; x=1828271339;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=cBQqEUSvUmqdTjCoT9TgMYuOfimvEExK2LqbQFB5kdU=;
- b=LGurkYLK1bkZyhFFNLWe6MsHwweNjzSPq6LPPf0RAlLWLh2CWI4MP6H+
- BRpaThH+VhJTEE0QvjM/X28Nl5A2Biye6W5MSuzOMYEXE33Fw2LMpqIsH
- oez8iICISRZ8+E744yqjKHPv1pP6LMUxA2LJ0NZDbMSes3yyMOaXoqK9b
- i4lP4c2/CSUCFTKOgw/aIAM4/PZdxP1hFkZ3OiqTVcqdE6C+aNC3L6ttP
- 0GEd9PNfLR9FPmpTN5u65eQdrtJbW/cLhKNaTaCMJh1l1mUP+qWtoCq3b
- pqb5qCqMB61XUTBbUjResisSua8EpASGmJvSc3UNp+/2E26qh3O2mLg6z A==;
-X-CSE-ConnectionGUID: H9Q2P2KkRIOIT1rjXe2bmA==
-X-CSE-MsgGUID: v3ov4k67Tka+ZgxdT/Iepw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5679201"
+ bh=AQWV8vQ4XSvuJtXuE55bHQTeL8IsgfPKO0K9ZwglCb0=;
+ b=jhYxEEPZEdTLzY1CTijHesqckQCszZ1RUzHyvjK1a0RRf34YIUDeO/t6
+ tH/q3yLKCPxeYauGLrFg+yXir/hlKk5qGAhrS/3A0G5A5th7Qw+UU0sDT
+ 4T+FAqLjlVwL/L6alJMSKyvWwBbfnXqy6PB1W85WEmmVfYzC0qMC+Xhmm
+ LZKszDpVbQaXRmVTY0f5kjLDQK2IDgWBZ+CeSfEee7yq0/+h5/aVQpIUR
+ AI0xuO9Gm+OIWhQ/LJ5TUTnDWDmmgYWNdp96WU1PqA+050E+aqb4OGT51
+ XnKHZ6gas034witK2jsN+NB8cooL0cY8LDYYmW5UHBIu/GB3NO9gT5NKx w==;
+X-CSE-ConnectionGUID: JhZr6pYZTyqhioVEgg4fZw==
+X-CSE-MsgGUID: BTP1TOpFRQaHVj1zW0N16g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5679233"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5679201"
+   d="scan'208";a="5679233"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 05:08:41 -0800
-X-CSE-ConnectionGUID: Nm3vN0ZMRoqGhJWOd8Snng==
-X-CSE-MsgGUID: NH8Hxl8dSP2W28aota8fHA==
+ 08 Dec 2026 05:08:58 -0800
+X-CSE-ConnectionGUID: sTaizITbTNmVMxlO2P5XUw==
+X-CSE-MsgGUID: k+l/s4gcRuOZoPBWSdOFIA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15455032"
+   d="scan'208";a="15455078"
 Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 05:08:41 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ 08 Dec 2026 05:08:53 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
  fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 05:08:40 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 05:08:51 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 05:08:40 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.50)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 05:08:51 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.69) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 05:08:39 -0800
+ 15.2.2562.57; Tue, 8 Dec 2026 05:08:50 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kJG6S72sSaEitt6UAfxcVlBPm61N7Ck520G5i8m9kQxiARd1a2om2kVVMu2tdwLSqI48AAVgo+1mSCJMmQOvCjdmxeLD7WaDialNgCjTOcTHVEHxBjNh1JTpccmtHCJtr/Rnr4CbIygGbS9due6+anIW7d0VejAqC1JKV6nTqawaQf6ZuTOrP+n4hm+7tnDbOwyqEEerwwE8odrdbcmGWrG+tMKAR0otUiEINEQ/8zXUA86R428UOUFxtUqgJaSXapxm7xOK3qHsYpS1HRyd1kdIjPo1qT5eMEgErIVJtzMKckTGruRkHihMp4E7uim5r1SEwr059H7RaB920V4nOw==
+ b=iB5j4nvFL5RJqKEwKiW3ahpD4+iCypAkV/9ny/sCwvloJv+0Z+SnO1VbW2sdQ0tljLLsABgIx3cZQ20ic6xQHRO7GXC4mH6FEgNEEI++fcOqw9m4L41ua88KkkfxNLTt84W0MEL+slCHnruMqOW5oAuk/1GSWRfh45FKEY/yD09hBSgkPiGE8VTGth5PnoROOV4y7f4ZhnvM8tvcmCnzQy+8pBOi1QcZlZqIUVyd9ttelUFoPJnKLtQi27cSXTlfeQE0HoOR+Li9gVPtl9Cp1J6GbW7Q1L6Q9p8suKyYAQxTh2BVUewBFtaGP6sf8wYyRQAbwSe5luObUrHEuDzzTg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cBQqEUSvUmqdTjCoT9TgMYuOfimvEExK2LqbQFB5kdU=;
- b=DxpRV34OXmg+Obsm0WpMdi1MDsQdmwVjJQANScNABlegvil9ed7RVJc8zd81bMt2C0nfn250QdDGjLm8OIEwPK4YAXNVXvIMgiEkvPYzMD1rUswjBxW+z33tWjV3y53JwVVTlfIAmEPXUnt+F1IOgiUG/++iNN5VfHMUwyob7+VZDt3VvADnxWNqlTr4qbdw+BR9ceZGT4WobKFECbdMyvTbXVpByVYIFd6iv+BrUZvq8eopshJHYFqciZ+0lJ14K2s+308agnX2Pvc+IBEM5NytlGRmr+k5lrOwAEj8FK7BPj2SVbwOxmnAKaOMOU8IymiejOvFJeRg4h2H4NZmEg==
+ bh=AQWV8vQ4XSvuJtXuE55bHQTeL8IsgfPKO0K9ZwglCb0=;
+ b=cgytZehj1XYG1yrRW5NMM8IwkNty3axPcWEtokipx3tjJRQgHEl4Yp2iZS1kFMhXy6gBUBYt9g+0Ea+A72nLVnob7epzKBQ337xw+SvLabMRnBsRzPNJh+4gRpDrOkdFzb/1sA9BjXOUC2zE3tr9+zCpdVC+h2wfEOET7rDUO7mwDLN5OM9FwaBnH5gN8KJKa+sRNqHjZTknKr8jdOfqakmC0r3jgXrQ8tu4LLPMcjwTvStzH0a/mJL4/hDuZe1txYkEsZFsmxdH5tQXIdiVCq8wO0+drZATBusEyfLt1G4nNAsbE0wqymRRJ6oP7AScQnDjZL0DVtfJqOvXIfk7ng==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,19 +68,20 @@ Received: from DS4PR11MB134916.namprd11.prod.outlook.com (2603:10b6:8:4f0::21)
  by SA0PR11MB4688.namprd11.prod.outlook.com (2603:10b6:806:72::21)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 13:08:37 +0000
+ 2026 13:08:43 +0000
 Received: from DS4PR11MB134916.namprd11.prod.outlook.com
  ([fe80::87f6:b354:5770:3ad4]) by DS4PR11MB134916.namprd11.prod.outlook.com
  ([fe80::87f6:b354:5770:3ad4%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 13:08:37 +0000
+ 13:08:43 +0000
 From: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
  <kamil.konieczny@linux.intel.com>, <krzysztof.karas@intel.com>,
  <krzysztof.niemiec@intel.com>, <tursulin@ursulin.net>
-Subject: [PATCH i-g-t v3 04/12] lib: add igt_gputop helper library
-Date: Tue,  8 Dec 2026 14:08:28 +0100
-Message-ID: <82f7a386b84f82a574d84a1adb28363a2060dc85.1796734916.git.sebastian.brzezinka@intel.com>
+Subject: [PATCH i-g-t v3 07/12] tools/gputop/i915_gputop: add i915 PMU engine
+ monitoring
+Date: Tue,  8 Dec 2026 14:08:31 +0100
+Message-ID: <388f9a48a849d982e211355bad7d426534cc4d40.1796734916.git.sebastian.brzezinka@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796734916.git.sebastian.brzezinka@intel.com>
 References: <cover.1796734916.git.sebastian.brzezinka@intel.com>
@@ -93,66 +94,66 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS4PR11MB134916:EE_|SA0PR11MB4688:EE_
-X-MS-Office365-Filtering-Correlation-Id: f1d79ef6-45f4-4ff6-bb49-08df552c5f1e
+X-MS-Office365-Filtering-Correlation-Id: 808b9e5e-ffc3-48c2-aeae-08df552c62e3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|11063799006|5023799004|6133799003|261009223027099003|3023799007|22082099003|18002099003|261028144727099003|10067099003|56012099006|261026140227099003|261021121427099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: apySSyAKty8dBAgo8EI4j4y2zrmP2ANv1La4xxOZXNOb4m/BaxeG2paF4gx8XELcZz44x9yT9Wm+jMCJGLTBrk7Zv34CfSJh4RRMAJPAHSq2XO/d6yJph+YZvytnEEdN57Y5FTGR+FRP96YAZpjK9+J2q95x+N8r9u3zlpF1jAdt82+9uZEiKsX4lUG/z43JEO4hvkdOWGhaVjHoXpsU0rBN/f0piOJfnVrRryVpZQawPEVOqqFJmOYANv/pi8E7L2QoZj35oPceU3MP0/cTON6CrrCyXK8t8TR9sW8yDjWl0XqvwEiQ8p/yDZ3Qc1sleuLSVSBJDeTjwpsVxnbqZfcGS1Juzz5Ypidtvqf1m5SW32QFP4ZcWpnHmWwrhS+9/pEuBYkVQf2IoDoRkbtR4LUROLLK/K3a9aRny4etDwgjl1FK/aGHVhq/54ELxJgSHN2L1RsQYOKt/oUcJfSd/dlgylboY3t7b4fN5IGZCrCaV2cmGIJyWdxjlG/orlLDwIvhiI4A2ybFFAQfYLWx9k2rkvgTNvtFKRSYODehbL2y1SQNrqHbMk9a91X7fPHK8FUuWwgk7/pUOJVNhF4bONYg4ZXAG1r8yTJrOY9KbYPKqBs1xpd4FjoR0jEqFO3taaQf9V7DyPv6Z1OnFfyWsCFC+JTVD649Lm462D4L/90=
+ ARA:13230040|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|22082099003|18002099003|261028144727099003|10067099003|56012099006|261026140227099003|261021121427099003|261102123227099003|261026121527099003|261021123027099003|261022075727099003|261022105027099003|261022113327099003;
+X-Microsoft-Antispam-Message-Info: NqVxds3Bjs966jlQqw6mip4RpxtYTVKWoaRz4oz5HXobe+khARTObFELxGMlt5IGIckSL77Z+69iy+Xwav2b/hzV+CBuBuYYW6o5UUQm0mB+RP7urFmnJI0Qm6SNogFZHndG1LbaiPl2WWxywVvef7aEky8Osr00PVWEQ42xXzrBkHgIl3ZUsgaxo6L9jn563F8PItSg5hlDeNUPgRJzD4/gBJPflh5Yi1sdQhjYm4HO8/ET8bfULrJHZIq234ECiGMpNtXkpCK2EW2kfjmEH4CV8mIOyVQtSxUB8gSRC7grXxS4wr75jpWY3bG2ynZI/pH0ZYE+sof39jmency1XjQ3rCHdfOnAdh28IT34EHIu56e0kW/4/XMMCWAu793coQUZ9ectlpp2Uo1Wh4pfunR7ovyHT0He7FqoUiTVvNKssO6v/Yw9xyjlwPQew7tLVSdkyhawN5OPugm0QQtnu8H4h1kZZRufftIbuB+FDJQ2cMNGEBb/rq6GAuI1EQPQfLJ7/hSWdNbVhoMUqcGbfFSrfr00y/iJ0WSrCYFkWaOHFfK0BBZjzKUkqym6eFlsCmqDkb762q6suAzk37n06xR28ppUs4ePxAcIz30bk9RJNpP63N85wVdIDVD8Y9N1A59MGzC9AV7wm9oVHNAf2naQZWXoC3zSprrz3X1eOnw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS4PR11MB134916.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261021121427099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261022113327099003);
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261021121427099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022105027099003)(261022113327099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NDhScWxOdldDQTRhd0lIbGNGUHJuZE9SRE9CemNPTVVjL3FBNmFMbnJNbVdv?=
- =?utf-8?B?UnJqNGNsRHRSTWwxSGVrbTU1THFEN3NzMXQvcVJMOUk3U1lvRmZVK2JRaXFn?=
- =?utf-8?B?VHVsT0thZW5uSkc4VlFQRFNIYTJReDFKL2pPVGVEOUdLR0o4K2IrN1c4cWhy?=
- =?utf-8?B?ZUtRb1ZLblVkMlNaT29hSTR5VGxpNUNoaE1ZVkN2dVFDckt6dk1qWHJFQ0dR?=
- =?utf-8?B?dEErbEdrNFV3THM3Q05kL1lQUkhMbGVDcDgwa2p3OWlrRjQvMkZVMkQreVJw?=
- =?utf-8?B?OGRWbFBKcTl1T1VISjZ4akFtaXhKZnZ5bDZRT2JMd2c5UTFDSkhlVHd0VTNS?=
- =?utf-8?B?cTZzUUpLTDZNNHl0MHRyWFNNemdRMGIyMWJJRnBFeUVVMmwyOE44aHY1czk4?=
- =?utf-8?B?N1R3S1MvTXJEemROb2hiaGIzbGQ4MU9NS2QxSFM5TmZZS0JCUzc0KzVmUDdL?=
- =?utf-8?B?dmc4K2RTUi9SVDVSM01BK0dFbW9uNm9hczJ4N2JDT0g5YURnU2lqYUFrZnVP?=
- =?utf-8?B?YW5vWmw3aFp5WVFZL09MeW5CQi9BcFFZdWpORGFITlpTRzdqM1BuU1Bldmk3?=
- =?utf-8?B?MHE4SlJ5bWFDNHhiL2ZRL2d2NFpCcXBmbnJFTXRndHlwdktWRTlYWXVndW1j?=
- =?utf-8?B?QmVFVmVFUFlqNXgrcjFDazg3K1FQK3NOUGV5a1Z2UEplMmdwcUI1TUhPVEhC?=
- =?utf-8?B?V0ZNZ01aY0dCVW1ZZ2M4NkMyazNIUkpNeS9lLy83NnFybU53WEpDenB2UnJ6?=
- =?utf-8?B?NE1BUmJXelFmVThSM2hLNnIyYXY2Mk0zbDJPRnJlNVNEUXFia2oxK1hqOXhP?=
- =?utf-8?B?S2JhVHFsa1puOWNXTUlxU2kxN3RnV3FwZ2pPbGhMWWRDK3FJcURkQ2ZqNjI4?=
- =?utf-8?B?VUJMUmIwZWFya0I2YndjS3ZYcDcxa0lRc3FsV3I5eHhtMTNvWS9wVHJWaGFn?=
- =?utf-8?B?UFJpN2U2eXVFM0F3eTA3WkU2N281NEZYOVFYblRDcU4vNTJaQXB6Ym9McitM?=
- =?utf-8?B?UEpLZXZxV2FwRVBFc3VxQzF6bFB1V1RhVTZyZUYwbE9WdCtBSEZEem1iZFhV?=
- =?utf-8?B?WlFRYytZM01aWnd6UC91SDFXcUQvdnZmNGdSQVVnY1BMb1VPZHhCWWVLbXFL?=
- =?utf-8?B?QWpCdXkwclR2eGxySjAyRU0yYlE3azBNL0h2NVZCOU9Qb1NQejh5UDVuamlG?=
- =?utf-8?B?SkpyNGI1VUpCSjV2eGtLNmxkWkRzLzlqN3hHL0h4TVpxcU44c2Nib3k1QVdk?=
- =?utf-8?B?K2UrWEQzVzR4ajh0TGlXblNOZU0xQ1B4TzFGcVhxMmZPZWRGK2VZTzZaS2NS?=
- =?utf-8?B?eGdpem0xYzFLNC9td2Yzb0lwYUFXOExCdXRyQTFzZlBkVjZmYitDQm1iSUZw?=
- =?utf-8?B?MXNsUHFDQXJ1NGF6OEtmUTluQ1Z2VG1TQWdwZFJOcWd0WklxUCt4UURwK2lh?=
- =?utf-8?B?eE1CUC9mL1JVQ1kyaUlNM1JMZnExZVZucFhlUlVCOGJiZld4RDJSU1FvK3Z2?=
- =?utf-8?B?ZzYxempMZll0V0dxQ2dJUDlVRm9taktPb2c5cWRlanBPVWF4ZVpzOTdWL1ZW?=
- =?utf-8?B?eHJwUm0vNkJaRWRkVWJjdTBSOXJGS21jUEMySmVwWVoyeENiVWRkN09oNTF4?=
- =?utf-8?B?clF5S2ZOVjZ0MHNTbElVTWhsaXNwK3BtZTF6Zm9ocEdYQ05OUzN3UU5zYzEz?=
- =?utf-8?B?dVZjRXFpVTNRTEt6U3NPRVVGMCt3dE9hN0tXUmxnZjFtczRHdFEzZzBSZFVI?=
- =?utf-8?B?dU5FUnB6K1pzQzNKM21LeUdNN0hRWHQ1dVhGRk00dDl5cnNDUlpjamJyemly?=
- =?utf-8?B?bXBjT0Jzdmo1cTVXd0ZFVmtOT3IzU1AxQ3FScjVLSkJzOWMyOTRhU0FRbEVr?=
- =?utf-8?B?aHJtMmRDcVRDZTM2R3RvbkFReEtBdW82a1oxLzdIekcrSzlVWDVBdXczMVox?=
- =?utf-8?B?ckcxeVBTby9JditYVUgwRnF4MGFON2EzNENkd1dNdm93N0tXdThHa2Q5Y1Z6?=
- =?utf-8?B?clYyNEtEYUw0TXpNVTBCVERrSEZQTUJkbjdnOXUycVpoS3F1bkN2OFRyUjR1?=
- =?utf-8?B?UDVhRWZGaVFyK0pUODR2YkxHNDVSbGY4WGdKQ0R0NmtobnNVUnh4bUpMQTJY?=
- =?utf-8?B?Z09GVGdmMStHMTh1ald5QUM3Sm02V1hNc21GdjdtcDFQUlZONE4xUDhEY2x0?=
- =?utf-8?B?M1hKNWEvdVdHeW1qb2U1VWVHMU10QkV3ZzVxZVFrVmtBaFRBOFN4bjBqS1JM?=
- =?utf-8?B?WXpJZVM5cTlib0FyNFcxeEZwck9GeWxrcjBmWVZRaDFVdHZuRm0xZjVVWFRZ?=
- =?utf-8?B?dzJaM3pNa3dUY1ltQ3MzTCs4OUNDTktGQm1VSWpPckhXT3phWWJ2cjNYbjlz?=
- =?utf-8?Q?xoR79Xj2U95E5i48=3D?=
-X-Exchange-RoutingPolicyChecked: FpxRF7ZGfvy546hO7jZnm04oClLTmfBuIfYPStqO6C5YPbyZmcQWVXxdrVT4PcyIcn5gNfLRf9Z4zAU0c/rVPUFnXiPW2aJDZ+RfGVupC8T+IVaGPaPmaHG+ly2+cwjfre+8mpy8tcIyCKfBmAIKIn+k/yQ+4j5NNEnv0SoTdGLsWLBXZwpRzjoh0QLbjJLsGbceLO/3j57/B8tTk7rXTTU+lgobgpL3zpMzePje3SxHq2d1+Cs870Edpu50ouzypIwV9QChx0/wuU/nY75moIqegKdE0ZFJCsQEfZ8Om8sStm1agcEMpB+kZ/btx+0OBcLSpUUiDHg/GB0o+KH3Kg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f1d79ef6-45f4-4ff6-bb49-08df552c5f1e
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZERtR2ZYSERaTE5hYm50WUJxN0ZxOFRXdlBSMjZNaVpwcFlYKzJIMGRoSk1T?=
+ =?utf-8?B?cFBqL0I0a2toSG5ld0NjMHdYTWgwbW4vTGhzV1E0VWZ2QjEzb3F1S0ZnaEtj?=
+ =?utf-8?B?OStTVnlmOVFTVyt5a2tMVDBiZ2FRVXROcW9GeWVaeEhjNGFsMDNOZmdMOUlR?=
+ =?utf-8?B?alA5dDhUVWhjb1ZIeVFqdStTbWxOUGQyZlovWTNkN1RwcXVsQU1LTHo2Ulp1?=
+ =?utf-8?B?QWdJZWdkR3ZRNkVsMnRlRHdGZG9XVVVieXNVTTFhSS9PSzhUSW5jcExMV1J1?=
+ =?utf-8?B?MUttbW5ZRXZnNmwvZGN1L1ZnOU5jdmZHcTh6ejRYdkhpc3dYWGdqemo5QzlD?=
+ =?utf-8?B?aXBGQjFvS2ZsZWZpZkxIYnVGbCtva0dCSzk0NU92Zy8wK1FUZHNvMkxDZ0Q1?=
+ =?utf-8?B?b29UVGJrYUpQYlBIYjVUQTJCUmhrNGV0N3pyVkIrUXBURzBkdWVRcHFnc1RS?=
+ =?utf-8?B?UkxWRlB1WTBROElVcTRVdjVOWS85RUdmVWNJVms5U25pYUlYTDJZeW5OQnda?=
+ =?utf-8?B?L2FRT1VJY2kzdzhVc3ZwT3Z3OG1YMHVHOENibGMyVFNpb25KWHJWZVlqd29l?=
+ =?utf-8?B?QUptOHViNTFBb0xJLzhYTVhOWmU1bXBrQmZxRk92Q2lEc04zbzlkMkgzbnVN?=
+ =?utf-8?B?VEQxeXQxbXJzenVQV0ZvMUMxeWxYMVlWSjZQWVZkaHlRTHFiczFRSDRmajJ2?=
+ =?utf-8?B?a3hnUUJyYmNheDZkTWJ5dTlyZTNCTG9reEZiUEx5UWNmUGtDamlRNWxHamZT?=
+ =?utf-8?B?TW5TZTlvamxpT1A4azdOalkwY2QvTVQ3dk9OYllsVUhBS1VGcGZJU1c0SlJ5?=
+ =?utf-8?B?TzBTaDZ5WW9RZjhmSzdhTENSZm9qaUt5d001Smtwc3ZuVk56M2xza3I0b1A4?=
+ =?utf-8?B?cHZ2OS91YWpsS0pBRERkT0F3OGIrMjg0QVQvNlpmbVRnV04yZDdQWTk5T1A5?=
+ =?utf-8?B?T2FWU2tZdVJPZ1Bnbi9GRmhwaGRCT09PVjVBQTJpd3ZKV3ZaU3gxSG1KUkVF?=
+ =?utf-8?B?Szd4SmptWjZqZEFvaWdoWmhRVEVRRkxIZnl3NktDTWk3MUNLYWhDY0gzcXlZ?=
+ =?utf-8?B?T0JHNUFrSitQT2FRN0t4cGlsK1QxaHRDOUgrM2x4WjlISlFadmdvRlRXNStN?=
+ =?utf-8?B?aWh0cUx5R2ZhL0o2L2tZZGUxUEVnb3ZBeUJLMUswWkpBdEdmK0xFVlppajVS?=
+ =?utf-8?B?R0lIT1JQYzJTcmx0V2lYVXNyVy91N1g1am1wOE9yVUR0aVpVUzBpT1Znb25X?=
+ =?utf-8?B?ODhYS2xnL2IxMWxyOCswYnpJb3FiSTV3RjhmV0NZVmxScTNWazllOXJla3Bj?=
+ =?utf-8?B?TmwvbTYrZFpGWTBwRzhhZ0FSck56Vi9HbzdnL0Qxckg0WTBGUVJEQXF0UkRU?=
+ =?utf-8?B?akpqR0VjdDArNVVLc0dZalkwVnp5MFNudmFjQ2JTVnFKRkRVd215WWNMTnRs?=
+ =?utf-8?B?aThTUWI5S1pPUlRBN2IwRVU4YTNlQmIxS1pORExLbGt4VUNHYkswaVBVQjAr?=
+ =?utf-8?B?Mk15elpUbjJFaHRrY1VBNW5teDlIbERhOEhkazIreUY2OEl3QXpJMndCdHpP?=
+ =?utf-8?B?b1RjNG5rL1Jyc1A2RERXb3c5SlZ3ckdRRGVGR3pPSlBwbzFDR2ptU3FHTjFK?=
+ =?utf-8?B?QUt5R2p0N1NJTHVGRTIxbnVOaUp2VCtWaUp5MFlGUW0yTkZleVpkek5ycmkz?=
+ =?utf-8?B?VW8welhrSnlXeXRReTV0eFU4U1NDUXFRTFZLaEw0WXo4R2VaQ2c1Sk81RjdZ?=
+ =?utf-8?B?MEhBS1JzYW44bXgySUNoQjBSVmttckhNUk5vUG15UGI0RkhLaTZHQ2lKSEsv?=
+ =?utf-8?B?b01zVFFMM0pJcTAyTjYwTExqVU8wcFZKRlk5cHBCQ05uaTdSd3ZiS0E4RXp1?=
+ =?utf-8?B?N3FCQy9uSk9lQ3RrMTlrbC9aV1p2Znp1ZUx5NWdxcXNGc2RNUkIrWTFNNncw?=
+ =?utf-8?B?VjUySHFkTjgzYmRDdlhjcS9mWEJ1dTdaTGdLSmZwOEtFUnBqbkJUNUNDWlRB?=
+ =?utf-8?B?ek5XbHFZbFZ3T2Y2c1d1WnhEeDg0TWk0NUovQ2F4MGs4ZGxXdWlmSUxWSVJV?=
+ =?utf-8?B?VG1BVFJGSko5TytpdUFNRnlBLzFSK2dYS2xXeU4yaWRDZi9vd3ZMbkFhYTdj?=
+ =?utf-8?B?dEMwaytUalRrZGZZeFB0OERUNkE3cXYrOFRlYjh5NVNOa2p0bHY2L3o5ZVly?=
+ =?utf-8?B?UXF1QXI4b2txUFl4c2o3ZnFlczF2N1BnWlA0Qmt3U0RLQVl2ODdmRUdHNmtY?=
+ =?utf-8?B?ZVJlVTQ2TGk0eEFseGtmajcrQTR3OUxHb1VNYXI0VkxZU3FxVWhKZUFwcFF6?=
+ =?utf-8?B?Njh5bzRwaDZMTmZCUm0vU01TemZ1emp1RG9yUi9JWWg3RWQ2MklCL2ZWQ2NS?=
+ =?utf-8?Q?7zGvne4wxwdcEi3o=3D?=
+X-Exchange-RoutingPolicyChecked: ReOCQuM+Ozpa/fqrQsPiYH2cYhiZj7Y+YLjrIucGIGeAxN8WDGJ3OwkF0EDfTd5E025oIFx8FxthU7butpHq8Qe01gDJrjMIHXhgsWx/7G3HIDOc1Z5VshZic8URrPvO3y86Z2tiXAQ3bKdWN+Ja8PGTqZjzFSshfjcJKpS3VX+6204edvmfrnJNKJbT74yE17dMbpyXfWpiOjwQ5KNqJUeKTtNEcwm8qSRHVJZH2wTj59r2h2aFNi6KRg/bLn0MFLanOpdxXjiKEh3kHODN+Kv+eSKO8RXKy2Ca9L97Q88lXSlNmlfbTSN2mqVZuqe3mRps99BxBtVICUHYdiFq8Q==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 808b9e5e-ffc3-48c2-aeae-08df552c62e3
 X-MS-Exchange-CrossTenant-AuthSource: DS4PR11MB134916.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:08:37.5297 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:08:43.6856 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OsFnVFQMIX2T3vpiD/19jgPU1fgSdcKw7Un2qsHS89yw7zpLIVhzfA50C46srFBQMLep/XkZlvaZcLiHvt7BZWzbT8oa+9WFS/yNpg75zKI=
+X-MS-Exchange-CrossTenant-UserPrincipalName: xGDuKKnW2b/KXEQ7HG3pui9QQtJHicoySGFOvki/xXz+BJbbW9ha2ghnJeIyU2QNUVOLshbI3yzCEXGV2dnfUlV0ajht4KCik6D3UGnBErc=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR11MB4688
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -173,404 +174,484 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tools/gputop and tools/intel_gpu_top both open PMU counters as a perf
-group, read the group back, and print engine class names, and both order
-engines by (class, instance). Each tool carries its own copy of this.
+Add an i915 backend for gputop's PMU-based engine monitoring,
+implementing the device_operations interface from utils.h and built on
+lib/igt_gputop.
 
-Move these driver-agnostic pieces into a new static library so both tools
-can share one implementation: PMU group open/read/update helpers, engine
-class display names, and (class, instance) ordering. The percentage bar
-and footer helpers that gputop uses for rendering are included as well,
-so the xe and i915 gputop backends can share them.
+i915_populate_engines() opens the render node (no DRM master needed),
+scans /sys/bus/event_source/devices/<dev>/events/ for "*-busy" entries,
+and decodes engine class/instance from the PMU config value.
 
-The read helper reports failures through its return value and does not
-print anything, leaving error handling to the caller.
+i915_pmu_init() opens a perf event group (requires CAP_PERFMON or root)
+and closes the already opened FDs on partial failure.
+
+i915_pmu_sample() reads all counters atomically from the group leader
+fd; a failed or short read leaves counters and timestamps unchanged.
 
 Signed-off-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
 ---
- lib/igt_gputop.c | 265 +++++++++++++++++++++++++++++++++++++++++++++++
- lib/igt_gputop.h |  79 ++++++++++++++
- lib/meson.build  |   9 ++
- 3 files changed, 353 insertions(+)
- create mode 100644 lib/igt_gputop.c
- create mode 100644 lib/igt_gputop.h
+ tools/gputop/i915_gputop.c | 400 +++++++++++++++++++++++++++++++++++++
+ tools/gputop/i915_gputop.h |  44 ++++
+ 2 files changed, 444 insertions(+)
+ create mode 100644 tools/gputop/i915_gputop.c
+ create mode 100644 tools/gputop/i915_gputop.h
 
-diff --git a/lib/igt_gputop.c b/lib/igt_gputop.c
+diff --git a/tools/gputop/i915_gputop.c b/tools/gputop/i915_gputop.c
 new file mode 100644
-index 000000000..040138f90
+index 000000000..e44581294
 --- /dev/null
-+++ b/lib/igt_gputop.c
-@@ -0,0 +1,265 @@
++++ b/tools/gputop/i915_gputop.c
+@@ -0,0 +1,400 @@
 +// SPDX-License-Identifier: MIT
 +/*
 + * Copyright © 2026 Intel Corporation
 + */
 +
-+#include <assert.h>
++#include <dirent.h>
 +#include <errno.h>
-+#include <math.h>
++#include <fcntl.h>
++#include <inttypes.h>
++#include <stdbool.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
 +#include <unistd.h>
 +
 +#include "drm-uapi/i915_drm.h"
-+#include "drm-uapi/xe_drm.h"
++#include "i915_gputop.h"
 +
-+#include "igt_perf.h"
-+#include "igt_gputop.h"
++/* Minimum chars before the "-busy" suffix (e.g. "rcs0") */
++#define MIN_ENGINE_PREFIX_LEN 4
 +
-+static const char * const bars[] = {
-+	" ", "▏", "▎", "▍", "▌", "▋", "▊", "▉", "█"
-+};
++#define engine_ptr(pmu_device, n) (&(pmu_device)->engine[(n)])
 +
-+#define BAR_SEGMENT_WIDTH 8
-+
-+/**
-+ * igt_gputop_counter_open - open and register a single counter within a PMU
-+ * group.
-+ * @type: PMU type id, as returned by igt_perf_type_id().
-+ * @counter: counter to open, with ->config already filled in by the caller.
-+ * @num_counters: running count of counters successfully opened in the group
-+ * so far; incremented and used to assign ->idx on success.
-+ * @group_fd: group leader fd; set to the fd of the first counter opened
-+ * (caller must initialise it to -1 before opening the first counter of a
-+ * group).
-+ *
-+ * Return: the counter's perf fd on success, or a negative value on failure.
-+ */
-+int igt_gputop_counter_open(uint64_t type, struct igt_gputop_counter *counter,
-+			    unsigned int *num_counters, int *group_fd)
++static int engine_cmp(const void *__a, const void *__b)
 +{
-+	int fd = igt_perf_open_group(type, counter->config, *group_fd);
++	const struct i915_engine *a = (const struct i915_engine *)__a;
++	const struct i915_engine *b = (const struct i915_engine *)__b;
 +
-+	if (fd < 0)
-+		return fd;
-+
-+	if (*group_fd == -1)
-+		*group_fd = fd;
-+
-+	counter->present = true;
-+	counter->idx = (*num_counters)++;
-+	counter->fd = fd;
-+
-+	return fd;
++	return igt_gputop_engine_id_cmp(a->class, a->instance,
++					b->class, b->instance);
 +}
 +
-+/**
-+ * igt_gputop_read_multi - read a group of counters opened with
-+ * igt_gputop_counter_open(), in PERF_FORMAT_GROUP layout.
-+ * @fd: group leader fd.
-+ * @num: number of counters in the group.
-+ * @val: output array of at least @num elements. Left untouched on failure.
-+ * @ts: optional output for the group read timestamp (second uint64_t in the
-+ * perf read buffer); may be NULL. Left untouched on failure.
-+ *
-+ * Return: 0 on success, negative errno-style value on failure. Nothing is
-+ * printed on failure; reporting the error is up to the caller. Callers must
-+ * skip updating their samples on failure: feeding zeros into
-+ * igt_gputop_counter_update() makes (cur - prev) wrap and reads as 100% busy.
-+ */
-+int igt_gputop_read_multi(int fd, unsigned int num, uint64_t *val,
-+			  uint64_t *ts)
++void i915_gputop_init(void *ptr, int index, struct igt_device_card *card)
 +{
-+	const size_t buf_size = (2 + num) * sizeof(uint64_t);
-+	uint64_t *buf;
-+	ssize_t len;
++	struct i915_gputop *obj = ((struct i915_gputop *)ptr) + index;
 +
-+	buf = malloc(buf_size);
-+	if (!buf)
-+		return -ENOMEM;
++	obj->card = card;
++}
 +
-+	memset(buf, 0, buf_size);
-+	len = read(fd, buf, buf_size);
-+	if (len != (ssize_t)buf_size) {
-+		int err = len < 0 ? -errno : -EIO;
++/*
++ * Read a single uint64 value from a sysfs file relative to a directory fd.
++ * Returns the value on success, or (uint64_t)-1 on failure.
++ */
++static uint64_t read_sysfs_u64(int dirfd, const char *name)
++{
++	char buf[64];
++	uint64_t val;
++	ssize_t n;
++	int fd;
 +
-+		free(buf);
-+		return err;
++	fd = openat(dirfd, name, O_RDONLY);
++	if (fd < 0)
++		return (uint64_t)-1;
++
++	n = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n <= 0)
++		return (uint64_t)-1;
++
++	buf[n] = '\0';
++
++	/* i915 PMU event files contain e.g. "config=0x1000" */
++	if (sscanf(buf, "config=0x%" SCNx64, &val) != 1)
++		return (uint64_t)-1;
++
++	return val;
++}
++
++void *i915_populate_engines(const void *obj, int index)
++{
++	struct i915_gputop *ptr = ((struct i915_gputop *)obj) + index;
++	struct igt_device_card *card = ptr->card;
++	struct i915_pmu_device *engines = NULL;
++	char sysfs_path[PATH_MAX];
++	char device[80];
++	struct dirent *dent;
++	DIR *d;
++	int render_fd = -1;
++	int ret = 0;
++
++	if (!card || (!strlen(card->render) && !strlen(card->card))) {
++		errno = ENODEV;
++		return NULL;
 +	}
 +
-+	for (unsigned int i = 0; i < num; i++)
-+		val[i] = buf[2 + i];
++	/*
++	 * Open render node to determine i915 PMU device name.
++	 * Render nodes do not require DRM master privileges.
++	 */
++	if (strlen(card->render))
++		render_fd = igt_open_render(card);
++	else
++		render_fd = igt_open_card(card);
 +
-+	if (ts)
-+		*ts = buf[1];
-+	free(buf);
++	if (render_fd < 0) {
++		fprintf(stderr, "i915: Failed to open device: %s\n",
++			strerror(errno));
++		return NULL;
++	}
++
++	i915_perf_device(render_fd, device, sizeof(device));
++	close(render_fd);
++
++	snprintf(sysfs_path, sizeof(sysfs_path),
++		 "/sys/bus/event_source/devices/%s/events", device);
++
++	d = opendir(sysfs_path);
++	if (!d) {
++		fprintf(stderr, "i915: Cannot open %s: %s\n",
++			sysfs_path, strerror(errno));
++		return NULL;
++	}
++
++	engines = malloc(sizeof(struct i915_pmu_device));
++	if (!engines) {
++		closedir(d);
++		return NULL;
++	}
++	memset(engines, 0, sizeof(*engines));
++	engines->device = strdup(device);
++	if (!engines->device) {
++		free(engines);
++		closedir(d);
++		return NULL;
++	}
++	engines->fd = -1;
++
++	/* Scan for engine-busy events: entries named like "rcs0-busy" */
++	while ((dent = readdir(d)) != NULL) {
++		const char *endswith = "-busy";
++		const size_t endlen = strlen(endswith);
++		struct i915_pmu_device *engines_tmp;
++		struct i915_engine *engine;
++		uint64_t config;
++		size_t namelen;
++
++		if (dent->d_type != DT_REG && dent->d_type != DT_UNKNOWN)
++			continue;
++
++		namelen = strlen(dent->d_name);
++		if (namelen < endlen + MIN_ENGINE_PREFIX_LEN)
++			continue;
++		if (strcmp(&dent->d_name[namelen - endlen], endswith))
++			continue;
++
++		config = read_sysfs_u64(dirfd(d), dent->d_name);
++		if (config == (uint64_t)-1)
++			continue;
++
++		/* Only accept engine (non-other) configs */
++		if (config >= __I915_PMU_OTHER(0))
++			continue;
++
++		engines_tmp = realloc(engines,
++				      sizeof(struct i915_pmu_device) +
++				      (engines->num_engines + 1) *
++				      sizeof(struct i915_engine));
++		if (!engines_tmp) {
++			ret = errno;
++			break;
++		}
++		engines = engines_tmp;
++
++		engine = engine_ptr(engines, engines->num_engines);
++		memset(engine, 0, sizeof(*engine));
++
++		/* Strip "-busy" suffix to get engine name */
++		engine->name = strndup(dent->d_name, namelen - endlen);
++		if (!engine->name) {
++			ret = errno;
++			break;
++		}
++
++		engine->busy.config = config;
++		engine->class = (config & (__I915_PMU_OTHER(0) - 1)) >>
++				I915_PMU_CLASS_SHIFT;
++		engine->instance = (config >> I915_PMU_SAMPLE_BITS) &
++				   ((1 << I915_PMU_SAMPLE_INSTANCE_BITS) - 1);
++
++		ret = asprintf(&engine->display_name, "%s/%u",
++			       igt_gputop_class_display_name(engine->class),
++			       engine->instance);
++		if (ret <= 0) {
++			ret = errno;
++			free((void *)engine->name);
++			break;
++		}
++		ret = 0;
++
++		engines->num_engines++;
++	}
++
++	closedir(d);
++
++	if (ret) {
++		errno = ret;
++		goto err;
++	}
++
++	if (!engines->num_engines) {
++		fprintf(stderr, "i915: No engines found for device '%s'\n",
++			device);
++		errno = ENODEV;
++		goto err;
++	}
++
++	qsort(engine_ptr(engines, 0), engines->num_engines,
++	      sizeof(struct i915_engine), engine_cmp);
++
++	ptr->pmu_device_obj = engines;
++	return engines;
++
++err:
++	for (unsigned int i = 0; i < engines->num_engines; i++) {
++		struct i915_engine *engine = engine_ptr(engines, i);
++
++		free((void *)engine->name);
++		free(engine->display_name);
++	}
++	free(engines->device);
++	free(engines);
++	return NULL;
++}
++
++int i915_pmu_init(const void *obj, int index)
++{
++	struct i915_gputop *ptr = ((struct i915_gputop *)obj) + index;
++	struct i915_pmu_device *engines = ptr->pmu_device_obj;
++	uint64_t type;
++
++	type = igt_perf_type_id(engines->device);
++	if (!type)
++		return -1;
++
++	engines->fd = -1;
++	engines->num_counters = 0;
++
++	for (unsigned int i = 0; i < engines->num_engines; i++) {
++		struct i915_engine *engine = engine_ptr(engines, i);
++
++		if (igt_gputop_counter_open(type, &engine->busy,
++					    &engines->num_counters,
++					    &engines->fd) < 0) {
++			/* Close FDs opened in earlier iterations */
++			for (unsigned int j = 0; j < i; j++) {
++				struct i915_engine *prev = engine_ptr(engines, j);
++
++				if (prev->busy.present) {
++					close(prev->busy.fd);
++					prev->busy.present = false;
++				}
++			}
++			engines->fd = -1;
++			engines->num_counters = 0;
++			return -1;
++		}
++
++		engine->num_counters++;
++	}
 +
 +	return 0;
 +}
 +
-+/**
-+ * igt_gputop_counter_update - push a freshly read raw counter value into
-+ * @counter, shifting the previous "current" value into "previous".
-+ * @counter: counter to update; no-op if it was never successfully opened.
-+ * @val: counter value array as filled in by igt_gputop_read_multi(), indexed
-+ * by @counter->idx.
-+ */
-+void igt_gputop_counter_update(struct igt_gputop_counter *counter,
-+			       const uint64_t *val)
++void i915_pmu_sample(const void *obj, int index)
 +{
-+	if (!counter->present)
++	struct i915_gputop *ptr = ((struct i915_gputop *)obj) + index;
++	struct i915_pmu_device *engines = ptr->pmu_device_obj;
++	const unsigned int num_val = engines->num_counters;
++	uint64_t *val;
++	uint64_t ts;
++
++	val = calloc(num_val, sizeof(*val));
++	if (!val)
 +		return;
 +
-+	counter->val.prev = counter->val.cur;
-+	counter->val.cur = val[counter->idx];
++	if (igt_gputop_read_multi(engines->fd, num_val, val, &ts)) {
++		/* keep the previous sample rather than faking one */
++		free(val);
++		return;
++	}
++
++	engines->ts.prev = engines->ts.cur;
++	engines->ts.cur = ts;
++
++	for (unsigned int i = 0; i < engines->num_engines; i++) {
++		struct i915_engine *engine = engine_ptr(engines, i);
++
++		igt_gputop_counter_update(&engine->busy, val);
++	}
++
++	free(val);
 +}
 +
-+/**
-+ * igt_gputop_counter_delta_percent - percentage represented by the counter's
-+ * delta between the last two samples, i.e. (cur - prev) / divisor * 100,
-+ * clamped to [0, 100].
-+ * @counter: counter to compute the delta of.
-+ * @divisor: normalisation divisor (e.g. elapsed time in ns, or a "total
-+ * cycles" style counter delta computed separately by the caller).
-+ *
-+ * Return: the percentage, or 0 if @divisor is zero or the counter went
-+ * backwards (e.g. after a reset).
-+ */
-+double igt_gputop_counter_delta_percent(const struct igt_gputop_counter *counter,
-+					double divisor)
++void i915_clean_up(void *obj, int len)
 +{
-+	double delta, percent;
++	struct i915_gputop *gputop_dev = (struct i915_gputop *)obj;
 +
-+	if (!divisor || counter->val.cur < counter->val.prev)
-+		return 0.0;
++	for (int i = 0; i < len; i++) {
++		if (gputop_dev[i].card)
++			free(gputop_dev[i].card);
 +
-+	delta = (double)(counter->val.cur - counter->val.prev);
-+	percent = delta * 100.0 / divisor;
++		if (!gputop_dev[i].pmu_device_obj)
++			continue;
 +
-+	return percent > 100.0 ? 100.0 : percent;
-+}
++		for (unsigned int j = 0;
++		     j < gputop_dev[i].pmu_device_obj->num_engines; j++) {
++			struct i915_engine *eng =
++				engine_ptr(gputop_dev[i].pmu_device_obj, j);
 +
-+/*
-+ * i915 and Xe both number their engine classes the same way (render=0,
-+ * copy=1, video=2, video-enhance=3, compute=4), so
-+ * igt_gputop_class_display_name() can serve both. Assert that at build
-+ * time so a future UAPI divergence fails loudly instead of silently
-+ * mislabeling engines.
-+ */
-+static_assert(I915_ENGINE_CLASS_RENDER == DRM_XE_ENGINE_CLASS_RENDER,
-+	      "i915 and Xe RENDER class values must match");
-+static_assert(I915_ENGINE_CLASS_COPY == DRM_XE_ENGINE_CLASS_COPY,
-+	      "i915 and Xe COPY class values must match");
-+static_assert(I915_ENGINE_CLASS_VIDEO == DRM_XE_ENGINE_CLASS_VIDEO_DECODE,
-+	      "i915 and Xe VIDEO class values must match");
-+static_assert(I915_ENGINE_CLASS_VIDEO_ENHANCE == DRM_XE_ENGINE_CLASS_VIDEO_ENHANCE,
-+	      "i915 and Xe VIDEO_ENHANCE class values must match");
-+static_assert(I915_ENGINE_CLASS_COMPUTE == DRM_XE_ENGINE_CLASS_COMPUTE,
-+	      "i915 and Xe COMPUTE class values must match");
++			free((void *)eng->name);
++			free(eng->display_name);
 +
-+/**
-+ * igt_gputop_class_display_name - human readable name for an engine class.
-+ * @class: engine class; i915 and Xe share the same numbering.
-+ *
-+ * Return: a static string naming @class, or "[unknown]".
-+ */
-+const char *igt_gputop_class_display_name(unsigned int class)
-+{
-+	switch (class) {
-+	case I915_ENGINE_CLASS_RENDER:
-+		return "Render/3D";
-+	case I915_ENGINE_CLASS_COPY:
-+		return "Blitter";
-+	case I915_ENGINE_CLASS_VIDEO:
-+		return "Video";
-+	case I915_ENGINE_CLASS_VIDEO_ENHANCE:
-+		return "VideoEnhance";
-+	case I915_ENGINE_CLASS_COMPUTE:
-+		return "Compute";
-+	default:
-+		return "[unknown]";
++			if (eng->busy.present)
++				close(eng->busy.fd);
++		}
++
++		free(gputop_dev[i].pmu_device_obj->device);
++		free(gputop_dev[i].pmu_device_obj);
 +	}
 +}
 +
-+/**
-+ * igt_gputop_engine_id_cmp - qsort-style ordering of engines by (class,
-+ * instance).
-+ * @class_a: engine class of the first engine.
-+ * @instance_a: engine instance of the first engine.
-+ * @class_b: engine class of the second engine.
-+ * @instance_b: engine instance of the second engine.
-+ *
-+ * Meant to be called from a caller's own qsort() comparator.
-+ *
-+ * Return: negative if the first engine sorts before the second, zero if
-+ * they are equal, positive otherwise.
-+ */
-+int igt_gputop_engine_id_cmp(unsigned int class_a, unsigned int instance_a,
-+			     unsigned int class_b, unsigned int instance_b)
++static double pmu_busy_percentage(struct i915_engine *engine,
++				  uint64_t elapsed_ns)
 +{
-+	if (class_a != class_b)
-+		return (int)class_a - (int)class_b;
-+
-+	return (int)instance_a - (int)instance_b;
++	return igt_gputop_counter_delta_percent(&engine->busy, elapsed_ns);
 +}
 +
-+/**
-+ * igt_gputop_n_spaces - print @n literal space characters.
-+ * @n: number of spaces to print.
-+ */
-+void igt_gputop_n_spaces(unsigned int n)
++static int
++print_device_description(const void *obj, int lines, int w, int h)
 +{
-+	unsigned int i;
++	const struct i915_gputop *gputop = (const struct i915_gputop *)obj;
++	char *desc;
++	int len;
 +
-+	for (i = 0; i < n; i++)
-+		putchar(' ');
-+}
-+
-+/**
-+ * igt_gputop_print_percentage_bar - render a "|NN.N% #######  |" style
-+ * utilization bar in at most @max_len columns.
-+ * @percent: value in [0, 100] to render.
-+ * @max_len: total width budget, including the leading/trailing '|'.
-+ */
-+void igt_gputop_print_percentage_bar(double percent, int max_len)
-+{
-+	int bar_len, i, len = max_len - 1;
-+	const int w = BAR_SEGMENT_WIDTH;
-+
-+	len -= printf("|%5.1f%% ", percent);
-+
-+	/* no space left for bars, do what we can */
++	len = asprintf(&desc, "DRIVER: %s || BDF: %s",
++		       gputop->card->driver,
++		       gputop->card->pci_slot_name);
 +	if (len < 0)
-+		len = 0;
++		return lines;
 +
-+	bar_len = ceil(w * percent * len / 100.0);
-+	if (bar_len > w * len)
-+		bar_len = w * len;
++	printf(ANSI_HEADER "%s%*s" ANSI_RESET "\n",
++	       desc, (int)(w - len), " ");
++	free(desc);
 +
-+	for (i = bar_len; i >= w; i -= w)
-+		printf("%s", bars[w]);
-+	if (i)
-+		printf("%s", bars[i]);
-+
-+	len -= (bar_len + (w - 1)) / w;
-+	igt_gputop_n_spaces(len);
-+
-+	putchar('|');
++	return ++lines;
 +}
 +
-+/**
-+ * igt_gputop_print_engines_footer - print the trailing blank line after a
-+ * per-device engine listing, honouring remaining console height.
-+ * @lines: number of console lines used so far.
-+ * @con_h: console height in lines.
-+ *
-+ * Return: the updated number of console lines used.
-+ */
-+int igt_gputop_print_engines_footer(int lines, int con_h)
++static int
++print_engines_header(struct i915_pmu_device *engines, int lines,
++		     int con_w, int con_h)
 +{
-+	if (lines++ < con_h)
-+		printf("\n");
++	const char *a;
++
++	for (unsigned int i = 0;
++	     i < engines->num_engines && lines < con_h;
++	     i++) {
++		if (!engine_ptr(engines, i)->num_counters)
++			continue;
++
++		a = "            ENGINES   ACTIVITY  ";
++		printf(ANSI_HEADER "%s%*s" ANSI_RESET "\n",
++		       a, (int)(con_w - (int)strlen(a)), " ");
++		lines++;
++		break;
++	}
 +
 +	return lines;
 +}
-diff --git a/lib/igt_gputop.h b/lib/igt_gputop.h
++
++static int
++print_engine(struct i915_pmu_device *engines, unsigned int i,
++	     uint64_t elapsed_ns, int lines, int con_w, int con_h)
++{
++	struct i915_engine *engine = engine_ptr(engines, i);
++	double percentage = pmu_busy_percentage(engine, elapsed_ns);
++
++	printf("%*s", (int)strlen("            ENGINES"), engine->display_name);
++	igt_gputop_print_percentage_bar(percentage, con_w -
++					(int)strlen("            ENGINES"));
++	printf("\n");
++
++	return ++lines;
++}
++
++int i915_print_engines(const void *obj, int index, int lines, int w, int h)
++{
++	struct i915_gputop *ptr = ((struct i915_gputop *)obj) + index;
++	struct i915_pmu_device *show = ptr->pmu_device_obj;
++	uint64_t elapsed_ns = show->ts.cur - show->ts.prev;
++
++	lines = print_device_description(ptr, lines, w, h);
++	lines = print_engines_header(show, lines, w, h);
++
++	for (unsigned int i = 0; i < show->num_engines && lines < h; i++)
++		lines = print_engine(show, i, elapsed_ns, lines, w, h);
++
++	lines = igt_gputop_print_engines_footer(lines, h);
++
++	return lines;
++}
+diff --git a/tools/gputop/i915_gputop.h b/tools/gputop/i915_gputop.h
 new file mode 100644
-index 000000000..514c0c833
+index 000000000..add105eb7
 --- /dev/null
-+++ b/lib/igt_gputop.h
-@@ -0,0 +1,79 @@
++++ b/tools/gputop/i915_gputop.h
+@@ -0,0 +1,44 @@
 +/* SPDX-License-Identifier: MIT */
 +/*
 + * Copyright © 2026 Intel Corporation
 + */
 +
-+#ifndef IGT_GPUTOP_H
-+#define IGT_GPUTOP_H
++#ifndef __I915_GPUTOP_H__
++#define __I915_GPUTOP_H__
 +
-+#include <stdbool.h>
-+#include <stdint.h>
++#include "igt_device_scan.h"
++#include "igt_gputop.h"
++#include "igt_perf.h"
++#include "utils.h"
 +
-+/**
-+ * DOC: igt_gputop
-+ *
-+ * Helpers shared by gputop and intel_gpu_top:
-+ *
-+ *  - sampling a group of perf/PMU counters opened with igt_perf_open_group()
-+ *    and computing deltas between two samples,
-+ *  - looking up human readable engine class names for i915 and Xe,
-+ *  - ordering engines by (class, instance) for display purposes,
-+ *  - rendering a textual percentage/utilization bar.
-+ *
-+ * The library does not model a "device" or "engine": callers keep their own
-+ * per-driver structures and embed struct igt_gputop_counter in them.
-+ */
-+
-+/**
-+ * struct igt_gputop_pair - current/previous value pair used to compute deltas
-+ * between two consecutive samples of a counter or group timestamp.
-+ * @cur: most recent sample.
-+ * @prev: sample taken before @cur.
-+ */
-+struct igt_gputop_pair {
-+	uint64_t cur;
-+	uint64_t prev;
++struct i915_engine {
++	const char *name;
++	char *display_name;
++	unsigned int class;
++	unsigned int instance;
++	unsigned int num_counters;
++	struct igt_gputop_counter busy;
 +};
 +
-+/**
-+ * struct igt_gputop_counter - single perf/PMU counter tracked across samples.
-+ * @config: perf event config value (as found in the PMU sysfs "events" dir,
-+ * or built manually by the caller for parametrized events).
-+ * @idx: index of this counter within the read buffer of its group leader,
-+ * assigned by igt_gputop_counter_open().
-+ * @val: current/previous raw counter value, updated by
-+ * igt_gputop_counter_update().
-+ * @fd: perf fd for this counter (equal to the group leader fd for the first
-+ * counter opened in a group).
-+ * @present: whether the counter was successfully opened.
-+ */
-+struct igt_gputop_counter {
-+	uint64_t config;
-+	unsigned int idx;
-+	struct igt_gputop_pair val;
++struct i915_pmu_device {
++	unsigned int num_engines;
++	unsigned int num_counters;
 +	int fd;
-+	bool present;
++	char *device;
++	struct igt_gputop_pair ts; /* group timestamps from read_multi */
++	struct i915_engine engine[]; /* grown via realloc */
 +};
 +
-+int igt_gputop_counter_open(uint64_t type, struct igt_gputop_counter *counter,
-+			    unsigned int *num_counters, int *group_fd);
++struct i915_gputop {
++	struct igt_device_card *card;
++	struct i915_pmu_device *pmu_device_obj;
++};
 +
-+int igt_gputop_read_multi(int fd, unsigned int num, uint64_t *val,
-+			  uint64_t *ts);
++void i915_gputop_init(void *ptr, int index, struct igt_device_card *card);
++void *i915_populate_engines(const void *obj, int index);
++int i915_pmu_init(const void *obj, int index);
++void i915_pmu_sample(const void *obj, int index);
++int i915_print_engines(const void *obj, int index, int lines, int w, int h);
++void i915_clean_up(void *obj, int len);
 +
-+void igt_gputop_counter_update(struct igt_gputop_counter *counter,
-+			       const uint64_t *val);
-+
-+double igt_gputop_counter_delta_percent(const struct igt_gputop_counter *counter,
-+					double divisor);
-+
-+const char *igt_gputop_class_display_name(unsigned int class);
-+
-+int igt_gputop_engine_id_cmp(unsigned int class_a, unsigned int instance_a,
-+			     unsigned int class_b, unsigned int instance_b);
-+
-+void igt_gputop_n_spaces(unsigned int n);
-+void igt_gputop_print_percentage_bar(double percent, int max_len);
-+int igt_gputop_print_engines_footer(int lines, int con_h);
-+
-+#endif /* IGT_GPUTOP_H */
-diff --git a/lib/meson.build b/lib/meson.build
-index 3848db03b..78375f454 100644
---- a/lib/meson.build
-+++ b/lib/meson.build
-@@ -421,6 +421,15 @@ lib_igt_perf_build = static_library('igt_perf',
- lib_igt_perf = declare_dependency(link_with : lib_igt_perf_build,
- 				  include_directories : inc)
- 
-+lib_igt_gputop_build = static_library('igt_gputop',
-+	['igt_gputop.c'],
-+	dependencies : [lib_igt_perf, math],
-+	include_directories : inc)
-+
-+lib_igt_gputop = declare_dependency(link_with : lib_igt_gputop_build,
-+				    dependencies : [lib_igt_perf, math],
-+				    include_directories : inc)
-+
- lib_igt_tools_stub_build = static_library('igt_tools_stub',
- 	['igt_tools_stub.c'],
- 	include_directories : inc)
++#endif /* __I915_GPUTOP_H__ */
 -- 
 2.56.1
 
