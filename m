@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B51606A336
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 20:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277A2606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 20:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NtfmpDmk
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Yl4CwxIl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47C5210FE36;
-	Tue,  8 Dec 2026 20:54:40 +0000 (UTC)
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 37B5F10E122
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 20:53:34 +0000 (UTC)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-93f5844e383so52887885a.1
- for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 12:53:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE0ED10FE51;
+	Tue,  8 Dec 2026 20:55:36 +0000 (UTC)
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D675510EB7C
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 20:53:35 +0000 (UTC)
+Received: by mail-qv1-f69.google.com with SMTP id
+ 6a1803df08f44-921d248bf3eso1407066d6.2
+ for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 12:53:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796763213; x=1797368013;
+ d=google.com; s=20260707; t=1796763215; x=1797368015;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=GcYXc0JsejwTBE8AQKb3pmpbQDr0nIc5ErFUDw+BOMM=;
- b=NtfmpDmkYu4/YGGF+uAUI/i6+anyeKV9kh3QL1vLvE2bb8urVDucoZXeRGVIT1Rnv9
- +cLSk6rUGx6cVWQXvXjevZoVon01DgJIl6vMJ/vc5XSd/BeAdxxTIpocByDJ2x7mILvv
- dlG7vR7a/sU3Z58ONqyNCZsvLo3spqncai+GkYWsgAbUNuQac7hMAHJ/Z9Ox9kniSNTR
- TieoDZP9kcE4spvijA1cn36OY6/f3EekBHduZyVYJ6ESgCzBZK+yFiigOSnjyGaWrfZE
- BbM37gFK1nqIH6vPbSV6YHsfzzS9uho/kg4GrC4yd0EGPoIVLMAX3MYvifiXadHnOcen
- cEPw==
+ :content-type; bh=mCd9VdpmX8mPvls5sPrEN/Q8fRe3KK3YiWydQbbTMpo=;
+ b=Yl4CwxIlVwaTRSO6iMChjup7HVcZoebcwdg8GnQEEPvcgnugs1yEL3UnlFuTreOWT4
+ q+VePSRAN7XLO0+SEkYKOh/P+I6uKKZ2p6jQdtmonEPMqGKUcLeBi/4+HvL77HWFfZ9t
+ QsvITk6nocETtFl5lrSreXsMaC/M7oQt3HH701iu3HIorkneTIxnThgHCjv5HKlgaa8N
+ lYwFhdZEB65jRJ110AdQACZrwPqwiTkpckqZc1Y/ktNv/1tIOq/kwIGJMBJEsw51q4bW
+ OEuZiipKQ008POgRmw8du4+Z+ZdRfS1AarTyTK+qrNZ6XhKoGcEw1eAHl009IuPsT8F+
+ mC4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796763213; x=1797368013;
+ d=1e100.net; s=20260707; t=1796763215; x=1797368015;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=GcYXc0JsejwTBE8AQKb3pmpbQDr0nIc5ErFUDw+BOMM=;
- b=S4XgZtRmjXmzHqbpY3UtFTOG/xF+4r2NmBgfrOkhAg9L8nT/cjkQeyKUBG30Xn0nng
- hJnMM3Jfl5sec0qRZKI+UmSegWQMWOEwaAWhUks/q13P4twQJmgxTNZFl6Brk9v/WFDK
- tgM5BD0Jj2/0n++OHDm9CvZkD1gUjqJ7lpgLdgufAGulzHUJZrKKRa0LBEysvUhpapkj
- jYo4anZ8hDWd+aPMFFKnHXq7lOF7kWN7ZiWT5pnS2nb/KwAYsRp1ezMD94kKyg0oMimJ
- IabcJ8AvrDHRaINDy3CmrYKgi50hyKjuJQAIN7/wdLf3CbrKAsT0SYPxSkHmj288Ueqr
- XRcQ==
-X-Gm-Message-State: APuU4Z/ar8p5NyEtXInLL1/03IP8E+WF/3K7LZetpE/muneX+HfLaI8t
- W5YPe/cGgxu/U44+WDjd48tCLAmktxVXJNYX8rS6YQWLM/bHwnnQaSK7XTT/0/NJkhMZzYS4ocP
- zbhCDMw8YVOksqWddcc5sLjolHa7ETxZeWFwzEmfyNYL9koVofgneodsttVAkZ4BW8PShROqWc4
- w1kzukhMVqV66+4qW7zBMHMgCYwTeGK5ZlNNKfBKBp25lq8BYR8r2Ja/bWjjjD/W6R+zs=
-X-Received: from qkoz16.prod.google.com ([2002:a05:620a:2610:b0:93f:2600:8e17])
+ bh=mCd9VdpmX8mPvls5sPrEN/Q8fRe3KK3YiWydQbbTMpo=;
+ b=zQK0h+g7eAOtSYPMSljRJzjutHyRWL+nt4SHwoghIDI/v1LbDN0w1mniFUQSrK4DTK
+ LDJeYXOJgoW3ydnKQEyIS9rC31Odtl8vFVHR81tNB2rIK4ubh5f0JKe9HrjzlrMPc7vw
+ CnrQW5TSn1xWwJIWAbfjX2xapZ1CmBw1U3rbLtjhCz27qIigL9VTCPOI0pmgG1Gxzw0m
+ gSRL5QtTmP4kboqNuMEIwjSeniCjdKJUI7MjWxdzZKByq2TgkdiNwp0Uun+NMkv5VZmg
+ UnGrp/LHZU9mItuUXcPTYo0BHCWTLnviv5qNiANEjhQGScLtAgE7r/FlQ+oRwN33gdxk
+ OGbw==
+X-Gm-Message-State: AB4q+uH04uqimVTQmyo0Jm3DacbXZOZ8exDrD6VDHXXuLa9c9e8oVNy3
+ 2De8JjTEvT0ykJjPaph7sIxRWc4yAOS8rtZlpEcnDrOmAK9MtokL6Hx79siBmhyXT1bJgZQnsZo
+ zf7ABaP48VwrdPjr67srbDWoGAcEAaTVRh7VCeHXnUZpI07Mxj6IEW4+6KPRtG7uEreeOc4/ecX
+ MGgI2rTpvWjAyk6xb95UZDPeVX5hyNfYtPmaHKfeTOvqK8hdzfgRTCRqnAssFnWj6j8pI=
+X-Received: from qvbdz2.prod.google.com ([2002:ad4:5882:0:b0:921:8507:17fc])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:29c2:b0:945:f28f:ce92 with SMTP id
- af79cd13be357-94ac2f69f78mr123726485a.40.1796763212901; 
- Tue, 08 Dec 2026 12:53:32 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:53:29 -0500
-In-Reply-To: <20261208202830.1358079-1-markyacoub@google.com>
+ 2002:a05:6214:769:b0:921:2a52:7961 with SMTP id
+ 6a1803df08f44-923c36eac63mr5658926d6.11.1796763214342; 
+ Tue, 08 Dec 2026 12:53:34 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:53:31 -0500
+In-Reply-To: <20261208205332.1619583-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261208202830.1358079-1-markyacoub@google.com>
+ <20261208205332.1619583-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208205332.1619583-1-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 0/3] tests/kms_plane_multiple: Cursor caps, FB
- cleanup, and n_planes clamp
+Message-ID: <20261208205332.1619583-3-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 2/3] tests/kms_plane_multiple: Fix FB leaks, seed,
+ and latent 2-display bugs
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, Mark Yacoub <markyacoub@google.com>
@@ -73,45 +74,284 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes cursor sizing, framebuffer cleanup, and plane-count
-bounds bugs in kms_plane_multiple.
+Fix framebuffer leaks and cleanup/seeding issues in kms_plane_multiple:
 
-Patch 1 queries DRM_CAP_CURSOR_WIDTH and DRM_CAP_CURSOR_HEIGHT instead
-of assuming a 128x128 cursor, which fails on hardware capped at smaller
-cursor sizes like 64x64.
-
-Patch 2 stops leaking reference, single-display skip/failure, and
-2-display framebuffers, seeds srand() for 2-display subtests, and fixes
-two latent bugs that relied on data->plane1 and primary->index == 0.
-
-Patch 3 clamps n_planes to crtc->n_planes in test_plane_position() to
-fix a heap out-of-bounds access on 2-plane CRTCs, and requires at least
-2 planes on both single-display and 2-display paths.
+- get_reference_crc() stored its temporary FB in data->fb1[primary]
+  and never removed it, leaking it on every call and clobbering fb1
+  when called for the second display. Use a local struct igt_fb and
+  remove it after collecting the reference CRC (including on commit
+  skip).
+- Unify test_fini() and test_fini_2_display() and run test_fini() after
+  igt_dynamic_f() in both run_test() and run_2_display_test().
+  Previously test_fini_2_display() freed fb1/fb2 without detaching
+  planes or calling igt_remove_fb(), leaking all 2x-* framebuffers, and
+  single-display skips or failures bypassed test_fini(), leaking
+  framebuffers and leaving pipe_crc1 started. Guard igt_pipe_crc_stop()
+  against NULL when a dynamic subtest is skipped or filtered out, and
+  only commit when active framebuffers remain.
+- test_plane_position_2_display() never seeded srand() or logged the
+  seed, ignoring --seed on 2x-* subtests.
+- Pass the plane array explicitly into create_fb_for_mode_position()
+  instead of reading data->plane1[i]->type, and pass fb instead of
+  &fb[primary->index] (both latent bugs that only worked because IGT
+  keeps the primary plane at index 0).
 
 v2:
-- Patch 2: Unify test_fini() and test_fini_2_display(), and run cleanup
-  after igt_dynamic_f() in run_test() so single-display skips and
-  failures also clean up framebuffers and pipe CRC fds.
-- Patch 3 (new): Clamp n_planes to crtc->n_planes and require at least
-  2 planes.
+- Unify test_fini() and test_fini_2_display() and run cleanup after
+  igt_dynamic_f() in run_test() so single-display skips/failures do not
+  leak framebuffers or open pipe CRC fds either.
 
-Mark Yacoub (3):
-  tests/kms_plane_multiple: Query cursor size via DRM caps
-  tests/kms_plane_multiple: Fix FB leaks, seed, and latent 2-display
-    bugs
-  tests/kms_plane_multiple: Clamp n_planes to crtc->n_planes
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+---
+ tests/kms_plane_multiple.c | 110 ++++++++++++++++++++++---------------
+ 1 file changed, 67 insertions(+), 43 deletions(-)
 
- tests/kms_plane_multiple.c | 127 +++++++++++++++++++++++--------------
- 1 file changed, 81 insertions(+), 46 deletions(-)
-
+diff --git a/tests/kms_plane_multiple.c b/tests/kms_plane_multiple.c
+index bfe6001e9..021e10ed6 100644
+--- a/tests/kms_plane_multiple.c
++++ b/tests/kms_plane_multiple.c
+@@ -89,6 +89,7 @@ typedef struct {
+ 	igt_pipe_crc_t *pipe_crc1, *pipe_crc2;
+ 	igt_plane_t **plane1, **plane2;
+ 	struct igt_fb *fb1, *fb2;
++	int n_planes;
+ 	int cursor_size;
+ } data_t;
+ 
+@@ -116,62 +117,101 @@ static void test_init(data_t *data, igt_crtc_t *crtc, int n_planes)
+ 
+ 	data->fb1 = calloc(n_planes, sizeof(struct igt_fb));
+ 	igt_assert_f(data->fb1 != NULL, "Failed to allocate memory for FBs\n");
++
++	data->n_planes = n_planes;
+ }
+ 
+-static void test_fini(data_t *data, igt_output_t *output, int n_planes)
++static void test_fini(data_t *data)
+ {
+-	/* reset the constraint on the pipe */
+-	igt_output_set_crtc(output, NULL);
++	bool need_commit = false;
++
++	if (data->pipe_crc1)
++		igt_pipe_crc_stop(data->pipe_crc1);
++	if (data->pipe_crc2)
++		igt_pipe_crc_stop(data->pipe_crc2);
+ 
+ 	igt_pipe_crc_free(data->pipe_crc1);
++	igt_pipe_crc_free(data->pipe_crc2);
+ 	data->pipe_crc1 = NULL;
++	data->pipe_crc2 = NULL;
+ 
+-	free(data->plane1);
+-	data->plane1 = NULL;
++	for (int i = 0; i < data->n_planes; i++) {
++		if ((data->fb1 && data->fb1[i].fb_id) ||
++		    (data->fb2 && data->fb2[i].fb_id)) {
++			need_commit = true;
++			break;
++		}
++	}
++
++	igt_display_reset(&data->display);
++	if (need_commit)
++		igt_display_commit2(&data->display, COMMIT_ATOMIC);
++
++	for (int i = 0; i < data->n_planes; i++) {
++		if (data->fb1)
++			igt_remove_fb(data->drm_fd, &data->fb1[i]);
++		if (data->fb2)
++			igt_remove_fb(data->drm_fd, &data->fb2[i]);
++	}
+ 
+ 	free(data->fb1);
++	free(data->fb2);
+ 	data->fb1 = NULL;
++	data->fb2 = NULL;
+ 
+-	igt_display_reset(&data->display);
++	free(data->plane1);
++	free(data->plane2);
++	data->plane1 = NULL;
++	data->plane2 = NULL;
++	data->n_planes = 0;
+ }
+ 
+ static void
+ get_reference_crc(data_t *data, igt_output_t *output, igt_crtc_t *crtc,
+ 		  igt_pipe_crc_t *pipe_crc,
+-		  color_t *color, igt_plane_t **plane, uint64_t modifier,
++		  color_t *color, uint64_t modifier,
+ 		  igt_crc_t *ref_crc)
+ {
+ 	drmModeModeInfo *mode;
+ 	igt_plane_t *primary;
++	struct igt_fb ref_fb;
+ 	int ret;
+ 
+ 	igt_display_reset(&data->display);
+ 	igt_output_set_crtc(output, crtc);
+ 
+ 	primary = igt_output_get_plane_type(output, DRM_PLANE_TYPE_PRIMARY);
+-	plane[primary->index] = primary;
+-
+ 	mode = igt_output_get_mode(output);
+ 
+ 	igt_create_color_fb(data->drm_fd, mode->hdisplay, mode->vdisplay,
+ 			    DRM_FORMAT_XRGB8888,
+ 			    modifier,
+ 			    color->red, color->green, color->blue,
+-			    &data->fb1[primary->index]);
++			    &ref_fb);
+ 
+-	igt_plane_set_fb(plane[primary->index], &data->fb1[primary->index]);
++	igt_plane_set_fb(primary, &ref_fb);
+ 
+ 	ret = igt_display_try_commit2(&data->display, COMMIT_ATOMIC);
+-	igt_skip_on(ret != 0);
++	if (ret != 0) {
++		igt_plane_set_fb(primary, NULL);
++		igt_output_set_crtc(output, NULL);
++		igt_remove_fb(data->drm_fd, &ref_fb);
++		igt_skip("Atomic commit failed with %d\n", ret);
++	}
+ 
+ 	igt_pipe_crc_collect_crc(pipe_crc, ref_crc);
++
++	igt_plane_set_fb(primary, NULL);
++	igt_output_set_crtc(output, NULL);
++	igt_display_commit2(&data->display, COMMIT_ATOMIC);
++	igt_remove_fb(data->drm_fd, &ref_fb);
+ }
+ 
+ static void
+ create_fb_for_mode_position(data_t *data, igt_output_t *output, drmModeModeInfo *mode,
+ 			    color_t *color, int *rect_x, int *rect_y,
+ 			    int *rect_w, int *rect_h, uint64_t modifier,
+-			    int max_planes, igt_fb_t *fb)
++			    int max_planes, igt_plane_t **plane, igt_fb_t *fb)
+ {
+ 	unsigned int fb_id;
+ 	cairo_t *cr;
+@@ -192,7 +232,7 @@ create_fb_for_mode_position(data_t *data, igt_output_t *output, drmModeModeInfo
+ 			color->red, color->green, color->blue);
+ 
+ 	for (int i = 0; i < max_planes; i++) {
+-		if (data->plane1[i]->type == DRM_PLANE_TYPE_PRIMARY)
++		if (plane[i]->type == DRM_PLANE_TYPE_PRIMARY)
+ 			continue;
+ 		igt_paint_color(cr, rect_x[i], rect_y[i],
+ 				rect_w[i], rect_h[i], 0.0, 0.0, 0.0);
+@@ -305,7 +345,7 @@ prepare_planes(data_t *data, igt_crtc_t *crtc, color_t *color,
+ 	/* primary plane */
+ 	plane[primary->index] = primary;
+ 	create_fb_for_mode_position(data, output, mode, color, x, y,
+-				    size, size, modifier, max_planes, &fb[primary->index]);
++				    size, size, modifier, max_planes, plane, fb);
+ 	igt_plane_set_fb(plane[primary->index], &fb[primary->index]);
+ 	free((void*)x);
+ 	free((void*)y);
+@@ -355,7 +395,7 @@ test_plane_position_with_output(data_t *data, igt_crtc_t *crtc,
+ 	get_reference_crc(data, output,
+ 			  crtc,
+ 			  data->pipe_crc1, &blue,
+-			  data->plane1, modifier, &data->ref_crc1);
++			  modifier, &data->ref_crc1);
+ 
+ 	/* Find out how many planes are allowed simultaneously */
+ 	do {
+@@ -408,8 +448,6 @@ test_plane_position_with_output(data_t *data, igt_crtc_t *crtc,
+ 
+ 		i++;
+ 	}
+-
+-	test_fini(data, output, n_planes);
+ }
+ 
+ static void
+@@ -449,29 +487,8 @@ static void test_init_2_display(data_t *data, igt_crtc_t *crtc1,
+ 
+ 	data->fb2 = calloc(n_planes, sizeof(struct igt_fb));
+ 	igt_assert_f(data->fb2 != NULL, "Failed to allocate memory for FBs\n");
+-}
+-
+-static void test_fini_2_display(data_t *data)
+-{
+-	igt_pipe_crc_stop(data->pipe_crc1);
+-	igt_pipe_crc_stop(data->pipe_crc2);
+-
+-	igt_pipe_crc_free(data->pipe_crc1);
+-	igt_pipe_crc_free(data->pipe_crc2);
+-	data->pipe_crc1 = NULL;
+-	data->pipe_crc2 = NULL;
+-
+-	free(data->plane1);
+-	free(data->plane2);
+-	data->plane1 = NULL;
+-	data->plane2 = NULL;
+-
+-	free(data->fb1);
+-	free(data->fb2);
+-	data->fb1 = NULL;
+-	data->fb2 = NULL;
+ 
+-	igt_display_reset(&data->display);
++	data->n_planes = n_planes;
+ }
+ 
+ static void test_plane_position_2_display(data_t *data, igt_crtc_t *crtc1,
+@@ -483,6 +500,12 @@ static void test_plane_position_2_display(data_t *data, igt_crtc_t *crtc1,
+ 	igt_crc_t crc1, crc2;
+ 	int n_planes;
+ 
++	if (!opt.user_seed)
++		opt.seed = time(NULL);
++
++	srand(opt.seed);
++	igt_info("Testing with seed %u\n", opt.seed);
++
+ 	n_planes = min(crtc1->n_planes, crtc2->n_planes);
+ 	if (!opt.all_planes)
+ 		n_planes = min(n_planes, DEFAULT_N_PLANES);
+@@ -499,11 +522,11 @@ static void test_plane_position_2_display(data_t *data, igt_crtc_t *crtc1,
+ 	get_reference_crc(data, output1,
+ 			  crtc1,
+ 			  data->pipe_crc1, &blue,
+-			  data->plane1, DRM_FORMAT_MOD_LINEAR, &data->ref_crc1);
++			  DRM_FORMAT_MOD_LINEAR, &data->ref_crc1);
+ 	get_reference_crc(data, output2,
+ 			  crtc2,
+ 			  data->pipe_crc2, &blue,
+-			  data->plane2, DRM_FORMAT_MOD_LINEAR, &data->ref_crc2);
++			  DRM_FORMAT_MOD_LINEAR, &data->ref_crc2);
+ 
+ 	prepare_planes(data, crtc1, &blue,
+ 		       data->plane1,
+@@ -557,7 +580,7 @@ static void run_2_display_test(data_t *data, uint64_t modifier, const char *name
+ 							      crtc1, crtc2,
+ 							      output1, output2,
+ 							      modifier);
+-			test_fini_2_display(data);
++			test_fini(data);
+ 		}
+ 	}
+ }
+@@ -584,6 +607,7 @@ static void run_test(data_t *data, uint64_t modifier, const char *name)
+ 					    crtc,
+ 					    output,
+ 					    modifier);
++		test_fini(data);
+ 	}
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
