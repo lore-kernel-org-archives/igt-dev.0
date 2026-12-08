@@ -2,57 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D4E0606A31D
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 02:53:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UcZjc0f/
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172E5606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 03:34:09 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F399110E6C6;
-	Tue,  8 Dec 2026 02:53:37 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 901DB10E6C6
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 02:50:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796698240; x=1828234240;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=GWZv4zWRUAWiALYSvTXjD03tbpCyrYj+uuDgnY3JWHE=;
- b=UcZjc0f/lNBfD2tYnDkLM5hI7OGZo5T+kAMVO9Hcr3Bbuss+PiqUE7HX
- UbUFH4ox4m8C87FiKmlbtBIY7jwMJ3BB3CKwRPThsBqhpIndgTWKoihk4
- 3r/PKomlULZRh2P4yr+dye0XlvAI+cv0BNJ3u34SRDGGtEzH2c7ai7XG2
- 39OtlM2BbEebcu+NryqzkY84BMdo5f8lULJnHa4EzheH+uJroH9+ksclN
- vcOadxQM77tOaTbMWOAd6XUHrBK9v5UofVfevEtAp4UfY8LSlZ8RXF6VE
- Odmuxl4YNlZKYbCFPJ0TTG2qdcLkSxrxTM+m1BmNdj7KIZYMpPrwRlxvT g==;
-X-CSE-ConnectionGUID: cnJmPmAzQV6DgAWRQBPKpg==
-X-CSE-MsgGUID: FeVTol2kQrOjIL7gxyBJ9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5490069"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5490069"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 18:49:17 -0800
-X-CSE-ConnectionGUID: 7l845PhzTxaOP4leDrmIZg==
-X-CSE-MsgGUID: wp5bZuYUQOa7E1Y7VponpQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15073753"
-Received: from shawnle1-z890-eagle-wifi7.itwn.intel.com ([10.225.64.208])
- by orviesa001.jf.intel.com with ESMTP; 07 Dec 2026 18:49:16 -0800
-From: Lee Shawn C <shawn.c.lee@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Naladala Ramanaidu <ramanaidu.naladala@intel.com>,
- Lee Shawn C <shawn.c.lee@intel.com>
-Subject: [PATCH v12 2/2] tests/kms_vrr: add top-down/bottom-up full range
- virtual RR subtests
-Date: Tue,  8 Dec 2026 02:47:23 +0000
-Message-ID: <20261208024723.1497959-3-shawn.c.lee@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208024723.1497959-1-shawn.c.lee@intel.com>
-References: <20261208024723.1497959-1-shawn.c.lee@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB5EF10E50A;
+	Tue,  8 Dec 2026 03:34:08 +0000 (UTC)
+Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16B8310E50A;
+ Tue,  8 Dec 2026 03:33:09 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6695118751256236855=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Fras=3A_Int?=
+ =?utf-8?q?roduce_error_threshold_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Raag Jadav" <raag.jadav@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Tue, 08 Dec 2026 03:33:09 -0000
+Message-ID: <179670078908.1011.9993183673866400656@cb49ba711c45>
+X-Patchwork-Hint: ignore
+References: <20261207075524.2423739-1-raag.jadav@intel.com>
+In-Reply-To: <20261207075524.2423739-1-raag.jadav@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,269 +34,114 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Split seamless-rr-switch-virtual into two subtests that sweep the whole
-VRR range in 1 Hz steps:
-  - seamless-rr-switch-virtual-top-down: highest -> lowest refresh rate
-  - seamless-rr-switch-virtual-bottom-up: lowest -> highest refresh rate
+--===============6695118751256236855==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-The test always starts from the highest refresh rate mode. Virtual modes
-are derived from it, so they keep its pixel clock and every transition
-is a fastset. Allow both subtests on a single mode panel with a VRR
-range, or when all modes share one pixel clock. Allow only top-down when
-the pixel clocks differ. Skip on non-eDP panels and when the start mode
-is not the highest one.
+== Series Details ==
 
-Also skip virtual modes whose vtotal exceeds the 8192 hardware limit.
+Series: tests/intel/xe_ras: Introduce error threshold (rev2)
+URL   : https://patchwork.freedesktop.org/series/172120/
+State : success
 
-v2: Fix build failure by adding documentation for the new subtest.
-v3: Remove unnecessary '!!' operator when assigning to bool.
-v4: Add full-range (top-down/bottom-up) subtests.
-v5: Fix build failure for the new subtest.
-v6: Revert commit 862eb176244f.
-v7: Don't run the full range test on eDP without multiple refresh rates.
-v8: Add is_pixel_clock_identical() helper.
-v9: Add ALLOW_MODESET flag to the initial commit request.
-v10: Rebase on top of latest upstream master (commit 05c13a14f7f8).
-v11: Differentiate top-down/bottom-up descriptions, use igt_skip().
-v12: Replace the helper with virtual_rr_supported(): always start from
-     the highest mode, allow both sweeps for a single mode panel or
-     identical clocks and only top-down for different clocks. Widen
-     vtotal to 32 bit, fix format specifiers and make the subtest
-     descriptions distinct.
+== Summary ==
 
-Cc: Naladala Ramanaidu <ramanaidu.naladala@intel.com>
-Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
----
- tests/kms_vrr.c | 148 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 123 insertions(+), 25 deletions(-)
+CI Bug Log - changes from XEIGT_9229_BAT -> XEIGTPW_16274_BAT
+====================================================
 
-diff --git a/tests/kms_vrr.c b/tests/kms_vrr.c
-index 0102afe203dc..b7c128987fe9 100644
---- a/tests/kms_vrr.c
-+++ b/tests/kms_vrr.c
-@@ -64,9 +64,13 @@
-  * Description: Test to switch RR seamlessly without modeset.
-  * Mega feature: General Display Features
-  *
-- * SUBTEST: seamless-rr-switch-virtual
-- * Description: Test to create a Virtual Mode in VRR range and switch to it
-- * 		without a full modeset.
-+ * SUBTEST: seamless-rr-switch-virtual-top-down
-+ * Description: Vrr seamless refresh rate switch for virtual modes, traversing
-+ *              the full range from the highest to the lowest refresh rate.
-+ *
-+ * SUBTEST: seamless-rr-switch-virtual-bottom-up
-+ * Description: Vrr seamless refresh rate switch for virtual modes, traversing
-+ *              the full range from the lowest to the highest refresh rate.
-  *
-  * SUBTEST: lobf
-  * Description: Test to validate link-off between active frames in non-psr
-@@ -115,9 +119,10 @@ enum {
- 	TEST_FLIPLINE = 1 << 3,
- 	TEST_SEAMLESS_VRR = 1 << 4,
- 	TEST_SEAMLESS_DRRS = 1 << 5,
--	TEST_SEAMLESS_VIRTUAL_RR = 1 << 6,
--	TEST_FASTSET = 1 << 7,
--	TEST_MAXMIN = 1 << 8,
-+	TEST_SEAMLESS_VIRTUAL_RR_TOP_DOWN = 1 << 6,
-+	TEST_SEAMLESS_VIRTUAL_RR_BOTTOM_UP = 1 << 7,
-+	TEST_FASTSET = 1 << 8,
-+	TEST_MAXMIN = 1 << 9,
- 	TEST_LINK_OFF = 1 << 10,
- 	TEST_NEGATIVE = 1 << 11,
- 	TEST_FORCE_RR = 1 << 12,
-@@ -296,13 +301,75 @@ low_rr_mode_with_same_res(igt_output_t *output, unsigned int vrr_min)
- 	return mode;
- }
- 
--static void
--virtual_rr_vrr_range_mode(drmModeModeInfo *mode, float virtual_refresh_rate)
-+static bool
-+virtual_rr_vrr_range_mode(data_t *data, drmModeModeInfo *mode, float virtual_refresh_rate)
- {
- 	uint64_t clock_hz = mode->clock * 1000;
-+	uint32_t virtual_vtotal;
-+
-+	virtual_vtotal = clock_hz / (mode->htotal * virtual_refresh_rate);
-+	if (is_intel_device(data->drm_fd) && virtual_vtotal > 8192) {
-+		igt_info("VTotal (%u) exceeds 8192 at %.2f Hz, skipping\n",
-+			 virtual_vtotal, virtual_refresh_rate);
-+		return false;
-+	}
- 
--	mode->vtotal = clock_hz / (mode->htotal * virtual_refresh_rate);
-+	mode->vsync_start = virtual_vtotal - (mode->vtotal - mode->vsync_start);
-+	mode->vsync_end   = virtual_vtotal - (mode->vtotal - mode->vsync_end);
-+	mode->vtotal = virtual_vtotal;
- 	mode->vrefresh = virtual_refresh_rate;
-+	return true;
-+}
-+
-+/*
-+ * Virtual RR modes are derived from the HIGH_RR mode, so they all keep its
-+ * pixel clock and every transition stays a fastset. That is only meaningful
-+ * on an eDP panel when the mode we start from is the highest one. A panel
-+ * with a single mode (a VRR range only) is supported too.
-+ *
-+ * @same_clock is cleared when another refresh rate uses a different pixel
-+ * clock than the start mode.
-+ */
-+static bool
-+virtual_rr_supported(data_t *data, igt_output_t *output, bool *same_clock)
-+{
-+	drmModeConnector *connector = output->config.connector;
-+	drmModeModeInfo *high = &data->switch_modes[HIGH_RR_MODE];
-+
-+	*same_clock = true;
-+
-+	if (connector->connector_type != DRM_MODE_CONNECTOR_eDP) {
-+		igt_debug("Connector %s is not eDP\n", output->name);
-+		return false;
-+	}
-+
-+	for (int i = 0; i < connector->count_modes; i++) {
-+		drmModeModeInfo *mode = &connector->modes[i];
-+
-+		if (mode->hdisplay != high->hdisplay ||
-+		    mode->vdisplay != high->vdisplay)
-+			continue;
-+
-+		/* Starting from a lower mode is not allowed. */
-+		if (mode->vrefresh > high->vrefresh &&
-+		    mode->vrefresh <= data->range.max) {
-+			igt_debug("%s: mode %ux%u@%u is higher than the start mode\n",
-+				  output->name, mode->hdisplay, mode->vdisplay,
-+				  mode->vrefresh);
-+			return false;
-+		}
-+
-+		if (mode->vrefresh != high->vrefresh) {
-+			igt_debug("Multiple RR panel: %u kHz/%u Hz vs %u kHz/%u Hz (%s clock)\n",
-+				  high->clock, high->vrefresh,
-+				  mode->clock, mode->vrefresh,
-+				  mode->clock == high->clock ? "same" : "different");
-+			if (mode->clock != high->clock)
-+				*same_clock = false;
-+		}
-+	}
-+
-+	return true;
- }
- 
- /* Read min and max vrr range from the connector debugfs. */
-@@ -991,11 +1058,24 @@ test_seamless_virtual_rr_basic(data_t *data, igt_crtc_t *crtc,
- 			       igt_output_t *output, uint32_t flags)
- {
- 	uint32_t result;
--	unsigned int vrefresh;
-+	int vrefresh;
- 	uint64_t rate[] = {0};
--	uint32_t step_size;
-+	int start, end, step;
-+	bool same_clock;
- 	drmModeModeInfo virtual_mode;
- 
-+	igt_skip_on_f(!virtual_rr_supported(data, output, &same_clock),
-+		      "%s: Needs an eDP panel, starting from its highest mode.\n",
-+		      igt_output_name(output));
-+
-+	/*
-+	 * Single mode or identical clocks: both sweeps are allowed.
-+	 * Different clocks: only the top-down sweep (high to low) is allowed.
-+	 */
-+	igt_skip_on_f(!same_clock && (flags & TEST_SEAMLESS_VIRTUAL_RR_BOTTOM_UP),
-+		      "%s: Panel modes use different pixel clocks, only top-down is allowed.\n",
-+		      igt_output_name(output));
-+
- 	igt_info("Use HIGH_RR Mode as default\n");
- 	kmstest_dump_mode(&data->switch_modes[HIGH_RR_MODE]);
- 
-@@ -1007,35 +1087,45 @@ test_seamless_virtual_rr_basic(data_t *data, igt_crtc_t *crtc,
- 	 * switch to highest refresh rate mode.
- 	 */
- 	igt_output_override_mode(output, &data->switch_modes[HIGH_RR_MODE]);
--	igt_assert(igt_display_try_commit_atomic(&data->display, DRM_MODE_PAGE_FLIP_EVENT, NULL) == 0);
-+	igt_assert(igt_display_try_commit_atomic(&data->display,
-+						 DRM_MODE_PAGE_FLIP_EVENT |
-+						 DRM_MODE_ATOMIC_ALLOW_MODESET,
-+						 NULL) == 0);
- 
- 	result = flip_and_measure(data, output, rate, 1, TEST_DURATION_NS);
- 	igt_assert_f(result > 75,
- 		     "Refresh rate (%u Hz) %"PRIu64"ns: Target threshold not reached, result was %u%%\n",
- 		     data->switch_modes[HIGH_RR_MODE].vrefresh, rate[0], result);
- 
--	/*
--	 * Calculate step size by considering the no. of steps required to
--	 * reach Vmin to Vmax as 5.
--	 */
--	step_size = (data->range.max - data->range.min) / 5;
--
- 	/* Switch to Virtual RR */
- 	virtual_mode = *igt_output_get_mode(output);
- 
--	for (vrefresh = data->range.min + step_size; vrefresh < data->range.max; vrefresh += step_size) {
--		virtual_rr_vrr_range_mode(&virtual_mode, vrefresh);
-+	if (flags & TEST_SEAMLESS_VIRTUAL_RR_TOP_DOWN) {
-+		start = data->range.max;
-+		end = data->range.min;
-+		step = -1;
-+	} else {
-+		start = data->range.min;
-+		end = data->range.max;
-+		step = 1;
-+	}
- 
--		igt_info("Requesting Virtual Mode with Refresh Rate (%u Hz): \n", vrefresh);
-+	for (vrefresh = start; step > 0 ? vrefresh <= end : vrefresh >= end; vrefresh += step) {
-+		if (!virtual_rr_vrr_range_mode(data, &virtual_mode, vrefresh))
-+			continue;
-+
-+		igt_info("Requesting Virtual Mode with Refresh Rate (%d Hz): \n", vrefresh);
- 		kmstest_dump_mode(&virtual_mode);
- 
- 		igt_output_override_mode(output, &virtual_mode);
-+
-+		igt_assert(igt_display_try_commit_atomic(&data->display, DRM_MODE_ATOMIC_TEST_ONLY, NULL) == 0);
- 		igt_assert(igt_display_try_commit_atomic(&data->display, 0, NULL) == 0);
- 
- 		rate[0] = igt_kms_frame_time_from_vrefresh(vrefresh);
- 		result = flip_and_measure(data, output, rate, 1, TEST_DURATION_NS);
- 		igt_assert_f(result > 75,
--			     "Refresh rate (%u Hz) %"PRIu64"ns: Target threshold not reached, result was %u%%\n",
-+			     "Refresh rate (%d Hz) %"PRIu64"ns: Target threshold not reached, result was %u%%\n",
- 			     vrefresh, rate[0], result);
- 	}
- }
-@@ -1390,9 +1480,17 @@ int igt_main_args("drs:", long_opts, help_str, opt_handler, &data)
- 		igt_subtest_with_dynamic("flip-basic-fastset")
- 			run_vrr_test(&data, test_basic, TEST_FASTSET);
- 
--		igt_describe("Test to switch to any custom virtual mode in VRR range without modeset.");
--		igt_subtest_with_dynamic("seamless-rr-switch-virtual")
--			run_vrr_test(&data, test_seamless_virtual_rr_basic, TEST_SEAMLESS_VIRTUAL_RR);
-+		igt_describe("Switch to every virtual mode in the VRR range, from the highest to the lowest "
-+			     "refresh rate, without modeset.");
-+		igt_subtest_with_dynamic("seamless-rr-switch-virtual-top-down")
-+			run_vrr_test(&data, test_seamless_virtual_rr_basic,
-+				     TEST_SEAMLESS_VIRTUAL_RR_TOP_DOWN);
-+
-+		igt_describe("Switch to every virtual mode in the VRR range, from the lowest to the highest "
-+			     "refresh rate, without modeset.");
-+		igt_subtest_with_dynamic("seamless-rr-switch-virtual-bottom-up")
-+			run_vrr_test(&data, test_seamless_virtual_rr_basic,
-+				     TEST_SEAMLESS_VIRTUAL_RR_BOTTOM_UP);
- 
- 		igt_describe("Test to validate the link-off between active frames in "
- 			     "non-PSR operation.");
--- 
-2.53.0
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9229 -> IGTPW_16274
+  * Linux: xe-6310-bd69f8650be4b54cabdf96ffd72ed1c3c73d967b -> xe-6313-6fc4cc63d488829613a93084ef5f4eb3c947d0e1
+
+  IGTPW_16274: 16274
+  IGT_9229: 9229
+  xe-6310-bd69f8650be4b54cabdf96ffd72ed1c3c73d967b: bd69f8650be4b54cabdf96ffd72ed1c3c73d967b
+  xe-6313-6fc4cc63d488829613a93084ef5f4eb3c947d0e1: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16274/index.html
+
+--===============6695118751256236855==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/xe_ras: Introduce error threshold (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/172120/">https://patchwork.freedesktop.org/series/172120/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16274/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16274/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9229_BAT -&gt; XEIGTPW_16274_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9229 -&gt; IGTPW_16274</li>
+<li>Linux: xe-6310-bd69f8650be4b54cabdf96ffd72ed1c3c73d967b -&gt; xe-6313-6fc4cc63d488829613a93084ef5f4eb3c947d0e1</li>
+</ul>
+<p>IGTPW_16274: 16274<br />
+  IGT_9229: 9229<br />
+  xe-6310-bd69f8650be4b54cabdf96ffd72ed1c3c73d967b: bd69f8650be4b54cabdf96ffd72ed1c3c73d967b<br />
+  xe-6313-6fc4cc63d488829613a93084ef5f4eb3c947d0e1: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1</p>
+
+</body>
+</html>
+
+--===============6695118751256236855==--
