@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7F7606A33A
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 20:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF6C606A31D
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 20:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jwGkCMVt
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nYT0SOm5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE95210FDE3;
-	Tue,  8 Dec 2026 20:20:27 +0000 (UTC)
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BB1A10FDE3
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 20:16:36 +0000 (UTC)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-921d248bf3eso571936d6.2
- for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 12:16:36 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5712710E128;
+	Tue,  8 Dec 2026 20:21:27 +0000 (UTC)
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
+ [209.85.128.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15BE310FDF9
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 20:16:45 +0000 (UTC)
+Received: by mail-yw1-f197.google.com with SMTP id
+ 00721157ae682-8b0bf2140b7so4869837b3.3
+ for <igt-dev@lists.freedesktop.org>; Tue, 08 Dec 2026 12:16:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796760995; x=1797365795;
+ d=google.com; s=20260707; t=1796761004; x=1797365804;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=acKMGISwuTptssRsT8HV98UsbZjBZIMNpvCxyEdjytg=;
- b=jwGkCMVtao87E/+xExAViE/+JqX1L0IPewA0YEARROHzKzHeqZUT3muLja+ud5NRmT
- 0ZUPt+ea6vMr3blBp5sWyQbkyXWOwFBHK3+raZLtKBOyaKbMgbYbMnwrwQunjBiBB91S
- B3MxsfnQF5XvlOsR3clxAB3IqHBxSpzjnoxNVIUi558YfLg0gf6xkqCyJLOwjoxY5FUz
- 3P8m6h+0BKOUKtXgXx/VYoRJlP5/IhOob6kUvVBqurtvnEN7B0DiXn/74MLaPEAdSuE4
- JMUGTDcYHYrTgooqte99mTXJRnSHivkIgcjr2Y7Lezdu037VBjrYurjfKJB4ZY34Gu8G
- Z35w==
+ :content-type; bh=triP0IZT5SYc1EnaSRX2hdKTTOLHmsXjV/bG3eqlT9A=;
+ b=nYT0SOm5V/h9pbq9e5uMD+QF5JfCHSxpmBxWdn67rHNLPItZOGrXXVkX+yDg4rnSrk
+ LxydQzW7T4XDSS16nXPbbB/+iMd7EJz7W0nInTIaazCdPsavON8bGul9SSpI7rt5p50H
+ 7gWLep4DtawuYhePJZ0ns0IOYjssHPGqrN4dhm7bc+ElsjmhJxO6B1zSVbnVtnigo/Fh
+ uUDxcD3nPXSYiSw2S5gTpoKKquVeBJQzBCsYRtPQAfnr5P2C1TOFn7trxHsrwJ2qYUtw
+ 3ttTSUuxIZyd6TWGDbOUxeH5OtYWYSRLiVgVN8yJwHT8RIfePNN0vbGtV9jwYvOD1Fad
+ qkew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796760995; x=1797365795;
+ d=1e100.net; s=20260707; t=1796761004; x=1797365804;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=acKMGISwuTptssRsT8HV98UsbZjBZIMNpvCxyEdjytg=;
- b=oqGGafDUs4mJorV1F2J1xK8mjprlM6hnDeqYifwnYbDYGpho6b22Mf35+cYy/z5pAW
- Xu3JSRGcWzCSSphLGDvHawi096YYqA2uF67LVOIW+3mEm2tZ9J8brR1kxqEAgs+Odqv0
- RGGuFn84mPkSMFB4/Uzt4y+leH4n6f3uKxvjFiYZktYfa08hA/V8tRGX6nLKX0qkio9P
- w+KhF/NQ7KxLRrZ6vCcFsOMfByg6ELenAItLpvlEOF2gpLkfXnpdUHRFWRy2zZ9Uy/aQ
- 0Wb+uN+ACfx1Jj5bzieAyVR3u1TKNvnCeKWwqUJuRTaQtZiJozaIqMQvLqlXX3brdMKb
- u0Vg==
-X-Gm-Message-State: AB4q+uEYjOn16tDeq2dtPIprCmgBidxN9+FARvT8J78gda+zJoFHGVCt
- c0yoaKhlKBtHHW9FmdzsHAmwcHT7h4e1BG64QjFcZb/DwZs3X0cMOJS1r/GJICMB5RwxZxfhCiP
- aBWoNBa3Mqo7ZBg==
-X-Received: from qvhq4.prod.google.com ([2002:ad4:5ca4:0:b0:923:b2f0:b37b])
+ bh=triP0IZT5SYc1EnaSRX2hdKTTOLHmsXjV/bG3eqlT9A=;
+ b=qdWSVNoib/uWVlL12zxqM0Vd3Aqw4VrHsl3roz8PShF3kWS82paF0JIulm61VnyfmG
+ zXf6I9gS4VqKXPFxw+/zzrVg0TZtZgb5uQDQ1nKVjP/7ksRBMBbURGHbs+l9nyaE7TBo
+ bFqPKr4pLM58CWCbaA0TIRxPPL2Kju1DcmAcO/4u3f+vDm8LawQS7ewSWo7PvjmPBLNg
+ jKXo6Nm94gz68ixilUyDuhUrlAD9oci2UdN+B/o63KDlqkGZW7pv04Hh3vRSCtjUk+nG
+ QYasXSlWhftkS1qj8Qh319Hg7WRJerhTf781pjF8B11udihBldw/ScMnefC7keKvwRmX
+ UEDg==
+X-Gm-Message-State: AB4q+uGNI9Qo9DqYrW9H9tT8eVI+rjEw7JyJWjlOm40vXvt2mR1O8D4Z
+ x6vTCkkSIKTv7kQKYGS/pt3q7M0Yt7veSSrZazUiIcyB8iaoiAHURmo/pGiQGTszE4VVcd7RXDj
+ oOvGRvlqsJw2jLdTZLrVgNbzrGXAY7iAcY7Rg3lWvsZLNXTDtpIhq7y7UEGVm9JxypknuaEvEhx
+ JLO4dHuUufDp80fCYur1HCxmkA40wmQPlPXpGf7DiaOXsjht/y4w6ugNIv
+X-Received: from ywbfl17.prod.google.com
+ ([2002:a05:690c:3391:b0:8ab:3506:f904])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:2503:b0:91f:22c1:65f6 with SMTP id
- 6a1803df08f44-923c37087c3mr3954786d6.38.1796760995064; 
- Tue, 08 Dec 2026 12:16:35 -0800 (PST)
-Date: Tue,  8 Dec 2026 15:16:34 -0500
-In-Reply-To: <CAC0gqY5+h4=+=V32SsKnBiUVAi30dpKaUXrT9Z_ihe1uRPRcHg@mail.gmail.com>
+ 2002:a05:690c:298:b0:8b4:ccfc:e38a with SMTP id
+ 00721157ae682-8b735a366e4mr1941637b3.25.1796761003539; 
+ Tue, 08 Dec 2026 12:16:43 -0800 (PST)
+Date: Tue,  8 Dec 2026 15:16:39 -0500
+In-Reply-To: <20261208201639.12380-1-gildekel@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261205040312.350521-1-gildekel@google.com>
- <20261205040312.350521-3-gildekel@google.com>
- <CAC0gqY5+h4=+=V32SsKnBiUVAi30dpKaUXrT9Z_ihe1uRPRcHg@mail.gmail.com>
+References: <20261208201639.12380-1-gildekel@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208201634.11830-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t v4 2/2] tests/kms_setmode: Skip non-scanout sinks
+Message-ID: <20261208201639.12380-3-gildekel@google.com>
+Subject: [PATCH i-g-t v5 2/2] tests/kms_setmode: Skip non-scanout sinks
 From: Gil Dekel <gildekel@google.com>
-To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org, Karthik B S <karthik.b.s@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>, 
+To: igt-dev@lists.freedesktop.org
+Cc: Karthik B S <karthik.b.s@intel.com>, Swati Sharma <swati2.sharma@intel.com>,
  Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
  Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Jani Nikula <jani.nikula@intel.com>, 
  Melissa Wen <mwen@igalia.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
  Alex Hung <alex.hung@amd.com>,
- Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+ Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, 
+ Mark Yacoub <markyacoub@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -80,29 +80,133 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+Unlike tests that iterate igt_display_t outputs via
+igt_output_is_connected(), kms_setmode enumerates raw drmModeRes
+connector combinations directly on a legacy DRM fd. On drivers that
+expose writeback or non-scanout VIRTUAL connectors alongside physical
+displays, kms_setmode pairs those connectors with CRTCs and fails its
+legacy modeset combinations.
 
-On Tue, Dec 8, 2026 at 12:45 PM Mark Yacoub <markyacoub@google.com> wrote:
->
-> > +     igt_display_require(&display, drm_fd);
->
-> One small behavior change: igt_display_require() also does
-> igt_require(DRM_CAP_VBLANK_HIGH_CRTC) and forces VGA connectors on, so
-> kms_setmode now picks those up too. Neither is a problem in practice,
-> but it might be worth a word in the commit message.
->
-> Reviewed-by: Mark Yacoub <markyacoub@google.com>
+Initialize a temporary igt_display_t once in kms_setmode's fixture to
+record output->non_scanout_sink for each connector ID, drop
+DRM_CLIENT_CAP_ATOMIC afterwards so legacy setcrtc behavior is
+preserved, and skip non-scanout connectors in get_connectors(). Note
+that igt_display_require() also requires DRM_CAP_VBLANK_HIGH_CRTC and
+runs igt_enable_connectors() (forcing disconnected VGA connectors on).
 
-Good point; documented both side effects in the commit message and
-collected your Reviewed-by for v5. Sending v5 shortly.
+Cc: Karthik B S <karthik.b.s@intel.com>
+Cc: Swati Sharma <swati2.sharma@intel.com>
+Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+Cc: Jani Nikula <jani.nikula@intel.com>
+Cc: Melissa Wen <mwen@igalia.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Alex Hung <alex.hung@amd.com>
+Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Cc: Mark Yacoub <markyacoub@google.com>
+Reviewed-by: Mark Yacoub <markyacoub@google.com>
+Assisted-by: Claude:claude-fable-5.2
+Signed-off-by: Gil Dekel <gildekel@google.com>
+---
 
-Thanks,
-Gil
+Notes:
+    v5:
+    - Note DRM_CAP_VBLANK_HIGH_CRTC and VGA forcing side effects of
+      igt_display_require() in commit message (Mark).
+    - Collect Reviewed-by from Mark Yacoub; rebase on master.
+    v4:
+    - No code changes; rebased on master and expanded Cc list.
+    v3:
+    - Split out from patch 1/2 into its own patch (Jani).
+    - Match connectors by KMS connector ID via for_each_output().
+
+ tests/kms_setmode.c | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/tests/kms_setmode.c b/tests/kms_setmode.c
+index 702261581..cc1b6edc7 100644
+--- a/tests/kms_setmode.c
++++ b/tests/kms_setmode.c
+@@ -92,6 +92,7 @@
+ 
+ static int drm_fd;
+ static drmModeRes *drm_resources;
++static bool *non_scanout_sink;
+ static int filter_test_id;
+ static bool dry_run;
+ static bool extended = false;
+@@ -895,6 +896,9 @@ static int get_connectors(drmModeRes *resources, int *connector_idxs,
+ 		igt_assert_lt(connector_idx, resources->count_connectors);
+ 		connector_id = resources->connectors[connector_idx];
+ 
++		if (non_scanout_sink[connector_idx])
++			goto err;
++
+ 		if (get_one_connector(resources, connector_id, &cconfs[i]) < 0)
+ 			goto err;
+ 
+@@ -1047,6 +1051,36 @@ static void restore_cpu_deep_sleep_at_exit(int sig)
+ 	igt_pm_enable_cpu_deep_sleep();
+ }
+ 
++/*
++ * kms_setmode enumerates connectors directly on a legacy fd; run
++ * igt_display_require() once in the fixture to classify non-scanout
++ * sinks, then drop DRM_CLIENT_CAP_ATOMIC again.
++ */
++static void find_non_scanout_sinks(void)
++{
++	igt_display_t display;
++	igt_output_t *output;
++
++	non_scanout_sink = calloc(drm_resources->count_connectors,
++				  sizeof(*non_scanout_sink));
++	igt_assert(non_scanout_sink);
++	if (dry_run || !drm_resources->count_connectors ||
++	    !drm_resources->count_crtcs)
++		return;
++
++	igt_display_require(&display, drm_fd);
++	for (int i = 0; i < drm_resources->count_connectors; i++) {
++		for_each_output(&display, output) {
++			if (output->id == drm_resources->connectors[i]) {
++				non_scanout_sink[i] = output->non_scanout_sink;
++				break;
++			}
++		}
++	}
++	igt_display_fini(&display);
++	drmSetClientCap(drm_fd, DRM_CLIENT_CAP_ATOMIC, 0);
++}
++
+ static int opt_handler(int opt, int opt_index, void *data)
+ {
+ 	switch (opt) {
+@@ -1103,6 +1137,8 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
+ 		drm_resources = drmModeGetResources(drm_fd);
+ 		igt_require(drm_resources);
+ 
++		find_non_scanout_sinks();
++
+ 		max_dotclock = igt_get_max_dotclock(drm_fd);
+ 	}
+ 
+@@ -1143,6 +1179,7 @@ int igt_main_args("det:", NULL, help_str, opt_handler, NULL)
+ 	}
+ 
+ 	igt_fixture() {
++		free(non_scanout_sink);
+ 		drmModeFreeResources(drm_resources);
+ 		drm_close_driver(drm_fd);
+ 	}
+-- 
+Gil Dekel, Senior SWE, Google | Android Laptops & Tablets Display
+
