@@ -2,38 +2,37 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AE1606A334
-	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 15:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A80A606A691
+	for <igt-dev@archiver.kernel.org>; Tue,  8 Dec 2026 15:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mVaKMXy0
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=CFyF4Qc8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1775710FB63;
-	Tue,  8 Dec 2026 15:21:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D568A10E751;
+	Tue,  8 Dec 2026 15:22:23 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A50B10FB63
- for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 15:18:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE94810FB73
+ for <igt-dev@lists.freedesktop.org>; Tue,  8 Dec 2026 15:18:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=EudMfOI+Imav+6PzYuH523EkYd7ajoVJfMmyyLXcxA0=;
- t=1796743108; x=2112103108; b=mVaKMXy0hRLwTK3j3NLAigY/aGpI+vqXRe4vROJia6vO7ze
- n6G4936XUO7dulyGemN5tgeqiTQGL1s7GN3DNDHkQSc/oe93Er0UKg9Qzk0oP8d9dLptbVy66UtER
- 6eyQSPQxuaUGrjLXqEy1M90xdvyWI9ZyeVP9+X4BbHwK6pHjeJ5H2e0zXpFRm0mo+ZxxFBPQCeRKM
- Uq9lSLcnNqcPxNXubCksKb4G3YSgbaRa6L/wZ4LH7CZPmKMXZloi4a0IEkgnn6o8Hpk66OZ9rCrEd
- OUHc+rEGfPtqzLJQjKHAt34AoFzQ7fXJHAZ3mROmxjAvWN25hgexrhBo1g7NoBZA==;
+ Cc:To:From:From:Reply-To; bh=kILB2C+wlDIF8agltGcnEwpBLRAUWrKH4J8hQbKT0qc=;
+ t=1796743109; x=2112103109; b=CFyF4Qc8KnX4brzpWhgX7IDnd2AgXqFsbocS1nySB30K+Qi
+ V5Jcvkbue9qCqiD9Um4jNI7sJ5ValIK1C/iEHsrH+ajzq34h9xw/hpdpGeFhDJQ/363EfidJLS+UD
+ jTX7exgLdqnEapB3Ht7QlpQwQhRBDmQQ17LyqzIwVKTChq41VTgOVzF820K4xPRT7liGaeWcceZW/
+ CW3fHvM6r/Te4Bu4QSVlSx5TFxqU5q8l6TDfvK5lhJMMg6qASyszD020GB9iqPTfugXjcz0LXRzRq
+ iKhD8SfqStSNNmhaOWF1QMCGPW76aUcMfH/M5qnPICdhkggwq9tYDY6KnkkEz4fw==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xawxW-00000003Wuc-42yU; Tue, 08 Dec 2026 16:18:27 +0100
+ id 1xawxY-00000003Wus-0uXu; Tue, 08 Dec 2026 16:18:28 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: igt-dev@lists.freedesktop.org
 Cc: David Francis <David.Francis@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH i-g-t v2 3/9] tests/amd/amd_ctx_rename: Add test for context
- renaming
-Date: Tue,  8 Dec 2026 15:18:12 +0000
-Message-ID: <20261208151818.40598-4-tvrtko.ursulin@igalia.com>
+Subject: [PATCH i-g-t v2 5/9] tests/amd/criu: Test with more than one buffer
+Date: Tue,  8 Dec 2026 15:18:14 +0000
+Message-ID: <20261208151818.40598-6-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261208151818.40598-1-tvrtko.ursulin@igalia.com>
 References: <20261208151818.40598-1-tvrtko.ursulin@igalia.com>
@@ -58,430 +57,126 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Basic tests for the context renaming plus some stress testing inspired by
-(and code lifted with minor adaptations) by gem_change_handle.
+Add a subtest which creates and maps multiple buffer objects.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: David Francis <David.Francis@amd.com>
+Reviewed-by: David Francis <David.Francis@amd.com>
 ---
- tests/amdgpu/amd_ctx_rename.c | 395 ++++++++++++++++++++++++++++++++++
- tests/amdgpu/meson.build      |   1 +
- 2 files changed, 396 insertions(+)
- create mode 100644 tests/amdgpu/amd_ctx_rename.c
+ tests/amdgpu/amd_criu.c | 65 +++++++++++++++++++++++++++--------------
+ 1 file changed, 43 insertions(+), 22 deletions(-)
 
-diff --git a/tests/amdgpu/amd_ctx_rename.c b/tests/amdgpu/amd_ctx_rename.c
-new file mode 100644
-index 000000000000..7104bcc51ffb
---- /dev/null
-+++ b/tests/amdgpu/amd_ctx_rename.c
-@@ -0,0 +1,395 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright (c) 2026 Valve Corporation
-+ */
-+#include <sys/ioctl.h>
+diff --git a/tests/amdgpu/amd_criu.c b/tests/amdgpu/amd_criu.c
+index 8d3cc6c5ee55..e83034e9502c 100644
+--- a/tests/amdgpu/amd_criu.c
++++ b/tests/amdgpu/amd_criu.c
+@@ -21,37 +21,48 @@ static void wait_checkpoint(void)
+ #define MAP_BO		(1 << 1)
+ #define MMAP_BO		(1 << 2)
+ #define DO_FORK		(1 << 3)
++#define MULTI_BO	(1 << 4)
+ 
+ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ {
+-	amdgpu_bo_handle bo;
+-	amdgpu_va_handle va;
+-	uint64_t gva;
++	const int num_bos = (flags & MULTI_BO) ? 10 : 1;
++	amdgpu_bo_handle bo[10];
++	amdgpu_va_handle va[10];
++	uint64_t gva[10];
+ 	void *addr;
+-	int ret;
++	int i, ret;
+ 
+ 	if (flags & CREATE_BO) {
+ 		struct amdgpu_bo_alloc_request alloc = {
+ 			.alloc_size = BUFFER_SIZE,
+ 			.preferred_heap = AMDGPU_GEM_DOMAIN_GTT,
+ 		};
+-		ret = amdgpu_bo_alloc(dev, &alloc, &bo);
+-		igt_assert_eq(ret, 0);
 +
-+#include "igt.h"
-+#include "drmtest.h"
-+
-+#include <amdgpu.h>
-+#include <amdgpu_drm.h>
-+
-+#include "lib/amdgpu/amd_memory.h"
-+
-+
-+#define LOCAL_AMDGPU_CTX_OP_CHANGE_HANDLE 7
-+
-+#define RACE_DURATION_SEC (5)
-+
-+static int __ctx_create(int fd, int prio, uint32_t *handle)
-+{
-+	union drm_amdgpu_ctx ctx = {
-+		.in.op = AMDGPU_CTX_OP_ALLOC_CTX,
-+		.in.priority = prio,
-+	};
-+	int ret;
-+
-+	ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx);
-+	if (ret == 0)
-+		*handle = ctx.out.alloc.ctx_id;
-+	else
-+		ret = -errno;
-+
-+	return ret;
-+}
-+
-+static uint32_t ctx_create(int fd, int prio)
-+{
-+	uint32_t handle = 0;
-+	int ret;
-+
-+	ret = __ctx_create(fd, prio, &handle);
-+	igt_assert_eq(ret, 0);
-+
-+	return handle;
-+}
-+
-+static int __ctx_free(int fd, uint32_t handle)
-+{
-+	union drm_amdgpu_ctx ctx = {
-+		.in.op = AMDGPU_CTX_OP_FREE_CTX,
-+		.in.ctx_id = handle,
-+	};
-+	int ret;
-+
-+	ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx);
-+	if (ret)
-+		ret = -errno;
-+
-+	return ret;
-+}
-+
-+static void ctx_free(int fd, uint32_t handle)
-+{
-+	int ret = __ctx_free(fd, handle);
-+
-+	igt_assert_eq(ret, 0);
-+}
-+
-+static int __ctx_rename(int fd, uint32_t src, uint32_t dest)
-+{
-+	union drm_amdgpu_ctx ctx = {
-+		.in.op = LOCAL_AMDGPU_CTX_OP_CHANGE_HANDLE,
-+		.in.ctx_id = src,
-+		.in.flags = dest,
-+	};
-+	int ret;
-+
-+	ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx);
-+	if (ret)
-+		ret = -errno;
-+
-+	return ret;
-+}
-+
-+static void invalid_source(int fd)
-+{
-+	int ret;
-+
-+	ret = __ctx_rename(fd, 0, 0);
-+	igt_assert_eq(ret, -EINVAL);
-+}
-+
-+static void invalid_destination(int fd)
-+{
-+	uint32_t ctx;
-+	int ret;
-+
-+	ctx = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ret = __ctx_rename(fd, ctx, 0);
-+	ctx_free(fd, ctx);
-+
-+	igt_assert_eq(ret, -EINVAL);
-+}
-+
-+static void no_source(int fd)
-+{
-+	int ret;
-+
-+	ret = __ctx_rename(fd, 1, 2);
-+	igt_assert_eq(ret, -ENOENT);
-+}
-+
-+static void destination_taken(int fd)
-+{
-+	uint32_t ctx[2];
-+	int ret;
-+
-+	ctx[0] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ctx[1] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ret = __ctx_rename(fd, ctx[0], ctx[1]);
-+	ctx_free(fd, ctx[0]);
-+	ctx_free(fd, ctx[1]);
-+
-+	igt_assert_eq(ret, -EBUSY);
-+}
-+
-+static void same_destination(int fd)
-+{
-+	uint32_t ctx[2];
-+	int ret;
-+
-+	ctx[0] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ctx[1] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ret = __ctx_rename(fd, ctx[0], ctx[0]);
-+	ctx_free(fd, ctx[0]);
-+	ctx_free(fd, ctx[1]);
-+
-+	igt_assert_eq(ret, -EINVAL);
-+}
-+
-+static void good_rename(int fd)
-+{
-+	uint32_t ctx;
-+	int ret;
-+
-+	ctx = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	ret = __ctx_rename(fd, ctx, ctx + 1);
-+	ctx_free(fd, ctx + 1);
-+
-+	igt_assert_eq(ret, 0);
-+}
-+
-+struct change_handle_thread_data {
-+	int fd;
-+	uint32_t handles[4];
-+	bool running;
-+	int unexpected_errno;
-+	pthread_barrier_t barrier;
-+};
-+
-+static void set_up_context(struct change_handle_thread_data *data, int fd)
-+{
-+	data->handles[0] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	igt_assert_neq(data->handles[0], 0);
-+	data->handles[1] = ctx_create(fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+	igt_assert_neq(data->handles[1], 0);
-+
-+	data->fd = fd;
-+	data->handles[2] = max(data->handles[0], data->handles[1]) + 0x10;
-+	data->handles[3] = max(data->handles[0], data->handles[1]) + 0x20;
-+	data->unexpected_errno = 0;
-+	__atomic_store_n(&data->running, true, __ATOMIC_RELEASE);
-+
-+	pthread_barrier_init(&data->barrier, NULL, 2);
-+}
-+
-+/* Race condition test threads */
-+
-+static void *change_handle_thread(void *arg)
-+{
-+	struct change_handle_thread_data *data = arg;
-+	uint32_t *h = data->handles;
-+	uint32_t old, new;
-+	int ret;
-+
-+	pthread_barrier_wait(&data->barrier);
-+
-+	while (__atomic_load_n(&data->running, __ATOMIC_ACQUIRE)) {
-+		old = h[rand() % 4];
-+		new = h[rand() % 4];
-+		ret = __ctx_rename(data->fd, old, new);
-+		/*
-+		 * Expected errors:
-+		 * - ENOENT: old handle invalid
-+		 * - EBUSY: target handle occupied
-+		 * - EINVAL: old and new handle are the same
-+		 */
-+		if (ret != 0 && errno != ENOENT && errno != EBUSY && old != new)
-+			data->unexpected_errno = errno;
-+
-+		sched_yield();
-+	}
-+
-+	return NULL;
-+}
-+
-+static void *close_recreate_thread(void *arg)
-+{
-+	struct change_handle_thread_data *data = arg;
-+	uint32_t *h = data->handles;
-+	uint32_t handle;
-+	int ret, i = 0;
-+
-+	pthread_barrier_wait(&data->barrier);
-+
-+	while (__atomic_load_n(&data->running, __ATOMIC_ACQUIRE)) {
-+		/* Close a handle; keep trying until success */
-+		while (true) {
-+			ret = __ctx_free(data->fd, h[i]);
-+			if (ret == 0)
-+				break;
-+
-+			i  = (i + 1) % 4;
-+
-+			if (!__atomic_load_n(&data->running, __ATOMIC_ACQUIRE))
-+				return NULL;
++		for (i = 0; i < num_bos; i++) {
++			ret = amdgpu_bo_alloc(dev, &alloc, &bo[i]);
++			igt_assert_eq(ret, 0);
 +		}
-+
-+		/* Open a handle */
-+		handle = ctx_create(data->fd, AMDGPU_CTX_PRIORITY_NORMAL);
-+
-+		/* If the opened handle isn't one of the four ones being
-+		 * shuffled, change_handle it in. Keep trying until success.
-+		 */
-+		if (handle != h[0] && handle != h[1] && handle != h[2] && handle != h[3]) {
-+			while (true) {
-+				ret = __ctx_rename(data->fd, handle, h[i]);
-+				if (ret == 0)
-+					break;
-+
-+				if (ret != 0 && errno != ENOENT && errno != EBUSY)
-+					data->unexpected_errno = errno;
-+
-+				i  = (i + 1) % 4;
-+
-+				if (!__atomic_load_n(&data->running, __ATOMIC_ACQUIRE))
-+					return NULL;
-+			}
+ 	}
+ 
+ 	if (flags & MAP_BO) {
+-		ret = amdgpu_va_range_alloc(dev, amdgpu_gpu_va_range_general,
+-					    BUFFER_SIZE, 0, 0, &gva, &va, 0);
+-		igt_assert_eq(ret, 0);
++		for (i = 0; i < num_bos; i++) {
++			ret = amdgpu_va_range_alloc(dev,
++						    amdgpu_gpu_va_range_general,
++						    BUFFER_SIZE, 0, 0, &gva[i],
++						    &va[i], 0);
++			igt_assert_eq(ret, 0);
+ 
+-		ret = amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0,
+-				      AMDGPU_VA_OP_MAP);
+-		igt_assert_eq(ret, 0);
++			ret = amdgpu_bo_va_op(bo[i], 0, BUFFER_SIZE, gva[i], 0,
++					      AMDGPU_VA_OP_MAP);
++			igt_assert_eq(ret, 0);
 +		}
-+
-+		sched_yield();
+ 	}
+ 
+ 	if (flags & MMAP_BO) {
+-		ret = amdgpu_bo_cpu_map(bo, &addr);
+-		igt_assert_eq(ret, 0);
++		for (i = 0; i < num_bos; i++) {
++			ret = amdgpu_bo_cpu_map(bo[i], &addr);
++			igt_assert_eq(ret, 0);
++		}
+ 	}
+ 
+ 	if (flags & DO_FORK) {
+@@ -66,19 +77,25 @@ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ 	}
+ 
+ 	if (flags & MMAP_BO) {
+-		ret = amdgpu_bo_cpu_unmap(bo);
+-		igt_assert_eq(ret, 0);
++		for (i = 0; i < num_bos; i++) {
++			amdgpu_bo_cpu_unmap(bo[i]);
++			igt_assert_eq(ret, 0);
++		}
+ 	}
+ 
+ 	if (flags & MAP_BO) {
+-		ret = amdgpu_bo_va_op(bo, 0, BUFFER_SIZE, gva, 0,
+-				      AMDGPU_VA_OP_UNMAP);
+-		igt_assert_eq(ret, 0);
+-		amdgpu_va_range_free(va);
++		for (i = 0; i < num_bos; i++) {
++			ret = amdgpu_bo_va_op(bo[i], 0, BUFFER_SIZE, gva[i], 0,
++					      AMDGPU_VA_OP_UNMAP);
++			igt_assert_eq(ret, 0);
++			amdgpu_va_range_free(va[i]);
++		}
+ 	}
+ 
+-	if (flags & CREATE_BO)
+-		amdgpu_bo_free(bo);
++	if (flags & CREATE_BO) {
++		for (i = 0; i < num_bos; i++)
++			amdgpu_bo_free(bo[i]);
 +	}
+ }
+ 
+ int igt_main()
+@@ -116,6 +133,10 @@ int igt_main()
+ 	igt_subtest("map-and-mmap-one")
+ 		basic(dev, CREATE_BO | MAP_BO | MMAP_BO);
+ 
++	igt_describe("Map and mmap multiple buffer objects");
++	igt_subtest("map-and-mmap-multiple")
++		basic(dev, CREATE_BO | MAP_BO | MMAP_BO | MULTI_BO);
 +
-+	return NULL;
-+}
-+
-+/* Race condition tests */
-+
-+/**
-+ * test_race_change_change - Test for race conditions of change_handle against itself
-+ *
-+ * Start two threads, each of which constantly attempt changes between four different handles
-+ * Try to catch race conditions such as changing same handle to two different handles,
-+ * Changing two handles to the same handle, changing a handle to a handle itself being changed,
-+ * etc.
-+ */
-+static void test_race_change_change(int fd)
-+{
-+	pthread_t thread_change_1, thread_change_2;
-+	struct change_handle_thread_data data = {};
-+	int num_handles, ret;
-+
-+	set_up_context(&data, fd);
-+
-+	/* Start both threads simultaneously */
-+	igt_assert_eq(pthread_create(&thread_change_1, NULL, change_handle_thread, &data), 0);
-+	igt_assert_eq(pthread_create(&thread_change_2, NULL, change_handle_thread, &data), 0);
-+
-+	/* Let them race */
-+	sleep(RACE_DURATION_SEC);
-+
-+	__atomic_store_n(&data.running, false, __ATOMIC_RELEASE);
-+	pthread_join(thread_change_1, NULL);
-+	pthread_join(thread_change_2, NULL);
-+
-+	pthread_barrier_destroy(&data.barrier);
-+
-+	igt_assert_eq(data.unexpected_errno, 0);
-+
-+	/* Exactly two gem objects should still exist */
-+	num_handles = 0;
-+	for (int i = 0; i < 4; i++) {
-+		ret = __ctx_free(fd, data.handles[i]);
-+
-+		if (ret == 0)
-+			num_handles++;
-+		else
-+			igt_assert_eq(ret, -EINVAL);
-+	}
-+
-+	igt_assert_eq(num_handles, 2);
-+}
-+
-+/**
-+ * test_race_change_create_close - Test for race conditions of change_handle against gem create / close
-+ *
-+ * Start two threads, one of which attempts to change between four handles while the other alternates
-+ * closing a gem handle and creating new ones. Test for race conditions such as change a handle that's
-+ * being closed or change a handle to a value that's being created.
-+ */
-+static void test_race_change_create_close(int fd)
-+{
-+	pthread_t thread_change, thread_create_close;
-+	struct change_handle_thread_data data = {};
-+	int num_handles, ret;
-+
-+	set_up_context(&data, fd);
-+
-+	/* Start both threads simultaneously */
-+	igt_assert_eq(pthread_create(&thread_change, NULL, change_handle_thread, &data), 0);
-+	igt_assert_eq(pthread_create(&thread_create_close, NULL, close_recreate_thread, &data), 0);
-+
-+	/* Let them race */
-+	sleep(RACE_DURATION_SEC);
-+
-+	__atomic_store_n(&data.running, false, __ATOMIC_RELEASE);
-+	pthread_join(thread_change, NULL);
-+	pthread_join(thread_create_close, NULL);
-+
-+	pthread_barrier_destroy(&data.barrier);
-+
-+	igt_assert_eq(data.unexpected_errno, 0);
-+
-+	/* Depending on where create / close ended up, there can be 1 or 2 handles open */
-+	num_handles = 0;
-+	for (int i = 0; i < 4; i++) {
-+		ret = __ctx_free(fd, data.handles[i]);
-+
-+		if (ret == 0)
-+			num_handles++;
-+		else
-+			igt_assert_eq(ret, -EINVAL);
-+	}
-+
-+	igt_assert(num_handles >= 1 && num_handles <= 2);
-+}
-+
-+int igt_main()
-+{
-+	int fd = -1;
-+
-+	igt_fixture() {
-+		if (geteuid() == 0)
-+			fd = drm_open_driver(DRIVER_AMDGPU);
-+		else
-+			fd = drm_open_driver_render(DRIVER_AMDGPU);
-+	}
-+
-+	igt_describe("Invalid source");
-+	igt_subtest("invalid-source")
-+		invalid_source(fd);
-+
-+	igt_describe("Invalid destination");
-+	igt_subtest("invalid-destination")
-+		invalid_destination(fd);
-+
-+	igt_describe("No source");
-+	igt_subtest("no-source")
-+		no_source(fd);
-+
-+	igt_describe("Destination taken");
-+	igt_subtest("destination-taken")
-+		destination_taken(fd);
-+
-+	igt_describe("Same destination");
-+	igt_subtest("same-destination")
-+		same_destination(fd);
-+
-+	igt_describe("Good rename");
-+	igt_subtest("good-rename")
-+		good_rename(fd);
-+
-+	igt_describe("Race: Changing handle vs. Changing handle");
-+	igt_subtest("race-change-change")
-+		test_race_change_change(fd);
-+
-+	igt_describe("Race: Changing handle vs. Create / Close");
-+	igt_subtest("race-change-create-close")
-+		test_race_change_create_close(fd);
-+
-+	igt_fixture() {
-+		drm_close_driver(fd);
-+	}
-+}
-diff --git a/tests/amdgpu/meson.build b/tests/amdgpu/meson.build
-index 4c4ad9d0bd6d..b3ef01ecd0ed 100644
---- a/tests/amdgpu/meson.build
-+++ b/tests/amdgpu/meson.build
-@@ -13,6 +13,7 @@ if libdrm_amdgpu.found()
- 			  'amd_cross_gpu_sync',
- 			  'amd_cp_dma_misc',
- 			  'amd_cs_nop',
-+			  'amd_ctx_rename',
- 			  'amd_cursor_overlay',
- 			  'amd_deadlock',
- 			  'amd_dmabuf_unload',
+ 	igt_describe("Map and mmap one buffer object, then fork");
+ 	igt_subtest("map-mmap-fork")
+ 		basic(dev, CREATE_BO | MAP_BO | MMAP_BO | DO_FORK);
 -- 
 2.56.0
 
