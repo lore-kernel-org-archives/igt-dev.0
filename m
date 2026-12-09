@@ -2,145 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F93B606A31A
-	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 22:42:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MU5cT4zv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4EB606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 22:43:46 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE29510E217;
-	Wed,  9 Dec 2026 22:42:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 055BF112726
- for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 22:39:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796855984; x=1828391984;
- h=from:to:cc:subject:date:message-id:
- content-transfer-encoding:mime-version;
- bh=kmULETeNCMTtLUI/BkcJDIJ/HutkW5JQ6AmYBrcfVjU=;
- b=MU5cT4zvPzOfAFygIO/bU+Ep2Y8U2lNpcTa0d3+IfoPXBCtlCc8K473a
- GFWsq1xtBvhvIoYfQcjXz7tD0dnV8wP7au9z6i0CEMelS6MR+t3rOdN51
- yk//EJjJCSP/D/ig474GR/T7NKnAqmb05atMKNlEKiNv0H2/mKb1ZF/eE
- ereEyOTyeC0wLovZXWVeFlM8ggwCnMJDdp2mYR/NryeAHrHDoWfPyB3NN
- ZlcKlPiVAaBgvfh1yY3j2W+q3TupUJw34XPd5NpFe3jIZWmcGkO/BaJjq
- S7Z9L8faTJp7RBfVclGJ6ryXoIVlSOhOJ3ySXE05WQRuD9+u0GwVpJ36J w==;
-X-CSE-ConnectionGUID: 6C6xVimoSo2HCD+dj3EFVw==
-X-CSE-MsgGUID: j/L6Hy3DTxiCO43lWhMGNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5746553"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5746553"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 14:39:33 -0800
-X-CSE-ConnectionGUID: HzRJObIKRI6ZPgBXobT1iw==
-X-CSE-MsgGUID: mzQX0o3LSfCc+O7PiY1yXw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15938596"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 14:39:33 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 14:39:33 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 14:39:33 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.39) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 14:39:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W8PUetgZLVSDKH6Fhs5MNrmnH/IVhlx6Dd7ilYrKS9Ii0TwzhUuVF6SAgJX4vzZaf29gTvc9s28gDPiFAKBoXLBdXA2q3fcVZTwxc067g9kHCTSZ8+iUCoMjHu8oub7id7pJq+jEYf0elEWwYZJZ/8J/xqpQRflP77jQyZ98P4VBe9bKufrluEDs2hTZ8cxqfwkZNAneA27vQ/7aTDxD0rFxhQzBq6S1PSwRrQqAXwhmhD9LuHwRxfdvORn5X75j+D0YdCDe0AC0Sar9Ib10CRjC4Z4FRA7y7fAj2tyqYTLnNb43+lE28MbA/kmXUdUTHDXEn/cETUkNV0OsiLtXXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kmULETeNCMTtLUI/BkcJDIJ/HutkW5JQ6AmYBrcfVjU=;
- b=HoSoXkwsnqjAWPKMFzrolsChrUVKU4BiUoF8JNCgO6oNjNJAVthCpII0jguRv2/XOWDvQPSvRz5OtTB+JaH58vih9xnX9H7edjVXpvvMWnN0nRrYZSoc6+mDRVZIuNfhf+iMiG5ZfivCM2YzqNliBPeAMFr1JiABvVVCso256osADYCIgiFBLkC/jzSyEjKsXMm0PcabnVO2nGcE18XazCbbK+x7PrDZknlkxFOWVw/5XDtxcb2G/4stftOS8SyrMPPpRVzpCjy/rWKPSUHxsSghEOPtcdomyrbG/Bjo4xwu7ZEV7TujFa4Aj9cpdJMjZasMkBxK5/AytDJW4sSnDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- DM6PR11MB4595.namprd11.prod.outlook.com (2603:10b6:5:2ac::16) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Wed, 9 Dec 2026 22:39:30 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 22:39:30 +0000
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: <igt-dev@lists.freedesktop.org>
-CC: <kamil.konieczny@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH i-g-t 0/2] tests/intel/xe_query: Add query-workarounds
-Date: Wed,  9 Dec 2026 17:39:17 -0500
-Message-ID: <cover.1796855763.git.rodrigo.vivi@intel.com>
-X-Mailer: git-send-email 2.56.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ2P221CA0001.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:a03:5db::15) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C5DBB10ECC1;
+	Wed,  9 Dec 2026 22:43:45 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E177112738;
+ Wed,  9 Dec 2026 22:41:42 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============2496986796464207482=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM6PR11MB4595:EE_
-X-MS-Office365-Filtering-Correlation-Id: cb99f490-e18e-486d-ef9c-08df564549fb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|5023799004|18002099003|260925022911599003|10067099003|260925021911599003|260925021311599003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: E0jjRXCLaVf5f3zFyzlletOxdkKe9GXoqN2UaGa52YM1UB9fPz9bC+MIXYZoF/t0NMBi0ks/HUDP2SUVJnjJQFwG3UZaXx2ton7MAbDWv4o5JsMdxPfMosRHRJRUqovSmYk75NILMzjVPDrxNVyZMn5HJi5C09dh+vPq5Y0pksP9EkXfD8xTQLQxQx9yA3jWf8HorVkW+6vyE0BtYSZejU1HlaI37rAmHx01SilqzqhKcTZBwtXTK6TfdMKEzCEt+oeSAaQ2m3wUZtph46XVUb1twid1kw24Ubx+CFZgXre/cGYk3g6Fi3IhUyBYOVfEqSJ0wrGt6JZrNvCg8gD1tanxqMeNXgOFsjmIih0TGJ47C4YDjCSPvnQ0BgOce4z0hdQScNKeWRuAVl01e5o1PHFXvicHSKJRDDFCqlHwLeEW2PmmicLPWwpqR/TRBZSc0f00vSIkZjswwXCJWdKUWqem5qk9u5G61xbcxvVe569o2yZErvEJNVLLvB81WxlzA2ocx1lRO/kHWEjKo0Zlr9JmXj2XDUea7iACnziqLZSBJGOvCfTouWIPbHR1Kd79edKA0X5k6E7359f1S7aiEYBsaCLt6RxjBczbVxm0SQ4EPoHsDUvQlP8oVfm9t2IM
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(5023799004)(18002099003)(260925022911599003)(10067099003)(260925021911599003)(260925021311599003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yqTzOWWFS+Kl4MGTvDsIokQvLezg6AiFqTltfVqqdQpAsbTslun3wXvRhi1V?=
- =?us-ascii?Q?hYzo5U6+VCoLkyup4CUuwUhf2IQsB4cT210hLwq3rS7Zl9a25I/gwZN8/moe?=
- =?us-ascii?Q?7g0WeIbmGSKGf4eqKreWqYQ5MFtUaWu6AywpSBRVQK3Vz2nyplmfvbu9R+3k?=
- =?us-ascii?Q?ha3df+a7UwTV5Fxbai/M0Zbg4r/5Slq2S+IbQZ7MJ4Ug3yJTLUoh/4uCPicc?=
- =?us-ascii?Q?eXkcFVjnYvF1OS/0PKmWTtbBGlUAGNQ3eiHSxreEnKQpgRGDBRkLvjoNbFIz?=
- =?us-ascii?Q?vSwIL4wtmK6VhVfHmIhVswiH8mF3iQiFlPHnwpge6ti/9vgLokbWXL9//OaR?=
- =?us-ascii?Q?3TdLdPy1l7IU16vfjEZG57BItuc01sk+5Oh7/iyuVyYyPf3ZV3iiON5bvx0/?=
- =?us-ascii?Q?Xb4VD2aRFW56wrdwpS2hn9cMNioJjqXSy63oXavLfxrW0KQs6l0LBTMftiMQ?=
- =?us-ascii?Q?fnwlFkr0mMWudbJtkCob+JHI2Sg3b8ZqPf3bDXpVGKhm+9JXlan5GxR8+8YC?=
- =?us-ascii?Q?MO/VvkgJL+2Y5wkDPbK9GQIvJSQqLQlXBKg0xcA7kDaA485gO/vnryYIOxJP?=
- =?us-ascii?Q?e6lgGLaNFuqkU/+OhvTdANMUloh4kYOs3rlhyI2elRXh6fH5/7nja+zSZPP9?=
- =?us-ascii?Q?IhwfiaxQOHu/0jMRDZgrUXAoYrXYqwypgxYxEiTpe7bo9nK5aF7WbMC4aPDD?=
- =?us-ascii?Q?NvOI6UFtf9Ugy/ORJPCOZJEn6M5A943M4zEId5wEYL708/ydkLqektxqDth6?=
- =?us-ascii?Q?0wRQpTaXsptcRCHU/lkCDGXQiUiQZNV76Li8XkDCEdXtV+aXoDpCs6cDpxnM?=
- =?us-ascii?Q?Y341VsRLxXbRx5KPYSYjBSD6nR5WxpD8nf3pnNLssPPBpY1qspP3WZNg6NHR?=
- =?us-ascii?Q?G6b/1wh0G/SixsCXDBhpqwpxldrVqGmghXsx7O67OF4HZzlLNfNb0Zz4cZfR?=
- =?us-ascii?Q?B6ufExmb46xrrEWcYEiGuMssoU3Is36IzLNO/C3BKzrcY7pHd5syG1LpK/Ub?=
- =?us-ascii?Q?rurMqNZrE99Yka7BrzXc09u7JUQb4lf00cpF52/ClP1OdBeoElAqzLkkXhJi?=
- =?us-ascii?Q?uqS94M0fClfKmCWyZNc3d/xAudIAtpOu2rNomv35v3MGe/xGIppS77sHD3/d?=
- =?us-ascii?Q?Fy3CJDmI1SmkJ/ADp0UFaVBLQ1oKA7IMl9FjgTIx6njA0SnUcYDsWPx5ZoED?=
- =?us-ascii?Q?sWMQ0ZAwUYa7dOdr9toFVemINAWdqShiLs3WeHS3UhdSQM1Ca/j0/Bo+zLd+?=
- =?us-ascii?Q?KW2OzTtrv3mqES7yLDmk5a4J8mUlehmsytV6mUd3RTpf032dARMC2TZSZPPH?=
- =?us-ascii?Q?tLvtTudyVn06S8mZ+IZZj7cKJz2By3fAa4bMGPztTfRoB/Y0Yu2ut1dNwEfh?=
- =?us-ascii?Q?S0h8sMNVJzg0bW/mYhtR4Ewxsa0AWgUBd1hglURQt266Qe9KlhBfIY03tVNc?=
- =?us-ascii?Q?L5w/xomWhi15kpSOo0KxYUcj3U55a2x6SVksZDjyPYL+/ybqLJwJYDKz+/lB?=
- =?us-ascii?Q?USX9tnvKwg7c3mm8Q6k4bDlrPvpqhWCmH6wO6cO2SQka5JXBf2fKyJcfdgF+?=
- =?us-ascii?Q?a94GA1GFuIms/NCsOPCy9u2gobVodlgLHn6n+zflkEUsKwNLc4DmW9agoowx?=
- =?us-ascii?Q?hLRcnKDkWV/w0SpoglHF5kyByUUtKnY5Mf4hslCgcMs6I7El7RHJOMdfHcTH?=
- =?us-ascii?Q?6U+qzuMuYRP/43QTuLcT7iOaSw5qVFs+Aa8Cx2STqCOXsQ7vHVddgC9Dbuf1?=
- =?us-ascii?Q?5MKv9G/tMQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Kl03jydE86R+XiaZSphd2K1tzwR+fPMwXn/2NMM6YfN/jENXFllEze/asYmZ/UVixN7ndD7t9pwso5NIjT/bMGc1s5SqQmztR2le2cBZB9opYX9IurK9uGz86t/iDJ8xrdMsx1I8U0auSz2navbSPsM1suU7n6FM82EU+KIxfzILfSTt1w36rc1wpKf3QOOKXXyh/Eqb6PMZaSyV1k9A650nSfaaBz1kyb08AYwIfhxpe6N5+DQlAuCMqvpAJ0leTTKZucubjPaOuzDqqWQ9GHKlt3u2NgxAhaPQz9IA7GfDEczqJU8Y6M7oFp/jIyrNDS+BPFsl8ozvhrkpIsDuMA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: cb99f490-e18e-486d-ef9c-08df564549fb
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 22:39:30.6901 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: s9KkFuZQUk/lB6cpQkou+8b47NRm7dBrj2a7BoYTMj2/G8I1scmQyFx6FBHd6NXLrCMUQ9XUi1QuHbmxfmPB+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR11MB4595
-X-OriginatorOrg: intel.com
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/kms=5Fproperties=3A_P?=
+ =?utf-8?q?ass_tests=5Bi=5D=2Eatomic_instead_of_tests-=3Eatomic?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Mark Yacoub" <markyacoub@google.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Wed, 09 Dec 2026 22:41:42 -0000
+Message-ID: <179685610250.4042.13798758320957386346@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261208195503.975381-1-markyacoub@google.com>
+In-Reply-To: <20261208195503.975381-1-markyacoub@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -151,31 +34,271 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test for the new xe workarounds query. It compares the query with the
-workarounds debugfs and checks the size, flags and ordering. It skips
-on kernels without the query.
+--===============2496986796464207482==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Kernel: https://lore.kernel.org/r/cover.1796855765.git.rodrigo.vivi@intel.com
+== Series Details ==
 
-An AI coding assistant wrote most of the test. I reviewed and tested
-it.
+Series: tests/kms_properties: Pass tests[i].atomic instead of tests->atomic
+URL   : https://patchwork.freedesktop.org/series/180909/
+State : success
 
-Rodrigo Vivi (2):
-  drm-uapi/xe: Sync with workarounds query
-  tests/intel/xe_query: Add query-workarounds
+== Summary ==
 
- include/drm-uapi/xe_drm.h |  45 ++++++++++++++++
- tests/intel/xe_query.c    | 111 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 156 insertions(+)
+CI Bug Log - changes from XEIGT_9232_BAT -> XEIGTPW_16287_BAT
+====================================================
 
--- 
-2.56.0
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 15)
+------------------------------
+
+  Additional (2): bat-bmg-2 bat-bmg-vm 
+
+Known issues
+------------
+
+  Here are the changes found in XEIGTPW_16287_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@fbdev@write:
+    - bat-bmg-2:          NOTRUN -> [SKIP][1] ([Intel XE#2134]) +4 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@fbdev@write.html
+
+  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][2] ([Intel XE#2233])
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][3] ([Intel XE#2489] / [Intel XE#3419]) +13 other tests skip
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html
+
+  * igt@kms_flip@basic-flip-vs-modeset:
+    - bat-bmg-2:          NOTRUN -> [SKIP][4] ([Intel XE#2482]) +3 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html
+
+  * igt@kms_frontbuffer_tracking@basic:
+    - bat-bmg-2:          NOTRUN -> [SKIP][5] ([Intel XE#2434] / [Intel XE#2548] / [Intel XE#6314])
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html
+
+  * igt@kms_psr@psr-sprite-plane-onoff:
+    - bat-bmg-2:          NOTRUN -> [SKIP][6] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html
+
+  * igt@xe_exec_multi_queue@many-queues-userptr-invalidate:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][7] ([Intel XE#8364]) +13 other tests skip
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html
+
+  * igt@xe_exec_multi_queue@priority:
+    - bat-bmg-2:          NOTRUN -> [SKIP][8] ([Intel XE#8364]) +13 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_exec_multi_queue@priority.html
+
+  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][9] ([Intel XE#2229])
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][10] ([Intel XE#2229])
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+
+  * igt@xe_pat@pat-index-xehpc:
+    - bat-bmg-2:          NOTRUN -> [SKIP][11] ([Intel XE#1420] / [Intel XE#7590])
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][12] ([Intel XE#1420] / [Intel XE#7590])
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html
+
+  * igt@xe_pat@pat-index-xelp:
+    - bat-bmg-2:          NOTRUN -> [SKIP][13] ([Intel XE#2245] / [Intel XE#7590])
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xelp.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][14] ([Intel XE#2245] / [Intel XE#7590])
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html
+
+  * igt@xe_pat@pat-index-xelpg:
+    - bat-bmg-2:          NOTRUN -> [SKIP][15] ([Intel XE#2236] / [Intel XE#7590])
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][16] ([Intel XE#2236] / [Intel XE#7590])
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html
+
+  
+  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
+  [Intel XE#2134]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134
+  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
+  [Intel XE#2233]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
+  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
+  [Intel XE#2434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434
+  [Intel XE#2482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482
+  [Intel XE#2489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489
+  [Intel XE#2548]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#3419]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419
+  [Intel XE#6314]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314
+  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9232 -> IGTPW_16287
+  * Linux: xe-6331-b841fa3ee2ecdcd28da10327e886c22058464112 -> xe-6332-04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0
+
+  IGTPW_16287: 16287
+  IGT_9232: 9232
+  xe-6331-b841fa3ee2ecdcd28da10327e886c22058464112: b841fa3ee2ecdcd28da10327e886c22058464112
+  xe-6332-04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/index.html
+
+--===============2496986796464207482==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/kms_properties: Pass tests[i].atomic instead of tests-&gt;atomic</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180909/">https://patchwork.freedesktop.org/series/180909/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9232_BAT -&gt; XEIGTPW_16287_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 15)</h2>
+<p>Additional (2): bat-bmg-2 bat-bmg-vm </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in XEIGTPW_16287_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@fbdev@write:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489">Intel XE#2489</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419">Intel XE#3419</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-modeset:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@basic:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434">Intel XE#2434</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314">Intel XE#6314</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-userptr-invalidate:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@priority:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xehpc:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelp:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelpg:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16287/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9232 -&gt; IGTPW_16287</li>
+<li>Linux: xe-6331-b841fa3ee2ecdcd28da10327e886c22058464112 -&gt; xe-6332-04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0</li>
+</ul>
+<p>IGTPW_16287: 16287<br />
+  IGT_9232: 9232<br />
+  xe-6331-b841fa3ee2ecdcd28da10327e886c22058464112: b841fa3ee2ecdcd28da10327e886c22058464112<br />
+  xe-6332-04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0</p>
+
+</body>
+</html>
+
+--===============2496986796464207482==--
