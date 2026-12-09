@@ -2,37 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65835606A31D
-	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 17:17:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792C3606A32D
+	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PgEqweNi
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=oqLzbFTr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C28E10EBE8;
-	Wed,  9 Dec 2026 17:17:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F71A1124F1;
+	Wed,  9 Dec 2026 17:18:27 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5EF5B1124CB
- for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 17:09:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 081D71124C3
+ for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 17:09:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=S0q6M/PmC16YnuzebGEjMcG+woVaHbZFAVgQiBW2TaA=;
- t=1796836180; x=2112196180; b=PgEqweNiURiLstrR91h8FvcwOAqbqJ5yrQWEdYJIi+R7eBX
- gcPPkRtj4B82JmpsXJGd8Wi7Xm18FMsqx4TSTp91uI+RDpYFs/2L3FM19+W+ni6K9+laPdi4Qudiy
- BCZ/R9EAzTsN0DpcrCd06RNn0JwJoI8N+AXsuyB5JzwH5VLVzeqhHAmq6Elgue7gzDk3ANU51CWBI
- SARj7hJ3WyEgE0hK1CIgWyocWwRoIFZL9AFqe9SdeBKbeqIcHbT6Y63CsOABfRLSzkkhWjojf8JJP
- kuEx6iOffuz95E3ho300xwZRnnBvnTWPo83w4CmYlDu7EmqP+DpLvHvtgIGXsHXA==;
+ Cc:To:From:From:Reply-To; bh=UvxMcqH4jRVZrZKMh9ohk1LfpFXKUbrTHH5I4N4w/X0=;
+ t=1796836180; x=2112196180; b=oqLzbFTr4d6KkVkJtpOPJ+BESMTC4hZV4RElRxTQe6fqYq8
+ CkO/bYc/qhGYnBn8VOGeuXjCDWsIc9QqRYcddWKx0ZwCt7z0IjpgwNNFB8Oqp1PMOgyFVLsT7Y1AD
+ rTQ/03dsvK1uBilS5t69kKk1/Zkgz7b7KGRcxLIemSV12eRD+ee1N+vQ319QyjEv6eHa+IRIUEWjk
+ WFcPRhk0bhTfyHrm93500/FLglY4UT937BOlAxBSSvS7XnqxdqYAj3KUsAzka3Ryw7cVnuX3cLlrA
+ gz44UupvdvMQddXfxV9FIRtfQoL9BCT3R861axRO4VHqvtZ9oDMAhgRW3U9bfmJg==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xbLAg-000000041gw-3BsW; Wed, 09 Dec 2026 18:09:38 +0100
+ id 1xbLAh-000000041h2-1mcb; Wed, 09 Dec 2026 18:09:39 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: igt-dev@lists.freedesktop.org
 Cc: David Francis <David.Francis@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH i-g-t v3 8/9] tests/amd/criu: Add a busy client test
-Date: Wed,  9 Dec 2026 17:09:30 +0000
-Message-ID: <20261209170931.57861-9-tvrtko.ursulin@igalia.com>
+Subject: [PATCH i-g-t v3 9/9] tests/amd/criu: Add buffer object content
+ verification tests
+Date: Wed,  9 Dec 2026 17:09:31 +0000
+Message-ID: <20261209170931.57861-10-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209170931.57861-1-tvrtko.ursulin@igalia.com>
 References: <20261209170931.57861-1-tvrtko.ursulin@igalia.com>
@@ -57,98 +58,137 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a test which checks whether a client which is constantly submitting
-no-op jobs can be checkpointed and restored undisturbed.
+So far the tests only looked at whether clients with different
+combinations of amdgpu uapi usage can be checkpointed and restored,
+with the exception of the busy client test which also required the
+indirect buffer content to be somewhat preserved.
 
-Contrary to previous tests it requires the checkpointing to be started
-within a ten second window from executing the test.
+Lets add some more detailed content verification to some paths via a
+couple of new subtests.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: David Francis <David.Francis@amd.com>
+Reviewed-by: David Francis <David.Francis@amd.com>
 ---
 v2:
- * Moved busy client duration from a const local to a define.
+ * Declare j at function top.
 ---
- tests/amdgpu/amd_criu.c | 59 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+ tests/amdgpu/amd_criu.c | 47 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 44 insertions(+), 3 deletions(-)
 
 diff --git a/tests/amdgpu/amd_criu.c b/tests/amdgpu/amd_criu.c
-index cd52fd0a620f..56c4b6d59a1a 100644
+index 56c4b6d59a1a..e6e643f55f36 100644
 --- a/tests/amdgpu/amd_criu.c
 +++ b/tests/amdgpu/amd_criu.c
-@@ -223,6 +223,61 @@ static void context_rename(amdgpu_device_handle dev)
- 	igt_assert_eq(ret, 0);
- }
+@@ -29,6 +29,7 @@ static void wait_checkpoint(void)
+ #define POST_TOUCH	(1 << 6)
+ #define POST_SUBMIT	(1 << 7)
+ #define TEST_CONTEXT	(1 << 8)
++#define VERIFY_CONTENT	(1 << 9)
  
-+#define BUSY_CLIENT_DURATION_S (10)
+ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ {
+@@ -40,7 +41,7 @@ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ 	uint64_t gva[10];
+ 	long page_size;
+ 	void *addr[10];
+-	int i, ret;
++	int i, j, ret;
+ 
+ 	page_size = sysconf(_SC_PAGESIZE);
+ 	igt_assert(page_size > 0);
+@@ -88,6 +89,15 @@ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ 		}
+ 	}
+ 
++	if (flags & VERIFY_CONTENT) {
++		for (i = 0; i < num_bos; i++) {
++			uint32_t *ptr = addr[i];
 +
-+static void busy_client(amdgpu_device_handle dev)
-+{
-+	struct amdgpu_cs_fence fence_status = {
-+		.ip_type = AMDGPU_HW_IP_DMA,
-+	};
-+	struct amdgpu_cs_ib_info ib = {};
-+	struct amdgpu_cs_request cs = {};
-+	amdgpu_context_handle context;
-+	amdgpu_bo_handle ib_handle;
-+	amdgpu_va_handle va_handle;
-+	uint32_t *ib_cpu, expired;
-+	uint64_t ib_mc;
-+	int ret;
-+
-+	ret = amdgpu_cs_ctx_create(dev, &context);
-+	igt_assert_eq(ret, 0);
-+	fence_status.context = context;
-+
-+	ret = amdgpu_bo_alloc_and_map(dev, 4096, 4096,
-+				      AMDGPU_GEM_DOMAIN_GTT,
-+				      AMDGPU_GEM_CREATE_VM_ALWAYS_VALID,
-+				      &ib_handle, (void **)&ib_cpu,
-+				      &ib_mc, &va_handle);
-+	igt_assert_eq(ret, 0);
-+
-+	*ib_cpu = SDMA_NOP;
-+
-+	ib.ib_mc_address = ib_mc;
-+	ib.size = 1;
-+
-+	cs.ip_type = AMDGPU_HW_IP_DMA;
-+	cs.number_of_ibs = 1;
-+	cs.ibs = &ib;
-+
-+	igt_info("Start checkpointing within %u seconds...\n",
-+		 BUSY_CLIENT_DURATION_S);
-+	igt_until_timeout(BUSY_CLIENT_DURATION_S) {
-+		ret = amdgpu_cs_submit(context, 0, &cs, 1);
-+		igt_assert_eq(ret, 0);
-+		fence_status.fence = cs.seq_no;
++			for (j = 0; j < BUFFER_SIZE / sizeof(u32); j++, ptr++)
++				*ptr = 0xdeadc0de;
++		}
 +	}
 +
-+	ret = amdgpu_cs_query_fence_status(&fence_status,
-+					   AMDGPU_TIMEOUT_INFINITE, 0,
-+					   &expired);
-+	igt_assert_eq(ret, 0);
-+	igt_assert_eq(expired, 1);
-+
-+	ret = amdgpu_cs_ctx_free(context);
-+	igt_assert_eq(ret, 0);
-+
-+	amdgpu_bo_unmap_and_free(ib_handle, va_handle, ib_mc, 4096);
-+}
+ 	if (flags & TEST_CONTEXT) {
+ 		ret = amdgpu_cs_ctx_create(dev, &context);
+ 		igt_assert_eq(ret, 0);
+@@ -166,6 +176,15 @@ static void basic(amdgpu_device_handle dev, unsigned int flags)
+ 		igt_assert_eq(ret, 0);
+ 	}
  
- int igt_main()
++	if (flags & VERIFY_CONTENT) {
++		for (i = 0; i < num_bos; i++) {
++			uint32_t *ptr = addr[i];
++
++			for (j = 0; j < BUFFER_SIZE / sizeof(u32); j++, ptr++)
++				igt_assert_eq(*ptr, 0xdeadc0de);
++		}
++	}
++
+ 	if (flags & MMAP_BO) {
+ 		for (i = 0; i < num_bos; i++) {
+ 			amdgpu_bo_cpu_unmap(bo[i]);
+@@ -225,7 +244,7 @@ static void context_rename(amdgpu_device_handle dev)
+ 
+ #define BUSY_CLIENT_DURATION_S (10)
+ 
+-static void busy_client(amdgpu_device_handle dev)
++static void busy_client(amdgpu_device_handle dev, unsigned int flags)
  {
-@@ -287,6 +342,10 @@ int igt_main()
- 	igt_subtest("context-rename")
- 		context_rename(dev);
+ 	struct amdgpu_cs_fence fence_status = {
+ 		.ip_type = AMDGPU_HW_IP_DMA,
+@@ -250,6 +269,14 @@ static void busy_client(amdgpu_device_handle dev)
+ 				      &ib_mc, &va_handle);
+ 	igt_assert_eq(ret, 0);
  
-+	igt_describe("Busy client test");
-+	igt_subtest("busy-client")
-+		busy_client(dev);
++	if (flags & VERIFY_CONTENT) {
++		/*
++		 * IB buffer is just a buffer and it is alredy mapped so we can
++		 * use it to check if buffer object content has been correctly
++		 * preserved.
++		 */
++		memset(ib_cpu, 0xff, 4096);
++	}
+ 	*ib_cpu = SDMA_NOP;
+ 
+ 	ib.ib_mc_address = ib_mc;
+@@ -276,6 +303,12 @@ static void busy_client(amdgpu_device_handle dev)
+ 	ret = amdgpu_cs_ctx_free(context);
+ 	igt_assert_eq(ret, 0);
+ 
++	if (flags & VERIFY_CONTENT) {
++		igt_assert_eq(ib_cpu[0], SDMA_NOP);
++		for (int i = 1; i < 4096 / sizeof(*ib_cpu); i++)
++			igt_assert_eq(ib_cpu[i], -1);
++	}
 +
+ 	amdgpu_bo_unmap_and_free(ib_handle, va_handle, ib_mc, 4096);
+ }
+ 
+@@ -326,6 +359,10 @@ int igt_main()
+ 	igt_subtest("mmap-one")
+ 		basic(dev, CREATE_BO | MMAP_BO);
+ 
++	igt_describe("Mmap one buffer object and check content");
++	igt_subtest("mmap-one-check")
++		basic(dev, CREATE_BO | MMAP_BO | VERIFY_CONTENT);
++
+ 	igt_describe("Map and mmap one buffer object");
+ 	igt_subtest("map-and-mmap-one")
+ 		basic(dev, CREATE_BO | MAP_BO | MMAP_BO);
+@@ -344,7 +381,11 @@ int igt_main()
+ 
+ 	igt_describe("Busy client test");
+ 	igt_subtest("busy-client")
+-		busy_client(dev);
++		busy_client(dev, 0);
++
++	igt_describe("Busy client test with content check");
++	igt_subtest("busy-client-content")
++		busy_client(dev, VERIFY_CONTENT);
+ 
  	igt_fixture() {
  		amdgpu_device_deinitialize(dev);
- 		drm_close_driver(fd);
 -- 
 2.56.0
 
