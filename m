@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECA9606A31D
-	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 22:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92E0606A31A
+	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 22:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f1W3GAY4
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OR78oSjK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 228E4112741;
-	Wed,  9 Dec 2026 22:40:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1452E10E255;
+	Wed,  9 Dec 2026 22:41:48 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98F01112724
- for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 22:39:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDA9F112731
+ for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 22:39:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796855982; x=1828391982;
+ t=1796855988; x=1828391988;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=unUVTDJzL8aWioIeLaKqhdkr73f/hMOa9dtaj51n2kc=;
- b=f1W3GAY4U4qRxbf3uA2aUoJo6nju8SJdu8trky/mhye1ggl3vsy8PN5+
- DDS6c5aZcVGFV1MrrYotMOGKyJuttpKeHJBJMx8nNAnNrxjmbrJQmfLR+
- DbBlwcprMxe8BjA4X0+T8BzPt939jF1n4E/IplVsQPR9lj+5cfofJcDuo
- eszVYHovxmQmDtivjMZ9TE+hE/gRJpCOdTIPrbdGZckeeKRRxfDV0AW9y
- eOabY9usSOxD58pJgN20gTWDpytfgx/W5uLO7t+6uhevdkt2M5Bq7ps5Z
- 2MoGASnFdMVEqOisO+mBjX+Fx1l+Er4pTaV5vd4LVrZlQbZQXdGqU1a9+ g==;
-X-CSE-ConnectionGUID: nN5ZC+G3Tju+Ou1XlpLs6A==
-X-CSE-MsgGUID: 1+cPewM7S1azzSh/XbB/Qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5868996"
+ bh=d9zhum1vwSVc1eytfKaSTJLrUyv1Y0mZvNr+F0iRepo=;
+ b=OR78oSjKPd5G4Z7jTpzUoJfn+qg6BNEmC5X8+WXxzMV5IMzC8AWTmSjE
+ POy00MPCty6kyn5RcnpWYsARt42nine7kJ3FzC2mGtaEstDO52IKYbZCq
+ 0mR0tiWNoHxtn9zjjg02SrVjGInxkpyjNZAArabZ4w2eW0Bk5CeyYrCUQ
+ 2YZFIcIuTOvDluMbX70GNdIo5UjeDCu87SsMqFEci033ZTZMWnifvw0fO
+ j1pkMI9UaBdz3Zg23JYCqWb/162jlOantms8aTPXSFHBmFljoIpmOQ3y+
+ mx4NPAaX+89VQb3P7fj4+AV0m2BkIyMA+aXtHS/RoZvQ4Oi94B8UzWi5G w==;
+X-CSE-ConnectionGUID: DpLEqYH5RkmhXTmdaJuvOQ==
+X-CSE-MsgGUID: kfhog1ObSBiJIDI0dYLFBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5868997"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5868996"
+   d="scan'208";a="5868997"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  09 Dec 2026 14:39:42 -0800
-X-CSE-ConnectionGUID: sqSvtInpRL66JjXs3+s3gg==
-X-CSE-MsgGUID: u5Idd/uKSCe6mCtREPIHZQ==
+X-CSE-ConnectionGUID: elHKktnwSIaPNDNItzfoOw==
+X-CSE-MsgGUID: p2wtKKgLTbOPyTwQJoRLsA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15310593"
+   d="scan'208";a="15310595"
 Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 14:39:42 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ 09 Dec 2026 14:39:43 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
  fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 14:39:41 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 14:39:42 -0800
 Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 14:39:41 -0800
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 14:39:42 -0800
 Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.2) by
  edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 14:39:41 -0800
+ 15.2.2562.57; Wed, 9 Dec 2026 14:39:42 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SapJpeb2DkGzW3J/RZ5AgVOd0efozphSqQNF7YEGfhhWdl+tCcW9F8QewbKCwDpf170hHTSKANNR3YIiwry8TaUHzzNBYgS36rvwsGxeSPUm1WllFahEIQIY01Dr5z10tYS8cdTpkJDYzLYuK8iZmp/cGQ0fha5emzGIlTqpx3SRMVYh5460awABMpTtsMvavT+4tVAUiwYXAjujF3CvmYeKThULoX2BvOsDS+77+06+Hunf627b7gdgKn40T1kXngfXe3ROWYU1DAcwRNh880VLn3CGS3B6QNy0jSiH36OoqKbiZgG0DPLVvHwOT/0TgJHfUjK8fl5NIhSNojsDOQ==
+ b=tH5MZLvXJprcdTh8/Z1qlwiUHtnBVG4V798AiI/vqKxLL3A3KevKHxTU4Mnmq57d8Vn21iBF2b+Y26bo4npgLHWxzgIlLiwD8/pUgjawpYPN+6OGt6bSdHnHt36okjRABv34XmdTSeTo5dFK9tnQ+n3jKvyOA4/DMMQU9EuRE5AyQw6PB2CVUuzhHz6HAPrIVO61YrB20US+b/SXZMwntzPHJBoh+SeRQVZwUyhqa+tUU/q+3oxcbRoO3L0nu891MOF0ds1IftlUku/R8PnMEJgOsYPirhAh9hUbtP2jRt9/rJBmUZJeUumrF7bLwNMNTQXFuDgLNdN1ZTN/hN6bKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=unUVTDJzL8aWioIeLaKqhdkr73f/hMOa9dtaj51n2kc=;
- b=nPqAjDxeAEhigGH9uNgLvygc894vKOVm06R35PEds4G5s0eNckr9/lzNW+z8L2KIl8xZTIeWOEZaglBZ2LdztpOSPxeL3D7ZVN/SKWKFNoOZ15/HueiZuxsiu2NVu+P6dZR/0tDU+PpdFGjlFL/bLRpCM0C0w0Ihugvm88NKEr4x1E4HRD7DrApbNCDXUJ26LdCYWdayL5H/R1zSQEa6qGiIqe3IACZKa9lPnmn3qWiD9gcgIPWTc8G4AsfpSi+SD7U/I2ug8JoEyQARjDtldrNHh8/AAh+0j+xOl+059IuDi6w6ix2nmYlUH6uhqlPRnVXp4ZxdtYlOEbt96kc9JA==
+ bh=d9zhum1vwSVc1eytfKaSTJLrUyv1Y0mZvNr+F0iRepo=;
+ b=HYVJp7VD4MgyF4hTYXcF9xD7KfIogLJXlFPuoYt9MthhvB6kfIqbmOyXgg10ceNoHKIz9mGNKVJnlfDnM9M0nLb1yT0X1rBa9b+UoBzXfCsNHcE1NYRVa9W2ZBjNCcPap3G/b5rDF6vNh4sIuS+TUrEkphZS7R6+TDeH8+NlmY4Dg954WeNyRSPg2QD6CFvp1vDOS9LpWTtCWT1OCoEHEp6Vv86PFI8a7LBAedhZb/iwzn6Ojrlv8GUjzlVdBrNSF55JovJReVHLJ5uFrdPBiHk6QeDwAgm1vK5cHU6TJTEZLlXFgTYQ2gtJ/hTQRj/Mro6HjYUtFCljl6i/WmGR+Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,79 +68,79 @@ Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
  DM6PR11MB4595.namprd11.prod.outlook.com (2603:10b6:5:2ac::16) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Wed, 9 Dec 2026 22:39:34 +0000
+ 15.21.709.9; Wed, 9 Dec 2026 22:39:37 +0000
 Received: from DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
  ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 22:39:33 +0000
+ 22:39:36 +0000
 From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: <kamil.konieczny@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Subject: [PATCH i-g-t 1/2] drm-uapi/xe: Sync with workarounds query
-Date: Wed,  9 Dec 2026 17:39:18 -0500
-Message-ID: <247b9ada81f61e463ea1f11c68057b24de7e0a3f.1796855763.git.rodrigo.vivi@intel.com>
+Subject: [PATCH i-g-t 2/2] tests/intel/xe_query: Add query-workarounds
+Date: Wed,  9 Dec 2026 17:39:19 -0500
+Message-ID: <0dcc30db45eabe6b3b7b311f6fcfa70022c6b2ba.1796855763.git.rodrigo.vivi@intel.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <cover.1796855763.git.rodrigo.vivi@intel.com>
 References: <cover.1796855763.git.rodrigo.vivi@intel.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: BY5PR13CA0005.namprd13.prod.outlook.com
- (2603:10b6:a03:180::48) To DS7PR11MB5990.namprd11.prod.outlook.com
+X-ClientProxiedBy: SJ0PR05CA0068.namprd05.prod.outlook.com
+ (2603:10b6:a03:332::13) To DS7PR11MB5990.namprd11.prod.outlook.com
  (2603:10b6:8:71::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|DM6PR11MB4595:EE_
-X-MS-Office365-Filtering-Correlation-Id: c5ddab81-0f94-4092-99e7-08df56454bd6
+X-MS-Office365-Filtering-Correlation-Id: c5c69b81-2770-44e8-d348-08df56454db8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|22082099003|18002099003|10067099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: hnY3hJBt5cBDQ+rzHUSwZAJzvae5ymOPE3EOZnqcj0f0v0Rk7oAFqu46LoBlVwcdH52ueIJBlLCKNuTo1ObKTOYLfLkZgYaZKTPzc+fOpJP2aKkDeBOmeIq1fX8B36/a6doQoLkvoLsDaErmS+DA/4D9Vlmva7rI+nWy6LMS+ci4U58rgzRu/XXeUpe0nnITzbwBBYK+ukANqbn7cbBqfQf6aH13eRKfKAfjxT5rCzINBVGi8iyKtLuGBXkm/lkVuTL11UjH7nKt5DpIFq/Hre+HuhwQYYHr7h61F9V9TOORcMQToDVMiVb20NKZ9wLCysY4c1hVtbzGtjsowF11RSyy1sFZ5lpGIXNRhNCw6JIP4aCKA57O0RMjZylq5LCP1TWaP0syo78sBaD0zSVH1b6CzzwqU4ac6ZEUWgh/hdibbB6eMnmUZiV/YcDnjg/ib2WPKTZB05NjhmqiMhK6GrfTXmi36tQmX7Q6kbjo20cr8ohvk6toS5plObAap+KmJFwViuzZgKT8Qhd64DNpLqMZSl6PiF8DFP7i+73yYW0LFBs5Hd6zQ68mb635H1gLqJdH39NplPwa7/gzOvxDwXY3KTzoD3jZdhF6dWNHnyH4Z1dN7vG8JvtITa/l9H75QSDSD9On+nte7xjmoXA/3KGDzNi0I/zpevSPXdDoavg=
+ ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|6133799003|22082099003|18002099003|260925022911599003|10067099003|260925021911599003|260925021311599003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: 6eT4R6grvGPEhLukd3sCGnNzBAskmQZHzBWkAWf1KYWiF1euypcz0zrflUKx4rgqNNW/cbtggZFzFXwwBzXtFGbhGOQvDjBMisRkl7Um29jH9fTxHn7fy9LMmzh1XKot2NuxjdN6xB+l1tUpXGFhcf/ytPm45aZBOFVHPMfj0k4qI+hmpJOpTnUpT0kLVnV8tUI0KNNFbJWf/MifdDIrbjNI5c6uZWxzdt9eRNqSnAgOMV1K1ZDfhrZFgYeHtHVwcY+UTSUQYY8TNL+zrW/isxFAozIcWDE44C4DbWVximm3/3+uZeXzrF9++JGvNhSgDoOuGBxjjTqeVjW+upVCUuTt73TZQbIt8uWQpr4mQ7rXr3Y2wrz0+FWt36EVmBZXxN/h9t+szMlZtNttYL5XxJ7Ay4v2vndgSYQINDkYeh5mFcOPaZ9LnuvjQ7buudWy9aewgQ6U+hjZV68sj1wjVz7KscFNMTxzjcQRYkD05gUKKR6Vl7j2gTNhp5+6TX/caec18CF+Bx2pzQSHM6qLfcFtNLuqL+/m+2IgS8lTGae8Ch0AQiJAKYluGxxvzkb45Vb+9E55YSXbwKN/yVWvncA3V4BUC5+u9Ro3Z2cj53PTJnBClVDB8SJtfYkndZZ6XKi7SgOB8vNLYT5Su7gcLqpguCbzFx9lKDlvZHyZFqY=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003);
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(260925022911599003)(10067099003)(260925021911599003)(260925021311599003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026121527099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?i+Vv3xask3RJ83yrJV+OZVfwcxvHltTsK44n+F77o9dwvRvMDHR+1fzUhkL8?=
- =?us-ascii?Q?TSeleQL2Wnp2C44yCuUMBdDHjeCPIPUlngYO4MkiacHU+/I7ukHg2sEgYila?=
- =?us-ascii?Q?RhuiMEiYoiRyBEzGaviSgq8f0EncRr3+Vu77YnTv0ER50dBvWtjraZwCz2aQ?=
- =?us-ascii?Q?1Wk9HYxS0sLTsuejLodO6K/p9XDJVT4PBhI9GQpElVyisYWF/kYldf3p1FVA?=
- =?us-ascii?Q?sp8Tmp+n6xkGzKmC9oJF5s0eanCcbIzuY9wzppqKDK2n9bZN99yS1CtEP+xd?=
- =?us-ascii?Q?2z+Ao0ZTEwVGRnFKIyzcEl/pQvx4vkmP0YLPykftvPhgE9nae+4CSzpHCDE9?=
- =?us-ascii?Q?XQjx+WIFnCgZJjA+FvXY4VTLZV21b7EA+WPDgsKBf0aIow/CszBlccFK1yTd?=
- =?us-ascii?Q?eF/LL1qAnsoojSubqgByS14NVYGQL2kxEU2euGP7+OkXG3IDXTzWR71YVi1Y?=
- =?us-ascii?Q?WVlO3qgc0A3K9GTdtRiyrc9rhH3Ushqhv9M3vyMSwvyOERc/i+O/l5/GQ7Je?=
- =?us-ascii?Q?mpHlaZhQNSvwcUleAeNGtcdSziAT+/BKrPa/SNEkpl5RS/jGUz/fnAvH5a0v?=
- =?us-ascii?Q?rri6HFxiWRmVgdSHIlewE6PNGoELIUj+edbDiRkjnkz05Zfex468zhuClF4K?=
- =?us-ascii?Q?j9Uftey9AcRyWhO88VOaXnKmYyf2PaRar3AtOCv8DUTcP7bBLtGTkDzmJxg9?=
- =?us-ascii?Q?bfJPJjuQyUFScRTXMbv18lPBa9H3GgnhNKEraXPYJutwJ1xPuV9uMh82Gxfh?=
- =?us-ascii?Q?Gtm1tIyZEojyyHlBQ98oyYi/LrIuuOgS+lXbZ7TPEPS6vDOgXUmGEn8NMO1B?=
- =?us-ascii?Q?KS3q5UkPcOKH15qCNnsrzopvYmTc0FShCix62ol1ikNWZrX9i477kXN8sZRn?=
- =?us-ascii?Q?rc/BypJl9goKpwgED4HOw3HdEUPksN3Wm5eeBHwlzbDXv/Z2sqQ1wBXvuylI?=
- =?us-ascii?Q?PcZHIIbW4Qph4aZQrmDgiTT5hoXquWPHNbEqPNnc5DOvvkqqOBSpgs49F4/p?=
- =?us-ascii?Q?3fY1EnDiJWVTlZIkIzhofo30ITF24w83swE8O99dJIkOXFrlZXDAA8B6CmNC?=
- =?us-ascii?Q?XJUBJUm0eNW+cagQ8sgazlBZLjRM2bIKY6F1cnG4DJHsfehFPtq3idgANaJ0?=
- =?us-ascii?Q?0f/6W8N6xgo4zoza087c9dBfEvMcEq806bmFxZpIPt6VGkB4eHuSzo6hbIg3?=
- =?us-ascii?Q?3dnNQ4uo0E2OKJg7ndHTOncWGVghx71d7hRCZe2FvlgfyTmv+paIEIfE/OPP?=
- =?us-ascii?Q?SyhZSfuZ3zeuMp5p8l9KEnWGRYCDi3NG3NeNMc5sQTNBlYr/D/46ys9SQkK3?=
- =?us-ascii?Q?oc9Ry5FZ1hJG3jtFjBeNYHmTykQWyFUfDp3caRFE9+5x60eVNXApjEas0BP2?=
- =?us-ascii?Q?2iDAphO89t+HgRZgWTyq9d6huCBSah9tSpvMPoaScfD0nxGd1lguhaofucby?=
- =?us-ascii?Q?PAE3arAl4cZ14kQfoQtz2gUojLvHyrN1WL7I2l/apyCgb0pXiTCUZXnAE8i9?=
- =?us-ascii?Q?IcQCbBrdKD8TsUIkuf9NybWp58GZBoPad07rNYIHtQ5F/WB1Sy+t0NZIfvvY?=
- =?us-ascii?Q?sPU+luTv8Mr1PRUcDvitXXMbsIRZbebMzjdzP+oUfTnaW9SXL6gFWS7oCQwP?=
- =?us-ascii?Q?f+NW7XX0LfmOqUl4z3hqIXrqp3kGwuxg3dJm4IO7XfcE624Aj8YDQqZeJSGc?=
- =?us-ascii?Q?EGI2xxdm6S4giFqlyOISppzqTWcPNNtFSLIEaW4/u85BQd3Rp1y8HwfB5S/3?=
- =?us-ascii?Q?tD05R8dLeg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: a73E7DYJ72LVQWm5VjdLKphhV8QT5myd418NgThg+XkI6ijORjG7zMq3BMv/wNnJ6QYu6PWBTKQHhN2u3CWEwwY+gCrnILLg0CG9zYclCapJbebG+CH+opadi8sQhJif68gUXMlC81gHU3C/e4DWwSOi+Wl+LZ8jXZtbpOKvv8BYE3phtQp7No1SDj+AgJJd+R9I8TY22JMb5oXpRE/M7Pw4o68iJkOlT8JwzOxkFxpbXB5yTBAPymgLpUSlgsgQ9JvY+4+qIBfR072juvPk4CG2cSrOnXYRyZZ/hixneBwUz/jRMK+X/h4WrfD07bATKGarOs1GRGqNFKqLVDT6VA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5ddab81-0f94-4092-99e7-08df56454bd6
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/CYSfGPKKrmbBEFs0pHy6bNkZUvarfozhKkMtxujFmEwbjKjka+6qixr69xf?=
+ =?us-ascii?Q?wZ6LQ2NkljkOdfAaCI4tsi0ACBRkdhMoyHWqsuvrBUV8aAFJdN5KiAdlqEok?=
+ =?us-ascii?Q?aExpXa6eeKcKxPDzx/DW1fh3rIHgSXxc1DCEMjiGSvb0cs6445ywaZesqMQG?=
+ =?us-ascii?Q?Dl9kSaMl7Rq2qbrFkXNkhFww8bjUVPYMgOg2DLvxMnfo2lP4x4lBTA3DOekw?=
+ =?us-ascii?Q?lFgrDTmJuzIwYS/uGBAzdPBTymNpI5CxUHDaykMbjjZq4kdfUY8V0ZzHs/37?=
+ =?us-ascii?Q?UMBNkXEfcT40USpPk8qfrRnS4HSGWnfdpnBlVyViiQJ0xKWB63BndRr3FQ0e?=
+ =?us-ascii?Q?4QB17y7Rlrhno6f4JyGRIk45FTn+3XTnT08XdR2ztNtX5vVTJfyz4FmthhbJ?=
+ =?us-ascii?Q?qv1+H0EWWsgAM2UwJJj1LxNopWAA5J+AGpoersUuoVkaSCtobGzH7EVcFe1x?=
+ =?us-ascii?Q?GWMPqpBRlBBD9gJhILOKhnUYjr7Z/f601+m+YMYko+ssbiHCtGOm929iVPLo?=
+ =?us-ascii?Q?QhPjvCyVd0CZerx38dxHSM6cykOVrnDfAwmjBTSVsE8rwvF0+/o0OArcIVYb?=
+ =?us-ascii?Q?Ms+uq8pK8TWJjf2jI9dtb+q1jbFq95x2RAmivrt40Wl15+ZkUApKCcxjqNFN?=
+ =?us-ascii?Q?AEpjDCj/i37YJYMs2c2h4EOBZAZOSCxRhgqoG/o9d61RXMdrzO1EuM2Oherw?=
+ =?us-ascii?Q?bhkus6cEc4jJmDIgaRolsGluwtQtAZ4uk89BHwC/VtMJkAbo7yhzk5sotBfb?=
+ =?us-ascii?Q?XlcqcI7YzoSLiQynQGczPX1kwgHFL5FUrgh7iUVg7wb4botO0nDlmCKQmsfQ?=
+ =?us-ascii?Q?vnRn2uAELI9JjMcUTEZAxucqImwDN9gc44TiIza6hdIiY9r/f8UC3RfFUGVT?=
+ =?us-ascii?Q?cc/nSu8q/eo1D8AnynljaOUp3I9ORwymg7IBPVIrkrD6wbmAsk3A4vAl5t5k?=
+ =?us-ascii?Q?mvTwspn2zZJ5d0imLo5FKNRxs5Qcg75lJfptVOZC7yQ1QDhiYcR6Ljo2gdl1?=
+ =?us-ascii?Q?+bvEvTVP3q98LUVlhs7GVS6ZybV3GC9BkBhYZd5MPAHcSUZawYFbHJerMdGM?=
+ =?us-ascii?Q?HpwGT64RLA7aRdKF9yZNl1A7H6IChMrVaPgdj/8kq4Q1+o/gNzBGEg/tUA7g?=
+ =?us-ascii?Q?20r0sOVUJ7XrHyQvXj3bpnjx6hWoRkPCInOybuktcKLB+7kq4UFTcLfkX7Qd?=
+ =?us-ascii?Q?/qBJuRR8CJIQssUutVLHEOr9DuloD4LUJ/GRCu0gnA6M4UhotubNhEY5CzQn?=
+ =?us-ascii?Q?8vbu0/iJ4PAuUZ6TTRaVEaeVNSsQMEhTHipiViaw2/lWYd/F61xefelidC4n?=
+ =?us-ascii?Q?0lE17i8cYltIyaGo1ZaM24PtMZcaxqIeoLSbEpxf11g13IJnqJDbiaUSujoz?=
+ =?us-ascii?Q?FqM0S43eyZWGuax46W9Z6YGRp/lS8ywYjVzFPNldrmDBX9HkC3A91Zip8P+k?=
+ =?us-ascii?Q?lqnhJUJn3ClNfaoULc7ZerBJlUZ6InCM/gi7u2hT20z8t8vqeoNzj3ZaWAlq?=
+ =?us-ascii?Q?PME/NP4wIUuOWJuiInLlcrmvLPjmRwbZ57XOrUHeELuHpRWuWHbAxSQM1USa?=
+ =?us-ascii?Q?77NDUqDCFaVUCZyH8WDoGuuoqFlzTe8KD3ZB92M71Si0AoTlALIPfhjJatwX?=
+ =?us-ascii?Q?+ilyRHfKAKtaJWsIw3xcpcj8//HIdM466N7d36x7rDK38nl6kAkE1dpaZu0o?=
+ =?us-ascii?Q?wduyInUG4baBDoNebJy85ck4qGpVCM4aOShlVpIpKRMGGV9+NzKLD0w4QhaI?=
+ =?us-ascii?Q?XwtOwKX2Sw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: Z5JbjcVnd3LE2axdisfDh5RXIRJ0QTfeuuYYNsqGssDyeRRodPoBKgkz+hyWONzxVBpSSbi7KwqqZzr/Njhl30fYTlfUMuedmwv6NxVfaesFBBj0f+ebKeHECLU2w+bcVTpTBa7GSd3dhXHOTgcAjGh7wh+8iBjp9dfFQyeP4BmcWo7XdjLdhDvAw42M/u0rkGYtLBIl17I43E6BeYbtzm3ZyI80KrLZhQ9s4FCF82ISDjAdGDpTMn3o5NPpQhnA4PVCumRTxk9Fv556+3cFttQsWtO90spCkb03g/WwR6ks76HKJ6tYCG4FLFfiLTWPhVWypIzhVeJVGv5C+zcZrw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5c69b81-2770-44e8-d348-08df56454db8
 X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 22:39:33.6641 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 22:39:36.9292 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: beZiQqLxuCEPRWMroX/SMQio7sY7r+yA4w8FVfge9fTHnFISMzBfhJPAkkpG7zMfb1jC4gzC8DKutSyHKJhPug==
+X-MS-Exchange-CrossTenant-UserPrincipalName: Xb9rSqsx63OcDz2Bqr6+S+p9dZhVtNb5jvuCOzkeRGBf0paahkQvmX1I++J6J5rQukBd+8aQRFQQ31izjW3Y/A==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR11MB4595
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -161,84 +161,152 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pull in DRM_XE_DEVICE_QUERY_WORKAROUNDS so the query can be tested.
-Kernel series not merged yet.
+Check the new workarounds query against debugfs: every numeric ID in
+debugfs must be in the query as applied by the kernel, and the other
+way around. Also check the size, pad, flags, ordering and wrong size
+handling.
 
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 ---
- include/drm-uapi/xe_drm.h | 45 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ tests/intel/xe_query.c | 111 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
 
-diff --git a/include/drm-uapi/xe_drm.h b/include/drm-uapi/xe_drm.h
-index e8181da88..3d8ecfd70 100644
---- a/include/drm-uapi/xe_drm.h
-+++ b/include/drm-uapi/xe_drm.h
-@@ -710,6 +710,7 @@ struct drm_xe_query_pxp_status {
-  *  - %DRM_XE_DEVICE_QUERY_OA_UNITS
-  *  - %DRM_XE_DEVICE_QUERY_PXP_STATUS
-  *  - %DRM_XE_DEVICE_QUERY_EU_STALL
-+ *  - %DRM_XE_DEVICE_QUERY_WORKAROUNDS
-  *
-  * If size is set to 0, the driver fills it with the required size for
-  * the requested type of data to query. If size is equal to the required
-@@ -764,6 +765,7 @@ struct drm_xe_device_query {
- #define DRM_XE_DEVICE_QUERY_OA_UNITS		8
- #define DRM_XE_DEVICE_QUERY_PXP_STATUS		9
- #define DRM_XE_DEVICE_QUERY_EU_STALL		10
-+#define DRM_XE_DEVICE_QUERY_WORKAROUNDS		11
- 	/** @query: The type of data to query */
- 	__u32 query;
+diff --git a/tests/intel/xe_query.c b/tests/intel/xe_query.c
+index b6db50b20..72bc2160d 100644
+--- a/tests/intel/xe_query.c
++++ b/tests/intel/xe_query.c
+@@ -15,6 +15,7 @@
+ #include <string.h>
  
-@@ -2182,6 +2184,49 @@ struct drm_xe_query_eu_stall {
- 	__u64 sampling_rates[];
- };
+ #include "igt.h"
++#include "igt_sysfs.h"
+ #include "linux_scaffold.h"
+ #include "xe_drm.h"
+ #include "xe/xe_ioctl.h"
+@@ -1082,6 +1083,115 @@ static void test_query_pxp_status(int fd)
+ 	free(qpxp);
+ }
  
++static int cmp_wa(const void *key, const void *elem)
++{
++	uint64_t id = *(const uint64_t *)key;
++	const struct drm_xe_workaround *wa = elem;
++
++	return (id > wa->id) - (id < wa->id);
++}
++
++static void check_wa_dump(char *dump, struct drm_xe_query_workarounds *was, bool *seen)
++{
++	char *line, *tok, *sl, *st;
++
++	for (line = strtok_r(dump, "\n", &sl); line; line = strtok_r(NULL, "\n", &sl)) {
++		if (*line != '\t')
++			continue;
++
++		for (tok = strtok_r(line, ",", &st); tok; tok = strtok_r(NULL, ",", &st)) {
++			const struct drm_xe_workaround *wa;
++			uint64_t id;
++
++			tok += strspn(tok, "\t ");
++			if (!*tok || tok[strspn(tok, "0123456789")])
++				continue;
++
++			id = strtoull(tok, NULL, 10);
++			wa = bsearch(&id, was->workarounds, was->num_workarounds,
++				     sizeof(*wa), cmp_wa);
++			igt_assert_f(wa && wa->flags & DRM_XE_WORKAROUND_FLAG_KMD,
++				     "%"PRIu64" in debugfs but not in query\n", id);
++			seen[wa - was->workarounds] = true;
++		}
++	}
++}
++
 +/**
-+ * struct drm_xe_workaround - A workaround applied on the device
++ * SUBTEST: query-workarounds
++ * Description: Check the workarounds query matches the workarounds in debugfs.
++ * Test category: functionality test
++ *
++ * SUBTEST: multigpu-query-workarounds
++ * Mega feature: MultiGPU
++ * Description: Check the workarounds query matches debugfs for all Xe devices.
++ * Test category: functionality test
 + */
-+struct drm_xe_workaround {
-+	/** @id: hardware workaround number */
-+	__u64 id;
++static void test_query_workarounds(int fd)
++{
++	struct drm_xe_query_workarounds *was;
++	struct drm_xe_device_query query = {
++		.query = DRM_XE_DEVICE_QUERY_WORKAROUNDS,
++	};
++	char name[32], *dump;
++	int dir, gt, ret;
++	bool *seen;
 +
-+	/**
-+	 * @flags: who applies the workaround. More flags may be added for
-+	 * other agents, like the firmware.
-+	 *
-+	 *  - %DRM_XE_WORKAROUND_FLAG_KMD - the kernel driver applies it
-+	 */
-+	__u32 flags;
-+#define DRM_XE_WORKAROUND_FLAG_KMD	(1 << 0)
++	errno = 0;
++	ret = igt_ioctl(fd, DRM_IOCTL_XE_DEVICE_QUERY, &query);
++	igt_require(errno != EINVAL);
++	igt_assert_eq(ret, 0);
++	igt_assert(query.size >= sizeof(*was));
 +
-+	/** @pad: MBZ */
-+	__u32 pad;
-+};
++	was = malloc(query.size);
++	igt_assert(was);
++	query.data = to_user_pointer(was);
 +
-+/**
-+ * struct drm_xe_query_workarounds - List of workarounds applied on the device
-+ *
-+ * If a query is made with a struct drm_xe_device_query where .query
-+ * is equal to %DRM_XE_DEVICE_QUERY_WORKAROUNDS, then the reply uses
-+ * struct drm_xe_query_workarounds in .data.
-+ *
-+ * Some workarounds are split between the kernel and userspace. This lists
-+ * the workarounds applied below userspace and who applies each of them.
-+ *
-+ * On a SR-IOV VF, the workarounds applied by the PF driver are not listed.
-+ */
-+struct drm_xe_query_workarounds {
-+	/** @num_workarounds: number of entries in @workarounds */
-+	__u32 num_workarounds;
++	query.size--;
++	do_ioctl_err(fd, DRM_IOCTL_XE_DEVICE_QUERY, &query, EINVAL);
++	query.size++;
 +
-+	/** @pad: MBZ */
-+	__u32 pad;
++	igt_assert_eq(igt_ioctl(fd, DRM_IOCTL_XE_DEVICE_QUERY, &query), 0);
++	igt_assert_eq(query.size, sizeof(*was) +
++		      was->num_workarounds * sizeof(was->workarounds[0]));
++	igt_assert_eq(was->pad, 0);
++	for (int i = 0; i < was->num_workarounds; i++) {
++		igt_assert(was->workarounds[i].flags);
++		igt_assert_eq(was->workarounds[i].pad, 0);
++		if (i)
++			igt_assert_lt_u64(was->workarounds[i - 1].id, was->workarounds[i].id);
++	}
 +
-+	/** @workarounds: the workarounds, in ascending order of id */
-+	struct drm_xe_workaround workarounds[];
-+};
++	dir = igt_debugfs_dir(fd);
++	igt_require(dir >= 0);
 +
- /**
-  * struct drm_xe_madvise - Input of &DRM_IOCTL_XE_MADVISE
-  *
++	seen = calloc(was->num_workarounds, sizeof(*seen));
++	igt_assert(seen || !was->num_workarounds);
++
++	dump = igt_sysfs_get(dir, "workarounds");
++	igt_assert(dump);
++	check_wa_dump(dump, was, seen);
++	free(dump);
++
++	xe_for_each_gt(fd, gt) {
++		snprintf(name, sizeof(name), "gt%d/workarounds", gt);
++		dump = igt_sysfs_get(dir, name);
++		igt_assert(dump);
++		check_wa_dump(dump, was, seen);
++		free(dump);
++	}
++	close(dir);
++
++	for (int i = 0; i < was->num_workarounds; i++)
++		igt_assert_f(seen[i] || !(was->workarounds[i].flags & DRM_XE_WORKAROUND_FLAG_KMD),
++			     "%"PRIu64" in query but not in debugfs\n",
++			     (uint64_t)was->workarounds[i].id);
++
++	igt_info("%u workarounds\n", was->num_workarounds);
++	free(seen);
++	free(was);
++}
++
+ int igt_main()
+ {
+ 	const struct {
+@@ -1100,6 +1210,7 @@ int igt_main()
+ 		{ "query-uc-fw-version-huc", test_query_uc_fw_version_huc },
+ 		{ "query-oa-units", test_query_oa_units },
+ 		{ "query-pxp-status", test_query_pxp_status },
++		{ "query-workarounds", test_query_workarounds },
+ 		{ "query-invalid-cs-cycles", test_engine_cycles_invalid },
+ 		{ "query-invalid-query", test_query_invalid_query },
+ 		{ "query-invalid-size", test_query_invalid_size },
 -- 
 2.56.0
 
