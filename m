@@ -2,161 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8DE606A31D
-	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 10:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7E6606A32D
+	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 10:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C0aOZUoE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GFNlkEXD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E866F10E66B;
-	Wed,  9 Dec 2026 10:25:54 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0D8310E611
- for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 10:24:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D0D2710E647;
+	Wed,  9 Dec 2026 10:27:32 +0000 (UTC)
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com
+ [209.85.218.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F23310E647
+ for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 10:26:26 +0000 (UTC)
+Received: by mail-ej1-f43.google.com with SMTP id
+ a640c23a62f3a-c516a192844so95830566b.1
+ for <igt-dev@lists.freedesktop.org>; Wed, 09 Dec 2026 02:26:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796811889; x=1828347889;
- h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=90XVEHYLQX0yU80QzoH01iRVcXUohFDwzk5Bh5yDEAM=;
- b=C0aOZUoE/+JRu9rcYJbgWIIXfubd7NXhAoNLzucRrwqU2tj+1kuuVFCh
- YbXWH1Mj+cM/p6onuRW+ebcr5ggsA7ntljRkSV/bWUJQhCFrNIZyeTRSz
- HLytEYf0iIVrsv6jqy28Xy1tRJSWGahkUZCENd9kC0KCA95LlE59cMF0N
- DzvR/oH6ETcg+BJSR1oE4FF5HQ7Af9ENHM3TEn0pgzxZiaMXgRodA/hWb
- BRxXzxVUpDz65wQDxvopVXLTC5QqN+TDmIFVaW96mZfiSUEa6fFGTnBCC
- t5Q4RsZon3jV6/j2NYGJA/xsiTZInzPp9xANMa2W4ZW3+rBTGS/jGPbyW g==;
-X-CSE-ConnectionGUID: CjzPnLV5RmSKRAV+1kV5bw==
-X-CSE-MsgGUID: KgrN2yYER1q0E8H71Gj8Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5795908"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5795908"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 02:24:49 -0800
-X-CSE-ConnectionGUID: s/JzzbIFSjGh9SL4BpQxqA==
-X-CSE-MsgGUID: GYLWZPAeQVig/cb6IiW3tA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15449798"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 02:24:49 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 02:24:48 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 02:24:48 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.10) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 02:24:48 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NYys7R7lKgn51urcuOyVMJah0wWIelzmYb+Td8Fpvn5LKqq5c1DJut+8Pmk1XvmVWbrIkd1hBWUdWSNkFG3OvJ0p9FG+M0jJZN3DZF+wKqcitlEll0TrOTP0my+dEYmMBEq+4bot4ok5eOs2Jgzhue2vADsOpM9MyWMVxqJDAy9Y7rJbDcteaoQBVQteyHIwlYxfk57ROQ1Y4GV7GSiTWL2w3KlFK7coBbiAclaHTrfEeDg3peOHu+7h1W4+LT2gHw+tGibPTvAcddBJ2IER6GEaSNUt1FjccaZ707/N9PDVbA4Bh5NO16H6ywnGmrpwAq2+WFlreudpEAJ3xumMgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=90XVEHYLQX0yU80QzoH01iRVcXUohFDwzk5Bh5yDEAM=;
- b=Zp7WS8mssIxS0DSiDvmOrmCs1f8a74YDoFU6hghOBg3gQFqjBZm2aQdOI6FZJX8ftnKGuDX8nBV/YnOzBfqhrs0mWdawypjnxVCBFBxH88M4hxngDIy62iqMdqz75tnv0ng/MJp1J1/g7RjZNMo3cwsn5zo6uGMyACyZa9eWD6DShrlh7pE1S7qkNhz5eW8y4hU4IJbJFv8DPY7gzE1P911nVQz9uWaXBP52vCauy6QsfS7sJ+WS+SsPqa7PxoaaTeyGxX0hEfMsf3pAj0C4YIkwgxJefWm+Q5UvX6ZocUjifmJog8RiqdngdF94OWL0RnbuaZasT9z7wQYVby3LWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from EAYPR11MB115281.namprd11.prod.outlook.com
- (2603:10b6:303:2fa::10) by IA1PR11MB7270.namprd11.prod.outlook.com
- (2603:10b6:208:42a::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 10:24:41 +0000
-Received: from EAYPR11MB115281.namprd11.prod.outlook.com
- ([fe80::5eae:5253:53f8:c769]) by EAYPR11MB115281.namprd11.prod.outlook.com
- ([fe80::5eae:5253:53f8:c769%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 10:24:40 +0000
-Date: Wed, 9 Dec 2026 10:24:30 +0000
-From: Krzysztof Karas <krzysztof.karas@intel.com>
-To: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-CC: <igt-dev@lists.freedesktop.org>, <kamil.konieczny@linux.intel.com>,
- <krzysztof.niemiec@intel.com>, <tursulin@ursulin.net>
-Subject: Re: [PATCH i-g-t v3 03/12] tools/gputop/xe_gputop: count counters
- per engine
-Message-ID: <nhvipgl756xut5m736uxoemj5t6ia3laj3slnlah3dvi2a4ovl@hj57idphfadi>
-"Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173,
- 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316"
-References: <cover.1796734916.git.sebastian.brzezinka@intel.com>
- <e6cb4567f8dabea22d9b1b33a4e08d63d0f18a6b.1796734916.git.sebastian.brzezinka@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <e6cb4567f8dabea22d9b1b33a4e08d63d0f18a6b.1796734916.git.sebastian.brzezinka@intel.com>
-X-ClientProxiedBy: DB9PR06CA0006.eurprd06.prod.outlook.com
- (2603:10a6:10:1db::11) To EAYPR11MB115281.namprd11.prod.outlook.com
- (2603:10b6:303:2fa::10)
+ d=gmail.com; s=20260707; t=1796811984; x=1797416784; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ZTNKQcCqWsynqxKNmgKOyn1p0+tqdL9bhH8DvxYaeok=;
+ b=GFNlkEXD7r5mNe71msDdV6Pl/Wf5/VZPGBWagrqnXFyocoU6o+FOKT8cGmLRAmDEkt
+ 34yPAlII6r60FmGT4yv8sGN2SCcQNviJrDNqJ74avED/2ELmKBIJE7id5546C+sQwz+m
+ IS64tsa34fzo+MSFQ5+/xTjLYP4hBDaqxDRtp+hN1x7GuQ5jnWDf6YCjN9NAG35fT3zk
+ +an3FcKW6zTbSbKaYIj4t8mD4bPA5+lST3vbZeqbsLoasHxhMltxvv0kFd/xlpdk2/Cg
+ k3NxlW+KGLcyCHreUEN7IkkmhiwMjkAdoHdieSz0hZhp0ibCwopR5oZV75p4yIz+OJEi
+ h+aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796811984; x=1797416784;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ZTNKQcCqWsynqxKNmgKOyn1p0+tqdL9bhH8DvxYaeok=;
+ b=OHMuwcWal3pB/BN+28CObuasDHN1tZ1j+YeDbJHeBK0HEXgut5eIrEbA7Cht1SKj3H
+ Vwg5HRettwkfdND6r2VBhirvM7T3C67k93pjrjop8tSf/kqWT0zsqQZKAKTmUZm6dRvO
+ QRsB/+SfRgLqwJZ7HGOAvz8Aoowb+2/wGbAnfxzTyT5jRnJrdpw6Gv7JDt8HP9h2XaT+
+ R5HGGFxDEBVkbmDew/NAksV65En9iT7QeafKH/qD2mAog1JBFTqBtkQYCyU/9O8+QBFN
+ IBbpP6R2LM8Yi7OreYdxAc96IANZPssFMC5FanUtnBp0VBJuvUvT24ZXUvrtnCO4h8Ly
+ Bg8Q==
+X-Gm-Message-State: AB4q+uEve+5r3ypsTR3+EdZq/2z6rDFU/jDGzFx7jvaZAlPRZJtlhqkp
+ ZcylFcVZWy4U6Jke4XG16aaahdt/6OSxnqVCEoGxA1C4xZCpB7nRo05bxBIy3/YWL3w=
+X-Gm-Gg: AZFdTZena94fKbCPKErd0JANYbUwfcarFy4EaWIgOoF39/LEBboQ3kBrkTz+bJm9RJz
+ yo0rt/H4glzWhCEDEqGMZ6mQVZWhaaCk954d1zQX4PxYEYO/qSZtiBxM2k8PBY6LbCRj55xysrJ
+ A52ibo7FkNMJACIRR0w3cF5S7T/WQNHu3t7uFZHY2gO4C+APmi/EYuHyasRy9DLeTt4ArAC0mGl
+ qy8wB8f8F+Lwgz64ylqOfCJZNZ2dL2rRDylZizNL9FuxAtv8z5Y/7fK3FRBPh8TZS/8l1cUGCXV
+ Bn2w18zEpAIwy2WIOfJJ4XY/WPY18x46XRuKhIt92FzsBTn99VD6RWNg2jLF21kiqTP9M8K1p2U
+ 6GXaoWOlQbU3LF+Ku3jfAFxuAEuToI93Ix0EUTRVKCmCBs2fSIx9MiGkCBrXWcW3t4ggYBACw+A
+ 7aFvTVYCyUdNINRwKRFwBs3c544WADXvxWamL7qkLJnX+YmXFaMb13eyGmQhsrAbvqu3CelLTO1
+ z17devaOx2jOjLb48X4Z9VO/dWvJwyasiATAT9SIBEtphA94Xq0TDVXBi+OlgtuDbQXUJ/jZVqw
+ JqOV4n8OgM9+M3rY+Fi2Vf8qOwjcOm1upnpECpN9Dzuxy2RPWWP4ga+kYb7JkAJjaAREhUk=
+X-Received: by 2002:a17:907:7917:b0:c55:46b8:c9d1 with SMTP id
+ a640c23a62f3a-c5596236bf9mr189892466b.10.1796811983893; 
+ Wed, 09 Dec 2026 02:26:23 -0800 (PST)
+Received: from fallen (83.29.40.164.ipv4.supernova.orange.pl. [83.29.40.164])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e02a338ef7sm5576807f8f.57.2026.12.09.02.26.22
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 02:26:23 -0800 (PST)
+From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
+To: igt-dev@lists.freedesktop.org
+Cc: Pawel Sikora <pawel.sikora@intel.com>,
+ Kamil Konieczny <kamil.konieczny@linux.intel.com>,
+ Luka Mamrikishvili <lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t] lib/igt_amd: Convert doc comments to gtk-doc format
+Date: Wed,  9 Dec 2026 10:26:03 +0000
+Message-ID: <20261209102604.1931-1-lmamrikishvili01@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EAYPR11MB115281:EE_|IA1PR11MB7270:EE_
-X-MS-Office365-Filtering-Correlation-Id: a3c419b6-149b-42a1-d6e1-08df55dea253
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: 5tTf3fKTU9msFM7AsJucO1CsX17yRqgS11ZPXEbd6YqsZl2npfPzdp1lyllaP2VX2Ah6mXmbLtBf2O9KnuQw19gQtcRki5WXeLTQle5VgJ+pEDnzyz2sPjPX89CquhGY9QdHzPX31J/iXAmWesJpU62OkF6CWcg4tKvF2c7kw15OulqLtExjd9njvPlOh/xN6U3ickkLbemB+WnJBNhXMusla9O4vqCe8+dKmm/ZYg5YnR3K8uvEbQcWNg5030OD5gLh+7eJCnl4azmW7ncq8ayp7rVRJQqyVIz45ef5qW3aNbWy9zJ+LhgVB5wTIMm2gJKQN7QKhzeVZR+Xqe5AhduFfIY3XpoTJvy1Upbwv/iGhZHHXinnpBsQHyYlBFVh3kOBmx2VWIGULBFQG0MOewrxzEOWFxmhQFi9jPXiHvRoB3xkd43xGnmg/+mE5+MZ1AjzlHOPBkiQsAeWHOTmPNWu5ec0JDSaB3SyRvBDgWtmJy7/w21jjWSFSqXUgRhRYC5CfQeMKtdSfN/Gvz9tmJr8UiErpRCbGHIRSDdrSY7uRqKw5QQVpnQd/StA22UvV3IUEFANTO/k/xWqbtOn1eeXOTr2VhU1blUgjKGTH2qF9c9G5TFF9CfP/OYpS7GCy3ffmhL4H4gU5vX9aNeiV9CskejdDnCJik5zMHo4aaI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:EAYPR11MB115281.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnpMOGVLVlR4SHBGU3F1MVVUaHR6UVVDdzAzUWd0VUprSDBaYUU2YUUvekRW?=
- =?utf-8?B?WjJ5Z3BxdXBXaFVUSHFkaUFBdzdnZlZ0cWVlemlha3c3cnFQbWo0aCtRcnJ3?=
- =?utf-8?B?T1orQmJBSzEvWkJtNDUvdW85MlN5L045K3BCanR4dVZIb09IWU5hUDRJT1Vm?=
- =?utf-8?B?YUF3aFlTcnB4aURRVi9FVTNYNTg4QVUxSTVzZVJjMkRBT2JaaG1WK0VNL1Nn?=
- =?utf-8?B?TEJkY05hbmF4UDJhTHZSS1hzaVV3aGQrbWZ5V0dnOUIvWGhKY0ZsdjhWbmJR?=
- =?utf-8?B?ZnhCTERZWjNWS1h0ZjMyQmk1aGtJM3BJYjl3cjhCYklNM0RtMFozcm90M3o4?=
- =?utf-8?B?THMvbDNrTFNlNW1zN1h5dlJPUUVhQlFYRVJQS1h1Qmkwamd2WmVDZktiMSsx?=
- =?utf-8?B?NHEyZjI0dnBvdEpvMkl5ZGpwQVlweGpuUDRhdVowN1FMeTZFejdReXpjdDF2?=
- =?utf-8?B?eUtUUHVTWU5EZlM3TXJtQitaZW5HNXQ4NUVRVlpERitkV2hSUDFVWDdPU0gx?=
- =?utf-8?B?WnZKWFpBeVozSC94Um1CNHlyUERkNDBGL05OMlFzU0NrUURnQTRBdEYvOEVM?=
- =?utf-8?B?NmRnR043YmZtRkYwdUdSZ0ZJQlpTdmUycEJDUXFFZms5em41UVNsTXdXUWY0?=
- =?utf-8?B?ckFxbHhOd0Q5QStsVDRJaXJWUVlkV29ZYnZMWm9YK2p6bXkvQzFFQTR6bWhO?=
- =?utf-8?B?cFdDbC9UaWhFb1ZwbE51M2NBWlYrTWp2ZWxWb1ZSb1MxZ0xxOHlVVVZzREpF?=
- =?utf-8?B?Y0FTNWcvMmVNb0ZOaVE0T1F1S2VZU3VScWd6cERzYU5WcDNRT1RWU3kzTzlW?=
- =?utf-8?B?azljbFh0YUZJOVlZSU5WNS9BTmQwYjZLbkJMQzQ2anQxbU9LbURtV3ltK01r?=
- =?utf-8?B?SVNmZnMrOUIxd2s2eDVKVEc3ei9leVhzOGtBNEFXU0RIUDkwWFp0WW9PdWJC?=
- =?utf-8?B?anZnUFluclE1Ujl1UnA4Z1dQUkRsaDhxVHVTV1FZSlMrVEdUenNyNWprS1Y3?=
- =?utf-8?B?ZDIxK0RkNEZmc1ZwcnJDMkd5M0poMzlyRmlFbnVYVWNPa1E5Mys0NWN4MTUv?=
- =?utf-8?B?UG4rU2N6dTdrdjhGTjE5MFJSOWZxbEFKU1pIVnIwb1gvUlBsL1gwMDVveWN3?=
- =?utf-8?B?Z1hPcVlqWWpFMWMvUk9lM1l0TStDekFncnBGc01LOG5Fc3IzTktBSXdDRWJJ?=
- =?utf-8?B?TENLOHlDTUhCakk2dUtjZ0FxaEV3K1NtS2hKOHBTeXZHU2RhY3Bmb21OVFZ4?=
- =?utf-8?B?UmMwSlUvb0F2VUpaMHZ1d3Vsczh5b3hDUGhlQjlkdmFKU2JnTldORU5BQkRN?=
- =?utf-8?B?Sm9oSnkwcUhObzJrbDRpMEVhNmVVOERrejEveHFLMk4wL1A0d2ZCZTFyL0Fx?=
- =?utf-8?B?d0NCS3RrTXI1YVBvWGdWV294ZGhzaGkyOFJ2Y0ZQdlk4UlV5R0xmS01XT3l0?=
- =?utf-8?B?dDB4NTRsTU5uUTNkMmNLL2FmdGU3RTMyckRaODdGajg0Z28wRzlDTFFTMU9m?=
- =?utf-8?B?ZGNsTWFKVWdEQ1BIdHJUdzNyekptUkFRb28xbXQ5VmJzVHViWWkxYjJmeEUr?=
- =?utf-8?B?OU5TUTBucWRKYzdsbmRUODFWMjZOQzFKTjlDYVpsb0x3VUpNQnVScFIrZDA2?=
- =?utf-8?B?R0twazF6Y3NDNG9aTUp0b0hzL09pM0gwTk1Ia3hFUDZETGpJc2NIbDIwSmJm?=
- =?utf-8?B?ZXVsUEsxMENQc3F1UXdQN0FWUzlzY0RlL3pjc2VXMnhSM0ZodTEzMTNHVGV5?=
- =?utf-8?B?dGlrUVhLTlBYd1N1aFpYcFB4NlByY0RpYTc5R0RubGg2aXBUK1VBaFRqU1V2?=
- =?utf-8?B?TGFVYUZhRUhvc1V1Q2c1RFBnWFFyYWdlaUwwNTlPc2JOa0NORDh6V3RuZUtP?=
- =?utf-8?B?NkJrQ1R6TXQwNE1TemxiK1p1WXFlUjlSbnJTWkZ4dzVvNm91YWYyclkwZFhD?=
- =?utf-8?B?N2xOdXIvcG5Jb2k1OFAvNEM1QXpoUlhJakdTL09IclJTOFladVA3MmxIQnFW?=
- =?utf-8?B?MVorazhkQzh0K29MMkgwRjJWRHg5ZnRoSktHZFBDL1ZWdE1hcUJZd2t3NXU1?=
- =?utf-8?B?RU1JVWdHNlE0SFlHVVZrckhVU3FDZkt6akdyRG82NXBreFhDSlp4K01icVpt?=
- =?utf-8?B?SUlPWGJ3UnllTXBUMmhtejMwUDc1WWRBTmFRbGNHZFd6QVpWWXBnT3MwbnRn?=
- =?utf-8?B?Ry8zTmVTb1VvWEtkbHIzTmdoRGNYcWpGVVZUQ08zZExySWxQdjdsU3gvVE8v?=
- =?utf-8?B?cVhZMVVRaUYxVnBBNzRyY1VmYmVob1I4a2M0MWV3TnFzWG95cGVwZmY0bFh0?=
- =?utf-8?B?TVJGSnZ6cEhhWFhYckZJZHJNTlpoMmdjekRIcEYzVUtBY0o0WWNsejAzakpZ?=
- =?utf-8?Q?7u/w58Esme/yvxFU=3D?=
-X-Exchange-RoutingPolicyChecked: n+Ons9Oxty1iNoXXLvLIj/Si5WWpHrC+t5dJ937ELfM06UE67A2q5s5g8vVmUe+nrHuhemFIlBb1q242P07P0X3gZtnLKQOwE5SQ+iYKtFJFdQvQvMP3DbbGuTtVP9U2ChDvGOh5wNs40ukVrpwZ0SZFARNQGOOskZ3lOkP21z1WaGE5oMFFUvTnwhqRV7AQ2dz0NbaKbAaf2bksfNCYe+ZMrlnOvToYp2Dg+JwIMYMa7iNWImllXVF92IgB7sYimNEv4Okor3/JlQQKJO6RSB/Y4uDU9RArBLWzElPZKZ4UPsxK2uH1Dsec+yU2is/c84Vp+cIIB+UU4zCxAi+UEQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3c419b6-149b-42a1-d6e1-08df55dea253
-X-MS-Exchange-CrossTenant-AuthSource: EAYPR11MB115281.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 10:24:40.5117 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eiwUb6QLzoBJVSSe/5oFtPc3mN36QlcbetsE8d4y73BAPapf93iflZ+g4X0QzpLeaQL7+y51R7D+LUxoyQt/QxzcIE+C4idVCBUB3yIvPPs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7270
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -168,45 +81,727 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+Many doc comments in igt_amd.c use Doxygen syntax (@brief, @param,
+@return) or put a short description on the symbol line, which gtk-doc
+can't parse and building docs reports as "Symbol name not found at
+the start of the comment block". Convert doc comments to the gtk-doc
+layout: symbol line, parameters, description, then Returns.
 
-On 2026-12-08 at 14:08:27 +0100, Sebastian Brzezinka wrote:
-> print_engines_header() only prints the "ENGINES ACTIVITY" header when an
-> engine has a non-zero num_counters, but xe_pmu_init() never set it, so
-> the header was never shown for xe devices. Count the two counters opened
-> for each engine, as the i915 backend does.
-> 
-> Signed-off-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-> ---
->  tools/gputop/xe_gputop.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/tools/gputop/xe_gputop.c b/tools/gputop/xe_gputop.c
-> index 543e7b9f0..20d1a5a8f 100644
-> --- a/tools/gputop/xe_gputop.c
-> +++ b/tools/gputop/xe_gputop.c
-> @@ -304,6 +304,8 @@ int xe_pmu_init(const void *obj, int index)
->  			       &engines->fd);
->  		if (fd < 0)
->  			return -1;
-> +
-> +		engine->num_counters += 2;
->  	}
->  	return 0;
->  }
-> -- 
-> 2.56.1
-> 
+While at it, fix a few errors/typos in the existing comments:
+- igt_amd_trigger_hotplug was documented as igt_amd_trigger_hotplut
+- is_dp_dsc_supported() and is_dp_fec_supported() documented a
+  @display parameter they don't have; document @connector_name instead
+- igt_amd_output_has_odm_combine_segments() described the dsc entry
+  instead of odm_combine_segments
+- typos in igt_amd_get_subvp_status() parameter descriptions
 
-Reviewed-by: Krzysztof Karas <krzysztof.karas@intel.com>
+No functional changes. This removes all "Symbol name not found" and
+"Parameter description missing" warnings for igt_amd.c from the
+igt-gpu-tools-doc build.
 
+Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
+Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
+---
+ lib/igt_amd.c | 287 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 209 insertions(+), 78 deletions(-)
+
+diff --git a/lib/igt_amd.c b/lib/igt_amd.c
+index ba1cfabcf..f947aa65f 100644
+--- a/lib/igt_amd.c
++++ b/lib/igt_amd.c
+@@ -251,12 +251,14 @@ bool igt_amd_is_tiled(uint64_t modifier)
+ }
+ 
+ /**
+- * @brief generic helper to check if the amdgpu dm debugfs entry defined
++ * amd_has_debugfs:
++ * @drm_fd: DRM file descriptor
++ * @interface_name: The debugfs interface entry name with prefix "amdgpu_"
++ *
++ * Generic helper to check if the amdgpu dm debugfs entry is defined.
+  *
+- * @param drm_fd DRM file descriptor
+- * @param interface_name The debugfs interface entry name with prefix "amdgpu_"
+- * @return true if <debugfs_root>/interface_name exists and defined
+- * @return false otherwise
++ * Returns: true if <debugfs_root>/interface_name exists and is defined,
++ * false otherwise.
+  */
+ static bool amd_has_debugfs(int drm_fd, const char *interface_name)
+ {
+@@ -283,13 +285,16 @@ static bool amd_has_debugfs(int drm_fd, const char *interface_name)
+ 
+ 
+ /**
+- * @brief generic helper to check if the debugfs entry of given connector has the
+- *        debugfs interface defined.
+- * @param drm_fd: DRM file descriptor
+- * @param connector_name: The connector's name, on which we're reading the status
+- * @param interface_name: The debugfs interface name to check
+- * @return true if <debugfs_root>/connector_name/interface_name exists and defined
+- * @return false otherwise
++ * igt_amd_output_has_debugfs:
++ * @drm_fd: DRM file descriptor
++ * @connector_name: The connector's name, on which we're reading the status
++ * @interface_name: The debugfs interface name to check
++ *
++ * Generic helper to check if the debugfs entry of given connector has the
++ * debugfs interface defined.
++ *
++ * Returns: true if <debugfs_root>/connector_name/interface_name exists and
++ * is defined, false otherwise.
+  */
+ static bool igt_amd_output_has_debugfs(int drm_fd, char *connector_name, const char *interface_name)
+ {
+@@ -315,9 +320,13 @@ static bool igt_amd_output_has_debugfs(int drm_fd, char *connector_name, const c
+ }
+ 
+ /**
+- * igt_amd_output_has_dsc: check if connector has dsc debugfs entry
++ * igt_amd_output_has_dsc:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if connector has the dsc_clock_en debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ static bool igt_amd_output_has_dsc(int drm_fd, char *connector_name)
+ {
+@@ -325,9 +334,13 @@ static bool igt_amd_output_has_dsc(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_output_has_odm_combine_segments: check if connector has dsc debugfs entry
++ * igt_amd_output_has_odm_combine_segments:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if the connector has odm_combine_segments debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_odm_combine_segments(int drm_fd, char *connector_name)
+ {
+@@ -335,9 +348,13 @@ bool igt_amd_output_has_odm_combine_segments(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * is_dp_dsc_supported: Checks if connector is DSC capable
+- * @display: A pointer to an #igt_display_t structure
++ * is_dp_dsc_supported:
+  * @drm_fd: DRM file descriptor
++ * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if the connector is DSC capable.
++ *
++ * Returns: true if the connector is DSC capable, false otherwise.
+  */
+ bool is_dp_dsc_supported(int drm_fd, char *connector_name)
+ {
+@@ -363,9 +380,13 @@ bool is_dp_dsc_supported(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * is_dp_fec_supported: Checks if connector is FEC capable
+- * @display: A pointer to an #igt_display_t structure
++ * is_dp_fec_supported:
+  * @drm_fd: DRM file descriptor
++ * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if the connector is FEC capable.
++ *
++ * Returns: true if the connector is FEC capable, false otherwise.
+  */
+ bool is_dp_fec_supported(int drm_fd, char *connector_name)
+ {
+@@ -391,7 +412,7 @@ bool is_dp_fec_supported(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_require_dsc: Checks if connectors have DSC debugfs
++ * igt_amd_require_dsc:
+  * @display: A pointer to an #igt_display_t structure
+  * @drm_fd: DRM file descriptor
+  *
+@@ -411,10 +432,14 @@ void igt_amd_require_dsc(igt_display_t *display, int drm_fd)
+ }
+ 
+ /**
+- * igt_amd_read_dsc_clock_status: Read the DSC Clock Enable debugfs
++ * igt_amd_read_dsc_clock_status:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Clock Enable debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_clock_status(int drm_fd, char *connector_name)
+ {
+@@ -438,12 +463,13 @@ int igt_amd_read_dsc_clock_status(int drm_fd, char *connector_name)
+ 
+ 
+ /**
+- * igt_amd_write_dsc_clock_en: Write the DSC Clock Enable debugfs
++ * igt_amd_write_dsc_clock_en:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  * @dsc_force: DSC force parameter, 0 - DSC automatic, 1 - DSC force on,
+  * 2 - DSC force off
+  *
++ * Writes the DSC Clock Enable debugfs.
+  */
+ void igt_amd_write_dsc_clock_en(int drm_fd, char *connector_name, int dsc_force)
+ {
+@@ -472,12 +498,13 @@ void igt_amd_write_dsc_clock_en(int drm_fd, char *connector_name, int dsc_force)
+ }
+ 
+ /**
+- * igt_amd_write_dsc_param_slice_height: Write the DSC Slice Height debugfs
++ * igt_amd_write_dsc_param_slice_height:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  * @slice_height: DSC slice height parameter, accepts any positive integer,
+  * 		  if parameter is negative - it will not write to debugfs.
+  *
++ * Writes the DSC Slice Height debugfs.
+  */
+ void igt_amd_write_dsc_param_slice_height(int drm_fd, char *connector_name, int slice_height)
+ {
+@@ -507,10 +534,14 @@ exit:
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_slice_height: Read the DSC Slice Height debugfs
++ * igt_amd_read_dsc_param_slice_height:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Slice Height debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_slice_height(int drm_fd, char *connector_name)
+ {
+@@ -533,12 +564,13 @@ int igt_amd_read_dsc_param_slice_height(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_write_dsc_param_slice_width: Write the DSC Slice Width debugfs
++ * igt_amd_write_dsc_param_slice_width:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  * @slice_width: DSC slice width parameter, accepts any positive integer,
+  * 		 if parameter is negative - it will not write to debugfs.
+  *
++ * Writes the DSC Slice Width debugfs.
+  */
+ void igt_amd_write_dsc_param_slice_width(int drm_fd, char *connector_name, int slice_width)
+ {
+@@ -568,10 +600,14 @@ exit:
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_slice_width: Read the DSC Slice Width debugfs
++ * igt_amd_read_dsc_param_slice_width:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Slice Width debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_slice_width(int drm_fd, char *connector_name)
+ {
+@@ -594,12 +630,13 @@ int igt_amd_read_dsc_param_slice_width(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_write_dsc_param_bpp: Write the DSC Bits Per Pixel debugfs
++ * igt_amd_write_dsc_param_bpp:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  * @bpp: DSC bits per pixel parameter, accepts any positive integer,
+  * 	 if parameter is negative - it will not write to debugfs.
+  *
++ * Writes the DSC Bits Per Pixel debugfs.
+  */
+ void igt_amd_write_dsc_param_bpp(int drm_fd, char *connector_name, int bpp)
+ {
+@@ -629,10 +666,14 @@ exit:
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_bpp: Read the DSC Bits Per Pixel debugfs
++ * igt_amd_read_dsc_param_bpp:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Bits Per Pixel debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_bpp(int drm_fd, char *connector_name)
+ {
+@@ -655,10 +696,14 @@ int igt_amd_read_dsc_param_bpp(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_pic_width: Read the DSC Picture Width debugfs
++ * igt_amd_read_dsc_param_pic_width:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Picture Width debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_pic_width(int drm_fd, char *connector_name)
+ {
+@@ -681,10 +726,14 @@ int igt_amd_read_dsc_param_pic_width(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_pic_height: Read the DSC Picture Height debugfs
++ * igt_amd_read_dsc_param_pic_height:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Picture Height debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_pic_height(int drm_fd, char *connector_name)
+ {
+@@ -707,10 +756,14 @@ int igt_amd_read_dsc_param_pic_height(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_chunk_size: Read the DSC Chunk Size debugfs
++ * igt_amd_read_dsc_param_chunk_size:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Chunk Size debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_chunk_size(int drm_fd, char *connector_name)
+ {
+@@ -733,10 +786,14 @@ int igt_amd_read_dsc_param_chunk_size(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_read_dsc_param_slice_bpg: Read the DSC Slice BPG Offset debugfs
++ * igt_amd_read_dsc_param_slice_bpg:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we use to read status on
+  *
++ * Reads the DSC Slice BPG Offset debugfs.
++ *
++ * Returns: the value read from debugfs, or 0 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_dsc_param_slice_bpg(int drm_fd, char *connector_name)
+ {
+@@ -759,9 +816,13 @@ int igt_amd_read_dsc_param_slice_bpg(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_output_has_hpd: check if connector has HPD debugfs entry
++ * igt_amd_output_has_hpd:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if the connector has HPD debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ static bool igt_amd_output_has_hpd(int drm_fd, char *connector_name)
+ {
+@@ -769,7 +830,7 @@ static bool igt_amd_output_has_hpd(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_require_hpd: Checks if connectors have HPD debugfs
++ * igt_amd_require_hpd:
+  * @display: A pointer to an #igt_display_t structure
+  * @drm_fd: DRM file descriptor
+  *
+@@ -789,10 +850,11 @@ void igt_amd_require_hpd(igt_display_t *display, int drm_fd)
+ }
+ 
+ /**
+- * igt_amd_trigger_hotplut: Triggers a debugfs HPD
++ * igt_amd_trigger_hotplug:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, which we trigger the hotplug on
+  *
++ * Triggers a debugfs HPD.
+  * igt_amd_require_hpd should be called before calling this.
+  */
+ int igt_amd_trigger_hotplug(int drm_fd, char *connector_name)
+@@ -918,9 +980,13 @@ void igt_amd_write_link_settings(
+ }
+ 
+ /**
+- * igt_amd_output_has_link_settings: check if connector has link_settings debugfs entry
++ * igt_amd_output_has_link_settings:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if the connector has link_settings debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_link_settings(int drm_fd, char *connector_name)
+ {
+@@ -1012,9 +1078,13 @@ void igt_amd_write_ilr_setting(
+ }
+ 
+ /**
+- * igt_amd_output_has_ilr_setting: check if connector has ilr_setting debugfs entry
++ * igt_amd_output_has_ilr_setting:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if connector has ilr_setting debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_ilr_setting(int drm_fd, char *connector_name)
+ {
+@@ -1022,9 +1092,13 @@ bool igt_amd_output_has_ilr_setting(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_output_has_replay_cap: check if eDP connector has replay_capability debugfs entry
++ * igt_amd_output_has_replay_cap:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if eDP connector has replay_capability debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_replay_cap(int drm_fd, char *connector_name)
+ {
+@@ -1032,9 +1106,13 @@ bool igt_amd_output_has_replay_cap(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_replay_support_sink: check if sink device support Panel Replay
++ * igt_amd_replay_support_sink:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if sink device supports Panel Replay.
++ *
++ * Returns: true if the sink device supports Panel Replay, false otherwise.
+  */
+ bool igt_amd_replay_support_sink(int drm_fd, char *connector_name)
+ {
+@@ -1061,9 +1139,14 @@ bool igt_amd_replay_support_sink(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_replay_support_drv: check if driver support Panel Replay
++ * igt_amd_replay_support_drv:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if driver supports Panel Replay.
++ *
++ * Returns: true if the connector has the driver and config support,
++ * false otherwise.
+  */
+ bool igt_amd_replay_support_drv(int drm_fd, char *connector_name)
+ {
+@@ -1090,9 +1173,13 @@ bool igt_amd_replay_support_drv(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_output_has_replay_state: check if eDP connector has replay_state debugfs entry
++ * igt_amd_output_has_replay_state:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if eDP connector has replay_state debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_replay_state(int drm_fd, char *connector_name)
+ {
+@@ -1157,10 +1244,14 @@ static enum replay_state convert_replay_state(uint32_t raw_state)
+ }
+ 
+ /**
+- * @brief Read Panel Replay State from debugfs interface
+- * @param drm_fd DRM file descriptor
+- * @param connector_name The connector's name, on which we're reading the status
+- * @return Panel Replay state
++ * igt_amd_read_replay_state:
++ * @drm_fd: DRM file descriptor
++ * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Reads Panel Replay State from debugfs interface.
++ *
++ * Returns: Panel Replay state, or -1 if the connector's debugfs directory
++ * couldn't be opened.
+  */
+ enum replay_state igt_amd_read_replay_state(int drm_fd, char *connector_name)
+ {
+@@ -1185,9 +1276,13 @@ enum replay_state igt_amd_read_replay_state(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_output_has_psr_cap: check if eDP connector has psr_capability debugfs entry
++ * igt_amd_output_has_psr_cap:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if eDP connector has psr_capability debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_psr_cap(int drm_fd, char *connector_name)
+ {
+@@ -1195,10 +1290,14 @@ bool igt_amd_output_has_psr_cap(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_psr_support_sink: check if sink device support PSR
++ * igt_amd_psr_support_sink:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
+  * @mode: expected PSR mode, either PSR1 or PSR2
++ *
++ * Checks if sink device supports PSR.
++ *
++ * Returns: true if the sink device supports PSR in @mode, false otherwise.
+  */
+ bool igt_amd_psr_support_sink(int drm_fd, char *connector_name, enum psr_mode mode)
+ {
+@@ -1230,10 +1329,14 @@ bool igt_amd_psr_support_sink(int drm_fd, char *connector_name, enum psr_mode mo
+ }
+ 
+ /**
+- * igt_amd_psr_support_drv: check if AMDGPU kernel driver support PSR
++ * igt_amd_psr_support_drv:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
+  * @mode: expected PSR mode, either PSR1 or PSR2
++ *
++ * Checks if AMDGPU kernel driver supports PSR.
++ *
++ * Returns: true if the connector has driver support in @mode, false otherwise.
+  */
+ bool igt_amd_psr_support_drv(int drm_fd, char *connector_name, enum psr_mode mode)
+ {
+@@ -1262,9 +1365,13 @@ bool igt_amd_psr_support_drv(int drm_fd, char *connector_name, enum psr_mode mod
+ }
+ 
+ /**
+- * igt_amd_output_has_psr_state: check if eDP connector has psr_state debugfs entry
++ * igt_amd_output_has_psr_state:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Checks if eDP connector has psr_state debugfs entry.
++ *
++ * Returns: true if the entry exists, false otherwise.
+  */
+ bool igt_amd_output_has_psr_state(int drm_fd, char *connector_name)
+ {
+@@ -1272,10 +1379,14 @@ bool igt_amd_output_has_psr_state(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * @brief Read PSR State from debugfs interface
+- * @param drm_fd DRM file descriptor
+- * @param connector_name The connector's name, on which we're reading the status
+- * @return PSR state as integer
++ * igt_amd_read_psr_state:
++ * @drm_fd: DRM file descriptor
++ * @connector_name: The connector's name, on which we're reading the status
++ *
++ * Reads PSR State from debugfs interface.
++ *
++ * Returns: the PSR state read from debugfs, or -1 if the connector's debugfs
++ * directory couldn't be opened.
+  */
+ int igt_amd_read_psr_state(int drm_fd, char *connector_name)
+ {
+@@ -1298,10 +1409,13 @@ int igt_amd_read_psr_state(int drm_fd, char *connector_name)
+ }
+ 
+ /**
+- * igt_amd_allow_edp_hotplug_detect: notify kernel read edp edid all the time
++ * igt_amd_allow_edp_hotplug_detect:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name
+  * @enable: allow or disable kernel read eDP EDID for each display detection
++ *
++ * Notifies kernel read edp edid all the time.
++ *
+  * example usage: echo 0x1 >
+  * /sys/kernel/debug/dri/0/eDP-1/allow_edp_hotplug_detection
+  */
+@@ -1329,10 +1443,13 @@ void igt_amd_allow_edp_hotplug_detect(int drm_fd, char *connector_name, bool ena
+ }
+ 
+ /**
+- * igt_amd_disallow_edp_enter_psr: notify kernel skip edp psr setup and enable
++ * igt_amd_disallow_edp_enter_psr:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name
+  * @enable: skip kernel eDP psr setup and enable -- disallow edp enter psr
++ *
++ * Notifies kernel skip edp psr setup and enable.
++ *
+  * example usage: disallow psr
+  * echo 0x1 >
+  * /sys/kernel/debug/dri/0/eDP-1/disallow_edp_enter_psr
+@@ -1373,10 +1490,13 @@ void igt_amd_disallow_edp_enter_psr(int drm_fd, char *connector_name, bool enabl
+ }
+ 
+ /**
+- * igt_amd_disallow_edp_enter_replay: notify kernel skip edp replay setup and enable
++ * igt_amd_disallow_edp_enter_replay:
+  * @drm_fd: DRM file descriptor
+  * @connector_name: The connector's name
+  * @enable: skip kernel eDP replay setup and enable -- disallow edp enter replay
++ *
++ * Notifies kernel skip edp replay setup and enable.
++ *
+  * example usage: disallow replay
+  * echo 0x1 >
+  * /sys/kernel/debug/dri/0/eDP-1/disallow_edp_enter_replay
+@@ -1420,14 +1540,16 @@ void igt_amd_disallow_edp_enter_replay(int drm_fd, char *connector_name, bool en
+ }
+ 
+ /**
+- * igt_amd_disallow_replay_on_all_edp: toggle Panel Replay entry on every
+- * connected Replay-capable eDP connector on @display.
++ * igt_amd_disallow_replay_on_all_edp:
+  * @drm_fd: DRM file descriptor
+  * @display: target display (already initialised via igt_display_require)
+  * @disallow: true to disable Panel Replay entry (e.g. during a test that
+  *            cannot tolerate self-refresh), false to restore.
+  *
+- * Returns true if at least one eDP was reconfigured, so callers can cache
++ * Toggles Panel Replay entry on every connected Replay-capable eDP
++ * connector on @display.
++ *
++ * Returns: true if at least one eDP was reconfigured, so callers can cache
+  * the value and decide whether a restore call is needed later.
+  */
+ bool igt_amd_disallow_replay_on_all_edp(int drm_fd, igt_display_t *display, bool disallow)
+@@ -1491,11 +1613,12 @@ static bool get_dm_capabilities(int drm_fd, char *buf, size_t size)
+ }
+ 
+ /**
+- * @brief check if AMDGPU mall_capable interface entry exist and defined
++ * igt_amd_get_mall_status:
++ * @drm_fd: DRM file descriptor
++ * @supported: will be set to true if hardware supports MALL
++ * @enabled: will be set to true if MALL is currently in use
+  *
+- * @param drm_fd DRM file descriptor
+- * @param supported will be set to true if hardware supports MALL
+- * @param enabled will be set to true if MALL is currently in use
++ * Checks if AMDGPU mall_capable interface entry exist and is defined.
+  */
+ void igt_amd_get_mall_status(int drm_fd, bool *supported, bool *enabled)
+ {
+@@ -1518,11 +1641,12 @@ void igt_amd_get_mall_status(int drm_fd, bool *supported, bool *enabled)
+ }
+ 
+ /**
+- * @brief check if AMDGPU sub-viewport support exists
++ * igt_amd_get_subvp_status:
++ * @drm_fd: DRM file descriptor
++ * @supported: set to true if hardware supports subviewport
++ * @enabled: set to true if subviewport is currently in use
+  *
+- * @param drm_fd DRM file descriptor
+- * @param supported set to true if harwdare supports subviewport
+- * @param enabled set tot true if subviewport is currently in use
++ * Checks if AMDGPU sub-viewport support exists.
+  */
+ void igt_amd_get_subvp_status(int drm_fd, bool *supported, bool *enabled)
+ {
+@@ -1545,11 +1669,14 @@ void igt_amd_get_subvp_status(int drm_fd, bool *supported, bool *enabled)
+ }
+ 
+ /**
+- * @brief check if AMDGPU DM visual confirm debugfs interface entry exist and defined
++ * igt_amd_has_visual_confirm:
++ * @drm_fd: DRM file descriptor
++ *
++ * Checks if AMDGPU DM visual confirm debugfs interface entry exists and
++ * is defined.
+  *
+- * @param drm_fd DRM file descriptor
+- * @return true if visual confirm debugfs interface exists and defined
+- * @return false otherwise
++ * Returns: true if visual confirm debugfs interface exists and is defined,
++ * false otherwise.
+  */
+ bool igt_amd_has_visual_confirm(int drm_fd)
+ {
+@@ -1557,10 +1684,13 @@ bool igt_amd_has_visual_confirm(int drm_fd)
+ }
+ 
+ /**
+- * @brief Read amdgpu DM visual confirm debugfs interface
++ * igt_amd_get_visual_confirm:
++ * @drm_fd: DRM file descriptor
++ *
++ * Reads amdgpu DM visual confirm debugfs interface.
+  *
+- * @param drm_fd DRM file descriptor
+- * @return int visual confirm debug option as integer
++ * Returns: the visual confirm debug option, or -1 if the debugfs directory
++ * couldn't be opened.
+  */
+ int  igt_amd_get_visual_confirm(int drm_fd)
+ {
+@@ -1583,12 +1713,13 @@ int  igt_amd_get_visual_confirm(int drm_fd)
+ }
+ 
+ /**
+- * @brief Write amdgpu DM visual confirm debug option to debugfs interface
++ * igt_amd_set_visual_confirm:
++ * @drm_fd: DRM file descriptor
++ * @option: amdgpu DC visual confirm debug option
++ *
++ * Writes amdgpu DM visual confirm debug option to debugfs interface.
+  *
+- * @param drm_fd DRM file descriptor
+- * @param option amdgpu DC visual confirm debug option
+- * @return true if set visual confirm option success
+- * @return false otherwise
++ * Returns: true if set visual confirm option success, false otherwise.
+  */
+ bool igt_amd_set_visual_confirm(int drm_fd, enum amdgpu_debug_visual_confirm option)
+ {
 -- 
-Best Regards,
-Krzysztof
+2.53.0
+
