@@ -2,38 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC83606A31D
-	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 17:11:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADD7606A31D
+	for <igt-dev@archiver.kernel.org>; Wed,  9 Dec 2026 17:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=c6skEkOA
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mYuK2+LD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 72D371124CB;
-	Wed,  9 Dec 2026 17:11:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 31A4710EC2F;
+	Wed,  9 Dec 2026 17:12:39 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 177C81124CB
- for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 17:09:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5CF331124D0
+ for <igt-dev@lists.freedesktop.org>; Wed,  9 Dec 2026 17:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=v42XUFUzI0bfe81dVJFuVpXcnx3rdZx+OQPNpkDVWsw=;
- t=1796836175; x=2112196175; b=c6skEkOAng1CxPuXVtjjQwk/cvgrQFPAq9dBHqnB1AVHV/r
- b+olVqdgfezACzLt7g9+e4G4PJIoYp4TBPbl3xWqYd0TO5ln/6uGMH3jyH/YDQL1goJxnmv7z1LEu
- Fw39m0M8DApdJFkpUv/f55Y20xcrUI+7VgiUkGi0vh26vp7wN+85ipV4gNrgxFOqVvdji7BaanhR/
- pOexMtqeDgr2QUosSxssXreuJD/8DC9KPZ0c65aJwl80nCZ/T/dD/jOM69en/y4vgS2wPodky9rmi
- bCMMWVZadwEiky2Kwr5Y3jYxlZ6vmvetoEdQ/YqgmjoBFZbY8luaBj1diTb0/Zaw==;
+ Cc:To:From:From:Reply-To; bh=6fUjv5F215GbteciB9YISKoh5hAUXwoV8ME041oEbPo=;
+ t=1796836176; x=2112196176; b=mYuK2+LDt30+hnznU6C0qGexkWWwX0YozLkBESCL+y1PfLh
+ d0rlfBn+6tX6UzcbxWorVRFHGjNo4D8dbJP6/28r5K4b3YIINWo71xQFi5Iim6QgpIINuSpgF3tzC
+ HrPr1nNMcfHaDBXaOSZJXppcPMq56cefWVDoSw2eSNWHprmlcI5kY0NBDWtam7H9Lua/zYjDveGPs
+ 42m3fs9pQKHj5q7xOw+KludJwMXX0pqkDh1A7+e6SzqsUrzoap53J0Gx/zsJfli1c06SNDPqJZ9qx
+ T8mV40yGno17GZYK0rRwYsUapLykJ1nZGx/xykSGbaDkT7wdrzfOX3wqCe4cXpNw==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xbLAb-000000041fx-1wgm; Wed, 09 Dec 2026 18:09:33 +0100
+ id 1xbLAc-000000041g9-3CUY; Wed, 09 Dec 2026 18:09:34 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: igt-dev@lists.freedesktop.org
 Cc: David Francis <David.Francis@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH i-g-t v3 0/9] amdgpu CRIU igts
-Date: Wed,  9 Dec 2026 17:09:22 +0000
-Message-ID: <20261209170931.57861-1-tvrtko.ursulin@igalia.com>
+Subject: [PATCH i-g-t v3 2/9] tests/amd/gem_list_contexts: Add basic test for
+ DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS
+Date: Wed,  9 Dec 2026 17:09:24 +0000
+Message-ID: <20261209170931.57861-3-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261209170931.57861-1-tvrtko.ursulin@igalia.com>
+References: <20261209170931.57861-1-tvrtko.ursulin@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -48,49 +51,275 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v2:
- * Review feedback per individual change logs.
- * New test for context renaming.
- * Dropped patches which got merged in the meantime.
+Just some basic test cases to verify input checking and normal
+operation.
 
- v3:
-  * Two new subtests in the context renaming test.
-
-Patches 1 to 3 - Coverage for UAPI I add in the amdgpu CRIU series:
-  https://lore.kernel.org/amd-gfx/20261208150920.40443-1-tvrtko.ursulin@igalia.com/T/#m2a81a1334c9e6a07f476e1dcff515c23b880c6e5
-
-Patches 4-9 - This is my manual test I use to test the render node CRIU
-end-to-end. Basically subtests are test scenarios which set up things and then
-wait for me to trigger the dump. Then you restore and the test finishes.
-
-Tvrtko Ursulin (9):
-  tests/amd/gem_list_handles: Test the userptr flag
-  tests/amd/gem_list_contexts: Add basic test for
-    DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS
-  tests/amd/amd_ctx_rename: Add test for context renaming
-  tests/amd/criu: Add some basic test cases
-  tests/amd/criu: Test with more than one buffer
-  tests/amd/criu: Add userptr tests
-  tests/amd/criu: Add context handling tests
-  tests/amd/criu: Add a busy client test
-  tests/amd/criu: Add buffer object content verification tests
-
- tests/amdgpu/amd_criu.c          | 394 ++++++++++++++++++++++++++
- tests/amdgpu/amd_ctx_rename.c    | 455 +++++++++++++++++++++++++++++++
- tests/amdgpu/amd_list_contexts.c | 233 ++++++++++++++++
- tests/amdgpu/amd_list_handles.c  |  59 +++-
- tests/amdgpu/meson.build         |   3 +
- 5 files changed, 1132 insertions(+), 12 deletions(-)
- create mode 100644 tests/amdgpu/amd_criu.c
- create mode 100644 tests/amdgpu/amd_ctx_rename.c
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Cc: David Francis <David.Francis@amd.com>
+---
+ tests/amdgpu/amd_list_contexts.c | 233 +++++++++++++++++++++++++++++++
+ tests/amdgpu/meson.build         |   1 +
+ 2 files changed, 234 insertions(+)
  create mode 100644 tests/amdgpu/amd_list_contexts.c
 
+diff --git a/tests/amdgpu/amd_list_contexts.c b/tests/amdgpu/amd_list_contexts.c
+new file mode 100644
+index 000000000000..94d4d945f09b
+--- /dev/null
++++ b/tests/amdgpu/amd_list_contexts.c
+@@ -0,0 +1,233 @@
++// SPDX-License-Identifier: MIT
++/*
++ * Copyright (c) 2026 Valve Corporation
++ */
++#include <sys/ioctl.h>
++
++#include "igt.h"
++#include "drmtest.h"
++
++#include <amdgpu.h>
++#include <amdgpu_drm.h>
++
++#include "lib/amdgpu/amd_memory.h"
++
++
++#define DRM_AMDGPU_GEM_LIST_CONTEXTS	0x1C
++#define DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_GEM_LIST_CONTEXTS, struct drm_amdgpu_gem_list_contexts)
++
++struct drm_amdgpu_gem_list_contexts {
++	/* User pointer to array of drm_amdgpu_gem_list_contexts_entry */
++	__u64 contexts;
++
++	/* Size of the contexts buffer / Number of contexts in the client (if larger than size of buffer, must retry) */
++	__u32 num_contexts;
++
++	__u32 padding;
++};
++
++struct drm_amdgpu_gem_list_contexts_entry {
++	/* gem context handle */
++	__u32 handle;
++
++	/* AMDGPU_GEM_LIST_CONTEXTS_FLAG_* */
++	__u32 flags;
++
++	/* context initial priority */
++	__s32 init_priority;
++
++	/* context override priority */
++	__s32 override_priority;
++
++	/* pstate flags */
++	__u32 pstate_flags;
++
++	__u32 padding;
++};
++
++static uint32_t ctx_create(int fd, int prio)
++{
++	union drm_amdgpu_ctx ctx = {
++		.in.op = AMDGPU_CTX_OP_ALLOC_CTX,
++		.in.priority = prio,
++	};
++	int ret;
++
++	ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx);
++	igt_assert_eq(ret, 0);
++
++	return ctx.out.alloc.ctx_id;
++}
++
++static void ctx_free(int fd, uint32_t handle)
++{
++	union drm_amdgpu_ctx ctx = {
++		.in.op = AMDGPU_CTX_OP_FREE_CTX,
++		.in.ctx_id = handle,
++	};
++	int ret;
++
++	ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx);
++	igt_assert_eq(ret, 0);
++}
++
++#define TEST_PADDING		(1 << 0)
++#define TEST_FAULT		(1 << 1)
++#define TEST_TWOPASS		(1 << 2)
++#define TEST_PROBE		(1 << 3)
++#define TEST_PRIO		(1 << 4)
++#define TEST_OVERRIDE_PRIO	(1 << 5)
++#define TEST_PSTATE		(1 << 6)
++
++static void basic(int fd, unsigned int num_ctxs, unsigned int flags)
++{
++	struct drm_amdgpu_gem_list_contexts_entry entry[num_ctxs];
++	struct drm_amdgpu_gem_list_contexts list = {
++		.contexts = (uintptr_t)entry,
++		.num_contexts = num_ctxs,
++	};
++	uint32_t ctx[num_ctxs];
++	int i, ret;
++
++	igt_require(!!(flags & TEST_OVERRIDE_PRIO) != !!geteuid());
++
++	for (i = 0; i < num_ctxs; i++) {
++		int prio = ((flags & TEST_PRIO) && (i & 1)) ?
++			   AMDGPU_CTX_PRIORITY_LOW : AMDGPU_CTX_PRIORITY_NORMAL;
++
++		ctx[i] = ctx_create(fd, prio);
++
++		if ((flags & TEST_OVERRIDE_PRIO) && !(i & 0x1f)) {
++			union drm_amdgpu_sched sched = {
++				.in.op = AMDGPU_SCHED_OP_CONTEXT_PRIORITY_OVERRIDE,
++				.in.fd = fd,
++				.in.ctx_id = ctx[i],
++				.in.priority = AMDGPU_CTX_PRIORITY_LOW,
++			};
++
++			ret = ioctl(fd, DRM_IOCTL_AMDGPU_SCHED, &sched);
++			igt_assert_eq(ret, 0);
++		}
++
++		if ((flags & TEST_PSTATE) && (i == 1)) {
++			union drm_amdgpu_ctx ctx2 = {
++				.in.op = AMDGPU_CTX_OP_SET_STABLE_PSTATE,
++				.in.flags = AMDGPU_CTX_STABLE_PSTATE_STANDARD,
++				.in.ctx_id = ctx[i],
++			};
++
++			ret = ioctl(fd, DRM_IOCTL_AMDGPU_CTX, &ctx2);
++			igt_assert_eq(ret, 0);
++		}
++	}
++
++	if (flags & TEST_TWOPASS) {
++		if (flags & TEST_PROBE) {
++			list.num_contexts = 0;
++		} else {
++			igt_assert(num_ctxs > 1);
++			list.num_contexts = num_ctxs - 1;
++		}
++		ret = ioctl(fd, DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS, &list);
++		igt_assert_eq(ret, 0);
++		igt_assert_eq(list.num_contexts, num_ctxs);
++	}
++
++	if (flags & TEST_PADDING)
++		list.padding = 0x13ac5;
++
++	if (flags & TEST_FAULT)
++		list.contexts = 0;
++
++	ret = ioctl(fd, DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS, &list);
++	if (flags & (TEST_PADDING | TEST_FAULT)) {
++		i = errno;
++		igt_assert_eq(ret, -1);
++		igt_assert_eq(i, (flags & TEST_PADDING) ? EINVAL : EFAULT);
++		goto out;
++	}
++	igt_assert_eq(ret, 0);
++	igt_assert_eq(list.num_contexts, num_ctxs);
++
++	for (i = 0; i < num_ctxs; i++) {
++		struct drm_amdgpu_gem_list_contexts_entry *c = &entry[i];
++		int prio = ((flags & TEST_PRIO) && (i & 1)) ?
++			   AMDGPU_CTX_PRIORITY_LOW :
++			   AMDGPU_CTX_PRIORITY_NORMAL;
++		int override_prio = ((flags & TEST_OVERRIDE_PRIO) && !(i & 0x1f)) ?
++				    AMDGPU_CTX_PRIORITY_LOW :
++				    AMDGPU_CTX_PRIORITY_UNSET;
++
++		igt_assert_eq(c->handle, ctx[i]);
++		igt_assert_eq(c->flags, 0);
++		igt_assert_eq(c->padding, 0);
++		igt_assert_eq(c->init_priority, prio);
++		igt_assert_eq(c->override_priority, override_prio);
++		if ((flags & TEST_PSTATE) && (i == 1))
++			igt_assert_eq(c->pstate_flags,
++				      AMDGPU_CTX_STABLE_PSTATE_STANDARD);
++		else
++			igt_assert_eq(c->pstate_flags,
++				      AMDGPU_CTX_STABLE_PSTATE_NONE);
++	}
++
++out:
++	for (i = 0; i < num_ctxs; i++)
++		ctx_free(fd, ctx[i]);
++}
++
++int igt_main()
++{
++	int fd = -1;
++
++	igt_fixture() {
++		if (geteuid() == 0)
++			fd = drm_open_driver(DRIVER_AMDGPU);
++		else
++			fd = drm_open_driver_render(DRIVER_AMDGPU);
++	}
++
++	igt_describe("Check padding");
++	igt_subtest("padding")
++		basic(fd, 1, TEST_PADDING);
++
++	igt_describe("Check fault");
++	igt_subtest("fault")
++		basic(fd, 1, TEST_FAULT);
++
++	igt_describe("List no contexts");
++	igt_subtest("no-contexts")
++		basic(fd, 0, 0);
++
++	igt_describe("Create and list one context");
++	igt_subtest("one-context")
++		basic(fd, 1, 0);
++
++	igt_describe("Create and list many contexts");
++	igt_subtest("many-contexts")
++		basic(fd, 1024, 0);
++
++	igt_describe("Create and list many contexts with different priorities");
++	igt_subtest("many-contexts-priorities")
++		basic(fd, 1024, TEST_PRIO);
++
++	igt_describe("Create and list many contexts with different priorities including override");
++	igt_subtest("many-contexts-priorities-override")
++		basic(fd, 1024, TEST_PRIO | TEST_OVERRIDE_PRIO);
++
++	igt_describe("Create and list many contexts in two-pass mode");
++	igt_subtest("many-contexts-two-pass")
++		basic(fd, 16, TEST_TWOPASS);
++
++	igt_describe("Create and list many contexts in two-pass probe mode");
++	igt_subtest("many-contexts-two-pass-probe")
++		basic(fd, 16, TEST_TWOPASS | TEST_PROBE);
++
++	igt_describe("Create some contexts one of which modifies pstate");
++	igt_subtest("many-contexts-pstate")
++		basic(fd, 16, TEST_PSTATE | TEST_PRIO);
++
++	igt_fixture() {
++		drm_close_driver(fd);
++	}
++}
+diff --git a/tests/amdgpu/meson.build b/tests/amdgpu/meson.build
+index fe6e962d10d8..4c4ad9d0bd6d 100644
+--- a/tests/amdgpu/meson.build
++++ b/tests/amdgpu/meson.build
+@@ -29,6 +29,7 @@ if libdrm_amdgpu.found()
+ 			  'amd_jpeg_dec',
+ 			  'amd_jpeg_queue',
+ 			  'amd_link_settings',
++			  'amd_list_contexts',
+ 			  'amd_list_handles',
+ 			  'amd_lockdep',
+ 			  'amd_max_bpc',
 -- 
 2.56.0
+
