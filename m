@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0923E606A31A
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9C2606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:46:40 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A4CBF10ED47;
-	Thu, 10 Dec 2026 15:30:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 71F8E112BF1;
+	Thu, 10 Dec 2026 15:46:40 +0000 (UTC)
 Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C28810E292;
- Thu, 10 Dec 2026 15:29:41 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0472F112BF1;
+ Thu, 10 Dec 2026 15:45:36 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============5148526153068387880=="
+ boundary="===============5987054162960537976=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_lib/igt=5Fkms=3A_add_wildca?=
- =?utf-8?q?rds_to_--connector?=
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_lib/igt=5Fkms=3A_add_wild?=
+ =?utf-8?q?cards_to_--connector?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Gil Dekel" <gildekel@google.com>
 Cc: igt-dev@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 15:29:41 -0000
-Message-ID: <179691658137.1402.14328685323417604631@d490b13fa482>
+Date: Thu, 10 Dec 2026 15:45:36 -0000
+Message-ID: <179691753601.1402.14198784043355852163@d490b13fa482>
 X-Patchwork-Hint: ignore
 References: <20261210024442.412555-1-gildekel@google.com>
 In-Reply-To: <20261210024442.412555-1-gildekel@google.com>
@@ -36,13 +36,13 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5148526153068387880==
+--===============5987054162960537976==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -55,7 +55,7 @@ State : success
 
 == Summary ==
 
-CI Bug Log - changes from XEIGT_9234_BAT -> XEIGTPW_16296_BAT
+CI Bug Log - changes from IGT_9234 -> IGTPW_16296
 ====================================================
 
 Summary
@@ -65,33 +65,12 @@ Summary
 
   No regressions found.
 
-  
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16296/index.html
 
-Participating hosts (15 -> 15)
+Participating hosts (39 -> 38)
 ------------------------------
 
-  No changes in participating hosts
-
-New tests
----------
-
-  New tests have been introduced between XEIGT_9234_BAT and XEIGTPW_16296_BAT:
-
-### New IGT tests (3) ###
-
-  * igt@xe_gt_freq@freq_basic_api:
-    - Statuses : 12 pass(s)
-    - Exec time: [0.01, 0.07] s
-
-  * igt@xe_gt_freq@freq_fixed_idle:
-    - Statuses : 12 pass(s)
-    - Exec time: [0.34, 0.70] s
-
-  * igt@xe_gt_freq@freq_range_idle:
-    - Statuses : 12 pass(s)
-    - Exec time: [0.13, 0.30] s
-
-  
+  Missing    (1): bat-dg2-13 
 
 
 Changes
@@ -103,17 +82,19 @@ Changes
 Build changes
 -------------
 
+  * CI: CI-20190529 -> None
   * IGT: IGT_9234 -> IGTPW_16296
 
+  CI-20190529: 20190529
+  CI_DRM_19710: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7 @ git://anongit.freedesktop.org/gfx-ci/linux
   IGTPW_16296: 16296
   IGT_9234: 9234
-  xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16296/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16296/index.html
 
---===============5148526153068387880==
+--===============5987054162960537976==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -137,54 +118,31 @@ Content-Transfer-Encoding: 7bit
 <tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181074/">https://patchwork.freedesktop.org/series/181074/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16296/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16296/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16296/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16296/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from XEIGT_9234_BAT -&gt; XEIGTPW_16296_BAT</h1>
+    <h1>CI Bug Log - changes from IGT_9234 -&gt; IGTPW_16296</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
-<h2>New tests</h2>
-<p>New tests have been introduced between XEIGT_9234_BAT and XEIGTPW_16296_BAT:</p>
-<h3>New IGT tests (3)</h3>
-<ul>
-<li>
-<p>igt@xe_gt_freq@freq_basic_api:</p>
-<ul>
-<li>Statuses : 12 pass(s)</li>
-<li>Exec time: [0.01, 0.07] s</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_gt_freq@freq_fixed_idle:</p>
-<ul>
-<li>Statuses : 12 pass(s)</li>
-<li>Exec time: [0.34, 0.70] s</li>
-</ul>
-</li>
-<li>
-<p>igt@xe_gt_freq@freq_range_idle:</p>
-<ul>
-<li>Statuses : 12 pass(s)</li>
-<li>Exec time: [0.13, 0.30] s</li>
-</ul>
-</li>
-</ul>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16296/index.html</p>
+<h2>Participating hosts (39 -&gt; 38)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
 <h2>Changes</h2>
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
+<li>CI: CI-20190529 -&gt; None</li>
 <li>IGT: IGT_9234 -&gt; IGTPW_16296</li>
 </ul>
-<p>IGTPW_16296: 16296<br />
-  IGT_9234: 9234<br />
-  xe-6337-d283e0ec022a6dc9456e77b3319ff6d2bd1121b7: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7</p>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19710: d283e0ec022a6dc9456e77b3319ff6d2bd1121b7 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGTPW_16296: 16296<br />
+  IGT_9234: 9234</p>
 
 </body>
 </html>
 
---===============5148526153068387880==--
+--===============5987054162960537976==--
