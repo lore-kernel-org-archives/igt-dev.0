@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8C3606A33A
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14268606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DlR/ZPbR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYBZl/OU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 41F7610EC2A;
-	Thu, 10 Dec 2026 14:15:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE35010E8BE;
+	Thu, 10 Dec 2026 14:16:26 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0962D112B3A
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 14:12:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A8E0112B2A
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 14:12:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796911943; x=1828447943;
+ t=1796911948; x=1828447948;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=i8CWPil7Cm5AFcgmKfNmzi6XfcGe11NEfhcmriYZ9k0=;
- b=DlR/ZPbRFAk7LRjgHGjKZB22iY0Oi5IddQFyrpYBQs1C4eNGOSL05k04
- 319R6UJ+xV2aUJ+kvV/dLA2HTZ2NpMlQvggFYlbNZGH/Drkx0/UUnBKWt
- 4dkUe+UYGXogIzyIC6O7TuABluLjGYDrFjdNmnD9sqvIauA424Pf2D46e
- 6Me0+Q/BlSZkEge8MkGIRoFZJsQHgODG2OqloIhN5q5453xdW1appnYtl
- vV9eToXfZ12450lp5Pm3LqAtmUb0vcAfNVNbk3QOb0OEIeX4E85hQI8CA
- p0J9Y86Loq8+4kDKiXekBpP6fA9KHqJJnUAqEbpirliZCrheRuGYOxgX5 w==;
-X-CSE-ConnectionGUID: YBbIEuAeSza/aS2zy+miiQ==
-X-CSE-MsgGUID: c6QkgUt2SyijrHdtQ9m0zQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5803177"
+ bh=yZ9Fd7c2fTXOe8Z8YUuxxvkMBJIYnFKDlINzU5ZV8kY=;
+ b=eYBZl/OUst1DlTBO3NPMlrxpY0d34xvp/2XeLdCe/CCs/qxX7M9FRcHR
+ walpCzI4VjWIrwOCatjKN+wuzIvxTemePEc8Xzqw7JMJ48tf0tp+oVCDe
+ QtJuD/ftCJ5Agp0aHJZksledpZHJA8bsoo7tqxeibW/Rbs+fBXte7107B
+ uo6L/o0x2iXf3KUnYgEIeKVVv9hfUqUOZ5v95lJK5zr+hsrS9odyLmC+R
+ ZFwZW0nyCxqv1cmMsIXTli6GB7RthoYqrS5NFvDXLQizFGJPpl0z91nv3
+ EwzkSL3mosslnWDE5Fxyf1Le0Ej9zDhkcVuxbjDXomMFrA2nXb9UdI/lk w==;
+X-CSE-ConnectionGUID: WwCI8fKEQ1yZj0okVgokJg==
+X-CSE-MsgGUID: QFkLFImlSiSf7mIBbz0bKg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5803184"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5803177"
+   d="scan'208";a="5803184"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:12:23 -0800
-X-CSE-ConnectionGUID: NxUcOVnqSxaqO8S7EZcXqw==
-X-CSE-MsgGUID: K4VezcPoRwi4HZEoXkD8hw==
+ 10 Dec 2026 06:12:28 -0800
+X-CSE-ConnectionGUID: lCxuE8i/TAm6wXaB0sBdzg==
+X-CSE-MsgGUID: iejasgKsRTSdTLFjSQPpZg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15484729"
+   d="scan'208";a="15484741"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:12:21 -0800
+ 10 Dec 2026 06:12:26 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Thu, 10 Dec 2026 15:10:20 +0100
-Subject: [PATCH v2 2/8] lib/gpgpu_shader: calculate maximum number of
- concurrent threads
+Date: Thu, 10 Dec 2026 15:10:23 +0100
+Subject: [PATCH v2 5/8] lib/gpgpu_shader: remove explicit suppress
+ breakpoint param
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261210-xe_exec_sip_xe3p-v2-2-73bd14f204a2@intel.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-xe_exec_sip_xe3p-v2-5-73bd14f204a2@intel.com>
 References: <20261210-xe_exec_sip_xe3p-v2-0-73bd14f204a2@intel.com>
 In-Reply-To: <20261210-xe_exec_sip_xe3p-v2-0-73bd14f204a2@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -56,20 +56,21 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1100;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7085;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=s7lu/fyZheblFL9rIqZIA3lLx87/KksjSYUMbGJlIz4=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrGrLNjAOvTOgD3s4k0Zkfs9BhOYa1lFBjdNeTg
- NG5ecg4fxOJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxqyzQAKCRAjYrKT3hD9
- 189eDACjpyfx4Acfsda/LHdylieLGVfNEfNIQT0McgGYZ53mhYEaGyHYQy0N9uY83twKUh+7ekk
- p9/7yoOvtF6HWIL/DlPSmRn3iHONTrI3hv+pguH0Qb2nE9yqCnpKSXGct6cOvKBaLcj356pce2q
- WMSHOg1xLO7Tm7NC5wEg0uBGQ5GifhvWVMta1K94MTITIZz85v19d3gyTyYNR6I6mycs8u6hS7J
- 8TUtIa9xSxfAlfGhjVlAEyYyxK1phc4UzSLeL0dfoOabczUT4ZGE6X2+KxG0CR2GOscUEBINYU8
- vtxuVQgU4o1s0uZAplIVG6BVntZfU9zKfwGZ+8tyXbHxWUui75VJdD48ICUk2m7Eke31SfXGEkx
- yvSBusarzHEODLBs76iQltfet7n7RiUYg7JNW3AmQFb/pCnM1XkrMSSdz/OhEQVIYiNZnWbcxKJ
- bKLD9yFhSjvR/8XRV27BZnl46ncqcY/59Gh51IqBhVK+cIvGeLKM9xR2g60Ear8GTY0tE=
+ bh=NJtGyRKBo+4DcBOWZwmMfrH45nKt4jemXecvxvyCeqM=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrGrLO8Fl5oMqAe7uQXwSWlh8z68y5VbQdZ1VPc
+ zOsMmcazyOJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxqyzgAKCRAjYrKT3hD9
+ 19NnDACoEdCy36OM+sCO28+AK6xOXzUE4+SHpKqlyNQdCDgxs6fuqNJcaaLyoWHyaNcxNjGlp85
+ PBVhnQ4R9wPVr/oEbpNoA5naFeGnzjxf4Aoi/olDx+RVHe39MJbFtxpVvSFdEu5EK2LAMM/U228
+ 3GKw76oK6ZqWlAeu7JYpuYc3H9Ii31wX5+5269IndRND/OZr1pnqP98v/RTVbCwQhLzJEjMN02r
+ kM18U5Ug8bSM8QR3pELL3kuhLHxvJQ6dJK/11cbXMo6bq+foK0GKt/C2sMVW1fy1LYpUhw9gFZW
+ k7KswFHNu/hcBehaePL6Ey/unjOeCc0Q7nwTxOvlVHbydpotNjvYipcvR7ZriDYkFdTa8t9emDm
+ isLnfYdViscLbXi78Br46iNZUuW3B1dFxwg0Jri8IcfSgS8DzmHdwgEcUu8y/w2a1rkR/JYiLA/
+ o0re2tLg7mZhxci57GmecgYLpmNg/na//Msxb4OtvZP0DlfMNtyWQMDOXDZUXe7vMFwdE=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -90,29 +91,170 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Newer hardware requires that maximum number of concurrent threads passed
-to COMPUTE_WALKER2 is not greater than number of physical threads.
+Remove explicit suppress breakpoint param, instead
+dynamically enable breakpoint suppression in sip code
+if breakpoint status is set.
 
-Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+Signed-off-by: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
- lib/gpgpu_shader.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ lib/gpgpu_shader.c                   | 23 ++++++-----------
+ lib/gpgpu_shader.c.gen.iga64_codes.c | 48 +++++++++++++++++++-----------------
+ lib/gpgpu_shader.h                   |  3 +--
+ tests/intel/xe_exec_sip.c            |  2 +-
+ 4 files changed, 36 insertions(+), 40 deletions(-)
 
 diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index 32a777c519da..cf37d6c9a7c4 100644
+index 4f0396df3095..e153c362f3a7 100644
 --- a/lib/gpgpu_shader.c
 +++ b/lib/gpgpu_shader.c
-@@ -254,7 +254,8 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
- 	/* Inline data is at 32th dword of COMPUTE_WALKER_2 */
- 	inline_data = intel_bb_ptr(ibb) + 4 * 32;
- 	/* Pass a value of "SIMD_SIZE(16) * x_dim" as the argument for width */
--	xe3p_emit_compute_walk2(ibb, 0, 0, x_dim * 16, y_dim, &idd, x_dim * y_dim, NULL);
-+	xe3p_emit_compute_walk2(ibb, 0, 0, x_dim * 16, y_dim, &idd,
-+				xe_query_eu_thread_count(ibb->fd, 0), NULL);
- 	fill_inline_data(inline_data, xe_canonical_va(ibb->fd, target->addr.offset), target, x_dim);
+@@ -877,28 +877,21 @@ void gpgpu_shader__write_on_exception(struct gpgpu_shader *shdr, uint32_t value,
+ /**
+  * gpgpu_shader__end_system_routine:
+  * @shdr: shader to be modified
+- * @breakpoint_suppress: breakpoint suppress flag
+  *
+  * Return from system routine. To prevent infinite jumping to the system
+- * routine on a breakpoint, @breakpoint_suppress flag has to be set.
++ * routine on a breakpoint suppress breakpoint.
+  */
+-void gpgpu_shader__end_system_routine(struct gpgpu_shader *shdr,
+-				      bool breakpoint_suppress)
++void gpgpu_shader__end_system_routine(struct gpgpu_shader *shdr)
+ {
+-	/*
+-	 * set breakpoint suppress bit to avoid an endless loop
+-	 * when sip was invoked by a breakpoint
+-	 */
+-	if (breakpoint_suppress)
+-		emit_iga64_code(shdr, breakpoint_suppress, R"(
+-(W)	or(1)		cr0.0:ud	cr0.0:ud	0x8000:ud
+-		)");
+-
+ 	emit_iga64_code(shdr, end_system_routine, R"(
+-(W)	and(1)		cr0.1:ud	cr0.1:ud	ARG(0):ud
++(W)	mov(1)		f1.0:ud		0x0:ud
++(W)	and(1)(ne)f1.0	null:ud		cr0.1:ud	0x80000000:ud
++(W&f1.0)or(1)		cr0.0:ud	cr0.0:ud	0x8000:ud
++// clear all exceptions, except read only bit
++(W)	and(1)		cr0.1:ud	cr0.1:ud	0x047fffff:ud
+ // return to an application
+ (W)	and(1)		cr0.0:ud	cr0.0:ud	0x7FFFFFFD:ud
+-	)", 0x7fffff | (1 << 26)); /* clear all exceptions, except read only bit */
++	)"); /* clear all exceptions, except read only bit */
+ }
  
- 	intel_bb_out(ibb, MI_BATCH_BUFFER_END);
+ /**
+diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
+index cb36998670db..f70e62f2cc34 100644
+--- a/lib/gpgpu_shader.c.gen.iga64_codes.c
++++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
+@@ -3,7 +3,7 @@
+ 
+ #include "gpgpu_shader.h"
+ 
+-#define MD5_SUM_IGA64_ASMS 0c79cb03ae27f62406e222cb2f485de6
++#define MD5_SUM_IGA64_ASMS fdc82d36ed261f1600eee32c6f881a54
+ 
+ struct iga64_template const iga64_code_read_a64_d32[] = {
+ 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+@@ -153,44 +153,48 @@ struct iga64_template const iga64_code_end_system_routine_step_if_eq[] = {
+ };
+ 
+ struct iga64_template const iga64_code_end_system_routine[] = {
+-	{ .gfx_ver = 2000, .size = 12, .code = (const uint32_t []) {
+-		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
++	{ .gfx_ver = 2000, .size = 24, .code = (const uint32_t []) {
++		0x80000061, 0x31014220, 0x00000000, 0x00000000,
++		0x80400965, 0x00018220, 0x22008010, 0x80000000,
++		0x84400966, 0x80018220, 0x02008000, 0x00008000,
++		0x80000965, 0x80118220, 0x02008010, 0x047fffff,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 12, .code = (const uint32_t []) {
+-		0x80000965, 0x80218220, 0x02008020, 0xc0ded000,
++	{ .gfx_ver = 1270, .size = 24, .code = (const uint32_t []) {
++		0x80000061, 0x31014220, 0x00000000, 0x00000000,
++		0x80800965, 0x00018220, 0x22008020, 0x80000000,
++		0x81800966, 0x80018220, 0x02008000, 0x00008000,
++		0x80000965, 0x80218220, 0x02008020, 0x047fffff,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 12, .code = (const uint32_t []) {
+-		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
++	{ .gfx_ver = 1260, .size = 24, .code = (const uint32_t []) {
++		0x80000061, 0x31014220, 0x00000000, 0x00000000,
++		0x80400965, 0x00018220, 0x22008010, 0x80000000,
++		0x84400966, 0x80018220, 0x02008000, 0x00008000,
++		0x80000965, 0x80118220, 0x02008010, 0x047fffff,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1250, .size = 12, .code = (const uint32_t []) {
+-		0x80000965, 0x80218220, 0x02008020, 0xc0ded000,
++	{ .gfx_ver = 1250, .size = 24, .code = (const uint32_t []) {
++		0x80000061, 0x31014220, 0x00000000, 0x00000000,
++		0x80800965, 0x00018220, 0x22008020, 0x80000000,
++		0x81800966, 0x80018220, 0x02008000, 0x00008000,
++		0x80000965, 0x80218220, 0x02008020, 0x047fffff,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 0, .size = 12, .code = (const uint32_t []) {
+-		0x80000165, 0x80218220, 0x02008020, 0xc0ded000,
++	{ .gfx_ver = 0, .size = 24, .code = (const uint32_t []) {
++		0x80000061, 0x31014220, 0x00000000, 0x00000000,
++		0x80800165, 0x00018220, 0x22008020, 0x80000000,
++		0x81800166, 0x80018220, 0x02008000, 0x00008000,
++		0x80000165, 0x80218220, 0x02008020, 0x047fffff,
+ 		0x80000165, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000101, 0x00010000, 0x00000000, 0x00000000,
+ 	}}
+ };
+ 
+-struct iga64_template const iga64_code_breakpoint_suppress[] = {
+-	{ .gfx_ver = 1250, .size = 8, .code = (const uint32_t []) {
+-		0x80000966, 0x80018220, 0x02008000, 0x00008000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+-	{ .gfx_ver = 0, .size = 8, .code = (const uint32_t []) {
+-		0x80000166, 0x80018220, 0x02008000, 0x00008000,
+-		0x80000101, 0x00010000, 0x00000000, 0x00000000,
+-	}}
+-};
+-
+ struct iga64_template const iga64_code_write_on_exception[] = {
+ 	{ .gfx_ver = 3500, .size = 64, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded002,
+diff --git a/lib/gpgpu_shader.h b/lib/gpgpu_shader.h
+index d55bd8c364f7..082cadd3e3ed 100644
+--- a/lib/gpgpu_shader.h
++++ b/lib/gpgpu_shader.h
+@@ -97,8 +97,7 @@ void gpgpu_shader__common_target_write_u32(struct gpgpu_shader *shdr,
+ 				     uint32_t y_offset, uint32_t value);
+ void gpgpu_shader__clear_exception(struct gpgpu_shader *shdr, uint32_t value);
+ void gpgpu_shader__set_exception(struct gpgpu_shader *shdr, uint32_t value);
+-void gpgpu_shader__end_system_routine(struct gpgpu_shader *shdr,
+-				      bool breakpoint_suppress);
++void gpgpu_shader__end_system_routine(struct gpgpu_shader *shdr);
+ void gpgpu_shader__end_system_routine_step_if_eq(struct gpgpu_shader *shdr,
+ 						 uint32_t dw_offset,
+ 						 uint32_t value);
+diff --git a/tests/intel/xe_exec_sip.c b/tests/intel/xe_exec_sip.c
+index 024c594f5df3..b7cc91e79fd4 100644
+--- a/tests/intel/xe_exec_sip.c
++++ b/tests/intel/xe_exec_sip.c
+@@ -133,7 +133,7 @@ static struct gpgpu_shader *get_sip(int fd, enum sip_type sip_type, unsigned int
+ 		break;
+ 	}
+ 
+-	gpgpu_shader__end_system_routine(sip, false);
++	gpgpu_shader__end_system_routine(sip);
+ 
+ 	return sip;
+ }
 
 -- 
 2.55.0
