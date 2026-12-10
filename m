@@ -2,64 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56510606A31A
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 20:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7BEF606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 20:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EnVVX9Wn
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b7C5k194
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B992B112E7E;
-	Thu, 10 Dec 2026 20:21:25 +0000 (UTC)
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com
- [74.125.224.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52239112E94
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 20:18:30 +0000 (UTC)
-Received: by mail-yx1-f71.google.com with SMTP id
- 956f58d0204a3-6804dfffdcfso310263d50.2
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 12:18:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0D8110EDBE;
+	Thu, 10 Dec 2026 20:22:24 +0000 (UTC)
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com
+ [209.85.128.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B68C10E07E
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 20:18:27 +0000 (UTC)
+Received: by mail-yw1-f198.google.com with SMTP id
+ 00721157ae682-8b501e92b97so2147907b3.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 12:18:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796933909; x=1797538709;
+ d=google.com; s=20260707; t=1796933906; x=1797538706;
  darn=lists.freedesktop.org; 
  h=content-type:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=L//33Td9m9FBa3XPLu493VvLVpQfIX3SpVx3zd4GwCg=;
- b=EnVVX9Wn1p7VRhkP28z69gydOvmb9hhRxp3cOpHS4b4bfwT4JoxCrsCDzdStnQftDq
- CgjWvXleaxkjSn2efmLBLSIteD/6fBmCVwcbZ0fdmpa8eQy7wz1MyEw7IRlOM2P5tEVB
- c9jaKFwfPcpH9TfwaXOJhCakOlOJfsIRIRPP0tcQ8fJigc2Ab0H9U4pPTEKl0eNzKfr5
- flYat7P9+5J1YEYd+VKejoQB94/h3UqwQa6HwVapbjw5E+279aymoudQdt7wdf3Zxsi5
- 2P9GV654UOnh4K+Wulpg5iD5KekBqW2FMSKEcvk1+mBXHmZ8ClDIhWKd/ECnQhD4NuqV
- JYpg==
+ :content-type; bh=X+ldd1Ps5AD9u9lTK0/PvbpIUfuPlbRLljtXP0ZKdTo=;
+ b=b7C5k194eFUm/jckMXmLxERx1OKReGY47OUKKXd2/31bwx+qUGA4BnNz7OmsvABKpg
+ 0G9Q09tIu32B4pS7Tb8Z2ycCBmWDHQYdCN0z6pS6ZHlWoAcCsaAp9t5R4lu0q02SzwV1
+ i7rcGmn8euslyoXt6281v8WBuKS67/I6NqVISOkBjn28y6JoXdiH2WfaQ8XuDpO9mPOH
+ +4P4eBPZ0UQLrwnIr//SvwTaebv43dhsb1KHqJK1hF7HckJjrDeFHZIDy8jPr+85B7f+
+ tHWJCk9jSVj5PB+ZqF+oQw2sfseDXg/gylpbU+KKpaPH4aES8iY79znB1pqkDYMpqhop
+ aHaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796933909; x=1797538709;
+ d=1e100.net; s=20260707; t=1796933906; x=1797538706;
  h=content-type:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=L//33Td9m9FBa3XPLu493VvLVpQfIX3SpVx3zd4GwCg=;
- b=d8LuaIN76llTZj4Ei2xptbugL8JTTlURor1NpfPFB6BPe23TdmdkFvlCucrEiyEnEy
- rvtokferWH0uPbqBTUrLRW0ks5eHyfv7+ubc6j3kpqCo7ETRsysEXjaEEr4RH3w8FTiC
- +txBi180s8K36b0cuY2hXurMCnAwXhKoK2Gx0EPtx3/Zwxypf+mvZStlxCEs7gEOy5xa
- 2PCU7vxApto20SJlbcCjXMqno0J9/eZ5BvQdbG8/drSZW5Z98Bnw6yV4ge8M0NbbzsrV
- ZxJdbz277gmlEUjl3eD+pEE+Y9LvQpT9F7/nnwcX5w7JfLiGwP/6LJiwCqFb0/ZD7l6m
- /OKw==
+ bh=X+ldd1Ps5AD9u9lTK0/PvbpIUfuPlbRLljtXP0ZKdTo=;
+ b=2YUoiPhmOqtN5c6DoFqAlHDa95xuXieDc6dhNGqkIzJUslbHJ/MBo30dGIKiABWnhA
+ 2Il5B+MTCAOhJA/ppaFj5H9/5YPgSVnQ89NOdpnBrx6LS8AuciRKmcbvpKS5ZD6zl33t
+ c3rK2EG8Se8QOZ8G4SVJ2TMWIb/Ovz9qY3seDncato03chh6zoCzEuSFsmbfrBRPr8N7
+ mxOzjQ1oF8yqamjMeScReRL1+TiVZx6qJbsJnugbrJCKfvVNSXhQUaaeml412bYg7eMx
+ NiCw26n/dwnLcak4D0EKKFkqu0oJqiVz3T2K8l1wr+jKWuHIG0o8juaxZXZIzTV1Xbgu
+ ZwvQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGt0GvjGf9kbEclm1eXMOKoSyplU8NZLV5fcFx67/4x0X6ZKJSaL/42FQav3+u1Lp2O6NrM7dyc@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/v4KTQd6jqjTORVpgD5Kds3VNllG08++tRk2o89iumJVIdfl5R
- sviRIs33fmupzZFoTjvu86hLHWioCOu64iKRh2PSbwd2KbQdTteYfnGI1XgS1dDoKzYRyl+nF5n
- DVuR8Xwvh7qYghg==
-X-Received: from yxsk8.prod.google.com ([2002:a53:cbc8:0:b0:676:8cb1:1273])
+ AL+hErFOtMUkapNezyrR8XPKHXz4+hq+N7Zgm6xAenJ3MOrGa7QeUB1wqJk2kNg343F3Ku7smUAk0Bj/@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8I3pv40NKbUk1r4zV5EF2hbsugzoa0Kduc78LuT5anYZbbfuzL
+ 22MoC3yy9ht3JvtjjECWEm2QXqIdpqPL0brnlqEjUbXye8hgT8CoW62CW+UFM+vhBeZQB3eUoal
+ LMm3fiMvUnZbEkA==
+X-Received: from ywa23-n1.prod.google.com
+ ([2002:a05:690c:9417:10b0:8b7:4e86:f7ab])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:690e:812:20b0:67d:b08b:ef96 with SMTP id
- 956f58d0204a3-68050234243mr184826d50.81.1796933909010; 
- Thu, 10 Dec 2026 12:18:29 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:18:27 -0500
-In-Reply-To: <20261210154922.1710566-2-markyacoub@google.com>
+ 2002:a05:690c:f04:b0:8b4:cbe3:278 with SMTP id
+ 00721157ae682-8b75ea90332mr965167b3.22.1796933905548; 
+ Thu, 10 Dec 2026 12:18:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:18:24 -0500
+In-Reply-To: <20261210151908.1206970-3-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261210154922.1710566-1-markyacoub@google.com>
- <20261210154922.1710566-2-markyacoub@google.com>
+References: <20261210151908.1206970-1-markyacoub@google.com>
+ <20261210151908.1206970-3-markyacoub@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210201827.1063793-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t 1/2] tests/kms_rotation_crc: Scope Intel-only
- requirements to Intel subtests
+Message-ID: <20261210201824.1063133-1-gildekel@google.com>
+Subject: Re: [PATCH i-g-t 2/2] tests/kms_plane_lowres: Fix framebuffer leak
+ when skipping a plane
 From: Gil Dekel <gildekel@google.com>
 To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
@@ -84,14 +85,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Mark,
 
-Two small notes:
-- Worth a sentence in the commit message that drivers advertising 90/270
-  rotation only for specific formats (e.g. msm DPU inline rotation on
-  UBWC NV12) will move from skip to fail on XRGB8888/linear.
-- Follow-up idea: now that rotation-with-cursor-movement runs on
-  non-Intel, test_rotation_with_cursor_movement() skips on <= 64x64
-  cursor caps after creating two full-screen FBs; hoisting that cap
-  check would prevent leaking them.
+Optional for v2: the plane type and first_sdr_plane() checks don't
+depend on the allocated FBs, so bailing out at the top of
+test_planes_on_pipe_with_output() would also avoid allocating 5 FBs and
+running 3 commits per skipped plane.
 
 Reviewed-by: Gil Dekel <gildekel@google.com>
 
