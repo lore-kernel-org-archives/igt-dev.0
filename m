@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E2CA606A33B
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:51:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B176F606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MmcZQaMZ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pF+sq615
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3615810ED51;
-	Thu, 10 Dec 2026 15:51:29 +0000 (UTC)
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D5AB10ED4D
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FDDA112BF8;
+	Thu, 10 Dec 2026 15:52:28 +0000 (UTC)
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCFC4112C14
  for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 15:49:25 +0000 (UTC)
-Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-93f5844e383so426940685a.1
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-921dfb7ca12so15410406d6.1
  for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 07:49:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796917764; x=1797522564;
+ d=google.com; s=20260707; t=1796917765; x=1797522565;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ADzQ8c/3SkkbWAT96miqvVVP61mKF/XPOJMNl0o0/Lk=;
- b=MmcZQaMZnKNCAG5Q4g6wPdW/R/M/lAiCbEsh6QoCZ9qMlG1rtt1dq/jam0Gu6HgGK/
- nmSLhOlCDKK+0+53/O/1vOXQRTtBfN2naFdvfZXapOBk80hRjGLQDpeeZjFU3nZUinnU
- M5Lwupxxi/z/Jar2/ZIFLdkmUqwQ8PRyPtBHNlJv7xVaa3a45JMFwd+cwBx8zlvnF9R6
- 6FtUDjZIqIbX4X6oomYC/ID9lzKCnmyxRag6BhJEtMd9rJWZEy8gnihD7lZGp+46/wwL
- S2l8FGVdiLRVgrYCU1sQG1KOUNOx+71zZ1eJCd3YWUCIa6noHZA94zJezVZCf8SWLukr
- cgyQ==
+ :content-type; bh=A+f9K+Q/MGX4xMT5pnImzyS/cO2XM2wkoBOAKDTQsq8=;
+ b=pF+sq615p2Chb7tyTRjCULU+XG7A3yGtKGOMQJ89glSV0cfxrpy24mG+K1rJVORmSs
+ be/0uS8UbqXN9uU1eyjOxSk1uQm6ChhKEb7+i6UuveQ7JnvpyBF/fyfkU6a9waezFmeh
+ UKewFieN14isceG6b0Y8xfgd+grcm9kDfCMjiGsuaKIqfu608xbayf3Saf+kAzlqkGN7
+ Ws88SK3qjqAxzefzCZbuRUWb2BXaraKJnRxtOLd+iB1c9H089CNhLYRIBRv+yzYJxBC6
+ OXTbEiNAncNvmLKZSNRZN9YtS7i4+YljD6NjaUIdrd+LvK7B0zwAuR3oom7/ozZY8hfn
+ YfVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796917764; x=1797522564;
+ d=1e100.net; s=20260707; t=1796917765; x=1797522565;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ADzQ8c/3SkkbWAT96miqvVVP61mKF/XPOJMNl0o0/Lk=;
- b=lWZ+AP+rvpT1neASVKaGk1/fCQg/Z3dpnLNMd+DUm5nABYjbY593Yh2KzxIAwqM8rX
- 2UN+3qR4/4rDsPLkkCq+PgySETJrvbNZwW0QKo+ByB/Purmakck/5GuEoapKIJhfy/1c
- Yxc168m5t1JTFnAZea06RseeoTnineX9yPzlYfTiDH4DIOPKsw9dQ7Td5gXiw/D54sNh
- nf8diY/jajusMkhwt8tH7ORaIA42NOTWx0sn1kYiteJSxCxdW1Nl3DSOtbG9XXO75NfD
- 5/0MyxXtiVhDW3SPVMH+bilTW75otSAqyENhVkSlrd3OC4uRUahW7Yft5v0aK179tej7
- z1SQ==
-X-Gm-Message-State: APuU4Z89vFA8olcr6cmxezGtP0V1j6/nu7duC22Xwls3RpR4iWyVGpc/
- paV7QXrBVT0tyQGFWNb7EjbZ24jFud5v53w+mxsYXUhRNyJTAA+URqvA3go7Qe7XmnySfNBM1z4
- MGItqdna6moLoUd8NtYqxamoZTJrBx0lo+xgrsrjozVZDSMTFN68cm4KCSSQU2JlBbByPZOr0CD
- jYIDYQI0TX0ytB0xLSfPXuoDcjod7JaiXqAh5k32++VXkSCMCVe1c2LR/vP4fuT4zsBiY=
-X-Received: from qknpe27.prod.google.com
- ([2002:a05:620a:851b:b0:94a:5422:84cb])
+ bh=A+f9K+Q/MGX4xMT5pnImzyS/cO2XM2wkoBOAKDTQsq8=;
+ b=CTIK9KhuKB4/haQL8oM7pDlXTSdbwqcULukb8gA+zSsROC+aisQIZ8ewHp6WQMELkf
+ hQleNtgBaILdkffWO+b4fVFqJ2yHRz0xtog4M97vPwT73i4fvAxIAkrrZlsQIaCkDCq1
+ dSvksS8ipTdmcRJVe7PgmcZO/R/DM3OCuGEF4XboZMD6PnqCRXWhbDV7rmnX3gK3brQs
+ y6QL7e0VmGaYywbTJUkTDcnjMxbbXRTNm2FgRL4uV4GGq44o+vJYs79bCAoWZtLy27zS
+ 96A+2EANNzZPOxelaiCP0wO13KrLlSGbeKGHPPkNm/QIX8duseAhvOqUCZ23q5YgZ+Aj
+ 98YA==
+X-Gm-Message-State: AB4q+uGdHOtD3zn7kHKsIt1adjoKvfx+c8jujeO/HRA/jRkyW6nGm1FE
+ v708cTBOxhU9WUJY1Hjd3P8xPMUSTYwUj8l3nRml58V3I1+wAGbHdgOqWqi4CDYfx2TPUVC2dUe
+ mgckThPEQ/OPVACJ74Fv4PpFraewdWafZqKlhSbMkJ8k4gV2c0TeoisseHKqsMKkr+zaEnxphTV
+ MLxCukBJFV29xG//D8QqYHA/kAPKsVabSONi5+GgxGxjR9QLWnCCilwpq/w1v30OL5VZk=
+X-Received: from qvzd12.prod.google.com ([2002:a05:6214:16cc:b0:921:d791:ce85])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:6f06:b0:944:907:8f64 with SMTP id
- af79cd13be357-94ac2f95831mr971873285a.67.1796917763744; 
- Thu, 10 Dec 2026 07:49:23 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:49:21 -0500
+ 2002:a05:6214:2b8e:b0:921:d7d0:6824 with SMTP id
+ 6a1803df08f44-923c35f00d3mr96672556d6.8.1796917764437; 
+ Thu, 10 Dec 2026 07:49:24 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:49:22 -0500
 In-Reply-To: <20261210154922.1710566-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210154922.1710566-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261210154922.1710566-2-markyacoub@google.com>
-Subject: [PATCH i-g-t 1/2] tests/kms_rotation_crc: Scope Intel-only
- requirements to Intel subtests
+Message-ID: <20261210154922.1710566-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/2] tests/kms_rotation_crc: Remove unused format loop
+ in test_plane_rotation
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, Mark Yacoub <markyacoub@google.com>
@@ -82,73 +81,131 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Three places in kms_rotation_crc leak Intel-only assumptions onto
-non-Intel drivers:
+Since commit 3f62e3da85b7 ("tests/kms_rotation_crc: Test all pixel
+formats on all planes."), test_plane_rotation() iterates over all
+plane formats and passes each format to test_single_case() and
+prepare_fbs(). However, prepare_fbs() ignores its format parameter and
+always uses data->override_fmt or DRM_FORMAT_XRGB8888 (DRM_FORMAT_ARGB8888
+for cursors).
 
-1. prepare_fbs() forces I915_FORMAT_MOD_Y_TILED whenever testing 90 or
-   270 degree rotation without an explicit override_modifier. Non-Intel
-   drivers do not support Intel Y-tiling, so 90/270 rotation subtests
-   skip on igt_display_has_format_mod() even when the plane advertises
-   90/270 rotation support. Only apply the Y-tiling fallback on Intel
-   devices so non-Intel drivers keep the default linear modifier.
-2. The reflect_x_subtests loop places igt_require_intel() in a top-level
-   igt_fixture() outside an igt_subtest_group, which executes for every
-   subtest in the binary and skips later driver-agnostic subtests such
-   as rotation-with-cursor-movement on non-Intel drivers. Move
-   igt_require_intel() inside the reflect-x igt_subtest_f() body.
-3. bad-pixel-format and bad-tiling test Intel gen9+/gen11+ format and
-   tiling restrictions under 90 degree rotation. Add igt_require_intel()
-   to both so non-Intel drivers that accept RGB565 do not fail them.
+Because ref_crc and flip_crc are cached per rectangle shape across the
+loop, every iteration after the first just repeats the exact same
+XRGB8888 test once per plane format (or per reduced format class on
+Intel). Making prepare_fbs() actually use the iterated format would
+break the per-shape CRC cache and require per-format modifier and
+rotation checks; multi-format rotation coverage already lives in
+test_multi_plane_rotation() on Intel gen9+.
+
+Drop the unused format loop, test_format(), the unused format parameter,
+and the now-unused igt_vec.h include.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/kms_rotation_crc.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ tests/kms_rotation_crc.c | 58 +++++-----------------------------------
+ 1 file changed, 6 insertions(+), 52 deletions(-)
 
 diff --git a/tests/kms_rotation_crc.c b/tests/kms_rotation_crc.c
-index a01aac78f..dc25f1aef 100644
+index dc25f1aef..fe667302e 100644
 --- a/tests/kms_rotation_crc.c
 +++ b/tests/kms_rotation_crc.c
-@@ -463,7 +463,8 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
- 	 * frame can fit in
- 	 */
- 	if (igt_rotation_90_or_270(data->rotation)) {
--		modifier = data->override_modifier ?: I915_FORMAT_MOD_Y_TILED;
-+		if (is_intel_device(data->gfx_fd))
-+			modifier = data->override_modifier ?: I915_FORMAT_MOD_Y_TILED;
+@@ -31,7 +31,6 @@
+  */
  
- 		igt_swap(w, h);
+ #include "igt.h"
+-#include "igt_vec.h"
+ #include <math.h>
+ 
+ /**
+@@ -407,7 +406,7 @@ static void prepare_crtc(data_t *data, igt_output_t *output, igt_crtc_t *crtc,
+ 	 min_t((km)->vdisplay, (km)->vdisplay, TEST_MAX_HEIGHT)
+ 
+ static void prepare_fbs(data_t *data, igt_output_t *output,
+-			igt_plane_t *plane, enum rectangle_type rect, uint32_t format)
++			igt_plane_t *plane, enum rectangle_type rect)
+ {
+ 	drmModeModeInfo *mode;
+ 	igt_display_t *display = &data->display;
+@@ -546,16 +545,14 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
+ 
+ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 			     igt_output_t *output, igt_plane_t *plane,
+-			     enum rectangle_type rect,
+-			     uint32_t format, bool test_bad_format)
++			     enum rectangle_type rect, bool test_bad_format)
+ {
+ 	igt_display_t *display = &data->display;
+ 	igt_crc_t crc_output;
+ 	int ret;
+ 
+-	igt_debug("Testing case %i on pipe %s, format %s\n", rect,
+-		  igt_crtc_name(crtc), igt_format_str(format));
+-	prepare_fbs(data, output, plane, rect, format);
++	igt_debug("Testing case %i on pipe %s\n", rect, igt_crtc_name(crtc));
++	prepare_fbs(data, output, plane, rect);
+ 
+ 	igt_plane_set_rotation(plane, data->rotation);
+ 	if (igt_rotation_90_or_270(data->rotation))
+@@ -621,28 +618,6 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
  	}
-@@ -1470,6 +1471,7 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
+ }
  
- 	igt_describe("Checking unsupported pixel format for gen9+ with 90 degree of rotation");
- 	igt_subtest_f("bad-pixel-format") {
-+		igt_require_intel(data.gfx_fd);
- 		 /* gen11 enables RGB565 rotation for 90/270 degrees.
- 		  * so apart from this, any other gen11+ pixel format
- 		  * can be used which doesn't support 90/270 degree
-@@ -1482,6 +1484,7 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
- 
- 	igt_describe("Checking unsupported tiling for gen9+ with 90 degree of rotation");
- 	igt_subtest_f("bad-tiling") {
-+		igt_require_intel(data.gfx_fd);
- 		data.rotation = IGT_ROTATION_90;
- 		data.override_modifier = I915_FORMAT_MOD_X_TILED;
- 		test_plane_rotation(&data, DRM_PLANE_TYPE_PRIMARY, true);
-@@ -1490,12 +1493,10 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
- 
- 	igt_describe("Tiling and Rotation test for gen 10+ for primary plane");
- 	for (reflect_x = reflect_x_subtests; reflect_x->modifier; reflect_x++) {
--		igt_fixture()
--			igt_require_intel(data.gfx_fd);
+-static bool test_format(data_t *data,
+-			struct igt_vec *tested_formats,
+-			uint32_t format)
+-{
+-	if (!igt_fb_supported_format(format))
+-		return false;
 -
- 		igt_subtest_f("primary-%s-tiled-reflect-x-%s",
- 			      igt_fb_modifier_name(reflect_x->modifier),
- 			      igt_plane_rotation_name(reflect_x->rot)) {
-+			igt_require_intel(data.gfx_fd);
- 			data.rotation = (IGT_REFLECT_X | reflect_x->rot);
- 			data.override_modifier = reflect_x->modifier;
- 			test_plane_rotation(&data, DRM_PLANE_TYPE_PRIMARY, false);
+-	if (!is_intel_device(data->gfx_fd) ||
+-	    data->extended)
+-		return true;
+-
+-	format = igt_reduce_format(format);
+-
+-	/* only test each format "class" once */
+-	if (igt_vec_index(tested_formats, &format) >= 0)
+-		return false;
+-
+-	igt_vec_push(tested_formats, &format);
+-
+-	return true;
+-}
+-
+ static bool plane_rotation_requirements(data_t *data, igt_plane_t *plane)
+ {
+ 	if (!igt_plane_has_prop(plane, IGT_PLANE_ROTATION))
+@@ -759,29 +734,8 @@ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_form
+ 				data->use_native_resolution = false;
+ 			}
+ 
+-			if (!data->override_fmt) {
+-				struct igt_vec tested_formats;
+-				uint32_t format;
+-
+-				igt_vec_init(&tested_formats, sizeof(uint32_t));
+-
+-				for_each_plane_format(plane, format) {
+-					if (!test_format(data, &tested_formats, format))
+-						continue;
+-
+-					test_single_case(data,
+-							 crtc,
+-							 output, plane, i,
+-							 format, test_bad_format);
+-				}
+-
+-				igt_vec_fini(&tested_formats);
+-			} else {
+-				test_single_case(data,
+-						 crtc,
+-						 output, plane, i,
+-						 data->override_fmt, test_bad_format);
+-			}
++			test_single_case(data, crtc, output, plane, i,
++					 test_bad_format);
+ 		}
+ 		if (is_intel_device(data->gfx_fd)) {
+ 			igt_pipe_crc_stop(data->pipe_crc);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
