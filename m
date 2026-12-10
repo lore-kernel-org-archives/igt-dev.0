@@ -2,79 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F324606A31A
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:13:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9843E606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vip03LqK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lMGh3/Xs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58AED10EC2A;
-	Thu, 10 Dec 2026 14:13:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 539A410E8BE;
+	Thu, 10 Dec 2026 14:14:29 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6EEE5112B2A
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 14:12:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 70814112B35
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 14:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796911941; x=1828447941;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=cnJeYgZkurmub/Z5AE1Vc+HIHYHJLfJq3oUvr5GXD6I=;
- b=Vip03LqKl/W+uyKQ9seooJ4aunaRv5JxCGc/cQtg8dVvKUhZnHkeQM36
- v4suBekUsNVGKjP8iKlz4wcTqTjv4T1xu6mDNA+BGtdmyDISL6q31p+RF
- gxfSXNCbdf700i0veZuALRM4ZlvA9+KY60LPmo4/OGn9k0uBGEZu2A4To
- xTedIA6K8+IlLf9akm0fBsK05/Mbh++/J/c4H5vL5v3vi+W9sbRBJ0LgE
- XJLfSoxgPNyIwabnVO3rysyEcuJpWh/f5ky7KPLTjduSN5+B2W+s4tPEb
- 6ideKhVLpaRhs/hVXNhZPYhFW8DWKYXcVAuNJpMbs6EeSlrGB594g3UIr w==;
-X-CSE-ConnectionGUID: ouoJO3hsS3es6HBnluhySg==
-X-CSE-MsgGUID: EJIhL8DnTjG2AQ9Y24+tCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5803172"
+ t=1796911942; x=1828447942;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=tNO9SNYqJaBCHGXshi3wPZxRs7IibhFsjiD7u1fju8M=;
+ b=lMGh3/XsohYNkDc2XXQEuZDB40E10l8l/6maIxeniOap8PjByriYp2QI
+ P1euyzJiQoJp2UsaweL2FQjqr/1ch0Yr0My5IG7vCvRFD5xh9Uzt/J0dv
+ SRyTscpPtLY/unS1u06kX8q8ieZziCIByaXf9PnKlzmEeSG6h6Nz5bfiD
+ DT1317QtstZtvi7ISH9ts2XuozozrRhNKhXp/B0lGDTYWMcZDAVIRvrtw
+ H9O8vM8DL/Fu+5nZkLAdyoLANzZOMbL6a3wtwfJuozKyPnnte7aAY4llp
+ CTmQVSsZEOpwgzmSAhcPLgOCDvTRvZOXWiicTqMLLMKMa8vD+Qbf/+vZC A==;
+X-CSE-ConnectionGUID: sZzXtl+tRTWO4PuKLLPI/A==
+X-CSE-MsgGUID: vXDnwuDYQw20Yc+SbDxAlQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5803174"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5803172"
+   d="scan'208";a="5803174"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:12:20 -0800
-X-CSE-ConnectionGUID: TsvaPWgDTiC0pgk6Tz1Drw==
-X-CSE-MsgGUID: X9EQ9oEiT76z6CUIndFDeQ==
+ 10 Dec 2026 06:12:21 -0800
+X-CSE-ConnectionGUID: qxRQcHN0Sda/QMRNLUGBnQ==
+X-CSE-MsgGUID: /9wRKumMT8aGTXzaeJR9EA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15484721"
+   d="scan'208";a="15484724"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 06:12:18 -0800
+ 10 Dec 2026 06:12:19 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Subject: [PATCH v2 0/8] tests/intel/xe_exec_sip: introduce out-of-band
- exception tests
-Date: Thu, 10 Dec 2026 15:10:18 +0100
-Message-Id: <20261210-xe_exec_sip_xe3p-v2-0-73bd14f204a2@intel.com>
+Date: Thu, 10 Dec 2026 15:10:19 +0100
+Subject: [PATCH v2 1/8] scripts/generate_iga64_codes: add custom IGA64
+ flags support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMuyGmsC/32OTQ6CMBCFr0K6tqatFNSV9zCEtGWQMVqaDhAM4
- e5S3Lv8Xt7fwggiArFrtrAIExL2fgN1yJjrjH8Ax2ZjpoQqpBIln6GGGVxNGOoZToEL3RqQhWx
- ybdkWCxFanPfKe/VjGu0T3JB6ksMaAm6j8a5L0hgoqR3S0MfP/mSSKf1ndJJccJXr9lyKi9AWb
- ugHeB1d/2bVuq5fTwpMxNgAAAA=
-X-Change-ID: 20261207-xe_exec_sip_xe3p-05fae161d45b
+Message-Id: <20261210-xe_exec_sip_xe3p-v2-1-73bd14f204a2@intel.com>
+References: <20261210-xe_exec_sip_xe3p-v2-0-73bd14f204a2@intel.com>
+In-Reply-To: <20261210-xe_exec_sip_xe3p-v2-0-73bd14f204a2@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
  =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Dominik Grzegorzek <dominik.grzegorzek@intel.com>, 
- Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
+ Andrzej Hajda <andrzej.hajda@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1980;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1276;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=pp/umFDbNLePYKqd3UXyXQEeEySQd34OrXpN2weGYSE=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrGrLMpVrOv3+H6azxuVkUhWR7qr/aMIxz2ncUf
- KFas+58cNKJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxqyzAAKCRAjYrKT3hD9
- 15FyC/wJnhqmx0dvnOL9wm5oGA4ZDy6Okn17+4dT2a7MQmd7J0Mmi3TmLp86nnkaT4U16aFmnwr
- NqSIzhQfsqhuNwoJQ9EVr/JtS732WQHIxUoXVekF+X9uCWO1rEcWBMuRsDJ906gWNU9F9TrPKkg
- J5XPxSkxEvCd6FbhPS6r1LX2JOKba24mF51EXPCez4h53M3yS0nDREHSkS7e0wGWtAVm7giPy4Q
- Vco5YOI7HeFy2bPhd17WVg03WPb/Ujvu1RbvxdXAAc5ZZF6MV3oRA1FaYTNrJ2FNK2lgRxomXvZ
- WIQi2yRrfJ7S8LZSvDVgGLdVrq1KB+tCqPBMLgWQkjWVieAd6kuhT0yWPAiF3sIxVPaDDJ0Jt3C
- M3wPGhxCDDOM0RZd1ChtKzTnNuRa4RccJvArzJZExHtxTGSfOAD49BiTMtrm1Kp4SNlxoAw4GAz
- ecbhRnLNa3ntm5dq10nAEocKZGBIWqJSOXYDkOKI4dobCB2AftC6G1lBz0OW2JVJCvgnk=
+ bh=gSR7JoZzV25lM/fBz0NuBTj6TsBgn3X4RZZEQg2wnq0=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrGrLMOix9OmrLvz2sJkqBbOVxvHSHOzzjmFLuP
+ BBZqFppxFCJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxqyzAAKCRAjYrKT3hD9
+ 15U/C/9iqT6X3fM5WdkcjT92csYZa8tFpn+dVOcv4iTYq1YUkwbQAJK/oxgHB1ZW9HMi5VHvIO6
+ TfTTTajUu8RjLAxZ9NoWjqlcfh1hk82DAsLjqFt5jgwb0z4UCD8ahMytT+hD6vIa8RMkeTr0+oa
+ 9hDT+G8+7zNGtv5mZtSM1FS+KSqDaS9lnB68myntN4O8j+yGRlC372fAxCP70Ckes7Z+uxIRKIb
+ SAYfrABAHeShXSCdj6otSp3VC2/qD2gflhuLuqFp3hueOhzBfWQ0ne+gGfnh3IOKlkxDDVgMmDq
+ sg7igNsQVNP+TEs0DpGelfbORnbCfiIz2F6qsjpZ8ZUVVUKqKB63YaEQEJcbMTgKLpCyr68Ccw7
+ Meml4ZdWqtp3lQm6rJ1fH5hmBCja+yBreBcqwQk3lZjgWs93WuENSPhNy7vymp7V33g8EbF0926
+ v82WMS3VOwDV7pIKZbYqqoJfoez4C14VP+oQU8cowqzjAMZNwdEk4QWUTqB9wSXzo+60o=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -95,48 +90,34 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With xe3p platform we can detect out-of-band registry access.
-The patchset contains also few library changes, some of them are required
-by the test some are just cleaning patches.
-See details in patch descriptions.
+In some cases GPU shaders require custom compile flags instead
+of default "-Xauto-deps".
+It can be achieved by adding '#define IGA64_FLAGS "..."' to the asm.
 
+Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
-Changes in v2:
-- Switched to f1.0 in "lib/gpgpu_shader: remove explicit suppress breakpoint param" (Zbigniew)
-- Added collected tags
-- Link to v1: https://patch.msgid.link/20261207-xe_exec_sip_xe3p-v1-0-245f870905be@intel.com
+ scripts/generate_iga64_codes | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-Andrzej Hajda (7):
-      scripts/generate_iga64_codes: add custom IGA64 flags support
-      lib/gpgpu_shader: calculate maximum number of concurrent threads
-      lib/gpgpu_shader: replace igt_require with igt_assert in emit_iga64_code
-      lib/gpgpu_shader: remove explicit suppress breakpoint param
-      tests/intel/xe_exec_sip: simplify illegal assembly
-      tests/intel/xe_exec_sip: add out-of-band exception tests
-      tests/intel/xe_exec_sip: refactor code for future tests
+diff --git a/scripts/generate_iga64_codes b/scripts/generate_iga64_codes
+index 6b0984c16f83..e07065db9e5c 100755
+--- a/scripts/generate_iga64_codes
++++ b/scripts/generate_iga64_codes
+@@ -97,10 +97,11 @@ EOF
+ 
+ # Compiles assembly to binary representation sent to stdout.
+ compile_iga64() {
++    flags=$(grep -oP '(?<=#define IGA64_FLAGS ")[^"]*' <<< "$asm_body") || flags="-Xauto-deps"
+     cmd="cpp -P - -o $WD/$asm_name.$gen_name.asm"
+     cmd+=" -DGFX_VER=$gfx_ver -D'ARG(n)=$IGA64_ARG0 + n' -imacros $IGT_SRCDIR/lib/iga64_macros.h"
+     eval "$cmd" <<<"$asm_body" || die "cpp error for $asm_name.$gen_name\ncmd: $cmd"
+-    cmd="iga64 -Xauto-deps -Wall -p=$gen_name"
++    cmd="iga64 $flags -Wall -p=$gen_name"
+     cmd+=" $WD/$asm_name.$gen_name.asm"
+     [ -n "$SHOW_CMD" ] && warn "$cmd"
+     eval "$cmd" || die "iga64 error for $asm_name.$gen_name\ncmd: $cmd"
 
-Dominik Grzegorzek (1):
-      lib/gpgpu_shader: allow to set exceptions per context
-
- lib/gpgpu_fill.c                            |   4 +-
- lib/gpgpu_shader.c                          |  34 +++----
- lib/gpgpu_shader.c.gen.iga64_codes.c        |  48 +++++-----
- lib/gpgpu_shader.h                          |   4 +-
- lib/gpu_cmds.c                              |   4 +-
- lib/gpu_cmds.h                              |   2 +-
- lib/meson.build                             |   2 +-
- scripts/generate_iga64_codes                |   3 +-
- tests/intel/xe_cw_post_sync.c               |   4 +-
- tests/intel/xe_exec_sip.c                   | 133 ++++++++++++++++++++++------
- tests/intel/xe_exec_sip.c.gen.iga64_codes.c |  30 +++++++
- 11 files changed, 188 insertions(+), 80 deletions(-)
----
-base-commit: b39c76705c2fe4b225271a398fa98d0322d41794
-change-id: 20261207-xe_exec_sip_xe3p-05fae161d45b
-
-Best regards,
---  
-Andrzej Hajda <andrzej.hajda@intel.com>
+-- 
+2.55.0
 
