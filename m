@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C30606A31A
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 23:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F98606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 23:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lTvBT7Sb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qdn8c3+2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 98284112FDF;
-	Thu, 10 Dec 2026 23:28:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5191F112FDF;
+	Thu, 10 Dec 2026 23:29:37 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3123610E070
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 23:19:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4FF75112FC6
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 23:19:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796944749; x=1828480749;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=ATHy05x0pGC4TbcoOH+ecfcxXM62j+fFIGylmw4mDjs=;
- b=lTvBT7SbCwVmke4SiYnKGVmflBXBJEvskU9C6XSZAbXIvg/EpyhQ9qlC
- 6oYR8xsH6VU2ivtUzQoQ3Ng8QKLb4gtg6YpqIuZnLVt/ayF0xs7xsh0Jl
- /1o9Tzu7rGmC6tusTCt7dz9C/Y0A17IyF5aB4Yd5jjTxe3KEWyu7HJvBG
- egM8p/dWV6ZISIhMSCCgQoXAAjJNU94v6vfIg9LtlUiN1gLNR3UrtByCZ
- pLBkIe8RE8VJdDRAXazKuZX9dNaHRbARvJKvHv2mynjmMGPbHqqZboGxj
- N/ALkeN0rF0eFxoARNVK+oPXeYEx669tkZE8Q0sqf4FQQra622AGRURyM w==;
-X-CSE-ConnectionGUID: huhZxt4GSKGrijOwSA6k0Q==
-X-CSE-MsgGUID: kPE2uyHPSViO+SOS7k6b3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5981354"
+ t=1796944754; x=1828480754;
+ h=from:to:subject:date:message-id:in-reply-to:references:
+ mime-version:content-transfer-encoding;
+ bh=WPq0MAOEdPPc8aZaflJUt5IdMB83dZTWzeQMduereSk=;
+ b=Qdn8c3+24vQpfaV0d5xjf57RB3VtHpZgj/p5xIePTK20kbwUH+DJxJBE
+ 04lnit1nmn8v+5CC5qNQtsRfFbNFICUFpP90Aepq6tg8M8DvYEnCs/bmD
+ LoNt17/0rh88PpKn25M/EnnWio3kcG03w6LexPLvpwVqp+O45pWcMDmKR
+ 8vD1qrq21YqOa9+z7pwDzZG6YfH59Ska7fp0rrKP8vX81K6s/cJv+IEyy
+ MoouZOCXfylVDH2ElJAMMZj9xR8RKl8f8r3VNzTuDvCiKbFqS/hqyMg43
+ xI3PiUz8xZPWVaYQIicfjWilMuGS452Sfw9xM4Q6zp2Izaht2KZdaeNKM Q==;
+X-CSE-ConnectionGUID: xyIxrflOQ1OeUc76pEor1Q==
+X-CSE-MsgGUID: az6Y8+jxSKu0DEc8/8HlFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5981357"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5981354"
+   d="scan'208";a="5981357"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 15:19:03 -0800
-X-CSE-ConnectionGUID: J1iuuOo7TWGs1bI2TmdVug==
-X-CSE-MsgGUID: A7ZsT0vDSaOAUw9B4t9jDg==
+X-CSE-ConnectionGUID: g6G20sRvTGa7itXEhx4mLQ==
+X-CSE-MsgGUID: fKvyXjLvRp6ZMXXJXeLLHg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15671917"
+   d="scan'208";a="15671926"
 Received: from orsosgc001.jf.intel.com ([10.54.56.63])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  10 Dec 2026 15:19:02 -0800
 From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 To: igt-dev@lists.freedesktop.org,
 	shekhar.chauhan@intel.com
-Subject: [PATCH v3 0/8] Test unbinding PCI device while OA stream is open
-Date: Thu, 10 Dec 2026 15:18:56 -0800
-Message-ID: <20261210231855.363995-10-umesh.nerlige.ramappa@intel.com>
+Subject: [PATCH v3 3/8] tests/intel/xe_oa: Check that a removed device can't
+ open OA streams
+Date: Thu, 10 Dec 2026 15:18:59 -0800
+Message-ID: <20261210231855.363995-13-umesh.nerlige.ramappa@intel.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210231855.363995-10-umesh.nerlige.ramappa@intel.com>
+References: <20261210231855.363995-10-umesh.nerlige.ramappa@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,33 +71,41 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Unbinding PCI device with an open OA stream FD crashed the system with a NPD.
-Test the kernel fix for quiescing OA on device removal.
-
-v2:
-- Assert expected values (Shekhar)
-
-v3:
-- Include review comments from v2.
+An OA ioctl that races with unbind must not reach OA once it is torn
+down. Check that STREAM_OPEN on the drm fd of the removed device fails
+with ENODEV.
 
 Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
+---
+ tests/intel/xe_oa.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Umesh Nerlige Ramappa (8):
-  tests/intel/xe_oa: Move device setup and teardown into helpers
-  tests/intel/xe_oa: Add unbind/rebind test with an open OA stream
-  tests/intel/xe_oa: Check that a removed device can't open OA streams
-  tests/intel/xe_oa: Check OA buffer mmaps across unbind
-  tests/intel/xe_oa: Check vm_ops->access on OA buffer mmaps across
-    unbind
-  tests/intel/xe_oa: Check that blocked OA stream waiters are woken up
-    on unbind
-  tests/intel/xe_oa: Add an exec queue variant to the unbind/rebind test
-  tests/intel/xe_oa: Add an all OA units variant to the unbind/rebind
-    test
-
- tests/intel/xe_oa.c | 585 +++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 555 insertions(+), 30 deletions(-)
-
+diff --git a/tests/intel/xe_oa.c b/tests/intel/xe_oa.c
+index 046d57c3f4e8..e10b77bca1b2 100644
+--- a/tests/intel/xe_oa.c
++++ b/tests/intel/xe_oa.c
+@@ -2937,7 +2937,8 @@ static void unbind_rebind_recover(void)
+ /**
+  * SUBTEST: unbind-rebind-stream
+  * Description: Open an OA stream and test the effects of unbind and rebind: the stream
+- *		dies and the device works after rebind.
++ *		dies, no new streams can be opened on the removed device and the device
++ *		works after rebind.
+  */
+ static void test_unbind_rebind(const struct drm_xe_oa_unit *oau0, unsigned int flags)
+ {
+@@ -2966,6 +2967,10 @@ static void test_unbind_rebind(const struct drm_xe_oa_unit *oau0, unsigned int f
+ 	for (i = 0; i < unbind_num_streams; i++)
+ 		unbind_stream_check_dead(&streams[i], "after-unbind");
+ 
++	/* The drm fd of the removed device can't open new streams */
++	intel_xe_perf_ioctl_err(drm_fd, DRM_XE_OBSERVATION_OP_STREAM_OPEN, &primary->param,
++				ENODEV);
++
+ 	if (flags & UNBIND_CLOSE_BEFORE_REBIND) {
+ 		igt_set_timeout(60, "stream close timed out (wedged?)");
+ 		for (i = 0; i < unbind_num_streams; i++)
 -- 
 2.55.0
 
