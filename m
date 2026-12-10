@@ -2,147 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF47C606A325
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE70606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 12:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a21OANBx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PqYvHokL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6753910E2CA;
-	Thu, 10 Dec 2026 12:20:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E7AC610E2CA;
+	Thu, 10 Dec 2026 12:21:05 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3A6A110E2CA
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 12:19:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF1E810E411
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 12:19:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796905142; x=1828441142;
- h=from:to:cc:subject:date:message-id:
- content-transfer-encoding:mime-version;
- bh=sqxAHVwXQvI5QaV6k2aiWucCHMFZ8rjAGeFsO2BEoik=;
- b=a21OANBx285Wa1oGUzrSDA5/0kqKFKjWfDNLyFNOVGF/EMvVoqAZT7tf
- hOULdjtj4x4rDf7n9VGq6aWpD0D3Vmwwcs9fMSQFIozXGGPgjHZY04Y0l
- NBk3pU+Zy5NxVkHAg9YcGmOiPqU5aC5FfGT8l7yP9fU8J+RllmHiy7mvi
- VmtIBDGcBwj2Iei2u9KEgnSjdYhJOFFpynk0hA8OA1SP6X8CYeqRbENmD
- e83FFMPnAUn+iBAUOnDriac5oWYiQ52dPaEkjKBsrtmx4tYPXD6eGRrbQ
- kdW/baONJ0x3VPgBsmZ2ebp0yF5r1X+JszEL2PCSLAxd+NLXTpLP026Hi g==;
-X-CSE-ConnectionGUID: xw3e3fcnQ6KfY6G73vsNng==
-X-CSE-MsgGUID: vZ0iQtWDRgCKq3gEshLZPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5824590"
+ t=1796905143; x=1828441143;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:content-transfer-encoding:mime-version;
+ bh=X9BgXha6fhWSROnDtGeLT9oaR+B9MdIHxTfOSjul0uI=;
+ b=PqYvHokLxZbMpkizY/tkXvqyjU4BUw1f0UHl+CU6CM+f8SSGIhrqgtcB
+ GuRbHUMsMfKnsNG/NcbSpHi6bnR1FFCYOYaFY56K84iYztEY2d7mMgzHm
+ 5F5O9i8oO+PqodHHB0nuLdTjNxQmTvfhNwZGlVjHO266mWQx7iUFpAByP
+ f2fJRA7ZQRk34QKWXzFX0ZDoXb3BmO8BpXC3PV2hvC3Cg1pWV/HwGopch
+ uNr7KXUdHKfFrZvtBn88GlbO0yxclCajRzM1309qaDX55yk5qQdOvYPxp
+ uiGeCcLhn6ql6FHu5A9bPmE2daJ6R7Rz8y/gCvahZrMbUp+luHQeJz03U g==;
+X-CSE-ConnectionGUID: wX4RpIKVRcy76p6f0kd6UA==
+X-CSE-MsgGUID: KnrxHUxvTz+odmYHFf61Xw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5824595"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5824590"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+   d="scan'208";a="5824595"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 04:19:01 -0800
-X-CSE-ConnectionGUID: P8tl0G11TdWHZNpEtNMmKQ==
-X-CSE-MsgGUID: 4gmdpBilTZS4Ujtf/QbXSA==
+ 10 Dec 2026 04:19:03 -0800
+X-CSE-ConnectionGUID: E2TMkHOHTDG/T7ldV9v4ig==
+X-CSE-MsgGUID: VM5t6MLCSv+Kupsl4EDUcg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="16180144"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 04:19:01 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+   d="scan'208";a="17299947"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 10 Dec 2026 04:19:03 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 04:19:01 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:19:01 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.35) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.57; Thu, 10 Dec 2026 04:19:00 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:19:00 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.63) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 04:18:59 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VeQcuN/oyibDTiQj4rtxfpLGG0nxt0yGv0LC5Ezx8t8Nq+SwvsQE/CNgkgS+fvzddLcOpeZ+0XiGFGiJ9n9wIQ0phCvp5LRUjKzcuvZiMZ/arFMlSRve08oua8XNTacMFGxiT4zjToKw8FagKd5tDlW/xgsmo0/YpeM0tmUDlvjbkiKf2NNDbKlU47n7t3rkSvodzo7/QutdbYk7kSfNDuFgGRc+dgt8g9xn+cOHmiSwN4OU1ptcqsZbrw2EBREjlgVp9B6f18soMkSOFVlnmL2iAu0VaCxI3bILKyy0IdFEJd9LgQa41ybsoSINbkG0FytQB0jdkfaNRZZCuZYqQQ==
+ b=Cw8lRENqPjGMTydI1+BTgtBvcYczWULff3zKggUi9IoywmCtOO8L6QlM8aMfhH+nJefRPeW/DTuj4BWi57rJp8hV7LOojgTTl5VZb7FhEv7RBZvmiqTLxpCHPobx9Txv7lW1p+RxnXfMJZZAWU54uoaGY7P9al4Dn4dMnabiNmMxqtxEnXwULxB77KkIurkWyCFcDImCoQOo6mbfEE3YiwL5unjhuOALC5inCYSJyKDD2HUHk1NsXyl059Rfoz8iOnTLWbVZGjhdeVmVqz63mirMbwm3yuBXcdLHZh+3LfGlT/MQ0l1rZCdKWu2mBFyVTPO+9Oq6FJFpQ5e5SkDO1Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sqxAHVwXQvI5QaV6k2aiWucCHMFZ8rjAGeFsO2BEoik=;
- b=nEDqXJPtVVKgoFuXUz0dot3arWrzO4J/WYeypNOpFWStCPMGHrxoQO75LIiyZh8z037LyKK+TN//3qy9p98ayUr5udPX5AORQFYa4abJ/5mET/v+AsG/Rp+IIHa8izRAAwJiI7k8pzgqdgHRZfnGnnf7OrcytUYul71BZbKYIsbyexnV2BOkxh8Eh1PtdbRcKaTS4oFfigE33EiX+Tlx1zj3mCjWloNfjfqNCyECxZNs5GRrxXYx/DeGiQcCM+9LcrqOmx+fYdHatSK126cBT/wmw+zpBOB95e+hp5a/QBBRruP13FkWP7nVrqINnMUcfLjYCVZfnLxo7k7tSQHk1g==
+ bh=X9BgXha6fhWSROnDtGeLT9oaR+B9MdIHxTfOSjul0uI=;
+ b=kUSW/WBv68jcxkQrZvnpWOm+uXqs6VoKr22eP3AfYWgRuF6QZcdK+tVDzsDoDyv84/B+6CriEqqnjrz7ksPb8MXYb54uELwItJtyT/dj+JC69BM3zX5NIDqEe4JbtsKRT3lGkVnER9rkoLXzLld48h3wDSEQV/Smtg5VQ9vBkHfbHlWoIlAm217729L6QbLkXwjyFrrP4rJHU8fRLz+sJLxBwNaL7iP4QLUaMUILsG/bNkOpnG4fzE1a4b8lJ4370OagUc6mN1l+RfxYmsLRf16YijahPEmtrNaofr2GDB1W2OhCCsU2g165DAATH3QGLz1CaytHWZj1Wh48Ira02Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from IA1PR11MB787425.namprd11.prod.outlook.com
- (2603:10b6:208:45e::16) by DS4PPF691668CDD.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::2a) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 12:18:57 +0000
+ (2603:10b6:208:45e::16) by DS6PR11MB9895.namprd11.prod.outlook.com
+ (2603:10b6:8:460::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 12:18:59 +0000
 Received: from IA1PR11MB787425.namprd11.prod.outlook.com
  ([fe80::edf2:ac04:a61e:4f52]) by IA1PR11MB787425.namprd11.prod.outlook.com
  ([fe80::edf2:ac04:a61e:4f52%5]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 12:18:57 +0000
+ 12:18:59 +0000
 From: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
  <kamil.konieczny@linux.intel.com>, <krzysztof.karas@intel.com>,
  <krzysztof.niemiec@intel.com>, <jani.nikula@intel.com>
-Subject: [PATCH i-g-t v2 0/3] lib: Add dependency free igt_macros.h for
- ARRAY_SIZE()
-Date: Thu, 10 Dec 2026 13:19:04 +0100
-Message-ID: <cover.1796904868.git.sebastian.brzezinka@intel.com>
+Subject: [PATCH i-g-t v2 1/3] lib/igt_macros: Add dependency-free header and
+ use it for ARRAY_SIZE
+Date: Thu, 10 Dec 2026 13:19:05 +0100
+Message-ID: <53defe1f574bd44ef52230f24f01b6c21aa077c8.1796904868.git.sebastian.brzezinka@intel.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796904868.git.sebastian.brzezinka@intel.com>
+References: <cover.1796904868.git.sebastian.brzezinka@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: VIUP296CA0058.AUTP296.PROD.OUTLOOK.COM
  (2603:10a6:800:337::15) To IA1PR11MB787425.namprd11.prod.outlook.com
  (2603:10b6:208:45e::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB787425:EE_|DS4PPF691668CDD:EE_
-X-MS-Office365-Filtering-Correlation-Id: 45746e0f-f809-4578-332c-08df56b7c3c1
+X-MS-TrafficTypeDiagnostic: IA1PR11MB787425:EE_|DS6PR11MB9895:EE_
+X-MS-Office365-Filtering-Correlation-Id: 23736978-87ce-445c-27df-08df56b7c4bb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|56012099006|11063799006|6133799003|18002099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003|10067099003|261021121427099003|261102123227099003|261009221727099003|261009221227099003|261009223027099003|261009220027099003|261009223327099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: gk98vIv4aH7gL8wu7v9WlfbWJ1LQ65uuVJRbY9UaMDUjPJ77bnLk8KDQMyCEP/lPlKUapmpcB2m7wEXIYx5cPxF8w/4GWEZq7tg2PypJ8kAVltCBaj5lMkgnzOFP5c5DlS53hoqg3lfFwwNv1Pw34JiMVIh0JFXP6U9e/JXwlnMfXH1XkaBxni4hV8Otr4/22HLm2frwr1Y5JaeSF0cezSBaYRGamDPm0Gk+E8nLw3d1GWudXu9eIzdH6YDex/aZKd+0JHoAt/lkJUrymlqvqwQ6dEnrd3QB7O2QGOOAgK+TosoymHeAitL5Qu6r8YaTOBi8twOv3SKswQ+GM+0tieSwV9xy5Z9yQMWGE1sjV882qo4/RVLNBOUT37ZqjF/3aORhvf1ogEYQ6goJhiGaSztgGFz6rIQKWYLi2Nr0seGhAb3Wya0uo1uAF7aYAkkJHxZeA5EAgzAnSsqiDnxyxjQ5mMHDrmOrcv8igLnDQARazghoHoml46AaJ4ZQ6Hqm24SWyBQsr/7d4ZrEDmG0F8mku3Q8oCf9LAZW88A0CyfUI5dhYzhgqaXYln7bqncEsAKiNBnZRBInwWD0oNqmAhbB9m/yg8a/YU8a1HSJiDvnDwZn3Z8dMTG9RDexNkri5T1wq11BBlNixgKZ/gRRtN4z8N3rrdKJy2MTLQ9TJWU=
+ ARA:13230040|1800799024|376014|366016|23010399003|11063799006|6133799003|261009223027099003|261021123027099003|3023799007|261021121427099003|261102123227099003|18002099003|22082099003|56012099006|261022113327099003|261022105027099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: sWF+7oDqxl8JQ+VaLufZKS3dPPDfYOmYNYEhcLqdary4KCFRpZ+UIhJM77bqoqNJUWIOveDFnfLMhy1peO3rUo67DXtCgsjxPB3H0gEi2pQDx2vxAofkipF2KCk9e/1KvUD6n9A3VhhuWpMwaE1tvvFK6KSvlZv+DmTP80IrCJL7AplLfup7hd2O2LRl7ptmA1573oSkAsayPvA+8fRNV89GPZNUmBDOjtbMQ47H/21fWUKUliWVlt9Xjyho1UEcFFmDLFzsBsEjth1bqIiCgMGNcoNM8NhZyORfxS1YFhUxplOXnuBwdE7IgKsGrwIdc8tTh0Cb+65mUrDRrFQMorkdn8vxSUUj2Xfi1o/uE69ObhfLytp/9RS1W5WMmeUrqvLBfq9RScadYFNmdHryEQrURxEwttUz9SNt4KyHGxA5cxT+qax9TcU6HXasqgc8i1F603/8sP1pzS+i6gs/2t1d6Gp0q8ugibhjZiW5Czhek7PQNg1egr8yP3CuDSeyIoz+0ZJxACBiUmOKaVrg/fZ7jy5GBurg/antwcgZhyzwy9+a8LdmXEC0CC8LXJ4NZuPTOZJeUmaB5cUqym0zcqLKjCgpSgqf4ZRqtVe7dns1XcpBV6/SQ+1Nv4GOxgZRh/qizqvR1Pov2x+Jeh6qTiIn7W9x8K1GQXw+vC/1HYc=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA1PR11MB787425.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(10067099003)(261021121427099003)(261102123227099003)(261009221727099003)(261009221227099003)(261009223027099003)(261009220027099003)(261009223327099003)(261021123027099003);
+ SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(261021123027099003)(3023799007)(261021121427099003)(261102123227099003)(18002099003)(22082099003)(56012099006)(261022113327099003)(261022105027099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8I7M9VUMH6zCfi5dzawmjx1O944xKnihLbVzEvbYGL1fZ1T6nZg9fwomFa2g?=
- =?us-ascii?Q?uJN+JPCY04MSgJ/hTsarVIjrV3j+wzjdMUcapeoDcmAsYnv7WIh+Sp8R/jCG?=
- =?us-ascii?Q?r5PFyER7FfO5/7zlOob68pnWrH6hThEym4g+BllcomeFFA4S/JAavw4It9wq?=
- =?us-ascii?Q?BHnCWF/MJMxOVqb/b/uHKf8mWjj+yuJomK1qTiOSxBjPJEw4hQ3MqGedEibX?=
- =?us-ascii?Q?jXkNxkI2hqD3YNRXBNrw8mXNkcXPEsvHXgAyrUy5cTcl2w/Q3Sxfu+KSJimB?=
- =?us-ascii?Q?DQJUHQzubiLQuxS51odM1fFzPVoKu8qyldyACV3CKE/MYpSnmB5peOEIHGEC?=
- =?us-ascii?Q?jZpc77CjXx4kKVNadTHa7+R0ZrVxFw3ZzXljqM3GSO3i+xrPSjRVbe+ajetA?=
- =?us-ascii?Q?ZKGM2UbUNQA19/TtkL68R4nUeeNJ3OKlprPMGHqnvyRt3Uk8ezJVvdLiFm5g?=
- =?us-ascii?Q?RakihqNo5Mpa+vt1Y+o4QYtShcpoxrsRNlO5HXGelNlXQLZjnlwOfYI6kF5x?=
- =?us-ascii?Q?kWpwy2bZc+gtZ4iKYhtxztAPgCHvs9UrNRenxEW05ShO+oRU3iDgBiOHGgwz?=
- =?us-ascii?Q?xQSlPZBn77NoXQRnkLC55NrMnR01qH9+Jb7tYYHjtBwzCwrj29p2pUaazYIT?=
- =?us-ascii?Q?L9IUNMChsFYLZWbHKkSqkuTHW+pcHg/oZCDl7uxC9LbtQDV5D4qOb+sREYt8?=
- =?us-ascii?Q?RjbwsHz6yznO7va3/X0kVHlvNJqMGbPgiGHRtLMbpobEQApT2j3AqaOsN0b1?=
- =?us-ascii?Q?ViIemTNsjweK1PhZwUP3nn+44Xvcex+cR4FGgcMqGes2fACvW4iFbr9lTacI?=
- =?us-ascii?Q?MmGjRtMp/EAfiFk6tqxsXaAJxuQNB0Gh1hUvfbf1dRHykg9X0VeaRL8zqlLK?=
- =?us-ascii?Q?EUTlJCwGUH4I4+Cjty135+4tgFwObRto1u541ODkD0YYIVUKQGJPTjVTHsFY?=
- =?us-ascii?Q?U7nAn4sYZcdxiuEXsU7M6PbftyRIQoe9XdusU6FfFQ7MHaFLVMo8sd22rzPI?=
- =?us-ascii?Q?Z01+7EmRLseW82IX2gn1HS5AtCcRA16fZp0B+7r8j/rUPJTUHFL63eooJhC1?=
- =?us-ascii?Q?5mgHvX3DAwjkteeW4rajxgiNeSLr/Y/xB8cz63ocwJPvPu7F/z8Jb5Ft5Quq?=
- =?us-ascii?Q?6Ex/mL2dUzKdPAPCfLvsE3YTNvDcSAYOgIr74d1KkUXF9AOaZipEGnJE/eGT?=
- =?us-ascii?Q?ePdIChZZpwnhOa2Xlq1N2Gaq0xddm8HYSIjeO6YzaxpzUL2efISsKKXIVLPb?=
- =?us-ascii?Q?blYiCU4dp1Tf+IeUgtK28JW6Dc4869Hcz3h7JXcCaZfxHqCECVCc4DaoU7Lz?=
- =?us-ascii?Q?p4mcBBoSu19e0F3hyl7jMt1aMQs8uQFy3kS8Fqq6BOOmtw6l1zWQLoGUZvU5?=
- =?us-ascii?Q?mHaCI1iKAkB1gAki6StcNHIzgSeLe8IEOe1KnvgeY0nWqAAoDWAre8pLi7hl?=
- =?us-ascii?Q?W1tRv/WuwICs1oibbgS1t0akXc36ubCujTuduJRDXBXjA9r0w9bQdjdkZE8c?=
- =?us-ascii?Q?TogpgK6ZriE3xEdCEVmB2WTCoFBllIq7symkazosV5esNAcc4cJCKoKJcqQk?=
- =?us-ascii?Q?B+ZUNWfbBpU16GlFbs0ZLx+vkRtmoJ1SNN4Kf5oYbKq40124e8C3N1zB4XJr?=
- =?us-ascii?Q?7COOz1EzJoS2XOEfbshH6luMETKL2qLgSbO53GsgfRD4O4+5tggyTSF6lelA?=
- =?us-ascii?Q?JVHjjoOR+oxnvhEXi2BBbDbf9+7MtKh/D9hRLXvgoWWwE4+12U+xSt+Y2cQM?=
- =?us-ascii?Q?nQRoSL3cYxwYCXR7iYj20JvmQT+ak4E=3D?=
-X-Exchange-RoutingPolicyChecked: dpoEUrPVQhr9daM6RyEVfh8M/HF/WymqldVwdm4wN3ZhYrVnL3PDrauYtfY5+q5msZA2ECjp7HtLWBnNpcZ27ycHNJ07i+sJTwSHCh3qMZ6ELVxQ3LluFLLFhpCHaRjnN4wOTKQwyJXIzKHL9vaiybslUY9duMiM1zFvxGz5Z9iHUbPZ7l45S6V8DPol1V0LduQdRFmV4FzT5ey/tywKe69PgKBFQtoyI/eXqoIHjK5O5g4BoTkI2x/wxbfdOoLoJXoWTgh06vqow1JnXtV1MQRgXFBkT3IfZKz9W1a6koDigZ2G8jmaI1t2NGeZ7n+t4xV5ZnQhz8tS/1BGxSHgCQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 45746e0f-f809-4578-332c-08df56b7c3c1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NGsxSjNubGVxWGNSVzlOaVFLWWM0R1VmQnVqZFRSeHJqZ2ZnM093QWltc1VC?=
+ =?utf-8?B?ZkJjcithY2xnOTd3bEJpczl5eEM0cFpFdUxpOSthZE9iVlRYUm81MVV2UStz?=
+ =?utf-8?B?end6eHJ3bmVLMFNjSXkwZ0hXcEVhY3JzTHdscWltc1hYMkMxV2ZzMlNmcmxS?=
+ =?utf-8?B?RXY1NVhsd0s1WEQybElxNHFCbys1em8yclhKV0JEaTBkNHo2YkxyS1FYOU8w?=
+ =?utf-8?B?eXB5N0grUThDSWpYV0JOS3AzWFk0YWpLUjIzU3pCRFE3R3RPMUtBV05TaDdV?=
+ =?utf-8?B?Si9FcWhhUk82TUJsR0MvamtYMUM3UjRKcHJVOWZIVWYwTm1WZ3QvRS9KbUVS?=
+ =?utf-8?B?MUtRU2V2ci9WN3EvNk8zSCs3MllxTStTeFZFcCtteURwUHo1UTVTN2tveFJq?=
+ =?utf-8?B?bjkvYmtSRGpiWlRtMUtndWZ5MWNFT1NWeGRuRlNWS09DWTRJeUR5emduL0Nn?=
+ =?utf-8?B?emFMWjlRQ282RTJ5dEV6MTVsYmQzRW03TTlPM0Z1L0JHMDFsN3ExMlNXc1NX?=
+ =?utf-8?B?Z1o0MnpDRmZUVHk2SlZNN0JmblBTbzF5L1U2a1QxZXArWWZmQXczRUNFeUdy?=
+ =?utf-8?B?WktZanU4SW5TZGxWWXNocFI4ZWQ4U0ZBdmxTN084ZkdOcnFzRjcvTzBOR3li?=
+ =?utf-8?B?QnRKdC9PamZwTFBFVWNIUzJXQjRTWTRTYWU1MUJ3VDdacnhvejRpZ2lxL0oy?=
+ =?utf-8?B?SEtaQVo1OXZJcHlNejRGQUVhWDBNRm5UQ2Jhd3VPZS9rYVZsUU5aN0w0cndN?=
+ =?utf-8?B?NnBXSldQT21zcDcxcGJ1emhyUXJMYzZhdWdYM0xSWFBpaW1Hb3oxZmh0Q3cz?=
+ =?utf-8?B?WmtEUzhvU1FkR2M0eFp3TXMrSGh3c3VKMndoU1FWOERiaUxGREpZMGEwajNm?=
+ =?utf-8?B?OHlDdDZjUzFpNmphVTRHZVZidkNyc2hLOVVET1VCUnFYVGNLTmY3TWs0ZWs4?=
+ =?utf-8?B?ZGdKQmw5RCtCOWhaNTg3a1c2NDJnaUwxZ245MktjTFgrbHFRck14QjVSbjU4?=
+ =?utf-8?B?bVpoZFdEUExIWndIVVdETXNIUitpWGhKQ21USFN5dHhpU0VyMll2RzdBSXNl?=
+ =?utf-8?B?ZTNrdjMzWUNRZFRnOUlKN0lWRnZia0J5Q0ZmS2VJVmtkb05QTGRWbS9hc1BU?=
+ =?utf-8?B?RmFTOGlBWGdEU28xRTMrclUwWHVJNUwydmpzelJyVlJ5dGUySU5RL2JpQzhv?=
+ =?utf-8?B?Qkp2UkozUWVwUWhpQm12Ulh0Nnd3bXJKZSs2RlRlUXJlZVNiT0p5VXFGdTFv?=
+ =?utf-8?B?TlJuY0dTcktPVXFIYVZBdk1QRWtPbVNJMUVxM3p4TUNVaVIrSHlzd054ZXlP?=
+ =?utf-8?B?RHJ1WUJRS2ErQ1BVY1JhMnoxTnNiMkdHNS9EaFdEQnh1WVo2bjhSMk5LM1Yy?=
+ =?utf-8?B?VEx4czZSWmNhR08rcC9ZREJaOHY1dUF2K0JiZE93N25SbkY0UUxYaWVQNzNX?=
+ =?utf-8?B?d25ZMXZQTFZxSzhGSkpleG1mZVE4dHN3QlRNNWQ2dGQ1NnkzaHErcncvWmty?=
+ =?utf-8?B?b1IxYXBzK0EySkg3WXlvYzRWL1VGYmczUWVQVU5kTXJ6ZXFnL1A3RzlPWHoy?=
+ =?utf-8?B?cVVZMzRxaW5nK0YxakxUajlBWitENkQ1TUg3S21BNVljcFJRVkdGdHFkZGFO?=
+ =?utf-8?B?QldwQVdsbURVMGMyTW51bTlhL0YyNFI5K0hrd2o2cityZ3g2bGFSWjBjYVE0?=
+ =?utf-8?B?b1lOV2JLaDBCMFhqRG91bU9CVlhvWU9BSnB5bjRrTDlPT0FWM0w4MEJ1empu?=
+ =?utf-8?B?a2JDSjdGTG9XWVpDUktGU1crSXRlQ3lNSUNXRFpYYUZOam9Rb2JCdlBJOEtp?=
+ =?utf-8?B?ZkMwRm9qSSt5YUtXME1YVUR4VG5nWi9ldlBwR0FhNzZ5R0N6TkpCcjBsczFn?=
+ =?utf-8?B?K0MwK3hzWlRFdFp0MFRnbUNLaUliZG5mK3A4ZExlQzFUZkVRNUp4blBka0hn?=
+ =?utf-8?B?QjJuYkNZQitvVTFiSWlIMDNPeEVGOGhCUU5BckVQL2IzVkR5aGlLYlk3VGVw?=
+ =?utf-8?B?azFsL3hUaXc3ZnRlcXVXOUorMGFOeGt5dXUyM24xMUEyRWVFdVgzRzNBOXVj?=
+ =?utf-8?B?ZVpDalEzK3B5eGFqNkY4OUNGTHprZ1NmRjhEbE5ORU53S0JOWHNZTVBzL293?=
+ =?utf-8?B?aDBEZGRJWTVva2YvSXIza2lNbmJwUDJ5OUFsaWRnNkNTUDI3cG81aDg5RXBJ?=
+ =?utf-8?B?TUF3WFA1Yi81dmFwU3hzbHpXbloyZ0hwbDlpblpOU1BDaWg2ak4xTWltdWkx?=
+ =?utf-8?B?ME05WHFNSXZIQ2ljRWt0MnErSGdMVHlYdTl6cXlYeUJJQmZ6Qno3MEtBNlZa?=
+ =?utf-8?B?Y3ZTQmd3OU9CVm1hNXE5bEdhekxrTmFpN08vVmdwZ2plektoMXhzbFdScHBu?=
+ =?utf-8?Q?M2ZH6L4sx8ApzfrE=3D?=
+X-Exchange-RoutingPolicyChecked: B5XtOw+/R8iUNcBKqurQ/rKIJwdUHvzNxF1rJVr2fBxJL12eBmIDlNQEhg/Oy2RZ1hMKBunFppLo0fUZ3JDYPUWOCZHeaAZ2crMuSLxpIWMB6RrRtWBTVdIt5av4YEmeI0iPPiXvOPg0oa7mqs64J03XACG07dS04PkP9uMmUe96Us3kLr1pN2lFYPsV1utVsFMC1/pU5N2DYfw6CSJ+XCbll3QlXkkhP0++3fUQ3w1rd6XHdEZnTk5izYMIB79tsA4U1aCucRTUwfsixrEemU18Hwpq5FGFmhHygH3m/jAIeGif99HA7miCi93toMIF1SfWDkScsL5B8CAMnmceIw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 23736978-87ce-445c-27df-08df56b7c4bb
 X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB787425.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:18:57.4688 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 12:18:59.0762 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iDF43prEEWdlRmCLnsjLVb/2kHT/Wed37Rehq75bLQ51v1niRGdUpE135QzjM+IvWoVD6w1n+JirWYV7uUJb116SD0W2CHVKd93Y2p6kt/g=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPF691668CDD
+X-MS-Exchange-CrossTenant-UserPrincipalName: vy/bWC/hnZskhuwb9uRu2cnKHhHz/uRS/WSON9v8NluM+y2kk3CuEoH3V1GC/siyjLLw5VTK0kL709ldv1ONCaeoxI0p40rkaVR6bB6pJBU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB9895
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,328 +167,368 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ARRAY_SIZE() lives in drmtest.h, which pulls in a lot of headers, so many
-tools carry their own private copy. Add a dependency free igt_macros.h
-and use it everywhere.
+ARRAY_SIZE() lives in drmtest.h, which drags in xf86drm.h and igt_core.h.
+Tools and small library objects that only need the macro have worked
+around this by defining their own copy.
 
-v1 -> v2:
- - Don't include igt_macros.h from drmtest.h, include it where needed
-   (Jani)
- - Keep includes in alphabetical order (Kamil)
- - Also convert open-coded sizeof(a) / sizeof(a[0]) (Krzysztof)
- - Split into three patches
+Add lib/igt_macros.h as a home for pure preprocessor helpers. Move
+ARRAY_SIZE() there.
 
-Sebastian Brzezinka (3):
-  lib/igt_macros: Add dependency-free header and use it for ARRAY_SIZE
-  lib: Include igt_macros.h where ARRAY_SIZE() is used
-  Use ARRAY_SIZE() instead of open-coded sizeof(a) / sizeof(a[0])
-
- benchmarks/gem_userptr_benchmark.c            |  9 +++---
- benchmarks/gem_wsim.c                         |  1 +
- benchmarks/xe_exec_ctx.c                      |  1 +
- lib/amdgpu/amd_command_submission.c           |  1 +
- lib/amdgpu/amd_spm.c                          |  1 +
- .../compute_utils/amd_dispatch_helpers.c      |  1 +
- lib/drmtest.c                                 |  1 +
- lib/drmtest.h                                 |  8 ------
- lib/gpgpu_shader.c                            |  1 +
- lib/gpgpu_shader.h                            |  2 ++
- lib/i915/gem_engine_topology.c                |  1 +
- lib/i915/intel_decode.c                       | 11 +++-----
- lib/i915/intel_fbc.c                          |  1 +
- lib/i915/intel_memory_region.c                |  1 +
- lib/i915/intel_memory_region.h                |  1 +
- lib/i915/perf.c                               |  3 +-
- lib/i915/perf_data_reader.c                   |  2 +-
- lib/igt_amd.c                                 |  1 +
- lib/igt_aux.c                                 |  1 +
- lib/igt_color.c                               |  1 +
- lib/igt_color_encoding.c                      |  1 +
- lib/igt_core.c                                |  1 +
- lib/igt_device_scan.c                         |  1 +
- lib/igt_drm_clients.c                         |  5 +---
- lib/igt_drm_fdinfo.c                          |  1 +
- lib/igt_dummyload.c                           |  1 +
- lib/igt_fb.c                                  |  1 +
- lib/igt_infoframe.c                           |  5 ++--
- lib/igt_kms.c                                 |  1 +
- lib/igt_macros.h                              | 28 +++++++++++++++++++
- lib/igt_map.c                                 |  3 +-
- lib/igt_msm.c                                 |  1 +
- lib/igt_pm.c                                  |  1 +
- lib/igt_power.c                               |  1 +
- lib/igt_store.c                               |  1 +
- lib/igt_vmwgfx.c                              |  1 +
- lib/igt_vrr.c                                 |  1 +
- lib/imagination/pvr_device_info.c             |  1 +
- lib/intel_aux_pgtable.c                       |  1 +
- lib/intel_batchbuffer.c                       |  1 +
- lib/intel_bufops.c                            |  1 +
- lib/intel_compute.c                           |  1 +
- lib/monitor_edids/dp_edids.h                  |  1 +
- lib/monitor_edids/hdmi_edids.h                |  1 +
- lib/monitor_edids/monitor_edids_helper.c      |  1 +
- lib/tests/igt_abort.c                         |  1 +
- lib/tests/igt_assert.c                        |  1 +
- lib/tests/igt_audio.c                         |  3 +-
- lib/tests/igt_conflicting_args.c              |  1 +
- lib/tests/igt_describe.c                      |  1 +
- lib/tests/igt_dynamic_subtests.c              |  1 +
- lib/tests/igt_exit_handler.c                  |  1 +
- lib/tests/igt_fork.c                          |  1 +
- lib/tests/igt_hook.c                          |  3 +-
- lib/tests/igt_hook_integration.c              |  5 ++--
- lib/tests/igt_invalid_subtest_name.c          |  1 +
- lib/tests/igt_kms_array_diff.c                |  1 +
- lib/tests/igt_list_only.c                     |  1 +
- lib/tests/igt_nesting.c                       |  1 +
- lib/tests/igt_no_exit.c                       |  1 +
- lib/tests/igt_no_subtest.c                    |  1 +
- lib/tests/igt_segfault.c                      |  1 +
- lib/tests/igt_stats.c                         |  3 +-
- lib/tests/igt_sysfs_choice.c                  |  1 +
- lib/tests/igt_thread.c                        |  1 +
- lib/xe/xe_legacy.c                            |  1 +
- lib/xe/xe_oa.c                                |  1 +
- lib/xe/xe_oa_data_reader.c                    |  2 +-
- lib/xe/xe_query.c                             |  1 +
- lib/xe/xe_spin.c                              |  1 +
- lib/xe/xe_sriov_provisioning.c                |  1 +
- lib/xe/xe_util.h                              |  1 +
- runner/resultgen.c                            |  3 +-
- runner/runner_json_tests.c                    |  1 +
- runner/runner_tests.c                         |  1 +
- tests/amdgpu/amd_color.c                      |  1 +
- tests/amdgpu/amd_cursor_overlay.c             |  1 +
- tests/amdgpu/amd_dispatch.c                   |  1 +
- tests/amdgpu/amd_dp_dsc.c                     |  1 +
- tests/amdgpu/amd_fuzzing.c                    |  1 +
- tests/amdgpu/amd_link_settings.c              |  1 +
- tests/amdgpu/amd_mem.c                        |  6 ++--
- tests/amdgpu/amd_plane.c                      |  1 +
- tests/amdgpu/amd_queue_reset.c                |  1 +
- tests/amdgpu/amd_ras.c                        |  1 +
- tests/amdgpu/amd_spm.c                        |  1 +
- tests/amdgpu/amd_vpe.c                        |  1 +
- tests/amdgpu/amd_vrr_range.c                  |  3 +-
- tests/chamelium/kms_chamelium_audio.c         |  3 +-
- tests/chamelium/kms_chamelium_color.c         |  1 +
- .../chamelium/kms_chamelium_color_pipeline.c  |  1 +
- tests/chamelium/kms_chamelium_edid.c          |  1 +
- tests/dmabuf_sync_file.c                      |  1 +
- tests/drm_virtgpu.c                           |  1 +
- tests/fbdev.c                                 |  1 +
- tests/imagination/pvr_dev_query.c             |  1 +
- tests/imagination/pvr_heap_info.c             |  1 +
- tests/imagination/pvr_hwrt.c                  |  1 +
- tests/imagination/pvr_submit_jobs.c           |  1 +
- tests/imagination/pvr_vm_map.c                |  1 +
- tests/intel/api_intel_allocator.c             |  1 +
- tests/intel/api_intel_bb.c                    |  1 +
- tests/intel/gem_bad_reloc.c                   |  1 +
- tests/intel/gem_blits.c                       |  1 +
- tests/intel/gem_close.c                       |  1 +
- tests/intel/gem_create.c                      |  1 +
- tests/intel/gem_ctx_create.c                  |  1 +
- tests/intel/gem_ctx_isolation.c               |  1 +
- tests/intel/gem_ctx_param.c                   |  1 +
- tests/intel/gem_ctx_persistence.c             |  1 +
- tests/intel/gem_ctx_shared.c                  |  1 +
- tests/intel/gem_ctx_switch.c                  |  1 +
- tests/intel/gem_eio.c                         |  3 +-
- tests/intel/gem_exec_await.c                  |  1 +
- tests/intel/gem_exec_balancer.c               |  1 +
- tests/intel/gem_exec_capture.c                |  1 +
- tests/intel/gem_exec_endless.c                |  1 +
- tests/intel/gem_exec_fair.c                   |  1 +
- tests/intel/gem_exec_fence.c                  |  1 +
- tests/intel/gem_exec_latency.c                |  1 +
- tests/intel/gem_exec_nop.c                    |  1 +
- tests/intel/gem_exec_params.c                 |  1 +
- tests/intel/gem_exec_reloc.c                  |  1 +
- tests/intel/gem_exec_schedule.c               |  1 +
- tests/intel/gem_fenced_exec_thrash.c          |  1 +
- tests/intel/gem_gtt_hog.c                     |  1 +
- tests/intel/gem_linear_blits.c                |  1 +
- tests/intel/gem_mmap.c                        |  1 +
- tests/intel/gem_mmap_gtt.c                    |  1 +
- tests/intel/gem_mmap_offset.c                 |  1 +
- tests/intel/gem_mmap_wc.c                     |  1 +
- tests/intel/gem_render_copy.c                 |  1 +
- tests/intel/gem_reset_stats.c                 |  1 +
- tests/intel/gem_softpin.c                     |  1 +
- tests/intel/gem_sync.c                        |  1 +
- tests/intel/gem_tiled_fence_blits.c           |  1 +
- tests/intel/gem_unfence_active_buffers.c      |  1 +
- tests/intel/gem_unref_active_buffers.c        |  1 +
- tests/intel/gem_userptr_blits.c               |  1 +
- tests/intel/gem_workarounds.c                 |  1 +
- tests/intel/gen7_exec_parse.c                 |  1 +
- tests/intel/gen9_exec_parse.c                 |  1 +
- tests/intel/i915_drm_fdinfo.c                 |  1 +
- tests/intel/i915_module_load.c                |  1 +
- tests/intel/i915_pm_rc6_residency.c           |  1 +
- tests/intel/i915_pm_rpm.c                     |  1 +
- tests/intel/i915_pm_rps.c                     |  1 +
- tests/intel/i915_query.c                      |  1 +
- tests/intel/kms_big_fb.c                      |  1 +
- tests/intel/kms_busy.c                        |  3 +-
- tests/intel/kms_ccs.c                         |  1 +
- tests/intel/kms_color_pipeline.c              |  1 +
- tests/intel/kms_dp_link_training.c            |  1 +
- tests/intel/kms_draw_crc.c                    |  1 +
- tests/intel/kms_dsc.c                         |  1 +
- tests/intel/kms_fbc_dirty_rect.c              |  1 +
- tests/intel/kms_fence_pin_leak.c              |  1 +
- tests/intel/kms_flip_scaled_crc.c             |  1 +
- tests/intel/kms_hdmi_audio_bw.c               |  1 +
- tests/intel/kms_pm_backlight.c                |  1 +
- tests/intel/kms_pm_dc.c                       |  1 +
- tests/intel/kms_pm_rpm.c                      |  1 +
- tests/intel/kms_psr.c                         |  1 +
- tests/intel/kms_psr2_sf.c                     |  1 +
- tests/intel/kms_psr_stress_test.c             |  1 +
- tests/intel/kms_sharpness_filter.c            |  1 +
- tests/intel/perf.c                            |  1 +
- tests/intel/perf_pmu.c                        |  1 +
- tests/intel/prime_mmap.c                      |  3 +-
- tests/intel/prime_self_import.c               |  1 +
- tests/intel/sysfs_heartbeat_interval.c        |  1 +
- tests/intel/sysfs_preempt_timeout.c           |  1 +
- tests/intel/sysfs_timeslice_duration.c        |  1 +
- tests/intel/xe_compute.c                      |  1 +
- tests/intel/xe_configfs.c                     |  1 +
- tests/intel/xe_copy_basic.c                   |  1 +
- tests/intel/xe_create.c                       |  1 +
- tests/intel/xe_debugfs.c                      |  1 +
- tests/intel/xe_dma_buf_sync.c                 |  1 +
- tests/intel/xe_drm_fdinfo.c                   |  1 +
- tests/intel/xe_err_injection.c                |  1 +
- tests/intel/xe_eu_stall.c                     |  1 +
- tests/intel/xe_evict.c                        |  1 +
- tests/intel/xe_exec_atomic.c                  |  1 +
- tests/intel/xe_exec_balancer.c                |  1 +
- tests/intel/xe_exec_basic.c                   |  1 +
- tests/intel/xe_exec_compute_mode.c            |  1 +
- tests/intel/xe_exec_fault_mode.c              |  1 +
- tests/intel/xe_exec_mix_modes.c               |  1 +
- tests/intel/xe_exec_multi_queue.c             |  1 +
- tests/intel/xe_exec_queue_property.c          |  3 +-
- tests/intel/xe_exec_reset.c                   |  1 +
- tests/intel/xe_exec_store.c                   |  1 +
- tests/intel/xe_exec_system_allocator.c        |  1 +
- tests/intel/xe_exec_threads.c                 |  1 +
- tests/intel/xe_live_ktest.c                   |  1 +
- tests/intel/xe_madvise.c                      |  1 +
- tests/intel/xe_multigpu_svm.c                 |  1 +
- tests/intel/xe_oa.c                           |  1 +
- tests/intel/xe_page_reclaim.c                 |  1 +
- tests/intel/xe_pat.c                          |  1 +
- tests/intel/xe_peer2peer.c                    |  1 +
- tests/intel/xe_pm.c                           |  1 +
- tests/intel/xe_pm_residency.c                 |  1 +
- tests/intel/xe_pmt.c                          |  1 +
- tests/intel/xe_pmu.c                          |  1 +
- tests/intel/xe_prime_self_import.c            |  1 +
- tests/intel/xe_query.c                        |  1 +
- tests/intel/xe_ras.c                          |  1 +
- tests/intel/xe_spin_batch.c                   |  1 +
- tests/intel/xe_sriov_mmio_regs.c              |  1 +
- tests/intel/xe_sriov_scheduling.c             |  1 +
- tests/intel/xe_sysfs_preempt_timeout.c        |  3 +-
- tests/intel/xe_sysfs_scheduler.c              |  3 +-
- tests/intel/xe_sysfs_timeslice_duration.c     |  3 +-
- tests/intel/xe_tlb.c                          |  1 +
- tests/intel/xe_vm.c                           |  1 +
- tests/intel/xe_waitfence.c                    |  1 +
- tests/intel/xe_wedged.c                       |  1 +
- tests/kms_addfb_basic.c                       |  1 +
- tests/kms_atomic.c                            |  1 +
- tests/kms_atomic_transition.c                 |  1 +
- tests/kms_bw.c                                |  1 +
- tests/kms_color.c                             |  1 +
- tests/kms_color_helper.c                      |  1 +
- tests/kms_colorop.c                           |  1 +
- tests/kms_content_protection.c                |  1 +
- tests/kms_cursor_crc.c                        |  1 +
- tests/kms_cursor_edge_walk.c                  |  1 +
- tests/kms_cursor_legacy.c                     |  1 +
- tests/kms_dither.c                            |  1 +
- tests/kms_flip.c                              |  7 +++--
- tests/kms_force_connector_basic.c             |  1 +
- tests/kms_getfb.c                             |  1 +
- tests/kms_hdr.c                               |  1 +
- tests/kms_invalid_mode.c                      |  1 +
- tests/kms_pipe_crc_basic.c                    |  1 +
- tests/kms_plane.c                             |  1 +
- tests/kms_plane_alpha_blend.c                 |  1 +
- tests/kms_plane_cursor.c                      |  1 +
- tests/kms_plane_lowres.c                      |  1 +
- tests/kms_plane_multiple.c                    |  1 +
- tests/kms_plane_scaling.c                     |  1 +
- tests/kms_prime.c                             |  1 +
- tests/kms_prop_blob.c                         |  1 +
- tests/kms_properties.c                        |  1 +
- tests/kms_rmfb.c                              |  1 +
- tests/kms_rotation_crc.c                      |  1 +
- tests/kms_setmode.c                           |  1 +
- tests/kms_tiled_display.c                     |  1 +
- tests/kms_universal_plane.c                   |  1 +
- tests/kms_vrr.c                               |  1 +
- tests/kms_writeback.c                         |  1 +
- tests/msm/msm_bo.c                            |  1 +
- tests/msm/msm_perfcntrs.c                     |  1 +
- tests/msm/msm_recovery.c                      |  1 +
- tests/msm/msm_shrink.c                        |  1 +
- tests/msm/msm_submit.c                        |  1 +
- tests/msm/msm_submitoverhead.c                |  1 +
- tests/nouveau_crc.c                           |  1 +
- tests/panfrost/panfrost_get_param.c           |  1 +
- tests/prime_vgem.c                            |  1 +
- tests/syncobj_timeline.c                      |  1 +
- tests/syncobj_wait.c                          |  1 +
- tests/unigraf/unigraf_lt.c                    |  1 +
- tests/v3d/v3d_get_param.c                     |  1 +
- tests/v3d/v3d_job_submission.c                |  1 +
- tests/v3d/v3d_perfmon.c                       |  1 +
- tests/v3d/v3d_submit_cl.c                     |  1 +
- tests/v3d/v3d_submit_csd.c                    |  1 +
- tests/vkms/vkms_configfs.c                    |  1 +
- tests/vmwgfx/vmw_ref_count.c                  |  1 +
- tools/cnl_compute_wrpll.c                     |  2 +-
- tools/dpcd_reg.c                              |  4 ++-
- tools/gputop.c                                |  3 +-
- tools/hsw_compute_wrpll.c                     |  1 +
- tools/i915-perf/i915_perf_recorder.c          |  2 +-
- tools/igt_hdmi_compliance.c                   |  1 +
- tools/igt_power.c                             |  1 +
- tools/intel_audio_dump.c                      |  1 +
- tools/intel_display_poller.c                  |  1 +
- tools/intel_gpu_frequency.c                   |  1 +
- tools/intel_gpu_top.c                         |  3 +-
- tools/intel_hdcp.c                            |  1 +
- tools/intel_infoframes.c                      |  1 +
- tools/intel_opregion_decode.c                 |  1 +
- tools/intel_reg.c                             |  1 +
- tools/intel_reg_decode.c                      |  1 +
- tools/intel_reg_spec.c                        |  1 +
- tools/intel_reg_spec.h                        |  6 ++--
- tools/intel_tiling_detect.c                   |  1 +
- tools/intel_vbt_decode.c                      |  5 ++--
- tools/intel_watermark.c                       |  1 +
- tools/skl_compute_wrpll.c                     |  2 +-
- tools/skl_ddb_allocation.c                    |  3 +-
- tools/xe-perf/xe_perf_recorder.c              |  1 +
- 296 files changed, 356 insertions(+), 69 deletions(-)
+Signed-off-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+---
+ lib/drmtest.h                        |  9 +--------
+ lib/i915/intel_decode.c              |  5 +----
+ lib/i915/perf.c                      |  3 +--
+ lib/i915/perf_data_reader.c          |  2 +-
+ lib/igt_drm_clients.c                |  5 +----
+ lib/igt_macros.h                     | 28 ++++++++++++++++++++++++++++
+ lib/igt_map.c                        |  3 +--
+ lib/tests/igt_stats.c                |  3 +--
+ lib/xe/xe_oa_data_reader.c           |  2 +-
+ tests/amdgpu/amd_mem.c               |  6 ++----
+ tools/cnl_compute_wrpll.c            |  2 +-
+ tools/gputop.c                       |  3 +--
+ tools/i915-perf/i915_perf_recorder.c |  2 +-
+ tools/intel_gpu_top.c                |  3 +--
+ tools/intel_reg_spec.h               |  6 ++----
+ tools/skl_compute_wrpll.c            |  2 +-
+ tools/skl_ddb_allocation.c           |  3 ++-
+ 17 files changed, 47 insertions(+), 40 deletions(-)
  create mode 100644 lib/igt_macros.h
 
+diff --git a/lib/drmtest.h b/lib/drmtest.h
+index 012de9dee..6e556df45 100644
+--- a/lib/drmtest.h
++++ b/lib/drmtest.h
+@@ -37,6 +37,7 @@
+ #include <xf86drm.h>
+ 
+ #include "igt_core.h"
++#include "igt_macros.h"
+ 
+ int __get_drm_device_name(int fd, char *name, int name_size);
+ 
+@@ -83,14 +84,6 @@ void __set_forced_driver(const char *name);
+ 
+ unsigned int drm_get_chipset(int fd);
+ 
+-/**
+- * ARRAY_SIZE:
+- * @arr: static array
+- *
+- * Macro to compute the size of the static array @arr.
+- */
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+-
+ /**
+  * ALIGN:
+  * @v: value to be aligned
+diff --git a/lib/i915/intel_decode.c b/lib/i915/intel_decode.c
+index 0b404ae53..330174b58 100644
+--- a/lib/i915/intel_decode.c
++++ b/lib/i915/intel_decode.c
+@@ -30,6 +30,7 @@
+ #include <string.h>
+ #include <xf86drm.h>
+ 
++#include "igt_macros.h"
+ #include "intel_chipset.h"
+ #include "intel_decode.h"
+ 
+@@ -84,10 +85,6 @@ static char saved_s2_set = 0, saved_s4_set = 0;
+ static uint32_t head_offset = 0xffffffff;	/* undefined */
+ static uint32_t tail_offset = 0xffffffff;	/* undefined */
+ 
+-#ifndef ARRAY_SIZE
+-#define ARRAY_SIZE(A) (sizeof(A)/sizeof(A[0]))
+-#endif
+-
+ #define BUFFER_FAIL(_count, _len, _name) do {			\
+     fprintf(out, "Buffer size too small in %s (%d < %d)\n",	\
+ 	    (_name), (_count), (_len));				\
+diff --git a/lib/i915/perf.c b/lib/i915/perf.c
+index 9eb1141d4..461501cc5 100644
+--- a/lib/i915/perf.c
++++ b/lib/i915/perf.c
+@@ -68,8 +68,7 @@
+ #include "i915_perf_metrics_acmgt3.h"
+ #include "i915_perf_metrics_mtlgt2.h"
+ #include "i915_perf_metrics_mtlgt3.h"
+-
+-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
++#include "igt_macros.h"
+ 
+ static int
+ perf_ioctl(int fd, unsigned long request, void *arg)
+diff --git a/lib/i915/perf_data_reader.c b/lib/i915/perf_data_reader.c
+index 2272ae2c6..1a555589b 100644
+--- a/lib/i915/perf_data_reader.c
++++ b/lib/i915/perf_data_reader.c
+@@ -32,12 +32,12 @@
+ 
+ #include <i915_drm.h>
+ 
++#include "igt_macros.h"
+ #include "intel_chipset.h"
+ #include "perf.h"
+ #include "perf_data_reader.h"
+ 
+ #define MAX(a,b) ((a) > (b) ? (a) : (b))
+-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+ 
+ static inline bool
+ oa_report_ctx_is_valid(const struct intel_perf_devinfo *devinfo,
+diff --git a/lib/igt_drm_clients.c b/lib/igt_drm_clients.c
+index 94e27f84b..5b7b9ba39 100644
+--- a/lib/igt_drm_clients.c
++++ b/lib/igt_drm_clients.c
+@@ -19,10 +19,7 @@
+ 
+ #include "igt_drm_clients.h"
+ #include "igt_drm_fdinfo.h"
+-
+-#ifndef ARRAY_SIZE
+-#define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
+-#endif
++#include "igt_macros.h"
+ 
+ /**
+  * igt_drm_clients_init:
+diff --git a/lib/igt_macros.h b/lib/igt_macros.h
+new file mode 100644
+index 000000000..546fb8d9a
+--- /dev/null
++++ b/lib/igt_macros.h
+@@ -0,0 +1,28 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright © 2026 Intel Corporation
++ */
++
++#ifndef IGT_MACROS_H
++#define IGT_MACROS_H
++
++/*
++ * Dependency-free helper macros.
++ *
++ * This header must stay free of any #include of other IGT or system headers
++ * so that tools and small library objects can use these helpers without
++ * pulling in igt_core.h, drmtest.h and friends. Only pure preprocessor
++ * helpers belong here.
++ */
++
++/**
++ * ARRAY_SIZE:
++ * @arr: static array
++ *
++ * Macro to compute the number of elements of the static array @arr.
++ */
++#ifndef ARRAY_SIZE
++#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
++#endif
++
++#endif /* IGT_MACROS_H */
+diff --git a/lib/igt_map.c b/lib/igt_map.c
+index ffa1e6bea..e5e434aa8 100644
+--- a/lib/igt_map.c
++++ b/lib/igt_map.c
+@@ -35,10 +35,9 @@
+ #include <assert.h>
+ #include <stdlib.h>
+ 
++#include "igt_macros.h"
+ #include "igt_map.h"
+ 
+-#define ARRAY_SIZE(array) (sizeof(array) / sizeof(array[0]))
+-
+ /*
+  * From Knuth -- a good choice for hash/rehash values is p, p-2 where
+  * p and p-2 are both prime.  These tables are sized to have an extra 10%
+diff --git a/lib/tests/igt_stats.c b/lib/tests/igt_stats.c
+index f4c09e22f..f61ea94cf 100644
+--- a/lib/tests/igt_stats.c
++++ b/lib/tests/igt_stats.c
+@@ -23,10 +23,9 @@
+  */
+ 
+ #include "igt_core.h"
++#include "igt_macros.h"
+ #include "igt_stats.h"
+ 
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+-
+ static void push_fixture_1(igt_stats_t *stats)
+ {
+ 	igt_stats_push(stats, 2);
+diff --git a/lib/xe/xe_oa_data_reader.c b/lib/xe/xe_oa_data_reader.c
+index b463f63c4..125dda7c5 100644
+--- a/lib/xe/xe_oa_data_reader.c
++++ b/lib/xe/xe_oa_data_reader.c
+@@ -15,12 +15,12 @@
+ 
+ #include <xe_drm.h>
+ 
++#include "igt_macros.h"
+ #include "intel_chipset.h"
+ #include "xe_oa.h"
+ #include "xe_oa_data_reader.h"
+ 
+ #define MAX(a,b) ((a) > (b) ? (a) : (b))
+-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+ 
+ static inline bool
+ oa_report_ctx_is_valid(const struct intel_xe_perf_devinfo *devinfo,
+diff --git a/tests/amdgpu/amd_mem.c b/tests/amdgpu/amd_mem.c
+index 310ddf1a2..dd5220aac 100644
+--- a/tests/amdgpu/amd_mem.c
++++ b/tests/amdgpu/amd_mem.c
+@@ -37,13 +37,11 @@
+ #include <sys/prctl.h>
+ #include <pthread.h>
+ 
++#include "igt_macros.h"
++
+ #define GB(x) ((x) * 1024ULL * 1024ULL * 1024ULL)
+ #define DRM_GEM_MAP_SHIFT 20
+ 
+-#ifndef ARRAY_SIZE
+-#define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
+-#endif
+-
+ static void test_mmap_large(amdgpu_device_handle dev);
+ static void memory_alloc_all(amdgpu_device_handle dev, bool userq);
+ static void amdgpu_memory_alloc(amdgpu_device_handle device, bool userq);
+diff --git a/tools/cnl_compute_wrpll.c b/tools/cnl_compute_wrpll.c
+index 9caf69f13..fcea58592 100644
+--- a/tools/cnl_compute_wrpll.c
++++ b/tools/cnl_compute_wrpll.c
+@@ -31,7 +31,7 @@
+ #include <string.h>
+ #include <math.h>
+ 
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
++#include "igt_macros.h"
+ 
+ static inline uint64_t div_u64(uint64_t dividend, uint32_t divisor)
+ {
+diff --git a/tools/gputop.c b/tools/gputop.c
+index fb1ee0fcf..6b3b95003 100644
+--- a/tools/gputop.c
++++ b/tools/gputop.c
+@@ -29,6 +29,7 @@
+ #include "igt_core.h"
+ #include "igt_drm_clients.h"
+ #include "igt_drm_fdinfo.h"
++#include "igt_macros.h"
+ #include "igt_profiling.h"
+ 
+ enum utilization_type {
+@@ -42,8 +43,6 @@ enum intel_driver_type {
+ 	INTEL_DRIVER_UNKNOWN,
+ };
+ 
+-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+-
+ static const char *bars[] = { " ", "▏", "▎", "▍", "▌", "▋", "▊", "▉", "█" };
+ 
+ #define ANSI_HEADER "\033[7m"
+diff --git a/tools/i915-perf/i915_perf_recorder.c b/tools/i915-perf/i915_perf_recorder.c
+index 3f3692dc8..e8842c5b3 100644
+--- a/tools/i915-perf/i915_perf_recorder.c
++++ b/tools/i915-perf/i915_perf_recorder.c
+@@ -50,9 +50,9 @@
+ #include "i915/perf_data.h"
+ 
+ #include "i915_perf_recorder_commands.h"
++#include "igt_macros.h"
+ 
+ #define ALIGN(v, a) (((v) + (a)-1) & ~((a)-1))
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
+ #define MAX(a,b) ((a) > (b) ? (a) : (b))
+ #define MIN(a,b) ((a) < (b) ? (a) : (b))
+ 
+diff --git a/tools/intel_gpu_top.c b/tools/intel_gpu_top.c
+index 6155272eb..4b94de998 100644
+--- a/tools/intel_gpu_top.c
++++ b/tools/intel_gpu_top.c
+@@ -49,8 +49,7 @@
+ #include "igt_perf.h"
+ #include "igt_drm_clients.h"
+ #include "igt_drm_fdinfo.h"
+-
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
++#include "igt_macros.h"
+ 
+ struct pmu_pair {
+ 	uint64_t cur;
+diff --git a/tools/intel_reg_spec.h b/tools/intel_reg_spec.h
+index af396a294..b8c6d9e99 100644
+--- a/tools/intel_reg_spec.h
++++ b/tools/intel_reg_spec.h
+@@ -24,6 +24,8 @@
+ #ifndef __INTEL_REG_SPEC_H__
+ #define __INTEL_REG_SPEC_H__
+ 
++#include "igt_macros.h"
++
+ enum port_addr {
+ 	/* Negative port numbers are not real sideband ports. */
+ 	PORT_MMIO_32 = -127,
+@@ -77,10 +79,6 @@ struct reg {
+ 	char *name;
+ };
+ 
+-#ifndef ARRAY_SIZE
+-#define ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
+-#endif
+-
+ static inline void *recalloc(void *ptr, size_t nmemb, size_t size)
+ {
+ 	return realloc(ptr, nmemb * size);
+diff --git a/tools/skl_compute_wrpll.c b/tools/skl_compute_wrpll.c
+index 0e5965cf8..7b6913516 100644
+--- a/tools/skl_compute_wrpll.c
++++ b/tools/skl_compute_wrpll.c
+@@ -30,10 +30,10 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "igt_macros.h"
+ #include "igt_stats.h"
+ 
+ #define U64_MAX         ((uint64_t)~0ULL)
+-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+ 
+ #define WARN(cond, msg)	printf(msg)
+ 
+diff --git a/tools/skl_ddb_allocation.c b/tools/skl_ddb_allocation.c
+index ff4c0aaff..3fb308ca8 100644
+--- a/tools/skl_ddb_allocation.c
++++ b/tools/skl_ddb_allocation.c
+@@ -27,6 +27,8 @@
+ #include <stddef.h>
+ #include <string.h>
+ 
++#include "igt_macros.h"
++
+ /**
+  * container_of - cast a member of a structure out to the containing structure
+  * @ptr:	the pointer to the member.
+@@ -46,7 +48,6 @@
+ 
+ #define I915_MAX_PIPES	3
+ #define I915_MAX_PLANES	3
+-#define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
+ 
+ #define for_each_pipe(p) for ((p) = 0; (p) < 3; (p)++)
+ #define for_each_plane(pipe, p) for ((p) = 0; (p) < 3; (p)++)
 -- 
 2.56.1
 
