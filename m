@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560C0606A686
-	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6443A606A31A
+	for <igt-dev@archiver.kernel.org>; Thu, 10 Dec 2026 15:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aqyJWAT0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ECiXSvv3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0986010ED5C;
-	Thu, 10 Dec 2026 15:47:42 +0000 (UTC)
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com
- [209.85.222.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7399C112BF1
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 15:46:21 +0000 (UTC)
-Received: by mail-ua1-f71.google.com with SMTP id
- a1e0cc1a2514c-99859876e19so426273241.2
- for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 07:46:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1180C10ED4B;
+	Thu, 10 Dec 2026 15:50:30 +0000 (UTC)
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BB2210ED4B
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 15:49:24 +0000 (UTC)
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-55d7544d113so16395211cf.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 10 Dec 2026 07:49:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796917580; x=1797522380;
+ d=google.com; s=20260707; t=1796917763; x=1797522563;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:mime-version:date:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=hVqip3PrpTOzai37Z1IQdnrE7/FN1wDKQ4NcRZpF83M=;
- b=aqyJWAT0vPrjuuv0129R8AJoyeIW6a0o0j1iyhMxvLvYgPwSGXEBOBvcVsdyuEy8XD
- cJ2YcDjtYj3pw08/v9ECp6MF+kP63hd6mH0CBxAKVeV5Snib0jELXvb9uUt48PEfX8e3
- g1Ga5S+O2E5wufn3JeS/Q2zDrVChjBJTt4DGitVpd3m7cpJRTVLuAG7mQex2BaQ5bAng
- 85Jrnv2GkXW74GbxwzM8VNMRB2Yv/64HK5ojfYyS6me4WiXgwGkxpO1ZOMbXSAAX2Jn5
- mhMdoQ+3wxLGzNikCMyF3TLcHrAYCsj9HZLtLqOUs+Ty3Ew9ZS/nR1oggI+k8Een0lQb
- i0XA==
+ bh=ecHCgavcfqLCMesOZKKYa5wjEsjyTRFgAMODBaqAkM4=;
+ b=ECiXSvv354UY6J4NTP4yYpYem8ZP/B+Vh/TekCchtQivKBeQVdAtaACPHo6Gvyv7Hl
+ Bxio4tBt4anZU+8CJB+L1ZeIHwRP6Zo7WtEVCufBgA4tymQbZz/njPM+YVw4oUy9r+8R
+ sP+IjRToqU3ANbte/G5Stl3kYwi6xga3q9lLYkkiODjuld8609ka8zme74CJ7mk9nkem
+ 0R9dIO6DyYurBUVXTTZ1QgIzMeWuX1I7vG7KGyZj6ymkekcNB1Yr+19YRytxFQSuSYVq
+ 2dQBVTd9LUaIzAQmpRmZh9lBdAuPPwNkFTd+o1M2QC/UZC1JN/2hgBcZ/VaELv2DZxwo
+ h/aA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796917580; x=1797522380;
+ d=1e100.net; s=20260707; t=1796917763; x=1797522563;
  h=content-type:cc:to:from:subject:message-id:mime-version:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=hVqip3PrpTOzai37Z1IQdnrE7/FN1wDKQ4NcRZpF83M=;
- b=NYGYcX7eWrCo4tLAvLi65AzMGfsu9xxCF4RcOg8aAgLP2Ze/an1fEr0KOygJx5EJBL
- ocLrMQF54vyUX2jA44nnpnXPIdcFtbAsCP94IgXill/2Z0GHv1u0UB6jcBL3yLDhHsBW
- VzRuOWPNweFPXcu+AhGg1qG1eg00U+fmTvI03koh45Ci1risQswILX6Pkvwv2Xowv8K5
- 7vRjHNNOXtf9cAz+WCPJ37U7sTY27epYCFg0w3vzt3UfiautKs+XZG66e8QtbWVFXPwm
- jiO6vu1mfN97NuB0eC+wQgG8HjSzu5UCUon787q6/A6bkrKekCSAQCQEDTLn+HsbPm5I
- iXJA==
-X-Gm-Message-State: AB4q+uGblsf3e5WfauJmbvrCHfK/8pj5Ze8pqEPgub4nEtHt5g/u/ZCW
- AHrjJrJ7jT9q29hCFzDpSthfhvW6nNxAu/WsBx+L17mi4nI/PAm1pGigskHmcrf15xBSDzS2DZK
- Up8xeMpfXioq4HTlGbf2T9OqnXI9/O1SaOvV8h7baQWWnT2lyuYZ/K9y1ofjg3sjApTAsxo5DPa
- vhd9TjwI3pXzleHBN6EWPHfqBBDougE/JQM09ddZ5gh3xLzp0tPeo+sdpticQHFC0Swwk=
-X-Received: from qvbiw9.prod.google.com ([2002:a05:6214:f29:b0:921:3237:5413])
+ bh=ecHCgavcfqLCMesOZKKYa5wjEsjyTRFgAMODBaqAkM4=;
+ b=Zbf7nQ8ddo6LMozJee7rrQs7TCqyxMcDTB4CyDXPPeddMQK68bWYRONatXoUk+e4ZL
+ n3nlfY4/i+JXEQCaYaXIwZwsuqjptPhwxvXOONVPjeQGy1m2VW77uZ+yLqJW06b64kGL
+ lesd+qQ7cMYJm85s+yVbXaxyfV7owGi+Hj/pitPGQOOIYh3dRub6UpC5YB/7TreDtHG3
+ eAtGqNhUc3UOoHqi5uARNMG/YP70VjFk5BsDHReQgoOBClxqNq37PWklervPTxX9F38S
+ AAxZ8b6CQV5UmbUYWE4GZMQ+QMauuIg3wg8NXOM0V7noEKjsJoAL6VpM9C0E4K69jiva
+ 8PqQ==
+X-Gm-Message-State: APuU4Z8Eg9gfcLFy5TJaTghR0xlbUrlgxV4BHYeGbRMgHuip3vHfx2HX
+ qa6NAPa/coYUUEluwt6HY7fo7OUVon6CIoPQ1CgsUMawfa89uX4psSriN3SzqAXtvosY8bvnZAm
+ RQCqBvWKvJwM9SY83bKLYiczuhDklsZnqmStGQA2DB3+2EamGChQgGXSfuBCugB+NDBlF9KRuvV
+ CwcYTM5msr3lUMqLHAzUu93LpSd/uDw+1SgkCnOj2PRKheiZH3snTYiqGJLR/jKVZeiZg=
+X-Received: from qtbw18-n2.prod.google.com
+ ([2002:a05:622a:e612:20b0:536:5635:a233])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6102:a255:b0:7d0:57e3:d495 with SMTP id
- ada2fe7eead31-7db48ada915mr3163459137.3.1796917579962; 
- Thu, 10 Dec 2026 07:46:19 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:46:19 -0500
+ 2002:a05:622a:164e:b0:54a:e748:9dea with SMTP id
+ d75a77b69052e-55e9910689bmr139691cf.69.1796917763030; 
+ Thu, 10 Dec 2026 07:49:23 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:49:20 -0500
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261210154619.1682993-1-markyacoub@google.com>
-Subject: [PATCH i-g-t] tests/kms_colorop: Free sw_transform_fb after pixel
- comparison
+Message-ID: <20261210154922.1710566-1-markyacoub@google.com>
+Subject: [PATCH i-g-t 0/2] tests/kms_rotation_crc: Unblock non-Intel drivers
+ and drop unused format loop
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
-Cc: gildekel@google.com
+Cc: gildekel@google.com, Mark Yacoub <markyacoub@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,51 +72,36 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-colorop_plane_test() allocates sw_transform_fb on every executed subtest
-to hold the software reference image, but never removes it. Running
-multiple subtests in one invocation leaks a framebuffer and its backing
-dumb buffer on each subtest.
+This series fixes two issues in kms_rotation_crc:
 
-Capture the compare_with_bracket() result, free sw_transform_fb with
-igt_remove_fb(), and assert afterward so the buffer is released on both
-passing and failing paths.
+1. Scope Intel-only requirements properly: stop forcing
+   I915_FORMAT_MOD_Y_TILED for 90/270 rotation on non-Intel drivers,
+   move igt_require_intel() out of the top-level igt_fixture() in the
+   reflect-x loop so it stops skipping rotation-with-cursor-movement on
+   non-Intel drivers, and guard bad-pixel-format and bad-tiling with
+   igt_require_intel().
+2. Remove the dead for_each_plane_format() loop in
+   test_plane_rotation(), where prepare_fbs() ignores its format
+   parameter and repeats the same XRGB8888/ARGB8888 test on every
+   iteration.
 
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
----
- tests/kms_colorop.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Mark Yacoub (2):
+  tests/kms_rotation_crc: Scope Intel-only requirements to Intel
+    subtests
+  tests/kms_rotation_crc: Remove unused format loop in
+    test_plane_rotation
 
-diff --git a/tests/kms_colorop.c b/tests/kms_colorop.c
-index c50350030..211ccc7a3 100644
---- a/tests/kms_colorop.c
-+++ b/tests/kms_colorop.c
-@@ -305,6 +305,7 @@ static void colorop_plane_test(igt_display_t *display,
- {
- 	igt_colorop_t *color_pipeline = NULL;
- 	igt_fb_t sw_transform_fb;
-+	bool match;
- 	int res;
- 
- 	/* Skip before the costly fb creation and sw transform if no pipeline matches */
-@@ -358,7 +359,9 @@ static void colorop_plane_test(igt_display_t *display,
- 		igt_dump_fb(display, output_fb, ".", "output");
- 
- 	/* compare sw transformed and KMS transformed FBs */
--	igt_assert(compare_with_bracket(&sw_transform_fb, output_fb));
-+	match = compare_with_bracket(&sw_transform_fb, output_fb);
-+	igt_remove_fb(display->drm_fd, &sw_transform_fb);
-+	igt_assert(match);
- 
- 	/* Test bypass transition if requested */
- 	if (verify_bypass) {
+ tests/kms_rotation_crc.c | 67 +++++++---------------------------------
+ 1 file changed, 11 insertions(+), 56 deletions(-)
+
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
