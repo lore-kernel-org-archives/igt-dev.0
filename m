@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B562E606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ACD606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH5R3FtA
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m6VVvs45
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6817510E1A0;
-	Fri, 11 Dec 2026 19:14:37 +0000 (UTC)
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5D2A010EEA7
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:08:46 +0000 (UTC)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55d2f5f1e1dso15156911cf.3
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:08:46 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFA1310E1A0;
+	Fri, 11 Dec 2026 19:15:36 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24FF510EEA0
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:08:47 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-9308eafb465so322946385a.2
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:08:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797016125; x=1797620925;
+ d=google.com; s=20260707; t=1797016126; x=1797620926;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=R8JgF2zNaJ4NHitew0bVZR8Mxu3JFObru5Gdlid6/9c=;
- b=qH5R3FtAvYlzQOMnHCKBpHC+WYNLQf1PZ99vYn4q/O7/MNZtuQb7raZ7/oP1j9esKZ
- avgw7zjO1pduiyOjBI3kFuec8M5lMLMIEGznoEBj/2okrw5ZF3kIQroI6X9ctLnaxa4b
- 0itL9eGG8H2oT0ZoqpWPYYaJV+qDEIe1TL0RU0EgASnSRcrRh3Fu1Nb4A1d0H/U2wQId
- Pbq7oB4s0hb9yfnil49Dc2bAQJi5h7hnyybHw3vfMrlD1h3RD/JG+pihr/c0wvZ3PzU/
- aUW7Dku2CwuVXXQbXm2mwBxNoQix9Fdi7sdiA/AeW0qWv2xpYO+rnyK8Znq0iNtlQ0Kx
- 7iPQ==
+ :content-type; bh=XGInhs5tUScKd5XO5XWtBHe6fM/NWdKXZMLLwCoZP1o=;
+ b=m6VVvs45nh/bESGOL+JOB8e/Q34KZLJFRZdLvm12dr8cxqOj+AihTdxOhBou91foD3
+ cKhIZJ1CjHZ8Ju8xVRmZF6NXtBQCHNuIipUOz0oObIMfB+KdFpbeQ736HPtDFD/ufZVA
+ vIyauPfU14dzklbf4nzfpXuYC2X1P6IaV+qIpEE6JOch7csfB9F0+eWsoIUpOvHQP43G
+ tdoO7PLFN09uEkVmRGU+5D/eQUeGt5yG96xewMtYQt7V3/iILZaBgTHyzbtE0gpPO2VU
+ afGCl3ZKvDplaDhUnDvDolukhwffj0tCW2IjkdQ6eElmtZLy/UdwPyoJFpp767P7h4qS
+ Iwww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797016125; x=1797620925;
+ d=1e100.net; s=20260707; t=1797016126; x=1797620926;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=R8JgF2zNaJ4NHitew0bVZR8Mxu3JFObru5Gdlid6/9c=;
- b=vpGn+pgofE4bas3xf1aLpBxz3LTN/QlAaV1nL0a12pQEbEGfuCdSsAAyKtuZRg1jx2
- XHyM+/ldge8iydlVcLWJi0iZKJ8XthfP1GnGML7aLdJrduzLn7DGQZRv/mEE0ISU8puW
- e2TKmxhGfXBsGgTMMW+2TWVtZPcb83JgwsF4Ze3xVXo+SaEC6FLmRdDqj3mAR3xQJjF5
- HB3UInwpPOMgLqhWLnaPvCGzXM4z/W4BWePS7t+/wecq4Hb373z2HifZlwkGLR8w+tJd
- 4xCaKhPnL16xJr766DBgk3r9ao9rCPvrSMe4j3GChTOeUeWQEnurNEfIJUUbS/dvzYdr
- l00w==
-X-Gm-Message-State: APuU4Z/oc2HOCohXuQRjW3GfzizZcub7zRTURqQkXVU1zBtjYkib8/ky
- lW/wqKl4FeLJ8Km4RPl04gdDZ4paMs4U+NXSHjKcjb+hsmz15tcsH2Bbh6FSRhw5fOZnFfIELXH
- jhhX35y0ncIX0uID6XdSF2AiZHqP/UZ+ujCbo+dW3dXgil4Fh2h8hZLk74Jqzt9GsJHb/eMf+tH
- sYzAOZv4Uqhkf8jfLGIwVojWckj0xKgjfPYwfZn6CXjE9h/nApPsLfLj6j12sOW71nsq4=
-X-Received: from qtxj8.prod.google.com ([2002:a05:622a:388:b0:556:82e7:da5b])
+ bh=XGInhs5tUScKd5XO5XWtBHe6fM/NWdKXZMLLwCoZP1o=;
+ b=BZFTjpz+F3pDcob+aAs3dJYneVWwEx9UxW2vcByXMEJJd3tkHizfHLHNHhoosH/5WL
+ p4/Fl/Qpa+TmLVVphsBS89tX6tJukkDIFBPsoaFoj3zFF+o0OMwlOCaPpnhJnm2Mnusi
+ lzwzmgpYgafo1ravDKCz8Y+z1BsQnsqflXL+jh9k8J/bOAo9KXnJ2oYZtpohudbttUvC
+ Ye7k8yC/s7DZrsts6Ww6s9IO6ALHyWXyn51Y/UfdeRn9wSeo8iiZYDd+Btual2MiqClR
+ OL22rFGYMJqFAKBpNA2glywNBFvA4wk098QSvAR1KON7nImSYWpa/05VkSXffB3oo9C1
+ WetA==
+X-Gm-Message-State: APuU4Z9G5j6jE6t/1ut2d4LD1pxNJGrATJ8v4xmCoOMSRgGzRHqD8mWi
+ hLaPD+17XoP2/gJJqkrJ76lInWFXleE5aKKvojG3+bNE+9x9KQOppOSeacM+zkOWdeHSAJDwSzN
+ YmUNZblZH/EWUcABlbp5+W+aNngdrm9sdZpzA3R3dT6itB0sEIb/uuch8J6W3msBS3cr0Oq+v+9
+ XNJo0DfuvHvnpNkBRwi85QdZWkrtyTDn/QBjayffnrfsbCCVSa29K96DmfgmJz6nXoAQ0=
+X-Received: from qvww11-n2.prod.google.com
+ ([2002:a05:6214:80cb:20b0:923:e7c7:27cf])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5a46:0:b0:535:80b:9911 with SMTP id
- d75a77b69052e-55e990eeaa4mr58633901cf.24.1797016125028; 
+ 2002:a05:620a:4005:b0:943:faab:a149 with SMTP id
+ af79cd13be357-94ae6f30e93mr579889785a.63.1797016125839; 
  Fri, 11 Dec 2026 11:08:45 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:08:42 -0500
+Date: Fri, 11 Dec 2026 14:08:43 -0500
 In-Reply-To: <20261211190843.2451540-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210154922.1710566-1-markyacoub@google.com>
  <20261211190843.2451540-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211190843.2451540-2-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 1/2] tests/kms_rotation_crc: Scope Intel-only
- requirements to Intel subtests
+Message-ID: <20261211190843.2451540-3-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 2/2] tests/kms_rotation_crc: Remove unused format
+ loop in test_plane_rotation
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, ville.syrjala@linux.intel.com, 
@@ -84,109 +85,353 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Three places in kms_rotation_crc leak Intel-only assumptions onto
-non-Intel drivers:
+Since commit 3f62e3da85b7 ("tests/kms_rotation_crc: Test all pixel
+formats on all planes."), test_plane_rotation() iterates over all
+plane formats and passes each format to test_single_case() and
+prepare_fbs(). However, prepare_fbs() ignores its format parameter and
+always uses data->override_fmt or DRM_FORMAT_XRGB8888 (DRM_FORMAT_ARGB8888
+for cursors).
 
-1. prepare_fbs() forces I915_FORMAT_MOD_Y_TILED whenever testing 90 or
-   270 degree rotation without an explicit override_modifier. Non-Intel
-   drivers do not support Intel Y-tiling, so 90/270 rotation subtests
-   skip on igt_display_has_format_mod() even when the plane advertises
-   90/270 rotation support. Only apply the Y-tiling fallback on Intel
-   devices so non-Intel drivers keep the default linear modifier. Note
-   that drivers advertising 90/270 rotation only for specific formats
-   or modifiers (such as msm DPU inline rotation on UBWC NV12) will now
-   move from skip to fail on XRGB8888/linear.
-2. The reflect_x_subtests loop places igt_require_intel() in a top-level
-   igt_fixture() outside an igt_subtest_group, which executes for every
-   subtest in the binary and skips later driver-agnostic subtests such
-   as rotation-with-cursor-movement on non-Intel drivers. Move
-   igt_require_intel() inside the reflect-x igt_subtest_f() body, and
-   hoist the cursor capability skip in test_rotation_with_cursor_movement()
-   before CRTC/FB setup so skipping does not leak ref_fb, hw_fb, or
-   pipe_crc.
-3. bad-pixel-format and bad-tiling test Intel gen9+/gen11+ format and
-   tiling restrictions under 90 degree rotation. Add igt_require_intel()
-   to both so non-Intel drivers that accept RGB565 do not fail them.
+Because ref_crc and flip_crc were cached per rectangle shape across the
+loop, every iteration after the first just repeated the exact same
+XRGB8888 test once per plane format (or per reduced format class on
+Intel). Making prepare_fbs() actually use the iterated format would
+break the per-shape CRC cache and require per-format modifier and
+rotation checks; multi-format rotation coverage already lives in
+test_multi_plane_rotation() on Intel gen9+.
+
+Drop the unused format loop, test_format(), the unused format parameter,
+and the now-unused igt_vec.h include. With each rectangle shape running
+once per pipe, the crc_rect[] cache and last_on_screen tracking become
+dead code as well; drop them, store the reference CRCs directly in
+data->ref_crc and data->flip_crc, and clean up data->fb_flip in
+remove_fbs().
 
 v2:
-- Note the skip-to-fail behavior on non-Intel drivers that restrict
-  90/270 rotation to specific modifiers/formats (Gil Dekel).
-- Hoist the cursor size capability check in
-  test_rotation_with_cursor_movement() above prepare_crtc() and FB
-  creation so skipping does not leak FBs (Gil Dekel).
+- Also remove the now-dead crc_rect[] / output_crc_in_use /
+  max_crc_in_use / last_on_screen cache machinery, use data->ref_crc and
+  data->flip_crc directly, and remove data->fb_flip in remove_fbs()
+  (Gil Dekel).
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 Reviewed-by: Gil Dekel <gildekel@google.com>
 ---
- tests/kms_rotation_crc.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ tests/kms_rotation_crc.c | 197 ++++++++++-----------------------------
+ 1 file changed, 47 insertions(+), 150 deletions(-)
 
 diff --git a/tests/kms_rotation_crc.c b/tests/kms_rotation_crc.c
-index a01aac78f..f8d77c7c8 100644
+index f8d77c7c8..731507cf1 100644
 --- a/tests/kms_rotation_crc.c
 +++ b/tests/kms_rotation_crc.c
-@@ -463,7 +463,8 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
- 	 * frame can fit in
+@@ -31,7 +31,6 @@
+  */
+ 
+ #include "igt.h"
+-#include "igt_vec.h"
+ #include <math.h>
+ 
+ /**
+@@ -122,7 +121,6 @@
+ #define MAXMULTIPLANESAMOUNT 2
+ #define TEST_MAX_WIDTH 640
+ #define TEST_MAX_HEIGHT 480
+-#define MAX_TESTED_MODES 8
+ #define MULTIPLANE_REFERENCE 0
+ #define MULTIPLANE_ROTATED 1
+ #define CURSOR_EDGE_SET 16
+@@ -191,16 +189,6 @@ typedef struct {
+ 
+ 	bool use_native_resolution;
+ 	bool extended;
+-
+-	int output_crc_in_use, max_crc_in_use;
+-	struct crc_rect_tag {
+-		int mode;
+-		bool valid;
+-		igt_crc_t ref_crc;
+-		igt_crc_t flip_crc;
+-	} crc_rect[MAX_TESTED_MODES][num_rectangle_types];
+-
+-	igt_fb_t last_on_screen;
+ } data_t;
+ 
+ typedef struct {
+@@ -360,6 +348,7 @@ static void remove_fbs(data_t *data)
+ {
+ 	igt_remove_fb(data->gfx_fd, &data->fb);
+ 	igt_remove_fb(data->gfx_fd, &data->fb_reference);
++	igt_remove_fb(data->gfx_fd, &data->fb_flip);
+ }
+ 
+ static void cleanup_crtc(data_t *data)
+@@ -407,7 +396,7 @@ static void prepare_crtc(data_t *data, igt_output_t *output, igt_crtc_t *crtc,
+ 	 min_t((km)->vdisplay, (km)->vdisplay, TEST_MAX_HEIGHT)
+ 
+ static void prepare_fbs(data_t *data, igt_output_t *output,
+-			igt_plane_t *plane, enum rectangle_type rect, uint32_t format)
++			igt_plane_t *plane, enum rectangle_type rect)
+ {
+ 	drmModeModeInfo *mode;
+ 	igt_display_t *display = &data->display;
+@@ -475,59 +464,49 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
  	 */
- 	if (igt_rotation_90_or_270(data->rotation)) {
--		modifier = data->override_modifier ?: I915_FORMAT_MOD_Y_TILED;
-+		if (is_intel_device(data->gfx_fd))
-+			modifier = data->override_modifier ?: I915_FORMAT_MOD_Y_TILED;
+ 	igt_require(igt_display_has_format_mod(display, pixel_format, modifier));
  
- 		igt_swap(w, h);
- 	}
-@@ -1277,6 +1278,10 @@ static int test_rotation_with_cursor_movement(data_t *data, igt_crtc_t *crtc)
- 		tested++;
- 		igt_dynamic_f("pipe-%s-%s", igt_crtc_name(crtc),
- 			      igt_output_name(output)) {
-+			do_or_die(drmGetCap(display->drm_fd, DRM_CAP_CURSOR_WIDTH, &cur_w));
-+			do_or_die(drmGetCap(display->drm_fd, DRM_CAP_CURSOR_HEIGHT, &cur_h));
-+			igt_skip_on(cur_w <= 64 && cur_h <= 64);
+-	if (!data->crc_rect[data->output_crc_in_use][rect].valid) {
+-		/*
+-		* Create a reference software rotated flip framebuffer.
+-		*/
+-		igt_create_fb(data->gfx_fd, ref_w, ref_h,
+-			      pixel_format, modifier, &data->fb_flip);
+-		paint_squares(data, data->rotation, &data->fb_flip,
+-			flip_opacity);
+-		igt_plane_set_fb(plane, &data->fb_flip);
+-		if (plane->type != DRM_PLANE_TYPE_CURSOR)
+-			igt_plane_set_position(plane, data->pos_x, data->pos_y);
+-		igt_display_commit2(display, COMMIT_ATOMIC);
++	/*
++	 * Create a reference software rotated flip framebuffer.
++	 */
++	igt_create_fb(data->gfx_fd, ref_w, ref_h,
++		      pixel_format, modifier, &data->fb_flip);
++	paint_squares(data, data->rotation, &data->fb_flip, flip_opacity);
++	igt_plane_set_fb(plane, &data->fb_flip);
++	if (plane->type != DRM_PLANE_TYPE_CURSOR)
++		igt_plane_set_position(plane, data->pos_x, data->pos_y);
++	igt_display_commit2(display, COMMIT_ATOMIC);
+ 
+-		if (is_amdgpu_device(data->gfx_fd)) {
+-			igt_pipe_crc_collect_crc(
+-				data->pipe_crc,
+-				&data->crc_rect[data->output_crc_in_use][rect].flip_crc);
+-		} else {
+-			igt_pipe_crc_get_current(
+-				display->drm_fd, data->pipe_crc,
+-				&data->crc_rect[data->output_crc_in_use][rect].flip_crc);
+-			igt_remove_fb(data->gfx_fd, &data->fb_flip);
+-		}
++	if (is_amdgpu_device(data->gfx_fd)) {
++		igt_pipe_crc_collect_crc(data->pipe_crc, &data->flip_crc);
++	} else {
++		igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
++					 &data->flip_crc);
++		igt_remove_fb(data->gfx_fd, &data->fb_flip);
++	}
+ 
+-		/*
+-		* Create a reference CRC for a software-rotated fb.
+-		*/
+-		igt_create_fb(data->gfx_fd, ref_w, ref_h, pixel_format,
+-			data->override_modifier ?: DRM_FORMAT_MOD_LINEAR, &data->fb_reference);
+-		paint_squares(data, data->rotation, &data->fb_reference, 1.0);
+-
+-		igt_plane_set_fb(plane, &data->fb_reference);
+-		if (plane->type != DRM_PLANE_TYPE_CURSOR)
+-			igt_plane_set_position(plane, data->pos_x, data->pos_y);
+-		igt_display_commit2(display, COMMIT_ATOMIC);
++	/*
++	 * Create a reference CRC for a software-rotated fb.
++	 */
++	igt_create_fb(data->gfx_fd, ref_w, ref_h, pixel_format,
++		      data->override_modifier ?: DRM_FORMAT_MOD_LINEAR,
++		      &data->fb_reference);
++	paint_squares(data, data->rotation, &data->fb_reference, 1.0);
+ 
+-		if (is_amdgpu_device(data->gfx_fd)) {
+-			igt_pipe_crc_collect_crc(
+-				data->pipe_crc,
+-				&data->crc_rect[data->output_crc_in_use][rect].ref_crc);
+-			igt_remove_fb(data->gfx_fd, &data->fb_flip);
+-		} else {
+-			igt_pipe_crc_get_current(
+-				display->drm_fd, data->pipe_crc,
+-				&data->crc_rect[data->output_crc_in_use][rect].ref_crc);
+-		}
+-		data->crc_rect[data->output_crc_in_use][rect].valid = true;
++	igt_plane_set_fb(plane, &data->fb_reference);
++	if (plane->type != DRM_PLANE_TYPE_CURSOR)
++		igt_plane_set_position(plane, data->pos_x, data->pos_y);
++	igt_display_commit2(display, COMMIT_ATOMIC);
 +
- 			prepare_crtc(data, output, crtc, primary, true);
++	if (is_amdgpu_device(data->gfx_fd)) {
++		igt_pipe_crc_collect_crc(data->pipe_crc, &data->ref_crc);
++		igt_remove_fb(data->gfx_fd, &data->fb_flip);
++	} else {
++		igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
++					 &data->ref_crc);
+ 	}
  
- 			igt_create_fb(data->gfx_fd, mode->hdisplay, mode->vdisplay,
-@@ -1287,10 +1292,6 @@ static int test_rotation_with_cursor_movement(data_t *data, igt_crtc_t *crtc)
- 				      DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR, &hw_fb);
- 			paint_triangle(data, IGT_ROTATION_0, &hw_fb);
+-	data->last_on_screen = data->fb_flip;
+ 	/*
+-	  * Prepare the non-rotated flip fb.
+-	  */
++	 * Prepare the non-rotated flip fb.
++	 */
+ 	igt_create_fb(data->gfx_fd, w, h, pixel_format, modifier,
+ 		      &data->fb_flip);
+ 	paint_squares(data, IGT_ROTATION_0, &data->fb_flip,
+@@ -546,16 +525,14 @@ static void prepare_fbs(data_t *data, igt_output_t *output,
  
--			do_or_die(drmGetCap(display->drm_fd, DRM_CAP_CURSOR_WIDTH, &cur_w));
--			do_or_die(drmGetCap(display->drm_fd, DRM_CAP_CURSOR_HEIGHT, &cur_h));
+ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 			     igt_output_t *output, igt_plane_t *plane,
+-			     enum rectangle_type rect,
+-			     uint32_t format, bool test_bad_format)
++			     enum rectangle_type rect, bool test_bad_format)
+ {
+ 	igt_display_t *display = &data->display;
+ 	igt_crc_t crc_output;
+ 	int ret;
+ 
+-	igt_debug("Testing case %i on pipe %s, format %s\n", rect,
+-		  igt_crtc_name(crtc), igt_format_str(format));
+-	prepare_fbs(data, output, plane, rect, format);
++	igt_debug("Testing case %i on pipe %s\n", rect, igt_crtc_name(crtc));
++	prepare_fbs(data, output, plane, rect);
+ 
+ 	igt_plane_set_rotation(plane, data->rotation);
+ 	if (igt_rotation_90_or_270(data->rotation))
+@@ -563,12 +540,6 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 
+ 	ret = igt_display_try_commit2(display, COMMIT_ATOMIC);
+ 
+-	/*
+-	 * Remove this last fb after it was taken out from screen
+-	 * to avoid unnecessary delays.
+-	 */
+-	igt_remove_fb(data->gfx_fd, &data->last_on_screen);
 -
--			igt_skip_on(cur_w <= 64 && cur_h <= 64);
- 			igt_create_color_fb(data->gfx_fd, cur_w, cur_h,
- 					    DRM_FORMAT_ARGB8888, DRM_FORMAT_MOD_LINEAR,
- 					    1.0, 1.0, 1.0, &cursor_fb);
-@@ -1470,6 +1471,7 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
+ 	if (test_bad_format) {
+ 		igt_pipe_crc_drain(data->pipe_crc);
+ 		igt_assert_eq(ret, -EINVAL);
+@@ -585,9 +556,7 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 		igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
+ 								 &crc_output);
+ 	}
+-	igt_assert_crc_equal(
+-		&data->crc_rect[data->output_crc_in_use][rect].ref_crc,
+-		&crc_output);
++	igt_assert_crc_equal(&data->ref_crc, &crc_output);
  
- 	igt_describe("Checking unsupported pixel format for gen9+ with 90 degree of rotation");
- 	igt_subtest_f("bad-pixel-format") {
-+		igt_require_intel(data.gfx_fd);
- 		 /* gen11 enables RGB565 rotation for 90/270 degrees.
- 		  * so apart from this, any other gen11+ pixel format
- 		  * can be used which doesn't support 90/270 degree
-@@ -1482,6 +1484,7 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
+ 	/*
+ 	 * If flips are requested flip to a different fb and
+@@ -616,33 +585,10 @@ static void test_single_case(data_t *data, igt_crtc_t *crtc,
+ 			igt_pipe_crc_get_current(display->drm_fd, data->pipe_crc,
+ 									 &crc_output);
+ 		}
+-		igt_assert_crc_equal(&data->crc_rect[data->output_crc_in_use][rect].flip_crc,
+-				     &crc_output);
++		igt_assert_crc_equal(&data->flip_crc, &crc_output);
+ 	}
+ }
  
- 	igt_describe("Checking unsupported tiling for gen9+ with 90 degree of rotation");
- 	igt_subtest_f("bad-tiling") {
-+		igt_require_intel(data.gfx_fd);
- 		data.rotation = IGT_ROTATION_90;
- 		data.override_modifier = I915_FORMAT_MOD_X_TILED;
- 		test_plane_rotation(&data, DRM_PLANE_TYPE_PRIMARY, true);
-@@ -1490,12 +1493,10 @@ int igt_main_args("", long_opts, help_str, opt_handler, &data)
- 
- 	igt_describe("Tiling and Rotation test for gen 10+ for primary plane");
- 	for (reflect_x = reflect_x_subtests; reflect_x->modifier; reflect_x++) {
--		igt_fixture()
--			igt_require_intel(data.gfx_fd);
+-static bool test_format(data_t *data,
+-			struct igt_vec *tested_formats,
+-			uint32_t format)
+-{
+-	if (!igt_fb_supported_format(format))
+-		return false;
 -
- 		igt_subtest_f("primary-%s-tiled-reflect-x-%s",
- 			      igt_fb_modifier_name(reflect_x->modifier),
- 			      igt_plane_rotation_name(reflect_x->rot)) {
-+			igt_require_intel(data.gfx_fd);
- 			data.rotation = (IGT_REFLECT_X | reflect_x->rot);
- 			data.override_modifier = reflect_x->modifier;
- 			test_plane_rotation(&data, DRM_PLANE_TYPE_PRIMARY, false);
+-	if (!is_intel_device(data->gfx_fd) ||
+-	    data->extended)
+-		return true;
+-
+-	format = igt_reduce_format(format);
+-
+-	/* only test each format "class" once */
+-	if (igt_vec_index(tested_formats, &format) >= 0)
+-		return false;
+-
+-	igt_vec_push(tested_formats, &format);
+-
+-	return true;
+-}
+-
+ static bool plane_rotation_requirements(data_t *data, igt_plane_t *plane)
+ {
+ 	if (!igt_plane_has_prop(plane, IGT_PLANE_ROTATION))
+@@ -669,7 +615,6 @@ static bool plane_rotation_requirements(data_t *data, igt_plane_t *plane)
+ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_format)
+ {
+ 	igt_display_t *display = &data->display;
+-	drmModeModeInfo *mode;
+ 	igt_output_t *output;
+ 	igt_crtc_t *crtc;
+ 	int pipe_count = 0, connected_outputs = 0;
+@@ -689,7 +634,7 @@ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_form
+ 
+ 	for_each_crtc_with_valid_output(display, crtc, output) {
+ 		igt_plane_t *plane;
+-		int i, c;
++		int i;
+ 
+ 		igt_display_reset(display);
+ 
+@@ -698,33 +643,6 @@ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_form
+ 			continue;
+ 
+ 		found = true;
+-		mode = igt_output_get_mode(output);
+-
+-		/*
+-		 * Find mode which is in use in connector. If this is mode
+-		 * which was not run on earlier we'll end up on zeroed
+-		 * struct crc_rect and recalculate reference crcs.
+-		 */
+-		for (data->output_crc_in_use = 0;
+-		     data->output_crc_in_use < data->max_crc_in_use &&
+-		     data->crc_rect[data->output_crc_in_use][0].mode != mode->vdisplay;
+-		     data->output_crc_in_use++)
+-			;
+-
+-		/*
+-		 * This is if there was different mode on different connector
+-		 * and this mode was not run on before.
+-		 */
+-		if (data->crc_rect[data->output_crc_in_use][0].mode != mode->vdisplay) {
+-			data->crc_rect[data->output_crc_in_use][0].mode = mode->vdisplay;
+-			data->max_crc_in_use++;
+-
+-			if (data->max_crc_in_use >= MAX_TESTED_MODES)
+-				data->max_crc_in_use = MAX_TESTED_MODES - 1;
+-		}
+-
+-		for (c = 0; c < num_rectangle_types; c++)
+-			data->crc_rect[data->output_crc_in_use][c].valid = false;
+ 
+ 		/* restricting the execution to 2 pipes to reduce execution time*/
+ 		if (pipe_count == 2 * connected_outputs && !data->extended)
+@@ -759,29 +677,8 @@ static void test_plane_rotation(data_t *data, int plane_type, bool test_bad_form
+ 				data->use_native_resolution = false;
+ 			}
+ 
+-			if (!data->override_fmt) {
+-				struct igt_vec tested_formats;
+-				uint32_t format;
+-
+-				igt_vec_init(&tested_formats, sizeof(uint32_t));
+-
+-				for_each_plane_format(plane, format) {
+-					if (!test_format(data, &tested_formats, format))
+-						continue;
+-
+-					test_single_case(data,
+-							 crtc,
+-							 output, plane, i,
+-							 format, test_bad_format);
+-				}
+-
+-				igt_vec_fini(&tested_formats);
+-			} else {
+-				test_single_case(data,
+-						 crtc,
+-						 output, plane, i,
+-						 data->override_fmt, test_bad_format);
+-			}
++			test_single_case(data, crtc, output, plane, i,
++					 test_bad_format);
+ 		}
+ 		if (is_intel_device(data->gfx_fd)) {
+ 			igt_pipe_crc_stop(data->pipe_crc);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
