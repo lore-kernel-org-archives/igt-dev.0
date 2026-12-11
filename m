@@ -2,80 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEDA606A33B
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF7C606A680
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aHrVp8GK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cmvksWfe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2BA5B113435;
-	Fri, 11 Dec 2026 14:35:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 354C8113450;
+	Fri, 11 Dec 2026 14:36:05 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 718401133C2
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:33:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38A81113435
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796999639; x=1828535639;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=QWAJ1Q11UOFhi22wfmXd0Z/TsITxRluOlvPSiL7g3LU=;
- b=aHrVp8GKLg0C4AA6J1G+Jm4JFI/qNyHpfUo1K3L5XvRIIC+4F9BELE7S
- BoKTrelIImGQgELjf1zg/W4VMMRJ+gOPxyAm2x5HvDJ4R7h+kav0chEBs
- 5VVIEe+gs/FLvGTDwHS53AzkYijM5zb8EujSLYk5k1+ClaEcak5UQlKQV
- 1vQb/Zj93dJG2hU3PJFJmZJ14qg+FyJuGMa+M30HmrmvRDxFsMrInUMiA
- NI3ITqWxpSp8bF7bHnaws51kl7hIAG8n62SEwGZ3CPm6md1uQ/jY+vazD
- SvgrgPi5PXGpPBVvN2c3SNs41sFOeZ6L8JNx7bF7d5eGMzyHZ3d7yQTk5 g==;
-X-CSE-ConnectionGUID: 3lMHH+2wSoGTkWNNgxLeGg==
-X-CSE-MsgGUID: LhkiAW7gSguiB2iir6oDVg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899672"
+ t=1796999646; x=1828535646;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:references:in-reply-to:to:cc;
+ bh=eiEauagLcUwSQZCKM322k78secKYhGiTtc8Kaf+OdGs=;
+ b=cmvksWfeN1X8l2DAuW+Q30opV8rDqL+SW2YdV60ReziVqSw+iIqBvJFi
+ xz/0eKFAlI99/jYc4IdfgZUiyAnemFpREPYyyccF84nz4IgC4es/xHTyy
+ yvlMGmar4wLur06ewAWMzj9E8eirWcSJ4KGz41rST5WKWHoBwFkV6kTFP
+ cnnKfUBpsZcAs6CU51QS2U7Rn2I4TdI3Pp3bkIbXgpfUsz+IQTJpfp84j
+ IfCXHjLIs2jqkNkxxKHAKQjQzrZZ9AxmoGz6y0a0jGSNR1VMBXS154TBA
+ g9AOciQ+A5w8JGxITyROXAcUSfxMiQhF9psPnAhileEluPjfBybgX+XTG A==;
+X-CSE-ConnectionGUID: WoJ5L68HSaOyxvesqETdDQ==
+X-CSE-MsgGUID: 0y+wONWcTSKTBBuKDwzv6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899695"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5899672"
+   d="scan'208";a="5899695"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:20 -0800
-X-CSE-ConnectionGUID: LArxFtbdS7CLbr8vTBHdVw==
-X-CSE-MsgGUID: AuYuHqOyRW+XSYhM72e9vw==
+ 11 Dec 2026 06:33:25 -0800
+X-CSE-ConnectionGUID: Xp7OykI5QTGrb+fEuUuwJw==
+X-CSE-MsgGUID: GCIiMkWVRUGqkVh8R7KOCg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7379470"
+   d="scan'208";a="7379505"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:17 -0800
+ 11 Dec 2026 06:33:23 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Subject: [PATCH 00/16] lib/gpgpu: Core library fixes and improvements
-Date: Fri, 11 Dec 2026 15:30:52 +0100
-Message-Id: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
+Date: Fri, 11 Dec 2026 15:30:55 +0100
+Subject: [PATCH 03/16] lib/gpu_cmds: pass shader to
+ xehp_emit_state_compute_mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIABwJHGsC/yWM2wrCMAyGX2Xk2oKpMA+vIjKSLrqI1NJsMhh79
- 7Xu8vsP3wImWcXg1iyQ5aem31gADw2EgeJLnPaFwR99ix7RzXJK3Ue522tz/nJGYuEr9QLllrI
- 8df4r74+dbeK3hLF66oLJxHGmGIYaTclgXTdtDIgtigAAAA==
-X-Change-ID: 20261211-xe3p_lib_changes-2871abeb9ade
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-xe3p_lib_changes-v1-3-93a5a8f34274@intel.com>
+References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
+In-Reply-To: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
  =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Maciej Patelczyk <maciej.patelczyk@intel.com>, 
- Kolanupaka Naveena <kolanupaka.naveena@intel.com>, 
- Sai Gowtham Ch <sai.gowtham.ch@intel.com>, 
- Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>, 
- Sanjay Yadav <sanjay.kumar.yadav@intel.com>
+ Andrzej Hajda <andrzej.hajda@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2676;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4913;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=uPjh8neF1PM9vHMY4KeVkGCIQItMARhuCVoGUFX5s7w=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAkwgDz9kSspr8u1L8GhzzqUsRdZQ39dmh/uG
- 9ebxOA/O+SJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJMAAKCRAjYrKT3hD9
- 14pVC/4nTExU6SKz7dG2XiTEtBxffVAy8wYITuPns9f00bb7zQSKvPnOmYZipYKbIfVyUWq8hwW
- HzUv0qGqrY0Gaq1Fpsbhk9KEC1GzrguENLKEBxsqANNEacJX++pWT3y7MfUyToDkqEpcGVDV9Tj
- QrWhnqKmIrBKJGagW6wGiAcJvKw/K+9IH1r6BqQFOicotpz5aVHPvNzPSVCKNIQN0S9L0VzLfyX
- Wff3blBzcF6YkLdBo8XXmzMk9TrhlKo51F7eK+FFozDEDqrbd0u/gksJ9pHrDIK7jSWOTbUvphL
- Ph4Ek5ErDUyP+dynk/XQqAMqXulagtaXzqD3NQ5HCzbtiQagvg/IX/nmDsw8mHuORCpvqt6eIjx
- 6KuJ2IJ+OYOazbRO2BDWlh0SKLWTatnj18n5S+JTXlwKaJciRu1orpC9PJs7kbmtMSmDj8CV/h+
- JbB1veCYGeAFtlfGzd0/fqlkuGLht4F2pSF9Tx5lUCJquW9hunjmwt6j1ZWAzW6yCFQ0s=
+ bh=FCGHJR15puw7pEg4JOa7ex0JlNdX1z4qhhMhitpYsZk=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAkxOhjEoQXs+dmeTrHyCPRJmYRfUdI56zfId
+ 2ly9aNbRsuJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJMQAKCRAjYrKT3hD9
+ 19a8C/47BqTlg+VAKCJ7V20SgaWSJ/4ShRPkOSAbxduNE8cRqQl1ayc1/kJcjqFlNYpsTVzcRd6
+ wFG9WoCcD4XpNcjerIOh70PC3G29vrmfkC0LxKr0d7wqwDhqFBFmnXhRdwNzboObRBj/Y2tAFy9
+ DSSuxowAydfgtEUlwURUHlCyVyi7I1Vv3EKpDU4RqxIEPxK82FoumpxINorrjbCekDgKtx66+ln
+ v8Uep2O+O7UObZ6IZgEKQRQQY1SdEP3BKL54QGLTGr1nQfxw6cR9HNr6FgDNOo8qkUeldaM5Qn+
+ XHuSBFh2twSJRXzU+gZsetOVGQX+ya9Ewd/e8oe4AfRMn0FSBbUSKq0ZCgIO4G09ysmpI/sSEDQ
+ CyoW6I3l1c6aSewMBJ79oUXTEaFklPCJO0JPvmgbzGYhO3cNaT3cG4lNf+kEJ076OpmoefbKuYJ
+ WQrBG1M5+R8MpddLdj8pWlKy17zNCxzWOD9MypKpy5NMLc8L65e3w/Oa3P88c25RZGW5A=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -96,62 +90,126 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The patchset contains multiple library fixes and improvements in context
-of Intel GPGPU. It contains also refactoring code allowing to
-better handle future platforms in a generic way.
+xehp_emit_state_compute_mode already uses two fields from the shader.
+In the future it will require more. Passing shader as the argument will
+allow to avoid constant refactoring and args inflation.
 
 Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
-Andrzej Hajda (9):
-      lib/gpgpu_shader: remove VRT dependency in EOT shader
-      lib/gpu_cmds: pass shader to xe*_fill_interface_descriptor
-      lib/gpu_cmds: pass shader to xehp_emit_state_compute_mode
-      lib/gpu_cmds: allow configure SLM and GRF settings per test in generic way
-      lib/iga64_macros: fix caching policy for load/store on xe2 platforms
-      lib/iga64_macros: provide non-regioning version of payload macros
-      lib/iga64_macros: use stateless A64 addressing for xe-xe3 sends
-      lib/gpgpu_shader: add platform agnostic shader exception config
-      lib/gpgpu_shader: do not add sync.nop after nop instruction
+ lib/gpgpu_fill.c              |  4 ++--
+ lib/gpgpu_shader.c            |  4 ++--
+ lib/gpu_cmds.c                | 10 +++++-----
+ lib/gpu_cmds.h                |  2 +-
+ tests/intel/xe_cw_post_sync.c |  4 ++--
+ 5 files changed, 12 insertions(+), 12 deletions(-)
 
-Jakub Legowski (1):
-      lib/gpgpu_shader: Avoid overwriting shader registers in SIP
+diff --git a/lib/gpgpu_fill.c b/lib/gpgpu_fill.c
+index ccc3754f4052..d5e6f6a999df 100644
+--- a/lib/gpgpu_fill.c
++++ b/lib/gpgpu_fill.c
+@@ -467,7 +467,7 @@ void xehp_gpgpu_fillfunc(int fd,
+ 	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+ 		  PIPELINE_SELECT_GPGPU);
+ 	xehp_emit_state_base_address(ibb);
+-	xehp_emit_state_compute_mode(ibb, false, 0);
++	xehp_emit_state_compute_mode(ibb, kernel);
+ 	xehp_emit_state_binding_table_pool_alloc(ibb);
+ 	xehp_emit_cfe_state(ibb, THREADS);
+ 	xehp_emit_compute_walk(ibb, x, y, width, height, &idd, color);
+@@ -506,7 +506,7 @@ void xe3p_gpgpu_fillfunc(int fd,
+ 	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+ 		  PIPELINE_SELECT_GPGPU);
+ 	xe3p_emit_state_base_address(ibb);
+-	xehp_emit_state_compute_mode(ibb, false, 0);
++	xehp_emit_state_compute_mode(ibb, kernel);
+ 	xe3p_emit_fill_compute_walk2(ibb, buf->width * buf->bpp / 8, buf->height,
+ 				     xe_canonical_va(fd, buf->addr.offset),
+ 				     x, y, width, height, &idd, color);
+diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
+index a86d62dc456f..b5c219eeb5ba 100644
+--- a/lib/gpgpu_shader.c
++++ b/lib/gpgpu_shader.c
+@@ -186,7 +186,7 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
+ 	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+ 		     PIPELINE_SELECT_GPGPU);
+ 	xehp_emit_state_base_address(ibb);
+-	xehp_emit_state_compute_mode(ibb, shdr->vrt != VRT_DISABLED, 0);
++	xehp_emit_state_compute_mode(ibb, shdr);
+ 	xehp_emit_state_binding_table_pool_alloc(ibb);
+ 	xehp_emit_cfe_state(ibb, xe_query_eu_thread_count(ibb->fd, 0));
+ 
+@@ -232,7 +232,7 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
+ 	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+ 		     PIPELINE_SELECT_GPGPU);
+ 	xe3p_emit_state_base_address(ibb);
+-	xehp_emit_state_compute_mode(ibb, shdr->vrt != VRT_DISABLED, shdr->exceptions);
++	xehp_emit_state_compute_mode(ibb, shdr);
+ 
+ 	if (sip_offset) {
+ 		struct drm_i915_gem_exec_object2 *object =
+diff --git a/lib/gpu_cmds.c b/lib/gpu_cmds.c
+index cc2ded19215d..86f58ca5fe20 100644
+--- a/lib/gpu_cmds.c
++++ b/lib/gpu_cmds.c
+@@ -1008,17 +1008,17 @@ xehp_emit_cfe_state(struct intel_bb *ibb, uint32_t threads)
+ 	intel_bb_out(ibb, 0);
+ }
+ 
+-void
+-xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions)
++void xehp_emit_state_compute_mode(struct intel_bb *ibb, struct gpgpu_shader *shdr)
+ {
+-
+ 	uint32_t dword_length = intel_graphics_ver(ibb->devid) >= IP_VER(20, 0);
+ 
+ 	intel_bb_out(ibb, XEHP_STATE_COMPUTE_MODE | dword_length);
+-	intel_bb_out(ibb, vrt ? (0x10001) << 10 : 0); /* Enable variable number of threads */
++	intel_bb_out(ibb, (shdr->vrt != VRT_DISABLED)
++				? (0x10001 << 10) /* Enable variable number of threads */
++				: 0);
+ 
+ 	if (dword_length)
+-		intel_bb_out(ibb, exceptions);
++		intel_bb_out(ibb, shdr->exceptions);
+ }
+ 
+ void
+diff --git a/lib/gpu_cmds.h b/lib/gpu_cmds.h
+index ddfe0da656cc..5737dd4bc77a 100644
+--- a/lib/gpu_cmds.h
++++ b/lib/gpu_cmds.h
+@@ -138,7 +138,7 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
+ 			       struct xehp_interface_descriptor_data *idd);
+ 
+ void
+-xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions);
++xehp_emit_state_compute_mode(struct intel_bb *ibb, struct gpgpu_shader *shdr);
+ 
+ void
+ xe3p_fill_interface_descriptor(struct intel_bb *ibb,
+diff --git a/tests/intel/xe_cw_post_sync.c b/tests/intel/xe_cw_post_sync.c
+index b679b0f29d57..bcd0ed6e3dfa 100644
+--- a/tests/intel/xe_cw_post_sync.c
++++ b/tests/intel/xe_cw_post_sync.c
+@@ -150,7 +150,7 @@ static void *thread1_fn(void *arg)
+ 		     PIPELINE_SELECT_GPGPU);
+ 
+ 	xe3p_emit_state_base_address(ibb);
+-	xehp_emit_state_compute_mode(ibb, shader1->vrt != VRT_DISABLED, 0);
++	xehp_emit_state_compute_mode(ibb, shader1);
+ 
+ 	inline_data1 = intel_bb_ptr(ibb) + 4 * 32;
+ 	width = w_dim.x * 16;
+@@ -165,7 +165,7 @@ static void *thread1_fn(void *arg)
+ 			 xe_canonical_va(t_data->fd, short_buf->addr.offset),
+ 			 short_buf, w_dim.x);
+ 
+-	xehp_emit_state_compute_mode(ibb, shader2->vrt != VRT_DISABLED, 0);
++	xehp_emit_state_compute_mode(ibb, shader2);
+ 	inline_data2 = intel_bb_ptr(ibb) + 4 * 32;
+ 	xe3p_emit_compute_walk2(ibb, 0, 0, width, w_dim.y, &idd2,
+ 				w_dim.x * w_dim.y, NULL);
 
-Kolanupaka Naveena (1):
-      lib/gpgpu_shader: Define breakpoint bit as a macro
-
-Maciej Patelczyk (1):
-      lib/gpgpu_shader: Fix address in gpgpu_shader__end_system_routine_step_if_eq
-
-Sanjay Yadav (2):
-      lib/gpgpu_shader: assign num_threads_in_tg in fill_interface_descriptor
-      lib/gpgpu_shader: add number_of_barriers for thread-group barrier support
-
-Tangudu Tilak Tirumalesh (1):
-      lib/gpgpu_shader: Add bb_sync to gpgpu_shader
-
-Zbigniew Kempczyński (1):
-      lib/gpgpu_fill: Pass inline data as a pointer to the struct
-
- lib/gpgpu_fill.c                                  |  26 +-
- lib/gpgpu_fill.c.gen.iga64_codes.c                |   2 +-
- lib/gpgpu_shader.c                                | 149 ++++----
- lib/gpgpu_shader.c.gen.iga64_codes.c              | 407 +++++++---------------
- lib/gpgpu_shader.h                                |  29 +-
- lib/gpu_cmds.c                                    | 153 ++++++--
- lib/gpu_cmds.h                                    |  19 +-
- lib/iga64_macros.h                                |  53 +--
- lib/xehp_media.h                                  |  19 +
- tests/intel/xe_cw_post_sync.c                     |  10 +-
- tests/intel/xe_eudebug_online.c.gen.iga64_codes.c | 170 +++++++++
- tests/intel/xe_exec_sip.c                         |   8 +-
- tests/intel/xe_exec_sip.c.gen.iga64_codes.c       |   2 +-
- tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c |   9 +-
- 14 files changed, 579 insertions(+), 477 deletions(-)
----
-base-commit: 4772a5eae80d9fe902834156b9ea22b811d246ae
-change-id: 20261211-xe3p_lib_changes-2871abeb9ade
-
-Best regards,
---  
-Andrzej Hajda <andrzej.hajda@intel.com>
+-- 
+2.55.0
 
