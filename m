@@ -2,121 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9764606A31D
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:43:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F443606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jAGo+iog
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MJWqZrgO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8798D10EE9D;
-	Fri, 11 Dec 2026 19:43:15 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010067.outbound.protection.outlook.com [52.101.85.67])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DAF410E9FD
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:42:06 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AuDJIaK9m8ENuKN4Pyp1h7e7WVtZNekxvrP8/q6cVABieiBoM8kpBNlL5KueodHDEcDfiULWLfYXhmdAkn5HCWjSGDr997fjCWT44+pIAdv4EJ25s74Zad4revos8yu+fLyy9yRyISETk7awfqoFOpqDycJpdzw9SYLEZPq3GxEaFB7kHuTJzisshPJIWN8YYOr7ZKs5C3FkTYWLAiA6gBW8YfvmNpXJo7Ytr24oWgj0HWvb7lBumbmO77H7QLMHx5VRauaHJdjwFV9l5L0ZH265fimbAUYSlcldw1u19O3RbMUaub9WsvGxs7SaR8QFwt5S2xoQ4Et+0JK7G+lYbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LeyutJn6+SaE5irs4puRQYm7TjoCrNVFDtdCEVULJz8=;
- b=Uqx3GJg4oI4Uv96gjzFhluCgPQbv9vSjTMAoCzH2yPtKmuCxMNcpmJtphAf2HHkgr3u+kY+cnXtUEu4xD4Fadr2uyU4x9LgN3lIkj+Qfpmlkya9BE41BXH7TbTQAlRIt2oJDWscW0+1h7CdQCg1E36MvAZUb4asPpjJubPfpHsCtSIEJG3/UuT1CGm1xXv2xY3Wfhrxp8pcgnbtzS+QIvJy8Ac5u4JeA//mouOhaXbN9loVeJ9Ty/emFOoIsaEQyz259nMCa50uNuGDrP8l6EVDvv+WqM2UJahuYvxOArPI8l9LDzHq+7HZHTDYpm53ptD2MVuysM/YK0c6IIfXmMA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LeyutJn6+SaE5irs4puRQYm7TjoCrNVFDtdCEVULJz8=;
- b=jAGo+iogiwYsv3C1W3EcWdAz0oTt2+SQxgv3n9xfjMykoTuBByfTkbGgwy7emIhTa2banIQbwo6K33xLLDrIKCDtD2+IZ7Rt5Lh0Y7Tlk2SHJkIdy0eMAQ4f7y0ZGnTQQ5ZO1Qn75cdfRlytqt7f14970iaIYOXqBPZ+4Se3dGU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from MW6PR12MB8705.namprd12.prod.outlook.com (2603:10b6:303:24c::18)
- by CH3PR12MB7596.namprd12.prod.outlook.com (2603:10b6:610:14b::5)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 19:42:00 +0000
-Received: from MW6PR12MB8705.namprd12.prod.outlook.com
- ([fe80::e75b:745c:ed13:f321]) by MW6PR12MB8705.namprd12.prod.outlook.com
- ([fe80::e75b:745c:ed13:f321%7]) with mapi id 15.21.0688.010; Fri, 11 Dec 2026
- 19:42:00 +0000
-Message-ID: <cffc8780-7e37-4cd2-8f82-c186bb2587d0@amd.com>
-Date: Fri, 11 Dec 2026 13:41:59 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] tests/kms_colorop: use nearest neighbor scaling for
- all planes
-To: Harry Wentland <harry.wentland@amd.com>, igt-dev@lists.freedesktop.org
-References: <20261130195642.140489-1-harry.wentland@amd.com>
-Content-Language: en-US
-From: Alex Hung <alex.hung@amd.com>
-In-Reply-To: <20261130195642.140489-1-harry.wentland@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0038.namprd04.prod.outlook.com
- (2603:10b6:303:6a::13) To MW6PR12MB8705.namprd12.prod.outlook.com
- (2603:10b6:303:24c::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0572210EEAE;
+	Fri, 11 Dec 2026 19:44:35 +0000 (UTC)
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAB5310EEAE
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:43:28 +0000 (UTC)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-92135a58c91so29920056d6.1
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:43:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797018208; x=1797623008;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=y+nXPMoYx/ico/j4+lGlH4+kLPCXdU3htSx4QNHtmJM=;
+ b=MJWqZrgO/rCDm/bqvn/iejH2qobMG9Lk0LHsY9LJbwS2enbDU7PvwHFeQO5Am2HgFq
+ HJlGehOZxoB/tmWuffTB8s1DzUr3BzlQrHvY7ESUclevA8pYH+7peZcpapGKtnOMMDKk
+ HZT7yLGQeuizn7+HS5swd2vc86mdBXF7hQw7fUUQWMv3XGmwyCEBbL7msALADGS9wnQg
+ vrklZjHwrDiN1vBaXy+QKuM8cCxgxQzOy0npzuJHci0dTC0n09rhzS3G8z8z9mL/fIi0
+ VkM1fvqMK5xaeLL4N2O4a2mE+BseaB+Kfqz64byCi+RHQZwd1bhBez3oQnbs0hVkstqR
+ xQHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797018208; x=1797623008;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=y+nXPMoYx/ico/j4+lGlH4+kLPCXdU3htSx4QNHtmJM=;
+ b=vX4doUKSjWjWJAorjskDgxF+hLc6u7GXSi0DgWaYEM4IW57CKTMMqwEyDDTWRsblDL
+ uP5YSF+h7ETQRItcfc82KudREyFDwQwyFQnDTuVqviDAZtdk4liICUgL9LqTfTn/3S2n
+ qNx6SqUeHTB8L/ZS6PbRX9nAXJaIE/UbSViMYzjpK8SWa986pRUR486xXsSmMk3mO4k4
+ qondZdJf/aNy/alzEkZ1Tnuo1rlFcQjOPg2eTFPDSN8YJmgDzwJg5pyvktU7C4pi/E8J
+ 0QHtw6rkXRMpQphwvJieGQAiUYw7nVKk8Gq3jrSelAHEjQrnYSp7sCx1uI+fA/2vU6Vq
+ cnfw==
+X-Gm-Message-State: APuU4Z+O19+UNPh4w8oh6dKl4yFTofCphirD+w6Ly63KwrFow5Wt6OMv
+ EgOd5Ks6yb8AYXdhknNjBuElFCVW2JPHz5RzzWdpmXF0lImYfQrTuwFJ9/0odGfvPEpQqpku2c6
+ UkkzKehXeyN24dhUMBXY5k7XKGxGTMrmZXhRj2OnRij3SZNQ7tgWKVwOm69JHtuyDdAqc37qGPy
+ fYUZrUNr4BSKAyiDK/0hNX5dU5V2SdxTdb+GiZficM2ydc4jnbTjUuJ/FyTzCbKmgiIZI=
+X-Received: from qtbs15-n2.prod.google.com
+ ([2002:a05:622a:e48f:20b0:53b:fb6b:5bc0])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:622a:4cd:b0:55e:8178:2d38 with SMTP id
+ d75a77b69052e-55e990cf27emr63298391cf.34.1797018207493; 
+ Fri, 11 Dec 2026 11:43:27 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:43:27 -0500
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW6PR12MB8705:EE_|CH3PR12MB7596:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e33da6d-6fca-4bd9-807e-08df57bed2fc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261021121427099003|261022105027099003|261009223027099003|6133799003|3023799007|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: dB8M1L+54VsEPtpf0qL1HlTxb/y1VKSjU/A1c04h6fHbRwHRkfIFdLjyGC902zNyxPWo0Igk1Ri9SJW62zi0qDFdJ4X/IT7mhTu8zDl9AVJQgrpJ6umqiGb7zTbjcMe3LOkqQIO3KA9TUU+L7VLmFJF9S4Y5VlAHkQUp3tbwe8O6gP6uXP0pn1RURRTmGEWda4Eb7BsGKi3zR2Kx9dlg5SeJFbnTfHhG2mr2rX56vAkBHt7tEhWRrS5l2nfIys8NWfQQNijxMlrdcz5ShG9VnmYRt+r/dqvYenrYUuEhuGI5S6k5UcNfFV6hy8wvxcfP0PeHOgHpniEmde9/bbK+s76etczPynI+as992PxkwI43W+DqNQQMDhYLg57UbWPubxY/oIMSCz2MfL+J5pKMCaZsvqiIy6xeiXudkaLK06Os17fHEOad3yxZmjMtSyW9k2itgTbYo/4kHG95XbXmbHWu67SsBpoRbudX78WRgsxynmZsizri6xqKxdIJpXZhbyZgNf3AYqw1zInJZXQDeRTeZbTAHTT6qtfJXTNOCBGuioY4G/oyNXxuVzNe/ah9bjD4ZOqoGxdQ7bptdoeNpoIW+1Nsa3l1vS3jpz91IdBSO+HLAIXACRG+Ug9uo/EUgSTZQj2NnlztJMu8ohZY57tAdkDIlcCtWiNGIeFnn4c=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW6PR12MB8705.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261021121427099003)(261022105027099003)(261009223027099003)(6133799003)(3023799007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a0JrUUMyeGQzam1WY0NjckREeUR0d2J2Q1lsclNkMVl4TXN4aE1sc3pmSDh4?=
- =?utf-8?B?VHhSQ3ZsY3lWa3BWWHhiNWdlNjVBMHFVR3ErbW05WW16ajVqdm1MSkd1RkdU?=
- =?utf-8?B?dHhVSjdSY2kwT3oxQzJFQ0UxWmJSMHJLNUpGdnJkS3BMN2VXSytwY0wxZk90?=
- =?utf-8?B?Y24wanIwN0lRRGFVN0lrMmFlOGNSQVowZXU2RmZNYzEzMjdLRXkvb3lNM2VJ?=
- =?utf-8?B?MlVwdmFxeEt6Vnk4cXlBcW8wN2hoNHVkZkRMU0xlS0VmdzN2NFR6TXpNZ2Ir?=
- =?utf-8?B?cURUbTYvSmdIUTZ1RVZDWW00TzgxaUdPck1PWjhpMys4SExEd3VDaHJORkwx?=
- =?utf-8?B?YkxtNHYrOWlybDJxVnZQQzhkdnNjYzJhZURnN3NzejRXb2VvVjY5YXBTVE9B?=
- =?utf-8?B?dW4zKytlUHVDdnI5VHRkRXl6blgzTi96ek1KVDhqRUJUdHVZTnNYWDlQRHNK?=
- =?utf-8?B?dzBFc2JBRkJFTjg0VzFMSmhlUHNuamNsaGpTQlUrMkJTSlpjMkJmNFFTcWpl?=
- =?utf-8?B?ZE5OYU9wbTBPU09Rak9PZzVkL1M1UjdUOWhtLzNONy90cjNCZmIySFdFaW5T?=
- =?utf-8?B?cWVQUzhmZXhEMm91QUdBRjk4N2pvRkpTS0FseWVHSmt5U2pORmoxckxEMndZ?=
- =?utf-8?B?NlgvVGhGK1k2a0VrcEJ2V3ZJUkthZDJocnRmV2toQU53OXF6VFhNZ2FoUmNm?=
- =?utf-8?B?OFB3QnFTOVFYajNSSXE0emVoNG9OVVB2Y1A1aWhFSm85ejAzYmhrWkpKdktm?=
- =?utf-8?B?MGVSUUtVTjJYcFZ6VEgwNEpCbkNOT09OZ043Y3Z2WThEbCs4dDloMzAwV2lv?=
- =?utf-8?B?aUpTV1doTDA3U2pWVGxhQzFJZG0yS2JOcDhYS3VPeFovOFVucUlQcVJzN2tp?=
- =?utf-8?B?YXFyWE0vNU96OWJraGdCT285cUZXRE1LUkZFa2xRVGh2T1pHUlNha3hjdHpG?=
- =?utf-8?B?MmZQM3RSN3ZEYzZMUFdwSUR3c0VhS2pxKzlTd0EvRjJab3YrdCtMTGZyRWZq?=
- =?utf-8?B?ZVIyQXlvbXNlT0wrUitGaEovTHZrZ3BYN3dRTWNnanFrQndyQVBsVHBCVFMz?=
- =?utf-8?B?NEMrNHdQOFpDSEtHSHBRMUtEeEo0TDIwN2x1UzB5YnBsOUVyNFZwYzZyUDBL?=
- =?utf-8?B?eEhsdHhTczk1Ty95S2QxUWk3Skk4TVdYUXFHeTkycjAzT3R1S2kzVy9JNWJ3?=
- =?utf-8?B?RHpjd1pmSUg2dWFWbUNiVzMrQy9Bc002NU9xS1M5VzYrekpZR2NMbmhIMWMy?=
- =?utf-8?B?SEVOQWVYL1E5QmJ5VFRmdUJYZDZLR0RLTmdLMlBMaHR1SXdHYnhsYU1EcWRD?=
- =?utf-8?B?Z1FHL2t2OERxN2p5WmF6TllTQmdGZ29IQnpjbGlyb3ZabEJrSXFKcWFkeDBu?=
- =?utf-8?B?T1ozNFFTbGRYcTN1VnF6ZE9mZnZZYW9QVHZjbUVOZXY3R0NEUkt3MVo5YTZK?=
- =?utf-8?B?Q3hCaDcrK1RvTG9MNW5mL1dXT1RyS2hmUldGdUhmSUlWb3ZQT0R5K3NJVkxR?=
- =?utf-8?B?Y1luTktlcSt0STd6UG9COWJhM3V3RWIvSEtPQ3J5QzVlaVZWZnhtdStrdWlv?=
- =?utf-8?B?cndOTzIzeDRteGgzYWd5SHhWN3laZXJzMDc2Y1l2NDMwR3lGK2FUUWJ5Ujdu?=
- =?utf-8?B?a2VQT1ZqZmt5MXJ5dnJsS1VFU2U0dENFUVZwM2Z6blFRUGkzWGFZV1ZySW0r?=
- =?utf-8?B?N1pUcXlFNkdVcXZpNDhta1VZQjBPdy83MlF0SEoyNHFnSkZVamNPM2ZLQXZK?=
- =?utf-8?B?WjZEZVFNSDFieWJNVU5JSGpLT3lZOGkvbk5iV3U5UFh6Qi9JUDUrRGlFZ2Zm?=
- =?utf-8?B?QVZTWGdxWmdGbWlrV2dKaDhSK040YTl0T1hpMklBZzVFcEczMGJLbWFDTEE4?=
- =?utf-8?B?YnlBRk5mUGlRTU5uVlZaaU9ON1hzd2tMRGx4YmFIV2NBKzNidzZ0bEk3SnIz?=
- =?utf-8?B?U3AyRHhlUlBtdWlJL3N6OTlpU0M1NktqQlhRcW5Hd2lmbC9rQjVpdTA4eGl6?=
- =?utf-8?B?VWliNnVwblpOL29HcjJ1ZGM1TFRaKzdvc0wvaUd2dGpxSEpTR0crRVloVnla?=
- =?utf-8?B?VmdMbkNiU1YvMDl0TjVVMWMvRDFlMkoyWHVCZW4rSVpkRGJqSjZXMlVpemNn?=
- =?utf-8?B?bGpQZ2RjVmtJbG5uN3pjelAxYmpTQVpmRUM3aVZDcTAwQlNTWExGeGludXhL?=
- =?utf-8?B?Z2JCZ2xpWCs5MFc1VEZNSy9zbUVGWUNoejNMMVRBeUptcWtuOFBhNUQrVEpT?=
- =?utf-8?B?ZCtERU5iajRtR1l3T04yUWpsYVlRSHZZK3BTb3AxOXEvYXRiVXU3MWVXbHRh?=
- =?utf-8?Q?yf1qeY0I3gdlGaPHBz?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e33da6d-6fca-4bd9-807e-08df57bed2fc
-X-MS-Exchange-CrossTenant-AuthSource: MW6PR12MB8705.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 19:42:00.7035 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2vb0z2uMImY0qTy5PcIahttlpMEEGnfmBcHaR4H3XBZFdYhXchKFW8vaFcz4dIr3DZjCfn/V3tjOPyfcLU86xg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7596
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261211194327.2714945-1-markyacoub@google.com>
+Subject: [PATCH i-g-t] tests/intel/kms_pm_dc: Load MSR lazily only for PC8+
+ subtests
+From: Mark Yacoub <markyacoub@google.com>
+To: igt-dev@lists.freedesktop.org
+Cc: gildekel@google.com, Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -128,68 +72,138 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reviewed-by: Alex Hung <alex.hung@amd.com>
+The global fixture unconditionally loads the msr module and opens
+/dev/cpu/0/msr, even though only the five PC8+-dependent subtests
+(dc3co-after-dc6, dc6-psr, deep-pkgc, dc6-dpms, and non-dgfx dc9-dpms)
+read it. On kernels built without CONFIG_X86_MSR, this causes every
+subtest in kms_pm_dc to skip in the fixture, including dc5-dpms and
+dc5-psr which never touch the MSR fd.
 
-On 11/30/26 13:56, Harry Wentland wrote:
-> The subtests compare the driver output pixel by pixel against a software
-> reference that does no filtering. A driver that applies a multi-tap
-> scaling filter, even to unscaled content, fails that comparison. amdgpu
-> does just that on the chroma plane of (unscaled) luma content.
-> 
-> In order to avoid filtering artifacts set the plane SCALING_FILTER
-> property to Nearest Neighbor for every subtest when the driver exposes
-> it, and put it back to Default afterwards.
-> 
-> Signed-off-by: Harry Wentland <harry.wentland@amd.com>
-> ---
->   tests/kms_colorop.c | 14 ++++++++++++++
->   1 file changed, 14 insertions(+)
-> 
-> diff --git a/tests/kms_colorop.c b/tests/kms_colorop.c
-> index c503500309b4..895179acb95b 100644
-> --- a/tests/kms_colorop.c
-> +++ b/tests/kms_colorop.c
-> @@ -305,6 +305,7 @@ static void colorop_plane_test(igt_display_t *display,
->   {
->   	igt_colorop_t *color_pipeline = NULL;
->   	igt_fb_t sw_transform_fb;
-> +	bool has_filter;
->   	int res;
->   
->   	/* Skip before the costly fb creation and sw transform if no pipeline matches */
-> @@ -317,6 +318,16 @@ static void colorop_plane_test(igt_display_t *display,
->   
->   	igt_plane_set_color_pipeline(plane, NULL);
->   
-> +	/*
-> +	 * The test compares pixel by pixel against a software reference that
-> +	 * does no filtering. Ask for nearest neighbor so a driver that filters
-> +	 * (even for unscaled content) is not compared against that reference.
-> +	 */
-> +	has_filter = igt_plane_has_prop(plane, IGT_PLANE_SCALING_FILTER);
-> +	if (has_filter)
-> +		igt_plane_set_prop_enum(plane, IGT_PLANE_SCALING_FILTER,
-> +					"Nearest Neighbor");
-> +
->   	/* Commit */
->   	igt_plane_set_fb(plane, input_fb);
->   	igt_output_set_writeback_fb(output, output_fb);
-> @@ -380,6 +391,9 @@ static void colorop_plane_test(igt_display_t *display,
->   		/* For RGB bypass, output should match input */
->   		igt_assert(compare_with_bracket(input_fb, output_fb));
->   	}
-> +
-> +	if (has_filter)
-> +		igt_plane_set_prop_enum(plane, IGT_PLANE_SCALING_FILTER, "Default");
->   }
->   
->   /*
+Move the MSR setup into a require_pc8_plus_residencies() helper that
+only the PC8+ subtests call. It opens /dev/cpu/0/msr, loads the msr
+module only if that open fails (so kernels with MSR built in also
+work), and skips if the device still cannot be opened.
+
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+---
+ tests/intel/kms_pm_dc.c | 41 +++++++++++++++++++++--------------------
+ 1 file changed, 21 insertions(+), 20 deletions(-)
+
+diff --git a/tests/intel/kms_pm_dc.c b/tests/intel/kms_pm_dc.c
+index 318a5439e..715d9252a 100644
+--- a/tests/intel/kms_pm_dc.c
++++ b/tests/intel/kms_pm_dc.c
+@@ -125,7 +125,6 @@ typedef struct {
+ 
+ typedef struct {
+ 	int drm_fd;
+-	int msr_fd;
+ 	int debugfs_fd;
+ 	int debugfs_root_fd;
+ 	uint32_t devid;
+@@ -948,6 +947,22 @@ static void kms_poll_state_restore(int sig)
+ 	}
+ }
+ 
++static void require_pc8_plus_residencies(void)
++{
++	int msr_fd = open("/dev/cpu/0/msr", O_RDONLY);
++	bool enabled;
++
++	if (msr_fd < 0) {
++		igt_require(igt_kmod_load("msr", NULL) == 0);
++		msr_fd = open("/dev/cpu/0/msr", O_RDONLY);
++	}
++	igt_require_f(msr_fd >= 0, "Can't open /dev/cpu/0/msr.\n");
++
++	enabled = igt_pm_pc8_plus_residencies_enabled(msr_fd);
++	close(msr_fd);
++	igt_require_f(enabled, "PC8+ residencies not supported\n");
++}
++
+ int igt_main()
+ {
+ 	data_t data = {};
+@@ -964,12 +979,6 @@ int igt_main()
+ 		igt_require(igt_setup_runtime_pm(data.drm_fd));
+ 		igt_require(igt_pm_dmc_loaded(data.debugfs_fd));
+ 		igt_display_require(&data.display, data.drm_fd);
+-		/* Make sure our Kernel supports MSR and the module is loaded */
+-		igt_require(igt_kmod_load("msr", NULL) == 0);
+-
+-		data.msr_fd = open("/dev/cpu/0/msr", O_RDONLY);
+-		igt_assert_f(data.msr_fd >= 0,
+-			     "Can't open /dev/cpu/0/msr.\n");
+ 		igt_install_exit_handler(kms_poll_state_restore);
+ 	}
+ 
+@@ -1020,9 +1029,7 @@ int igt_main()
+ 	igt_describe("Verify DC3CO entry is still functional after a DC6 entry "
+ 		     "and exit cycle");
+ 	igt_subtest_with_dynamic("dc3co-after-dc6") {
+-
+-		igt_require_f(igt_pm_pc8_plus_residencies_enabled(data.msr_fd),
+-			      "PC8+ residencies not supported\n");
++		require_pc8_plus_residencies();
+ 
+ 		for (int i = 0; i < ARRAY_SIZE(dc3co_cases); i++) {
+ 			const char *name = dc3co_cases[i].name;
+@@ -1081,17 +1088,15 @@ int igt_main()
+ 		data.op_psr_mode = PSR_MODE_1;
+ 		igt_require(psr_sink_support(data.drm_fd, data.debugfs_fd,
+ 					     data.op_psr_mode, NULL));
++		require_pc8_plus_residencies();
+ 		psr_enable(data.drm_fd, data.debugfs_fd, data.op_psr_mode, NULL);
+-		igt_require_f(igt_pm_pc8_plus_residencies_enabled(data.msr_fd),
+-			      "PC8+ residencies not supported\n");
+ 		test_dc_state_psr(&data, IGT_INTEL_CHECK_DC6);
+ 	}
+ 
+ 	igt_describe("This test validates display engine entry to PKGC10 state "
+ 		     "during extended vblank");
+ 	igt_subtest("deep-pkgc") {
+-		igt_require_f(igt_pm_pc8_plus_residencies_enabled(data.msr_fd),
+-			      "PC8+ residencies not supported\n");
++		require_pc8_plus_residencies();
+ 		igt_require(intel_display_ver(data.devid) >= 20);
+ 		data.dc3co_fb_format = DRM_FORMAT_XRGB8888;
+ 		test_deep_pkgc_state(&data);
+@@ -1141,17 +1146,14 @@ int igt_main()
+ 	igt_describe("This test validates display engine entry to DC6 state "
+ 		     "while all connectors's DPMS property set to OFF");
+ 	igt_subtest("dc6-dpms") {
+-		igt_require_f(igt_pm_pc8_plus_residencies_enabled(data.msr_fd),
+-			      "PC8+ residencies not supported\n");
++		require_pc8_plus_residencies();
+ 		test_dc_state_dpms(&data, IGT_INTEL_CHECK_DC6);
+-
+ 	}
+ 
+ 	igt_describe("This test validates display engine entry to DC9 state");
+ 	igt_subtest("dc9-dpms") {
+ 		if (!is_intel_dgfx(data.drm_fd))
+-			igt_require_f(igt_pm_pc8_plus_residencies_enabled(data.msr_fd),
+-				      "PC8+ residencies not supported\n");
++			require_pc8_plus_residencies();
+ 		test_dc9_dpms(&data);
+ 	}
+ 
+@@ -1175,7 +1177,6 @@ int igt_main()
+ 		free(data.debugfs_dump);
+ 		close(data.debugfs_fd);
+ 		close(data.debugfs_root_fd);
+-		close(data.msr_fd);
+ 		display_fini(&data);
+ 		drm_close_driver(data.drm_fd);
+ 	}
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
