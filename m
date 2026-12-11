@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A05B606A325
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257E9606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pA5Xn6io
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OBAm2dqB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F66A10EE99;
-	Fri, 11 Dec 2026 19:12:39 +0000 (UTC)
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DABB310E908
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:06:27 +0000 (UTC)
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-91b937ecbb4so19669006d6.2
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:06:27 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CDDAB10E1A0;
+	Fri, 11 Dec 2026 19:13:37 +0000 (UTC)
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8E64910EEC7
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:08:45 +0000 (UTC)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-55ea074cb4fso8794801cf.2
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:08:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797015987; x=1797620787;
+ d=google.com; s=20260707; t=1797016124; x=1797620924;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Fzzh4BfPoMi7cmiD3w67kPyQll/Wcopnp+2tu1LvsFk=;
- b=pA5Xn6ioFj/hMOWForrgauUM3AbW/X+nLWX/Pv5+zmpyjaiNxibuRI3G0wPr5cyuli
- PGgCuOUMv72sVNXEaYiYIoUDrK37hry07PI7egGVqFyuNO3UmVZPtiIaJFcTbPXbDAQf
- 1XZe4oH6s3mVVzzzNPpIKerwm25LhQW0aUaVpgEcOi5oHqVFYGDWjoPLfYtxXsj4MSpr
- ebyLNgvKufgxSC1Cr3E9bA7JqYulun7p+h/VrSuu+ux4kWYkgxFBhEzqm4vvE9+v44Qf
- nkcePYA8WRJINhEmEH6gV6aE8F1rTx3Gs6AvEb+6gHB5FbS9Ph+N5geo124nQ2TcS/zZ
- Maqg==
+ :content-type; bh=olRk/M7+OcaOeZ3FtMPMnhee+DpG8EE0JZ4q+d0W5g0=;
+ b=OBAm2dqBE5NGTZB16xUFNCXNg2C2cRAEi8wqfAQkXR3hL2AzfNT4KckXxj+LzwjDwv
+ 5Q5X0fXG0Pf0P/CgZIrBkLjP26VV+Uvoa/6Gzjij2J/g/qiSNjEFRBZYXb+G11J+TYYi
+ yO9pQZn0xcrY3qog5hzZotBj3YFM0vnVdgKQiisZR7bgxsWxSdVM6d8jpCgf7CIyTdKF
+ NdHopj06Xcrnc9/EVbXffJ6BvW3cbyCRCC1CWofaJyWXTWM1EL1uo3icGNIBxmjwwB1s
+ HY6znOz85ah3pN5gaL35kfVi/6meY3n3+4uy4LnQWIgd3zMmADmi/TiT2tIyIN57Dh37
+ WH/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797015987; x=1797620787;
+ d=1e100.net; s=20260707; t=1797016124; x=1797620924;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Fzzh4BfPoMi7cmiD3w67kPyQll/Wcopnp+2tu1LvsFk=;
- b=VdydNcvFpm9V9N5iamP2jRzwot3WLVJogNzmkRrGzefL9V4sS0yRKu2JdcyaxUAma2
- Cza2D6ZeLcWx96QfnDa6wbt8jIUSLx/AmOKcyFDCIDvwQ5L2UVSzjhipneV27rNoNIRF
- LbOkMGng2v3n17PqiblvWI29AvXOzNiwFVLcP9ISjDfC+WEl8XOr7aBWuRPeE/HJ/l0h
- a1mMDTCrsyoPg3NtjLcJ8Pa3lIV/rxqjR7o0x0Uw57yNovSSukPFOgjRLRe7zRY8RH1u
- RB1RBog3OIFCGDGNXK3srHw+lrdSmYyFAboCq2Ps+QDNUA0v6XPu81MUpoyq0N8RF5h6
- aebA==
-X-Gm-Message-State: APuU4Z99FdfxscyvojGq5gAGdyEVxvaV7wEEKT4DLa68YatpiQcjK5An
- 7ZYBTrOyQ29v9HVXSrL/gYOz4HGLE+m1PJq5wboyP4on6swl6yV/Ri3lxTH1uWmmTE/1rz9Gvog
- zlkobnxiA8/PbEXg5vNTsDk7fDQBhZ7KVfby/5xlE3LlSYNyidcznERyrCJnSgnK4IE2xg6G/5G
- yWUUxaGNpI7zMH9rWYPd6x3IZS61rem5vOryvMl34rBMFNw3ESYDJh324WrDNhgq8SPTo=
-X-Received: from qkpy16.prod.google.com ([2002:a05:620a:44d0:b0:94a:e58a:8fa3])
+ bh=olRk/M7+OcaOeZ3FtMPMnhee+DpG8EE0JZ4q+d0W5g0=;
+ b=JvOBdIDh5ztYHPTUxBu/U4y5KEKw/rutmMEmtyjUvklHCHs6Fk3RrzMTmc5q+TsiSj
+ is9GKer/1zcswBIN6tDf5ad1JA82t+Pldo5cNBz9OJ3fFXhjqMigFLnvG7k50E4oQ42g
+ AQqCXVtYHVp4MagZfbgzOWb5mS4l9Csb2A3qDgUxweX6NAStFWwJ/VenckKaDtYDTAUj
+ +cDv5ca+HyigLmpA64ShM2zQ+abICJG+BJWRin9NqWFZ4LUqpK3EDTW+TEMLkrvdTtMr
+ BuqvRttBBy0pXIx1o6TF5YLBUkgXnZb6h9tRF152t4EwyWPps3/nBFRm/sujh0ds9XB2
+ kTEA==
+X-Gm-Message-State: APuU4Z+32U+sqGeec6faRyDD2TA9DXrLIr8xmufHRLCYDvQN+WjKJE28
+ F3AAlQ5O0q/s08Z9unNkuSTIk+9gCR5yY3yE9+lHDRi2a+aez4OiY+yrC1ZGp9EIE+a4VT03G3A
+ FgpIt2kHXdo7FpA3hjyBZY8PadVgD123Or5yuj0OANsiHdnr1jG0AOPOxdx2GBgCipxp/8C69mv
+ dKqn8Ae8KyJcAm6ZnYzObGOk6AXa7pE4g4KC6fHalYP8nE8Z2qoLMpexmVUwYR45J9ZXo=
+X-Received: from qvbdn20.prod.google.com ([2002:a05:6214:954:b0:923:ce4f:3249])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:2585:b0:949:6ec7:68e2 with SMTP id
- af79cd13be357-94ae6f31739mr556139185a.79.1797015986415; 
- Fri, 11 Dec 2026 11:06:26 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:06:23 -0500
-In-Reply-To: <20261211190623.2436529-1-markyacoub@google.com>
+ 2002:ac8:574b:0:b0:533:32f3:1db9 with SMTP id
+ d75a77b69052e-55e98f8fd31mr64386561cf.11.1797016124322; 
+ Fri, 11 Dec 2026 11:08:44 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:08:41 -0500
+In-Reply-To: <20261210154922.1710566-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261211190623.2436529-1-markyacoub@google.com>
+References: <20261210154922.1710566-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211190623.2436529-3-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 2/2] tests/kms_plane_lowres: Fix framebuffer leak
- when skipping a plane
+Message-ID: <20261211190843.2451540-1-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 0/2] tests/kms_rotation_crc: Unblock non-Intel
+ drivers and drop unused format loop
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
-Cc: gildekel@google.com, Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
- Karthik B S <karthik.b.s@intel.com>, Swati Sharma <swati2.sharma@intel.com>,
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Mark Yacoub <markyacoub@google.com>
+Cc: gildekel@google.com, ville.syrjala@linux.intel.com, 
+ juhapekka.heikkila@gmail.com, swati2.sharma@intel.com, 
+ kamil.konieczny@linux.intel.com, Mark Yacoub <markyacoub@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,42 +83,41 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-test_planes_on_pipe_with_output() creates five framebuffers and binds
-fb_primary to the main plane before calling setup_plane(). When
-setup_plane() returns false (for primary, cursor, first SDR plane, or
-unsupported format/modifier), the function returned 0 immediately
-without clearing the main plane or removing the five framebuffers.
+This series fixes two issues in kms_rotation_crc:
 
-Jump to the cleanup path instead so the main plane is cleared and all
-five framebuffers are removed on every iteration.
+1. Scope Intel-only requirements properly: stop forcing
+   I915_FORMAT_MOD_Y_TILED for 90/270 rotation on non-Intel drivers,
+   move igt_require_intel() out of the top-level igt_fixture() in the
+   reflect-x loop so it stops skipping rotation-with-cursor-movement on
+   non-Intel drivers (and hoist its cursor size capability skip above
+   CRTC/FB setup), and guard bad-pixel-format and bad-tiling with
+   igt_require_intel().
+2. Remove the dead for_each_plane_format() loop in
+   test_plane_rotation(), where prepare_fbs() ignores its format
+   parameter and repeats the same XRGB8888/ARGB8888 test on every
+   iteration, along with the now-dead crc_rect[] and last_on_screen
+   cache machinery.
 
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
-Reviewed-by: Gil Dekel <gildekel@google.com>
----
- tests/kms_plane_lowres.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+v2:
+- Patch 1: Note skip-to-fail behavior on non-Intel drivers restricting
+  90/270 to specific modifiers/formats, and hoist the cursor size
+  capability check in test_rotation_with_cursor_movement() above
+  prepare_crtc() and FB creation (Gil Dekel).
+- Patch 2: Drop the now-dead crc_rect[] and last_on_screen cache
+  machinery, store reference CRCs directly in data->ref_crc and
+  data->flip_crc, and clean up data->fb_flip in remove_fbs() (Gil Dekel).
+- Carry Reviewed-by: Gil Dekel and Cc Ville Syrjala, Juha-Pekka
+  Heikkila, Swati Sharma, and Kamil Konieczny.
 
-diff --git a/tests/kms_plane_lowres.c b/tests/kms_plane_lowres.c
-index 0671f398d..24cab295e 100644
---- a/tests/kms_plane_lowres.c
-+++ b/tests/kms_plane_lowres.c
-@@ -234,7 +234,7 @@ test_planes_on_pipe_with_output(data_t *data, igt_plane_t *plane, uint64_t modif
- 
- 	/* yellow sprite plane in lower left corner */
- 	if (!setup_plane(data, plane))
--		return 0;
-+		goto cleanup;
- 
- 	igt_display_commit2(&data->display, COMMIT_ATOMIC);
- 
-@@ -259,6 +259,7 @@ test_planes_on_pipe_with_output(data_t *data, igt_plane_t *plane, uint64_t modif
- 	igt_plane_set_fb(plane, NULL);
- 	tested++;
- 
-+cleanup:
- 	igt_plane_set_fb(primary, NULL);
- 
- 	igt_remove_fb(data->drm_fd, &data->fb_plane[1]);
+Mark Yacoub (2):
+  tests/kms_rotation_crc: Scope Intel-only requirements to Intel
+    subtests
+  tests/kms_rotation_crc: Remove unused format loop in
+    test_plane_rotation
+
+ tests/kms_rotation_crc.c | 214 ++++++++++-----------------------------
+ 1 file changed, 56 insertions(+), 158 deletions(-)
+
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
