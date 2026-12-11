@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32ABF606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5371606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FKUs6HU0
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TJ0y7hX/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE62110E6F0;
-	Fri, 11 Dec 2026 19:24:33 +0000 (UTC)
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 327DE10EEC6
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7EAF110EE93;
+	Fri, 11 Dec 2026 19:25:33 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DAC4510EEA9
  for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:12:30 +0000 (UTC)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-923e8c7d8ebso11401946d6.1
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-93f2c0e6653so232814985a.1
  for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:12:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797016349; x=1797621149;
+ d=google.com; s=20260707; t=1797016350; x=1797621150;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=UMZSaq6TYdlzeVo+y//7lWm3YLIAJsAvpeJM0V5+hPE=;
- b=FKUs6HU0WGWQ2wsP/41V28imrna5nJBJh/jfZDY0ocAMuyu9t9pfjzwjtw856tea2C
- OkV4fRPIR///6w5mRXh6iXZcLpJFltWm7z4sjnq2WO5z7cuYAlIrltrWrTqGILUzPZ4u
- KwdXawsSthwnICeIvNAkh1M/kW7ChRSDaiq/unD+WVt5/QwQYyllxFukPBDbpjVLDPcW
- BErEA2LBSBfLfcxU3wldQ+fFg2OwowRoLCwWM1Nveo8I/m/+O1f0OUHy6WCwSvaKPJC/
- tvHNjKtgUD/ZqGiFd4IB4DxeBwu4dWWYUQLuTMgvQ4Pm+rbFWw3Ht2yIaGgo6g3ICLlK
- ZFIg==
+ :content-type; bh=4akI6Jz3YhPapewj/7k15hoj6Ajt3hPAVrhAeaCOH8Q=;
+ b=TJ0y7hX/DHbTIFCEQTW4nJPQcQnVUegbJj6m+33jCBTqIgSaAvVQosGPgypM9caE9A
+ vYvPlfqJVJB5mZ9NcRZYUeJIjFs/6Rs/Pt6J/avKFqglNygStdcWFTluC9+Apr6WvxCv
+ yKb934aQEpc+0UNes4M1pYJ5skGDGUGGvIV84fHMidhqTS83e1wJtmEBzI6o0P/2kEFy
+ /QEqxCJ7YDbSowSY3/gZqAALJb32qJ5K1fcJtteU9VAfog2fW0F9e2KZyf91A/fb2Odq
+ FSywrPZIqqjxcg1FdbgfLNyFd/SDFmyZvDijAlLfmTJneVXcehP9hTA1DZVc27DH1tQV
+ Htzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797016349; x=1797621149;
+ d=1e100.net; s=20260707; t=1797016350; x=1797621150;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UMZSaq6TYdlzeVo+y//7lWm3YLIAJsAvpeJM0V5+hPE=;
- b=SUl6LfRP+8mb5sVBFXUnZoXngG7U1E/6URW2T6LjGh+vwtgeBf2hWGGC9Q3Xinqjfy
- fNGv63EGAO5CIvE+0JDMOv3rGukrbrWMaqf0RswtUzomYKk79ii4QUNFpFs6WIwMPpbZ
- VXfeM6avaNGA0tStJJMSl9nzE2jt2bVsa79vwDwf2bpNJP4Aj/Hx/KnFH1Tb0+K2dcOD
- 0THMQ2y2l2Ywi02pl8xy5Pc8qB6icye1US3fWpEgZPBskvx2UWg4w8MSGmwpC7JVr/3M
- YoIqK/Riet12wdn/pYKRxYtI//6dZNOo8tv2mi+YAZLTSDNXh7LcEF9gAo6C8R5GAYmw
- O3yQ==
-X-Gm-Message-State: AB4q+uElCCLOCs/k6cDor97RYt2Rbb+KcgkD6eeB7B5uA1ctZTSYQHLd
- u6LKmioAHUmXcR5xKsbISyjQRrU1tQggNHRCab70YG9rq9Y1Atf6mb9kIwEqrgC31zF/HpJbjf+
- M7XpAo3+fUzRPA/HUnP9sbkPi+6b11lSOUP3hJFRMluZVIPJLT1E63cnWNQq13d3TK/P/WRZuus
- UMyoLkmPZTQI1c0WauZmpuq+fY2BcLnA7c49XoBNsQ2rZS1CpMl7TLDl05zLVH4wNaZs0=
-X-Received: from qvpi2.prod.google.com ([2002:ad4:4102:0:b0:921:1c10:ffd4])
+ bh=4akI6Jz3YhPapewj/7k15hoj6Ajt3hPAVrhAeaCOH8Q=;
+ b=nqqayYaFuR6N/LhyLB66T7yPdevy+7F3JOQhWScFDuphZWRY3vZkGs5DGMv8gG0PtS
+ 5KpCFiMs4tHhb9e7gwq/OLUPExJE1PZKyVIeLokMYQKhDNW3zOExtas0wJIsvD5KBKFx
+ WFSO5uewWUlZjvG0P7uwcX+RZGXdXcUmh8kSsyH6MV03cao/lTfSGyvgGo8xGFCfh9MM
+ pqmjsHb9faDU6tZeBOFQVe9JcUzhhX/LYZaFCFbRDCCXCXPAmvI1HE61BcIxb0jB/z0P
+ uxU4luZYbIaj9rlywD8vJ1OdTZ++xxxoEAqr2SeEWtrUa3Jl7BbB3zERCG/S+mNjghgI
+ k5Bw==
+X-Gm-Message-State: APuU4Z+9ts1IJVD0P/ymTyxHPyZpEh+J+u/l86C3H9ZIOay8SxCcSCib
+ apy5aTIUHYNNtDH3vpfKb517a1/ytUmhEWbVf+bTgGm2tI3TKTtJ99SEVTBpPkB4ZpLsZJ1MPVs
+ cr1uR8YAAGSisW3BZkPCyLpwxVIJvAcY/zFfNsewpOqyjmbFGECB6/vZuu0UAbw0kix5xMz68rp
+ X5Z5M8iMtqX/DTZmLrcJ1zHC7x28tNel2FL3yinGW4zDv1Ii1Ql2/Eq56lZpEqlSswhRE=
+X-Received: from qkca25-n2.prod.google.com
+ ([2002:a05:620a:a799:20b0:94a:d091:a227])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:4011:b0:921:1013:7d5a with SMTP id
- 6a1803df08f44-923e588cff0mr46527246d6.45.1797016348646; 
- Fri, 11 Dec 2026 11:12:28 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:12:24 -0500
+ 2002:a05:620a:3704:b0:945:fe1c:82bf with SMTP id
+ af79cd13be357-94ae6dcafb5mr601159785a.61.1797016349561; 
+ Fri, 11 Dec 2026 11:12:29 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:12:25 -0500
 In-Reply-To: <20261211191227.2494278-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211191227.2494278-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211191227.2494278-2-markyacoub@google.com>
-Subject: [PATCH i-g-t v3 1/4] tests/kms_multipipe_modeset: Clean up CRCs,
- planes, outputs, and DRM fd
+Message-ID: <20261211191227.2494278-3-markyacoub@google.com>
+Subject: [PATCH i-g-t v3 2/4] lib/igt_kms: Add igt_assign_crtcs_for_outputs()
+ helper
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, karthik.b.s@intel.com, ville.syrjala@linux.intel.com, 
@@ -83,126 +84,138 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-run_test() currently leaks all pipe CRC handles, clears the primary
-plane FB only on the last CRTC before calling igt_remove_fb(), leaves
-outputs attached on teardown, and detaches outputs in the reference CRC
-loop without clearing their primary plane FB. The exit fixture also
-omits drm_close_driver() and leaves data uninitialized.
+Multi-display tests that drive connected outputs simultaneously need a
+1:1 CRTC-to-output assignment that respects each connector's
+valid_crtc_index_mask. Existing __igt_output_crtc_populate() can assign
+the same external output to multiple CRTCs for single-pipe loops, and
+sequential igt_next_crtc() assignment fails on asymmetric routing masks
+or when connected outputs exceed the CRTC count.
 
-Move pipe_crcs into data_t, free all CRC handles and the FB in both
-teardown and the exit fixture, clear every active primary plane and
-output with an atomic commit before removing the FB, require atomic
-modesetting in the fixture, and close the DRM fd on exit.
+Add igt_assign_crtcs_for_outputs() to compute a maximum-cardinality 1:1
+assignment of connected outputs to distinct CRTCs using
+igt_crtc_connector_valid(), without mutating pending display state.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
-Reviewed-by: Gil Dekel <gildekel@google.com>
 ---
- tests/kms_multipipe_modeset.c | 41 +++++++++++++++++++++++++++++------
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ lib/igt_kms.c | 90 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/igt_kms.h |  3 ++
+ 2 files changed, 93 insertions(+)
 
-diff --git a/tests/kms_multipipe_modeset.c b/tests/kms_multipipe_modeset.c
-index 3c10bb1bd..85f32370c 100644
---- a/tests/kms_multipipe_modeset.c
-+++ b/tests/kms_multipipe_modeset.c
-@@ -46,12 +46,22 @@ typedef struct {
- 	int drm_fd;
- 	igt_display_t display;
- 	struct igt_fb fb;
-+	igt_pipe_crc_t *pipe_crcs[IGT_MAX_PIPES];
- } data_t;
+diff --git a/lib/igt_kms.c b/lib/igt_kms.c
+index d554d42e9..37823e28f 100644
+--- a/lib/igt_kms.c
++++ b/lib/igt_kms.c
+@@ -3806,6 +3806,96 @@ igt_output_t *igt_get_single_output_for_crtc(igt_crtc_t *crtc)
+ 	return NULL;
+ }
  
-+static void free_pipe_crcs(data_t *data)
-+{
-+	int i;
++struct crtc_assign_ctx {
++	igt_display_t *display;
++	igt_output_t **connected;
++	int n_connected;
++	int target;
++	igt_output_t *cur_outputs[IGT_MAX_PIPES];
++	igt_crtc_t *cur_crtcs[IGT_MAX_PIPES];
++	igt_output_t **best_outputs;
++	igt_crtc_t **best_crtcs;
++	int best_count;
++};
 +
-+	for (i = 0; i < ARRAY_SIZE(data->pipe_crcs); i++) {
-+		igt_pipe_crc_free(data->pipe_crcs[i]);
-+		data->pipe_crcs[i] = NULL;
++static bool assign_crtcs_rec(struct crtc_assign_ctx *ctx, int idx,
++			     int n_assigned, uint32_t used_crtc_mask)
++{
++	igt_crtc_t *crtc;
++
++	if (n_assigned > ctx->best_count) {
++		ctx->best_count = n_assigned;
++		memcpy(ctx->best_outputs, ctx->cur_outputs,
++		       n_assigned * sizeof(*ctx->best_outputs));
++		memcpy(ctx->best_crtcs, ctx->cur_crtcs,
++		       n_assigned * sizeof(*ctx->best_crtcs));
++		if (n_assigned == ctx->target)
++			return true;
 +	}
++
++	if (idx == ctx->n_connected ||
++	    n_assigned + (ctx->n_connected - idx) <= ctx->best_count)
++		return false;
++
++	for_each_crtc(ctx->display, crtc) {
++		uint32_t bit = 1u << crtc->crtc_index;
++
++		if (used_crtc_mask & bit)
++			continue;
++		if (!igt_crtc_connector_valid(crtc, ctx->connected[idx]))
++			continue;
++
++		ctx->cur_outputs[n_assigned] = ctx->connected[idx];
++		ctx->cur_crtcs[n_assigned] = crtc;
++		if (assign_crtcs_rec(ctx, idx + 1, n_assigned + 1,
++				     used_crtc_mask | bit))
++			return true;
++	}
++
++	return assign_crtcs_rec(ctx, idx + 1, n_assigned, used_crtc_mask);
 +}
 +
- static void run_test(data_t *data)
- {
- 	igt_output_t *output;
--	igt_pipe_crc_t *pipe_crcs[IGT_MAX_PIPES] = { 0 };
- 	igt_crc_t ref_crcs[IGT_MAX_PIPES], new_crcs[IGT_MAX_PIPES];
- 	igt_display_t *display = &data->display;
- 	uint16_t width = 0, height = 0;
-@@ -79,7 +89,8 @@ static void run_test(data_t *data)
- 
- 		mode = NULL;
- 
--		pipe_crcs[crtc->crtc_index] = igt_crtc_crc_new(crtc, IGT_PIPE_CRC_SOURCE_AUTO);
-+		data->pipe_crcs[crtc->crtc_index] =
-+			igt_crtc_crc_new(crtc, IGT_PIPE_CRC_SOURCE_AUTO);
- 
- 		igt_output_set_crtc(output,
- 				    crtc);
-@@ -91,7 +102,9 @@ static void run_test(data_t *data)
- 		igt_plane_set_size(plane, mode->hdisplay, mode->vdisplay);
- 
- 		igt_display_commit2(display, COMMIT_ATOMIC);
--		igt_pipe_crc_collect_crc(pipe_crcs[crtc->crtc_index], &ref_crcs[crtc->crtc_index]);
-+		igt_pipe_crc_collect_crc(data->pipe_crcs[crtc->crtc_index],
-+					 &ref_crcs[crtc->crtc_index]);
-+		igt_plane_set_fb(plane, NULL);
- 		igt_output_set_crtc(output, NULL);
- 	}
- 
-@@ -117,11 +130,21 @@ static void run_test(data_t *data)
- 
- 	/* CRC Verification */
- 	for_each_crtc(display, crtc) {
--		igt_pipe_crc_collect_crc(pipe_crcs[crtc->crtc_index], &new_crcs[crtc->crtc_index]);
-+		igt_pipe_crc_collect_crc(data->pipe_crcs[crtc->crtc_index],
-+					 &new_crcs[crtc->crtc_index]);
- 		igt_assert_crc_equal(&ref_crcs[crtc->crtc_index], &new_crcs[crtc->crtc_index]);
- 	}
- 
--	igt_plane_set_fb(plane, NULL);
-+	free_pipe_crcs(data);
++/**
++ * igt_assign_crtcs_for_outputs:
++ * @display: a pointer to an #igt_display_t structure
++ * @outputs: caller-provided array of at least @max_pairs #igt_output_t pointers
++ * @crtcs: caller-provided array of at least @max_pairs #igt_crtc_t pointers
++ * @max_pairs: maximum number of output/CRTC pairs to assign
++ *
++ * Find a maximum-cardinality 1:1 assignment of connected outputs to distinct
++ * CRTCs respecting each connector's valid CRTC mask, up to @max_pairs.
++ * Does not modify pending display state.
++ *
++ * Returns: Number of assigned output/CRTC pairs written to @outputs and @crtcs.
++ */
++int igt_assign_crtcs_for_outputs(igt_display_t *display,
++				 igt_output_t **outputs,
++				 igt_crtc_t **crtcs, int max_pairs)
++{
++	struct crtc_assign_ctx ctx = {
++		.display = display,
++		.best_outputs = outputs,
++		.best_crtcs = crtcs,
++	};
++	igt_output_t *output;
 +
-+	for_each_crtc(display, crtc) {
-+		plane = igt_crtc_get_plane_type(crtc, DRM_PLANE_TYPE_PRIMARY);
-+		igt_plane_set_fb(plane, NULL);
-+	}
++	if (!display->n_outputs || max_pairs <= 0)
++		return 0;
++
++	ctx.connected = calloc(display->n_outputs, sizeof(*ctx.connected));
++	igt_assert(ctx.connected);
++
 +	for_each_connected_output(display, output)
-+		igt_output_set_crtc(output, NULL);
++		ctx.connected[ctx.n_connected++] = output;
 +
-+	igt_display_commit2(display, COMMIT_ATOMIC);
- 	igt_remove_fb(data->drm_fd, &data->fb);
- }
- 
-@@ -142,8 +165,8 @@ static void test_multipipe(data_t *data, int num_crtcs)
- 
- int igt_main()
++	ctx.target = min(ctx.n_connected, igt_display_n_crtcs(display));
++	ctx.target = min(ctx.target, max_pairs);
++	assign_crtcs_rec(&ctx, 0, 0, 0);
++
++	free(ctx.connected);
++	return ctx.best_count;
++}
++
+ static igt_output_t *igt_crtc_get_output(igt_crtc_t *crtc)
  {
--	data_t data;
--	drmModeResPtr res;
-+	data_t data = {};
-+	drmModeResPtr res = NULL;
+ 	igt_display_t *display = crtc->display;
+diff --git a/lib/igt_kms.h b/lib/igt_kms.h
+index 4e4005665..483c0a5d2 100644
+--- a/lib/igt_kms.h
++++ b/lib/igt_kms.h
+@@ -587,6 +587,9 @@ int  igt_display_drop_events(igt_display_t *display);
+ void igt_display_require_output(igt_display_t *display);
+ void igt_display_require_output_on_crtc(igt_crtc_t *crtc);
+ int igt_display_n_crtcs(igt_display_t *display);
++int igt_assign_crtcs_for_outputs(igt_display_t *display,
++				 igt_output_t **outputs,
++				 igt_crtc_t **crtcs, int max_pairs);
  
- 	igt_fixture() {
- 		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
-@@ -151,6 +174,7 @@ int igt_main()
+ const char *igt_crtc_name(igt_crtc_t *crtc);
  
- 		igt_require_pipe_crc(data.drm_fd);
- 		igt_display_require(&data.display, data.drm_fd);
-+		igt_require(data.display.is_atomic);
- 
- 		res = drmModeGetResources(data.drm_fd);
- 		igt_assert(res);
-@@ -162,7 +186,10 @@ int igt_main()
- 		test_multipipe(&data, res->count_crtcs);
- 
- 	igt_fixture() {
-+		free_pipe_crcs(&data);
-+		igt_remove_fb(data.drm_fd, &data.fb);
- 		drmModeFreeResources(res);
- 		igt_display_fini(&data.display);
-+		drm_close_driver(data.drm_fd);
- 	}
- }
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
