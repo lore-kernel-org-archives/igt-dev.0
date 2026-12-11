@@ -2,76 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C72606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:50:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE612606A688
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GsvqMkIZ
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=dhGXrWvt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C4A4D10E0A9;
-	Fri, 11 Dec 2026 14:50:49 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BD8F11344C
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 459A710E9CA;
+	Fri, 11 Dec 2026 14:51:49 +0000 (UTC)
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com
+ [209.85.218.41])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2E3810E9A8
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:43:30 +0000 (UTC)
+Received: by mail-ej1-f41.google.com with SMTP id
+ a640c23a62f3a-c521de65d01so169729266b.1
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 06:43:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796999668; x=1828535668;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=c1ZQeOQWx+yPWCGVSKzS0cvCwDJi155tAHTH6G2vruA=;
- b=GsvqMkIZzbke3UgSaed329B3CfIp2VTX2aE4tZSmJvq+m+CVBEmR8+Mt
- qDhTYjeuW5QDubqKaTvjLR+72Ism1GkGIRrxhVVgbzfFswEInPCToyfoe
- ALeMjTC3a3qpBeiHrndbi26Ns7km+LcIm3H27iesHCiQsBhBldc+Xtj1o
- CO/2i2nWc05tJoUNO/GMlrjiQCVt5W8rpGz4rYudoJr3bzuZye4ceLDuS
- BmathzGJP+o9GUKrcYGcW/yqMaUfT2DKr5VX4r/95kHS4MJioF7D959ul
- 6ln96y0R84aG8gY8CtcXS1bhCRy8vnbHT0t1YjuviVGEr1vRuPV8GfTh4 A==;
-X-CSE-ConnectionGUID: /Hy7o2V4ReWoYtmBYx+2KA==
-X-CSE-MsgGUID: k6W8U58RQAijBb633ASRPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899754"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5899754"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:47 -0800
-X-CSE-ConnectionGUID: uy0moz/CSPm45z7yjLb/jw==
-X-CSE-MsgGUID: lbduwgZLRE2ht2qrIOhSQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7379575"
-Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:44 -0800
-From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Fri, 11 Dec 2026 15:31:08 +0100
-Subject: [PATCH 16/16] lib/gpgpu_shader: Avoid overwriting shader registers
- in SIP
+ d=ursulin.net; s=google; t=1797000209; x=1797605009; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=H/cyOk+CruRg8PKIQ7Qs0zc9FIKGYB4gWXMll8XXg44=;
+ b=dhGXrWvtAu4JaFdMak6qLlf/0Qa7/hC35bMF9YajKBUWi2R0+s39TJFbY1gJ2zgJ2u
+ wOlsnpTcXjdPZckIH7e62jfAYsywfu2EYhEOS1zUNa4s726tFiZJnaZBHSWB4r+m74GP
+ Cryej+738G75DIMd0sTmWM5cwTbrxJJZm9yxXWwW1PJ9EJ4QBPIsv04KnfU7Fp9JwdGp
+ qL7LAATrYZUlB6Ree4S1pCorQiIUG9BF3GxKY3n1Lu2ARS8HXRlDvX/uIBOrszF0O+IU
+ F/ljcm6CzE40ASFhdY/airTE/fAWacxdblL2SGzdIqmoMraugv6vwxq/RsJZALP7J8O7
+ RPKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797000209; x=1797605009;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=H/cyOk+CruRg8PKIQ7Qs0zc9FIKGYB4gWXMll8XXg44=;
+ b=WOjSDVdtDhu3dUB9BsA7mWj6GHuPLtF1cRjr1ZVd9j0jEXBXP5y4qb7LhddGK6CwzN
+ 9XaYbRYK5/95HlI7r3JrV6ffBJO4eCHd1XyxyJYMrbg9zPM/DjgM5W8Vlf9Q5psbEIgt
+ 4Awq5OWhStMUqEhd3CR3hbdmJICi5WWLFu3/zBMbOXMJbqlgKUY+MiPNjduJ9hexNaTk
+ ED7Hss8CHYKYnwWSd/VrL34H7fOlJ5rwBq7j8xKclpv4qDuR0KhQvZo+GJ6bZKM9kfw5
+ xfhXOxHVaMxVFeqh9z22ZJPwFvmTGrW2z119laMYv2vLagGHW5M4+4eOv2ONa/Pt/gwv
+ YRGQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHY8jp6aK0xZDNMmwPNopndzesiCIPHBLp32sarjZWguvwMKNE2oim6BhKOovb4jryqfFF3X8Bc@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHXHqp97lQk53M8v38x/j69urZPoj2U8NqL2n1tO8ZtrV7DwVNC
+ cMoz7l7nMOI36lGyru3zT6g8wuGI53cXL9ml3FO77nAIKxDDOUaQuUDtZa5sa3GfPq4=
+X-Gm-Gg: AZFdTZdzBLTkjntcPX+39qjZPxdwLjJtbxVNVTnYL7p5A4LF08RA0ptf+9cjlKjustv
+ DvXSv3P6DkIqjSKOEDBEagOYi8QgbQCZwPPSi91aaaNIf0pXWH6zgczRLe94CDWDCReDijjQQ93
+ lLQWEBKTrMeCl6IqhnykiF1MoOfryI838SmvM8c8hL7YL+ZfMiOATOw4TyUdBckZva4fAKluq9u
+ ahv5SeyvCFo8uRFG8SMcP+OCR0PyJXUFGnok8fnWxFKd9v5eNTbZKbaI8jUc3VLBD7g0pxZL0d/
+ DLiqUT9lB7ipKaxLDHkvTyumORfw+1R40r4hlHJQyhHnDVB+dBWwQSdOnhIJ4PuYAn9NusiSuKg
+ SSHIZQhbCm1oO7sky09g6Z4H62I7lqflaPpGRsT7G5fH0C/VK3tacYCmapaQYDuHJKCjkdEFYr5
+ PBvRayGAd4vvok23VaYPvE+AsfJEmxzClzm5cZwLgNLEwcSItfysZntveLwChvS6PIPZDtxLf3z
+ xUj/riEoA50/I+3kZawrrpeDUhkvPBEeDVXzoe2aYhMyh7p71hI+E+EsapmyVHPBe1pxp9Rvb6O
+ jc2iDaf/vE+awCJm3bVLbZ4pf7bcosJo2xashLgW45QqYw==
+X-Received: by 2002:a17:906:9c89:b0:c55:4ffb:cd96 with SMTP id
+ a640c23a62f3a-c55d10fabcbmr229742266b.10.1797000208695; 
+ Fri, 11 Dec 2026 06:43:28 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c55d0656a80sm87863466b.8.2026.12.11.06.43.28
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 06:43:28 -0800 (PST)
+Message-ID: <90d461b8-2f2d-43a5-baed-19a422b4e132@ursulin.net>
+Date: Fri, 11 Dec 2026 14:43:27 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH i-g-t v3 00/12] tools/gputop: add i915 PMU engine
+ monitoring
+To: Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
+ igt-dev@lists.freedesktop.org
+Cc: kamil.konieczny@linux.intel.com, krzysztof.karas@intel.com,
+ krzysztof.niemiec@intel.com
+References: <cover.1796734916.git.sebastian.brzezinka@intel.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <cover.1796734916.git.sebastian.brzezinka@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-xe3p_lib_changes-v1-16-93a5a8f34274@intel.com>
-References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
-In-Reply-To: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
- Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
- Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>
-X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7935;
- i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=1hsRVBjCO3kHHC5Pjt5FDgR32YrXHoXcR5651YpcYUY=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAk3eo27/dcqsiq7ifYNdq363HXfFxo+TzgpW
- v99VDnTJ3eJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJNwAKCRAjYrKT3hD9
- 16/7C/4jfY3gBllD/oN3qeU4pzbiPSxxWoDnNqgsVA0ErWf1CKVXWJ7a0fSHV+syKJV6NI5F3zK
- /xZkHyTvwrjip1/qBlBAO1PR/j5S6QpfGMAqTbLJnP6pur7/XYU41QCrkz+u24HzpZkNZLzaSYB
- csbke6gr2Uu0s0JBW4ord1e75HuasBmaKEhDq3Ah0XyZHX+U7kzsx8xCyNQVycGwmFJvu9Itjpz
- lTz/e0MTKw5E79WF9SK1aKN4mapDc9To76T2qb9+ILkfcDbRLaUGMwN0HbCijiVbbJUYfnzVj+6
- KbLKAmUiRf4/9Aa2y0XKyMXmH0s83OJtEBFvJeubxLNC6zRa2bxOXcSM+n552IlksRp+gRRiJu5
- fyqL8xV8c7Y4PQujETfdsS4qOOF7lHHiYusORNuZonXpTs4rMg+8dM+At3/OAf1kk7zJ7hm2qSj
- k+iZddw41XK91iPBGP4FSdvH7Ec4eOMU8jB8t11bqK60W5TMzd1eB7Ya2XcqglNiZeDQw=
-X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
- fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,181 +89,87 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jakub Legowski <jakub.legowski@intel.com>
 
-The SIP reuses r4/r5, which the application shader uses
-to calculate store addresses and hold payload data. If an
-asynchronous interrupt occurs during address calculation, SIP
-overwrites values still needed by the shader after resume.
+On 08/12/2026 13:08, Sebastian Brzezinka wrote:
+> This series fixes the existing (currently disabled/broken) xe PMU
+> backend for gputop, adds an equivalent i915 PMU backend, and wires
+> both into the main gputop display loop so that per-engine busyness
+> is shown for whichever Intel GPU driver is bound. It also adds
+> tools_test subtests covering engine discovery, graceful handling of
+> denied PMU access, and PMU sampling correctness.
+> 
+> As suggested by Tvrtko, the PMU code that was duplicated between
+> intel_gpu_top and the new backends now lives in one place, a small
+> static library (lib/igt_gputop).
+> 
+> v2:
+>    - pmu_read_multi() stays void for xe: its percentage calculation
+>      doesn't need the time value, unlike i915.
+>    - Simplified the commit message.
+>    - gputop_no_crash_unprivileged now uses igt_system_quiet() instead
+>      of igt_system_cmd()
+> 
+> v3:
+>    - Moved the code shared with intel_gpu_top into a new library,
+>      lib/igt_gputop, used by gputop (xe and i915) and intel_gpu_top
+>      (Tvrtko).
+>    - Reordered the series: xe fixes first, then the library and its
+>      users, then the i915 backend.
+>    - Fixed xe backend struct layout, error handling and leaks, and
+>      count counters per engine; query engines directly instead of via
+>      xe_query.
+>    - A failed PMU read now drops the sample instead of printing from
+>      library code.
+>    - Build the backends as part of gputop and drive them from a table
+>      in the main loop.
+>    - Fixed the tools_test temp file templates and tightened the
+>      sampling check.
+> 
+> Sebastian Brzezinka (12):
+>    tools/gputop/xe_gputop: fix struct layout
+>    tools/gputop/xe_gputop: fix error handling, clean_up index and leaks
+>    tools/gputop/xe_gputop: count counters per engine
+>    lib: add igt_gputop helper library
+>    tools/gputop/xe_gputop: use the shared igt_gputop library
+>    tools/intel_gpu_top: use the shared igt_gputop library
+>    tools/gputop/i915_gputop: add i915 PMU engine monitoring
+>    tools/gputop/xe_gputop: query engines without xe_query
+>    tools/meson: build gputop PMU backends as part of gputop
+>    tools/gputop: integrate i915 and xe PMU engine monitoring
+>    tools/gputop: drive the PMU backends from a table
+>    tests/tools_test: add gputop PMU engine monitoring subtests
 
-The SIP epilogue also overwrites f0.0, potentially changing
-the outcome of a pending conditional branch in the shader.
+I unfortunately have no time to review but on a very quick glance it 
+looks very nice - thank you for working on it, this is the way! :)
 
-Use r6/r7 for SIP AIP stores and f1.0 for the end of SIP
-to avoid these register collisions.
+Tvrtko
 
-Signed-off-by: Jakub Legowski <jakub.legowski@intel.com>
----
- lib/gpgpu_shader.c                   |  6 +--
- lib/gpgpu_shader.c.gen.iga64_codes.c | 94 ++++++++++++++++++------------------
- 2 files changed, 50 insertions(+), 50 deletions(-)
-
-diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index b617dd2761a8..461b1f6a4292 100644
---- a/lib/gpgpu_shader.c
-+++ b/lib/gpgpu_shader.c
-@@ -756,9 +756,9 @@ void gpgpu_shader__write_aip(struct gpgpu_shader *shdr, uint32_t y_offset)
- {
- 	emit_iga64_code(shdr, media_block_write_aip, R"(
- // Payload
--(W)	mov(1)		r5.0:ud		cr0.2:ud
--	SET_THREAD_SPACE_ADDR(r4, 0, ARG(0):ud, 4)
--(W)	STORE_SPACE_DW(r4, r5)
-+(W)	mov(1)		r7.0:ud		cr0.2:ud
-+	SET_THREAD_SPACE_ADDR(r6, 0, ARG(0):ud, 4)
-+(W)	STORE_SPACE_DW(r6, r7)
- 	)", y_offset);
- }
- 
-diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
-index 2cc983f688fc..551f0537e5c5 100644
---- a/lib/gpgpu_shader.c.gen.iga64_codes.c
-+++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
-@@ -423,79 +423,79 @@ struct iga64_template const iga64_code_write_aip[] = {
- 
- struct iga64_template const iga64_code_media_block_write_aip[] = {
- 	{ .gfx_ver = 3500, .size = 52, .code = (const uint32_t []) {
--		0x80000961, 0x05050220, 0x00008020, 0x00000000,
--		0x80000961, 0x04050330, 0x00000104, 0x00000000,
--		0x80000040, 0x04258220, 0x06000124, 0xffffffff,
--		0x80000040, 0x04358220, 0x06000134, 0xffffffff,
--		0x80000040, 0x04458220, 0x06000124, 0xffffffff,
--		0x80000069, 0x04558220, 0x02000014, 0x00000002,
--		0x80001940, 0x04558220, 0x02000454, 0x00000000,
--		0x80000040, 0x04658220, 0x02000064, 0xc0ded000,
--		0x80000061, 0x04754220, 0x00000000, 0x00000003,
--		0x80032033, 0x00000000, 0xf002040c, 0x8007050c,
-+		0x80000961, 0x07050220, 0x00008020, 0x00000000,
-+		0x80000961, 0x06050330, 0x00000104, 0x00000000,
-+		0x80000040, 0x06258220, 0x06000124, 0xffffffff,
-+		0x80000040, 0x06358220, 0x06000134, 0xffffffff,
-+		0x80000040, 0x06458220, 0x06000124, 0xffffffff,
-+		0x80000069, 0x06558220, 0x02000014, 0x00000002,
-+		0x80001940, 0x06558220, 0x02000654, 0x00000000,
-+		0x80000040, 0x06658220, 0x02000064, 0xc0ded000,
-+		0x80000061, 0x06754220, 0x00000000, 0x00000003,
-+		0x80032033, 0x00000000, 0xf002060c, 0x8007070c,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
--		0x80000961, 0x05050220, 0x00008020, 0x00000000,
--		0x80000969, 0x04058220, 0x02000014, 0x00000002,
--		0x80001940, 0x04058220, 0x02000404, 0x00000000,
--		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
--		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
--		0x80001940, 0x04050330, 0x02000104, 0x00000404,
--		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
-+		0x80000961, 0x07050220, 0x00008020, 0x00000000,
-+		0x80000969, 0x06058220, 0x02000014, 0x00000002,
-+		0x80001940, 0x06058220, 0x02000604, 0x00000000,
-+		0x80000040, 0x06158220, 0x02000064, 0xc0ded000,
-+		0x8000195b, 0x06040220, 0x02020604, 0x01240614,
-+		0x80001940, 0x06050330, 0x02000104, 0x00000604,
-+		0x80032031, 0x00000000, 0xfb08060c, 0x00a0070c,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1270, .size = 40, .code = (const uint32_t []) {
--		0x80000961, 0x05050220, 0x00008040, 0x00000000,
--		0x80000969, 0x04058220, 0x02000024, 0x00000002,
--		0x80001940, 0x04058220, 0x02000404, 0x00000000,
--		0x80000040, 0x04258220, 0x020000c4, 0xc0ded000,
--		0x8000195b, 0x04040220, 0x02020404, 0x01440424,
--		0x80001940, 0x04050330, 0x02000104, 0x00000404,
--		0x80009031, 0x00000000, 0xfb08040c, 0x00a0050c,
-+		0x80000961, 0x07050220, 0x00008040, 0x00000000,
-+		0x80000969, 0x06058220, 0x02000024, 0x00000002,
-+		0x80001940, 0x06058220, 0x02000604, 0x00000000,
-+		0x80000040, 0x06258220, 0x020000c4, 0xc0ded000,
-+		0x8000195b, 0x06040220, 0x02020604, 0x01440624,
-+		0x80001940, 0x06050330, 0x02000104, 0x00000604,
-+		0x80009031, 0x00000000, 0xfb08060c, 0x00a0070c,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1260, .size = 40, .code = (const uint32_t []) {
--		0x80000961, 0x05050220, 0x00008020, 0x00000000,
--		0x80000969, 0x04058220, 0x02000014, 0x00000002,
--		0x80001940, 0x04058220, 0x02000404, 0x00000000,
--		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
--		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
--		0x80001940, 0x04050330, 0x02000104, 0x00000404,
--		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
-+		0x80000961, 0x07050220, 0x00008020, 0x00000000,
-+		0x80000969, 0x06058220, 0x02000014, 0x00000002,
-+		0x80001940, 0x06058220, 0x02000604, 0x00000000,
-+		0x80000040, 0x06158220, 0x02000064, 0xc0ded000,
-+		0x8000195b, 0x06040220, 0x02020604, 0x01240614,
-+		0x80001940, 0x06050330, 0x02000104, 0x00000604,
-+		0x80032031, 0x00000000, 0xfb08060c, 0x00a0070c,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1250, .size = 48, .code = (const uint32_t []) {
--		0x80000961, 0x05050220, 0x00008040, 0x00000000,
--		0x80030961, 0x04054220, 0x00000000, 0x00000000,
--		0x80000069, 0x04058220, 0x02000024, 0x00000002,
--		0x80001940, 0x04058220, 0x02000404, 0x00000000,
--		0x80000040, 0x04258220, 0x020000c4, 0xc0ded000,
--		0x80000061, 0x04454220, 0x00000000, 0x00000003,
--		0x80000061, 0x04850220, 0x000000a4, 0x00000000,
-+		0x80000961, 0x07050220, 0x00008040, 0x00000000,
-+		0x80030961, 0x06054220, 0x00000000, 0x00000000,
-+		0x80000069, 0x06058220, 0x02000024, 0x00000002,
-+		0x80001940, 0x06058220, 0x02000604, 0x00000000,
-+		0x80000040, 0x06258220, 0x020000c4, 0xc0ded000,
-+		0x80000061, 0x06454220, 0x00000000, 0x00000003,
-+		0x80000061, 0x06850220, 0x000000a4, 0x00000000,
- 		0x80001901, 0x00010000, 0x00000000, 0x00000000,
--		0x80004031, 0x00000000, 0xc0000414, 0x02a00000,
-+		0x80004031, 0x00000000, 0xc0000614, 0x02a00000,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 0, .size = 44, .code = (const uint32_t []) {
--		0x80000161, 0x05050220, 0x00008040, 0x00000000,
--		0x80030161, 0x04054220, 0x00000000, 0x00000000,
--		0x80000069, 0x04058220, 0x02000024, 0x00000002,
--		0x80000140, 0x04058220, 0x02000404, 0x00000000,
--		0x80000040, 0x04258220, 0x020000c4, 0xc0ded000,
--		0x80000061, 0x04454220, 0x00000000, 0x00000003,
--		0x80000061, 0x04850220, 0x000000a4, 0x00000000,
--		0x80009031, 0x00000000, 0xc0000414, 0x02a00000,
-+		0x80000161, 0x07050220, 0x00008040, 0x00000000,
-+		0x80030161, 0x06054220, 0x00000000, 0x00000000,
-+		0x80000069, 0x06058220, 0x02000024, 0x00000002,
-+		0x80000140, 0x06058220, 0x02000604, 0x00000000,
-+		0x80000040, 0x06258220, 0x020000c4, 0xc0ded000,
-+		0x80000061, 0x06454220, 0x00000000, 0x00000003,
-+		0x80000061, 0x06850220, 0x000000a4, 0x00000000,
-+		0x80009031, 0x00000000, 0xc0000614, 0x02a00000,
- 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
- 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
- 		0x80000101, 0x00010000, 0x00000000, 0x00000000,
-
--- 
-2.55.0
+> 
+>   lib/igt_gputop.c           | 265 ++++++++++++++++++++++++
+>   lib/igt_gputop.h           |  79 +++++++
+>   lib/meson.build            |   9 +
+>   tests/tools_test.c         | 194 ++++++++++++++++++
+>   tools/gputop.c             | 241 ++++++++++++++++------
+>   tools/gputop/i915_gputop.c | 407 +++++++++++++++++++++++++++++++++++++
+>   tools/gputop/i915_gputop.h |  45 ++++
+>   tools/gputop/utils.c       |  51 -----
+>   tools/gputop/utils.h       |  10 +-
+>   tools/gputop/xe_gputop.c   | 243 ++++++++++++----------
+>   tools/gputop/xe_gputop.h   |  24 +--
+>   tools/intel_gpu_top.c      |  71 ++-----
+>   tools/meson.build          |  13 +-
+>   13 files changed, 1359 insertions(+), 293 deletions(-)
+>   create mode 100644 lib/igt_gputop.c
+>   create mode 100644 lib/igt_gputop.h
+>   create mode 100644 tools/gputop/i915_gputop.c
+>   create mode 100644 tools/gputop/i915_gputop.h
+>   delete mode 100644 tools/gputop/utils.c
+> 
 
