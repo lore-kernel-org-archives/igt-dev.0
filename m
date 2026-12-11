@@ -2,28 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39BE606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 15:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 327FF606A330
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 16:52:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HY9Juvzz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C42F113479;
-	Fri, 11 Dec 2026 15:19:47 +0000 (UTC)
-Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C976113473;
- Fri, 11 Dec 2026 15:18:43 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7733516182269551445=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id DC95610E28F;
+	Fri, 11 Dec 2026 16:52:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 432E910EE2E
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:51:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797007892; x=1828543892;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=7iVzmSPgzGipFO25boNu7TVlAo6yMCml1k2aYxgne3M=;
+ b=HY9JuvzzRt2l+cL6kbvQqEEkk2xwRuKlm7x03r5K/bYGq08TGEQLOxQe
+ JpD+uSfXxXQZHitrf8n/ubE13RSZ7YdGO0/cRK+tK/8NC6VY58l1mcb8F
+ X4n6DXnlc6BeGYH7x6DGO+1nubplcoqj0NqJtq5SHyCPuEn61AWTDVcDR
+ f5hszbFZStSi144JRDzwPUII3T8hEqR47RPIN5jmrVjmEsA/TybubRYhQ
+ tgL2Kwico0EQlna7IMn95a+vQNiCgvuYKDeZ1zFYGx7H/tO50ZnzYR3zq
+ UiHMbTgK637S9l/BmaubY7Tnjzu60cgtsYk50/GVZSgu+YZDawJrW24Bd A==;
+X-CSE-ConnectionGUID: XeWBK/lySoWp5nd0GV1k4Q==
+X-CSE-MsgGUID: /FvoitO9SiyD21yoFQM6UQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="790318"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="790318"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 08:51:31 -0800
+X-CSE-ConnectionGUID: 0NMlRt4CTxaFCxvGLQ2QRg==
+X-CSE-MsgGUID: 17SUXT91SGu55k8RkljSGw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15688838"
+Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 08:51:29 -0800
+Date: Fri, 11 Dec 2026 17:51:09 +0100
+From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+To: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
+Cc: igt-dev@lists.freedesktop.org, soham.purkait@intel.com, 
+ badal.nilawar@intel.com, riana.tauro@intel.com, anshuman.gupta@intel.com, 
+ raag.jadav@intel.com, mallesh.koujalagi@intel.com, sk.anirban@intel.com
+Subject: Re: [PATCH v3 1/4] tests/xe_err_injection: add CPER tracefs event
+ format validation
+Message-ID: <lrx2rxtslg4o7bevixtl4t2balzsw3cs24sot4cj2xr5rd2dis@7ol4xkmmdgb5>
+Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
+ Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>,
+ igt-dev@lists.freedesktop.org, soham.purkait@intel.com, 
+ badal.nilawar@intel.com, riana.tauro@intel.com, anshuman.gupta@intel.com, 
+ raag.jadav@intel.com, mallesh.koujalagi@intel.com, sk.anirban@intel.com
+References: <20261116145410.1649875-1-ravi.kishore.koppuravuri@intel.com>
+ <20261116145410.1649875-2-ravi.kishore.koppuravuri@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/kms=5Fvrr=3A_Add_fu?=
- =?utf-8?q?ll-range_refresh_rate_testing_=28rev7=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Lee Shawn C" <shawn.c.lee@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 11 Dec 2026 15:18:43 -0000
-Message-ID: <179700232337.9339.12474883554560257848@d490b13fa482>
-X-Patchwork-Hint: ignore
-References: <20261209054821.1548023-1-shawn.c.lee@intel.com>
-In-Reply-To: <20261209054821.1548023-1-shawn.c.lee@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261116145410.1649875-2-ravi.kishore.koppuravuri@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,134 +72,95 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7733516182269551445==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Ravi,
+On 2026-11-16 at 20:24:07 +0530, Ravi Kishore Koppuravuri wrote:
 
-== Series Details ==
+small nit about prefix in subject, imho better insert 'intel/':
 
-Series: tests/kms_vrr: Add full-range refresh rate testing (rev7)
-URL   : https://patchwork.freedesktop.org/series/167747/
-State : success
+[PATCH v3 1/4] tests/intel/xe_err_injection: add CPER tracefs event format validation
 
-== Summary ==
+This aplly also to other patches in this series.
 
-CI Bug Log - changes from IGT_9236 -> IGTPW_16307
-====================================================
+> Add CPER tracefs paths and verify that the existence of xe_error_cper
 
-Summary
--------
+Please deciper CPER here.
 
-  **SUCCESS**
+> event and cper_on_query sysfs entry, exposes the expected format fields,
+> and supports enable/disable through tracefs and sysfs.
+> 
+> Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
+> ---
+> v3:
+>   - Introduced validation of configuring cper_on_query sysfs entry for CPER records
+> ---
+>  tests/intel/xe_cper.h          |  21 ++++
+>  tests/intel/xe_err_injection.c | 180 +++++++++++++++++++++++++++++++++
+>  2 files changed, 201 insertions(+)
+>  create mode 100644 tests/intel/xe_cper.h
+> 
+> diff --git a/tests/intel/xe_cper.h b/tests/intel/xe_cper.h
+> new file mode 100644
+> index 000000000..706c63715
+> --- /dev/null
+> +++ b/tests/intel/xe_cper.h
+> @@ -0,0 +1,21 @@
+> +/* SPDX-License-Identifier: MIT */
+> +/*
+> + * Copyright © 2026 Intel Corporation
+> + */
+> +
+> +#ifndef XE_CPER_H
+> +#define XE_CPER_H
+> +
 
-  No regressions found.
+Here also write a comment what CPER means.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/index.html
+Regards,
+Kamil
 
-Participating hosts (40 -> 38)
-------------------------------
-
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16307 that come from known issues:
-
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9236/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9236 -> IGTPW_16307
-
-  CI-20190529: 20190529
-  CI_DRM_19721: 84809ed2c661f63bfb532ed879e882234ff70740 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16307: 16307
-  IGT_9236: 9236
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/index.html
-
---===============7733516182269551445==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/kms_vrr: Add full-range refresh rate testing (rev7)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/167747/">https://patchwork.freedesktop.org/series/167747/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9236 -&gt; IGTPW_16307</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/index.html</p>
-<h2>Participating hosts (40 -&gt; 38)</h2>
-<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16307 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9236/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16307/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9236 -&gt; IGTPW_16307</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19721: 84809ed2c661f63bfb532ed879e882234ff70740 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16307: 16307<br />
-  IGT_9236: 9236</p>
-
-</body>
-</html>
-
---===============7733516182269551445==--
+> +/* tracefs paths */
+> +#define TRACEFS_ROOT		"/sys/kernel/tracing"
+> +#define XE_CPER_EVENT_DIR	TRACEFS_ROOT "/events/xe/xe_error_cper"
+> +#define XE_CPER_ENABLE		XE_CPER_EVENT_DIR "/enable"
+> +#define XE_CPER_FORMAT		XE_CPER_EVENT_DIR "/format"
+> +#define TRACEFS_TRACE_PIPE	TRACEFS_ROOT "/trace_pipe"
+> +#define TRACEFS_TRACE		TRACEFS_ROOT "/trace"
+> +#define TRACEFS_TRACE_CLEAR	TRACEFS_ROOT "/trace"
+> +
+> +/* Timeout waiting for a trace event to appear (seconds) */
+> +#define CPER_EVENT_TIMEOUT_SEC		10
+> +
+> +#endif /* XE_CPER_H */
+> diff --git a/tests/intel/xe_err_injection.c b/tests/intel/xe_err_injection.c
+> index 74ae9b243..6efe092c7 100644
+> --- a/tests/intel/xe_err_injection.c
+> +++ b/tests/intel/xe_err_injection.c
+> @@ -18,13 +18,17 @@
+>  #include <string.h>
+>  #include <time.h>
+>  #include <unistd.h>
+> +#include <sys/types.h>
+> +#include <sys/stat.h>
+>  
+>  #include "igt.h"
+> +#include "lib/igt_device.h"
+>  #include "lib/igt_drm_ras_nl.h"
+>  #include "lib/intel_chipset.h"
+>  #include "lib/intel_reg.h"
+>  #include "lib/intel_compute.h"
+>  
+> +#include "xe_cper.h"
+>  #include "xe_drm.h"
+>  #include "xe/xe_ioctl.h"
+>  #include "xe/xe_mmio.h"
+> @@ -531,6 +535,163 @@ static void require_cri_gpu(int fd)
+>  		      "This test requires CRI GPU, but found device ID 0x%04x\n", dev_id);
+[cut]
