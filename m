@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4D1606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B7E606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:42:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QUzvypYm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UxmQjUq4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08425113461;
-	Fri, 11 Dec 2026 14:41:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25EF910E397;
+	Fri, 11 Dec 2026 14:42:01 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4A60113451
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:03 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D58411344B
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796999644; x=1828535644;
+ t=1796999647; x=1828535647;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=5FcSrEQShUIj6nUWqBFNo8uPQXF/U3FUrTxwrcbgS7k=;
- b=QUzvypYm1EASKUTYz6ZTYhXb2S3ewO2ozGkd8XYY/GUyGv8JoXSKPnLK
- uL5grP6rEyFo7km/u7PeBYGZIdAOnUYHKepO72BhZUD4PzaymVEEHLcCB
- tiB2caQQK3+GDnGKSnybknpYxrG3R9gq/yt/WRJwS7sbEOZNwHm6PWC90
- Go2ZAZJT3zu/ZpyZVYTWbgWrlBx5cnfR02U4VnHhIucRlbXnzccuNeY1z
- hiN9XVNYe/P0+My1EcAFC/3zhKJondOlWv60qBPy5Hk8+UJ1udx9Cwv9M
- DgDxPUtpZ4bjSVyYUVZaoYWgqdHd2u8oi03dIRY4QAYnshifONA7J3unH g==;
-X-CSE-ConnectionGUID: dSubFWZJR8aFFt6QEWguyA==
-X-CSE-MsgGUID: 5h/qVNEiR3aFJHc1k5g1yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899688"
+ bh=fJhCrTHJAyNlSLhD2aZY4MXHk+UqGl9T+LyW3hPykN8=;
+ b=UxmQjUq4S/m0/wodxQ2ntjFEoQSF9NYQJXAZwovZNvZqXkHiGj2SNrTd
+ tSxTULWoZy4hbiL0ioDYbzlWyUd5v/5BwhiogNgf53jglcnfYEHHYN6dU
+ p5Y0ii+mtgzdyste2wzDHjGzLZy/Mxmi7ACjCj8cEzGsCFCV7UNGs14nO
+ 7n+/J46wKFEQyVvIsPbxFfiLoKyTOr5iJL/nOwRGlZIeLx6ERZIFTvAcs
+ ByOFF9rbf51QHl/5lyjL3cy3skJ2NE0LmpfMD96mTcpvrtCrSgYUJMggU
+ lgt59chs4QNkUnKmJFkIfi/WD4UFbnx0x7S2P6l2J+LbKWoiQvHQI2C0x w==;
+X-CSE-ConnectionGUID: Qqqu7dV3Qnq3Zv3LIybkOg==
+X-CSE-MsgGUID: IFQH2LjCR5eJvDj/6Oeipw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899703"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5899688"
+   d="scan'208";a="5899703"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:23 -0800
-X-CSE-ConnectionGUID: R5xIw1N9Q5mSMfFXMUIC7Q==
-X-CSE-MsgGUID: Q6q0Pd3HSUu05Mhh6Q6uag==
+ 11 Dec 2026 06:33:27 -0800
+X-CSE-ConnectionGUID: A1U5D59eQ+q2iNGtFnL9VQ==
+X-CSE-MsgGUID: sEhINmafTwGwVy2BFnp/3Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7379494"
+   d="scan'208";a="7379510"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:21 -0800
+ 11 Dec 2026 06:33:24 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Fri, 11 Dec 2026 15:30:54 +0100
-Subject: [PATCH 02/16] lib/gpu_cmds: pass shader to
- xe*_fill_interface_descriptor
+Date: Fri, 11 Dec 2026 15:30:56 +0100
+Subject: [PATCH 04/16] lib/gpu_cmds: allow configure SLM and GRF settings
+ per test in generic way
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-xe3p_lib_changes-v1-2-93a5a8f34274@intel.com>
+Message-Id: <20261211-xe3p_lib_changes-v1-4-93a5a8f34274@intel.com>
 References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
 In-Reply-To: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -58,18 +58,18 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Jakub Legowski <jakub.legowski@intel.com>, 
  Andrzej Hajda <andrzej.hajda@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5961;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10835;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=cjavTbZmUKkYLnMTZrd7qn89bFD093CW+B1t7RFo6FI=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAkxfT/ppFhN7/zBGmJDkZ2Kl/5QxGdGBJ81r
- K8sBe/PPNqJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJMQAKCRAjYrKT3hD9
- 1w/LC/96Cqz1MWTUVoeQpC7YwWUlazMskGqx/R/NTilKh2II5sCBxa8navcUXR1SAhpsgOaXuLe
- 74cIgd1RWjU1SMRosDgQkibPwHKwZdid4KRrMI1iexrJ/BybAjEcV4gc7l5UXubu4dsOTxle76d
- NT7K9MzWpX0Z6v/jqDC89gK426Wd7Akoc7Zaw82E1nbTXEUq+RcXPAue7NocECja2qz1WOI8ape
- +SnVIcBe3dPRpj6+dOsQioJB/koXEZxneNaIJ5wvbTUVw/s4/RgG2oxrsKY2KJ+dXcJY/079RIf
- sHPgcn4GWZZxLvUjaG37Y6hOvZPbBbPAjhwtD8qASLs9beIFtRCDMbYjxXAzVBxa3/O4/yAdCZs
- +zB5y5KWiC/AW67Uj8YXwKUFZ8lA22y42QozM9c/sU9M5hbUqglH6xoCQNyxmI2wFYKYmjgXHpv
- bHLCchE3ywl1jLBoJauqfnIFeH+TfvVLztrJEXK4kcn4CQxMxtKHzNhXPGct+Yjk3O1fU=
+ bh=EB9Sy8CZnaC0jnu49UKZagHdAd6cZr0aFVRbU0RUv2k=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAkyyVBblCSIZ0NW6aFPlcJUtf0F1fLXLnkUH
+ vijczg3bDiJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJMgAKCRAjYrKT3hD9
+ 1/0tC/46/Hvh9vX9UVqCgTxjr1h98JVwPKP0VFfhMjzUk+yQqHYXVgIzYi8aDUBms2FwhrjgvvI
+ YMlqbr2sbMH6eGsjor+QrE6zpxKqY1Boson/UA5gNiVuyxTAvu8RGd6nSdHen3YvU9cuTjdnUNq
+ nN2d5zuBNmuUSeZmOXL0+MwIwpxawk7/pPTMWSe8LoKfFKOQvOBZV7fKcUU7CwxblkskUlCo70L
+ XML9XLEyvaX7O0me5hLsJ2pw0pqHWRNppNcLQO1fZ086RBCEL4FYcEmJ3MlDrbn4IAYpIqQNEC2
+ cOdSaXicgVFFgBGJOjSCvgXNJegBqsAlAVXmMNbau1CA2bRSGBB4+zdEPdmwrPjFPXD6VOOtVli
+ kQw+EyvcEc97wrrqs/1qfvlaH4dBnZJ0tMIQb51YfSrwLCU39iBFmyhAp4WtiPgIqwQx3MgEVVb
+ aqByjekElxkT55L3Pymdl0QWYm9S68axwwaZVoiirx3ZkpbxL7A/YpNdVHSPYtThjkj4A=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -90,172 +90,331 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe*_fill_interface_descriptor uses already multiple fields from
-gpgpu_shader and will use more in the future.
-Passing the shader as an argument will allow avoid:
-- extending argument list of the function every time new setting is added,
-- using workarounds, like patching interface descriptor later.
+Some future tests will require specific configuration of shared local
+memory and number of registers per thread. Since the configuration depends
+on the platform let's make it in generic way from shader point of view.
+This way we can avoid playing with different enums in the tests.
 
 Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
- lib/gpgpu_fill.c              |  6 ++----
- lib/gpgpu_shader.c            |  6 ++----
- lib/gpu_cmds.c                | 15 +++++----------
- lib/gpu_cmds.h                |  9 ++++-----
- tests/intel/xe_cw_post_sync.c |  6 ++----
- 5 files changed, 15 insertions(+), 27 deletions(-)
+ lib/gpgpu_shader.c | 88 ++++++++++++++++++++----------------------------------
+ lib/gpgpu_shader.h | 16 ++--------
+ lib/gpu_cmds.c     | 73 +++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 103 insertions(+), 74 deletions(-)
 
-diff --git a/lib/gpgpu_fill.c b/lib/gpgpu_fill.c
-index 855dd5fdc2c6..ccc3754f4052 100644
---- a/lib/gpgpu_fill.c
-+++ b/lib/gpgpu_fill.c
-@@ -458,8 +458,7 @@ void xehp_gpgpu_fillfunc(int fd,
- 	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
- 
- 	kernel = __xehp_gpgpu_kernel(fd, buf);
--	xehp_fill_interface_descriptor(ibb, buf, kernel->instr,
--				       kernel->size * 4, &idd);
-+	xehp_fill_interface_descriptor(ibb, buf, kernel, &idd);
- 	gpgpu_shader_destroy(kernel);
- 
- 	intel_bb_ptr_set(ibb, 0);
-@@ -498,8 +497,7 @@ void xe3p_gpgpu_fillfunc(int fd,
- 	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
- 
- 	kernel = __xe3p_gpgpu_kernel(fd);
--	xe3p_fill_interface_descriptor(ibb, buf, kernel->instr,
--				       kernel->size * 4, &idd);
-+	xe3p_fill_interface_descriptor(ibb, kernel, &idd);
- 	gpgpu_shader_destroy(kernel);
- 
- 	intel_bb_ptr_set(ibb, 0);
 diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index c0f7214e4874..a86d62dc456f 100644
+index b5c219eeb5ba..407ce637ced5 100644
 --- a/lib/gpgpu_shader.c
 +++ b/lib/gpgpu_shader.c
-@@ -168,8 +168,7 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
- 
- 	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
- 
--	xehp_fill_interface_descriptor(ibb, target, shdr->instr,
--				       4 * shdr->size, &idd);
-+	xehp_fill_interface_descriptor(ibb, target, shdr, &idd);
+@@ -172,9 +172,6 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
  	idd.desc2.illegal_opcode_exception_enable = shdr->illegal_opcode_exception_enable;
  	idd.desc5.num_threads_in_tg = shdr->num_threads_in_tg;
  
-@@ -221,8 +220,7 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
- 
- 	intel_bb_add_intel_buf(ibb, target, true);
- 	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
--	xe3p_fill_interface_descriptor(ibb, target, shdr->instr,
--				       4 * shdr->size, &idd);
-+	xe3p_fill_interface_descriptor(ibb, shdr, &idd);
- 	idd.dw02.illegal_opcode_exception_enable = shdr->illegal_opcode_exception_enable;
+-	if (shdr->vrt != VRT_DISABLED)
+-		idd.desc2.registers_per_thread = shdr->vrt;
+-
  	if (sip && sip->size)
  		sip_offset = fill_sip(ibb, sip->instr, 4 * sip->size);
+ 	else
+@@ -336,7 +333,6 @@ struct gpgpu_shader *gpgpu_shader_create(int fd)
+ 	shdr->large_grf_mode = false;
+ 	shdr->simd_size = 16;  /* Default SIMD size */
+ 	shdr->hw_local_id_generation = false;
+-	shdr->vrt = VRT_DISABLED;
+ 	shdr->exceptions = 0xffff0000;
+ 	igt_assert(shdr->code);
+ 
+@@ -375,19 +371,6 @@ void gpgpu_shader_dump(struct gpgpu_shader *shdr)
+ 			 shdr->instr[i][2], shdr->instr[i][3]);
+ }
+ 
+-/**
+- * gpgpu_shader_set_vrt:
+- * @shdr: shader to be modified
+- * @vrt: one of accepted VRT modes
+- *
+- * Sets variable register per thread mode for given shader.
+- */
+-void gpgpu_shader_set_vrt(struct gpgpu_shader *shdr, enum gpgpu_shader_vrt_modes vrt)
+-{
+-	igt_assert(vrt == VRT_DISABLED || shdr->gfx_ver >= 3000);
+-	shdr->vrt = vrt;
+-}
+-
+ struct max_threads_config {
+ 	bool large_grf_mode;
+ 	uint32_t simd_size;
+@@ -425,13 +408,13 @@ static uint32_t compute_max_threads_in_tg_xe2(bool large_grf_mode,
+ }
+ 
+ struct vrt_max_threads_config {
+-	enum gpgpu_shader_vrt_modes register_size;
++	uint32_t register_size;
+ 	uint32_t simd_size;
+ 	bool hw_local_id_generation;
+ 	uint32_t max_threads;
+ };
+ 
+-static uint32_t compute_max_threads_in_tg_xe3(enum gpgpu_shader_vrt_modes register_size,
++static uint32_t compute_max_threads_in_tg_xe3(uint32_t register_size,
+ 					      uint32_t simd_size,
+ 					      bool hw_local_id_generation)
+ {
+@@ -439,42 +422,42 @@ static uint32_t compute_max_threads_in_tg_xe3(enum gpgpu_shader_vrt_modes regist
+ 	static const struct vrt_max_threads_config configs[] = {
+ 		/* register_size, simd_size, hw_local_id_gen, max_threads */
+ 		/* Reg-size <= 128: SIMD16 always allows 64 threads */
+-		{ VRT_32,  16, false, 64 },
+-		{ VRT_32,  16, true,  64 },
+-		{ VRT_64,  16, false, 64 },
+-		{ VRT_64,  16, true,  64 },
+-		{ VRT_96,  16, false, 64 },
+-		{ VRT_96,  16, true,  64 },
+-		{ VRT_128, 16, false, 64 },
+-		{ VRT_128, 16, true,  64 },
++		{ 32,  16, false, 64 },
++		{ 32,  16, true,  64 },
++		{ 64,  16, false, 64 },
++		{ 64,  16, true,  64 },
++		{ 96,  16, false, 64 },
++		{ 96,  16, true,  64 },
++		{ 128, 16, false, 64 },
++		{ 128, 16, true,  64 },
+ 		/* Reg-size <= 128: */
+-		{ VRT_32,  32, false, 64 },
+-		{ VRT_32,  32, true,  32 },
+-		{ VRT_64,  32, false, 64 },
+-		{ VRT_64,  32, true,  32 },
+-		{ VRT_96,  32, false, 64 },
+-		{ VRT_96,  32, true,  32 },
+-		{ VRT_128, 32, false, 64 },
+-		{ VRT_128, 32, true,  32 },
++		{ 32,  32, false, 64 },
++		{ 32,  32, true,  32 },
++		{ 64,  32, false, 64 },
++		{ 64,  32, true,  32 },
++		{ 96,  32, false, 64 },
++		{ 96,  32, true,  32 },
++		{ 128, 32, false, 64 },
++		{ 128, 32, true,  32 },
+ 		/* Reg-size 160 */
+-		{ VRT_160, 16, false, 48 },
+-		{ VRT_160, 16, true,  48 },
+-		{ VRT_160, 32, false, 48 },
+-		{ VRT_160, 32, true,  32 },
++		{ 160, 16, false, 48 },
++		{ 160, 16, true,  48 },
++		{ 160, 32, false, 48 },
++		{ 160, 32, true,  32 },
+ 		/* Reg-size 192 */
+-		{ VRT_192, 16, false, 40 },
+-		{ VRT_192, 16, true,  40 },
+-		{ VRT_192, 32, false, 40 },
+-		{ VRT_192, 32, true,  32 },
++		{ 192, 16, false, 40 },
++		{ 192, 16, true,  40 },
++		{ 192, 32, false, 40 },
++		{ 192, 32, true,  32 },
+ 		/* Reg-size 256 */
+-		{ VRT_256, 16, false, 32 },
+-		{ VRT_256, 16, true,  32 },
+-		{ VRT_256, 32, false, 32 },
+-		{ VRT_256, 32, true,  32 },
++		{ 256, 16, false, 32 },
++		{ 256, 16, true,  32 },
++		{ 256, 32, false, 32 },
++		{ 256, 32, true,  32 },
+ 	};
+ 
+ 	for (int i = 0; i < ARRAY_SIZE(configs); i++) {
+-		if (configs[i].register_size == register_size &&
++		if (configs[i].register_size >= register_size &&
+ 		    configs[i].simd_size == simd_size &&
+ 		    configs[i].hw_local_id_generation == hw_local_id_generation)
+ 			return configs[i].max_threads;
+@@ -496,8 +479,6 @@ static uint32_t compute_max_threads_in_tg_xe3(enum gpgpu_shader_vrt_modes regist
+  */
+ uint32_t gpgpu_shader__get_max_threads_in_tg(struct gpgpu_shader *shdr)
+ {
+-	enum gpgpu_shader_vrt_modes register_size = shdr->vrt;
+-
+ 	/* Not implemented for Xe platforms  */
+ 	if (shdr->gfx_ver < 2000)
+ 		return 1;
+@@ -509,12 +490,7 @@ uint32_t gpgpu_shader__get_max_threads_in_tg(struct gpgpu_shader *shdr)
+ 						     shdr->hw_local_id_generation);
+ 	}
+ 
+-	/* Xe3 platforms */
+-	if (shdr->vrt == VRT_DISABLED) {
+-		/* BSpec: 60258 */
+-		register_size = shdr->large_grf_mode ? VRT_256 : VRT_128;
+-	}
+-	return compute_max_threads_in_tg_xe3(register_size, shdr->simd_size,
++	return compute_max_threads_in_tg_xe3(shdr->grfs_per_thread, shdr->simd_size,
+ 					     shdr->hw_local_id_generation);
+ }
+ 
+diff --git a/lib/gpgpu_shader.h b/lib/gpgpu_shader.h
+index 082cadd3e3ed..8c90221124c0 100644
+--- a/lib/gpgpu_shader.h
++++ b/lib/gpgpu_shader.h
+@@ -13,17 +13,6 @@
+ struct intel_bb;
+ struct intel_buf;
+ 
+-enum gpgpu_shader_vrt_modes {
+-	VRT_32 = 0x0,
+-	VRT_64 = 0x1,
+-	VRT_96 = 0x2,
+-	VRT_128 = 0x3,
+-	VRT_160 = 0x4,
+-	VRT_192 = 0x5,
+-	VRT_256 = 0x7,
+-	VRT_DISABLED,
+-};
+-
+ struct gpgpu_shader {
+ 	uint32_t gfx_ver;
+ 	uint32_t size;
+@@ -39,7 +28,8 @@ struct gpgpu_shader {
+ 	bool large_grf_mode;
+ 	uint32_t simd_size;
+ 	bool hw_local_id_generation;
+-	enum gpgpu_shader_vrt_modes vrt;
++	int grfs_per_thread;
++	int slm_size;
+ };
+ 
+ struct iga64_template {
+@@ -80,8 +70,6 @@ static inline uint32_t gpgpu_shader_last_instr(struct gpgpu_shader *shdr)
+ 	return shdr->size / 4 - 1;
+ }
+ 
+-void gpgpu_shader_set_vrt(struct gpgpu_shader *shdr, enum gpgpu_shader_vrt_modes vrt);
+-
+ uint32_t gpgpu_shader__get_max_threads_in_tg(struct gpgpu_shader *shdr);
+ 
+ void fill_inline_data(uint32_t *inline_data, uint64_t target_offset,
 diff --git a/lib/gpu_cmds.c b/lib/gpu_cmds.c
-index 4bf207202ee8..cc2ded19215d 100644
+index 86f58ca5fe20..6a87b1a423ee 100644
 --- a/lib/gpu_cmds.c
 +++ b/lib/gpu_cmds.c
-@@ -22,6 +22,7 @@
-  *
-  */
- 
-+#include "gpgpu_shader.h"
- #include "gpu_cmds.h"
- #include "intel_mocs.h"
- #include "xe/xe_util.h"
-@@ -880,20 +881,16 @@ void xelp_emit_vfe_state(struct intel_bb *ibb, uint32_t threads,
+@@ -881,6 +881,38 @@ void xelp_emit_vfe_state(struct intel_bb *ibb, uint32_t threads,
  			      curbe_size, legacy_mode);
  }
  
--/*
-- * XEHP
-- */
- void
- xehp_fill_interface_descriptor(struct intel_bb *ibb,
- 			       struct intel_buf *dst,
--			       const uint32_t kernel[][4],
--			       size_t size,
-+			       const struct gpgpu_shader *shdr,
- 			       struct xehp_interface_descriptor_data *idd)
- {
- 	uint32_t binding_table_offset, kernel_offset;
- 
- 	binding_table_offset = fill_binding_table(ibb, dst);
--	kernel_offset = gen7_fill_kernel(ibb, kernel, size);
-+	kernel_offset = gen7_fill_kernel(ibb, shdr->instr, 4 * shdr->size);
- 
- 	memset(idd, 0, sizeof(*idd));
- 	idd->desc0.kernel_start_pointer = (kernel_offset >> 6);
-@@ -912,14 +909,12 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
- 
- void
- xe3p_fill_interface_descriptor(struct intel_bb *ibb,
--			       struct intel_buf *dst,
--			       const uint32_t kernel[][4],
--			       size_t size,
-+			       const struct gpgpu_shader *shdr,
- 			       struct xe3p_interface_descriptor_data *idd)
- {
- 	uint64_t kernel_offset;
- 
--	kernel_offset = gen7_fill_kernel(ibb, kernel, size);
-+	kernel_offset = gen7_fill_kernel(ibb, shdr->instr, 4 * shdr->size);
- 	kernel_offset += ibb->batch_offset;
- 	kernel_offset = xe_canonical_va(ibb->fd, kernel_offset);
- 
-diff --git a/lib/gpu_cmds.h b/lib/gpu_cmds.h
-index 5f0b0d688d84..ddfe0da656cc 100644
---- a/lib/gpu_cmds.h
-+++ b/lib/gpu_cmds.h
-@@ -39,6 +39,8 @@
- #include "intel_bufops.h"
- #include <assert.h>
- 
-+struct gpgpu_shader;
++static int __lower_bound(int val, const int *arr, int size)
++{
++	for (int i = 0; i < size; ++i) {
++		if (arr[i] >= val)
++			return i;
++	}
++	return -1;
++}
 +
- struct xe3p_cw2_interrupt_data {
- 	uint32_t post_sync_op;
- 	uint64_t post_sync_addr;
-@@ -132,8 +134,7 @@ gen7_emit_media_objects(struct intel_bb *ibb,
++#define NOPAREN(...) __VA_ARGS__
++#define lookup_lower_bound(_key, _keys, _vals) ({				\
++	static const int keys[] = { NOPAREN _keys }, vals[] = { NOPAREN _vals };\
++	int size = ARRAY_SIZE(keys), i;						\
++										\
++	igt_assert_eq(size, ARRAY_SIZE(vals));					\
++	i = __lower_bound(_key, keys, size);					\
++	igt_assert_lte(0, i);							\
++	vals[i];								\
++})
++
++/* bspec: 56593 */
++static void idd_set_grfs_per_thread(struct xehp_interface_descriptor_data *idd,
++				    const struct gpgpu_shader *shdr)
++{
++	if (shdr->gfx_ver < 3000)
++		return;
++
++	idd->desc2.registers_per_thread = lookup_lower_bound(shdr->grfs_per_thread,
++		(32, 64, 96, 128, 160, 192, 256),
++		( 0,  1,  2,   3,   4,   5,   7));
++}
++
  void
  xehp_fill_interface_descriptor(struct intel_bb *ibb,
  			       struct intel_buf *dst,
--			       const uint32_t kernel[][4],
--			       size_t size,
-+			       const struct gpgpu_shader *shdr,
- 			       struct xehp_interface_descriptor_data *idd);
+@@ -897,6 +929,8 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
  
- void
-@@ -141,9 +142,7 @@ xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions
+ 	idd->desc2.single_program_flow = 1;
+ 	idd->desc2.floating_point_mode = GEN8_FLOATING_POINT_IEEE_754;
++	if (shdr->grfs_per_thread)
++		idd_set_grfs_per_thread(idd, shdr);
  
+ 	idd->desc3.sampler_count = 0;      /* 0 samplers used */
+ 	idd->desc3.sampler_state_pointer = 0;
+@@ -907,6 +941,25 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
+ 	idd->desc5.num_threads_in_tg = 1;
+ }
+ 
++/* bspec: 77779 */
++static void idd2_set_grfs_per_thread(struct xe3p_interface_descriptor_data *idd,
++				     const struct gpgpu_shader *shdr)
++{
++	idd->dw02.registers_per_thread = lookup_lower_bound(shdr->grfs_per_thread,
++		(16, 32, 48, 64, 80, 96, 128, 160, 256),
++		( 0,  1,  2,  3,  4,  5,   7,   9,  15));
++}
++
++/* bspec: 75546 */
++static void idd2_set_slm_size(struct xe3p_interface_descriptor_data *idd,
++		     const struct gpgpu_shader *shdr)
++{
++	int v = lookup_lower_bound(shdr->slm_size,
++		(0, 1, 2,  3, 4,  5,  6,  7, 8,  9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 48, 64, 96, 128, 192, 256, 320, 384),
++		(0, 1, 2, 16, 3, 17, 18, 19, 4, 20, 21, 22, 23, 24, 25, 26,  5,  8,  6,  9,  7, 10,  11,  12,  13,  14,  15));
++	idd->dw05.shared_local_memory_size = v;
++}
++
  void
  xe3p_fill_interface_descriptor(struct intel_bb *ibb,
--			       struct intel_buf *dst,
--			       const uint32_t kernel[][4],
--			       size_t size,
-+			       const struct gpgpu_shader *shdr,
- 			       struct xe3p_interface_descriptor_data *idd);
+ 			       const struct gpgpu_shader *shdr,
+@@ -928,11 +981,17 @@ xe3p_fill_interface_descriptor(struct intel_bb *ibb,
+ 	idd->dw02.single_program_flow = 1;
+ 	idd->dw02.floating_point_mode = GEN8_FLOATING_POINT_IEEE_754;
  
- void
-diff --git a/tests/intel/xe_cw_post_sync.c b/tests/intel/xe_cw_post_sync.c
-index 49d2c2e871b8..b679b0f29d57 100644
---- a/tests/intel/xe_cw_post_sync.c
-+++ b/tests/intel/xe_cw_post_sync.c
-@@ -142,10 +142,8 @@ static void *thread1_fn(void *arg)
++	if (shdr->grfs_per_thread)
++		idd2_set_grfs_per_thread(idd, shdr);
++
+ 	/*
+ 	* For testing purposes, use only one thread per thread group.
+ 	* This makes it possible to identify threads by thread group id.
+ 	*/
+ 	idd->dw05.number_of_threads_in_gpgpu_thread_group = 1;
++
++	if (shdr->slm_size)
++		idd2_set_slm_size(idd, shdr);
+ }
  
- 	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
+ static uint32_t
+@@ -1010,12 +1069,18 @@ xehp_emit_cfe_state(struct intel_bb *ibb, uint32_t threads)
  
--	xe3p_fill_interface_descriptor(ibb, short_buf, shader1->instr,
--				       4 * shader1->size, &idd1);
--	xe3p_fill_interface_descriptor(ibb, poll_buf, shader2->instr,
--				       4 * shader2->size, &idd2);
-+	xe3p_fill_interface_descriptor(ibb, shader1, &idd1);
-+	xe3p_fill_interface_descriptor(ibb, shader2, &idd2);
+ void xehp_emit_state_compute_mode(struct intel_bb *ibb, struct gpgpu_shader *shdr)
+ {
+-	uint32_t dword_length = intel_graphics_ver(ibb->devid) >= IP_VER(20, 0);
++	static const uint32_t STATE_COMPUTE_MODE_DW1_ENABLE_VRT = REG_BIT(10);
++	uint32_t dword_length = shdr->gfx_ver >= 2000;
++	uint32_t dw1 = 0xffff0000;
  
- 	intel_bb_ptr_set(ibb, 0);
- 	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+ 	intel_bb_out(ibb, XEHP_STATE_COMPUTE_MODE | dword_length);
+-	intel_bb_out(ibb, (shdr->vrt != VRT_DISABLED)
+-				? (0x10001 << 10) /* Enable variable number of threads */
+-				: 0);
++	if (shdr->grfs_per_thread) {
++		if (shdr->gfx_ver >= 3000)
++			dw1 |= STATE_COMPUTE_MODE_DW1_ENABLE_VRT;
++		else
++			igt_assert_lte(shdr->grfs_per_thread, 128);
++	}
++	intel_bb_out(ibb, dw1);
+ 
+ 	if (dword_length)
+ 		intel_bb_out(ibb, shdr->exceptions);
 
 -- 
 2.55.0
