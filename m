@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B83606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A05B606A325
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p1127i07
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pA5Xn6io
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB34410EA10;
-	Fri, 11 Dec 2026 19:11:39 +0000 (UTC)
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD1F510EE35
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:06:26 +0000 (UTC)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-55d32f54d21so21547081cf.2
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:06:26 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3F66A10EE99;
+	Fri, 11 Dec 2026 19:12:39 +0000 (UTC)
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DABB310E908
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:06:27 +0000 (UTC)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-91b937ecbb4so19669006d6.2
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:06:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797015986; x=1797620786;
+ d=google.com; s=20260707; t=1797015987; x=1797620787;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=QyjzircyKa/+nZt3wK+ru6vDNAgsFRSflb4pzuF/1NQ=;
- b=p1127i074cyPg58CUBJJGfl10IcK9RVXz9VMzppiMtp5oTj6M6nMLxbrGsoqEXgbIF
- mRh3BUHVR9X9Kvr+emUFDuO8yMzQJkv3lhUWuVQtbBv79fB6l0395gcYUCtd43UHGhwS
- ani2qXLgoUOKELrWqJPlD93PpkxIA5SiUqpzwp86mGni6cz4mwk69TaSGksCQ5bnjZj7
- UCwEmZOa59fnbVIyQhHfyJj64pPxTeDDIO215Wi5tcR5XX+Jux1LhfQHcjddne7WYnqZ
- OjcEOYdH/P0SDugfZA23r5E36LWCxUiss5W81Inp544zWYkOXHxcCM751jCueO5DOMbB
- zU+Q==
+ :content-type; bh=Fzzh4BfPoMi7cmiD3w67kPyQll/Wcopnp+2tu1LvsFk=;
+ b=pA5Xn6ioFj/hMOWForrgauUM3AbW/X+nLWX/Pv5+zmpyjaiNxibuRI3G0wPr5cyuli
+ PGgCuOUMv72sVNXEaYiYIoUDrK37hry07PI7egGVqFyuNO3UmVZPtiIaJFcTbPXbDAQf
+ 1XZe4oH6s3mVVzzzNPpIKerwm25LhQW0aUaVpgEcOi5oHqVFYGDWjoPLfYtxXsj4MSpr
+ ebyLNgvKufgxSC1Cr3E9bA7JqYulun7p+h/VrSuu+ux4kWYkgxFBhEzqm4vvE9+v44Qf
+ nkcePYA8WRJINhEmEH6gV6aE8F1rTx3Gs6AvEb+6gHB5FbS9Ph+N5geo124nQ2TcS/zZ
+ Maqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797015986; x=1797620786;
+ d=1e100.net; s=20260707; t=1797015987; x=1797620787;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QyjzircyKa/+nZt3wK+ru6vDNAgsFRSflb4pzuF/1NQ=;
- b=OEvHFF6CQE4gNZXeW+fGp0rUolEkAukxuAbKpT24TtpRvSiiHbHYsyT/gmt4seOHeE
- SYdBYNvflQpBuTbapcB2lhX0H0el6jihvezEU66RJ/d7XXTvaIxy+pNUGSq7OUUuuYER
- cQBRI/Kl9XbVFzAnJRohba+EJoNAU7IZN8wU0Zz+BxrnEHjpLbilXyGy3Q86OBC4J6tr
- n2VJg863KvlcRjhtv2w0/V7ZYiFbNXxE9xV3ik93ewZkfmnpOuemKiU/rMOr2lJInxud
- fe4b7eywzRWEtysAJVZ8ZeVwZlkbhqadsrWpyzfb01qz5zlpZxc/Jw6LP76F8eP+UwdA
- E7jw==
-X-Gm-Message-State: APuU4Z8p+x6lBYDQGETQLMm09u9HOPoThQ5Mk49+EgD7W/Ydl88R9zkk
- vpBe1HznkhKO/tpychLCbo3jajlo6RFuckvYWQRXrnkMT9jd5JiBDgPRf3+CvMHSj+g2kshz58N
- W+YMkl4p/Hc1gHAcjaDvX+ebXfuLMIoGwLQHToWZey5gd8RBynUqMJhUCgeCPL8p9iYAOvvkPGU
- 4GmFW6FHabPt4gwCZwQS6NlphZeDniNxVwT41kRtDGLf8iOcGXGfdMBEyk3pnHebSYQJY=
-X-Received: from qtbci10.prod.google.com
- ([2002:a05:622a:260a:b0:536:3a5d:8330])
+ bh=Fzzh4BfPoMi7cmiD3w67kPyQll/Wcopnp+2tu1LvsFk=;
+ b=VdydNcvFpm9V9N5iamP2jRzwot3WLVJogNzmkRrGzefL9V4sS0yRKu2JdcyaxUAma2
+ Cza2D6ZeLcWx96QfnDa6wbt8jIUSLx/AmOKcyFDCIDvwQ5L2UVSzjhipneV27rNoNIRF
+ LbOkMGng2v3n17PqiblvWI29AvXOzNiwFVLcP9ISjDfC+WEl8XOr7aBWuRPeE/HJ/l0h
+ a1mMDTCrsyoPg3NtjLcJ8Pa3lIV/rxqjR7o0x0Uw57yNovSSukPFOgjRLRe7zRY8RH1u
+ RB1RBog3OIFCGDGNXK3srHw+lrdSmYyFAboCq2Ps+QDNUA0v6XPu81MUpoyq0N8RF5h6
+ aebA==
+X-Gm-Message-State: APuU4Z99FdfxscyvojGq5gAGdyEVxvaV7wEEKT4DLa68YatpiQcjK5An
+ 7ZYBTrOyQ29v9HVXSrL/gYOz4HGLE+m1PJq5wboyP4on6swl6yV/Ri3lxTH1uWmmTE/1rz9Gvog
+ zlkobnxiA8/PbEXg5vNTsDk7fDQBhZ7KVfby/5xlE3LlSYNyidcznERyrCJnSgnK4IE2xg6G/5G
+ yWUUxaGNpI7zMH9rWYPd6x3IZS61rem5vOryvMl34rBMFNw3ESYDJh324WrDNhgq8SPTo=
+X-Received: from qkpy16.prod.google.com ([2002:a05:620a:44d0:b0:94a:e58a:8fa3])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5d56:0:b0:55d:33e9:59c with SMTP id
- d75a77b69052e-55e9908fb8cmr64438131cf.15.1797015985470; 
- Fri, 11 Dec 2026 11:06:25 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:06:22 -0500
+ 2002:a05:620a:2585:b0:949:6ec7:68e2 with SMTP id
+ af79cd13be357-94ae6f31739mr556139185a.79.1797015986415; 
+ Fri, 11 Dec 2026 11:06:26 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:06:23 -0500
 In-Reply-To: <20261211190623.2436529-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261211190623.2436529-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211190623.2436529-2-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 1/2] tests/kms_plane_lowres: Guard
- intel_display_ver() behind is_intel_device()
+Message-ID: <20261211190623.2436529-3-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 2/2] tests/kms_plane_lowres: Fix framebuffer leak
+ when skipping a plane
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
@@ -85,131 +84,42 @@ X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On non-Intel devices, data.devid is left as 0, and intel_display_ver(0)
-returns -1u. Because -1u <= 9 evaluates to false, first_sdr_plane() and
-is_sdr_plane() treat non-Intel hardware like Intel display version 10+
-and index plane SDR_PLANE_BASE (3) instead of the primary plane.
+test_planes_on_pipe_with_output() creates five framebuffers and binds
+fb_primary to the main plane before calling setup_plane(). When
+setup_plane() returns false (for primary, cursor, first SDR plane, or
+unsupported format/modifier), the function returned 0 immediately
+without clearing the main plane or removing the five framebuffers.
 
-On CRTCs with 3 or fewer planes, indexing plane 3 hits igt_require_f()
-in igt_crtc_get_plane() and skips the test, even when an overlay plane
-is present. On CRTCs with 4 or more planes, plane 3 is skipped in
-setup_plane() and used as the main plane for higher plane indices.
-
-Pass data into first_sdr_plane(), is_sdr_plane(), and
-compatible_main_plane(), and guard the Intel display version check with
-is_intel_device(data->drm_fd) so non-Intel devices always use
-DRM_PLANE_TYPE_PRIMARY.
-
-Also require at least one DRM_PLANE_TYPE_OVERLAY plane in
-test_planes_on_pipe() before looping over planes. Previously,
-overlay-less CRTCs with 3 or fewer planes skipped by accident when
-first_sdr_plane() indexed plane 3; without an explicit overlay check,
-they skip primary and cursor in setup_plane() and fail at
-igt_assert(tested > 0).
-
-v2:
-- Require at least one DRM_PLANE_TYPE_OVERLAY plane in
-  test_planes_on_pipe() so overlay-less CRTCs skip cleanly instead of
-  failing at igt_assert(tested > 0) (Gil Dekel).
-- Fix the commit message to note that indexing plane 3 on CRTCs with
-  <= 3 planes skips via igt_require_f() rather than asserting
-  (Gil Dekel).
+Jump to the cleanup path instead so the main plane is cleared and all
+five framebuffers are removed on every iteration.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
+Reviewed-by: Gil Dekel <gildekel@google.com>
 ---
- tests/kms_plane_lowres.c | 43 ++++++++++++++++++++++++----------------
- 1 file changed, 26 insertions(+), 17 deletions(-)
+ tests/kms_plane_lowres.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/tests/kms_plane_lowres.c b/tests/kms_plane_lowres.c
-index 83b8f6b17..0671f398d 100644
+index 0671f398d..24cab295e 100644
 --- a/tests/kms_plane_lowres.c
 +++ b/tests/kms_plane_lowres.c
-@@ -102,35 +102,40 @@ get_lowres_mode(int drmfd, igt_output_t *output,
- 	return *min;
- }
+@@ -234,7 +234,7 @@ test_planes_on_pipe_with_output(data_t *data, igt_plane_t *plane, uint64_t modif
  
--static igt_plane_t *first_sdr_plane(igt_output_t *output, uint32_t devid)
-+static igt_plane_t *first_sdr_plane(data_t *data)
- {
--        int index;
-+	int index;
+ 	/* yellow sprite plane in lower left corner */
+ 	if (!setup_plane(data, plane))
+-		return 0;
++		goto cleanup;
  
--        index = intel_display_ver(devid) <= 9 ? 0 : SDR_PLANE_BASE;
-+	if (!is_intel_device(data->drm_fd))
-+		return igt_output_get_plane_type(data->output, DRM_PLANE_TYPE_PRIMARY);
+ 	igt_display_commit2(&data->display, COMMIT_ATOMIC);
  
--        return igt_output_get_plane(output, index);
-+	index = intel_display_ver(data->devid) <= 9 ? 0 : SDR_PLANE_BASE;
-+
-+	return igt_output_get_plane(data->output, index);
- }
+@@ -259,6 +259,7 @@ test_planes_on_pipe_with_output(data_t *data, igt_plane_t *plane, uint64_t modif
+ 	igt_plane_set_fb(plane, NULL);
+ 	tested++;
  
--static bool is_sdr_plane(const igt_plane_t *plane, uint32_t devid)
-+static bool is_sdr_plane(const data_t *data, const igt_plane_t *plane)
- {
--        if (intel_display_ver(devid) <= 9)
--                return true;
-+	if (!is_intel_device(data->drm_fd))
-+		return false;
-+
-+	if (intel_display_ver(data->devid) <= 9)
-+		return true;
++cleanup:
+ 	igt_plane_set_fb(primary, NULL);
  
--        return plane->index >= SDR_PLANE_BASE;
-+	return plane->index >= SDR_PLANE_BASE;
- }
-+
- /*
-  * Mixing SDR and HDR planes results in a CRC mismatch, so use the first
-  * SDR/HDR plane as the main plane matching the SDR/HDR type of the sprite
-  * plane under test.
-  */
--static igt_plane_t *compatible_main_plane(igt_plane_t *plane,
--					  igt_output_t *output,
--					  uint32_t devid)
-+static igt_plane_t *compatible_main_plane(data_t *data, igt_plane_t *plane)
- {
--        if (is_sdr_plane(plane, devid))
--                return first_sdr_plane(output, devid);
-+	if (is_sdr_plane(data, plane))
-+		return first_sdr_plane(data);
- 
--        return igt_output_get_plane_type(output, DRM_PLANE_TYPE_PRIMARY);
-+	return igt_output_get_plane_type(data->output, DRM_PLANE_TYPE_PRIMARY);
- }
- 
- static bool setup_plane(data_t *data, igt_plane_t *plane)
-@@ -138,8 +143,8 @@ static bool setup_plane(data_t *data, igt_plane_t *plane)
- 	struct igt_fb *fb;
- 
- 	if (plane->type == DRM_PLANE_TYPE_PRIMARY ||
--	    plane == first_sdr_plane(data->output, data->devid) ||
--		plane->type == DRM_PLANE_TYPE_CURSOR)
-+	    plane == first_sdr_plane(data) ||
-+	    plane->type == DRM_PLANE_TYPE_CURSOR)
- 		return false;
- 
- 	fb = &data->fb_plane[0];
-@@ -191,7 +196,7 @@ test_planes_on_pipe_with_output(data_t *data, igt_plane_t *plane, uint64_t modif
- 	igt_plane_t *primary;
- 	igt_crc_t crc_lowres, crc_hires1, crc_hires2;
- 
--	primary = compatible_main_plane(plane, data->output, data->devid);
-+	primary = compatible_main_plane(data, plane);
- 	mode = igt_output_get_mode(data->output);
- 	mode_lowres = get_lowres_mode(data->drm_fd, data->output, mode);
- 
-@@ -271,6 +276,10 @@ test_planes_on_pipe(data_t *data, uint64_t modifier)
- 	igt_plane_t *plane;
- 	unsigned tested = 0;
- 
-+	igt_require_f(igt_crtc_count_plane_type(data->crtc,
-+						DRM_PLANE_TYPE_OVERLAY) > 0,
-+		      "No overlay planes found\n");
-+
- 	for_each_plane_on_crtc(data->crtc,
- 			       plane)
- 		tested += test_planes_on_pipe_with_output(data, plane, modifier);
+ 	igt_remove_fb(data->drm_fd, &data->fb_plane[1]);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
