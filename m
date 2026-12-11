@@ -2,52 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE12606A31D
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77322606A325
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 14:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GChBk4zF
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hhnQNKEW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCE4A10E0A9;
-	Fri, 11 Dec 2026 14:47:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25D5F10E0A9;
+	Fri, 11 Dec 2026 14:48:53 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1FEB1113453
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1072113456
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 14:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796999658; x=1828535658;
+ t=1796999661; x=1828535661;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=9mL48RktguIrAmSeVbxqRUd1D4RBizUO+XWDNJBC27I=;
- b=GChBk4zFMw8xots2Rx9gpQt8C2k7cZPLh3npooRx0PqAcA3FJpRCXdZK
- iglXulG4ormF9DC19DX7mWm7eMSxKdheFSFRTZm9c65ncIWeZz87GCLFi
- k4YNaL4u8PIcT7FZAqoBp1YWYTLTxz40PLfumnPpf++Ms48MT/Ryhhynl
- ovBmOR25WNndAbKuGbeQRPu9aPOKdt0ieXmsCOd2czrhCqMbok+W4o55L
- OeYdlaY6HAUpx/ZOgO1S4CaY3SwhoDJEjH9sOFeW6dp3kMRPRz0V3LQbV
- Vdmz/b5XkfIKQ0XLIZNnINWoGtnSn6U050DWq3Vjvyn4jf32Sk79/McLD g==;
-X-CSE-ConnectionGUID: lXeUUmzhTp6DUJnUqBGDWA==
-X-CSE-MsgGUID: nowc0Ls/T+2po2CRMxCzng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899741"
+ bh=zl+7WU3oXe6qGazYTW690scv7k9nK8ugJZsUe9gF3S0=;
+ b=hhnQNKEW0vW1c5F4HZuW5DaxCdr6hb/8wfHTgIF44jf9tJca1L85xf1c
+ QuvNTDnUkwKAC9vMwflJoXMJkapWMgfC7p1y/5isTFfzKwvMMpwWYZDy6
+ f7hL9Kdm2TIF4wA9wy8rM3Td4d6kRCq3H1nhPzUYAiSTMF9ix1bGXMWUh
+ UpPPwvRHQfc9j1C1zrgtn7KVQKoaNphwpYuVFdxDLaLP+FSrhyAw8hhc0
+ FOodlyBKdR0nUZgYx12gjlR/rufqD1uMqqrqPSfodx9w7hma+fiXFlYyB
+ f56h5VUZ/HrrcH0PcywUVUG1LquvRscMxf6U4RYuLGlkL5bIZkg44ycVs w==;
+X-CSE-ConnectionGUID: Bn2yuT7fShWB+ve7FdW8Zg==
+X-CSE-MsgGUID: 0bKCHxeoRy+zSUSGeVXKRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5899750"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5899741"
+   d="scan'208";a="5899750"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:37 -0800
-X-CSE-ConnectionGUID: r+o+2O3RR5SbYJlePQrXgA==
-X-CSE-MsgGUID: qY8y0MPSTIWqC9OdMZfZqw==
+ 11 Dec 2026 06:33:43 -0800
+X-CSE-ConnectionGUID: 2De/+QNkRzqt33aHKPnZZg==
+X-CSE-MsgGUID: slnG/5osSn+BVawfX0Fn9g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7379549"
+   d="scan'208";a="7379567"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 06:33:34 -0800
+ 11 Dec 2026 06:33:41 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Fri, 11 Dec 2026 15:31:02 +0100
-Subject: [PATCH 10/16] lib/gpgpu_shader: Define breakpoint bit as a macro
+Date: Fri, 11 Dec 2026 15:31:06 +0100
+Subject: [PATCH 14/16] lib/gpgpu_shader: assign num_threads_in_tg in
+ fill_interface_descriptor
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-xe3p_lib_changes-v1-10-93a5a8f34274@intel.com>
+Message-Id: <20261211-xe3p_lib_changes-v1-14-93a5a8f34274@intel.com>
 References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
 In-Reply-To: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -56,20 +57,20 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
  Andrzej Hajda <andrzej.hajda@intel.com>, 
- Kolanupaka Naveena <kolanupaka.naveena@intel.com>
+ Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1019;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2288;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=zhoMpA7E3qzP/91wjw5Tim4chIdkG4XEucCwto7745k=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAk0jPmRaOwD2RWuKOfYu8r+FxRN0CPiwYQ2V
- RkaSTA7MbGJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJNAAKCRAjYrKT3hD9
- 16uoC/9grpyVi1tTvNNrhiUvtUEKIPDQB1eGTIj/y9sACSeUCwmJDf5Bx1yl08eEp7MkNJjLDwM
- Z9LHuhGWlyx4FP8pp55MU8qCBv9TgucvWLjVhq0At7PdcAb5RpCfMYg8OcciUbUVopeOQxsDWNs
- s+pEFPn3/R0quE10UR7eLyNje7h3U/mgmmgV8jjOFOkEKNC6wkFLY92B80qeL7aab/cf/1BhSnP
- /hiDp10HAe0VWl0Hn3rhvc8opS6Ew+fSW9A63JzFZXhhTmdXpog2R7BO3EErY/7u3ka+B6h/aV2
- b5IunF+rxQdUkoWaucs6MYr+KYNOnM/9qeMVc5fv+id7K4fcbh5hggMjeizFAtmps30HxkgQiwE
- bsXMDSP4SwjB/SGtVUbC5bp1iMCTEn32vU9kXZ9wAF2pmRqP9c+WQPk7usrAEfxr6zGb9MZpV6D
- JExnlLDx/lJQkvGZDt9Dx94Anr1AWxwZgSULzDWfffx71wMajLFeVUouIIGmldftD9Ves=
+ bh=YI5GXTQKrWGsPMJcFVzSctdtwSBzJ8zLhqgKgPNvUJA=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrHAk2FFdl987fwBP5Lo0kEKlnUP3MrzU+OVluS
+ Px8iJdT/EeJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCaxwJNgAKCRAjYrKT3hD9
+ 13q/DACMdxBIUm1bEAQnUlLB7+qLU91MWHgMkZWRgHpu4BfRLVdiGue/3vI/PAWnroQRW9tqEzh
+ GfKApd4zCggHQYhriRLmvGa06F0zIRKQQPN6nbyWugrBhQH8HaVgqbmtxntc4cBNyWN5Y/0Qc50
+ 8ANotU6U1/92/AzSSzoNVQUOW92eqQs3W4e7vw+pj6KnGn5Di5V3a08aboi4pB9b7DPLHJCDtR/
+ i5HQd2PbvrToG3PVB9Nk46QI0E5X+vIe9+roMV9euzlOPYdJeo0LI1DG7aa1Idz+7gqhf1DSOXY
+ 7tHwjFD3O6zCgGewFUq6klyDZ+P8xnbWC/p7pa6lsyUcFZ0jX5qnMNMt+7Mx/6OmFAn1Fu8eUjE
+ 0yUX27cDh2RsEU2hHULjFdsKjyF6gCjPobjwM0q6zxsgq+aTm1Jk9xfJBTdbxPZHVoVYE6upMeA
+ PKKZ+VP7msKJZl8aRfKF+jAL3Od30KU+ooQnU6qe4DU4tE7nrFZPdUEvsADSDuix+zrYQ=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -90,42 +91,64 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kolanupaka Naveena <kolanupaka.naveena@intel.com>
+From: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 
-Introduce a macro to improve code maintainability.
+The number of threads in a thread group was assigned to the interface
+descriptor in the per-generation *_gpgpu_execfunc helpers, while the
+descriptor fill helpers hardcoded a value of 1. This meant the fill
+helpers produced an inconsistent descriptor on their own and the xe3p
+path ignored shdr->num_threads_in_tg entirely.
 
-Signed-off-by: Kolanupaka Naveena <kolanupaka.naveena@intel.com>
+Move the assignment into the corresponding *_fill_interface_descriptor
+helpers. Since gpgpu_shader_create() initializes num_threads_in_tg to 1,
+the value can be copied unconditionally, so drop the hardcoded 1 in the
+xehp and xe3p descriptor fill paths and the redundant assignment in
+__xehp_gpgpu_execfunc.
+
+Signed-off-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 ---
- lib/gpgpu_shader.c | 2 +-
- lib/gpgpu_shader.h | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ lib/gpgpu_shader.c | 1 -
+ lib/gpu_cmds.c     | 8 ++------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index c2742c3c6106..74e2796c2ee8 100644
+index b7730943beca..b617dd2761a8 100644
 --- a/lib/gpgpu_shader.c
 +++ b/lib/gpgpu_shader.c
-@@ -504,7 +504,7 @@ uint32_t gpgpu_shader__get_max_threads_in_tg(struct gpgpu_shader *shdr)
- void gpgpu_shader__breakpoint_on(struct gpgpu_shader *shdr, uint32_t cmd_no)
- {
- 	igt_assert(cmd_no < shdr->size / 4);
--	shdr->instr[cmd_no][0] |= 1<<30;
-+	shdr->instr[cmd_no][0] |= GENISA_BF_DBG_EXCEPTION;
+@@ -175,7 +175,6 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
+ 
+ 	xehp_fill_interface_descriptor(ibb, target, shdr, &idd);
+ 	idd.desc2.illegal_opcode_exception_enable = should_enable_illegal_opcode_exception(shdr);
+-	idd.desc5.num_threads_in_tg = shdr->num_threads_in_tg;
+ 
+ 	if (sip && sip->size)
+ 		sip_offset = fill_sip(ibb, sip->instr, 4 * sip->size);
+diff --git a/lib/gpu_cmds.c b/lib/gpu_cmds.c
+index d2eae0a1c58e..066ab0e64075 100644
+--- a/lib/gpu_cmds.c
++++ b/lib/gpu_cmds.c
+@@ -938,7 +938,7 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
+ 	idd->desc4.binding_table_entry_count = 0;
+ 	idd->desc4.binding_table_pointer = (binding_table_offset >> 5);
+ 
+-	idd->desc5.num_threads_in_tg = 1;
++	idd->desc5.num_threads_in_tg = shdr->num_threads_in_tg;
  }
  
- /**
-diff --git a/lib/gpgpu_shader.h b/lib/gpgpu_shader.h
-index 8c90221124c0..4b343799f709 100644
---- a/lib/gpgpu_shader.h
-+++ b/lib/gpgpu_shader.h
-@@ -10,6 +10,8 @@
- #include <stdint.h>
- #include <stdlib.h>
+ /* bspec: 77779 */
+@@ -984,11 +984,7 @@ xe3p_fill_interface_descriptor(struct intel_bb *ibb,
+ 	if (shdr->grfs_per_thread)
+ 		idd2_set_grfs_per_thread(idd, shdr);
  
-+#define GENISA_BF_DBG_EXCEPTION		REG_BIT(30)
-+
- struct intel_bb;
- struct intel_buf;
+-	/*
+-	* For testing purposes, use only one thread per thread group.
+-	* This makes it possible to identify threads by thread group id.
+-	*/
+-	idd->dw05.number_of_threads_in_gpgpu_thread_group = 1;
++	idd->dw05.number_of_threads_in_gpgpu_thread_group = shdr->num_threads_in_tg;
  
+ 	if (shdr->slm_size)
+ 		idd2_set_slm_size(idd, shdr);
 
 -- 
 2.55.0
