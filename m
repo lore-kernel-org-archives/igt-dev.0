@@ -2,67 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D58B9606A31D
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCF1606A31A
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QZjMJPtN
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CN7BmqkN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8AD5B10E1A0;
-	Fri, 11 Dec 2026 19:09:42 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 59CB510EE93
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:04:41 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-947a607ec40so135584685a.3
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:04:41 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1FE5810E1A0;
+	Fri, 11 Dec 2026 19:10:41 +0000 (UTC)
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EEB4710EA10
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:06:25 +0000 (UTC)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-92106c98714so17789786d6.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797015880; x=1797620680;
+ d=google.com; s=20260707; t=1797015985; x=1797620785;
  darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=F0zN/hgI9X9tBFo+qPrD7BZIR/TrO6+L0K61//Xan9o=;
- b=QZjMJPtN08U3YZbmL3VfxJVItuYZXD5CaCjm5a/25VYPfPKax5GKYFcWVubO88rz7S
- EFUZRe/2ePMLKTC0RBcEdIEuH9iyYnNdHD6EuUqkhxrFS+d+XPi3Imk58lLZuhQw7SJE
- zGL1s2qtqxCwNAr5FEZ7SzFVASrAsDK/ZXICL5azKScGhAIF2gTvqPoj6pWbpPjgDqP4
- nV0XAMqdwTdu1pisaE6PI9Toy300CP9D93m4kjIp7sqKieSD0wQy38FI/DXQmBUzYFkY
- cI5I11yQjBShPDCWDTUnNI7XkBIa0rS1pmgv4gZHQrQ0V0dGtnugFV/K/r76Y/9KBHF0
- 0T7w==
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=SJqPY2uHVKtaByXiYuvvvzqohsU7ca2uJn2znel78wY=;
+ b=CN7BmqkNqa7nmkG9CBPya8WeSUQ5Df44TEopyxBJQU1ydyUiju4mzmkVatVMjhNLv0
+ ziSya8dtloW39dZHWhmICStKOTB8K//GBjgqqzDQmy89c/UYxaRMCvtzeIAqoi1rb9IR
+ T10Kf9nkKtjpcfZLBYjuT49S966Lr+9m2rlMV6Qs1C5fqk/w7TmIJSyohbGxHHu9wXzQ
+ 1XsG3gdIU/WaT8KY/lt9QILQuo4gGVU8bYVtytD0sM4MfdpjUIf4HXXsb/PG04pbxa5Q
+ A6LW7yyuS30NyM+KZIxibkEM/kO+0zzUzSrmiipR88HpDiN/KXL+c4GLkRw9yrCuFQlD
+ 3Bgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797015880; x=1797620680;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=F0zN/hgI9X9tBFo+qPrD7BZIR/TrO6+L0K61//Xan9o=;
- b=IqwqroDQKemF7flZvmcNc8mumkYgafDzyIu36GZHcpc3cVSlAkNAPpLyLiToyaV44q
- 9S3LsxMDrpCtJmX6PfIJRAafxPC0pdUchqSRysHXTBPIXTYz8RmG6WsrydqZbfUcXV3s
- bMy7J3hl5qPniaH34U6OW7ETy1QjPdy9kILgLtjKr108Tj6ZA05/jADxW8JWCOcv8oLu
- NcIMN7QDmLZNNJ+wLWJCxC2HMSv4XW7xUpJrL30hYgLFu6wHEf2PKsUoO5FvbbyL3GOF
- FCXKd6dZU8rLdRnATte38ArcT1IIRiSJMjTn1kBAiONxMTzQ6d6qdPbpUazw9a1cBoC6
- C3Iw==
-X-Gm-Message-State: APuU4Z8kBlwISDNCOEiZIhz9SLEt8XyAlvL+Yi7f1qfWzRN/pZ86fnU0
- SpoGoHfU2fN3Vkr8SAvmeHGihufcPoWnobIOPTwWJ3F2L9F0DWuk0v9KoAuvV3KZxoiyfs0mNvP
- mANcY7utIJAMQG7kq6FLjrjFOrnDB54+by9Ugr5syDsQ8Oq0MvHSjGnTz5MTlirqAX6BBCtYUeB
- qIAsfBeSHMAtt8ESaMIchDlIZGcYcSWajYqgwoU0ydamE4G7CdDCtSsU+ZCjanSWEk82o=
-X-Received: from qkau16.prod.google.com ([2002:a05:620a:a1d0:b0:93f:37c1:8e79])
+ d=1e100.net; s=20260707; t=1797015985; x=1797620785;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=SJqPY2uHVKtaByXiYuvvvzqohsU7ca2uJn2znel78wY=;
+ b=aHP8Hm9ZdvjTjfVyEv2M/uMllhfK+dNmM6lpwb8AG2hViT0iFSRdX/qiELt0AMMCRb
+ pK60GvAs7M5l/Tv4anp8845yM2Y5EUbspWKV41pXhA0MFYdU3trgRrKa/zNquvnz5FFZ
+ aRmMgbTODOXqZHgNcrBHmy7A6U5g+pMZ5+LIJmtCaK1K5fpkaW3ZqToDi9FO9Vt6hB+c
+ CDR2iCLmqHP9e9Xzunua4xQ34ZEhDOiXuJpFm2x/SEcgTU9iM8pOm5/tzpxSaCauE9DH
+ PX6+/lokEJ6ecP5ZJDc3WHani/cFmL7N585Cc3lwTwkaUxalubRyVD66P/foo1dewz51
+ qyiQ==
+X-Gm-Message-State: AB4q+uFqO45M4f8zVN/wDyAOFEcCKXIvL+puPz/qLtexudBtWYug2zGE
+ mC5muqExupjg+b5qXWx4qaU1LpYOXikYzRjSujTtU0CVNubAHzelo9I/6uxdsNSOKnNNPNU2BT5
+ 3Iv/msJY7sLEwsZosfqPorDZTbFU147+jVpvm95xP0qYvFIKDU+ae+Gm8ZvIlCOpz8VEXNpRlZS
+ b7V9yQ0dgdDkf152pfcqAB3iuZ3kc3QIkWRCMQV5fsSVVNGnowEHCXb5aeIn1t5NI2CVI=
+X-Received: from qvbep5.prod.google.com ([2002:a05:6214:18e5:b0:917:fbd6:f07c])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:1725:b0:93f:232f:658c with SMTP id
- af79cd13be357-94ae6f5ea03mr582499285a.71.1797015879754; 
- Fri, 11 Dec 2026 11:04:39 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:04:34 -0500
-In-Reply-To: <20261211190434.2422225-1-markyacoub@google.com>
+ 2002:a05:6214:3d0a:b0:923:f053:9a45 with SMTP id
+ 6a1803df08f44-923f0539c15mr25161496d6.31.1797015984206; 
+ Fri, 11 Dec 2026 11:06:24 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:06:21 -0500
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261210231733.1754386-1-markyacoub@google.com>
- <20261211190434.2422225-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211190434.2422225-5-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 4/4] tests/kms_multipipe_modeset: Fit simultaneous
- modes within bandwidth
+Message-ID: <20261211190623.2436529-1-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 0/2] tests/kms_plane_lowres: Fix non-Intel plane
+ selection and FB leak
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
-Cc: gildekel@google.com, karthik.b.s@intel.com, ville.syrjala@linux.intel.com, 
- jani.nikula@intel.com, juhapekka.heikkila@gmail.com, 
+Cc: gildekel@google.com, Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
+ Karthik B S <karthik.b.s@intel.com>, Swati Sharma <swati2.sharma@intel.com>,
+ Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Mark Yacoub <markyacoub@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -76,103 +74,43 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When multiple high-resolution displays are driven simultaneously,
-their preferred modes can exceed link or display bandwidth and cause
-the atomic commit to fail.
+This series fixes two bugs in tests/kms_plane_lowres:
 
-Size the shared framebuffer across all connector modes of the selected
-outputs, attach it to each selected primary plane, and run
-igt_fit_modes_in_bw() before collecting reference CRCs so both
-per-output reference CRCs and the simultaneous commit use the same
-bandwidth-fitted modes. Attaching the primary plane before the TEST_ONLY
-check keeps drivers that require a primary plane on an enabled CRTC
-working and includes plane data rate in bandwidth and DDB checks. Use
-igt_assert_f() so real multi-CRTC atomic failures are not masked as
-skips, validate intel_pipe_output_combo_valid() on the fitted modes,
-and clear mode overrides on teardown.
+1. Non-Intel devices pass data.devid = 0 into intel_display_ver(), which
+   returns -1u and makes the test index plane SDR_PLANE_BASE (3) like
+   Intel display version 10+. Guard the Intel display version checks
+   behind is_intel_device() so non-Intel devices use the primary plane,
+   and require at least one overlay plane on the CRTC so overlay-less
+   CRTCs skip cleanly.
+2. When setup_plane() returns false, test_planes_on_pipe_with_output()
+   returned early without clearing the main plane or removing the five
+   framebuffers it created. Jump to the cleanup path instead.
 
 v2:
-- Create and attach data->fb (sized across all connector modes) before
-  calling igt_fit_modes_in_bw(), then detach planes and outputs before
-  the reference CRC loop.
-- Use igt_assert_f() instead of igt_require_f() on igt_fit_modes_in_bw().
-- Validate intel_pipe_output_combo_valid() after fitting modes.
+- Patch 1: Require at least one DRM_PLANE_TYPE_OVERLAY plane in
+  test_planes_on_pipe() so overlay-less CRTCs skip cleanly instead of
+  failing at igt_assert(tested > 0), and correct the commit message to
+  note that indexing plane 3 on CRTCs with <= 3 planes skips via
+  igt_require_f() (Gil Dekel).
+- Patch 2: Unchanged; picked up Reviewed-by from Gil Dekel.
+- Added KMS maintainers to Cc.
 
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
----
- tests/kms_multipipe_modeset.c | 39 +++++++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 4 deletions(-)
+Mark Yacoub (2):
+  tests/kms_plane_lowres: Guard intel_display_ver() behind
+    is_intel_device()
+  tests/kms_plane_lowres: Fix framebuffer leak when skipping a plane
 
-diff --git a/tests/kms_multipipe_modeset.c b/tests/kms_multipipe_modeset.c
-index 2d46b4384..6d23df974 100644
---- a/tests/kms_multipipe_modeset.c
-+++ b/tests/kms_multipipe_modeset.c
-@@ -78,15 +78,45 @@ static void run_test(data_t *data, igt_output_t **outputs,
- 		igt_output_set_crtc(output, NULL);
- 
- 	for (i = 0; i < n_pairs; i++) {
-+		for_each_connector_mode(outputs[i], mode) {
-+			width = max(width, mode->hdisplay);
-+			height = max(height, mode->vdisplay);
-+		}
-+	}
-+	igt_assert(width && height);
-+
-+	igt_create_pattern_fb(data->drm_fd, width, height, DRM_FORMAT_XRGB8888,
-+			      DRM_FORMAT_MOD_LINEAR, &data->fb);
-+
-+	/*
-+	 * Fit simultaneous modes within available bandwidth with primary
-+	 * planes attached before collecting reference CRCs, so both reference
-+	 * and simultaneous commits use the same fitted modes.
-+	 */
-+	for (i = 0; i < n_pairs; i++) {
-+		plane = igt_crtc_get_plane_type(crtcs[i],
-+						DRM_PLANE_TYPE_PRIMARY);
-+
-+		igt_output_set_crtc(outputs[i], crtcs[i]);
- 		mode = igt_output_get_mode(outputs[i]);
- 		igt_assert(mode);
- 
--		width = max(width, mode->hdisplay);
--		height = max(height, mode->vdisplay);
-+		igt_plane_set_fb(plane, &data->fb);
-+		igt_fb_set_size(&data->fb, plane,
-+				mode->hdisplay, mode->vdisplay);
-+		igt_plane_set_size(plane, mode->hdisplay, mode->vdisplay);
- 	}
- 
--	igt_create_pattern_fb(data->drm_fd, width, height, DRM_FORMAT_XRGB8888,
--			      DRM_FORMAT_MOD_LINEAR, &data->fb);
-+	igt_assert_f(igt_fit_modes_in_bw(display),
-+		     "Unable to fit modes in bw\n");
-+	igt_require(intel_pipe_output_combo_valid(display));
-+
-+	for (i = 0; i < n_pairs; i++) {
-+		plane = igt_crtc_get_plane_type(crtcs[i],
-+						DRM_PLANE_TYPE_PRIMARY);
-+		igt_plane_set_fb(plane, NULL);
-+		igt_output_set_crtc(outputs[i], NULL);
-+	}
- 
- 	/* Collect reference CRC by committing individually on each output */
- 	for (i = 0; i < n_pairs; i++) {
-@@ -141,6 +171,7 @@ static void run_test(data_t *data, igt_output_t **outputs,
- 						DRM_PLANE_TYPE_PRIMARY);
- 		igt_plane_set_fb(plane, NULL);
- 		igt_output_set_crtc(outputs[i], NULL);
-+		igt_output_override_mode(outputs[i], NULL);
- 	}
- 
- 	igt_display_commit2(display, COMMIT_ATOMIC);
+ tests/kms_plane_lowres.c | 46 ++++++++++++++++++++++++----------------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
+
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
