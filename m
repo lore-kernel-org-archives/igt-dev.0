@@ -2,60 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C54A606A33E
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36EB606A31D
+	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 19:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gdXR0flG
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu0mv0up
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2245910EEB2;
-	Fri, 11 Dec 2026 19:28:35 +0000 (UTC)
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D267410EE8F
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:19:22 +0000 (UTC)
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4beee84c431so745646f8f.0
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:19:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A627210EECA;
+	Fri, 11 Dec 2026 19:29:33 +0000 (UTC)
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27DFE10EE93
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 19:19:24 +0000 (UTC)
+Received: by mail-wm1-f72.google.com with SMTP id
+ 5b1f17b1804b1-4bc1e8d04b0so7019765e9.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 11:19:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797016761; x=1797621561;
+ d=google.com; s=20260707; t=1797016762; x=1797621562;
  darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=1zk3c0y63jeDV4mkyfRrANq1VlgExRhc2wuNjEnRm7g=;
- b=gdXR0flG5QV0GQLS04C3wMFRsgBxCyUBiztgbi0YvOP+hQX+a/6QXDb4AU2xopVXr4
- xJg/9VLRIcCNEoKFI/nDQZ3ptyNJTykWln4ACSERg5AC3SqC+vaWy4wkilmzkmQKOXjc
- WDvLAT2J539MSaLswfFd2LEaHPHyKU3aF3r/sIfyxAxaO6EayzxdG60dB6wEdRfOqPk3
- htp/azHLnoIV5yzMNE7A22VTkIj9giUkooLQn1Hko103KrPU7SIj5zjVxw0HOFtZK+SB
- aWHdsf3jQcyyLoZ6oJ6Z1DDglfJFk5X4Y/Pr433PekWwh/cr54sAvH8nPjHLX451iCQL
- SYYQ==
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=R8H6OtpA7xc520Gs+3QKPxMqYphf7Iz3EokYm+dHWXc=;
+ b=pu0mv0upy0CJ/Jrm3eX0XhTIAbGxMBadtQHkCRStGly/gF9201aITsqvDUC5szQTbB
+ xn5N4l1H93gWhpJw9D6/VJTOkRnngLMViBbIHS1B04Dbh+U39hcutqBhXH7WWCczcJ4w
+ 2zb3yYrm8evWHMMWLyElslWxxhfNDJ+5cZ0ibpDLimYDjCTsg/3uyHF1PmqH3+zcqmh5
+ +VKuhn1btX1BSmpB9rnSONOBevibNc8tttMpTwTgXuUQM5W08Ql55TnXlq476v2w1HFj
+ O9CF89xvevkKoflFirqXl/UM/I6QxTiZBF+Dnl8BMmCm00Y7EgkWDWKaA1MCl/1yzVTL
+ 1yUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797016761; x=1797621561;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1zk3c0y63jeDV4mkyfRrANq1VlgExRhc2wuNjEnRm7g=;
- b=tmKU3cOsimJEq1SVyo2X/jt14wN7DjlLungQVlce4cqNE+/EF/nZXH+rs+w/Zvy8Ux
- AQU8lD6uXJWfwnw8bg+6FSs5QQ6H3LCF+2sMG6vmIoxP4cKjtmNsG48/PftqAtOj2S2K
- rEqCQQgehdSP2ejtt0UCeXwreftm4qab9xvalFzBwvnMm8Q7pfS+IEtFDn48fxq8qSu8
- q+GxYY2tInn4LvpW3jWWct9QgVhwFuUvD/pVhMma1k0EfUTphiMtsQ95fnUAhNySppSC
- ozp4N04DtGV7PlcfJTEPWjbW/dzNOSoaammT9uqNUp9Yc/9xXemhrW+Du/scbLrkQlSE
- HxQA==
-X-Gm-Message-State: AB4q+uHBIGjW9u02Ip2L1dRX+PC8M8AWawLuJHTN+XxpTy8AH/GGLotA
- ESekAQejpid18xKkgrixaBsEV6jPeiVW9NAOIFSI3T85kzFbi7kb6iKKOjMKo/aMOrcDkZJllWB
- vLXdbyR/LhU8s4tbCApnBbWWrai85iY4Il1lp1pJXoMzmyWEjDB/UwbR5KPT8cT2lK6uZOCque9
- gdKnPGfJEMbj06yAUMVPe50VLA1Zs5yVCDjYJwT3YHmKackAdBQhFVaKdFiLNaqMBpCBM=
-X-Received: from wrog4.prod.google.com ([2002:adf:f404:0:b0:4a3:1354:d137])
+ d=1e100.net; s=20260707; t=1797016762; x=1797621562;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=R8H6OtpA7xc520Gs+3QKPxMqYphf7Iz3EokYm+dHWXc=;
+ b=A/G1nazWal8G2q6fs0A/nlNwgotxigJ/JiYOujCm3qP6LSfm8ufIB8MnB7/gtLTZyp
+ 9997iMwFBBoujySPTWaHIUs3OX5XMI+tOe25XAj5TKHsoeHmzPZ1MZdBXxFCXP7zLgAc
+ MF1p3FjYxAjNudmxrwvHuu09zOZVNRHcZVtM8BIUV1YXvZga7k6yPcTH72JEDKqeHbwo
+ FLQAlHLhsRw/aTONAfRXAmaviKMuF4sOHvd2K1igFh45G7xq/Ki7b13bVxYu0F0rhhvr
+ F9QDPXXT8Rigtp4ZjZs0KlXH2NByoGW16yij8nqcPrgpgOBmLoxCBcPpq5EFlzL5ysvz
+ z8pA==
+X-Gm-Message-State: APuU4Z/tiV/YSwlvOgXd5S/VgeoVAn2nv6en/cNXborzEUaCDYx5w3vH
+ QaaWnvdPp5giGyp6d0LtpTdAjUDuSLNReFb3YUhDW+4yihc1s1m6rGx7bXhTWAdx0oBfBR+QY4i
+ kY7zFlWkH1QrwQD7Djx4BUP9BET8vSSaHtkaL26/Lqje40gEdnRnkGVHyH6aLsngKTTt9rYiYVe
+ f3JlMVwbMCuci/EZs7QOPFTXjOr8StK58No5wUSS4lBj/Plkg6pcaiNpxICPl1DviFTaQ=
+X-Received: from wrwd3.prod.google.com ([2002:a5d:6443:0:b0:4e3:28cd:e753])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:2387:b0:4ba:a47a:f21c with SMTP id
- ffacd0b85a97d-4e4b4c7d059mr74895f8f.5.1797016760191; 
- Fri, 11 Dec 2026 11:19:20 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:19:15 -0500
+ 2002:a05:600c:4e47:b0:4bc:252a:19f7 with SMTP id
+ 5b1f17b1804b1-4bc27a31ea3mr74123955e9.27.1797016762295; 
+ Fri, 11 Dec 2026 11:19:22 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:19:16 -0500
+In-Reply-To: <20261211191918.2569150-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261211191918.2569150-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261211191918.2569150-1-markyacoub@google.com>
-Subject: [PATCH i-g-t v5 0/3] tests/kms_plane_multiple: Cursor caps, FB
- cleanup, and n_planes clamp
+Message-ID: <20261211191918.2569150-2-markyacoub@google.com>
+Subject: [PATCH i-g-t v5 1/3] tests/kms_plane_multiple: Query cursor size via
+ DRM caps
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: gildekel@google.com, ville.syrjala@linux.intel.com, jani.nikula@intel.com, 
@@ -73,63 +75,67 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes cursor sizing, framebuffer cleanup, and plane-count
-bounds bugs in kms_plane_multiple.
+The test currently hardcodes SIZE_CURSOR to 128, which fails on
+hardware whose maximum cursor size is smaller (such as 64x64).
 
-Patch 1 queries DRM_CAP_CURSOR_WIDTH and DRM_CAP_CURSOR_HEIGHT instead
-of assuming a 128x128 cursor, which fails on hardware capped at smaller
-cursor sizes like 64x64.
+Query DRM_CAP_CURSOR_WIDTH and DRM_CAP_CURSOR_HEIGHT in the fixture
+and clamp the cursor plane size to SIZE_CURSOR.
 
-Patch 2 stops leaking reference, single-display skip/failure, and
-2-display framebuffers, seeds srand() for 2-display subtests, and fixes
-latent bugs that relied on data->plane1 and primary->index == 0.
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+Reviewed-by: Gil Dekel <gildekel@google.com>
+Tested-by: Gil Dekel <gildekel@google.com>
+---
+ tests/kms_plane_multiple.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Patch 3 clamps n_planes to crtc->n_planes in test_plane_position() to
-fix a heap out-of-bounds access on 2-plane CRTCs, and requires at least
-2 planes on both single-display and 2-display paths.
-
-v5:
-- Patch 2: Move ref_fb from a stack local in get_reference_crc() into
-  data_t and clean it up in test_fini() so a siglongjmp failure during
-  CRC collection or teardown commit does not leak or leave ref_fb
-  active.
-
-v4:
-- Patch 2: Drop redundant igt_pipe_crc_stop() calls before
-  igt_pipe_crc_free(), switch test_fini()'s disable commit to
-  igt_display_try_commit2() + igt_warn_on_f() so cleanup never asserts
-  outside igt_dynamic_f(), and paint the background from
-  rect_x[primary->index], rect_y[primary->index] (Gil Dekel).
-- Patches 1 & 3: Carry Gil Dekel's Reviewed-by and Tested-by tags.
-
-v3:
-- Resend as a standalone thread without In-Reply-To so Patchwork picks
-  up all three patches cleanly (v2 was partially merged into v1 rev 1).
-
-v2:
-- Patch 2: Unify test_fini() and test_fini_2_display(), and run cleanup
-  after igt_dynamic_f() in run_test() so single-display skips and
-  failures also clean up framebuffers and pipe CRC fds.
-- Patch 3 (new): Clamp n_planes to crtc->n_planes and require at least
-  2 planes.
-
-Mark Yacoub (3):
-  tests/kms_plane_multiple: Query cursor size via DRM caps
-  tests/kms_plane_multiple: Fix FB leaks, seed, and latent 2-display
-    bugs
-  tests/kms_plane_multiple: Clamp n_planes to crtc->n_planes
-
- tests/kms_plane_multiple.c | 128 +++++++++++++++++++++++--------------
- 1 file changed, 81 insertions(+), 47 deletions(-)
-
+diff --git a/tests/kms_plane_multiple.c b/tests/kms_plane_multiple.c
+index 0d338eeb5..bfe6001e9 100644
+--- a/tests/kms_plane_multiple.c
++++ b/tests/kms_plane_multiple.c
+@@ -89,6 +89,7 @@ typedef struct {
+ 	igt_pipe_crc_t *pipe_crc1, *pipe_crc2;
+ 	igt_plane_t **plane1, **plane2;
+ 	struct igt_fb *fb1, *fb2;
++	int cursor_size;
+ } data_t;
+ 
+ /* Command line parameters. */
+@@ -275,7 +276,7 @@ prepare_planes(data_t *data, igt_crtc_t *crtc, color_t *color,
+ 		if (plane[i]->type == DRM_PLANE_TYPE_PRIMARY)
+ 			continue;
+ 		else if (plane[i]->type == DRM_PLANE_TYPE_CURSOR)
+-			size[i] = SIZE_CURSOR;
++			size[i] = data->cursor_size;
+ 		else
+ 			size[i] = SIZE_PLANE;
+ 
+@@ -650,12 +651,18 @@ struct option long_options[] = {
+ int igt_main_args("", long_options, help_str, opt_handler, NULL)
+ {
+ 	igt_fixture() {
++		uint64_t cursor_w, cursor_h;
++
+ 		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
+ 		kmstest_set_vt_graphics_mode();
+ 		igt_require_pipe_crc(data.drm_fd);
+ 		igt_display_require(&data.display, data.drm_fd);
+ 		igt_require(data.display.is_atomic);
+ 		igt_display_require_output(&data.display);
++
++		do_or_die(drmGetCap(data.drm_fd, DRM_CAP_CURSOR_WIDTH, &cursor_w));
++		do_or_die(drmGetCap(data.drm_fd, DRM_CAP_CURSOR_HEIGHT, &cursor_h));
++		data.cursor_size = min_t(uint64_t, min(cursor_w, cursor_h), SIZE_CURSOR);
+ 	}
+ 
+ 	for (int i = 0; i < ARRAY_SIZE(subtests); i++) {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
