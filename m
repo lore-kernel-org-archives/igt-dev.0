@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C51D606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE630606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:07:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mS0RJAyU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4hX1MPW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 14EF210E196;
-	Sat, 12 Dec 2026 18:05:56 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE85D10E04A
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:00:48 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso1183133f8f.1
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:00:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6EAC110E0F9;
+	Sat, 12 Dec 2026 18:06:56 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9E3710E196
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:00:50 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso14069725e9.2
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:00:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098447; x=1797703247; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797098449; x=1797703249; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ruNjaou57m9CxTByRK7ikTaaGoFkwO6acj0+d6U2nc0=;
- b=mS0RJAyUpy+p+iSYP42qQb/+XmqA1jcDWm8mrfGaKKxm42/7zgi6FOWUl4gPkWvOOa
- 6OlBxCqQOEuGy8Ymz+WXFG+cQlId6pER2UPDundmF4cIVphzT1zuPwpf+XbYKay9dJk2
- YXZ75VUEgpzPJYTD1AdumShNTmtCK/juYSrsk+Lkt5zBtSe5VPcaRpvsDp6TLZS7Ml4o
- kW4og/n7wTbvyxI9Di4rO3sdpPKJYwCArbQouZTHUL8vRD0EKmYK8J9DrUarUvdyhbQf
- r/H/pNq+zOcBSbT0vSjcM9LNosETnknbjes4zxisF+5RyMmPv/xR8c4fAaMeC6tTJeUs
- QadQ==
+ bh=pH9aQqZclVZBa5Q6tmEQi5gW32csifRCoEnLeUhg4Ng=;
+ b=F4hX1MPWxQgRlxU71fod7ZGnKia8DOz7cZcPZKQE+YhHpEQtib55kCT7veTuOFBNYO
+ lRu5a1MoDq2txMfuG7iIX6B6jCL8P4ITLiSZfZixaXd8wv8GZzGfzDOqxKBL48zNZvvL
+ vkmUp4afLbkGXXfcswZhyL9AjO/twdUZCFD9P7CT8/aIjh/sa+ONiTWaFvx1pONNs0UN
+ XunCFD5OD9E6Ca5hNrEwlz/U7gDawYl5OhDI6ScO0wPxVgYJ36vPWA1GMJQ4s6IqxWU+
+ /U8NmEqOrmzpDvsLHmqSdy61a5JENOmDrsItBL8p9ZzpIhGX9x6siIRmgFlwJLWlxfTs
+ 676A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098447; x=1797703247;
+ d=1e100.net; s=20260707; t=1797098449; x=1797703249;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ruNjaou57m9CxTByRK7ikTaaGoFkwO6acj0+d6U2nc0=;
- b=0giLwL85rquf1SSrRLpxK95fALAd7f6h+pNViQ/huP3mmwfparYqI9ZHYsxWYCDFsl
- 2lC2dVDKjpebPZHTng+miXLn+ZxxbDbYy5tjvlNR6yyx2wi9gLK9okmKDaRS3PsjferP
- tAdNCceNcemLXoaJTeyZmUsZo/SSC6zz/UmlHO6uB/+JEgcEPzzhL6VzKB0xH8DItbCX
- Tulou5EGX5C0+ZL/Kx1RS7jFPIoXQh6u17xjftl8olPC16eRTbOl4Z0fPsPiYgYkF8hA
- AxCSJ0IQgsyil9VXWXe9+uLWVuKg8FmDTqjWRPGKMMQ+WzXJT1adrcKAztXDnQ1nQn52
- U1kQ==
-X-Gm-Message-State: APuU4Z97cZIlhBT2VZb2+uvnKecflg59aTVRNbe+ya9RGC1EZJ8Z9V4W
- NnRl0mgLVA/JJ8rUikGIHqd5hfvDeDbfvbzKeFpM3VCMOy/Lmr37rJ3KcGjijS30YuY=
-X-Gm-Gg: AZFdTZfIMt3/3TTMBlSCACEik1iKuv7xbYesdb/UepKGhiqxwphWAZIHvw2I4L9IIPv
- DJ6jZsBveloyiLNsw5B3JP5nhFP7iDU+gNWY0tTwnFhoBy7ejqkvj7sfpdYqXu2gCUjHkkBvUpt
- TFislgETxM7J6oL11sxtI445D+/ZqB9fUJNBVzXO+nv4R6HeCmu/mGPONgaNGeJK4lMyxfmO7an
- Xd93++YaHmBarE9sbAFhx2dPvGAEjxXRgvu94l++VOpd0SIRBk3j0TdfzO7uzV6a5FB2UiyOwzi
- 2xtdNRt1He9OLG0LvuodKHO/cUsXwvpZyLtCiRoUIxyh+dww0Mj/27/hPH8D47x1dwzSwo+uOvu
- YihzEBFH50QsMeTDa+T2CBwZJ6zp+U/mhWaKV3aYjRn6bwqmKvP416ThbTJhzVL89W2D465M4rS
- oWo0dovYWJgksIPS5DDLf63r2pJxifkQpImywMgoCMvktqBCNh2LAwLchORrgAxU5VNHHWK1eqB
- CeAV4Ch4/HlMxgxcLRR6Dxe7iCtDIrUu5XpLA4PzOybbo9u6GpjH4ln8jNB4mnr6z47J2hw8nII
- CXMN08TVhe21JC6EkrmTRLQE81Majgcu1RuKUXqY6vK3EQDOlZGPL4FzoFlpbAwTZ/GFvoYI5qf
- lqIFZH7c22Rv2
-X-Received: by 2002:a05:600c:310f:b0:4bb:d968:7cd6 with SMTP id
- 5b1f17b1804b1-4bc3688d821mr29191525e9.8.1797098446737; 
- Sat, 12 Dec 2026 10:00:46 -0800 (PST)
+ bh=pH9aQqZclVZBa5Q6tmEQi5gW32csifRCoEnLeUhg4Ng=;
+ b=lwjSr7Su25RQ6u+OKa2gM2NjIe3Q5HrGv5btwQgHO8PRtMdUEcv9I6p5iky3bzarOG
+ OAv2UQrJKucuD2J0QDhHPCQXKzBvVbSybLEGcVtgPsOqyxbQjZmD3IiMO8gQ+/oG7UlD
+ hNbjkpmmeelpR30IE3JQiHOhOfHN1QpVFYmul95GhRF3UUKERO1pe9Nbp3aNth2xsrGw
+ RcH2Y48VO+L1mrhimfue5pUVQKePlomIEupg2ZRbkLRid2HY8FdmYx2StiqX+VDmsLlx
+ 9Kaazflpure7R30OETPIAD/V4MOPgw1MQxx4P27CscG8eOk5qNTcwWuPkLc/LLrUN/E3
+ rjjw==
+X-Gm-Message-State: APuU4Z9iIYwUb1G/BEpMxB6UHHomljSH4+pJ5eXCe33i7ukJfKK7bW2o
+ q6YYL7jDw2etvz/1t+nMGC9Px8h4PQxFoGDhcX+WryDi483sugMOOVMm9Z5A0lv1vSI=
+X-Gm-Gg: AZFdTZcOcerKMnG5fDgvJswREjv9bWa94J10DvOSJTj4mMyFtA4vQcjk2VRkx1U0dR1
+ Unlbe2EWwzrXG+9qXU9HJfgqXx6VwDWWAnKU7hMcdtxiGMR6m+HJtlnsHX46F24RDMWuyYq7GlQ
+ yK02Dfx1yjMXGZfHnbKaRIk2uwDtRPAepBVf6l3YnjBhK2qU6hGU+eH2hQfdVmo5+WklNGT1pI7
+ jQqc+kwmslNOCx6WIm+CNHdUByuCXpJSvJFIb0Sv9a1QZkicntbPT8U1twbnRecaI/+ceOIuSk9
+ QJBIy3Fk7VdUImQAV3pYxyMDiiH9ZWmXXU+/qOeawA84Xl72y7XAVR15UvLOl7lAjEg9elLDkCh
+ nXXJBIKruEaqaT5jVSLHcc/0S7QtxZBiwSKLCg4eRie4GFD3rR+aT5NLC5spQrM2X1ZhchEZVpb
+ 3pl5vQhStqb+UxTogRloaWbsngGce2XjIj9D05uJ7PVL8m/QuGVCgBaWY1oIV+roB+nkVWBoXPS
+ QWHO7cJPZu88zAATKSETnOAmwL27iMQYAMt//TnyOAr4OdXldKhEIErHo6lAuZ8tiUoBilb2+AN
+ LQD4vCQIb3/f20RvAvIHVASKzjgMVdDi49S7LJ+08+hArTmARMaW3h0c2WqhxvU0Ww4QlXKjvnG
+ TDVV2ezJAZATr8HrsoC48YbCzgo6BpiIrkg==
+X-Received: by 2002:a05:600c:5397:b0:4bc:9068:fc5a with SMTP id
+ 5b1f17b1804b1-4bc9068fde4mr156805e9.19.1797098448987; 
+ Sat, 12 Dec 2026 10:00:48 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.45
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:00:46 -0800 (PST)
+ Sat, 12 Dec 2026 10:00:48 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 01/20] lib/igt_amd: Convert doc comments to gtk-doc
- format
-Date: Sat, 12 Dec 2026 17:59:32 +0000
-Message-ID: <20261212175952.61212-2-lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t 03/20] lib/xe/xe_sriov_provisioning: Convert doc
+ comments to gtk-doc format
+Date: Sat, 12 Dec 2026 17:59:34 +0000
+Message-ID: <20261212175952.61212-4-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
@@ -93,719 +93,544 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many doc comments in igt_amd.c use Doxygen syntax (@brief, @param,
-@return) or put a short description on the symbol line, which gtk-doc
-can't parse and building docs reports as "Symbol name not found at
-the start of the comment block". Convert doc comments to the gtk-doc
-layout: symbol line, parameters, description, then Returns.
+The doc comments in xe_sriov_provisioning.c and xe_sriov_provisioning.h
+use kernel-doc syntax ("name - short description"), which gtk-doc can't
+parse, and building docs reports "Symbol name not found at the start of
+the comment block" for them. Convert them to the gtk-doc layout: symbol
+line, parameters, description, then Returns.
 
 While at it:
-- igt_amd_trigger_hotplug() was documented as igt_amd_trigger_hotplut
-- is_dp_dsc_supported() and is_dp_fec_supported() documented a
-  @display parameter they don't have; document @connector_name instead
-- igt_amd_output_has_odm_combine_segments() described the dsc entry
-  instead of odm_combine_segments
-- typos in igt_amd_get_subvp_status() parameter descriptions
+- xe_sriov_shared_res_to_string() documented @key instead of @res
+- xe_sriov_require_default_scheduling_attributes() documented @pf_fd
+  instead of @pf
+- the prototypes in xe_sriov_provisioning.h for
+  xe_sriov_is_shared_res_provisionable(),
+  xe_sriov_sched_priority_to_string() and
+  xe_sriov_sched_priority_from_string() named their parameters gt and
+  value, while the definitions use gt_num and prio; rename them to match
+
+gtk-doc also picks up the forward declaration of struct
+xe_sriov_provisioned_range in xe_sriov_debugfs.h and reports missing
+field descriptions for it. Hide it with __GTK_DOC_IGNORE__, as
+igt_core.h does for struct option.
 
 No functional changes. This removes all "Symbol name not found" warnings
-for igt_amd.c from the igt-gpu-tools-doc build.
+for xe_sriov_provisioning.c and xe_sriov_provisioning.h from the
+igt-gpu-tools-doc build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
-Acked-by: Pawel Sikora <pawel.sikora@intel.com>
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/igt_amd.c | 287 ++++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 209 insertions(+), 78 deletions(-)
+ lib/xe/xe_sriov_debugfs.h      |   2 +
+ lib/xe/xe_sriov_provisioning.c | 102 +++++++++++++++++++++------------
+ lib/xe/xe_sriov_provisioning.h |  23 ++++----
+ 3 files changed, 80 insertions(+), 47 deletions(-)
 
-diff --git a/lib/igt_amd.c b/lib/igt_amd.c
-index ba1cfabcf..f947aa65f 100644
---- a/lib/igt_amd.c
-+++ b/lib/igt_amd.c
-@@ -251,12 +251,14 @@ bool igt_amd_is_tiled(uint64_t modifier)
- }
+diff --git a/lib/xe/xe_sriov_debugfs.h b/lib/xe/xe_sriov_debugfs.h
+index 989c937a7..d203cef86 100644
+--- a/lib/xe/xe_sriov_debugfs.h
++++ b/lib/xe/xe_sriov_debugfs.h
+@@ -7,7 +7,9 @@
+ #define __XE_SRIOV_DEBUGFS_H__
+ 
+ enum xe_sriov_shared_res;
++#ifndef __GTK_DOC_IGNORE__ /* gtkdoc wants to document this forward decl */
+ struct xe_sriov_provisioned_range;
++#endif
+ 
+ int xe_sriov_pf_debugfs_attr_open(int pf, unsigned int vf_num, unsigned int gt_num,
+ 				  const char *attr, int mode);
+diff --git a/lib/xe/xe_sriov_provisioning.c b/lib/xe/xe_sriov_provisioning.c
+index f8dda09fb..f14cee9ab 100644
+--- a/lib/xe/xe_sriov_provisioning.c
++++ b/lib/xe/xe_sriov_provisioning.c
+@@ -20,7 +20,7 @@
  
  /**
-- * @brief generic helper to check if the amdgpu dm debugfs entry defined
-+ * amd_has_debugfs:
-+ * @drm_fd: DRM file descriptor
-+ * @interface_name: The debugfs interface entry name with prefix "amdgpu_"
-+ *
-+ * Generic helper to check if the amdgpu dm debugfs entry is defined.
+  * xe_sriov_shared_res_to_string:
+- * @key: The shared resource of type enum xe_sriov_shared_res
++ * @res: The shared resource of type enum xe_sriov_shared_res
   *
-- * @param drm_fd DRM file descriptor
-- * @param interface_name The debugfs interface entry name with prefix "amdgpu_"
-- * @return true if <debugfs_root>/interface_name exists and defined
-- * @return false otherwise
-+ * Returns: true if <debugfs_root>/interface_name exists and is defined,
-+ * false otherwise.
-  */
- static bool amd_has_debugfs(int drm_fd, const char *interface_name)
- {
-@@ -283,13 +285,16 @@ static bool amd_has_debugfs(int drm_fd, const char *interface_name)
- 
- 
- /**
-- * @brief generic helper to check if the debugfs entry of given connector has the
-- *        debugfs interface defined.
-- * @param drm_fd: DRM file descriptor
-- * @param connector_name: The connector's name, on which we're reading the status
-- * @param interface_name: The debugfs interface name to check
-- * @return true if <debugfs_root>/connector_name/interface_name exists and defined
-- * @return false otherwise
-+ * igt_amd_output_has_debugfs:
-+ * @drm_fd: DRM file descriptor
-+ * @connector_name: The connector's name, on which we're reading the status
-+ * @interface_name: The debugfs interface name to check
-+ *
-+ * Generic helper to check if the debugfs entry of given connector has the
-+ * debugfs interface defined.
-+ *
-+ * Returns: true if <debugfs_root>/connector_name/interface_name exists and
-+ * is defined, false otherwise.
-  */
- static bool igt_amd_output_has_debugfs(int drm_fd, char *connector_name, const char *interface_name)
- {
-@@ -315,9 +320,13 @@ static bool igt_amd_output_has_debugfs(int drm_fd, char *connector_name, const c
+  * Converts a shared resource enum to its corresponding string
+  * representation. It is useful for logging and debugging purposes.
+@@ -91,7 +91,7 @@ static int append_range(struct xe_sriov_provisioned_range **ranges,
  }
  
  /**
-- * igt_amd_output_has_dsc: check if connector has dsc debugfs entry
-+ * igt_amd_output_has_dsc:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if connector has the dsc_clock_en debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- static bool igt_amd_output_has_dsc(int drm_fd, char *connector_name)
- {
-@@ -325,9 +334,13 @@ static bool igt_amd_output_has_dsc(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_output_has_odm_combine_segments: check if connector has dsc debugfs entry
-+ * igt_amd_output_has_odm_combine_segments:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if the connector has odm_combine_segments debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_odm_combine_segments(int drm_fd, char *connector_name)
- {
-@@ -335,9 +348,13 @@ bool igt_amd_output_has_odm_combine_segments(int drm_fd, char *connector_name)
- }
- 
- /**
-- * is_dp_dsc_supported: Checks if connector is DSC capable
-- * @display: A pointer to an #igt_display_t structure
-+ * is_dp_dsc_supported:
-  * @drm_fd: DRM file descriptor
-+ * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if the connector is DSC capable.
-+ *
-+ * Returns: true if the connector is DSC capable, false otherwise.
-  */
- bool is_dp_dsc_supported(int drm_fd, char *connector_name)
- {
-@@ -363,9 +380,13 @@ bool is_dp_dsc_supported(int drm_fd, char *connector_name)
- }
- 
- /**
-- * is_dp_fec_supported: Checks if connector is FEC capable
-- * @display: A pointer to an #igt_display_t structure
-+ * is_dp_fec_supported:
-  * @drm_fd: DRM file descriptor
-+ * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if the connector is FEC capable.
-+ *
-+ * Returns: true if the connector is FEC capable, false otherwise.
-  */
- bool is_dp_fec_supported(int drm_fd, char *connector_name)
- {
-@@ -391,7 +412,7 @@ bool is_dp_fec_supported(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_require_dsc: Checks if connectors have DSC debugfs
-+ * igt_amd_require_dsc:
-  * @display: A pointer to an #igt_display_t structure
-  * @drm_fd: DRM file descriptor
+- * xe_sriov_find_ggtt_provisioned_pte_offsets - Find GGTT provisioned PTE offsets
++ * xe_sriov_find_ggtt_provisioned_pte_offsets:
+  * @pf_fd: File descriptor for the Physical Function
+  * @tile: Tile id
+  * @mmio: Pointer to the MMIO structure
+@@ -107,7 +107,7 @@ static int append_range(struct xe_sriov_provisioned_range **ranges,
+  * The ranges are dynamically allocated and must be freed by the caller.
+  * The start and end offsets in each range are inclusive.
   *
-@@ -411,10 +432,14 @@ void igt_amd_require_dsc(igt_display_t *display, int drm_fd)
+- * Returns 0 on success, or a negative error code on failure.
++ * Returns: 0 on success, or a negative error code on failure.
+  */
+ int xe_sriov_find_ggtt_provisioned_pte_offsets(int pf_fd, uint8_t tile, struct xe_mmio *mmio,
+ 					       struct xe_sriov_provisioned_range **ranges,
+@@ -190,7 +190,7 @@ const char *xe_sriov_shared_res_attr_name(enum xe_sriov_shared_res res,
  }
  
  /**
-- * igt_amd_read_dsc_clock_status: Read the DSC Clock Enable debugfs
-+ * igt_amd_read_dsc_clock_status:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_pf_get_shared_res_attr - Read shared resource attribute
++ * __xe_sriov_pf_get_shared_res_attr:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based) or 0 for PF
+@@ -215,12 +215,14 @@ int __xe_sriov_pf_get_shared_res_attr(int pf, enum xe_sriov_shared_res res,
+ }
+ 
+ /**
+- * xe_sriov_pf_get_shared_res_attr - Read shared resource attribute
++ * xe_sriov_pf_get_shared_res_attr:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
   *
-+ * Reads the DSC Clock Enable debugfs.
++ * Reads shared resource attribute.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_dsc_clock_status(int drm_fd, char *connector_name)
- {
-@@ -438,12 +463,13 @@ int igt_amd_read_dsc_clock_status(int drm_fd, char *connector_name)
- 
+  * A throwing version of __xe_sriov_pf_get_shared_res_attr().
+  * Instead of returning an error code, it returns the quota value and asserts
+  * in case of an error.
+@@ -240,7 +242,7 @@ uint64_t xe_sriov_pf_get_shared_res_attr(int pf, enum xe_sriov_shared_res res,
+ }
  
  /**
-- * igt_amd_write_dsc_clock_en: Write the DSC Clock Enable debugfs
-+ * igt_amd_write_dsc_clock_en:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
-  * @dsc_force: DSC force parameter, 0 - DSC automatic, 1 - DSC force on,
-  * 2 - DSC force off
+- * __xe_sriov_pf_set_shared_res_attr - Set a shared resource attribute
++ * __xe_sriov_pf_set_shared_res_attr:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based) or 0 for PF
+@@ -264,13 +266,15 @@ int __xe_sriov_pf_set_shared_res_attr(int pf, enum xe_sriov_shared_res res,
+ }
+ 
+ /**
+- * xe_sriov_pf_set_shared_res_attr - Set the shared resource attribute value
++ * xe_sriov_pf_set_shared_res_attr:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+  * @value: Value to set
   *
-+ * Writes the DSC Clock Enable debugfs.
++ * Sets the shared resource attribute value
++ *
+  * A throwing version of __xe_sriov_pf_set_shared_res_attr().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- void igt_amd_write_dsc_clock_en(int drm_fd, char *connector_name, int dsc_force)
- {
-@@ -472,12 +498,13 @@ void igt_amd_write_dsc_clock_en(int drm_fd, char *connector_name, int dsc_force)
+@@ -282,7 +286,7 @@ void xe_sriov_pf_set_shared_res_attr(int pf, enum xe_sriov_shared_res res,
  }
  
  /**
-- * igt_amd_write_dsc_param_slice_height: Write the DSC Slice Height debugfs
-+ * igt_amd_write_dsc_param_slice_height:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
-  * @slice_height: DSC slice height parameter, accepts any positive integer,
-  * 		  if parameter is negative - it will not write to debugfs.
+- * xe_sriov_is_shared_res_provisionable - Check if a shared resource is provisionable
++ * xe_sriov_is_shared_res_provisionable:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @gt_num: GT number
+@@ -303,14 +307,14 @@ bool xe_sriov_is_shared_res_provisionable(int pf, enum xe_sriov_shared_res res,
+ }
+ 
+ /**
+- * __xe_sriov_pf_get_provisioned_quota - Get VF's provisioned quota.
++ * __xe_sriov_pf_get_provisioned_quota:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based)
+  * @gt_num: GT number
+  * @value: Pointer to store the read value
   *
-+ * Writes the DSC Slice Height debugfs.
-  */
- void igt_amd_write_dsc_param_slice_height(int drm_fd, char *connector_name, int slice_height)
- {
-@@ -507,10 +534,14 @@ exit:
- }
- 
- /**
-- * igt_amd_read_dsc_param_slice_height: Read the DSC Slice Height debugfs
-+ * igt_amd_read_dsc_param_slice_height:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * Gets VF's provisioning value for the specified shared resource @res,
++ * Reads VF's provisioning value for the specified shared resource @res,
+  * VF number @vf_num and GT number @gt_num.
   *
-+ * Reads the DSC Slice Height debugfs.
-+ *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_dsc_param_slice_height(int drm_fd, char *connector_name)
- {
-@@ -533,12 +564,13 @@ int igt_amd_read_dsc_param_slice_height(int drm_fd, char *connector_name)
+  * Return: 0 on success, negative error code on failure.
+@@ -336,12 +340,14 @@ int __xe_sriov_pf_get_provisioned_quota(int pf, enum xe_sriov_shared_res res,
  }
  
  /**
-- * igt_amd_write_dsc_param_slice_width: Write the DSC Slice Width debugfs
-+ * igt_amd_write_dsc_param_slice_width:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
-  * @slice_width: DSC slice width parameter, accepts any positive integer,
-  * 		 if parameter is negative - it will not write to debugfs.
+- * xe_sriov_pf_get_provisioned_quota - Get VF's provisioned quota.
++ * xe_sriov_pf_get_provisioned_quota:
+  * @pf: PF device file descriptor
+  * @res: Shared resource type (see enum xe_sriov_shared_res)
+  * @vf_num: VF number (1-based)
+  * @gt_num: GT number
   *
-+ * Writes the DSC Slice Width debugfs.
-  */
- void igt_amd_write_dsc_param_slice_width(int drm_fd, char *connector_name, int slice_width)
- {
-@@ -568,10 +600,14 @@ exit:
++ * Reads VF's provisioned quota.
++ *
+  * A throwing version of __xe_sriov_pf_get_provisioned_quota().
+  * Instead of returning an error code, it returns the quota value and asserts
+  * in case of an error.
+@@ -360,7 +366,7 @@ uint64_t xe_sriov_pf_get_provisioned_quota(int pf, enum xe_sriov_shared_res res,
  }
  
  /**
-- * igt_amd_read_dsc_param_slice_width: Read the DSC Slice Width debugfs
-+ * igt_amd_read_dsc_param_slice_width:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_get_exec_quantum_ms - Read the execution quantum in milliseconds for a given VF
++ * __xe_sriov_get_exec_quantum_ms:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -378,11 +384,14 @@ int __xe_sriov_get_exec_quantum_ms(int pf, unsigned int vf_num,
+ }
+ 
+ /**
+- * xe_sriov_get_exec_quantum_ms - Get the execution quantum in milliseconds for a given VF
++ * xe_sriov_get_exec_quantum_ms:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
   *
-+ * Reads the DSC Slice Width debugfs.
++ * Reads the execution quantum in milliseconds for the given PF device @pf,
++ * VF number @vf_num on GT @gt_num.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_dsc_param_slice_width(int drm_fd, char *connector_name)
- {
-@@ -594,12 +630,13 @@ int igt_amd_read_dsc_param_slice_width(int drm_fd, char *connector_name)
+  * A throwing version of __xe_sriov_get_exec_quantum_ms().
+  * Instead of returning an error code, it returns the value read and
+  * asserts in case of an error.
+@@ -400,7 +409,7 @@ uint32_t xe_sriov_get_exec_quantum_ms(int pf, unsigned int vf_num,
  }
  
  /**
-- * igt_amd_write_dsc_param_bpp: Write the DSC Bits Per Pixel debugfs
-+ * igt_amd_write_dsc_param_bpp:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
-  * @bpp: DSC bits per pixel parameter, accepts any positive integer,
-  * 	 if parameter is negative - it will not write to debugfs.
+- * __xe_sriov_set_exec_quantum_ms - Set the execution quantum in milliseconds for a given VF
++ * __xe_sriov_set_exec_quantum_ms:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -418,12 +427,15 @@ int __xe_sriov_set_exec_quantum_ms(int pf, unsigned int vf_num,
+ }
+ 
+ /**
+- * xe_sriov_set_exec_quantum_ms - Set the execution quantum in milliseconds for a given VF
++ * xe_sriov_set_exec_quantum_ms:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+  * @value: Value to set
   *
-+ * Writes the DSC Bits Per Pixel debugfs.
++ * Sets the execution quantum in milliseconds for the given PF device @pf,
++ * VF number @vf_num on GT @gt_num.
++ *
+  * A throwing version of __xe_sriov_set_exec_quantum_ms().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- void igt_amd_write_dsc_param_bpp(int drm_fd, char *connector_name, int bpp)
- {
-@@ -629,10 +666,14 @@ exit:
+@@ -434,7 +446,7 @@ void xe_sriov_set_exec_quantum_ms(int pf, unsigned int vf_num,
  }
  
  /**
-- * igt_amd_read_dsc_param_bpp: Read the DSC Bits Per Pixel debugfs
-+ * igt_amd_read_dsc_param_bpp:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_get_preempt_timeout_us - Get the preemption timeout in microseconds for a given VF
++ * __xe_sriov_get_preempt_timeout_us:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -452,11 +464,14 @@ int __xe_sriov_get_preempt_timeout_us(int pf, unsigned int vf_num,
+ }
+ 
+ /**
+- * xe_sriov_get_preempt_timeout_us - Get the preemption timeout in microseconds for a given VF
++ * xe_sriov_get_preempt_timeout_us:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
   *
-+ * Reads the DSC Bits Per Pixel debugfs.
++ * Reads the preemption timeout in microseconds for the given PF device @pf,
++ * VF number @vf_num on GT @gt_num.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_dsc_param_bpp(int drm_fd, char *connector_name)
- {
-@@ -655,10 +696,14 @@ int igt_amd_read_dsc_param_bpp(int drm_fd, char *connector_name)
+  * A throwing version of __xe_sriov_get_preempt_timeout_us().
+  * Instead of returning an error code, it returns the value read and
+  * asserts in case of an error.
+@@ -475,7 +490,7 @@ uint32_t xe_sriov_get_preempt_timeout_us(int pf, unsigned int vf_num,
  }
  
  /**
-- * igt_amd_read_dsc_param_pic_width: Read the DSC Picture Width debugfs
-+ * igt_amd_read_dsc_param_pic_width:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_set_preempt_timeout_us - Set the preemption timeout in microseconds for a given VF
++ * __xe_sriov_set_preempt_timeout_us:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -493,12 +508,15 @@ int __xe_sriov_set_preempt_timeout_us(int pf, unsigned int vf_num,
+ }
+ 
+ /**
+- * xe_sriov_set_preempt_timeout_us - Set the preemption timeout in microseconds for a given VF
++ * xe_sriov_set_preempt_timeout_us:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+  * @value: Value to set
   *
-+ * Reads the DSC Picture Width debugfs.
++ * Set the preemption timeout in microseconds for a given PF device @pf,
++ * VF number @vf_num on GT @gt_num.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
+  * A throwing version of __xe_sriov_set_preempt_timeout_us().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- int igt_amd_read_dsc_param_pic_width(int drm_fd, char *connector_name)
- {
-@@ -681,10 +726,14 @@ int igt_amd_read_dsc_param_pic_width(int drm_fd, char *connector_name)
+@@ -509,7 +527,7 @@ void xe_sriov_set_preempt_timeout_us(int pf, unsigned int vf_num,
  }
  
  /**
-- * igt_amd_read_dsc_param_pic_height: Read the DSC Picture Height debugfs
-+ * igt_amd_read_dsc_param_pic_height:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_get_engine_reset - Get the engine reset policy status for a given GT
++ * __xe_sriov_get_engine_reset:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
+  * @value: Pointer to store the read engine reset policy status
+@@ -524,10 +542,12 @@ int __xe_sriov_get_engine_reset(int pf, unsigned int gt_num, bool *value)
+ }
+ 
+ /**
+- * xe_sriov_get_engine_reset - Get the engine reset policy status for a given GT
++ * xe_sriov_get_engine_reset:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
   *
-+ * Reads the DSC Picture Height debugfs.
++ * Reads the engine reset policy status for a given GT.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_dsc_param_pic_height(int drm_fd, char *connector_name)
- {
-@@ -707,10 +756,14 @@ int igt_amd_read_dsc_param_pic_height(int drm_fd, char *connector_name)
+  * A throwing version of __xe_sriov_get_engine_reset().
+  * Instead of returning an error code, it returns the engine reset status
+  * and asserts in case of an error.
+@@ -545,7 +565,7 @@ bool xe_sriov_get_engine_reset(int pf, unsigned int gt_num)
  }
  
  /**
-- * igt_amd_read_dsc_param_chunk_size: Read the DSC Chunk Size debugfs
-+ * igt_amd_read_dsc_param_chunk_size:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_set_engine_reset - Set the engine reset policy for a given GT
++ * __xe_sriov_set_engine_reset:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
+  * @value: Engine reset policy status to set
+@@ -560,11 +580,13 @@ int __xe_sriov_set_engine_reset(int pf, unsigned int gt_num, bool value)
+ }
+ 
+ /**
+- * xe_sriov_set_engine_reset - Set the engine reset policy for a given GT
++ * xe_sriov_set_engine_reset:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
+  * @value: Engine reset policy status to set
   *
-+ * Reads the DSC Chunk Size debugfs.
++ * Sets the engine reset policy for a given GT.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
+  * A throwing version of __xe_sriov_set_engine_reset().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- int igt_amd_read_dsc_param_chunk_size(int drm_fd, char *connector_name)
- {
-@@ -733,10 +786,14 @@ int igt_amd_read_dsc_param_chunk_size(int drm_fd, char *connector_name)
+@@ -574,7 +596,7 @@ void xe_sriov_set_engine_reset(int pf, unsigned int gt_num, bool value)
  }
  
  /**
-- * igt_amd_read_dsc_param_slice_bpg: Read the DSC Slice BPG Offset debugfs
-+ * igt_amd_read_dsc_param_slice_bpg:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we use to read status on
+- * __xe_sriov_set_sched_if_idle - Set the scheduling if idle policy status for a given GT
++ * __xe_sriov_set_sched_if_idle:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
+  * @value: Scheduling if idle policy status to set
+@@ -589,11 +611,13 @@ int __xe_sriov_set_sched_if_idle(int pf, unsigned int gt_num, bool value)
+ }
+ 
+ /**
+- * xe_sriov_set_sched_if_idle - Set the scheduling if idle status policy for a given GT
++ * xe_sriov_set_sched_if_idle:
+  * @pf: PF device file descriptor
+  * @gt_num: GT number
+  * @value: Scheduling if idle policy status to set
   *
-+ * Reads the DSC Slice BPG Offset debugfs.
++ * Sets the scheduling if idle status policy for a given GT.
 + *
-+ * Returns: the value read from debugfs, or 0 if the connector's debugfs
-+ * directory couldn't be opened.
+  * A throwing version of __xe_sriov_set_sched_if_idle().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- int igt_amd_read_dsc_param_slice_bpg(int drm_fd, char *connector_name)
- {
-@@ -759,9 +816,13 @@ int igt_amd_read_dsc_param_slice_bpg(int drm_fd, char *connector_name)
- }
+@@ -612,7 +636,7 @@ _Static_assert(ARRAY_SIZE(xe_sriov_sched_priority_str) == (XE_SRIOV_SCHED_PRIORI
+ 	       "sched priority table must cover 0..HIGH");
  
  /**
-- * igt_amd_output_has_hpd: check if connector has HPD debugfs entry
-+ * igt_amd_output_has_hpd:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if the connector has HPD debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- static bool igt_amd_output_has_hpd(int drm_fd, char *connector_name)
- {
-@@ -769,7 +830,7 @@ static bool igt_amd_output_has_hpd(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_require_hpd: Checks if connectors have HPD debugfs
-+ * igt_amd_require_hpd:
-  * @display: A pointer to an #igt_display_t structure
-  * @drm_fd: DRM file descriptor
+- * xe_sriov_sched_priority_to_string - Convert scheduling priority enum to string
++ * xe_sriov_sched_priority_to_string:
+  * @prio: SR-IOV scheduling priority value
   *
-@@ -789,10 +850,11 @@ void igt_amd_require_hpd(igt_display_t *display, int drm_fd)
+  * Converts an enumeration value of type &enum xe_sriov_sched_priority
+@@ -634,7 +658,7 @@ const char *xe_sriov_sched_priority_to_string(enum xe_sriov_sched_priority prio)
  }
  
  /**
-- * igt_amd_trigger_hotplut: Triggers a debugfs HPD
-+ * igt_amd_trigger_hotplug:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, which we trigger the hotplug on
+- * xe_sriov_sched_priority_from_string - Parse scheduling priority from string
++ * xe_sriov_sched_priority_from_string:
+  * @s: NUL-terminated string to parse
+  * @prio: Output pointer to store parsed enum value
   *
-+ * Triggers a debugfs HPD.
-  * igt_amd_require_hpd should be called before calling this.
-  */
- int igt_amd_trigger_hotplug(int drm_fd, char *connector_name)
-@@ -918,9 +980,13 @@ void igt_amd_write_link_settings(
+@@ -660,7 +684,7 @@ int xe_sriov_sched_priority_from_string(const char *s,
  }
  
  /**
-- * igt_amd_output_has_link_settings: check if connector has link_settings debugfs entry
-+ * igt_amd_output_has_link_settings:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if the connector has link_settings debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_link_settings(int drm_fd, char *connector_name)
- {
-@@ -1012,9 +1078,13 @@ void igt_amd_write_ilr_setting(
+- * xe_sriov_sched_priority_choice_to_mask - Map parsed sysfs choice to mask + selection
++ * xe_sriov_sched_priority_choice_to_mask:
+  * @choice: Parsed choice (tokens + selected index)
+  * @mask: Output bitmask of known priorities present in @choice
+  * @selected_idx: Output selected priority index in the known-name table, or -1
+@@ -683,7 +707,7 @@ int xe_sriov_sched_priority_choice_to_mask(const struct igt_sysfs_choice *choice
  }
  
  /**
-- * igt_amd_output_has_ilr_setting: check if connector has ilr_setting debugfs entry
-+ * igt_amd_output_has_ilr_setting:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if connector has ilr_setting debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_ilr_setting(int drm_fd, char *connector_name)
- {
-@@ -1022,9 +1092,13 @@ bool igt_amd_output_has_ilr_setting(int drm_fd, char *connector_name)
+- * xe_sriov_sched_priority_mask_to_string - Format priority mask as text
++ * xe_sriov_sched_priority_mask_to_string:
+  * @buf: Output buffer.
+  * @buf_sz: Size of @buf.
+  * @mask: Priority bitmask.
+@@ -705,7 +729,7 @@ int xe_sriov_sched_priority_mask_to_string(char *buf, size_t buf_sz,
  }
  
  /**
-- * igt_amd_output_has_replay_cap: check if eDP connector has replay_capability debugfs entry
-+ * igt_amd_output_has_replay_cap:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if eDP connector has replay_capability debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_replay_cap(int drm_fd, char *connector_name)
- {
-@@ -1032,9 +1106,13 @@ bool igt_amd_output_has_replay_cap(int drm_fd, char *connector_name)
+- * __xe_sriov_get_sched_priority - Get the scheduling priority for a given VF
++ * __xe_sriov_get_sched_priority:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -736,11 +760,14 @@ int __xe_sriov_get_sched_priority(int pf, unsigned int vf_num,
  }
  
  /**
-- * igt_amd_replay_support_sink: check if sink device support Panel Replay
-+ * igt_amd_replay_support_sink:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if sink device supports Panel Replay.
-+ *
-+ * Returns: true if the sink device supports Panel Replay, false otherwise.
-  */
- bool igt_amd_replay_support_sink(int drm_fd, char *connector_name)
- {
-@@ -1061,9 +1139,14 @@ bool igt_amd_replay_support_sink(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_replay_support_drv: check if driver support Panel Replay
-+ * igt_amd_replay_support_drv:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if driver supports Panel Replay.
-+ *
-+ * Returns: true if the connector has the driver and config support,
-+ * false otherwise.
-  */
- bool igt_amd_replay_support_drv(int drm_fd, char *connector_name)
- {
-@@ -1090,9 +1173,13 @@ bool igt_amd_replay_support_drv(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_output_has_replay_state: check if eDP connector has replay_state debugfs entry
-+ * igt_amd_output_has_replay_state:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if eDP connector has replay_state debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_replay_state(int drm_fd, char *connector_name)
- {
-@@ -1157,10 +1244,14 @@ static enum replay_state convert_replay_state(uint32_t raw_state)
- }
- 
- /**
-- * @brief Read Panel Replay State from debugfs interface
-- * @param drm_fd DRM file descriptor
-- * @param connector_name The connector's name, on which we're reading the status
-- * @return Panel Replay state
-+ * igt_amd_read_replay_state:
-+ * @drm_fd: DRM file descriptor
-+ * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Reads Panel Replay State from debugfs interface.
-+ *
-+ * Returns: Panel Replay state, or -1 if the connector's debugfs directory
-+ * couldn't be opened.
-  */
- enum replay_state igt_amd_read_replay_state(int drm_fd, char *connector_name)
- {
-@@ -1185,9 +1276,13 @@ enum replay_state igt_amd_read_replay_state(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_output_has_psr_cap: check if eDP connector has psr_capability debugfs entry
-+ * igt_amd_output_has_psr_cap:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if eDP connector has psr_capability debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_psr_cap(int drm_fd, char *connector_name)
- {
-@@ -1195,10 +1290,14 @@ bool igt_amd_output_has_psr_cap(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_psr_support_sink: check if sink device support PSR
-+ * igt_amd_psr_support_sink:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-  * @mode: expected PSR mode, either PSR1 or PSR2
-+ *
-+ * Checks if sink device supports PSR.
-+ *
-+ * Returns: true if the sink device supports PSR in @mode, false otherwise.
-  */
- bool igt_amd_psr_support_sink(int drm_fd, char *connector_name, enum psr_mode mode)
- {
-@@ -1230,10 +1329,14 @@ bool igt_amd_psr_support_sink(int drm_fd, char *connector_name, enum psr_mode mo
- }
- 
- /**
-- * igt_amd_psr_support_drv: check if AMDGPU kernel driver support PSR
-+ * igt_amd_psr_support_drv:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-  * @mode: expected PSR mode, either PSR1 or PSR2
-+ *
-+ * Checks if AMDGPU kernel driver supports PSR.
-+ *
-+ * Returns: true if the connector has driver support in @mode, false otherwise.
-  */
- bool igt_amd_psr_support_drv(int drm_fd, char *connector_name, enum psr_mode mode)
- {
-@@ -1262,9 +1365,13 @@ bool igt_amd_psr_support_drv(int drm_fd, char *connector_name, enum psr_mode mod
- }
- 
- /**
-- * igt_amd_output_has_psr_state: check if eDP connector has psr_state debugfs entry
-+ * igt_amd_output_has_psr_state:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Checks if eDP connector has psr_state debugfs entry.
-+ *
-+ * Returns: true if the entry exists, false otherwise.
-  */
- bool igt_amd_output_has_psr_state(int drm_fd, char *connector_name)
- {
-@@ -1272,10 +1379,14 @@ bool igt_amd_output_has_psr_state(int drm_fd, char *connector_name)
- }
- 
- /**
-- * @brief Read PSR State from debugfs interface
-- * @param drm_fd DRM file descriptor
-- * @param connector_name The connector's name, on which we're reading the status
-- * @return PSR state as integer
-+ * igt_amd_read_psr_state:
-+ * @drm_fd: DRM file descriptor
-+ * @connector_name: The connector's name, on which we're reading the status
-+ *
-+ * Reads PSR State from debugfs interface.
-+ *
-+ * Returns: the PSR state read from debugfs, or -1 if the connector's debugfs
-+ * directory couldn't be opened.
-  */
- int igt_amd_read_psr_state(int drm_fd, char *connector_name)
- {
-@@ -1298,10 +1409,13 @@ int igt_amd_read_psr_state(int drm_fd, char *connector_name)
- }
- 
- /**
-- * igt_amd_allow_edp_hotplug_detect: notify kernel read edp edid all the time
-+ * igt_amd_allow_edp_hotplug_detect:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name
-  * @enable: allow or disable kernel read eDP EDID for each display detection
-+ *
-+ * Notifies kernel read edp edid all the time.
-+ *
-  * example usage: echo 0x1 >
-  * /sys/kernel/debug/dri/0/eDP-1/allow_edp_hotplug_detection
-  */
-@@ -1329,10 +1443,13 @@ void igt_amd_allow_edp_hotplug_detect(int drm_fd, char *connector_name, bool ena
- }
- 
- /**
-- * igt_amd_disallow_edp_enter_psr: notify kernel skip edp psr setup and enable
-+ * igt_amd_disallow_edp_enter_psr:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name
-  * @enable: skip kernel eDP psr setup and enable -- disallow edp enter psr
-+ *
-+ * Notifies kernel skip edp psr setup and enable.
-+ *
-  * example usage: disallow psr
-  * echo 0x1 >
-  * /sys/kernel/debug/dri/0/eDP-1/disallow_edp_enter_psr
-@@ -1373,10 +1490,13 @@ void igt_amd_disallow_edp_enter_psr(int drm_fd, char *connector_name, bool enabl
- }
- 
- /**
-- * igt_amd_disallow_edp_enter_replay: notify kernel skip edp replay setup and enable
-+ * igt_amd_disallow_edp_enter_replay:
-  * @drm_fd: DRM file descriptor
-  * @connector_name: The connector's name
-  * @enable: skip kernel eDP replay setup and enable -- disallow edp enter replay
-+ *
-+ * Notifies kernel skip edp replay setup and enable.
-+ *
-  * example usage: disallow replay
-  * echo 0x1 >
-  * /sys/kernel/debug/dri/0/eDP-1/disallow_edp_enter_replay
-@@ -1420,14 +1540,16 @@ void igt_amd_disallow_edp_enter_replay(int drm_fd, char *connector_name, bool en
- }
- 
- /**
-- * igt_amd_disallow_replay_on_all_edp: toggle Panel Replay entry on every
-- * connected Replay-capable eDP connector on @display.
-+ * igt_amd_disallow_replay_on_all_edp:
-  * @drm_fd: DRM file descriptor
-  * @display: target display (already initialised via igt_display_require)
-  * @disallow: true to disable Panel Replay entry (e.g. during a test that
-  *            cannot tolerate self-refresh), false to restore.
+- * xe_sriov_get_sched_priority - Get the scheduling priority for a given VF
++ * xe_sriov_get_sched_priority:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
   *
-- * Returns true if at least one eDP was reconfigured, so callers can cache
-+ * Toggles Panel Replay entry on every connected Replay-capable eDP
-+ * connector on @display.
++ * Reads the scheduling priority for the given PF device @pf,
++ * VF number @vf_num on GT @gt_num.
 + *
-+ * Returns: true if at least one eDP was reconfigured, so callers can cache
-  * the value and decide whether a restore call is needed later.
-  */
- bool igt_amd_disallow_replay_on_all_edp(int drm_fd, igt_display_t *display, bool disallow)
-@@ -1491,11 +1613,12 @@ static bool get_dm_capabilities(int drm_fd, char *buf, size_t size)
+  * A throwing version of __xe_sriov_get_sched_priority().
+  * Instead of returning an error code, it returns the scheduling priority
+  * and asserts in case of an error.
+@@ -759,7 +786,7 @@ xe_sriov_get_sched_priority(int pf, unsigned int vf_num, unsigned int gt_num)
  }
  
  /**
-- * @brief check if AMDGPU mall_capable interface entry exist and defined
-+ * igt_amd_get_mall_status:
-+ * @drm_fd: DRM file descriptor
-+ * @supported: will be set to true if hardware supports MALL
-+ * @enabled: will be set to true if MALL is currently in use
+- * __xe_sriov_set_sched_priority - Set the scheduling priority for a given VF
++ * __xe_sriov_set_sched_priority:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+@@ -776,12 +803,14 @@ int __xe_sriov_set_sched_priority(int pf, unsigned int vf_num, unsigned int gt_n
+ }
+ 
+ /**
+- * xe_sriov_set_sched_priority - Set the scheduling priority for a given VF
++ * xe_sriov_set_sched_priority:
+  * @pf: PF device file descriptor
+  * @vf_num: VF number (1-based) or 0 for PF
+  * @gt_num: GT number
+  * @value: Scheduling priority to set (enum xe_sriov_sched_priority)
   *
-- * @param drm_fd DRM file descriptor
-- * @param supported will be set to true if hardware supports MALL
-- * @param enabled will be set to true if MALL is currently in use
-+ * Checks if AMDGPU mall_capable interface entry exist and is defined.
-  */
- void igt_amd_get_mall_status(int drm_fd, bool *supported, bool *enabled)
- {
-@@ -1518,11 +1641,12 @@ void igt_amd_get_mall_status(int drm_fd, bool *supported, bool *enabled)
- }
- 
- /**
-- * @brief check if AMDGPU sub-viewport support exists
-+ * igt_amd_get_subvp_status:
-+ * @drm_fd: DRM file descriptor
-+ * @supported: set to true if hardware supports subviewport
-+ * @enabled: set to true if subviewport is currently in use
-  *
-- * @param drm_fd DRM file descriptor
-- * @param supported set to true if harwdare supports subviewport
-- * @param enabled set tot true if subviewport is currently in use
-+ * Checks if AMDGPU sub-viewport support exists.
-  */
- void igt_amd_get_subvp_status(int drm_fd, bool *supported, bool *enabled)
- {
-@@ -1545,11 +1669,14 @@ void igt_amd_get_subvp_status(int drm_fd, bool *supported, bool *enabled)
- }
- 
- /**
-- * @brief check if AMDGPU DM visual confirm debugfs interface entry exist and defined
-+ * igt_amd_has_visual_confirm:
-+ * @drm_fd: DRM file descriptor
++ * Sets the scheduling priority for a given VF
 + *
-+ * Checks if AMDGPU DM visual confirm debugfs interface entry exists and
-+ * is defined.
-  *
-- * @param drm_fd DRM file descriptor
-- * @return true if visual confirm debugfs interface exists and defined
-- * @return false otherwise
-+ * Returns: true if visual confirm debugfs interface exists and is defined,
-+ * false otherwise.
+  * A throwing version of __xe_sriov_set_sched_priority().
+  * Instead of returning an error code, it asserts in case of an error.
   */
- bool igt_amd_has_visual_confirm(int drm_fd)
- {
-@@ -1557,10 +1684,13 @@ bool igt_amd_has_visual_confirm(int drm_fd)
+@@ -792,8 +821,8 @@ void xe_sriov_set_sched_priority(int pf, unsigned int vf_num, unsigned int gt_nu
  }
  
  /**
-- * @brief Read amdgpu DM visual confirm debugfs interface
-+ * igt_amd_get_visual_confirm:
-+ * @drm_fd: DRM file descriptor
-+ *
-+ * Reads amdgpu DM visual confirm debugfs interface.
+- * xe_sriov_require_default_scheduling_attributes - Ensure default SR-IOV scheduling attributes
+- * @pf_fd: PF device file descriptor
++ * xe_sriov_require_default_scheduling_attributes:
++ * @pf: PF device file descriptor
   *
-- * @param drm_fd DRM file descriptor
-- * @return int visual confirm debug option as integer
-+ * Returns: the visual confirm debug option, or -1 if the debugfs directory
-+ * couldn't be opened.
-  */
- int  igt_amd_get_visual_confirm(int drm_fd)
- {
-@@ -1583,12 +1713,13 @@ int  igt_amd_get_visual_confirm(int drm_fd)
+  * Skips the current test if non-default SR-IOV scheduling attributes are set.
+  *
+@@ -831,8 +860,7 @@ void xe_sriov_require_default_scheduling_attributes(int pf)
  }
  
  /**
-- * @brief Write amdgpu DM visual confirm debug option to debugfs interface
-+ * igt_amd_set_visual_confirm:
-+ * @drm_fd: DRM file descriptor
-+ * @option: amdgpu DC visual confirm debug option
-+ *
-+ * Writes amdgpu DM visual confirm debug option to debugfs interface.
+- * xe_sriov_disable_vfs_restore_auto_provisioning - Disable all VFs and
+- * request PF to restore its default auto-provisioning state.
++ * xe_sriov_disable_vfs_restore_auto_provisioning:
+  * @pf: PF device file descriptor.
   *
-- * @param drm_fd DRM file descriptor
-- * @param option amdgpu DC visual confirm debug option
-- * @return true if set visual confirm option success
-- * @return false otherwise
-+ * Returns: true if set visual confirm option success, false otherwise.
+  * Convenience wrapper combining igt_sriov_disable_vfs() and
+diff --git a/lib/xe/xe_sriov_provisioning.h b/lib/xe/xe_sriov_provisioning.h
+index 6661b33cc..319ba7fd9 100644
+--- a/lib/xe/xe_sriov_provisioning.h
++++ b/lib/xe/xe_sriov_provisioning.h
+@@ -12,7 +12,7 @@ struct xe_mmio;
+ struct igt_sysfs_choice;
+ 
+ /**
+- * enum xe_sriov_shared_res - Shared resource types
++ * xe_sriov_shared_res:
+  * @XE_SRIOV_SHARED_RES_CONTEXTS: Contexts
+  * @XE_SRIOV_SHARED_RES_DOORBELLS: Doorbells
+  * @XE_SRIOV_SHARED_RES_GGTT: GGTT (Global Graphics Translation Table)
+@@ -29,12 +29,14 @@ enum xe_sriov_shared_res {
+ };
+ 
+ /**
+- * XE_SRIOV_SHARED_RES_NUM - Number of shared resource types
++ * XE_SRIOV_SHARED_RES_NUM:
++ *
++ * Number of shared resource types.
   */
- bool igt_amd_set_visual_confirm(int drm_fd, enum amdgpu_debug_visual_confirm option)
- {
+ #define XE_SRIOV_SHARED_RES_NUM (XE_SRIOV_SHARED_RES_LMEM + 1)
+ 
+ /**
+- * xe_sriov_for_each_shared_res - Iterate over all shared resource types
++ * xe_sriov_for_each_shared_res:
+  * @res: Loop counter variable of type `enum xe_sriov_shared_res`
+  *
+  * Iterates over each shared resource type defined in the `enum xe_sriov_shared_res`.
+@@ -43,8 +45,7 @@ enum xe_sriov_shared_res {
+ 	for ((res) = 0; (res) < XE_SRIOV_SHARED_RES_NUM; (res)++)
+ 
+ /**
+- * xe_sriov_for_each_provisionable_shared_res - Iterate over provisionable shared
+- * resource types
++ * xe_sriov_for_each_provisionable_shared_res:
+  * @res: Loop counter variable of type `enum xe_sriov_shared_res`
+  * @pf: PF device file descriptor of type int
+  * @gt: GT number of type unsigned int
+@@ -57,7 +58,7 @@ enum xe_sriov_shared_res {
+ 		for_if(xe_sriov_is_shared_res_provisionable((pf), (res), (gt)))
+ 
+ /**
+- * enum xe_sriov_sched_priority - SR-IOV scheduling priorities
++ * xe_sriov_sched_priority:
+  * @XE_SRIOV_SCHED_PRIORITY_LOW: Schedule VF only if it has active work and
+  *                               VF-State is VF_STATE_RUNNING. This is the
+  *                               default value.
+@@ -69,6 +70,7 @@ enum xe_sriov_shared_res {
+  *                                current active time-slice completes. VF is
+  *                                scheduled only if it has work and VF-State is
+  *                                VF_STATE_RUNNING.
++ * SR-IOV scheduling priorities.
+  */
+ enum xe_sriov_sched_priority {
+ 	XE_SRIOV_SCHED_PRIORITY_LOW,
+@@ -85,7 +87,7 @@ enum xe_sriov_sched_priority {
+ 	 XE_SRIOV_SCHED_PRIORITY_MASK_HIGH)
+ 
+ /**
+- * struct xe_sriov_provisioned_range - Provisioned range for a Virtual Function (VF)
++ * xe_sriov_provisioned_range:
+  * @vf_id: The ID of the VF
+  * @start: The inclusive start of the provisioned range
+  * @end: The inclusive end of the provisioned range
+@@ -100,7 +102,8 @@ struct xe_sriov_provisioned_range {
+ };
+ 
+ const char *xe_sriov_shared_res_to_string(enum xe_sriov_shared_res res);
+-bool xe_sriov_is_shared_res_provisionable(int pf, enum xe_sriov_shared_res res, unsigned int gt);
++bool xe_sriov_is_shared_res_provisionable(int pf, enum xe_sriov_shared_res res,
++					  unsigned int gt_num);
+ int xe_sriov_find_ggtt_provisioned_pte_offsets(int pf_fd, uint8_t tile, struct xe_mmio *mmio,
+ 					       struct xe_sriov_provisioned_range **ranges,
+ 					       unsigned int *nr_ranges);
+@@ -145,8 +148,8 @@ int __xe_sriov_set_engine_reset(int pf, unsigned int gt_num, bool value);
+ void xe_sriov_set_engine_reset(int pf, unsigned int gt_num, bool value);
+ int __xe_sriov_set_sched_if_idle(int pf, unsigned int gt_num, bool value);
+ void xe_sriov_set_sched_if_idle(int pf, unsigned int gt_num, bool value);
+-const char *xe_sriov_sched_priority_to_string(enum xe_sriov_sched_priority value);
+-int xe_sriov_sched_priority_from_string(const char *s, enum xe_sriov_sched_priority *value);
++const char *xe_sriov_sched_priority_to_string(enum xe_sriov_sched_priority prio);
++int xe_sriov_sched_priority_from_string(const char *s, enum xe_sriov_sched_priority *prio);
+ int xe_sriov_sched_priority_choice_to_mask(const struct igt_sysfs_choice *choice,
+ 					   unsigned int *mask, int *selected_idx);
+ int xe_sriov_sched_priority_mask_to_string(char *buf, size_t buf_sz,
 -- 
 2.53.0
 
