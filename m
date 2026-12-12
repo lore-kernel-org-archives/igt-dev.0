@@ -2,71 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68221606A31D
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00427606A31D
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ms71lIKe
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMoyFnHs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F5BE10E04A;
-	Sat, 12 Dec 2026 18:13:51 +0000 (UTC)
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com
- [209.85.128.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A92610E196
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:04 +0000 (UTC)
-Received: by mail-wm1-f41.google.com with SMTP id
- 5b1f17b1804b1-4bc368896a1so3980655e9.0
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:03 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD36F10E1F8;
+	Sat, 12 Dec 2026 18:14:50 +0000 (UTC)
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2768010E04A
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:06 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so16960135e9.2
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098462; x=1797703262; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797098464; x=1797703264; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3BCfYL8JbdL6TejtajkRmq6rVPkQQeFHpn8Ez+HYtCk=;
- b=Ms71lIKeZBmxy1SHMqRcNBvnuhlLEo47V9ye+EEd1LLLNfnvC3WnGakGeP70L/hxXj
- e7Fe3X9REqvN0IpFlB0tmweZqgVVqkBvirSZ2KhLbNyVlQtYVxoSudGyjkRCPjm/Di9x
- ZEbruST1GIfv6InyXGnqmnzj97esMFrXby4zjMYIXXTzRGwPK49jBeWZctuYOIpXbBDR
- FjCer8LOtaq5ccqGrCqHNowKIAU/XluEYMeFomR7ziK8xE6PJqTdSnrMfC/L2GCOkK+N
- RcKJaiqt/dcC4GtKrbe9Fc2PitGCLE55xBOch1C+3ohAF/bNFeR8KVVIgrPvquZ0dtLd
- 8UpA==
+ bh=r/BzKqu2OnEheyoMY73cI/NcvsY2+ik6csP/AznQEpE=;
+ b=iMoyFnHsEYLhuZuCw2wsZ88KI4HpKxuUkYoaxBrccceI9cR8/XDJeKtZjaoTwzO6hc
+ Sigt1WsbAXwkqKrj+1MFDtwNoDLxYMJXabBbF0+vhMffvpUGfyH6lwho4hynQWCyz22R
+ vS+EDQadkmJlObUPcACaEcTG6cDzgvyP3O3XD6Puwp8k7AySkH56Fa/doPvU3iCx2XGU
+ 2wbLN+3W50vQyKeH6dAAVpV2d+7t3Di1NeXhqnWHmNgncv613Y5Pz0irL4LK5QQVkS5E
+ 5mjdEIuudmOooqFBotPBuHfWjbaT6ltZDwJEadgBcSS2Vh1JvPhR1UjVlxiUO3cL60Gm
+ 3SUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098462; x=1797703262;
+ d=1e100.net; s=20260707; t=1797098464; x=1797703264;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=3BCfYL8JbdL6TejtajkRmq6rVPkQQeFHpn8Ez+HYtCk=;
- b=mkKAB9Mff/G6LmJXYodRpCrxXYC+k+RGtIsF+zXxMSochZ1eSs965d1KWvBzy67GHO
- wDvoPm3OEeaROuv74xIh8cdUcc89t+44H9Aw8onHmyv3tZCdb3OjkKR4Dq+z0aiV/qqZ
- W4Ksa0P/c+qaqIesyaNutKp4O0mozSR1gp/lwsY144YMasqOQOHMj4z8Ud0AV3QDxXd/
- QQlkzBfl+VEUoQ+Iw79Qp8E0arj/mnyxUfCM4VXfExxSkwp5YeFpBNu70wk+F5W71KH/
- DG0ee4q2yiKgQcrfecJqrrc+nNdyoNQ35KlE/FLFC4GJqiVsQNv/EWx4ZvWuh6PyFE8R
- eA9g==
-X-Gm-Message-State: APuU4Z8ON7dG15XljWE67yXht9dRPi8/GCVSKN1+Vg/EUWPYJCDVhY1K
- 4VK/Wx73ubfBcwwiiQcFpIJnT2qYNTNDI5dFMoOplmEjWGJKIxyXHjng+X5RHaf+xpg=
-X-Gm-Gg: AZFdTZeugmRhUmzpDRZRJELsUKz+6ycAqv1ecPRFejspLaRwUIIhSk0BNUPu4O28DpQ
- MTORyGFUQgoDhUKQBIh/pS5DcWhZXlzD7yGERZweaU2IoNf2pWjaqN4MpijZqXNZkdHoki1+oAa
- TzH604BaXsyU+Y6Ft6Szlosr4U7etS7xTxE4Jy/+NBgqR1wiKubc1/ZWHHEQ4QU1BUoP8he4YiF
- 4duxB/6lljvLn30xO0oKMaMb/CDKSbDx7JkizBDRqP/4hlHJtQLhnp8QVJTjvILnQ6YKgzqN+l9
- f0uglOVR4bgNCNWU/4CNbcl9TepkFMC0sxYYBzRKHbGLi3q3zmdlnLbPMmisnWHE/SOBl6kCBL7
- ed1diOp4acmPsQ+XXbOOtl5McOJFp3YNHUwLjYvHSwaWs86bJyhE4dL6y/IzCXN/q4HS5It+lzs
- RW1TUcFz6/mAjyEhwG4K4Lzd1FxtI4ZOgakUCGBYuy/3TS691AEEJgUURIklQKlf2Po0b5NxsgW
- Ce1gjRsuunKrLSX7R13SuObPK7WYaLmc+v6qK7zwPnoJ0KAII5IKKayg0x9HuuPoHnMbx/T2NDb
- W9P2d2apuVXEsXNhlROnX1xs3Oo+xTEDW2WwNR7xQN6Qqi9f1eNeYul+MdImT5AUrC1XLYpt2h/
- sKzBUPaWkTCYb
-X-Received: by 2002:a05:600c:83c8:b0:4bc:1c3e:c345 with SMTP id
- 5b1f17b1804b1-4bc34d3574amr41415635e9.22.1797098462238; 
- Sat, 12 Dec 2026 10:01:02 -0800 (PST)
+ bh=r/BzKqu2OnEheyoMY73cI/NcvsY2+ik6csP/AznQEpE=;
+ b=MKdNfoAsrFm4MZZg2Lb5A+3HiwouNd35LTt1KwkOA0J8lfuPXJLNP0nb754uboTD5a
+ X10Ggb4Lw9G83z/JJkU/V7cdHOz5bml4Xjqmjd6F1e+stZAcMRn47swnrtjxXyWFo0UZ
+ oLDy7oCecGZtDdg6icf4NvKG8CnwbHlJY6MrrMClS9zDp07LD/AeDOTKlU9gGxJd1HyD
+ ckFsX08UxHXBv7h5GMIUksJvNqsPI7XqETyO+NMd784331vOHeowbOX13d8KGfOs6ew5
+ KQWbH4kfwpl4QTT0ayfkQBxg13MS+dFGZsESQoD6t26sgS+NPBdNddpWdKEFIdXVjnp5
+ xXgA==
+X-Gm-Message-State: APuU4Z/9K1jkf+IqM2qGFlr+AH80KUnIYx9CI5XG0CzXGGFT2KTZT/90
+ BwDBqi8y3BDhwVmcL6nCrUlzPVzsRNN09W4IPC6TMBUysgIFXpTP1Mapi2heBx1L4IQ=
+X-Gm-Gg: AZFdTZfJpYW0v1uBa2A6rvr48L7JkgKpca0vo9afp3N756ji/qkiPYSgNJA9NEWcDug
+ SIwm+LHlB52sXfzQZFlb3jLOUBMS22pK4l1pIycpaQVIeCY+q67m9AmoqhQZJyToBkcal0W+GHJ
+ ZpuMqjGSpezZitMERoEUKzbtHTE7f00dVIQsLLZLOdWWAuxNDuD64zGH+3HLnwW9IpQQmk2svVw
+ XSNPq36pHmiPYXBAHrQTTFqqXFNhkJPAEf3oyZYLXCNaA873ygXzTAtDRaitUwzL03e7k5FfhAF
+ x3Lg4hr2VRW6CcDHQMheG3cdvJXng3B7I1h8twUQkZxZnEl3lEHf1Qnk9ZPC0dm+5w5JcKeC52W
+ aqIuOVZdGL1Er2OFjxSIp7XglkCowW4vU2OsLSQa2O8ZPij5Gd4NuzPtTlH6TvhKrCpy57GSINB
+ sTiOcggq/cyAZpgvONsVQJZH6lF2o7GlZovReMmStWgESjy/srmm3gosE8CxF+0WLOvwXC1VAb/
+ EZZNxcLx0iQFkQxU3Nuiq36wTvwQfU7HBapt/6iLYo2c8UmFgxVTEYlAM2FEAHOPg4Wj7ZrpkvC
+ 8dt4PoGz993RSwO4rL8Pn3afOhZYiL3feFCwmGLBjLL839jkm6FhxB5pG4OOYCCcP/fDtqnxCM6
+ bvsKre/uXOd/VhASPi+NIBni7gp6eHu+yZw==
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id
+ 5b1f17b1804b1-4bc3686d25emr29557945e9.11.1797098464398; 
+ Sat, 12 Dec 2026 10:01:04 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.01.01
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.01.02
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:01:01 -0800 (PST)
+ Sat, 12 Dec 2026 10:01:03 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 13/20] lib/amdgpu: Convert doc comments to gtk-doc format
-Date: Sat, 12 Dec 2026 17:59:44 +0000
-Message-ID: <20261212175952.61212-14-lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t 14/20] lib/i915: Convert doc comments to gtk-doc format
+Date: Sat, 12 Dec 2026 17:59:45 +0000
+Message-ID: <20261212175952.61212-15-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
@@ -92,418 +92,266 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Several doc comments in lib/amdgpu use kernel-doc syntax ("name - short
-description", "struct name - ..."), are empty Doxygen templates ("@param
-name" lines without any description), or have no symbol line, which
-gtk-doc can't parse, and building docs reports "Symbol name not found at
-the start of the comment block" for them. Convert them to the gtk-doc
-layout: symbol line, parameters, description, then Returns. Remove the
-empty "@param" lines, since they hold no text.
+Some doc comments in lib/i915 don't follow the gtk-doc format, and
+building docs reports "Symbol name not found at the start of the
+comment block" for them:
+- gem_mmap_offset__fixed() had its short description on the symbol
+  line; drop it, the description below already says the same
+- the blocks of struct i915_dp_link_config and enum i915_dp_tc_mode
+  in i915_dp.h start with "struct "/"enum "; remove prefix
+- intel_decode() used Doxygen "\param" lines and had no symbol line;
+  add the symbol line
+- in perf.h and intel_decode.c, fields of struct intel_perf_devinfo
+  and struct intel_decode have a "/**" comment above them, which
+  gtk-doc reads as a separate doc block; turn them into plain "/*"
+  comments, as struct intel_xe_perf_devinfo in xe_oa.h already does
 
-The fields of struct amdgpu_cs_request_radv, struct amdgpu_dma_limits
-and struct amd_asic_range were described in comments next to the
-fields, which gtk-doc doesn't read. Move these descriptions into the
-struct comment blocks, without changing the text. In amd_platform.c,
-turn the "/**" file comment above the platform data structures into a
-plain "/*" comment, since it doesn't document a symbol.
-
-While at it, fix the parameter lines of asic_rings_readness(), which
-had "@device handle" instead of "@device_handle" and a missing colon
-after "@arr".
+While at it:
+- gem_has_mmap_offset_type() documented @*t instead of @t
+- the "\param" lines of intel_decode() named data, count and
+  hw_offset, which the function doesn't take; replace them with
+  @ctx
+- the parameters of i915_dp_has_force_link_training_failure_debugfs()
+  came after the description, so gtk-doc didn't read them as
+  parameters; move them up
+- document the missing fd parameter of gem_mappable_aperture_size()
+- fix the "Maximu" typo in two perf.h comments
 
 No functional changes. This removes all "Symbol name not found" warnings
-for these files from the igt-gpu-tools-doc build.
+for lib/i915 from the igt-gpu-tools-doc build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/amdgpu/amd_compute.c                      |  4 +--
- lib/amdgpu/amd_cs_radv.h                      | 33 +++++++------------
- lib/amdgpu/amd_gfx.c                          |  6 ++--
- lib/amdgpu/amd_ip_blocks.c                    | 24 +++++++++-----
- lib/amdgpu/amd_ip_blocks.h                    | 32 ++++++++++++------
- lib/amdgpu/amd_platform.c                     | 19 +++++++----
- lib/amdgpu/amd_platform.h                     |  8 +++--
- lib/amdgpu/amd_utils.c                        |  2 +-
- lib/amdgpu/amd_utils.h                        |  2 +-
- .../compute_utils/amd_dispatch_helpers.c      |  2 +-
- .../compute_utils/amd_dispatch_helpers.h      |  8 +++--
- 11 files changed, 79 insertions(+), 61 deletions(-)
+ lib/i915/gem_mman.c     |  5 +++--
+ lib/i915/i915_dp.c      |  5 +++--
+ lib/i915/i915_dp.h      |  4 ++--
+ lib/i915/intel_decode.c | 31 +++++++++++++++----------------
+ lib/i915/perf.h         | 24 ++++++++++++------------
+ 5 files changed, 35 insertions(+), 34 deletions(-)
 
-diff --git a/lib/amdgpu/amd_compute.c b/lib/amdgpu/amd_compute.c
-index ec230f587..10de40a91 100644
---- a/lib/amdgpu/amd_compute.c
-+++ b/lib/amdgpu/amd_compute.c
-@@ -28,9 +28,7 @@
- #include "amd_sdma.h"
+diff --git a/lib/i915/gem_mman.c b/lib/i915/gem_mman.c
+index cd0c65e21..e4e4d0fd6 100644
+--- a/lib/i915/gem_mman.c
++++ b/lib/i915/gem_mman.c
+@@ -76,7 +76,7 @@ bool gem_has_legacy_mmap(int fd)
+ /**
+  * gem_has_mmap_offset_type:
+  * @fd: open i915 drm file descriptor
+- * @*t: pointer to mmap_offset
++ * @t: pointer to mmap_offset
+  *
+  * This functions checks the mmap offset type is supported or not.
+  * For discrete memory only FIXED mmap_offset type is supported
+@@ -579,7 +579,7 @@ void *__gem_mmap_offset__fixed(int fd, uint32_t handle, uint64_t offset,
+ }
  
  /**
-- *
-- * @param device
-- * @param user_queue
-+ * amdgpu_command_submission_nop:
+- * gem_mmap_offset__fixed: Used to mmap objects on discrete platforms
++ * gem_mmap_offset__fixed:
+  * @fd: open i915 drm file descriptor
+  * @handle: gem buffer object handle
+  * @offset: offset in the gem buffer of the mmap arena
+@@ -727,6 +727,7 @@ uint64_t gem_aperture_size(int fd)
+ 
+ /**
+  * gem_mappable_aperture_size:
++ * @fd: open i915 drm file descriptor
+  *
+  * Feature test macro to query the kernel for the mappable gpu aperture size.
+  * This is the area available for GTT memory mappings.
+diff --git a/lib/i915/i915_dp.c b/lib/i915/i915_dp.c
+index 6294aeef0..4d01c5fe3 100644
+--- a/lib/i915/i915_dp.c
++++ b/lib/i915/i915_dp.c
+@@ -234,11 +234,12 @@ bool i915_dp_get_link_retrain_disabled(int drm_fd, igt_output_t *output)
+ 
+ /**
+  * i915_dp_has_force_link_training_failure_debugfs:
++ * @drmfd: file descriptor of the DRM device.
++ * @output: output to check.
++ *
+  * Checks if the force link training failure debugfs
+  * is available for a specific output.
+  *
+- * @drmfd: file descriptor of the DRM device.
+- * @output: output to check.
+  * Returns:
+  *  true if the debugfs is available, false otherwise.
   */
- void amdgpu_command_submission_nop(amdgpu_device_handle device, enum amd_ip_block_type type, bool user_queue)
- {
-diff --git a/lib/amdgpu/amd_cs_radv.h b/lib/amdgpu/amd_cs_radv.h
-index 044f49f7b..29c59e336 100644
---- a/lib/amdgpu/amd_cs_radv.h
-+++ b/lib/amdgpu/amd_cs_radv.h
-@@ -63,36 +63,25 @@ struct amdgpu_ctx_radv {
+diff --git a/lib/i915/i915_dp.h b/lib/i915/i915_dp.h
+index 883ac346d..a9d6ef530 100644
+--- a/lib/i915/i915_dp.h
++++ b/lib/i915/i915_dp.h
+@@ -11,7 +11,7 @@
+ #define I915_DP_UHBR10_LINK_RATE	1000000
+ 
+ /**
+- * struct i915_dp_link_config:
++ * i915_dp_link_config:
+  * @lane_count: Number of lanes
+  * @link_rate: Link rate in 10 kbit/s units
+  *
+@@ -24,7 +24,7 @@ struct i915_dp_link_config {
  };
  
+ /**
+- * enum i915_dp_tc_mode:
++ * i915_dp_tc_mode:
+  * @I915_DP_TC_NONE: not a Type-C port, i.e. a combo or native PHY
+  * @I915_DP_TC_DISCONNECTED: Type-C port with nothing connected
+  * @I915_DP_TC_LEGACY: fixed DP connection on a Type-C port
+diff --git a/lib/i915/intel_decode.c b/lib/i915/intel_decode.c
+index 0b404ae53..c6cfec6fa 100644
+--- a/lib/i915/intel_decode.c
++++ b/lib/i915/intel_decode.c
+@@ -35,39 +35,39 @@
  
--
-+/**
-+ * amdgpu_cs_request_radv:
-+ * @ip_type: Specify HW IP block type to which to send the IB
-+ * @ip_instance: IP instance index if there are several IPs of the same type
-+ * @ring: Specify ring index of the IP. We could have several rings
-+ *        in the same IP. E.g. 0 for SDMA0 and 1 for SDMA1
-+ * @handles: BO list handles used by this request
-+ * @number_of_ibs: Number of IBs to submit in the field ibs
-+ * @ibs: IBs to submit. Those IBs will be submitted together as single entity
-+ * @seq_no: The returned sequence number for the command submission
-+ */
- struct amdgpu_cs_request_radv {
--	/** Specify HW IP block type to which to send the IB. */
- 	uint32_t ip_type;
--
--	/** IP instance index if there are several IPs of the same type. */
- 	uint32_t ip_instance;
--
+ /* Struct for tracking intel_decode state. */
+ struct intel_decode {
+-	/** stdio file where the output should land.  Defaults to stdout. */
++	/* stdio file where the output should land.  Defaults to stdout. */
+ 	FILE *out;
+ 
+-	/** PCI device ID. */
++	/* PCI device ID. */
+ 	uint32_t devid;
+ 
 -	/**
--	 * Specify ring index of the IP. We could have several rings
--	 * in the same IP. E.g. 0 for SDMA0 and 1 for SDMA1.
--	 */
- 	uint32_t ring;
--
++	/*
+ 	 * Shorthand device identifier: 3 is 915, 4 is 965, 5 is
+ 	 * Ironlake, etc.
+ 	 */
+ 	int gen;
+ 
+-	/** GPU address of the start of the current packet. */
++	/* GPU address of the start of the current packet. */
+ 	uint32_t hw_offset;
+-	/** CPU virtual address of the start of the current packet. */
++	/* CPU virtual address of the start of the current packet. */
+ 	uint32_t *data;
+-	/** DWORDs of remaining batchbuffer data starting from the packet. */
++	/* DWORDs of remaining batchbuffer data starting from the packet. */
+ 	uint32_t count;
+ 
+-	/** GPU address of the start of the batchbuffer data. */
++	/* GPU address of the start of the batchbuffer data. */
+ 	uint32_t base_hw_offset;
+-	/** CPU Virtual address of the start of the batchbuffer data. */
++	/* CPU Virtual address of the start of the batchbuffer data. */
+ 	uint32_t *base_data;
+-	/** Number of DWORDs of batchbuffer data. */
++	/* Number of DWORDs of batchbuffer data. */
+ 	uint32_t base_count;
+ 
+-	/** @{
++	/* @{
+ 	 * GPU head and tail pointers, which will be noted in the dump, or ~0.
+ 	 */
+ 	uint32_t head, tail;
+-	/** @} */
++	/* @} */
+ 
 -	/**
--	 * BO list handles used by this request.
--	 */
- 	struct drm_amdgpu_bo_list_entry *handles;
- 	uint32_t num_handles;
--
--	/** Number of IBs to submit in the field ibs. */
- 	uint32_t number_of_ibs;
--
++	/*
+ 	 * Whether to dump the dwords after MI_BATCHBUFFER_END.
+ 	 *
+ 	 * This sometimes provides clues in corrupted batchbuffers,
+@@ -3877,11 +3877,10 @@ intel_decode_set_output_file(struct intel_decode *ctx,
+ }
+ 
+ /**
+- * Decodes an i830-i915 batch buffer, writing the output to stdout.
++ * intel_decode:
++ * @ctx: Struct for tracking intel_decode state
+  *
+- * \param data batch buffer contents
+- * \param count number of DWORDs to decode in the batch buffer
+- * \param hw_offset hardware address for the buffer
++ * Decodes an i830-i915 batch buffer, writing the output to stdout.
+  */
+ void
+ intel_decode(struct intel_decode *ctx)
+diff --git a/lib/i915/perf.h b/lib/i915/perf.h
+index 8a71ac635..8d482d623 100644
+--- a/lib/i915/perf.h
++++ b/lib/i915/perf.h
+@@ -56,13 +56,13 @@ struct intel_perf_devinfo {
+ 	uint32_t devid;
+ 	uint32_t graphics_ver;
+ 	uint32_t revision;
 -	/**
--	 * IBs to submit. Those IBs will be submitted together as single entity
--	 */
- 	struct amdgpu_cs_ib_info_radv ibs[AMDGPU_CS_GANG_SIZE];
++	/*
+ 	 * Bit shifting required to put OA report timestamps into
+ 	 * timestamp_frequency (some HW generations can shift
+ 	 * timestamp values to the right by a number of bits).
+ 	 */
+ 	int32_t  oa_timestamp_shift;
 -	/**
--	 * The returned sequence number for the command submission
--	 */
- 	uint64_t seq_no;
- };
++	/*
+ 	 * On some platforms only part of the timestamp bits are valid
+ 	 * (on previous platforms we would get full 32bits, newer
+ 	 * platforms can have fewer). It's important to know when
+@@ -92,49 +92,49 @@ struct intel_perf_devinfo {
+ 	/* Number of threads in one EU */
+ 	uint64_t eu_threads_count;
  
-diff --git a/lib/amdgpu/amd_gfx.c b/lib/amdgpu/amd_gfx.c
-index ff9f869a8..808218f46 100644
---- a/lib/amdgpu/amd_gfx.c
-+++ b/lib/amdgpu/amd_gfx.c
-@@ -43,8 +43,7 @@ bool amdgpu_ce_cs_enabled(void)
- }
+-	/**
+-	 * Maximu number of slices present on this device (can be more than
++	/*
++	 * Maximum number of slices present on this device (can be more than
+ 	 * num_slices if some slices are fused).
+ 	 */
+ 	uint16_t max_slices;
  
- /**
-- *
-- * @param device
-+ * amdgpu_command_submission_gfx_separate_ibs:
-  */
- void amdgpu_command_submission_gfx_separate_ibs(amdgpu_device_handle device)
- {
-@@ -135,8 +134,7 @@ void amdgpu_command_submission_gfx_separate_ibs(amdgpu_device_handle device)
- }
+-	/**
+-	 * Maximu number of subslices per slice present on this device (can be more
++	/*
++	 * Maximum number of subslices per slice present on this device (can be more
+ 	 * than the maximum value in the num_subslices[] array if some subslices are
+ 	 * fused).
+ 	 */
+ 	uint16_t max_subslices_per_slice;
  
- /**
-- *
-- * @param device
-+ * amdgpu_command_submission_gfx_shared_ib:
-  */
- void amdgpu_command_submission_gfx_shared_ib(amdgpu_device_handle device)
- {
-diff --git a/lib/amdgpu/amd_ip_blocks.c b/lib/amdgpu/amd_ip_blocks.c
-index ab8d2579d..9d99c297c 100644
---- a/lib/amdgpu/amd_ip_blocks.c
-+++ b/lib/amdgpu/amd_ip_blocks.c
-@@ -1837,9 +1837,9 @@ void asic_userq_readiness(amdgpu_device_handle device_handle, bool arr[AMD_IP_MA
+-	/**
++	/*
+ 	 * Stride to access subslice_masks[].
+ 	 */
+ 	uint16_t subslice_slice_stride;
  
- /**
-  * asic_rings_readness:
-- * @device handle: handle to driver internal information
-+ * @device_handle: handle to driver internal information
-  * @mask: number of rings we are interested in checking the availability and readiness
-- * @arr array all possible IP ring readiness for the given mask
-+ * @arr: array all possible IP ring readiness for the given mask
-  *
-  * Enumerate all possible IPs by checking their readiness for the given mask.
-  */
-@@ -1940,11 +1940,13 @@ is_reset_enable(enum amd_ip_block_type ip_type, uint32_t reset_type, const struc
- }
+-	/**
++	/*
+ 	 * Maximum number of EUs per subslice (can be more than
+ 	 * num_eu_per_subslice if some EUs are fused off).
+ 	 */
+ 	uint16_t max_eu_per_subslice;
  
- /**
-- * get_pci_addr_from_fd - Extracts the PCI device address from a file descriptor.
-+ * get_pci_addr_from_fd:
-  * @fd: The file descriptor to extract the address from.
-  * @pci: Pointer to a pci_addr struct to store the extracted address.
-  *
-- * Returns 0 on success, or a negative error code on failure.
-+ * Extracts the PCI device address from a file descriptor.
-+ *
-+ * Returns: 0 on success, or a negative error code on failure.
-  */
- int get_pci_addr_from_fd(int fd, struct pci_addr *pci)
- {
-@@ -2001,9 +2003,12 @@ int get_pci_addr_from_fd(int fd, struct pci_addr *pci)
- }
+-	/**
++	/*
+ 	 * Strides to access eu_masks[].
+ 	 */
+ 	uint16_t eu_slice_stride;
+ 	uint16_t eu_subslice_stride;
  
- /**
-- * Find corresponding dri_id from PCI address
-- * @param pci Pointer to PCI address structure
-- * @return Found dri_id, -1 if failed
-+ * find_dri_id_by_pci:
-+ * @pci: Pointer to PCI address structure
-+ *
-+ * Finds corresponding dri_id from PCI address.
-+ *
-+ * Returns: Found dri_id, -1 if failed.
-  */
- int find_dri_id_by_pci(const struct pci_addr *pci)
- {
-@@ -2099,7 +2104,10 @@ bool is_apu(const struct amdgpu_gpu_info *info)
- }
+-	/**
++	/*
+ 	 * A bit mask of the slices available.
+ 	 */
+ 	uint8_t slice_masks[_DIV_ROUND_UP(INTEL_DEVICE_MAX_SLICES, 8)];
  
- /**
-- * Get IP block name string
-+ * cmd_get_ip_name:
-+ * @ip_type: such as gfx, compute and dma.
-+ *
-+ * Gets IP block name string.
-  */
- const char *cmd_get_ip_name(enum amd_ip_block_type ip_type)
- {
-diff --git a/lib/amdgpu/amd_ip_blocks.h b/lib/amdgpu/amd_ip_blocks.h
-index 5aa697f4d..1b1b2027d 100644
---- a/lib/amdgpu/amd_ip_blocks.h
-+++ b/lib/amdgpu/amd_ip_blocks.h
-@@ -227,7 +227,15 @@ struct amdgpu_userq_params {
- };
+-	/**
++	/*
+ 	 * An array of bit mask of the subslices available, use subslice_slice_stride
+ 	 * to access this array.
+ 	 */
+ 	uint8_t subslice_masks[INTEL_DEVICE_MAX_SLICES *
+ 			       _DIV_ROUND_UP(INTEL_DEVICE_MAX_SUBSLICES, 8)];
  
- /**
-- * struct amdgpu_dma_limits - hardware transfer limits per IP block
-+ * amdgpu_dma_limits:
-+ * @sdma_max_bytes: max SDMA write/fill/copy per packet
-+ * @gfx_max_bytes: max GFX CP_DMA fill/copy per packet
-+ * @compute_max_bytes: max Compute CP_DMA per packet
-+ * @sdma_default_bytes: safe small sizes for quick smoke tests (bytes)
-+ * @gfx_default_bytes: safe small sizes for quick smoke tests (bytes)
-+ * @compute_default_bytes: safe small sizes for quick smoke tests (bytes)
-+ *
-+ * Hardware transfer limits per IP block.
-  *
-  * All sizes are in BYTES.  Packet builders convert internally
-  * (e.g. /4 for DWORD counts in SDMA inline data or GFX PACKET3).
-@@ -235,18 +243,18 @@ struct amdgpu_userq_params {
-  * Queried once with amdgpu_dma_limits_query(), then passed to helpers.
-  */
- struct amdgpu_dma_limits {
--	uint64_t sdma_max_bytes;        /* max SDMA write/fill/copy per packet */
--	uint64_t gfx_max_bytes;         /* max GFX CP_DMA fill/copy per packet */
--	uint64_t compute_max_bytes;     /* max Compute CP_DMA per packet */
--
--	/* safe small sizes for quick smoke tests (bytes) */
-+	uint64_t sdma_max_bytes;
-+	uint64_t gfx_max_bytes;
-+	uint64_t compute_max_bytes;
- 	uint64_t sdma_default_bytes;
- 	uint64_t gfx_default_bytes;
- 	uint64_t compute_default_bytes;
- };
- 
- /**
-- * amdgpu_dma_max_bytes - return HW max transfer size for an IP type
-+ * amdgpu_dma_max_bytes:
-+ *
-+ * Returns: HW max transfer size for an IP type.
-  */
- static inline uint64_t
- amdgpu_dma_max_bytes(const struct amdgpu_dma_limits *lim,
-@@ -261,7 +269,9 @@ amdgpu_dma_max_bytes(const struct amdgpu_dma_limits *lim,
- }
- 
- /**
-- * amdgpu_dma_default_bytes - return safe small test size for an IP type
-+ * amdgpu_dma_default_bytes:
-+ *
-+ * Returns: safe small test size for an IP type.
-  */
- static inline uint64_t
- amdgpu_dma_default_bytes(const struct amdgpu_dma_limits *lim,
-@@ -632,10 +642,12 @@ bool is_spx_mode(const struct pci_addr *pci);
- int
- get_dri_index_from_device(amdgpu_device_handle device, int fd);
- /**
-- * is_apu - Check if the GPU is an APU (accelerated processing unit)
-+ * is_apu:
-  * @info: Pointer to amdgpu_gpu_info structure containing device info
-  *
-- * Returns true if the device is an APU, false otherwise.
-+ * Checks if the GPU is an APU (accelerated processing unit).
-+ *
-+ * Returns: true if the device is an APU, false otherwise.
-  */
- bool is_apu(const struct amdgpu_gpu_info *info);
- 
-diff --git a/lib/amdgpu/amd_platform.c b/lib/amdgpu/amd_platform.c
-index ea4a37b37..6094a3f51 100644
---- a/lib/amdgpu/amd_platform.c
-+++ b/lib/amdgpu/amd_platform.c
-@@ -17,7 +17,7 @@
- #include "amd_platform.h"
- #include "amdgpu_asic_addr.h"
- 
--/**
-+/*
-  * AMD platform data structures
-  *
-  * These structures define how AMD ASICs are matched for filtering.
-@@ -28,19 +28,26 @@
- #define MAX_ASIC_RANGES 4
- 
- /**
-- * struct amd_asic_range - ASIC family range for matching
-+ * amd_asic_range:
-+ * @family_id: FAMILY_NV, FAMILY_GFX1200, etc.
-+ * @chip_id_min: Min chip revision
-+ * @chip_id_max: Max chip revision
-+ *
-+ * ASIC family range for matching.
-  *
-  * Similar to struct used in amd_queue_reset.c for defining ASIC ranges.
-  * Uses definitions from amdgpu_asic_addr.h
-  */
- struct amd_asic_range {
--	int family_id;      /* FAMILY_NV, FAMILY_GFX1200, etc. */
--	int chip_id_min;    /* Min chip revision */
--	int chip_id_max;    /* Max chip revision */
-+	int family_id;
-+	int chip_id_min;
-+	int chip_id_max;
- };
- 
- /**
-- * struct amd_platform_data - AMD platform matching data
-+ * amd_platform_data:
-+ *
-+ * AMD platform matching data.
-  *
-  * This is stored in platform_skip_entry->platform_data field.
-  * Contains array of ASIC ranges to match against.
-diff --git a/lib/amdgpu/amd_platform.h b/lib/amdgpu/amd_platform.h
-index fd233a053..24f04f1ae 100644
---- a/lib/amdgpu/amd_platform.h
-+++ b/lib/amdgpu/amd_platform.h
-@@ -35,16 +35,20 @@
-  */
- 
- /**
-- * amd_platform_filter_init - Initialize AMD platform filtering
-+ * amd_platform_filter_init:
-  * @gpu_info: AMDGPU GPU information structure
-  *
-+ * Initializes AMD platform filtering.
-+ *
-  * Convenience wrapper that initializes the generic platform filter
-  * with AMD-specific operations and GPU info.
-  */
- void amd_platform_filter_init(const struct amdgpu_gpu_info *gpu_info);
- 
- /**
-- * amd_platform_get_ops - Get AMD platform filter operations
-+ * amd_platform_get_ops:
-+ *
-+ * Gets AMD platform filter operations.
-  *
-  * Returns: AMD platform_filter_ops structure
-  */
-diff --git a/lib/amdgpu/amd_utils.c b/lib/amdgpu/amd_utils.c
-index 62af7f366..11698d997 100644
---- a/lib/amdgpu/amd_utils.c
-+++ b/lib/amdgpu/amd_utils.c
-@@ -21,7 +21,7 @@ static const char * const lockdep_violation_patterns[] = {
- };
- 
- /**
-- * log_total_time - record start time and print total runtime
-+ * log_total_time:
-  * @enter: true to start timing, false to print and stop
-  * @binary: binary name to include in the message (e.g., igt_test_name())
-  *
-diff --git a/lib/amdgpu/amd_utils.h b/lib/amdgpu/amd_utils.h
-index 1e33b1003..319b7d10b 100644
---- a/lib/amdgpu/amd_utils.h
-+++ b/lib/amdgpu/amd_utils.h
-@@ -13,7 +13,7 @@ struct amd_lockdep_state {
- };
- 
- /**
--* log_total_time - record start time and print total runtime
-+* log_total_time:
- * @enter: true to start timing, false to print and stop
- * @binary: binary name to include in the message (e.g., igt_test_name())
- *
-diff --git a/lib/amdgpu/compute_utils/amd_dispatch_helpers.c b/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-index cbaea3e98..8bd925a90 100644
---- a/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-+++ b/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-@@ -266,7 +266,7 @@ amdgpu_dispatch_write_direct(struct amdgpu_cmd_base *base,
- }
- 
- /**
-- * execute_compute_dispatch - Execute a single compute dispatch for memory copy
-+ * execute_compute_dispatch:
-  * @device: AMDGPU device handle
-  * @version: GPU version for register programming
-  * @shader_mc_addr: Shader buffer GPU address
-diff --git a/lib/amdgpu/compute_utils/amd_dispatch_helpers.h b/lib/amdgpu/compute_utils/amd_dispatch_helpers.h
-index 6dd3c5260..9a7fe4dfd 100644
---- a/lib/amdgpu/compute_utils/amd_dispatch_helpers.h
-+++ b/lib/amdgpu/compute_utils/amd_dispatch_helpers.h
-@@ -48,7 +48,7 @@ int execute_compute_dispatch(amdgpu_device_handle device,
- 				   uint32_t expected_value);
- 
- /**
-- * struct amdgpu_dispatch_shader_req - Description of a generic compute dispatch
-+ * amdgpu_dispatch_shader_req:
-  * @version: GPU version used for the compute state init (9/10/11/12)
-  * @shader_mc_addr: GPU address of the shader ISA to execute
-  * @rsrc1: value written to COMPUTE_PGM_RSRC1
-@@ -67,6 +67,8 @@ int execute_compute_dispatch(amdgpu_device_handle device,
-  *       internally, so this list only needs the shader and data BOs
-  * @num_bos: number of entries in @bos
-  *
-+ * Description of a generic compute dispatch.
-+ *
-  * All shader-binding state (RSRC*, thread dims, user data, grid) is supplied by
-  * the caller so that any shader can be executed without changing the emitter.
-  */
-@@ -95,7 +97,7 @@ struct amdgpu_dispatch_shader_req {
- };
- 
- /**
-- * amdgpu_dispatch_shader - Execute a generic compute dispatch
-+ * amdgpu_dispatch_shader:
-  * @device: AMDGPU device handle
-  * @req: Description of the dispatch to execute
-  *
-@@ -110,7 +112,7 @@ int amdgpu_dispatch_shader(amdgpu_device_handle device,
- 			       const struct amdgpu_dispatch_shader_req *req);
- 
- /**
-- * amdgpu_compute_copy_dword - Copy a single DWORD from src to dst via compute
-+ * amdgpu_compute_copy_dword:
-  * @device: AMDGPU device handle
-  * @src_bo: BO backing @src_va, or NULL if there is no BO to track
-  *          (for example, an SVM/HMM address)
+-	/**
++	/*
+ 	 * An array of bit mask of EUs available, use eu_slice_stride &
+ 	 * eu_subslice_stride to access this array.
+ 	 */
 -- 
 2.53.0
 
