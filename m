@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10DC606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F51B606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kW3MDNNB
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n5H3g+2A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 682B110EAAB;
-	Sat, 12 Dec 2026 00:14:50 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 15B2D10E96B
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:10:58 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-9495a1f5e47so260355185a.1
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:10:58 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EDB7810EAAB;
+	Sat, 12 Dec 2026 00:15:48 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4F13110E9E6
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:10:53 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93f2373e9b4so177709285a.1
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797034257; x=1797639057;
+ d=google.com; s=20260707; t=1797034252; x=1797639052;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=d8hKVOAfMkC0ApE6KOjw0kKhrTRRGwVTaM20IIyEfiQ=;
- b=kW3MDNNBtlDX+zp4LCvfxS68/ulQhXSzQGBOemJhECzE4YmhxqZCXJIfxKqYDuddRg
- gT+DOtN7wwycPR5E8rQmsHdsbo0qjt+bv66M/0lwl0XDGZIHRzI/PS1zV2lXJXvDef8R
- I0Z5Fy88yZ1Y/DNsTajrnOzjnJrzsjb5kOoDobHAQEauiqcwxzVoJ+4Fxls9l4Dk4mUN
- eNl0cyYJk6OPEtD1VlAM9Dq3wx/QCueR1ZkYLil2uG/+i0EPjiAb522KjFyGEMhl9kiI
- RF8sowcar477iP2s56RPyhoug0Eq5P9WQqwc81as3ncnTr5U26tOu8hPfQROOSDmaoIe
- LPPg==
+ :content-type; bh=6BOwgCnOqiNCuUzZ7Zl/B+w2IcduzSH/mDnvncwkgeY=;
+ b=n5H3g+2ALGLg1SmPEPvChGKXf7fyjmjmMeDF8msm0aApbyCYTy3H4Ul4XP2SePmpMc
+ 9j0mIC2xK9W1NDa+sW092poQAsWmimCVngz64PxuvOPreOSMLonWbQSbSxiPik0O2TJY
+ 7k48JmVHLRkvdNfmUEea5rAur25idRvCURkP0qziBg/aSzxh0xgEYNPW1VicdiO/Rlg8
+ skAjO//kDeZBNJDg0aKLGBQ4frkH27zcFGXSm1bJGL4brd5W0re1uKML+WLuZsG9RwPx
+ q6RtZ4+fplxtt/NdlMMWpiPdNW1zFh2cqBNb4DD2dbkgpOTB9boa/MfMArBCjjMLAYyI
+ vM6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797034257; x=1797639057;
+ d=1e100.net; s=20260707; t=1797034252; x=1797639052;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=d8hKVOAfMkC0ApE6KOjw0kKhrTRRGwVTaM20IIyEfiQ=;
- b=HgPiUGNKVFfi/rvcMRe5TW14ZVKD4H9q7QO25wdmZc6qCAkFNRYjlO/hPKre6cBAPT
- cCb4cbCZI/dXmbKRtbN2PFIqaX90giaM/YepZQUlAzjiSTzGDNlzKazvUNbRaZOpbu9e
- mZZRIikhwr7/r/2oTJjBZS0LULRR1sU8nWOKIOpyBhvMJvLwsV5lCcu3cu3XuiNQP53V
- Czi+lc8U8D09vuRedkSI3nTrt7XGhmZp6jVSAy9RZQU1lSAUwhKVAN0KPgHEFeFhK7+K
- iwPRkmzYhByV2SIu+BpBxNAN/6q/ld3uYu2aoOJKf4B1Egfhks8FTBB8x0Xyy4CBLmOD
- CoXg==
-X-Gm-Message-State: APuU4Z9i4jPNepTFGvuvC31z+wh3fWSRYct4PvzjGvzz1HWL3+M4LtXo
- SPDlhQQpVY89HYnB1lYQZypGWgId8uQ0trqHuRkxp/2gSUYhBw7DAIe8vMBODxJjEkDf1Uq8eXL
- tVKiaOtmD26TatA==
-X-Received: from qkpv20.prod.google.com ([2002:a05:620a:4414:b0:946:346:7fb7])
+ bh=6BOwgCnOqiNCuUzZ7Zl/B+w2IcduzSH/mDnvncwkgeY=;
+ b=lIzYRYBULl5n5KpnK3OJw73ik7ZIdWT7kgd2o0gpRW6ULpyVxzANJnUN7myOUAY4pd
+ bteCSQwm/BPwkYWN+pADW9XIrM2TB2qSB3xv4eC8PmxujJHW7ZC5SyRNbsbJVBsETfwL
+ b9iHfzy6QLrEp1Wq8FzdejX3KCuGp5UVgFg3dVKlZ6g35kxOsbVBl2KK1EOgZuMW2Rt/
+ aFOVCZMUBOGe3zC8KzSqOeocmMDkwZBxaqVu2GmMIFYP2Jc8C0z1XTcVxLNe8qD2dXIU
+ 1YpV+7BVJFyVs6Eh6oQlAI9XUK3Jz+L+vEe85+Radp4v1tXQQ5lDBTIOILkKiZYV5khk
+ 2InQ==
+X-Gm-Message-State: APuU4Z/vNEGCAY9e8lVQknhK0IFJ7dwT009IEEbftdSsJhzC54rkbRKE
+ fWRaJjkYu+mpBGZ6vU+NuhfRgalK0jwkWu8J1WjJeVu9GJWG0a0M2gV7duDeJSXjftsflYUidJ/
+ PLCm4P42ByU6eLw==
+X-Received: from qvns12.prod.google.com ([2002:a0c:f78c:0:b0:921:8023:b164])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:410d:b0:93f:334e:df21 with SMTP id
- af79cd13be357-94ae6edaf36mr742419885a.62.1797034256879; 
- Fri, 11 Dec 2026 16:10:56 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:10:55 -0500
-In-Reply-To: <20261211191918.2569150-3-markyacoub@google.com>
+ 2002:a05:620a:318b:b0:949:60f3:1cdc with SMTP id
+ af79cd13be357-94ae6b280b4mr752695085a.10.1797034252054; 
+ Fri, 11 Dec 2026 16:10:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:10:50 -0500
+In-Reply-To: <20261211195404.2774667-2-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261211191918.2569150-1-markyacoub@google.com>
- <20261211191918.2569150-3-markyacoub@google.com>
+References: <20261211195404.2774667-1-markyacoub@google.com>
+ <20261211195404.2774667-2-markyacoub@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212001055.1298687-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t v5 2/3] tests/kms_plane_multiple: Fix FB leaks,
- seed, and latent 2-display bugs
+Message-ID: <20261212001051.1297813-1-gildekel@google.com>
+Subject: Re: [PATCH i-g-t v3 1/2] tests/kms_rotation_crc: Scope Intel-only
+ requirements to Intel subtests
 From: Gil Dekel <gildekel@google.com>
 To: Mark Yacoub <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org, ville.syrjala@linux.intel.com, 
- jani.nikula@intel.com, swati2.sharma@intel.com, karthik.b.s@intel.com, 
+ juhapekka.heikkila@gmail.com, swati2.sharma@intel.com, 
  kamil.konieczny@linux.intel.com
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -83,7 +83,7 @@ X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-v5 ref_fb cleanup delta looks good.
+v3 changes look good; Reviewed-by stands.
 
 Reviewed-by: Gil Dekel <gildekel@google.com>
 
