@@ -2,79 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32729606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5CF606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omFJCAqW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=na/wjMpQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0D4D10E3C3;
-	Sat, 12 Dec 2026 18:20:46 +0000 (UTC)
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
- [209.85.221.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E459910E1F8
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:00:52 +0000 (UTC)
-Received: by mail-wr1-f54.google.com with SMTP id
- ffacd0b85a97d-491846221ffso1236559f8f.3
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:00:52 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7AA5510E1D8;
+	Sat, 12 Dec 2026 18:21:47 +0000 (UTC)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ADFDA10E04A
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:00 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bc35989ec3so4181085e9.0
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098451; x=1797703251; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=LYcUCJnLi9SUFYQbdKC/lbP99lxA4wWPq1ttzcct5bc=;
- b=omFJCAqWTQgxp9d0Zwsun8TsJH1LFI+it5413OSQhKCVFBN5EjRsycb7Phn8vEWWvS
- BjE0Hl89GlfKMscrES6B4I+Kl3q1zUVb/EFNkbiv4/t+chOixlloYsP+9ND6/FC0bBzM
- z6WzQWGRN7DKaSYJ5LPaqWzSng3ez7vT51xaDOIIU42N1Uxnox33YtzgGTLO9qzPOEbr
- Zq2WGyrRQUyxRERgmQCJWEpl1h36FWNNETvyxc8VmVZcnUiB2ZW4FVB4vNzZspDORVpM
- QaR+4mLLRFDD7TXHQLW9n5IiY5vNaj6AKZq2nWIGibHo+snwZtxt2rlo9QVfcUGphtJr
- 4TFA==
+ d=gmail.com; s=20260707; t=1797098459; x=1797703259; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1tU1Bv7j0pqw+RuN15m9ul6Ho2GBL9kTIAPrbORmTP0=;
+ b=na/wjMpQaL0sjDULSVuKL2mC/m+6nYieMxDRicW10yOepEfxcdtRzQ/c7o4juRjZEb
+ pED2iIvtqAiVd214oLsZlsu0KD773+4763qchO028IeTJzwxuOdHQsfxpHg6N5bW5IZz
+ bBRsTYelcMv//SVnpFItkViny211NndszsmbdI8OZt8R4lPY6vBJbEQheLZu/9K8NfPQ
+ 34YcclWUEDxzzJ8040NwBvRBX/UxWooqENV4vCIL7+PyBAjWP9L9258tCKTzrQ2STO5L
+ KOpWu3AkMpupXhh7QXaD+ZoEaBp4bpNSW++lybyG11R0jOBzS/CIHCjMT49Fv3+3+gwu
+ 3RXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098451; x=1797703251;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=LYcUCJnLi9SUFYQbdKC/lbP99lxA4wWPq1ttzcct5bc=;
- b=tKYlVjqPE5LP60xLx6Q/qmICZKXa5BLf/HQNVyr8SlTvYuZC/NTNSaNR8RvdyyC+hv
- 3PwhdpFm/iwVqOYo8W+sTPnIrCdfEcTGn80t4q/dMjTRswXAnVqb+FM/csztAkRZuxeO
- FBGFo/oxPftIuTOznwvv8lrLubn8B52y6oWJ0d1BKW91FVwiDFsko8vFWQaHg00thtXL
- 9emef6pRrz2HXL1Zv/lZU3m2RF3rXvyOjhGPFK36DzUbIEUXkpNZT2JplYH2MBviiVPW
- 6j6EoDOmQhVJNdvClXL7fI3NsaP+H/WS+JH1EliHdr9Cz/HYX/kILEh+BEmEaQAipZVU
- eKCg==
-X-Gm-Message-State: APuU4Z841bV+gyclhPA3ktkVeIEbpHTxke0tQPfMELGvtRj78peX+d0s
- EdMOTgBbNqaiGer3MzEXrTfLWHborRjW/kDdlmT7o/HyPtKsMsvkIgRD8Q7UZ4NdyiI=
-X-Gm-Gg: AZFdTZfk2HzgrAN3pKA5xB9wtOnHGd1Q5aC5kmOyRnVc0WSust4qpopE+XULqR5qk9d
- K82NdH9fPDXYrAMuK3x3WYHLFa465UMjE3XWbq2i5216pv1iCsGaaUjF6qbAOT2/ZkR+ikyrhws
- Xozcf+zSXjsF8TELvRteDrX5LiDyC/m25Kyz1gVOXmVJg+naBT9W7RW9Mo4g0F3kanZb4C6X9DU
- D/kdLmCsGG32ftwaY5h4ICssDS7H4tQGh3IVMvoyQgUqNBIyn2fUzyQNCMmWLFgOO2ahP0lCwhv
- R8KFN+byh2w7FAKu4X5F+BWnlxBKg5PS9xcIrNkiqsxuW2nR7/KT256KYiM/7d50AKOOkd8orav
- JI3uxPLe5oI5eh8woSk7OkGcv+aibO1447e61H+fSoJrJuwpzHTslwRWlvhrEDQcU5ls6hlfCJD
- 4lBA+H8gW5ea2Dll849Yvctj9eQaopgdNmHd0IZOQhAlL8IQIAwtuV/AetzVTPOQzSaYd9pnO6g
- iUZByUEBftSBorxUesb2mFMjMCllTRn2bw96mWRLzvFlu8onsVbM/9zRLwQXDWoiJPJmVqq3L/r
- So+Grqh1xXYOodIliRI52d64X0aQ+7PBTAd9s0wqyu4rjVU1oEalhrLzYPRTqVVCG6pq7ZEpRHD
- iEkd2uCPnoCrf
-X-Received: by 2002:a05:600c:3b0e:b0:4bc:316f:8cac with SMTP id
- 5b1f17b1804b1-4bc34d44becmr41509475e9.5.1797098451104; 
- Sat, 12 Dec 2026 10:00:51 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797098459; x=1797703259;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1tU1Bv7j0pqw+RuN15m9ul6Ho2GBL9kTIAPrbORmTP0=;
+ b=MgGUuNQdyP4N+kBjif4IwFPWlIl9pxqNmNzcaGe7qPjpzchSb6oCLHWNR34l3Q+Wm9
+ 59SlUsfUyI/FOxqlETPLXhasCvX96qpx8XCf5JwH/FAXaVSLZKSjx/VkrrWb0LWP1iaT
+ z3haKP80oeAfrbX0MrdhrmDwuzOzIHt2/5GemjS8L+Mo/aDs2zIvCgObyLcbZDDmLUyW
+ zBDgnmfXHbfzbvbMUmvNLuHUIUtwYJKYhK+cKHDgfMmYDwiIQo5h7nO2cLHF7JW2yISQ
+ 26klUCFmUrHoP6P7TYy4Enrr9Oem0yaULIfxZNOzpqI0I57IFbHPVqonvNVrFJrgope6
+ AeWw==
+X-Gm-Message-State: APuU4Z+itwL0URx9MAn/N0ffCowpyFqf6gQxjUefGcqbdfl5HKLwVR6W
+ mRhDiRG0mE8EASFPBSC8waFbJMeXboOIsF/W6Tw6ACQk94yfoseh3+VwuUguFgPMqKQ=
+X-Gm-Gg: AZFdTZcBUK+m3luW5TrMXSz+OaNmX1ZAFiHwkK85mLW2fvSnYbX4IFZ15buxY+v4iHs
+ NhVt57RiLYtZoNMLn8cesiEdVOU96NTxqVpBevNyirhpJMa+zIZptEhqfkTWKARFzZCbzbeXUTN
+ DD4LMUS3P0+CV+j0lV4RxXby4EZVYKfHSDFxpz7ywm5x1gOEZjIx38vqN3PmmiPujmKVuj00Qpe
+ 2Aeh4kx9z3DlKHtsi7BaE7WImrJH2guWYGlvbA39ay6g12GUXKtU4KQOUCPgJSSkq49oZzppYTN
+ Qfm6tu4rAZOuxPDZbRXpr/Ggd8kUxdE6q+oEOucL7ShGUv6FqN3FZPuUeKgvYnzOCF74uE01w0q
+ lTrKHmfYxvFLj9dnPkU5FVRRGo6tvx/zhk997oSTGMYcLAQNRi+q/t0y+gEj5aXMdJKmEJzEcYH
+ uI4BY9Mo5NvwkfLoizRZtQNBR9s4fl+BnXLlZd/XRi/rhQjECixrTN9wFjpI9OvbfhtsZAja5NR
+ wOmAOSY9l5EEI5Uu0wthtlILZ7WA7tn12H2IamWasvJDss6dXInUVf29Bl7l6HOJrD76z5Gih5P
+ gxWN9DDsWKO2x1edsVf0fgTNud6x8FwiA0knF83lN4BEYDmBMgY49HEiTmGGwjvv2JKBH6ID8+8
+ pN/uVBS1NipRI6w==
+X-Received: by 2002:a05:600d:82d0:b0:4bc:1347:f92d with SMTP id
+ 5b1f17b1804b1-4bc34d1a350mr53708995e9.8.1797098458995; 
+ Sat, 12 Dec 2026 10:00:58 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.49
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:00:50 -0800 (PST)
+ Sat, 12 Dec 2026 10:00:58 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 04/20] lib/xe/xe_sriov_admin: Convert doc comments to
+Subject: [PATCH i-g-t 10/20] lib/intel_compute: Convert doc comments to
  gtk-doc format
-Date: Sat, 12 Dec 2026 17:59:35 +0000
-Message-ID: <20261212175952.61212-5-lmamrikishvili01@gmail.com>
+Date: Sat, 12 Dec 2026 17:59:41 +0000
+Message-ID: <20261212175952.61212-11-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -95,454 +93,312 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The doc comments in xe_sriov_admin.c and xe_sriov_admin.h use kernel-doc
-syntax ("name - short description"), which gtk-doc can't parse, and
-building docs reports "Symbol name not found at the start of the comment
-block" for them. Convert them to the gtk-doc layout: symbol line,
-parameters, description, then Returns.
+Some doc comments in intel_compute.c and intel_compute.h use kernel-doc
+syntax ("name - short description", "struct name - ...", "enum name -
+..."), which gtk-doc can't parse, and building docs reports "Symbol
+name not found at the start of the comment block" for them. Convert
+them to the gtk-doc layout: symbol line, parameters, description, then
+Returns.
 
-The assert wrappers were described only as "Assert wrapper for ...".
-Describe them as "Calls __name() and asserts on error." instead, so
-the description links to the function that does the work.
+The fields of struct user_execenv were documented with inline
+kernel-doc comments, which gtk-doc doesn't support. Move their
+description into the struct's comment block, without changing the
+text.
 
-For the bulk setters, the description "Applies the value to PF and
-all VFs." said less than the short description, so use the short
-description instead.
+While at it:
+- run_intel_compute_kernel_preempt() documented @thread_preemption
+  instead of @threadgroup_preemption
+- document the alloc_prefs parameter that was missing in several
+  functions, and the eci parameter of xe2lpg_compute_exec(), with the
+  wording already used in this file
+- the values of enum xe_compute_preempt_type() were listed without "@",
+  so gtk-doc didn't read them as value descriptions
+- use "Returns:" so gtk-doc picks up the return value descriptions
 
-No functional changes. This removes all "Symbol name not found"
-warnings for xe_sriov_admin.c and xe_sriov_admin.h from the
-igt-gpu-tools-doc build.
+No functional changes. This removes all "Symbol name not found" warnings
+for intel_compute.c and intel_compute.h from the igt-gpu-tools-doc
+build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/xe/xe_sriov_admin.c | 110 +++++++++++++++++++++++++++-------------
- lib/xe/xe_sriov_admin.h |   4 +-
- 2 files changed, 79 insertions(+), 35 deletions(-)
+ lib/intel_compute.c | 70 ++++++++++++++++++++++++++++-----------------
+ lib/intel_compute.h | 52 +++++++++++++++++----------------
+ 2 files changed, 70 insertions(+), 52 deletions(-)
 
-diff --git a/lib/xe/xe_sriov_admin.c b/lib/xe/xe_sriov_admin.c
-index 2f47d0965..08ef8e60e 100644
---- a/lib/xe/xe_sriov_admin.c
-+++ b/lib/xe/xe_sriov_admin.c
-@@ -47,9 +47,11 @@ static int ret_from_scanf_items(int ret, int want_items)
+diff --git a/lib/intel_compute.c b/lib/intel_compute.c
+index 12362742c..25f22b37a 100644
+--- a/lib/intel_compute.c
++++ b/lib/intel_compute.c
+@@ -921,13 +921,15 @@ static void dg1_compute_exec_compute(uint32_t *addr_bo_buffer_batch,
  }
  
  /**
-- * xe_sriov_admin_is_present - Check if SR-IOV admin sysfs interface is available
-+ * xe_sriov_admin_is_present:
-  * @pf_fd: PF device file descriptor.
+- * compute_exec - run a pipeline compatible with Tiger Lake and DG1
+- *
++ * compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel.
+  * @eci: Xe engine class instance if device is Xe
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with Tiger Lake and DG1.
+  */
+ static void compute_exec(int fd, const unsigned char *kernel,
+ 			 unsigned int size,
+@@ -1206,13 +1208,15 @@ static void xehp_compute_exec_compute(int fd,
+ }
+ 
+ /**
+- * xehp_compute_exec - run a pipeline compatible with XEHP
+- *
++ * xehp_compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel.
+  * @eci: Xe engine class instance if device is Xe
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with XEHP.
+  */
+ static void xehp_compute_exec(int fd, const unsigned char *kernel,
+ 			      unsigned int size,
+@@ -1430,13 +1434,15 @@ static void xehpc_compute_exec_compute(int fd,
+ }
+ 
+ /**
+- * xehpc_compute_exec - run a pipeline compatible with XEHP
+- *
++ * xehpc_compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel.
+  * @eci: Xe engine class instance if device is Xe
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with XEHP.
+  */
+ static void xehpc_compute_exec(int fd, const unsigned char *kernel,
+ 			       unsigned int size,
+@@ -1818,13 +1824,15 @@ static void xe2_create_indirect_data_inc_kernel(uint32_t *addr_bo_buffer_batch,
+ }
+ 
+ /**
+- * xelpg_compute_exec - run a pipeline compatible with MTL
+- *
++ * xelpg_compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel.
+  * @eci: xelpg engine class instance if device is MTL
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with MTL.
+  */
+ static void xelpg_compute_exec(int fd, const unsigned char *kernel,
+ 			       unsigned int size,
+@@ -1912,12 +1920,15 @@ static void xelpg_compute_exec(int fd, const unsigned char *kernel,
+ }
+ 
+ /**
+- * xe2lpg_compute_exec - run a pipeline compatible with XE2
+- *
++ * xe2lpg_compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel.
++ * @eci: Xe engine class instance if device is Xe
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with XE2
+  */
+ static void xe2lpg_compute_exec(int fd, const unsigned char *kernel,
+ 				unsigned int size,
+@@ -2167,14 +2178,15 @@ static void xe3p_create_indirect_data(uint32_t *addr_bo_buffer_batch,
+ }
+ 
+ /**
+- * xe3p_compute_exec - run a pipeline compatible with XE3P
+- *
++ * xe3p_compute_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @kernel: GPU Kernel binary to be executed
+  * @size: size of @kernel
+  * @eci: engine instance class
+  * @user: user defined exec environment
+  * @alloc_prefs: memory allocation preference
++ *
++ * Runs a pipeline compatible with XE3P.
+  */
+ static void xe3p_compute_exec(int fd, const unsigned char *kernel,
+ 			      unsigned int size,
+@@ -2464,14 +2476,15 @@ bool run_intel_compute_kernel(int fd, struct user_execenv *user,
+ }
+ 
+ /**
+- * xe_run_intel_compute_kernel_on_engine - runs compute kernel on specified
+- * engine on Xe device.
+- *
++ * xe_run_intel_compute_kernel_on_engine:
+  * @fd: file descriptor of the opened DRM Xe device
+  * @eci: Xe engine class instance
+  * @user: user-provided execution environment
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs compute kernel on specified engine on Xe device.
   *
-+ * Checks if SR-IOV admin sysfs interface is available.
-+ *
-  * Returns: true if the PF exposes the SR-IOV admin tree, false otherwise.
+- * Returns true on success, false otherwise.
++ * Returns: true on success, false otherwise.
   */
- bool xe_sriov_admin_is_present(int pf_fd)
-@@ -67,7 +69,7 @@ bool xe_sriov_admin_is_present(int pf_fd)
+ bool xe_run_intel_compute_kernel_on_engine(int fd,
+ 					   struct drm_xe_engine_class_instance *eci,
+@@ -2499,9 +2512,7 @@ bool xe_run_intel_compute_kernel_on_engine(int fd,
  }
  
  /**
-- * __xe_sriov_admin_set_exec_quantum_ms - Set execution quantum for a VF
-+ * __xe_sriov_admin_set_exec_quantum_ms:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @eq_ms:   Execution quantum in milliseconds.
-@@ -95,7 +97,7 @@ int __xe_sriov_admin_set_exec_quantum_ms(int pf_fd, unsigned int vf_num,
+- * xe2lpg_compute_preempt_exec - run a pipeline compatible with XE2 and
+- * submit long and short kernels for preemption occurrence.
+- *
++ * xe2lpg_compute_preempt_exec:
+  * @fd: file descriptor of the opened DRM device
+  * @long_kernel: GPU long kernel binary to be executed
+  * @long_kernel_size: size of @long_kernel
+@@ -2511,6 +2522,9 @@ bool xe_run_intel_compute_kernel_on_engine(int fd,
+  * @sip_kernel_size: size of @sip_kernel
+  * @loop_kernel: loop kernel binary stoppable by cpu write
+  * @loop_kernel_size: size of @loop_kernel
++ *
++ * Run a pipeline compatible with XE2 and submit long and short kernels
++ * for preemption occurrence.
+  */
+ static void xe2lpg_compute_preempt_exec(int fd, const unsigned char *long_kernel,
+ 					unsigned int long_kernel_size,
+@@ -2963,12 +2977,13 @@ static bool __run_intel_compute_kernel_preempt(int fd,
  }
  
  /**
-- * xe_sriov_admin_set_exec_quantum_ms - Assert wrapper for setting VF execution quantum
-+ * xe_sriov_admin_set_exec_quantum_ms:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @eq_ms:   Execution quantum in milliseconds.
-@@ -108,7 +110,7 @@ void xe_sriov_admin_set_exec_quantum_ms(int pf_fd, unsigned int vf_num, uint32_t
- }
- 
- /**
-- * __xe_sriov_admin_get_exec_quantum_ms - Read execution quantum for a VF
-+ * __xe_sriov_admin_get_exec_quantum_ms:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @eq_ms:   Output pointer for the execution quantum (ms).
-@@ -140,10 +142,12 @@ int __xe_sriov_admin_get_exec_quantum_ms(int pf_fd, unsigned int vf_num, uint32_
- }
- 
- /**
-- * xe_sriov_admin_get_exec_quantum_ms - Assert wrapper for reading VF execution quantum
-+ * xe_sriov_admin_get_exec_quantum_ms:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
+- * xe_kernel_preempt_check - Checks IP version to confirm if provided
+- *			     preempt type is supported.
++ * xe_kernel_preempt_check:
+  * @fd: file descriptor of the opened DRM Xe device
+  * @required_preempt: Preemption type (WMTP/TGP)
   *
-+ * Calls __xe_sriov_admin_get_exec_quantum_ms() and asserts on error.
+- * Returns true on success, false otherwise.
++ * Checks IP version to confirm if provided preempt type is supported.
 + *
-  * Returns: execution quantum (ms); asserts on error.
++ * Returns: true on success, false otherwise.
   */
- uint32_t xe_sriov_admin_get_exec_quantum_ms(int pf_fd, unsigned int vf_num)
-@@ -156,11 +160,13 @@ uint32_t xe_sriov_admin_get_exec_quantum_ms(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * __xe_sriov_admin_set_preempt_timeout_us - Set preemption timeout for a VF
-+ * __xe_sriov_admin_set_preempt_timeout_us:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @pt_us:   Preemption timeout in microseconds.
-  *
-+ * Sets preemption timeout for a VF.
-+ *
-  * Returns: 0 on success or negative errno on error.
-  */
- int __xe_sriov_admin_set_preempt_timeout_us(int pf_fd, unsigned int vf_num, uint32_t pt_us)
-@@ -180,10 +186,12 @@ int __xe_sriov_admin_set_preempt_timeout_us(int pf_fd, unsigned int vf_num, uint
- }
- 
- /**
-- * xe_sriov_admin_set_preempt_timeout_us - Assert wrapper for setting VF preemption timeout
-+ * xe_sriov_admin_set_preempt_timeout_us:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @pt_us:   Preemption timeout in microseconds.
-+ *
-+ * Calls __xe_sriov_admin_set_preempt_timeout_us() and asserts on error.
-  */
- void xe_sriov_admin_set_preempt_timeout_us(int pf_fd, unsigned int vf_num, uint32_t pt_us)
+ bool xe_kernel_preempt_check(int fd, enum xe_compute_preempt_type required_preempt)
  {
-@@ -191,11 +199,13 @@ void xe_sriov_admin_set_preempt_timeout_us(int pf_fd, unsigned int vf_num, uint3
+@@ -2989,14 +3004,15 @@ bool xe_kernel_preempt_check(int fd, enum xe_compute_preempt_type required_preem
  }
  
  /**
-- * __xe_sriov_admin_get_preempt_timeout_us - Read preemption timeout for a VF
-+ * __xe_sriov_admin_get_preempt_timeout_us:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @pt_us:   Output pointer for preemption timeout (µs).
+- * run_intel_compute_kernel_preempt - runs compute kernels to
+- * exercise preemption scenario.
+- *
++ * run_intel_compute_kernel_preempt:
+  * @fd: file descriptor of the opened DRM Xe device
+  * @eci: engine class instance
+- * @thread_preemption: enable/disable threadgroup preemption test
++ * @threadgroup_preemption: enable/disable threadgroup preemption test
++ * @alloc_prefs: memory allocation preference
++ *
++ * Runs compute kernels to exercise preemption scenario.
   *
-+ * Reads preemption timeout for a VF.
+- * Returns true on success, false otherwise.
++ * Returns: true on success, false otherwise.
+  */
+ bool run_intel_compute_kernel_preempt(int fd,
+ 		struct drm_xe_engine_class_instance *eci,
+diff --git a/lib/intel_compute.h b/lib/intel_compute.h
+index 0775c8e86..eb1e2c084 100644
+--- a/lib/intel_compute.h
++++ b/lib/intel_compute.h
+@@ -36,40 +36,40 @@ struct intel_compute_kernels {
+ };
+ 
+ /**
+- * struct user_execenv - Container of the user-provided execution environment
++ * user_execenv:
++ * @vm: use this VM if provided, otherwise create one
++ * @kernel: use this custom kernel if provided, otherwise use a default square kernel
++ * @kernel_size: size of the custom kernel, if provided
++ * @skip_results_check: do not verify correctness of the results if true
++ * @array_size: size of input and output arrays
++ * @input_bo: override default bo input handle if provided
++ * @output_bo: override default bo output handle if provided
++ * @input_addr: override default address of the input array if provided
++ * @output_addr: override default address of the output array if provided
++ * @loop_count: override default loop count if provided
++ * @loop_kernel_duration: duration till kernel should execute in gpu
 + *
-  * Returns: 0 on success or negative errno on error.
-  */
- int __xe_sriov_admin_get_preempt_timeout_us(int pf_fd, unsigned int vf_num,
-@@ -222,10 +232,12 @@ int __xe_sriov_admin_get_preempt_timeout_us(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * xe_sriov_admin_get_preempt_timeout_us - Assert wrapper for reading VF preemption timeout
-+ * xe_sriov_admin_get_preempt_timeout_us:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  *
-+ * Calls __xe_sriov_admin_get_preempt_timeout_us() and asserts on error.
++ * Container of the user-provided execution environment.
 + *
-  * Returns: preemption timeout (µs); asserts on error.
-  */
- uint32_t xe_sriov_admin_get_preempt_timeout_us(int pf_fd, unsigned int vf_num)
-@@ -237,11 +249,13 @@ uint32_t xe_sriov_admin_get_preempt_timeout_us(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * __xe_sriov_admin_set_sched_priority_string - Set VF priority from string
-+ * __xe_sriov_admin_set_sched_priority_string:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @prio:    String value ("low", "normal", "high").
-  *
-+ * Sets VF priority from string.
++ * Custom kernel execution in lib/intel_compute has strong limitations, it does not
++ * allow running any custom kernel. "count" is the size of the input and output arrays
++ * and the provided kernel must have the following prototype:
 + *
-  * Returns: 0 on success or negative errno on error.
++ *    __kernel void square(__global float* input,
++ *                         __global float* output,
++ *                         const unsigned int count)
   */
- int __xe_sriov_admin_set_sched_priority_string(int pf_fd, unsigned int vf_num,
-@@ -265,11 +279,13 @@ int __xe_sriov_admin_set_sched_priority_string(int pf_fd, unsigned int vf_num,
- }
+ struct user_execenv {
+-	/** @vm: use this VM if provided, otherwise create one */
+ 	uint32_t vm;
+-	/**
+-	 * @kernel: use this custom kernel if provided, otherwise use a default square kernel
+-	 *
+-	 * Custom kernel execution in lib/intel_compute has strong limitations, it does not
+-	 * allow running any custom kernel. "count" is the size of the input and output arrays
+-	 * and the provided kernel must have the following prototype:
+-	 *
+-	 *    __kernel void square(__global float* input,
+-	 *                         __global float* output,
+-	 *                         const unsigned int count)
+-	 */
+ 	const unsigned char *kernel;
+-	/** @kernel_size: size of the custom kernel, if provided */
+ 	unsigned int kernel_size;
+-	/** @skip_results_check: do not verify correctness of the results if true */
+ 	bool skip_results_check;
+-	/** @array_size: size of input and output arrays */
+ 	uint32_t array_size;
+-	/** @input_bo: override default bo input handle if provided */
+ 	uint32_t input_bo;
+-	/** @output_bo: override default bo output handle if provided */
+ 	uint32_t output_bo;
+-	/** @input_addr: override default address of the input array if provided */
+ 	uint64_t input_addr;
+-	/** @output_addr: override default address of the output array if provided */
+ 	uint64_t output_addr;
+-	/** @loop_count: override default loop count if provided */
+ 	unsigned int loop_count;
+-	/** @loop_kernel_duration: duration till kernel should execute in gpu **/
+ 	uint64_t loop_kernel_duration;
+ };
+ 
+@@ -80,9 +80,11 @@ enum execenv_alloc_prefs {
+ };
  
  /**
-- * __xe_sriov_admin_set_sched_priority - Set VF scheduling priority
-+ * __xe_sriov_admin_set_sched_priority:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @prio:    Priority enum value.
-  *
-+ * Sets VF scheduling priority.
+- * enum xe_compute_preempt_type - Types of compute preemption supported.
+- * PREEMPT_TGP: ThreadGroup Preemption
+- * PREEMPT_WMTP: Walker Mid Thread Preemption
++ * xe_compute_preempt_type:
++ * @PREEMPT_TGP: ThreadGroup Preemption
++ * @PREEMPT_WMTP: Walker Mid Thread Preemption
 + *
-  * Returns: 0 on success or negative errno on error.
++ * Types of compute preemption supported.
   */
- int __xe_sriov_admin_set_sched_priority(int pf_fd, unsigned int vf_num,
-@@ -281,10 +297,12 @@ int __xe_sriov_admin_set_sched_priority(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * xe_sriov_admin_set_sched_priority - Assert wrapper for setting VF priority
-+ * xe_sriov_admin_set_sched_priority:
-  * @pf_fd:   PF device file descriptor.
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @prio:    Priority enum value.
-+ *
-+ * Calls __xe_sriov_admin_set_sched_priority() and asserts on error.
-  */
- void xe_sriov_admin_set_sched_priority(int pf_fd, unsigned int vf_num,
- 				       enum xe_sriov_sched_priority prio)
-@@ -293,7 +311,7 @@ void xe_sriov_admin_set_sched_priority(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * __xe_sriov_admin_get_sched_priority_choice - Read sched_priority tokens
-+ * __xe_sriov_admin_get_sched_priority_choice:
-  * @pf_fd:   PF device file descriptor
-  * @vf_num:  VF index (0 for PF, >0 for VFs).
-  * @choice:  Output choice structure with parsed tokens and selected index
-@@ -321,12 +339,14 @@ int __xe_sriov_admin_get_sched_priority_choice(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * __xe_sriov_admin_get_sched_priority - Read VF scheduling priority + mask
-+ * __xe_sriov_admin_get_sched_priority:
-  * @pf_fd:     PF device file descriptor.
-  * @vf_num:    VF index (0 for PF, >0 for VFs).
-  * @prio:      Output pointer for the effective priority.
-  * @prio_mask: Output mask of allowed priorities.
-  *
-+ * Reads VF scheduling priority + mask.
-+ *
-  * Returns: 0 on success or negative errno on error.
-  */
- int __xe_sriov_admin_get_sched_priority(int pf_fd, unsigned int vf_num,
-@@ -355,11 +375,13 @@ int __xe_sriov_admin_get_sched_priority(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * xe_sriov_admin_get_sched_priority - Assert wrapper for reading VF priority
-+ * xe_sriov_admin_get_sched_priority:
-  * @pf_fd:     PF device file descriptor.
-  * @vf_num:    VF index (0 for PF, >0 for VFs).
-  * @prio_mask: Output mask of supported priorities.
-  *
-+ * Calls __xe_sriov_admin_get_sched_priority() and asserts on error.
-+ *
-  * Returns: effective priority; asserts on error.
-  */
- enum xe_sriov_sched_priority
-@@ -375,11 +397,11 @@ xe_sriov_admin_get_sched_priority(int pf_fd, unsigned int vf_num,
- }
- 
- /**
-- * __xe_sriov_admin_bulk_set_exec_quantum_ms - Set execution quantum for PF and all VFs
-+ * __xe_sriov_admin_bulk_set_exec_quantum_ms:
-  * @pf_fd: PF device file descriptor.
-  * @eq_ms: Execution quantum in milliseconds.
-  *
-- * Applies the value to PF and all VFs.
-+ * Sets execution quantum for PF and all VFs.
-  *
-  * Returns: 0 on success or negative errno on error.
-  */
-@@ -400,9 +422,11 @@ int __xe_sriov_admin_bulk_set_exec_quantum_ms(int pf_fd, uint32_t eq_ms)
- }
- 
- /**
-- * xe_sriov_admin_bulk_set_exec_quantum_ms - Assert wrapper for bulk execution quantum update
-+ * xe_sriov_admin_bulk_set_exec_quantum_ms:
-  * @pf_fd: PF device file descriptor.
-  * @eq_ms: Execution quantum in milliseconds.
-+ *
-+ * Calls __xe_sriov_admin_bulk_set_exec_quantum_ms() and asserts on error.
-  */
- void xe_sriov_admin_bulk_set_exec_quantum_ms(int pf_fd, uint32_t eq_ms)
- {
-@@ -410,11 +434,11 @@ void xe_sriov_admin_bulk_set_exec_quantum_ms(int pf_fd, uint32_t eq_ms)
- }
- 
- /**
-- * __xe_sriov_admin_bulk_set_preempt_timeout_us - Set preemption timeout for PF and all VFs
-+ * __xe_sriov_admin_bulk_set_preempt_timeout_us:
-  * @pf_fd: PF device file descriptor.
-  * @pt_us: Preemption timeout in microseconds.
-  *
-- * Applies the value to PF and all VFs.
-+ * Sets preemption timeout for PF and all VFs.
-  *
-  * Returns: 0 on success or negative errno on error.
-  */
-@@ -435,9 +459,11 @@ int __xe_sriov_admin_bulk_set_preempt_timeout_us(int pf_fd, uint32_t pt_us)
- }
- 
- /**
-- * xe_sriov_admin_bulk_set_preempt_timeout_us - Assert wrapper for bulk preemption timeout update
-+ * xe_sriov_admin_bulk_set_preempt_timeout_us:
-  * @pf_fd: PF device file descriptor.
-  * @pt_us: Preemption timeout in microseconds.
-+ *
-+ * Calls __xe_sriov_admin_bulk_set_preempt_timeout_us() and asserts on error.
-  */
- void xe_sriov_admin_bulk_set_preempt_timeout_us(int pf_fd, uint32_t pt_us)
- {
-@@ -445,10 +471,12 @@ void xe_sriov_admin_bulk_set_preempt_timeout_us(int pf_fd, uint32_t pt_us)
- }
- 
- /**
-- * __xe_sriov_admin_bulk_set_sched_priority_string - Set scheduling priority for PF and all VFs
-+ * __xe_sriov_admin_bulk_set_sched_priority_string:
-  * @pf_fd: PF device file descriptor.
-  * @prio:  String priority ("low", "normal", "high").
-  *
-+ * Sets scheduling priority for PF and all VFs.
-+ *
-  * Returns: 0 on success or negative errno on error.
-  */
- int __xe_sriov_admin_bulk_set_sched_priority_string(int pf_fd, const char *prio)
-@@ -468,9 +496,11 @@ int __xe_sriov_admin_bulk_set_sched_priority_string(int pf_fd, const char *prio)
- }
- 
- /**
-- * xe_sriov_admin_bulk_set_sched_priority_string - Assert wrapper for bulk priority update
-+ * xe_sriov_admin_bulk_set_sched_priority_string:
-  * @pf_fd: PF device file descriptor.
-  * @prio:  String priority.
-+ *
-+ * Calls __xe_sriov_admin_bulk_set_sched_priority_string() and asserts on error.
-  */
- void xe_sriov_admin_bulk_set_sched_priority_string(int pf_fd, const char *prio)
- {
-@@ -478,10 +508,12 @@ void xe_sriov_admin_bulk_set_sched_priority_string(int pf_fd, const char *prio)
- }
- 
- /**
-- * __xe_sriov_admin_bulk_set_sched_priority - Set numeric priority for PF and all VFs
-+ * __xe_sriov_admin_bulk_set_sched_priority:
-  * @pf_fd: PF device file descriptor.
-  * @prio:  Enum priority value.
-  *
-+ * Sets numeric priority for PF and all VFs.
-+ *
-  * Returns: 0 on success or negative errno on error.
-  */
- int __xe_sriov_admin_bulk_set_sched_priority(int pf_fd,
-@@ -495,9 +527,11 @@ int __xe_sriov_admin_bulk_set_sched_priority(int pf_fd,
- }
- 
- /**
-- * xe_sriov_admin_bulk_set_sched_priority - Assert wrapper for bulk priority update
-+ * xe_sriov_admin_bulk_set_sched_priority:
-  * @pf_fd: PF device file descriptor.
-  * @prio:  Enum priority value.
-+ *
-+ * Calls __xe_sriov_admin_bulk_set_sched_priority() and asserts on error.
-  */
- void xe_sriov_admin_bulk_set_sched_priority(int pf_fd,
- 					    enum xe_sriov_sched_priority prio)
-@@ -506,7 +540,7 @@ void xe_sriov_admin_bulk_set_sched_priority(int pf_fd,
- }
- 
- /**
-- * __xe_sriov_admin_bulk_set_sched_params - Set scheduling parameters for PF and all VFs
-+ * __xe_sriov_admin_bulk_set_sched_params:
-  * @pf_fd:  PF device file descriptor.
-  * @params: Scheduling parameters to apply.
-  *
-@@ -548,9 +582,11 @@ int __xe_sriov_admin_bulk_set_sched_params(int pf_fd,
- }
- 
- /**
-- * xe_sriov_admin_bulk_set_sched_params - Assert wrapper for bulk scheduling params update
-+ * xe_sriov_admin_bulk_set_sched_params:
-  * @pf_fd:  PF device file descriptor.
-  * @params: Scheduling parameters to apply.
-+ *
-+ * Calls __xe_sriov_admin_bulk_set_sched_params() and asserts on error.
-  */
- void xe_sriov_admin_bulk_set_sched_params(int pf_fd,
- 					  const struct xe_sriov_sched_params *params)
-@@ -559,7 +595,7 @@ void xe_sriov_admin_bulk_set_sched_params(int pf_fd,
- }
- 
- /**
-- * __xe_sriov_admin_vf_stop - Issue stop command for a VF
-+ * __xe_sriov_admin_vf_stop:
-  * @pf_fd:  PF device file descriptor.
-  * @vf_num: VF index.
-  *
-@@ -584,9 +620,11 @@ int __xe_sriov_admin_vf_stop(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * xe_sriov_admin_vf_stop - Assert wrapper for VF stop command
-+ * xe_sriov_admin_vf_stop:
-  * @pf_fd:  PF device file descriptor.
-  * @vf_num: VF index.
-+ *
-+ * Calls __xe_sriov_admin_vf_stop() and asserts on error.
-  */
- void xe_sriov_admin_vf_stop(int pf_fd, unsigned int vf_num)
- {
-@@ -594,7 +632,7 @@ void xe_sriov_admin_vf_stop(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * __xe_sriov_admin_restore_sched_defaults - Restore scheduling defaults for a VF
-+ * __xe_sriov_admin_restore_sched_defaults:
-  * @pf_fd:  PF device file descriptor.
-  * @vf_num: VF index (0 for PF, >0 for VFs).
-  *
-@@ -632,9 +670,11 @@ int __xe_sriov_admin_restore_sched_defaults(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * xe_sriov_admin_restore_sched_defaults - Assert wrapper restoring VF defaults
-+ * xe_sriov_admin_restore_sched_defaults:
-  * @pf_fd:  PF device file descriptor.
-  * @vf_num: VF index (0 for PF, >0 for VFs).
-+ *
-+ * Calls __xe_sriov_admin_restore_sched_defaults() and asserts on error.
-  */
- void xe_sriov_admin_restore_sched_defaults(int pf_fd, unsigned int vf_num)
- {
-@@ -642,7 +682,7 @@ void xe_sriov_admin_restore_sched_defaults(int pf_fd, unsigned int vf_num)
- }
- 
- /**
-- * __xe_sriov_admin_bulk_restore_sched_defaults - Restore scheduling defaults for PF and all VFs
-+ * __xe_sriov_admin_bulk_restore_sched_defaults:
-  * @pf_fd: PF device file descriptor.
-  *
-  * Resets PF and all VFs to driver default scheduling parameters.
-@@ -677,8 +717,10 @@ int __xe_sriov_admin_bulk_restore_sched_defaults(int pf_fd)
- }
- 
- /**
-- * xe_sriov_admin_bulk_restore_sched_defaults - Assert wrapper restoring defaults on PF and all VFs
-+ * xe_sriov_admin_bulk_restore_sched_defaults:
-  * @pf_fd: PF device file descriptor.
-+ *
-+ * Calls __xe_sriov_admin_bulk_restore_sched_defaults() and asserts on error.
-  */
- void xe_sriov_admin_bulk_restore_sched_defaults(int pf_fd)
- {
-@@ -686,7 +728,7 @@ void xe_sriov_admin_bulk_restore_sched_defaults(int pf_fd)
- }
- 
- /**
-- * xe_sriov_admin_exit_cleanup_restore_sched_defaults - Best-effort SR-IOV defaults restore callback
-+ * xe_sriov_admin_exit_cleanup_restore_sched_defaults:
-  * @pf_fd: PF device file descriptor
-  * @sig: Exit signal number, or 0 on normal exit
-  * @user_data: Unused
-diff --git a/lib/xe/xe_sriov_admin.h b/lib/xe/xe_sriov_admin.h
-index 6d482f8bf..60b9775d1 100644
---- a/lib/xe/xe_sriov_admin.h
-+++ b/lib/xe/xe_sriov_admin.h
-@@ -14,11 +14,13 @@
- struct igt_sysfs_choice;
- 
- /**
-- * struct xe_sriov_sched_params - Scheduling parameters for a function
-+ * xe_sriov_sched_params:
-  * @exec_quantum_ms: Execution quantum in milliseconds
-  * @preempt_timeout_us: Preemption timeout in microseconds
-  * @priority: Scheduling priority
-  *
-+ * Scheduling parameters for a function.
-+ *
-  * Zero @exec_quantum_ms or zero @preempt_timeout_us means infinity, which is
-  * only valid together with %XE_SRIOV_SCHED_PRIORITY_LOW. Use
-  * xe_sriov_admin_bulk_restore_sched_defaults() to return to that state.
+ enum xe_compute_preempt_type {
+ 	PREEMPT_TGP  = 1 << 0,
 -- 
 2.53.0
 
