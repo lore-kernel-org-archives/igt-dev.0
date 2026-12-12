@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CA8606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE75C606A32E
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u+hNFbib
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMpNW3kY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9066510E04A;
-	Sat, 12 Dec 2026 18:10:54 +0000 (UTC)
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
- [209.85.128.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D31E10E1F8
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:00:59 +0000 (UTC)
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so16959515e9.2
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:00:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6739B10E1F8;
+	Sat, 12 Dec 2026 18:11:52 +0000 (UTC)
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
+ [209.85.221.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C42B610E07B
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:01 +0000 (UTC)
+Received: by mail-wr1-f51.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb7bdso1183268f8f.1
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098458; x=1797703258; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797098460; x=1797703260; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=RMpTAvZQuM606hc5brHTXO5+EbRZiRpMqH+qcj0jD2U=;
- b=u+hNFbib5P6tXzj6BKJabsV6mVO8TdZaGrZYjtlKGxCOm9mrXkvjfPmsJLRJBCsNLX
- voBo6Dnvf2pbsKfQvQ236hJQXOK4IAsAB7TubvO92SrA4NRcIJ/uXK2oVRCeDrQvRzNl
- 5r53060goTc6hBAV7+AvPmP9Gyj7L8HPh2Qg7ATtYtexkVk9k52n8Qe2jNG0VTJHb2oT
- eDK3Q6t8aq4/7xDu8ohe4Y+fgZBm4mO9zh9OhugBCirBLJa0ABliGs+ctP4J/4PtcPk/
- Di6eui9D+zoaNDPyNkpco50T72/S0sstuqR3SeZGD0qgzq+1E3e9gLq8JvzXG1+m+Sxp
- stvA==
+ bh=gWPeF1+sz+nJDzDvj2z9IuSMRN7R0HTdTr9/URRRH7o=;
+ b=zMpNW3kY/lAT+lSV0/f9CXPgxR/qp4n0vK41BL5/kKM+XuQlDSrdtg2ufOANLNLzSf
+ 9yUtYbptRVqn5PMba++i23dK6gaWx1oWw6SLIQ53qs90AJ3Bh4AIowxJaEEQNLKQN+yx
+ objq2/0nT5hIi6Dv3F8vtS7va4ybDvDteGwYajX4ulb8rUSfRFt8PhEhegOkHedTuaCg
+ TTRUp95EG8QLFvYenQlrM+ziFZNoHCrjYrlLigu0D0znL5BhfsBQQZN6/0NDc1A9An0M
+ //KVKqSyUJe+il6Q3LzM66XUaGRavys0sT8YzLcxnfUVfb22aijFwmnASV2wGtOmkKD9
+ n3Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098458; x=1797703258;
+ d=1e100.net; s=20260707; t=1797098460; x=1797703260;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=RMpTAvZQuM606hc5brHTXO5+EbRZiRpMqH+qcj0jD2U=;
- b=J1bHc9ZCDvNbMpQsW1smTcLsYNyRPcOpHpLfN8nwwIjZW3J7nZkVR4OdrFu+IGEgTK
- JDtdvmLbkaBW4L5BEXIn5rWmJqa89/7/Vb8YISh0JUM6h4UnuNWYbEHIjKGO2O/UE0wI
- JW5/KXDbcQYT9z6mxih0mXM6jUqtA2ZWPIGl6pvzVegub17LY9hfubAUUEWpK9Vyml99
- Ajbn5jXDCn+mK70JdlhZYdUfrwrjPXU1msA/nuSyvGItU4HBuMsdMFtRrSmI1XFdrY0K
- bVf7rDCdJAyc8YB5WpfaIi4xiilPy9e1fDulEFByCKt54n8+9RCTOWTSl2Ow/RjdUA5g
- trkw==
-X-Gm-Message-State: APuU4Z/QDK8Ey+WozZZWl5n5VwJQyRqSnsZWsknjalJFLqcHQWtLRbTK
- B2q+WxFoe6QHVHl1QubqLKSvFsczKjYzOJMNMm1hCTXyGBOdkqJNI1DNDJS5yUy1aHQ=
-X-Gm-Gg: AZFdTZddLVkLX8Rl5IDV3qmFtOmcsANwPfGshHwG1Rc/Wqj6dB3AXn0MKUuGlGXeKqW
- B5QcyAswVINHq1OFtQyALnYzAldDUWKJBV0u9dCBdUSlv46j3gjRAgDuaBjzOAz//Zegi47mx6V
- +GfB5xcJYcvgbfQcPokX21ocE8cGVETDTWf/2d4pOcUfNtHMuLYhl5b4cJoxGgb/qx4K9sgGUdF
- 9hk32P7q7sYnx5Pr5lMpTZlxMmHl5Du5aPAGP4JANuF0W/hJMy357IbKtu0y4+VM1F8gbjmaaQd
- bAMtCJSUx2vEizsUMuOBAFa1YPU8lR6oCmrlRSqiDGlpphonO6znF0FUmLWX8ZXEHxqBiuRHxhy
- hjx0erlbLEUqbIIbTxU8pxSTNEcm2soqEYS+aInOHDnpfqffw0nwrpxZL7um7qWLAJY1JtChmdH
- M1b/OCtC9dhYz9dnUNNe5lwrPbY1yu6d51ay4Ga0ZuLOHXyTq2+i43akgMW9EnE4xtTIXzCTww4
- 2H6CbUpACh0yj2Jv4lekpqeosDrHIncL3wI1hhK5iGPmBMldk2BTw9lJaRzsh6FdXl7FUPdjIOI
- 7ULmdCv04nRU1IlAWdiEUXiNWqQUK0kO/88/+VMxxR5dPSq+VGhKU2npYi4Kfryd+UwVWECxYO1
- F7cTpL3uXQ4cH
-X-Received: by 2002:a05:600c:350f:b0:4bb:56bb:1196 with SMTP id
- 5b1f17b1804b1-4bc36891fabmr30180305e9.23.1797098457882; 
- Sat, 12 Dec 2026 10:00:57 -0800 (PST)
+ bh=gWPeF1+sz+nJDzDvj2z9IuSMRN7R0HTdTr9/URRRH7o=;
+ b=cKj3SNrZ7K3s/6gY42Qz5IXm4LMirFlLw8ZC+YKjJa3j/7mhlWBOvEfVzqsdgadOrr
+ oFdSsuzplosnDABlkzFuPS8YUr3yGLoECuSR7qJCOgXiP9JsWW83NsMoXtTJVPwpPqrI
+ Z18zpgy9Jb+tacqXCxP96i66cLKSsRJlVk+hGMVam04HKpKoa1GkHjTqwCzuZ/mWo2z6
+ 7gG2417Qa+fEPHXLfyYOFHkMZAzPOkPoRZGf7ylulvoXc3Jgty2/vw5okvpyRYplMUMz
+ bG+EBVA2RlfpiGUsSLPCiYaK0JUgxF6huHWUCcaUK5/sMCLDjBJIJ77OrLZ94quH0FhZ
+ UdKg==
+X-Gm-Message-State: APuU4Z8zPFmpKTn9VvIteYeVACO6533aWAghTIsGnrj4pmrg5xe+d+X0
+ bGk12nB8oiirCVImB/stFiGvORqILWde7KzT+uFVhStUPeA9gg9hLCcNsXW5C9bWkg0=
+X-Gm-Gg: AZFdTZfGfp8SAKW+dxYfNXE2pb+A7yFFs3osEXzpkwMZPWOOAV2m01DVnZ1k7hegFXg
+ acZN35n/o0GC8qKDWNP3IMmIijT+8WfnF35b66ixiFIDCB1EuFzLS54oVBR9uyBJFktkb41yc44
+ 510Ec+EKggVS42D7D2M7czk4yysCrmtcxQkx66lpD/ax1HrCkcohQILI9KGEpVVCV+ne8fpMuGk
+ /2oLbNL707xN9Ue0XwRDM/owGsKsVgenNGsGKfbwWx5HfShb6GD+EnO8jvvyy7ed7EQ2joXGGAM
+ GZ2FpEiwUjiVhR5fwl1YRo3kOmjtcQmb5qL/WgtPKTCT1m1iIV9Gn48p2BD3kVBhrk6NpenSEKu
+ 7O7DMOUv8nZakYJP078SYDqyuLS3mIvFVuefJrvrvgZ4oiW7GTQR/VjzbCdrrnnoLfgK4htmq2h
+ NUXCoNX9zJboRNHv0qlD5AoOsBYjsStov9iTSDoacJu1o6vMRXeLekkl4GzUtEnUugiHd/dZlmM
+ Y5js5T0RRzVb4eQwO6ZuyYp75gROB0qkleJeY/DsfsSakstYsSGeyoc53QS6V3VsYYBDYuFC4TD
+ SjJu0ElEo7WMr0At5jYu21pqoDcjQbOlVgWuvetniEuSf3G3S/FETMqrAlxfdixenQtJZYg7QdF
+ R7eixWDv1+UWv
+X-Received: by 2002:a05:600c:34d6:b0:4bb:60b1:4409 with SMTP id
+ 5b1f17b1804b1-4bc368b9761mr30628805e9.19.1797098460050; 
+ Sat, 12 Dec 2026 10:01:00 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.56
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.59
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:00:57 -0800 (PST)
+ Sat, 12 Dec 2026 10:00:59 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 09/20] lib/igt_edid: Convert doc comments to gtk-doc
- format
-Date: Sat, 12 Dec 2026 17:59:40 +0000
-Message-ID: <20261212175952.61212-10-lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t 11/20] lib/amdgpu/amd_command_submission: Convert doc
+ comments to gtk-doc
+Date: Sat, 12 Dec 2026 17:59:42 +0000
+Message-ID: <20261212175952.61212-12-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
@@ -93,313 +93,264 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The doc comments in igt_edid.c, igt_edid.h and lib/tests/igt_edid.c use
-kernel-doc syntax ("name: short description") or have no symbol line at
-all, which gtk-doc can't parse, and building docs reports "Symbol name
-not found at the start of the comment block" for them. Convert them to
-the gtk-doc layout: symbol line, description, then Returns.
+Many doc comments in amd_command_submission.c and
+amd_command_submission.h use Doxygen syntax (@param, @return), have no
+symbol line, or put a short description on the symbol line, which
+gtk-doc can't parse, and building docs reports "Symbol name not found at
+the start of the comment block" for them. Convert them to the gtk-doc
+layout: symbol line, parameters, description, then Returns.
 
 While at it:
-- edid_get_bit_depth_from_vid() was documented as edid_get_bit_depth
-- edid_ext_set_displayid() was documented as edid_ext_set_tile and
-  described as setting up a tiled display topology block, while it
-  only sets the DisplayID extension tag; describe it as a DisplayID
-  extension block
+- amdgpu_command_submission_const_fill_helper() and
+  amdgpu_command_submission_copy_linear_helper() documented an
+  @ip_type parameter they don't have; document @ip_block instead
+- document the missing device, ip_type, user_queue and ctx parameters
+  in a few functions, with the wording already used in this file
+- cmd_context_create() documented a @write_length parameter it no
+  longer has; remove it
 
 No functional changes. This removes all "Symbol name not found"
-warnings for igt_edid.c, igt_edid.h and lib/tests/igt_edid.c from
-the igt-gpu-tools-doc build.
+warnings for amd_command_submission.c and amd_command_submission.h
+from the igt-gpu-tools-doc build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/igt_edid.c       | 97 +++++++++++++++++++++++++++++---------------
- lib/igt_edid.h       |  8 +++-
- lib/tests/igt_edid.c |  4 ++
- 3 files changed, 74 insertions(+), 35 deletions(-)
+ lib/amdgpu/amd_command_submission.c | 69 ++++++++++++++++++++---------
+ lib/amdgpu/amd_command_submission.h |  9 ++++
+ 2 files changed, 57 insertions(+), 21 deletions(-)
 
-diff --git a/lib/igt_edid.c b/lib/igt_edid.c
-index c68ccf671..a42be1513 100644
---- a/lib/igt_edid.c
-+++ b/lib/igt_edid.c
-@@ -62,8 +62,10 @@ static const char monitor_range_padding[] = {
- const uint8_t hdmi_ieee_oui[3] = {0x03, 0x0C, 0x00};
+diff --git a/lib/amdgpu/amd_command_submission.c b/lib/amdgpu/amd_command_submission.c
+index aa9b37d87..c9d8df1fd 100644
+--- a/lib/amdgpu/amd_command_submission.c
++++ b/lib/amdgpu/amd_command_submission.c
+@@ -514,10 +514,10 @@ void amdgpu_command_submission_write_linear_helper(amdgpu_device_handle device,
+ 
  
  /**
-- * std_timing_set: Sets the EDID standard timing for a given @hsize, @vfreq
-- * in Hz and @aspect ratio
-+ * std_timing_set:
-+ *
-+ * Sets the EDID standard timing for a given @hsize, @vfreq
-+ * in Hz and @aspect ratio.
+- *
+- * @param device
+- * @param ip_type
+- * @param user_queue
++ * amdgpu_command_submission_const_fill_helper:
++ * @device: AMDGPU device handle
++ * @ip_block: IP block type (GFX, DMA, etc.)
++ * @user_queue: Whether to use user queue mode
   */
-  void std_timing_set(struct std_timing *st, int hsize, int vfreq,
- 			   enum std_timing_aspect aspect)
-@@ -79,7 +81,9 @@ static void std_timing_unset(struct std_timing *st)
+ void amdgpu_command_submission_const_fill_helper(amdgpu_device_handle device,
+ 						 const struct amdgpu_ip_block_version *ip_block,
+@@ -625,10 +625,10 @@ void amdgpu_command_submission_const_fill_helper(amdgpu_device_handle device,
  }
  
  /**
-- * detailed_timing_set_mode: fill a detailed timing based on a mode
-+ * detailed_timing_set_mode:
-+ *
-+ * Fills a detailed timing based on a mode.
+- *
+- * @param device
+- * @param ip_type
+- * @param user_queue
++ * amdgpu_command_submission_copy_linear_helper:
++ * @device: AMDGPU device handle
++ * @ip_block: IP block type (GFX, DMA, etc.)
++ * @user_queue: Whether to use user queue mode
   */
- void detailed_timing_set_mode(struct detailed_timing *dt, drmModeModeInfo *mode,
- 			      int width_mm, int height_mm)
-@@ -140,8 +144,9 @@ void detailed_timing_set_mode(struct detailed_timing *dt, drmModeModeInfo *mode,
+ void amdgpu_command_submission_copy_linear_helper(amdgpu_device_handle device,
+ 						  const struct amdgpu_ip_block_version *ip_block,
+@@ -912,15 +912,13 @@ amdgpu_command_ce_write_fence(amdgpu_device_handle dev,
  }
  
  /**
-- * detailed_timing_set_monitor_range_mode: set a detailed timing to be a
-- * monitor range based on a mode
-+ * detailed_timing_set_monitor_range_mode:
-+ *
-+ * Sets a detailed timing to be a monitor range based on a mode.
-  */
- void detailed_timing_set_monitor_range_mode(struct detailed_timing *dt,
- 					    drmModeModeInfo *mode)
-@@ -165,7 +170,9 @@ void detailed_timing_set_monitor_range_mode(struct detailed_timing *dt,
- }
- 
- /**
-- * detailed_timing_set_string: set a detailed timing to be a string
-+ * detailed_timing_set_string:
-+ *
-+ * Sets a detailed timing to be a string.
-  */
- void detailed_timing_set_string(struct detailed_timing *dt,
- 				enum detailed_non_pixel_type type,
-@@ -199,7 +206,9 @@ void detailed_timing_set_string(struct detailed_timing *dt,
- }
- 
- /**
-- * edid_get_mfg: reads the 3-letter manufacturer identifier
-+ * edid_get_mfg:
-+ *
-+ * Reads the 3-letter manufacturer identifier.
+- * command context creation
++ * cmd_context_create:
++ * @device: AMDGPU device handle
++ * @ip_type: IP block type (GFX, DMA, etc.)
++ * @ring_id: Ring index to use
++ * @user_queue: Whether to use user queue mode
   *
-  * The string is *not* NULL-terminated.
+- * @param device AMDGPU device handle
+- * @param ip_type IP block type (GFX, DMA, etc.)
+- * @param ring_id Ring index to use
+- * @param user_queue Whether to use user queue mode
+- * @param write_length Default per-packet transfer size in bytes (overridden per
+- *                     packet by cmd_packet_params_t::size)
+- * @return New command context, or NULL on failure
++ * Returns: New command context, or NULL on failure
   */
-@@ -261,7 +270,9 @@ static void edid_set_gamma(struct edid *edid, float gamma)
+ cmd_context_t* cmd_context_create(amdgpu_device_handle device,
+                                     enum amd_ip_block_type ip_type,
+@@ -1049,9 +1047,8 @@ cmd_context_t* cmd_context_create(amdgpu_device_handle device,
  }
  
  /**
-- * edid_init: initialize an EDID
-+ * edid_init:
+- * context destruction function
+- *
+- * @param ctx Command context to destroy
++ * cmd_context_destroy:
++ * @ctx: Command context to destroy
+  */
+ void cmd_context_destroy(cmd_context_t *ctx)
+ {
+@@ -1129,6 +1126,9 @@ static void cmd_clear_packet_inputs(cmd_context_t *ctx)
+ }
+ 
+ /**
++ * cmd_submit_packet:
++ * @ctx: Command context to submit
 + *
-+ * Initializes an EDID.
+  * Submit command packet without waiting - Fixed submission logic
+  */
+ int cmd_submit_packet(cmd_context_t *ctx)
+@@ -1389,6 +1389,9 @@ int cmd_place_packet(cmd_context_t *ctx, const cmd_packet_params_t *params)
+ }
+ 
+ /**
++ * cmd_place_and_submit_packet:
++ * @ctx: Command context to submit
++ *
+  * Build and submit packet in one operation
+  */
+ int cmd_place_and_submit_packet(cmd_context_t *ctx, const cmd_packet_params_t *params)
+@@ -1403,6 +1406,8 @@ int cmd_place_and_submit_packet(cmd_context_t *ctx, const cmd_packet_params_t *p
+ }
+ 
+ /**
++ * cmd_submit_write_linear:
++ *
+  * Convenience function for write linear
+  */
+ int cmd_submit_write_linear(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size, uint32_t data)
+@@ -1418,6 +1423,8 @@ int cmd_submit_write_linear(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size
+ }
+ 
+ /**
++ * cmd_submit_copy_linear:
++ *
+  * Convenience function for copy linear
+  */
+ int cmd_submit_copy_linear(cmd_context_t *ctx, uint64_t src_addr, uint64_t dst_addr, uint32_t size)
+@@ -1433,6 +1440,8 @@ int cmd_submit_copy_linear(cmd_context_t *ctx, uint64_t src_addr, uint64_t dst_a
+ }
+ 
+ /**
++ * cmd_submit_const_fill:
++ *
+  * Convenience function for constant fill
+  */
+ int cmd_submit_const_fill(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size, uint32_t data)
+@@ -1448,6 +1457,8 @@ int cmd_submit_const_fill(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size,
+ }
+ 
+ /**
++ * cmd_submit_atomic:
++ *
+  * Convenience function for atomic operation
+  */
+ int cmd_submit_atomic(cmd_context_t *ctx, uint64_t dst_addr, uint32_t data)
+@@ -1462,6 +1473,9 @@ int cmd_submit_atomic(cmd_context_t *ctx, uint64_t dst_addr, uint32_t data)
+ }
+ 
+ /**
++ * cmd_wait_completion:
++ * @ctx: Command context
++ *
+  * Wait for all submitted packets to complete (equivalent to Wait4PacketConsumption)
+  */
+ int cmd_wait_completion(cmd_context_t *ctx)
+@@ -1504,6 +1518,8 @@ int cmd_wait_completion(cmd_context_t *ctx)
+ }
+ 
+ /**
++ * cmd_ring_available:
++ *
+  * Check if ring is available
+  */
+ bool cmd_ring_available(amdgpu_device_handle device,
+@@ -1530,6 +1546,11 @@ bool cmd_ring_available(amdgpu_device_handle device,
+ }
+ 
+ /**
++ * cmd_get_available_rings:
++ * @device: AMDGPU device handle
++ * @ip_type: IP block type (GFX, DMA, etc.)
++ * @user_queue: Whether to use user queue mode
++ *
+  * Get number of available rings
+  */
+ uint32_t cmd_get_available_rings(amdgpu_device_handle device,
+@@ -1551,7 +1572,9 @@ uint32_t cmd_get_available_rings(amdgpu_device_handle device,
+ }
+ 
+ /**
+- * get_sdma_max_bytes - query SDMA IP version and return max transfer size
++ * get_sdma_max_bytes:
++ *
++ * Queries SDMA IP version and returns max transfer size.
   *
-  * The EDID will be pre-filled with established and standard timings:
+  * The SDMA COUNT field width varies by generation.
+  * On v4 (Vega) and newer, the COUNT field encodes COUNT-1, i.e.,
+@@ -1595,6 +1618,8 @@ get_sdma_max_bytes(amdgpu_device_handle device)
+ }
+ 
+ /**
++ * GFX_CP_DMA_MAX_BYTES:
++ *
+  * GFX/Compute use PACKET3_DMA_DATA for fill/copy whose size field is
+  * 26 bits in BYTES (max 64 MB).  PACKET3_WRITE_DATA inline count
+  * is 14 bits in DWORDs (max 16384 DW = 64 KB), but that limit is
+@@ -1603,11 +1628,13 @@ get_sdma_max_bytes(amdgpu_device_handle device)
+ #define GFX_CP_DMA_MAX_BYTES   ((1ULL << 26) - 4)  /* 64 MB, 26-bit byte_count, DWORD-aligned */
+ 
+ /**
+- * get_gfx_cp_dma_max_bytes - return max CP DMA (PACKET3_DMA_DATA) transfer size
++ * get_gfx_cp_dma_max_bytes:
   *
-@@ -314,7 +325,9 @@ void edid_init(struct edid *edid)
- }
+  * The register spec says 26 bits (64 MB) for all generations, but pre-GFX9
+  * hardware (Polaris / GFX8 and older) silently truncates at 20 bits (1 MB).
+  * Observed: const_fill on Polaris writes only 2 MB, rest stays zero.
++ *
++ * Returns: max CP DMA (PACKET3_DMA_DATA) transfer size.
+  */
+ static uint64_t
+ get_gfx_cp_dma_max_bytes(amdgpu_device_handle device)
+diff --git a/lib/amdgpu/amd_command_submission.h b/lib/amdgpu/amd_command_submission.h
+index cf20ff457..ef42d87fd 100644
+--- a/lib/amdgpu/amd_command_submission.h
++++ b/lib/amdgpu/amd_command_submission.h
+@@ -29,6 +29,8 @@
+ #include "amd_ip_blocks.h"
  
  /**
-- * edid_init_with_mode: initialize an EDID and sets its preferred mode
-+ * edid_init_with_mode:
++ * cmd_packet_type_t:
 + *
-+ * Initializes an EDID and sets its preferred mode.
+  * Packet types supported by the command submission library
   */
- void edid_init_with_mode(struct edid *edid, drmModeModeInfo *mode)
- {
-@@ -343,8 +356,10 @@ static uint8_t compute_checksum(const uint8_t *buf, size_t size)
- }
+ typedef enum {
+@@ -42,6 +44,8 @@ typedef enum {
+ } cmd_packet_type_t;
  
  /**
-- * edid_update_checksum: compute and update the checksums of the main EDID
-- * block and all extension blocks
-+ * edid_update_checksum:
++ * cmd_context_t:
 + *
-+ * Computes and updates the checksums of the main EDID block and all
-+ * extension blocks.
+  * Command submission context structure
   */
- void edid_update_checksum(struct edid *edid)
- {
-@@ -372,8 +387,9 @@ void edid_update_checksum(struct edid *edid)
- }
+ typedef struct {
+@@ -64,6 +68,8 @@ typedef struct {
+ } cmd_context_t;
  
  /**
-- * base_edid_update_checksum: compute and update the checksum of the main EDID
-- * block
-+ * base_edid_update_checksum:
++ * cmd_packet_params_t:
 + *
-+ * Computes and updates the checksum of the main EDID block.
+  * Packet building parameters
   */
- void base_edid_update_checksum(struct edid *edid)
- {
-@@ -382,7 +398,9 @@ void base_edid_update_checksum(struct edid *edid)
- }
+ typedef struct {
+@@ -211,6 +217,9 @@ uint32_t cmd_get_available_rings(amdgpu_device_handle device,
+                                 bool user_queue);
  
  /**
-- * edid_get_size: return the size of the EDID block in bytes including EDID
-+ * edid_get_size:
++ * amdgpu_dma_limits_query:
++ * @device: AMDGPU device handle
 + *
-+ * Returns the size of the EDID block in bytes including EDID
-  * extensions, if any.
+  * Query HW and populate DMA transfer limits.
+  * All fields in the returned struct are in BYTES.
   */
- size_t edid_get_size(const struct edid *edid)
-@@ -397,8 +415,10 @@ static int ieee_oui(uint8_t oui[CEA_VSDB_HEADER_SIZE])
- }
- 
- /**
-- * edid_get_deep_color_from_vsdb: return the Deep Color info from Vendor
-- * Specific Data Block (VSDB), if VSDB not found then return zero.
-+ * edid_get_deep_color_from_vsdb:
-+ *
-+ * Returns the Deep Color info from Vendor Specific Data Block (VSDB), if
-+ * VSDB not found then returns zero.
-  */
- uint8_t edid_get_deep_color_from_vsdb(const struct edid *edid)
- {
-@@ -442,8 +462,10 @@ uint8_t edid_get_deep_color_from_vsdb(const struct edid *edid)
- }
- 
- /**
-- * edid_get_bit_depth: Read from the Video Input Definition and return the
-- * Color Bit Depth if Input is a Digital Video, else return zero.
-+ * edid_get_bit_depth_from_vid:
-+ *
-+ * Reads from the Video Input Definition and returns the Color Bit Depth if
-+ * Input is a Digital Video, else returns zero.
-  */
- uint8_t edid_get_bit_depth_from_vid(const struct edid *edid)
- {
-@@ -510,8 +532,9 @@ static void edid_cea_data_block_init(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_cea_data_block_set_sad: initialize a CEA data block to contain Short
-- * Audio Descriptors
-+ * edid_cea_data_block_set_sad:
-+ *
-+ * Initializes a CEA data block to contain Short Audio Descriptors.
-  */
- size_t edid_cea_data_block_set_sad(struct edid_cea_data_block *block,
- 				   const struct cea_sad *sads, size_t sads_len)
-@@ -527,8 +550,9 @@ size_t edid_cea_data_block_set_sad(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_cea_data_block_set_svd: initialize a CEA data block to contain Short
-- * Video Descriptors
-+ * edid_cea_data_block_set_svd:
-+ *
-+ * Initializes a CEA data block to contain Short Video Descriptors.
-  */
- size_t edid_cea_data_block_set_svd(struct edid_cea_data_block *block,
- 				   const uint8_t *svds, size_t svds_len)
-@@ -539,8 +563,9 @@ size_t edid_cea_data_block_set_svd(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_cea_data_block_set_vsdb: initialize a CEA data block to contain a
-- * Vendor Specific Data Block
-+ * edid_cea_data_block_set_vsdb:
-+ *
-+ * Initializes a CEA data block to contain a Vendor Specific Data Block.
-  */
- size_t edid_cea_data_block_set_vsdb(struct edid_cea_data_block *block,
- 				    const struct cea_vsdb *vsdb, size_t vsdb_size)
-@@ -554,8 +579,9 @@ size_t edid_cea_data_block_set_vsdb(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_cea_data_block_set_hdmi_vsdb: initialize a CEA data block to contain an
-- * HDMI VSDB
-+ * edid_cea_data_block_set_hdmi_vsdb:
-+ *
-+ * Initializes a CEA data block to contain an HDMI VSDB.
-  */
- size_t edid_cea_data_block_set_hdmi_vsdb(struct edid_cea_data_block *block,
- 					 const struct hdmi_vsdb *hdmi,
-@@ -574,8 +600,9 @@ size_t edid_cea_data_block_set_hdmi_vsdb(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_cea_data_block_set_speaker_alloc: initialize a CEA data block to
-- * contain a Speaker Allocation Data block
-+ * edid_cea_data_block_set_speaker_alloc:
-+ *
-+ * Initializes a CEA data block to contain a Speaker Allocation Data block.
-  */
- size_t edid_cea_data_block_set_speaker_alloc(struct edid_cea_data_block *block,
- 					     const struct cea_speaker_alloc *speakers)
-@@ -590,8 +617,10 @@ size_t edid_cea_data_block_set_speaker_alloc(struct edid_cea_data_block *block,
- }
- 
- /**
-- * edid_ext_set_tile initialize an EDID extension block to be identified
-- * as a tiled display topology block
-+ * edid_ext_set_displayid:
-+ *
-+ * Initializes an EDID extension block to be identified as a DisplayID
-+ * extension block.
-  */
- void edid_ext_set_displayid(struct edid_ext *ext)
- {
-@@ -599,9 +628,11 @@ void edid_ext_set_displayid(struct edid_ext *ext)
- }
- 
- /**
-- * edid_ext_set_cea: initialize an EDID extension block to contain a CEA
-- * extension. CEA extensions contain a Data Block Collection (with multiple
-- * CEA data blocks) followed by multiple Detailed Timing Descriptors.
-+ * edid_ext_set_cea:
-+ *
-+ * Initializes an EDID extension block to contain a CEA extension. CEA
-+ * extensions contain a Data Block Collection (with multiple CEA data
-+ * blocks) followed by multiple Detailed Timing Descriptors.
-  */
- void edid_ext_set_cea(struct edid_ext *ext, size_t data_blocks_size,
- 		      uint8_t num_native_dtds, uint8_t flags)
-diff --git a/lib/igt_edid.h b/lib/igt_edid.h
-index be0ccf529..a2e3a17e0 100644
---- a/lib/igt_edid.h
-+++ b/lib/igt_edid.h
-@@ -36,7 +36,9 @@
- #define EDID_BLOCK_SIZE 128
- 
- /**
-- * est_timings: set of established timings
-+ * est_timings:
-+ *
-+ * Set of established timings.
-  */
- struct est_timings {
- 	uint8_t t1;
-@@ -54,7 +56,9 @@ enum std_timing_aspect {
- };
- 
- /**
-- * std_timing: a standard timing
-+ * std_timing:
-+ *
-+ * A standard timing.
-  */
- struct std_timing {
- 	uint8_t hsize;
-diff --git a/lib/tests/igt_edid.c b/lib/tests/igt_edid.c
-index c358f759a..97ce52812 100644
---- a/lib/tests/igt_edid.c
-+++ b/lib/tests/igt_edid.c
-@@ -36,6 +36,8 @@ static const unsigned char edid_header[] = {
- };
- 
- /**
-+ * edid_header_is_valid:
-+ *
-  * Sanity check the header of the base EDID block.
-  */
- static bool edid_header_is_valid(const unsigned char *raw_edid)
-@@ -50,6 +52,8 @@ static bool edid_header_is_valid(const unsigned char *raw_edid)
- }
- 
- /**
-+ * edid_block_checksum:
-+ *
-  * Sanity check the checksum of the EDID block.
-  */
- static bool edid_block_checksum(const unsigned char *raw_edid)
 -- 
 2.53.0
 
