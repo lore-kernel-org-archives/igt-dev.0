@@ -2,54 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E83606A31A
-	for <igt-dev@archiver.kernel.org>; Fri, 11 Dec 2026 23:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F383606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QVjVbQrj
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Voh+7Ts9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18F9010E9F4;
-	Fri, 11 Dec 2026 23:30:20 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2C2D910E3FA
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 23:28:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797031707; x=1828567707;
- h=from:to:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=qzgHyT7aImtobEGIn9kYRwKi1u5wtHYb5IkbNH9Rhno=;
- b=QVjVbQrjiqQoRgi4QMcE41+V4owHQgAA61nTmai9HvR4xHrezckw9Fxh
- DpFC3HMrv8woZ6OAIc9N7BjwgF/b9ycNakc8jaDyHbv/dO8KV+53vq11c
- 8T9Q1sZ3/xUvVu3ZVkiQ2t+BwuWJ0l+OrWX0Yhmm18PsX9RKgF219dlvR
- w1zRkF9e3b9REeEVpgNvOerSlQzmPqGBMP9x5M14zvYIIj62kTFZIGMZ2
- lwR9GFxF2mm8z5RwBNoIzeCwAg9BSa7wIOFZ7J1tS3yEmdgjqrt5Hj0Em
- LQV+aHeY2xzBttZIr8o4FgO1GEDUSvRblvYePbQ3INWnAWGIrfOPudawv A==;
-X-CSE-ConnectionGUID: myG0OxmZTOuWDdZLUwJhRg==
-X-CSE-MsgGUID: w1jxvwbNSkKhKKjqM6GZNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="107469"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="107469"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 15:28:27 -0800
-X-CSE-ConnectionGUID: 6riE6QjFTgOo/EDpVDrbsQ==
-X-CSE-MsgGUID: jJobM1qNSB6EIjFXq7iF/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16402452"
-Received: from orsosgc001.jf.intel.com ([10.54.56.63])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 15:28:27 -0800
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-To: igt-dev@lists.freedesktop.org,
-	daniele.ceraolospurio@intel.com
-Subject: [PATCH] tests/perf_pmu: Fix busy-double-start for GuC backend
-Date: Fri, 11 Dec 2026 15:28:22 -0800
-Message-ID: <20261211232821.428089-2-umesh.nerlige.ramappa@intel.com>
-X-Mailer: git-send-email 2.55.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF5C910EF7C;
+	Sat, 12 Dec 2026 00:11:53 +0000 (UTC)
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34CA510E438
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:10:48 +0000 (UTC)
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-55db3f05536so43997761cf.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:10:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797034247; x=1797639047;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=IjYqrZPtFW8kfSWskxqgvvjK8N3LMabMKtsNZqNC4hQ=;
+ b=Voh+7Ts9Ke0hw06f5Hfs5QO1x5k10bvqDMX0M5gCweDMQn2HmjqIopMiN+cv4JatzI
+ QnKy4ar6g3a6Dq7M90chECTQcE7/bn6eO+0qtsVHR6EMsbDj/vm6nPBOuONZCJ4PGWeF
+ dlJOxCaRDj6PEK2a3dFRyJ/997IodY8Dle4O0GeXqcsi4FReZ7JTyj8CW4hPnGqmolgr
+ N3G+9C2uodFriQtPAroBwiLCH0Tv4uVFYRG29+VwmaQHW6QrOIDQJiL+AZyYNUQCxhGZ
+ IQYZkDBvvW2n41MGYowqjtBe16lkdWh8ijPf7b3FEdavMxU3J45rRJMSIAcoQGpdw+zE
+ C1WQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797034247; x=1797639047;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=IjYqrZPtFW8kfSWskxqgvvjK8N3LMabMKtsNZqNC4hQ=;
+ b=ku5v+fKhs44Saifjlu8FRS4LEdLHAzY+rtnOc5MQpT5pyBSZDZH/Hz+9+6BXHt7xuK
+ Orxkyv4kYnN0VFKKf6jQZDbfO3YhbM8NFcO9lSGpFBvoVBuIFby2PbmgFK4Yzn2ImqXk
+ 7+0x//HodXLlVwvNORbHxSxnhmSvzS+awEXz103unYECyKlnFbg113Qm++Ll1p4IFaVm
+ xAy7PVzSiutd/UO47pxEKCOLvxdG0QrSxhKtiIkqRycM+br9axnVZ13+hJXL5lVbtbUS
+ 2amNw7/9Olh3chru7JwmbzT+jQMkn8Z5ZLzTFDAJgGr8nMbbta/eV6uw+UWHttEONYFe
+ 54OQ==
+X-Gm-Message-State: APuU4Z8xoKsRTKCXQ4lysu20iBz6azjzfzrg3wFzYyPwp5p5etd/5tFi
+ fASNhhvlA/rwesSeijIgRSSBOVp839U40V04jRdIYYdhWGtHolBWBbW2Ev3Sb8lLLxdTV/3dfnd
+ 5SM1lYRadYToxog==
+X-Received: from qtuu13-n1.prod.google.com
+ ([2002:a05:622a:aa4d:10b0:54e:1c56:1901])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:ac8:5a08:0:b0:537:c478:70e6 with SMTP id
+ d75a77b69052e-55e991d4454mr67163541cf.36.1797034246784; 
+ Fri, 11 Dec 2026 16:10:46 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:10:45 -0500
+In-Reply-To: <20261211191227.2494278-3-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261211191227.2494278-1-markyacoub@google.com>
+ <20261211191227.2494278-3-markyacoub@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261212001045.1296877-1-gildekel@google.com>
+Subject: Re: [PATCH i-g-t v3 2/4] lib/igt_kms: Add
+ igt_assign_crtcs_for_outputs() helper
+From: Gil Dekel <gildekel@google.com>
+To: Mark Yacoub <markyacoub@google.com>
+Cc: igt-dev@lists.freedesktop.org, karthik.b.s@intel.com, 
+ ville.syrjala@linux.intel.com, jani.nikula@intel.com, 
+ juhapekka.heikkila@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,116 +76,26 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On GuC-based platforms, backend could switch work at a very fast rate
-determined by "timeslice_duration_ms". For a default value of 1 ms, the
-switching latencies could add up really quickly over the test duration.
+> +static bool assign_crtcs_rec(struct crtc_assign_ctx *ctx, int idx,
+> +			     int n_assigned, uint32_t used_crtc_mask)
 
-While this works fine, workaround and other factors that may kick in for
-some platforms at context switches add to the context switch latencies.
+The backtracking solver works for typical 4-6 CRTC hardware, but when
+the target count cannot be reached (e.g. a CRTC valid for no output),
+it explores permutations factorially: with IGT_MAX_PIPES=16 (reachable
+on VKMS configfs), N=12 already takes ~217M calls (~3s) and N=16 stalls.
 
-Choose a reasonable timeslice for this test so that expected and actual
-busyness is within acceptable threshold. A 10ms timeslice works well for
-this specific use case.
+Since this is now a public lib/igt_kms helper sized for IGT_MAX_PIPES,
+a ~15-line augmenting-path (Kuhn) bipartite matcher is both simpler and
+polynomial O(V * E).
 
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/4349
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
----
-v2: Use gem_engine_property_scanf/printf instead of opening the engine
-    sysfs directory directly (Daniele)
-v3: Restore timeslices on test failure (Daniele)
----
- tests/intel/perf_pmu.c | 57 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+Optional nit: a small host unit test under lib/tests/ would lock down
+asymmetric masks and connected > n_crtcs without hardware.
 
-diff --git a/tests/intel/perf_pmu.c b/tests/intel/perf_pmu.c
-index 3a7f3410961f..c64b7627db4a 100644
---- a/tests/intel/perf_pmu.c
-+++ b/tests/intel/perf_pmu.c
-@@ -405,6 +405,43 @@ busy_start(int gem_fd, const intel_ctx_t *ctx,
- 	gem_quiescent_gpu(gem_fd);
- }
- 
-+/*
-+ * Per-engine timeslice saved by busy-double-start, indexed by the engine's
-+ * position in the context engine map. 0 is a valid timeslice (it disables
-+ * timeslicing), so -1 marks an entry with nothing to restore.
-+ */
-+static int saved_timeslice[GEM_MAX_ENGINES] = {
-+	[0 ... GEM_MAX_ENGINES - 1] = -1
-+};
-+
-+static void set_timeslice(int fd, const char *engine, unsigned int value)
-+{
-+	unsigned int delay;
-+
-+	igt_debug("setting timeslice to %u ms\n", value);
-+	igt_assert_lt(0, gem_engine_property_printf(fd, engine,
-+						    "timeslice_duration_ms",
-+						    "%u", value));
-+	igt_assert_eq(gem_engine_property_scanf(fd, engine,
-+						"timeslice_duration_ms",
-+						"%u", &delay), 1);
-+	igt_assert_eq(delay, value);
-+}
-+
-+static void restore_timeslices(int fd, const intel_ctx_t *ctx)
-+{
-+	const struct intel_execution_engine2 *e;
-+
-+	for_each_ctx_engine(fd, ctx, e) {
-+		if (e->flags >= GEM_MAX_ENGINES ||
-+		    saved_timeslice[e->flags] == -1)
-+			continue;
-+
-+		set_timeslice(fd, e->name, saved_timeslice[e->flags]);
-+		saved_timeslice[e->flags] = -1;
-+	}
-+}
-+
- /*
-  * This test has a potentially low rate of catching the issue it is trying to
-  * catch. Or in other words, quite high rate of false negative successes. We
-@@ -421,6 +458,23 @@ busy_double_start(int gem_fd, const intel_ctx_t *ctx,
- 	int fd;
- 	uint64_t ahnd = get_reloc_ahnd(gem_fd, ctx->id), ahndN;
- 
-+	/*
-+	 * Set a larger timeslice to minimize the engine busyness differences
-+	 * due to context switch times. The saved value is restored by the
-+	 * fixture following the subtest, so a failure here does not leak it.
-+	 */
-+	if (gem_using_guc_submission(gem_fd)) {
-+		int saved;
-+
-+		igt_assert(e->flags < GEM_MAX_ENGINES);
-+		igt_require(gem_engine_property_scanf(gem_fd, e->name,
-+						      "timeslice_duration_ms",
-+						      "%d", &saved) == 1);
-+		igt_debug("initial timeslice %d ms\n", saved);
-+		saved_timeslice[e->flags] = saved;
-+		set_timeslice(gem_fd, e->name, 10);
-+	}
-+
- 	tmp_ctx = intel_ctx_create(gem_fd, &ctx->cfg);
- 	ahndN = get_reloc_ahnd(gem_fd, tmp_ctx->id);
- 
-@@ -2436,6 +2490,9 @@ int igt_main()
- 
- 		test_each_engine("busy-double-start", fd, ctx, e)
- 			busy_double_start(fd, ctx, e);
-+
-+		igt_fixture()
-+			restore_timeslices(fd, ctx);
- 	}
- 
- 	/**
--- 
-2.55.0
-
+Assisted-by: Gemini, Claude
