@@ -2,66 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311F5606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C69606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F9QaHSeD
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WODygs+1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C7BE10EAAB;
-	Sat, 12 Dec 2026 00:16:48 +0000 (UTC)
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
- [209.85.219.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0806F10E438
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:10:55 +0000 (UTC)
-Received: by mail-qv1-f69.google.com with SMTP id
- 6a1803df08f44-91256a7b7b3so20888486d6.2
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:10:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1390510EAA7;
+	Sat, 12 Dec 2026 00:17:48 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 841F610E889
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:10:56 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93909014c85so332861985a.0
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:10:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797034254; x=1797639054;
+ d=google.com; s=20260707; t=1797034255; x=1797639055;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=QM3BL8mrsgjgwnvs0BxFJgkoWv73zMuGfoe53Wig3jw=;
- b=F9QaHSeDI7TE5M7YOlhwRkH47x72M+IziMY9ysWYUSYJ2S+4Cs64trMkOwV3nSbFmc
- y5mfpquWHJH+9GVRzP1IKmTeNpNb4454pquyYrdxCk14Irm9M7RlYdkjrEnLhKDQZ96f
- Y9N40kglfNOp11fXAfyQTxsU1jrBVlJtEIc/TXlt4P2GINmyfCFWmRMArKCN3RWIcqFF
- cexRcSoaqhj94tShfpDKWNGN0mjiVZwL/u/DJSMjX9GgSwcGr+Z6MsCJR7ovHyuD/Q69
- dWzMBMgpIzEaxlOJKdiDUtaDPoeyYd79BWKCYhJymVdbtc6Qj8QpMH5GC1X5RMF3/sVb
- 29+Q==
+ :content-type; bh=IonyzUbdkjft++/ggwVsYesWOPVuC56DN6kaO5qpSZQ=;
+ b=WODygs+1hXU/sjs40NVLifkqnHWJ0F7gWPOHASACt+8GoEXJIVvspJPd5cYotcaPZp
+ dh7t6/h16A3vi84/+ORfapD+fw/PFNJHOd2HVwcYUJJQiUEXyWYlbzpldaX9YrQ6+eRm
+ ZD0kJqyaY+PInFwrVCU/r+GtVXsBVcfg+/3d9Yms7281/Wv4MN5gHja0LGsh8sEIm2+K
+ CYfHWLI5HqZegbXj/Q106Rit1puAWf1n7oZENEckNWsckyAhqSMXOpMsjydHISMUo4Ve
+ QmfuLJ8CrcZHhVI0OPv3rBK4cDgtNDnPsGUlKvmMzcjIFZipIbRoxI3oURGZjuY7ckgH
+ 08Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797034254; x=1797639054;
+ d=1e100.net; s=20260707; t=1797034255; x=1797639055;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QM3BL8mrsgjgwnvs0BxFJgkoWv73zMuGfoe53Wig3jw=;
- b=YyLqkRcTjoPqJwT3MDoqbc2uvrQHb4cpBAAMmnz0kPZNYxMcsOfm39ibX/QF4cW8zR
- B+MZdxEbRB3ZiVE6wErHvq3Fqasdxl62dbyWkD99vqjzRQgb67A5kc6Obb7upOVnBINT
- HD6mqGfzM7H1s64X7/HsSoPkA6xpjoj5zW8TK8tzSvveVZXCzNDJFAK+vopJLd1IZKsn
- XdXk8r1xnboAKyyKNoo4IpLff9z3bGeNaif0jWUC60Sz0ziQhu+IiUTXkY0D213vBejl
- Gmk8RAY38Rjwu9aM72WLOTlFOJ5HW0pWLXj9GvQQ/Daa5ZkWPonm1vOpbKUFJrKjq9Ap
- XmxQ==
-X-Gm-Message-State: AB4q+uFHTt0pwPba+dUe91JOYbXv6YsRLTgZsMkKwV0GnwUy8yybHBVG
- 1V83i+DJ6J1UrDe1mqLhi6i6OL8THEMV/mVBSPIPcgdIaJzJUMAvSnG3XDGjr/yA4LPbBy7dTO+
- vSrXg0Tmz8uhQ9g==
-X-Received: from qvnp16.prod.google.com ([2002:a0c:f690:0:b0:91f:3f1e:9e4b])
+ bh=IonyzUbdkjft++/ggwVsYesWOPVuC56DN6kaO5qpSZQ=;
+ b=wiS4JjE9bdFHIHXCFVBo3HijkrKtqibC4nlVpLnZuxkg8qJ++wx54/MEpdHWV4xY/s
+ SiJZ3H+otUPnBRv27chsmLHmFlEyr1fNQ13Yg7y49V0gd6MiPSrch/p+a3VW1pkj+koB
+ lsOzK9BzSsnZZriusYlGEBDmQJaLJ1OhHlWuIrdpCjm/Ogn1ER2S0prPaO3IIbzPrJR/
+ kyhbRMEeflTGXZVisBIn/5y6vKNiTHG4x+KrYuz0Bc6fEb98nEpFbbAQ6ifyRqlgJlRc
+ uCW8uwP+uU5dZhHsuIbLXzwSdApcW3BUzvAAsi4ifh66dCOi60CM/Aj4DQUV1PdNg2oh
+ ti3A==
+X-Gm-Message-State: APuU4Z949ut89L8sBrCpbEdG3aH8Ye2dhfSFjyDJyS15MYmhOZ+TjBfT
+ 5SOiERZHp+a+77jPE3MXFq52d3g2yEVTBmTSj/M4vTwGt6NVcoccBPOWtHQbuK/XJQ+VXjH26x6
+ EIk3vr9Ri0oN7yw==
+X-Received: from qknuk2.prod.google.com ([2002:a05:620a:6cc2:b0:945:f1d2:bb31])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:43ca:b0:923:d42d:b778 with SMTP id
- 6a1803df08f44-923e57047dfmr64236976d6.35.1797034253737; 
- Fri, 11 Dec 2026 16:10:53 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:10:52 -0500
-In-Reply-To: <20261211195404.2774667-3-markyacoub@google.com>
+ 2002:a05:620a:4015:b0:947:3673:f902 with SMTP id
+ af79cd13be357-94ae6e8de97mr683404485a.55.1797034255266; 
+ Fri, 11 Dec 2026 16:10:55 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:10:54 -0500
+In-Reply-To: <20261211190623.2436529-2-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261211195404.2774667-1-markyacoub@google.com>
- <20261211195404.2774667-3-markyacoub@google.com>
+References: <20261211190623.2436529-1-markyacoub@google.com>
+ <20261211190623.2436529-2-markyacoub@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212001052.1298110-1-gildekel@google.com>
-Subject: Re: [PATCH i-g-t v3 2/2] tests/kms_rotation_crc: Remove unused format
- loop in test_plane_rotation
+Message-ID: <20261212001054.1298385-1-gildekel@google.com>
+Subject: Re: [PATCH i-g-t v2 1/2] tests/kms_plane_lowres: Guard
+ intel_display_ver() behind is_intel_device()
 From: Gil Dekel <gildekel@google.com>
 To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org, ville.syrjala@linux.intel.com, 
- juhapekka.heikkila@gmail.com, swati2.sharma@intel.com, 
+Cc: igt-dev@lists.freedesktop.org, juhapekka.heikkila@gmail.com, 
+ karthik.b.s@intel.com, swati2.sharma@intel.com, 
  kamil.konieczny@linux.intel.com
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -75,31 +75,21 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->  static void remove_fbs(data_t *data)
->  {
->  	igt_remove_fb(data->gfx_fd, &data->fb);
->  	igt_remove_fb(data->gfx_fd, &data->fb_reference);
-> +	igt_remove_fb(data->gfx_fd, &data->fb_flip);
->  }
+One minor edge case to note: on non-Intel drivers with a YUV-only
+overlay (e.g. meson), igt_crtc_count_plane_type(..., OVERLAY) > 0
+passes while setup_plane() skips it for XRGB8888/ARGB8888, hitting
+igt_assert(tested > 0). Turning that assert into igt_require_f(tested >
+0, ...) (or checking format/mod support in the pre-check) would handle
+that too, though fine as a follow-up if you prefer not to respin.
 
-Because test_single_case() ends with data->fb_flip scanning out on
-plane, calling igt_remove_fb(&data->fb_flip) inside remove_fbs() at the
-top of prepare_fbs() (and before igt_display_reset() in cleanup_crtc())
-removes an active on-screen FB. The kernel's atomic_remove_fb() then
-runs a blocking plane-off commit on each rectangle transition (or a full
-CRTC disable on amdgpu between pipes/subtests), reintroducing the extra
-delay that last_on_screen was added to avoid.
-
-To fix the leak without removing an on-screen FB: keep fb_flip out of
-remove_fbs(), save old_flip = data->fb_flip on entry to prepare_fbs()
-and remove it right after the first igt_display_commit2() replaces it
-on screen (and remove data->fb_flip in cleanup_crtc() after reset).
+Reviewed-by: Gil Dekel <gildekel@google.com>
 
 Assisted-by: Gemini, Claude
