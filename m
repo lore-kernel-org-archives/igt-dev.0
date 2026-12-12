@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE75C606A32E
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:11:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23A9606A31A
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zMpNW3kY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i9Ar9MDr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6739B10E1F8;
-	Sat, 12 Dec 2026 18:11:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 97BBF10E1F8;
+	Sat, 12 Dec 2026 18:12:51 +0000 (UTC)
 Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com
  [209.85.221.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C42B610E07B
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB92810E272
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:02 +0000 (UTC)
 Received: by mail-wr1-f51.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso1183268f8f.1
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:01 -0800 (PST)
+ ffacd0b85a97d-498f5fa4f70so1478229f8f.0
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098460; x=1797703260; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797098461; x=1797703261; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gWPeF1+sz+nJDzDvj2z9IuSMRN7R0HTdTr9/URRRH7o=;
- b=zMpNW3kY/lAT+lSV0/f9CXPgxR/qp4n0vK41BL5/kKM+XuQlDSrdtg2ufOANLNLzSf
- 9yUtYbptRVqn5PMba++i23dK6gaWx1oWw6SLIQ53qs90AJ3Bh4AIowxJaEEQNLKQN+yx
- objq2/0nT5hIi6Dv3F8vtS7va4ybDvDteGwYajX4ulb8rUSfRFt8PhEhegOkHedTuaCg
- TTRUp95EG8QLFvYenQlrM+ziFZNoHCrjYrlLigu0D0znL5BhfsBQQZN6/0NDc1A9An0M
- //KVKqSyUJe+il6Q3LzM66XUaGRavys0sT8YzLcxnfUVfb22aijFwmnASV2wGtOmkKD9
- n3Ag==
+ bh=3X8D/rSAqRr+1bq7NlfQhJuO7uMVD31Id0GMB5+87P4=;
+ b=i9Ar9MDr0XyieZGx7KSim8IeTix/73K+SGubEvwtMdadPAJqKEX+vRf6e6lvA4wDJu
+ tWFU+HcqO0mnBLHhJyUd4QxSV+qPLAWgn1NzZOrXWIC3LH8IYAje1QWjk2nrLSgSUST5
+ aLRM56dawLI5Di9aNVeBuuBnjtYs7ATsU2fB0gzWOsg7YJJKIxedyHxBtKKcMrqE+wVt
+ A2UskiYdTqcaw9qTQ0PA6gtbbK9wMvD/4ygIrIO/Exo1pKhxfv40fL1OM1USVR8MSE7o
+ 71SASYvk2FfTGnUcAQUIRGljoC9Z9tBnvmRnTXJoNd78SNwdQNN6x1/o8aD7XV/gL52S
+ uoCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098460; x=1797703260;
+ d=1e100.net; s=20260707; t=1797098461; x=1797703261;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gWPeF1+sz+nJDzDvj2z9IuSMRN7R0HTdTr9/URRRH7o=;
- b=cKj3SNrZ7K3s/6gY42Qz5IXm4LMirFlLw8ZC+YKjJa3j/7mhlWBOvEfVzqsdgadOrr
- oFdSsuzplosnDABlkzFuPS8YUr3yGLoECuSR7qJCOgXiP9JsWW83NsMoXtTJVPwpPqrI
- Z18zpgy9Jb+tacqXCxP96i66cLKSsRJlVk+hGMVam04HKpKoa1GkHjTqwCzuZ/mWo2z6
- 7gG2417Qa+fEPHXLfyYOFHkMZAzPOkPoRZGf7ylulvoXc3Jgty2/vw5okvpyRYplMUMz
- bG+EBVA2RlfpiGUsSLPCiYaK0JUgxF6huHWUCcaUK5/sMCLDjBJIJ77OrLZ94quH0FhZ
- UdKg==
-X-Gm-Message-State: APuU4Z8zPFmpKTn9VvIteYeVACO6533aWAghTIsGnrj4pmrg5xe+d+X0
- bGk12nB8oiirCVImB/stFiGvORqILWde7KzT+uFVhStUPeA9gg9hLCcNsXW5C9bWkg0=
-X-Gm-Gg: AZFdTZfGfp8SAKW+dxYfNXE2pb+A7yFFs3osEXzpkwMZPWOOAV2m01DVnZ1k7hegFXg
- acZN35n/o0GC8qKDWNP3IMmIijT+8WfnF35b66ixiFIDCB1EuFzLS54oVBR9uyBJFktkb41yc44
- 510Ec+EKggVS42D7D2M7czk4yysCrmtcxQkx66lpD/ax1HrCkcohQILI9KGEpVVCV+ne8fpMuGk
- /2oLbNL707xN9Ue0XwRDM/owGsKsVgenNGsGKfbwWx5HfShb6GD+EnO8jvvyy7ed7EQ2joXGGAM
- GZ2FpEiwUjiVhR5fwl1YRo3kOmjtcQmb5qL/WgtPKTCT1m1iIV9Gn48p2BD3kVBhrk6NpenSEKu
- 7O7DMOUv8nZakYJP078SYDqyuLS3mIvFVuefJrvrvgZ4oiW7GTQR/VjzbCdrrnnoLfgK4htmq2h
- NUXCoNX9zJboRNHv0qlD5AoOsBYjsStov9iTSDoacJu1o6vMRXeLekkl4GzUtEnUugiHd/dZlmM
- Y5js5T0RRzVb4eQwO6ZuyYp75gROB0qkleJeY/DsfsSakstYsSGeyoc53QS6V3VsYYBDYuFC4TD
- SjJu0ElEo7WMr0At5jYu21pqoDcjQbOlVgWuvetniEuSf3G3S/FETMqrAlxfdixenQtJZYg7QdF
- R7eixWDv1+UWv
-X-Received: by 2002:a05:600c:34d6:b0:4bb:60b1:4409 with SMTP id
- 5b1f17b1804b1-4bc368b9761mr30628805e9.19.1797098460050; 
- Sat, 12 Dec 2026 10:01:00 -0800 (PST)
+ bh=3X8D/rSAqRr+1bq7NlfQhJuO7uMVD31Id0GMB5+87P4=;
+ b=mhC7vRTpiOhiYREhTVc2OSMdvC2QT3/eaer7ipd6X2jfqD44yoBKY6XGM+I2Ji6sq4
+ vsaHulfztmvs9RmiMd0tfqfy5HuRplre+DqxTeBQ1kmN3LodTmju9GCG+QP1SQQKmF0G
+ ONo6k6UPaZz3BblFvMDiP0OK508H5Y0Z29+3DzBJnGUlyYi03/ELP3V0JqUK9dJCmymU
+ dFZRNtPHGlCrmwmKj30OPBgur+UunchvSE/67i7P4mT0q0TJasXcJ0njW4GVED7fJPea
+ zylQScOG12MMG7F/Y79HGfnXLivX2Trw5Cbv3EyZHK3lzWX1Gg8BPhccUbHOdNlGUTOy
+ HhkA==
+X-Gm-Message-State: APuU4Z/XmXKKXPKaF6nA7WPoOF6tChPjtkEplrKgsz3eB1CKUa1jHcLz
+ DVa2iJytUFr7l8Glu9DORyXZS/tcpPXUA4A2gt3JlNHN1qWrnGyqq/xbPwMS7BNWuY4=
+X-Gm-Gg: AZFdTZdvxRAGfTjh0QhF1XA87mhZQbo8DY0AxehymkeJXtJ9i4SsUigdA4B8Pymc8+3
+ lMt3h1wRkZm0j1NJc/IouJexOb2/Kdkci7C3k1jdfyh6R89Md8E4dui2GH4oamGRKXWv//Z/7AR
+ GsU7GBJDUdDpbumrVr4cmi6mdaYfcDACzOJrKkdv95lE4DIMAlJcCUVtwXfxqMsT2cU0zNK8h+N
+ VXsxpzxWn1d0eQnN8UCOQz5i3tMTMvWV4Rn/7iYAfnl6nVRfWNueNDU5Pq4i+3vVg6h2xxLVXgg
+ 2hBjhGqp5E35DbA0KrvNkZeGuvGKKjzTHfL9Emd4HNVmz6We+9ARweoosaz90Ozfh1CPwR3xg3D
+ SiW0ygH2xziSSTv28xuvDb2FTxOo+9bm9futUVCV25SwIKKN07sKxvie41U14RyaeSTWJ9XFTkn
+ fLFHanJv2EfDSjBlfgrC3M+uhqQoNWNQii+oSDx+fbOhcyDdETsWIppJmqonu5O+9cobRtGf3pe
+ +g9F3Mc2ys0a8mfg1778MbU9T8yOKV3Pf0SeRBAcOO/FL+SrgN1j0eqNneLJCC72LkN5ZF3HNgH
+ vvsNDrJ83r4k0vi1YnkR3CLOI0O5dKkg/6oEedgBPO2YJxZvVz+h/OGtW0KIGObizasKx1PWyYI
+ D6O21W6RpIa4OtofjWSM13Wy5We3hYbCTzQ==
+X-Received: by 2002:a05:600c:3b04:b0:4a2:133:45e1 with SMTP id
+ 5b1f17b1804b1-4bc368957ffmr30772655e9.24.1797098461084; 
+ Sat, 12 Dec 2026 10:01:01 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.00.59
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.01.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:00:59 -0800 (PST)
+ Sat, 12 Dec 2026 10:01:00 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 11/20] lib/amdgpu/amd_command_submission: Convert doc
- comments to gtk-doc
-Date: Sat, 12 Dec 2026 17:59:42 +0000
-Message-ID: <20261212175952.61212-12-lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t 12/20] lib/amdgpu/amd_memory: Convert doc comments to
+ gtk-doc format
+Date: Sat, 12 Dec 2026 17:59:43 +0000
+Message-ID: <20261212175952.61212-13-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
@@ -93,264 +93,217 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Many doc comments in amd_command_submission.c and
-amd_command_submission.h use Doxygen syntax (@param, @return), have no
-symbol line, or put a short description on the symbol line, which
-gtk-doc can't parse, and building docs reports "Symbol name not found at
-the start of the comment block" for them. Convert them to the gtk-doc
-layout: symbol line, parameters, description, then Returns.
+Most doc comments in amd_memory.c are empty Doxygen templates
+("@param name" lines without any description), have no symbol line,
+or use kernel-doc syntax ("name - short description"). gtk-doc can't
+parse them, and building docs reports "Symbol name not found at the
+start of the comment block" for them.
 
-While at it:
-- amdgpu_command_submission_const_fill_helper() and
-  amdgpu_command_submission_copy_linear_helper() documented an
-  @ip_type parameter they don't have; document @ip_block instead
-- document the missing device, ip_type, user_queue and ctx parameters
-  in a few functions, with the wording already used in this file
-- cmd_context_create() documented a @write_length parameter it no
-  longer has; remove it
+Add the symbol line to every block and convert the kernel-doc ones to
+the gtk-doc layout. Remove the empty "@param" and "@return" lines, since
+they hold no text.
+
+Also turn the "/**" comment above the memory protection table inside
+virtual_alloc_memory() into a plain "/*" comment, since it is not a
+doc comment.
 
 No functional changes. This removes all "Symbol name not found"
-warnings for amd_command_submission.c and amd_command_submission.h
-from the igt-gpu-tools-doc build.
+warnings for amd_memory.c from the igt-gpu-tools-doc build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/amdgpu/amd_command_submission.c | 69 ++++++++++++++++++++---------
- lib/amdgpu/amd_command_submission.h |  9 ++++
- 2 files changed, 57 insertions(+), 21 deletions(-)
+ lib/amdgpu/amd_memory.c | 75 +++++++++++++----------------------------
+ 1 file changed, 24 insertions(+), 51 deletions(-)
 
-diff --git a/lib/amdgpu/amd_command_submission.c b/lib/amdgpu/amd_command_submission.c
-index aa9b37d87..c9d8df1fd 100644
---- a/lib/amdgpu/amd_command_submission.c
-+++ b/lib/amdgpu/amd_command_submission.c
-@@ -514,10 +514,10 @@ void amdgpu_command_submission_write_linear_helper(amdgpu_device_handle device,
- 
+diff --git a/lib/amdgpu/amd_memory.c b/lib/amdgpu/amd_memory.c
+index 12fe23c65..6df7d5dee 100644
+--- a/lib/amdgpu/amd_memory.c
++++ b/lib/amdgpu/amd_memory.c
+@@ -35,15 +35,7 @@
+ #include <inttypes.h>
  
  /**
 - *
-- * @param device
-- * @param ip_type
-- * @param user_queue
-+ * amdgpu_command_submission_const_fill_helper:
-+ * @device: AMDGPU device handle
-+ * @ip_block: IP block type (GFX, DMA, etc.)
-+ * @user_queue: Whether to use user queue mode
+- * @param device_handle
+- * @param size
+- * @param alignment
+- * @param type
+- * @param flags
+- * @param vmc_addr
+- * @param va_handle
+- * @return
++ * gpu_mem_alloc:
   */
- void amdgpu_command_submission_const_fill_helper(amdgpu_device_handle device,
- 						 const struct amdgpu_ip_block_version *ip_block,
-@@ -625,10 +625,10 @@ void amdgpu_command_submission_const_fill_helper(amdgpu_device_handle device,
+  amdgpu_bo_handle
+  gpu_mem_alloc(amdgpu_device_handle device_handle,
+@@ -79,14 +71,7 @@
+ }
+ 
+  /**
+-  *
+-  * @param dev
+-  * @param size
+-  * @param alignment
+-  * @param heap
+-  * @param flags
+-  * @param bo
+-  * @return
++  * amdgpu_bo_alloc_wrap:
+   */
+ int
+ amdgpu_bo_alloc_wrap(amdgpu_device_handle dev, unsigned size,
+@@ -112,11 +97,7 @@ amdgpu_bo_alloc_wrap(amdgpu_device_handle dev, unsigned size,
+ }
+ 
+  /**
+-  *
+-  * @param bo
+-  * @param va_handle
+-  * @param vmc_addr
+-  * @param size
++  * gpu_mem_free:
+   */
+  void
+  gpu_mem_free(amdgpu_bo_handle bo,
+@@ -137,17 +118,7 @@ amdgpu_bo_alloc_wrap(amdgpu_device_handle dev, unsigned size,
  }
  
  /**
 - *
-- * @param device
-- * @param ip_type
-- * @param user_queue
-+ * amdgpu_command_submission_copy_linear_helper:
-+ * @device: AMDGPU device handle
-+ * @ip_block: IP block type (GFX, DMA, etc.)
-+ * @user_queue: Whether to use user queue mode
+- * @param dev
+- * @param size
+- * @param alignment
+- * @param heap
+- * @param flags
+- * @param bo
+- * @param cpu
+- * @param mc_address
+- * @param va_handle
+- * @return
++ * amdgpu_bo_alloc_and_map:
   */
- void amdgpu_command_submission_copy_linear_helper(amdgpu_device_handle device,
- 						  const struct amdgpu_ip_block_version *ip_block,
-@@ -912,15 +912,13 @@ amdgpu_command_ce_write_fence(amdgpu_device_handle dev,
+ int
+ amdgpu_bo_alloc_and_map(amdgpu_device_handle dev, unsigned size,
+@@ -278,11 +249,7 @@ amdgpu_bo_alloc_and_map_raw(amdgpu_device_handle dev, unsigned size,
  }
  
  /**
-- * command context creation
-+ * cmd_context_create:
-+ * @device: AMDGPU device handle
-+ * @ip_type: IP block type (GFX, DMA, etc.)
-+ * @ring_id: Ring index to use
-+ * @user_queue: Whether to use user queue mode
+- *
+- * @param bo
+- * @param va_handle
+- * @param mc_addr
+- * @param size
++ * amdgpu_bo_unmap_and_free:
+  */
+ void
+ amdgpu_bo_unmap_and_free(amdgpu_bo_handle bo, amdgpu_va_handle va_handle,
+@@ -295,12 +262,7 @@ amdgpu_bo_unmap_and_free(amdgpu_bo_handle bo, amdgpu_va_handle va_handle,
+ }
+ 
+ /**
+- *
+- * @param dev
+- * @param bo1
+- * @param bo2
+- * @param list
+- * @return
++ * amdgpu_get_bo_list:
+  */
+ int
+ amdgpu_get_bo_list(amdgpu_device_handle dev, amdgpu_bo_handle bo1,
+@@ -312,9 +274,9 @@ amdgpu_get_bo_list(amdgpu_device_handle dev, amdgpu_bo_handle bo1,
+ }
+ 
+ /**
++ * amdgpu_command_submission_multi_fence_wait_all:
++ *
+  * MULTI FENCE
+- * @param device
+- * @param wait_all
+  */
+ void amdgpu_command_submission_multi_fence_wait_all(amdgpu_device_handle device,
+ 						    bool wait_all)
+@@ -445,13 +407,15 @@ uint64_t get_available_vram(amdgpu_device_handle dev)
+ }
+ 
+ /**
+- * get_gpu_memory_info - Get GPU memory information
++ * get_gpu_memory_info:
+  * @device: AMDGPU device handle
+  * @vram_size: Output for VRAM usable heap size
+  * @cpu_accessible_vram_size: Output for CPU accessible VRAM usable heap size
+  * @gtt_size: Output for GTT usable heap size
   *
-- * @param device AMDGPU device handle
-- * @param ip_type IP block type (GFX, DMA, etc.)
-- * @param ring_id Ring index to use
-- * @param user_queue Whether to use user queue mode
-- * @param write_length Default per-packet transfer size in bytes (overridden per
-- *                     packet by cmd_packet_params_t::size)
-- * @return New command context, or NULL on failure
-+ * Returns: New command context, or NULL on failure
+- * Returns 0 on success, error code on failure.
++ * Gets GPU memory information.
++ *
++ * Returns: 0 on success, error code on failure.
   */
- cmd_context_t* cmd_context_create(amdgpu_device_handle device,
-                                     enum amd_ip_block_type ip_type,
-@@ -1049,9 +1047,8 @@ cmd_context_t* cmd_context_create(amdgpu_device_handle device,
+ int get_gpu_memory_info(amdgpu_device_handle device,
+ 			       uint64_t *vram_size,
+@@ -484,6 +448,8 @@ int get_gpu_memory_info(amdgpu_device_handle device,
  }
  
  /**
-- * context destruction function
-- *
-- * @param ctx Command context to destroy
-+ * cmd_context_destroy:
-+ * @ctx: Command context to destroy
++ * create_dmabuf:
++ *
+  * Create a DMA-BUF to encapsulate system memory (using amdgpu_bo_alloc instead of DRM_IOCTL_GEM_CREATE)
+  * Workflow: Allocate GPU-accessible BO -> Map to user space -> Copy system memory data -> Export as DMA-BUF
   */
- void cmd_context_destroy(cmd_context_t *ctx)
+@@ -537,7 +503,7 @@ free_bo:
+ }
+ 
+ /**
+- * virtual_mem_to_gpu_bo - Map user-space virtual memory to GPU buffer object
++ * virtual_mem_to_gpu_bo:
+  * @device: AMDGPU device handle
+  * @cpu_ptr: Pointer to user-space memory to map
+  * @size: Size of the memory region to map
+@@ -547,7 +513,8 @@ free_bo:
+  *
+  * This function converts a user-space memory region to a DMA-BUF, imports it
+  * as a GPU buffer object (BO), and maps it to the GPU's virtual address space.
+- * Returns 0 on success, negative error code on failure.
++ *
++ * Returns: 0 on success, negative error code on failure.
+  */
+ int virtual_mem_to_gpu_bo(amdgpu_device_handle device,
+ 			  void *cpu_ptr,
+@@ -619,12 +586,14 @@ int virtual_mem_to_gpu_bo(amdgpu_device_handle device,
+ }
+ 
+ /**
++ * virtual_alloc_memory:
++ *
+  * Virtual memory allocation wrapper
+  */
+ void *virtual_alloc_memory(void *address, unsigned int size, int memProtection)
  {
-@@ -1129,6 +1126,9 @@ static void cmd_clear_packet_inputs(cmd_context_t *ctx)
+ 	void *ptr;
+-	/**
++	/*
+ 	* Memory protection flags mapping table
+ 	*
+ 	* This array maps logical memory protection combinations to the corresponding
+@@ -667,6 +636,8 @@ void *virtual_alloc_memory(void *address, unsigned int size, int memProtection)
  }
  
  /**
-+ * cmd_submit_packet:
-+ * @ctx: Command context to submit
++ * virtual_free_memory:
 + *
-  * Submit command packet without waiting - Fixed submission logic
+  * Virtual memory free wrapper
   */
- int cmd_submit_packet(cmd_context_t *ctx)
-@@ -1389,6 +1389,9 @@ int cmd_place_packet(cmd_context_t *ctx, const cmd_packet_params_t *params)
+ bool virtual_free_memory(void *address, unsigned int size)
+@@ -680,6 +651,8 @@ bool virtual_free_memory(void *address, unsigned int size)
  }
  
  /**
-+ * cmd_place_and_submit_packet:
-+ * @ctx: Command context to submit
++ * wait_on_value:
 + *
-  * Build and submit packet in one operation
+  * Wait for specific value in memory with timeout
   */
- int cmd_place_and_submit_packet(cmd_context_t *ctx, const cmd_packet_params_t *params)
-@@ -1403,6 +1406,8 @@ int cmd_place_and_submit_packet(cmd_context_t *ctx, const cmd_packet_params_t *p
- }
- 
- /**
-+ * cmd_submit_write_linear:
-+ *
-  * Convenience function for write linear
-  */
- int cmd_submit_write_linear(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size, uint32_t data)
-@@ -1418,6 +1423,8 @@ int cmd_submit_write_linear(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size
- }
- 
- /**
-+ * cmd_submit_copy_linear:
-+ *
-  * Convenience function for copy linear
-  */
- int cmd_submit_copy_linear(cmd_context_t *ctx, uint64_t src_addr, uint64_t dst_addr, uint32_t size)
-@@ -1433,6 +1440,8 @@ int cmd_submit_copy_linear(cmd_context_t *ctx, uint64_t src_addr, uint64_t dst_a
- }
- 
- /**
-+ * cmd_submit_const_fill:
-+ *
-  * Convenience function for constant fill
-  */
- int cmd_submit_const_fill(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size, uint32_t data)
-@@ -1448,6 +1457,8 @@ int cmd_submit_const_fill(cmd_context_t *ctx, uint64_t dst_addr, uint32_t size,
- }
- 
- /**
-+ * cmd_submit_atomic:
-+ *
-  * Convenience function for atomic operation
-  */
- int cmd_submit_atomic(cmd_context_t *ctx, uint64_t dst_addr, uint32_t data)
-@@ -1462,6 +1473,9 @@ int cmd_submit_atomic(cmd_context_t *ctx, uint64_t dst_addr, uint32_t data)
- }
- 
- /**
-+ * cmd_wait_completion:
-+ * @ctx: Command context
-+ *
-  * Wait for all submitted packets to complete (equivalent to Wait4PacketConsumption)
-  */
- int cmd_wait_completion(cmd_context_t *ctx)
-@@ -1504,6 +1518,8 @@ int cmd_wait_completion(cmd_context_t *ctx)
- }
- 
- /**
-+ * cmd_ring_available:
-+ *
-  * Check if ring is available
-  */
- bool cmd_ring_available(amdgpu_device_handle device,
-@@ -1530,6 +1546,11 @@ bool cmd_ring_available(amdgpu_device_handle device,
- }
- 
- /**
-+ * cmd_get_available_rings:
-+ * @device: AMDGPU device handle
-+ * @ip_type: IP block type (GFX, DMA, etc.)
-+ * @user_queue: Whether to use user queue mode
-+ *
-  * Get number of available rings
-  */
- uint32_t cmd_get_available_rings(amdgpu_device_handle device,
-@@ -1551,7 +1572,9 @@ uint32_t cmd_get_available_rings(amdgpu_device_handle device,
- }
- 
- /**
-- * get_sdma_max_bytes - query SDMA IP version and return max transfer size
-+ * get_sdma_max_bytes:
-+ *
-+ * Queries SDMA IP version and returns max transfer size.
-  *
-  * The SDMA COUNT field width varies by generation.
-  * On v4 (Vega) and newer, the COUNT field encodes COUNT-1, i.e.,
-@@ -1595,6 +1618,8 @@ get_sdma_max_bytes(amdgpu_device_handle device)
- }
- 
- /**
-+ * GFX_CP_DMA_MAX_BYTES:
-+ *
-  * GFX/Compute use PACKET3_DMA_DATA for fill/copy whose size field is
-  * 26 bits in BYTES (max 64 MB).  PACKET3_WRITE_DATA inline count
-  * is 14 bits in DWORDs (max 16384 DW = 64 KB), but that limit is
-@@ -1603,11 +1628,13 @@ get_sdma_max_bytes(amdgpu_device_handle device)
- #define GFX_CP_DMA_MAX_BYTES   ((1ULL << 26) - 4)  /* 64 MB, 26-bit byte_count, DWORD-aligned */
- 
- /**
-- * get_gfx_cp_dma_max_bytes - return max CP DMA (PACKET3_DMA_DATA) transfer size
-+ * get_gfx_cp_dma_max_bytes:
-  *
-  * The register spec says 26 bits (64 MB) for all generations, but pre-GFX9
-  * hardware (Polaris / GFX8 and older) silently truncates at 20 bits (1 MB).
-  * Observed: const_fill on Polaris writes only 2 MB, rest stays zero.
-+ *
-+ * Returns: max CP DMA (PACKET3_DMA_DATA) transfer size.
-  */
- static uint64_t
- get_gfx_cp_dma_max_bytes(amdgpu_device_handle device)
-diff --git a/lib/amdgpu/amd_command_submission.h b/lib/amdgpu/amd_command_submission.h
-index cf20ff457..ef42d87fd 100644
---- a/lib/amdgpu/amd_command_submission.h
-+++ b/lib/amdgpu/amd_command_submission.h
-@@ -29,6 +29,8 @@
- #include "amd_ip_blocks.h"
- 
- /**
-+ * cmd_packet_type_t:
-+ *
-  * Packet types supported by the command submission library
-  */
- typedef enum {
-@@ -42,6 +44,8 @@ typedef enum {
- } cmd_packet_type_t;
- 
- /**
-+ * cmd_context_t:
-+ *
-  * Command submission context structure
-  */
- typedef struct {
-@@ -64,6 +68,8 @@ typedef struct {
- } cmd_context_t;
- 
- /**
-+ * cmd_packet_params_t:
-+ *
-  * Packet building parameters
-  */
- typedef struct {
-@@ -211,6 +217,9 @@ uint32_t cmd_get_available_rings(amdgpu_device_handle device,
-                                 bool user_queue);
- 
- /**
-+ * amdgpu_dma_limits_query:
-+ * @device: AMDGPU device handle
-+ *
-  * Query HW and populate DMA transfer limits.
-  * All fields in the returned struct are in BYTES.
-  */
+ bool wait_on_value(unsigned int *ptr, unsigned int expected)
 -- 
 2.53.0
 
