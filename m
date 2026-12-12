@@ -2,61 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF779606A31A
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2F4606A31D
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 00:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XYKV2fu/
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A55d28HN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7059B10EF43;
-	Sat, 12 Dec 2026 00:21:46 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5B0B10E5B1
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:19:22 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-94a934be4c7so171128985a.2
- for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:19:22 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D61F510EA78;
+	Sat, 12 Dec 2026 00:22:45 +0000 (UTC)
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
+ [209.85.219.71])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9DF3B10EAA7
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 00:19:23 +0000 (UTC)
+Received: by mail-qv1-f71.google.com with SMTP id
+ 6a1803df08f44-921dd972129so24806026d6.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 11 Dec 2026 16:19:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=google.com; s=20260707; t=1797034762; x=1797639562;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=OdqlukPsMZx5I6d+SRoze+/63CVNc+Nqj58Js1LlzfQ=;
- b=XYKV2fu/7k1CFQrERBldk3V8XqkiClFlnZF4RaGUx4+HfQkal62YOxF8aZ7y36Rjpd
- sNfKb2FqrE8vIiPfxzwpS2FSLVpDXKaCjrZkPc2HZAQUumJ1d1utw2Er6AN8YJWOAj57
- /qcdPmTJrWPio8qOjycLRjdjxtps5Z+pZ3A6vOm7YdExfZJryrvxM58u6b1rZiAgtCIA
- e+jWIYB3izmwxovCcQdJCv/vSq1yJBQG4BBcmKKaef8kJTIln8qsSh/wKUVGcYZI/8XR
- bMxLJoK44k5VeXiAGZ6tF8tBivJDGoWGPZEfR8WFwbiva5ygE26iAdPDZPw9zcw5fiIO
- ZuDQ==
+ :content-type; bh=JzZO44/EncrqKSqeQDHAiJEKKQqImud1GTgo9OaCleM=;
+ b=A55d28HNE2SR9KP05WtY7VYvi+f85CGYNAWOsuAwapyEznOG+Kzec43lCS3oRkjiPy
+ 65/KWOq5I09QOhOcJ9jAFmjGTAKo4BV+saDUh3ftV2ZlkTiItzcAuS3ybjJq77xarI2P
+ +LJBkst0RxzDANOVRzIxRd9LHFEhuhZWM09n2JKwrDyyJ9Jy2KAgqvqQFY+0xtbDfuIj
+ UlAgLaEIn5hGvAaOJK2+dvrIlptNUPVKHTUE7L4o5q+zuvbW6BuFM+ycjRIe/nU7L/VU
+ MrnP96u8uEOCeGTQyOvKn9LcGtaNQf/hVlzIzFCA+DRHMuikBZsFMn84oexLnvmb7o0S
+ Vy9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797034762; x=1797639562;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=OdqlukPsMZx5I6d+SRoze+/63CVNc+Nqj58Js1LlzfQ=;
- b=rIaE2dTGZe+WBb+z/mPRvJeYIi5PJpQVbL2a7EmB8aGyUoAdL5bAPCf569Me2+tnWB
- NQpgEmRIcUDhvvpgVwCUkpaUsSgWLXTeTqR5I+5JP2q7rzp3HANFXCK5MLFLV4klUSkR
- hzc1LOF3RFfNbPi6Ymc42CXlYJQUhSoNMjULvm6YYAOv6bNf8IyKnDB1huLtTvCadr94
- Ip9fv+NsLEF92tL1NKFvOt+J4f8+xiAM7y2Q2Ne5MoVeMI4d096HzGh5EldIuVFo8zoj
- T2DPQv9Z2Cca084vVQEpOII8+Lv+B9bNMQVzQjRcDDLna/5XyeTOR4BDpwntx0kTT/Wi
- IsaA==
-X-Gm-Message-State: APuU4Z++Pe+db5dIXiC6y3s56jVzWgRXGqGKgaOd9Vw3Ybun7Hg67F/H
- 5VOpI4XyL7SPSbHd9bEa/Wkyg1ahy0phCi/FL+MdpwVIEBRSixOJciU5Lr/hiRVkndW8rbuFa0H
- 0Lhvo/l+8V4D6K/a+uRkc+A==
-X-Received: from qkay13.prod.google.com ([2002:a05:620a:a08d:b0:949:e5a3:a567])
+ bh=JzZO44/EncrqKSqeQDHAiJEKKQqImud1GTgo9OaCleM=;
+ b=DWDNmzgS4+L8JIWcGDbNwEHdxesdqe1hiUJNCW5nWBcMhLqfArKX0FHyc6yRaB/sri
+ uLf5am0eLbDWfotZYvROOIgkpsarvfly3crLZAq73iD9yUxihxGRY0wQcY6vtiWcX1oM
+ r39Xb6InbsFloPfxVqkVSrIrgke5gZCtyuwB9hEXdlyzm77MlkVipYwEZ+P1SnOcyc9L
+ 2mvYC76cvCXWSO7lsUUbSTX7+4VInsD33TZKXP9VnON9v/TefOhQaVC8qBZvW/bnnkdO
+ biHDkje30XiWOKRNtKQzu5kuvZGBMkONmgAuVtkJKPtuHAVEoqnW/5XCkGMLnziknbog
+ MDmQ==
+X-Gm-Message-State: AB4q+uHihzhUMuyKP5ghB3DeaJ6/M5v6H8SEnRs2/7807T+pB8TkvrSA
+ WnXuH0ZptFLsY+zKC37BD54q+9Ns1nCeTXLyv2wk9OrmR6uH967GUSUx3Tc+IbwjztllHGmRCZf
+ AQd+OW/rfwtrVd4epzkBlCQ==
+X-Received: from qvbek7.prod.google.com ([2002:ad4:5987:0:b0:921:db5a:6d9a])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:4041:b0:94a:b842:c0c9 with SMTP id
- af79cd13be357-94ae6b28105mr715159785a.7.1797034761417; 
- Fri, 11 Dec 2026 16:19:21 -0800 (PST)
+ 2002:a05:6214:3110:b0:923:c549:788c with SMTP id
+ 6a1803df08f44-923f5e57efcmr5646606d6.37.1797034762413; 
+ Fri, 11 Dec 2026 16:19:22 -0800 (PST)
 Date: Fri, 11 Dec 2026 19:19:21 -0500
-In-Reply-To: <20261212001045.1296877-1-gildekel@google.com>
+In-Reply-To: <20261212001047.1297154-1-gildekel@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261212001045.1296877-1-gildekel@google.com>
+References: <20261212001047.1297154-1-gildekel@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261212001921.4111590-1-markyacoub@google.com>
-Subject: Re: [PATCH i-g-t v3 2/4] lib/igt_kms: Add
- igt_assign_crtcs_for_outputs() helper
+Message-ID: <20261212001921.4111697-1-markyacoub@google.com>
+Subject: Re: [PATCH i-g-t v3 3/4] tests/kms_multipipe_modeset: Use valid CRTC
+ routing and add partial-pipe subtest
 From: Mark Yacoub <markyacoub@google.com>
 To: gildekel@google.com
 Cc: igt-dev@lists.freedesktop.org, karthik.b.s@intel.com, 
@@ -83,13 +83,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Gil,
 
-Good catch on the factorial worst-case when IGT_MAX_PIPES=16.
+Thanks for the review. Addressed in v4:
 
-In v4, I replaced the backtracking search with a ~20-line Kuhn
-augmenting-path bipartite matcher (match_output_to_crtc()), which is
-polynomial O(V * E) and drops the heap allocation and context struct.
-Keeping unit tests under lib/tests/ as a possible follow-up to keep
-this series small.
+- Restored "Driver requirement: i915, xe" to match the other cross-driver
+  kms_* tests and avoid Intel testplan churn.
+- Added reset_test_state() at the top of run_test() (free_pipe_crcs(),
+  igt_display_reset(), plus try_commit2 + igt_remove_fb when fb_id is
+  set) so connected-outputs-crc-check starts isolated if
+  basic-max-pipe-crc-check fails or skips mid-run.
+- Kept connected-outputs-crc-check accepting n_pairs >= 2 (including
+  n_pairs == num_crtcs) so harnesses can run it standalone on both
+  partial-pipe and max-pipe rigs.
 
 Thanks,
 Mark
