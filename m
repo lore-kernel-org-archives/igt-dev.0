@@ -2,71 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00427606A31D
-	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8C1606A32C
+	for <igt-dev@archiver.kernel.org>; Sat, 12 Dec 2026 18:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMoyFnHs
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mts5/IcI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD36F10E1F8;
-	Sat, 12 Dec 2026 18:14:50 +0000 (UTC)
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
- [209.85.128.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2768010E04A
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:06 +0000 (UTC)
-Received: by mail-wm1-f53.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so16960135e9.2
- for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3644C10E29F;
+	Sat, 12 Dec 2026 18:15:50 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 525BD10E07B
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 18:01:08 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bc1c1fd5bfso16988875e9.1
+ for <igt-dev@lists.freedesktop.org>; Sat, 12 Dec 2026 10:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797098464; x=1797703264; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797098467; x=1797703267; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=r/BzKqu2OnEheyoMY73cI/NcvsY2+ik6csP/AznQEpE=;
- b=iMoyFnHsEYLhuZuCw2wsZ88KI4HpKxuUkYoaxBrccceI9cR8/XDJeKtZjaoTwzO6hc
- Sigt1WsbAXwkqKrj+1MFDtwNoDLxYMJXabBbF0+vhMffvpUGfyH6lwho4hynQWCyz22R
- vS+EDQadkmJlObUPcACaEcTG6cDzgvyP3O3XD6Puwp8k7AySkH56Fa/doPvU3iCx2XGU
- 2wbLN+3W50vQyKeH6dAAVpV2d+7t3Di1NeXhqnWHmNgncv613Y5Pz0irL4LK5QQVkS5E
- 5mjdEIuudmOooqFBotPBuHfWjbaT6ltZDwJEadgBcSS2Vh1JvPhR1UjVlxiUO3cL60Gm
- 3SUw==
+ bh=r5FEfsOCglEXPlTewIRwz6IWtoVF62slg5eaRMMOre8=;
+ b=Mts5/IcIeVaF/zFhAU684FxnkpxyXxcU6VjZm8D1MCtWvXf1Saa4WNm+YLYb1Xh6cl
+ mR8xUzeD58WrlS4wRN2KcslK/lGENQUVpvPMBGDCwqNFQ6HIAiFPvOaXCnpO+NaqBkrr
+ 9G9bNDRqvlyvK/r20OZ1BvzhtnIdLY9fLerQrrf+Ot2Bi2sQyUI6k6lY7yTjXSE+233i
+ tXDImg04qeoFLcE/i9O8XGSfXxYiLatXfFXFN50WvomhKR1TBlnKBMqNFboFv2lQhjCm
+ efAT7oWnypDT/ba5e8umdKqcUV8oD2qiphBBIXpgAW922TqRj3uSI9Q1z7mot2oZHhEk
+ LcrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797098464; x=1797703264;
+ d=1e100.net; s=20260707; t=1797098467; x=1797703267;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=r/BzKqu2OnEheyoMY73cI/NcvsY2+ik6csP/AznQEpE=;
- b=MKdNfoAsrFm4MZZg2Lb5A+3HiwouNd35LTt1KwkOA0J8lfuPXJLNP0nb754uboTD5a
- X10Ggb4Lw9G83z/JJkU/V7cdHOz5bml4Xjqmjd6F1e+stZAcMRn47swnrtjxXyWFo0UZ
- oLDy7oCecGZtDdg6icf4NvKG8CnwbHlJY6MrrMClS9zDp07LD/AeDOTKlU9gGxJd1HyD
- ckFsX08UxHXBv7h5GMIUksJvNqsPI7XqETyO+NMd784331vOHeowbOX13d8KGfOs6ew5
- KQWbH4kfwpl4QTT0ayfkQBxg13MS+dFGZsESQoD6t26sgS+NPBdNddpWdKEFIdXVjnp5
- xXgA==
-X-Gm-Message-State: APuU4Z/9K1jkf+IqM2qGFlr+AH80KUnIYx9CI5XG0CzXGGFT2KTZT/90
- BwDBqi8y3BDhwVmcL6nCrUlzPVzsRNN09W4IPC6TMBUysgIFXpTP1Mapi2heBx1L4IQ=
-X-Gm-Gg: AZFdTZfJpYW0v1uBa2A6rvr48L7JkgKpca0vo9afp3N756ji/qkiPYSgNJA9NEWcDug
- SIwm+LHlB52sXfzQZFlb3jLOUBMS22pK4l1pIycpaQVIeCY+q67m9AmoqhQZJyToBkcal0W+GHJ
- ZpuMqjGSpezZitMERoEUKzbtHTE7f00dVIQsLLZLOdWWAuxNDuD64zGH+3HLnwW9IpQQmk2svVw
- XSNPq36pHmiPYXBAHrQTTFqqXFNhkJPAEf3oyZYLXCNaA873ygXzTAtDRaitUwzL03e7k5FfhAF
- x3Lg4hr2VRW6CcDHQMheG3cdvJXng3B7I1h8twUQkZxZnEl3lEHf1Qnk9ZPC0dm+5w5JcKeC52W
- aqIuOVZdGL1Er2OFjxSIp7XglkCowW4vU2OsLSQa2O8ZPij5Gd4NuzPtTlH6TvhKrCpy57GSINB
- sTiOcggq/cyAZpgvONsVQJZH6lF2o7GlZovReMmStWgESjy/srmm3gosE8CxF+0WLOvwXC1VAb/
- EZZNxcLx0iQFkQxU3Nuiq36wTvwQfU7HBapt/6iLYo2c8UmFgxVTEYlAM2FEAHOPg4Wj7ZrpkvC
- 8dt4PoGz993RSwO4rL8Pn3afOhZYiL3feFCwmGLBjLL839jkm6FhxB5pG4OOYCCcP/fDtqnxCM6
- bvsKre/uXOd/VhASPi+NIBni7gp6eHu+yZw==
-X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id
- 5b1f17b1804b1-4bc3686d25emr29557945e9.11.1797098464398; 
- Sat, 12 Dec 2026 10:01:04 -0800 (PST)
+ bh=r5FEfsOCglEXPlTewIRwz6IWtoVF62slg5eaRMMOre8=;
+ b=tJficsuaQk7eeY4/OFbQdY8nybK96hY9oDnhyUEE5Racnh7pD0ngsOWFCWiX0wez+t
+ Ia85zkG7bsvODROKC1BnQUUmwAOGtBarGyMpoIpYwZV/80ILWg6dhV/0szaFrh2K0ZL1
+ PHNDjuP4ZUQijt7jE5g69WAc6RAGNb4kIXKGEVVM7nA6qXm7NJAm9jdY/SO3DhJjoxD5
+ MNv6ogBRErLGhNZ5RcFrvFZp8Ev+/B41K8nqg3WLwvtGgTqmF/Jll4dlH9h6sfSlEA+D
+ 75Gxyy/XrwDCILaw+ZPv1wcW4AXY1uHgPxm+4fCIWj6tcBt5kobUj4oyNiLuZIfZ5kVH
+ f9Ig==
+X-Gm-Message-State: APuU4Z+Sg/+DsL+EQIgeOlCGGRddUDiE+aWdT4zhLMVeCpEoSQux8Req
+ e5tr+S23knVPOcoDH6S5A0br06rokTtRXNOKh2HwRFlIpKM49TS9O1PlGeKGpM22wUE=
+X-Gm-Gg: AZFdTZeNtYc77IOKh73kvZs2TBjcodGbuAzNOi9GC5560EQR6/d4dkvu2VGRzNzu3xk
+ rYT/Mqd00R136/7VSRztOpSjNRuN2PGjlRofZnyE+s73EVIw/D6WvkEsLi9OwkXbHs/SkhEmOKR
+ Q5ZOz69pj0S8G7cvL7ApT/0KN+Lw6ocrB1SHTYdkoZHNVcbOLS0AhXXnfMHdNalUGAP+Jfi+T4M
+ ZGWEeKQvrIAxzM2NuTbj7JVpgOa53ZlYlt8NiXyvOzHmcpMk4kIbTWQ6b77pWWa9IaXWPEYPBgF
+ A4jXvKguu6PeJNTL6ogPHafjW0YjqVC+qiCFDR/A+6qZlurl6xx8qOQyzt7PKgIRoynvmq8+53c
+ Zbi1kQjrEjhWyNfEAAdUCgSKx+SXfU6TEkmT/TSHtoePhPnkmO223m1oYVyhrOoBPgfQ7QwEHAX
+ AveSyBH7xaMLqxqFG+BS/bljyvZ/01le/Qgk4ABchOgpDjXA3gTaNPjEOygalRf2nB5dzQv6HQW
+ VVrJ10CGjOOxgMYrjcPcP0+fFgTjirUZ9W3aPEqMEFRxlZCkzm/Jon29+V5UNdNBW0RT/PowYzd
+ g8rN2Ax0/x2NdAbD4cn4kgSEO6VnF52K/6PE2RvlgizkCHvlDmnmNmQ+O4gzMGbDNgVrXOwI25u
+ LZezIIJfa35Uz
+X-Received: by 2002:a05:600c:3f0c:b0:4bb:a602:6c8b with SMTP id
+ 5b1f17b1804b1-4bc3689db8fmr32281405e9.14.1797098466566; 
+ Sat, 12 Dec 2026 10:01:06 -0800 (PST)
 Received: from fallen (83.29.63.58.ipv4.supernova.orange.pl. [83.29.63.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.01.02
+ 5b1f17b1804b1-4bc28ae66fcsm91203745e9.3.2026.12.12.10.01.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 10:01:03 -0800 (PST)
+ Sat, 12 Dec 2026 10:01:05 -0800 (PST)
 From: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 To: igt-dev@lists.freedesktop.org
 Cc: pawel.sikora@intel.com, kamil.konieczny@linux.intel.com,
  Luka Mamrikishvili <lmamrikishvili01@gmail.com>
-Subject: [PATCH i-g-t 14/20] lib/i915: Convert doc comments to gtk-doc format
-Date: Sat, 12 Dec 2026 17:59:45 +0000
-Message-ID: <20261212175952.61212-15-lmamrikishvili01@gmail.com>
+Subject: [PATCH i-g-t 15/20] lib/imagination: Convert doc comments to gtk-doc
+ format
+Date: Sat, 12 Dec 2026 17:59:46 +0000
+Message-ID: <20261212175952.61212-16-lmamrikishvili01@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
 References: <20261212175952.61212-1-lmamrikishvili01@gmail.com>
@@ -92,266 +93,311 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some doc comments in lib/i915 don't follow the gtk-doc format, and
-building docs reports "Symbol name not found at the start of the
-comment block" for them:
-- gem_mmap_offset__fixed() had its short description on the symbol
-  line; drop it, the description below already says the same
-- the blocks of struct i915_dp_link_config and enum i915_dp_tc_mode
-  in i915_dp.h start with "struct "/"enum "; remove prefix
-- intel_decode() used Doxygen "\param" lines and had no symbol line;
-  add the symbol line
-- in perf.h and intel_decode.c, fields of struct intel_perf_devinfo
-  and struct intel_decode have a "/**" comment above them, which
-  gtk-doc reads as a separate doc block; turn them into plain "/*"
-  comments, as struct intel_xe_perf_devinfo in xe_oa.h already does
+The doc comments in pvr_device_info.c and pvr_device_info.h use
+Doxygen commands (\param, \return, \sa, \verbatim) and have no symbol
+line, which gtk-doc can't parse, and building docs reports "Symbol
+name not found at the start of the comment block" for them. Convert
+them to the gtk-doc layout: symbol line, parameters, description,
+then Returns. The \verbatim block becomes a |[ ]| block, and the \sa
+lines become plain "See also:" lines in the description, since
+gtk-doc has no see-also tag for functions and macros. The text
+is unchanged.
 
-While at it:
-- gem_has_mmap_offset_type() documented @*t instead of @t
-- the "\param" lines of intel_decode() named data, count and
-  hw_offset, which the function doesn't take; replace them with
-  @ctx
-- the parameters of i915_dp_has_force_link_training_failure_debugfs()
-  came after the description, so gtk-doc didn't read them as
-  parameters; move them up
-- document the missing fd parameter of gem_mappable_aperture_size()
-- fix the "Maximu" typo in two perf.h comments
-
-No functional changes. This removes all "Symbol name not found" warnings
-for lib/i915 from the igt-gpu-tools-doc build.
+No functional changes. This removes all "Symbol name not found"
+warnings for lib/imagination from the igt-gpu-tools-doc build.
 
 Link: https://gitlab.freedesktop.org/drm/igt-gpu-tools/-/issues/47
 Signed-off-by: Luka Mamrikishvili <lmamrikishvili01@gmail.com>
 ---
- lib/i915/gem_mman.c     |  5 +++--
- lib/i915/i915_dp.c      |  5 +++--
- lib/i915/i915_dp.h      |  4 ++--
- lib/i915/intel_decode.c | 31 +++++++++++++++----------------
- lib/i915/perf.h         | 24 ++++++++++++------------
- 5 files changed, 35 insertions(+), 34 deletions(-)
+ lib/imagination/pvr_device_info.c |  16 ++--
+ lib/imagination/pvr_device_info.h | 122 ++++++++++++++++--------------
+ 2 files changed, 77 insertions(+), 61 deletions(-)
 
-diff --git a/lib/i915/gem_mman.c b/lib/i915/gem_mman.c
-index cd0c65e21..e4e4d0fd6 100644
---- a/lib/i915/gem_mman.c
-+++ b/lib/i915/gem_mman.c
-@@ -76,7 +76,7 @@ bool gem_has_legacy_mmap(int fd)
- /**
-  * gem_has_mmap_offset_type:
-  * @fd: open i915 drm file descriptor
-- * @*t: pointer to mmap_offset
-+ * @t: pointer to mmap_offset
-  *
-  * This functions checks the mmap offset type is supported or not.
-  * For discrete memory only FIXED mmap_offset type is supported
-@@ -579,7 +579,7 @@ void *__gem_mmap_offset__fixed(int fd, uint32_t handle, uint64_t offset,
- }
- 
- /**
-- * gem_mmap_offset__fixed: Used to mmap objects on discrete platforms
-+ * gem_mmap_offset__fixed:
-  * @fd: open i915 drm file descriptor
-  * @handle: gem buffer object handle
-  * @offset: offset in the gem buffer of the mmap arena
-@@ -727,6 +727,7 @@ uint64_t gem_aperture_size(int fd)
- 
- /**
-  * gem_mappable_aperture_size:
-+ * @fd: open i915 drm file descriptor
-  *
-  * Feature test macro to query the kernel for the mappable gpu aperture size.
-  * This is the area available for GTT memory mappings.
-diff --git a/lib/i915/i915_dp.c b/lib/i915/i915_dp.c
-index 6294aeef0..4d01c5fe3 100644
---- a/lib/i915/i915_dp.c
-+++ b/lib/i915/i915_dp.c
-@@ -234,11 +234,12 @@ bool i915_dp_get_link_retrain_disabled(int drm_fd, igt_output_t *output)
- 
- /**
-  * i915_dp_has_force_link_training_failure_debugfs:
-+ * @drmfd: file descriptor of the DRM device.
-+ * @output: output to check.
-+ *
-  * Checks if the force link training failure debugfs
-  * is available for a specific output.
-  *
-- * @drmfd: file descriptor of the DRM device.
-- * @output: output to check.
-  * Returns:
-  *  true if the debugfs is available, false otherwise.
-  */
-diff --git a/lib/i915/i915_dp.h b/lib/i915/i915_dp.h
-index 883ac346d..a9d6ef530 100644
---- a/lib/i915/i915_dp.h
-+++ b/lib/i915/i915_dp.h
-@@ -11,7 +11,7 @@
- #define I915_DP_UHBR10_LINK_RATE	1000000
- 
- /**
-- * struct i915_dp_link_config:
-+ * i915_dp_link_config:
-  * @lane_count: Number of lanes
-  * @link_rate: Link rate in 10 kbit/s units
-  *
-@@ -24,7 +24,7 @@ struct i915_dp_link_config {
+diff --git a/lib/imagination/pvr_device_info.c b/lib/imagination/pvr_device_info.c
+index 3575d2527..0025460a7 100644
+--- a/lib/imagination/pvr_device_info.c
++++ b/lib/imagination/pvr_device_info.c
+@@ -43,11 +43,13 @@ static const struct pvr_device_info *device_infos[] = {
  };
  
  /**
-- * enum i915_dp_tc_mode:
-+ * i915_dp_tc_mode:
-  * @I915_DP_TC_NONE: not a Type-C port, i.e. a combo or native PHY
-  * @I915_DP_TC_DISCONNECTED: Type-C port with nothing connected
-  * @I915_DP_TC_LEGACY: fixed DP connection on a Type-C port
-diff --git a/lib/i915/intel_decode.c b/lib/i915/intel_decode.c
-index 0b404ae53..c6cfec6fa 100644
---- a/lib/i915/intel_decode.c
-+++ b/lib/i915/intel_decode.c
-@@ -35,39 +35,39 @@
- 
- /* Struct for tracking intel_decode state. */
- struct intel_decode {
--	/** stdio file where the output should land.  Defaults to stdout. */
-+	/* stdio file where the output should land.  Defaults to stdout. */
- 	FILE *out;
- 
--	/** PCI device ID. */
-+	/* PCI device ID. */
- 	uint32_t devid;
- 
--	/**
-+	/*
- 	 * Shorthand device identifier: 3 is 915, 4 is 965, 5 is
- 	 * Ironlake, etc.
- 	 */
- 	int gen;
- 
--	/** GPU address of the start of the current packet. */
-+	/* GPU address of the start of the current packet. */
- 	uint32_t hw_offset;
--	/** CPU virtual address of the start of the current packet. */
-+	/* CPU virtual address of the start of the current packet. */
- 	uint32_t *data;
--	/** DWORDs of remaining batchbuffer data starting from the packet. */
-+	/* DWORDs of remaining batchbuffer data starting from the packet. */
- 	uint32_t count;
- 
--	/** GPU address of the start of the batchbuffer data. */
-+	/* GPU address of the start of the batchbuffer data. */
- 	uint32_t base_hw_offset;
--	/** CPU Virtual address of the start of the batchbuffer data. */
-+	/* CPU Virtual address of the start of the batchbuffer data. */
- 	uint32_t *base_data;
--	/** Number of DWORDs of batchbuffer data. */
-+	/* Number of DWORDs of batchbuffer data. */
- 	uint32_t base_count;
- 
--	/** @{
-+	/* @{
- 	 * GPU head and tail pointers, which will be noted in the dump, or ~0.
- 	 */
- 	uint32_t head, tail;
--	/** @} */
-+	/* @} */
- 
--	/**
-+	/*
- 	 * Whether to dump the dwords after MI_BATCHBUFFER_END.
- 	 *
- 	 * This sometimes provides clues in corrupted batchbuffers,
-@@ -3877,11 +3877,10 @@ intel_decode_set_output_file(struct intel_decode *ctx,
++ * pvr_device_info_init:
++ * @info: Device info structure to initialize.
++ * @bvnc: Packed BVNC.
++ *
+  * Initialize PowerVR device information.
+  *
+- * \param info Device info structure to initialize.
+- * \param bvnc Packed BVNC.
+- * \return
++ * Returns:
+  *  * 0 on success, or
+  *  * -%ENODEV if the device is not supported.
+  */
+@@ -83,11 +85,13 @@ int pvr_device_info_init(struct pvr_device_info *info, uint64_t bvnc)
  }
  
  /**
-- * Decodes an i830-i915 batch buffer, writing the output to stdout.
-+ * intel_decode:
-+ * @ctx: Struct for tracking intel_decode state
++ * pvr_device_info_init_public_name:
++ * @info: Device info structure to initialize.
++ * @public_name: Device public name.
++ *
+  * Initialize PowerVR device information from a public name.
   *
-- * \param data batch buffer contents
-- * \param count number of DWORDs to decode in the batch buffer
-- * \param hw_offset hardware address for the buffer
-+ * Decodes an i830-i915 batch buffer, writing the output to stdout.
+- * \param info Device info structure to initialize.
+- * \param public_name Device public name.
+- * \return True if successful.
++ * Returns: True if successful.
   */
- void
- intel_decode(struct intel_decode *ctx)
-diff --git a/lib/i915/perf.h b/lib/i915/perf.h
-index 8a71ac635..8d482d623 100644
---- a/lib/i915/perf.h
-+++ b/lib/i915/perf.h
-@@ -56,13 +56,13 @@ struct intel_perf_devinfo {
- 	uint32_t devid;
- 	uint32_t graphics_ver;
- 	uint32_t revision;
--	/**
-+	/*
- 	 * Bit shifting required to put OA report timestamps into
- 	 * timestamp_frequency (some HW generations can shift
- 	 * timestamp values to the right by a number of bits).
- 	 */
- 	int32_t  oa_timestamp_shift;
--	/**
-+	/*
- 	 * On some platforms only part of the timestamp bits are valid
- 	 * (on previous platforms we would get full 32bits, newer
- 	 * platforms can have fewer). It's important to know when
-@@ -92,49 +92,49 @@ struct intel_perf_devinfo {
- 	/* Number of threads in one EU */
- 	uint64_t eu_threads_count;
+ bool pvr_device_info_init_public_name(struct pvr_device_info *info,
+ 				      const char *public_name)
+diff --git a/lib/imagination/pvr_device_info.h b/lib/imagination/pvr_device_info.h
+index e3c2e0170..8d1ab7ab0 100644
+--- a/lib/imagination/pvr_device_info.h
++++ b/lib/imagination/pvr_device_info.h
+@@ -28,29 +28,31 @@ enum pvr_device_arch {
+ };
  
--	/**
--	 * Maximu number of slices present on this device (can be more than
-+	/*
-+	 * Maximum number of slices present on this device (can be more than
- 	 * num_slices if some slices are fused).
- 	 */
- 	uint16_t max_slices;
+ /**
++ * PVR_BVNC_PACK:
++ * @b: Branch ID.
++ * @v: Version ID.
++ * @n: Number of scalable units.
++ * @c: Config ID.
++ *
+  * Packs B, V, N and C values into a 64-bit unsigned integer.
+  *
+  * The packed layout is as follows:
+  *
+- * \verbatim
++ * |[
+  *	 +--------+--------+--------+-------+
+  *	 | 63..48 | 47..32 | 31..16 | 15..0 |
+  *	 +========+========+========+=======+
+  *	 |   B    |   V    |   N    |   C   |
+  *	 +--------+--------+--------+-------+
+- * \endverbatim
++ * ]|
+  *
+  * #pvr_get_packed_bvnc() should be used instead of this macro when a
+  * #pvr_device_information is available in order to ensure proper type checking.
+  *
+- * \param b Branch ID.
+- * \param v Version ID.
+- * \param n Number of scalable units.
+- * \param c Config ID.
+- * \return Packed BVNC.
++ * Returns: Packed BVNC.
+  *
+- * \sa #pvr_get_packed_bvnc(), #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(),
+- * #PVR_BVNC_UNPACK_N() and #PVR_BVNC_UNPACK_C()
++ * See also: #pvr_get_packed_bvnc(), #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(),
++ *            #PVR_BVNC_UNPACK_N() and #PVR_BVNC_UNPACK_C()
+  */
+ #define PVR_BVNC_PACK(b, v, n, c)						\
+ 	((((uint64_t)(b) << PVR_BVNC_PACK_SHIFT_B) & PVR_BVNC_PACK_MASK_B) |	\
+@@ -59,72 +61,85 @@ enum pvr_device_arch {
+ 	 (((uint64_t)(c) << PVR_BVNC_PACK_SHIFT_C) & PVR_BVNC_PACK_MASK_C))
  
--	/**
--	 * Maximu number of subslices per slice present on this device (can be more
-+	/*
-+	 * Maximum number of subslices per slice present on this device (can be more
- 	 * than the maximum value in the num_subslices[] array if some subslices are
- 	 * fused).
- 	 */
- 	uint16_t max_subslices_per_slice;
+ /**
++ * PVR_BVNC_UNPACK_B:
++ * @bvnc: Packed BVNC.
++ *
+  * Unpacks B value (branch ID) from packed BVNC.
+  *
+- * \param bvnc Packed BVNC.
+- * \return Branch ID.
++ * Returns: Branch ID.
+  *
+- * \sa #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_N(), #PVR_BVNC_UNPACK_C(),
+- * #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
++ * See also: #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_N(), #PVR_BVNC_UNPACK_C(),
++ *            #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
+  */
+ #define PVR_BVNC_UNPACK_B(bvnc) \
+ 	((uint16_t)(((bvnc) & PVR_BVNC_PACK_MASK_B) >> PVR_BVNC_PACK_SHIFT_B))
  
--	/**
-+	/*
- 	 * Stride to access subslice_masks[].
- 	 */
- 	uint16_t subslice_slice_stride;
+ /**
++ * PVR_BVNC_UNPACK_V:
++ * @bvnc: Packed BVNC.
++ *
+  * Unpacks V value (version ID) from packed BVNC.
+  *
+- * \param bvnc Packed BVNC.
+- * \return Version ID.
++ * Returns: Version ID.
+  *
+- * \sa #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_N(), #PVR_BVNC_UNPACK_C(),
+- * #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
++ * See also: #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_N(), #PVR_BVNC_UNPACK_C(),
++ *            #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
+  */
+ #define PVR_BVNC_UNPACK_V(bvnc) \
+ 	((uint16_t)(((bvnc) & PVR_BVNC_PACK_MASK_V) >> PVR_BVNC_PACK_SHIFT_V))
  
--	/**
-+	/*
- 	 * Maximum number of EUs per subslice (can be more than
- 	 * num_eu_per_subslice if some EUs are fused off).
- 	 */
- 	uint16_t max_eu_per_subslice;
+ /**
++ * PVR_BVNC_UNPACK_N:
++ * @bvnc: Packed BVNC.
++ *
+  * Unpacks N value (number of scalable units) from packed BVNC.
+  *
+- * \param bvnc Packed BVNC.
+- * \return Number of scalable units.
++ * Returns: Number of scalable units.
+  *
+- * \sa #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_C(),
+- * #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
++ * See also: #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_C(),
++ *            #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
+  */
+ #define PVR_BVNC_UNPACK_N(bvnc) \
+ 	((uint16_t)(((bvnc) & PVR_BVNC_PACK_MASK_N) >> PVR_BVNC_PACK_SHIFT_N))
  
--	/**
-+	/*
- 	 * Strides to access eu_masks[].
- 	 */
- 	uint16_t eu_slice_stride;
- 	uint16_t eu_subslice_stride;
+ /**
++ * PVR_BVNC_UNPACK_C:
++ * @bvnc: Packed BVNC.
++ *
+  * Unpacks C value (config ID) from packed BVNC.
+  *
+- * \param bvnc Packed BVNC.
+- * \return Config ID.
++ * Returns: Config ID.
+  *
+- * \sa #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_N(),
+- * #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
++ * See also: #PVR_BVNC_UNPACK_B(), #PVR_BVNC_UNPACK_V(), #PVR_BVNC_UNPACK_N(),
++ *            #pvr_get_packed_bvnc() and #PVR_BVNC_PACK()
+  */
+ #define PVR_BVNC_UNPACK_C(bvnc) \
+ 	((uint16_t)(((bvnc) & PVR_BVNC_PACK_MASK_C) >> PVR_BVNC_PACK_SHIFT_C))
  
--	/**
-+	/*
- 	 * A bit mask of the slices available.
- 	 */
- 	uint8_t slice_masks[_DIV_ROUND_UP(INTEL_DEVICE_MAX_SLICES, 8)];
+ /**
++ * PVR_HAS_FEATURE:
++ * @dev_info: #pvr_device_info object associated with the target physical device.
++ * @feature:  Device feature name.
++ *
+  * Tests whether a physical device has a given feature.
+  *
+  * Feature names are derived from those found in #pvr_device_features by
+  * dropping the 'has_' prefix, which is applied by this macro.
+  *
+- * \param dev_info #pvr_device_info object associated with the target physical device.
+- *
+- * \param feature  Device feature name.
+- *
+- * \return
++ * Returns:
+  *  * true if the named feature is present in the hardware.
+  *  * false if the named feature is not present in the hardware.
+  *
+- * \sa #PVR_FEATURE_VALUE() and #PVR_GET_FEATURE_VALUE()
++ * See also: #PVR_FEATURE_VALUE() and #PVR_GET_FEATURE_VALUE()
+  */
+ #define PVR_HAS_FEATURE(dev_info, feature) ((dev_info)->features.has_##feature)
  
--	/**
-+	/*
- 	 * An array of bit mask of the subslices available, use subslice_slice_stride
- 	 * to access this array.
- 	 */
- 	uint8_t subslice_masks[INTEL_DEVICE_MAX_SLICES *
- 			       _DIV_ROUND_UP(INTEL_DEVICE_MAX_SUBSLICES, 8)];
+ /**
++ * PVR_FEATURE_VALUE:
++ * @dev_info:  #pvr_device_info object associated with the target physical device.
++ * @feature:   Feature name.
++ * @value_out: Feature value.
++ *
+  * Gets a physical device feature value if feature is supported.
+  *
+  * Feature names are derived from those found in #pvr_device_features by
+@@ -133,16 +148,11 @@ enum pvr_device_arch {
+  * This macro should be used in preference to #PVR_GET_FEATURE_VALUE() as it has
+  * proper error handling.
+  *
+- * \param dev_info  #pvr_device_info object associated with the target physical device.
+- *
+- * \param feature   Feature name.
+- * \param value_out Feature value.
+- *
+- * \return
++ * Returns:
+  *  * 0 on success, or
+  *  * -%EINVAL if the named feature is not present in the hardware.
+  *
+- * \sa #PVR_HAS_FEATURE() and #PVR_GET_FEATURE_VALUE()
++ * See also: #PVR_HAS_FEATURE() and #PVR_GET_FEATURE_VALUE()
+  */
+ #define PVR_FEATURE_VALUE(dev_info, feature, value_out)			\
+ 	({								\
+@@ -156,6 +166,12 @@ enum pvr_device_arch {
+ 	})
  
--	/**
-+	/*
- 	 * An array of bit mask of EUs available, use eu_slice_stride &
- 	 * eu_subslice_stride to access this array.
- 	 */
+ /**
++ * PVR_GET_FEATURE_VALUE:
++ * @dev_info: #pvr_device_info object associated with the target
++ *            physical device.
++ * @feature: Feature name.
++ * @default_value: Default feature value.
++ *
+  * Gets a physical device feature value if supported, but otherwise returns a
+  * default value.
+  *
+@@ -166,14 +182,9 @@ enum pvr_device_arch {
+  * can be returned by the caller. This macro is intended for cases where errors
+  * can't be returned.
+  *
+- * \param dev_info #pvr_device_info object associated with the target
+- *                 physical device.
+- * \param feature Feature name.
+- * \param default_value Default feature value.
++ * Returns: Feature value.
+  *
+- * \return Feature value.
+- *
+- * \sa #PVR_HAS_FEATURE() and #PVR_FEATURE_VALUE()
++ * See also: #PVR_HAS_FEATURE() and #PVR_FEATURE_VALUE()
+  */
+ #define PVR_GET_FEATURE_VALUE(dev_info, feature, default_value)				\
+ 	({										\
+@@ -188,16 +199,17 @@ enum pvr_device_arch {
+ 	})
+ 
+ /**
++ * PVR_HAS_ENHANCEMENT:
++ * @dev_info: #pvr_device_info object associated with the target physical
++ *            device.
++ * @number: Enhancement number.
++ *
+  * Tests whether a physical device has a given enhancement.
+  *
+  * Enhancement numbers are derived from those found in #pvr_device_enhancements
+  * by dropping the 'has_ern' prefix, which is applied by this macro.
+  *
+- * \param dev_info #pvr_device_info object associated with the target physical
+- *                 device.
+- * \param number   Enhancement number.
+- *
+- * \return
++ * Returns:
+  *  * true if the enhancement is present in the hardware.
+  *  * false if the enhancement is not present in the hardware.
+  */
+@@ -205,16 +217,16 @@ enum pvr_device_arch {
+ 	((dev_info)->enhancements.has_ern##number)
+ 
+ /**
++ * PVR_HAS_QUIRK:
++ * @dev_info: #pvr_device_info object associated with the target physical device.
++ * @number:   Quirk number.
++ *
+  * Tests whether a physical device has a given quirk.
+  *
+  * Quirk numbers are derived from those found in #pvr_device_quirks by
+  * dropping the 'has_brn' prefix, which is applied by this macro.
+  *
+- * \param dev_info #pvr_device_info object associated with the target physical device.
+- *
+- * \param number   Quirk number.
+- *
+- * \return
++ * Returns:
+  *  * true if the quirk is present in the hardware.
+  *  * false if the quirk is not present in the hardware.
+  */
 -- 
 2.53.0
 
