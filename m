@@ -2,155 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B202D606A31D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 18:46:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C17606A685
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 19:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RdEJAdlM
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gywr+47y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66CDE10E898;
-	Mon, 14 Dec 2026 18:45:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8475110E898
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 18:44:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9175410EC37;
+	Mon, 14 Dec 2026 19:15:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C156A10E4B1
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 19:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797273887; x=1828809887;
- h=date:from:to:subject:message-id:references:in-reply-to:
- mime-version; bh=A3r2Uv+SHNosQEZpTFOGCBLtK2nvxRvieGvz/obSr9I=;
- b=RdEJAdlMm4sXxAu/EnU/PiM833qmyk1FVDeJs1e5A029EItTOh1XePUf
- 4eL0mJ6xXR9/ZfnjTRNscr+U8IEc6H7S73l8eDWQ+jeyQwXLPlDdNiFKt
- Nsa2sH8ktaZBpJBbDKsNaYnC78oD0qbL/pN70WgYOj+McLDY2d1rm4X4N
- LWYDrF6MpofCqCkp0O2zEs7fktdWR16tSnvhAxYNyt6E1yju1I7uidRlT
- Uv8ndymcdNhpBzpS8lpmsxpCeHHrDJVRBasAKh0aVyR/2MXC45ml+KBNv
- 1UBLuHfASDIr2dToT9vl0vt/yhrDifctAegjLoDbWz8YXKgY+fybULbt5 w==;
-X-CSE-ConnectionGUID: JDfF408pS5ySxj8wXqhVAQ==
-X-CSE-MsgGUID: sV27oFepThSMMgepBwUd3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6236979"
+ t=1797275632; x=1828811632;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=p/+RBihnSu5gbByGUvG6KQ70hHEHL+C2ytxfKjnHJhc=;
+ b=Gywr+47yKxBhS/2mZZmJywCJDEq/qWF4Hs94MbFMBpWhfnQpBxqMtYhe
+ Sq2u7UaKivdByOgkA3UGQ0sz2h6PIg978gtmpgGTlNasSPBsv+3yF1AuI
+ Ozzfx6f8fs4OuLwPyvhWRF7MTWsYftVM2nIA/M0LZR/D62lQBHf0uCD1i
+ va21WM4WJbJpddk9N8WZCx2iNA5TAYkh0pkm374AH/cHQLP8bxPXTxKb5
+ oo12wK814cP8B3cYf8xqmSZ8x2c3wtKV7C6TWUAQ8oFAHj45abaLjghf6
+ Uz6WGSeWyxZ3FTIZ09MUQxleytGlvIXcK62udzWjeMmGnkg1GueMLnK7N Q==;
+X-CSE-ConnectionGUID: iUh9kjxaTE678U+JipOO3A==
+X-CSE-MsgGUID: RjcpMJsUR6Wkau9sC8uPtw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="605476"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6236979"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 10:44:46 -0800
-X-CSE-ConnectionGUID: nkpK4sMySj6gRmAluv4zuQ==
-X-CSE-MsgGUID: IL1UvKEhSxODSE6XDjF+gA==
+   d="scan'208";a="605476"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:13:52 -0800
+X-CSE-ConnectionGUID: kt2Ao/t7QJeFBlJNTS6/Bw==
+X-CSE-MsgGUID: XGqJnz7xRoO3pRqSV/osEQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16508037"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 10:44:46 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 10:44:45 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 10:44:45 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.26) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 10:44:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QDafRnXUMi7fdX+6NRBjSxAYLv1pKqCqRMsK76YKz6K9Ur7SNw1xAMeT/aMkiVu5/4y4UOHxmZ7XyOGzRinhTQhrCr9Cz3WdVLoeGVJ4u0yO+tDpvsGYvPXsop7yK6vXTYGwfgzqLPVDXCkQoIyj5r+oOKNNlOWwIY42g0kGDsNiN49wopdkhFsw3ZJu8qhb/EVI6QAmLpxqz7eFbYkwnfTfzGmd35mQRA58BFi4ghWVC7QxG8bukZNcibIWjDNJ2f7cItng0IjgaWC+7CdtMKN2MNrrxsJYU3Znt7v4Bsr0JnH6Ucv5Xrg1Fjw67Rf9uEf9+LI3hujlVZHwrgDoQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A3r2Uv+SHNosQEZpTFOGCBLtK2nvxRvieGvz/obSr9I=;
- b=S6ac8siYf6QpxoOwHfobS6Acwplslh/eaSpOqXB2zggPXgR+B5B9HP4hGaZ6L5k7LiOF1IHZxsz8pLH7s7SIGSpQPlK2iT3aHaGi472WsWw5xU/fWkHS6CC058PEU+NbI3xK2oFGiLUuwaKQP08u8X//4v/r4Zv2gkt9D2KgxRXysk//M/kZZKDg8I+FKv6r2h6LRKqNfx2V6FztjvQyDL4BjZodJ232v6xpsF4HP6hoBmrZHAnlSl2oXU2Im/vd5f9vRJfIiNIYoEV/L2r/YjhRMDKo1RTfoo1+tzCpnQmAPsFLIVQr47oBuFwmusnQYPizn2uMFEIHltOa7cKY2A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB7408.namprd11.prod.outlook.com (2603:10b6:8:136::15)
- by PH0PR11MB5112.namprd11.prod.outlook.com (2603:10b6:510:3b::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
- 2026 18:44:38 +0000
-Received: from DS0PR11MB7408.namprd11.prod.outlook.com
- ([fe80::53aa:3f7a:59cd:e057]) by DS0PR11MB7408.namprd11.prod.outlook.com
- ([fe80::53aa:3f7a:59cd:e057%6]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 18:44:38 +0000
-Date: Mon, 14 Dec 2026 10:44:28 -0800
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-To: <igt-dev@lists.freedesktop.org>
-Subject: Re: =?utf-8?B?4pyXIFhlLkNJLkZVTEw6IGZhaWx1?= =?utf-8?Q?re?= for Test
- unbinding PCI device while OA stream is open (rev3)
-Message-ID: <ayA5DFiyd5tQtaeC@soc-5CG1426VCC.clients.intel.com>
-References: <20261210231855.363995-10-umesh.nerlige.ramappa@intel.com>
- <179706514749.12733.7173124510492255930@d490b13fa482>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
-In-Reply-To: <179706514749.12733.7173124510492255930@d490b13fa482>
-X-ClientProxiedBy: MW4PR04CA0219.namprd04.prod.outlook.com
- (2603:10b6:303:87::14) To DS0PR11MB7408.namprd11.prod.outlook.com
- (2603:10b6:8:136::15)
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="17344761"
+Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:13:50 -0800
+Date: Mon, 14 Dec 2026 20:13:34 +0100
+From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+To: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Cc: igt-dev@lists.freedesktop.org, krzysztof.karas@intel.com, 
+ krzysztof.niemiec@intel.com, jani.nikula@intel.com
+Subject: Re: [PATCH i-g-t v2 3/3] Use ARRAY_SIZE() instead of open-coded
+ sizeof(a) / sizeof(a[0])
+Message-ID: <f4djexy2pe3vtaurwsefba6xt72og2nmvsmhn2ogslulrgxhqt@fpljtavirx3z>
+Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
+ igt-dev@lists.freedesktop.org, krzysztof.karas@intel.com, 
+ krzysztof.niemiec@intel.com, jani.nikula@intel.com
+References: <cover.1796904868.git.sebastian.brzezinka@intel.com>
+ <740f29536f1ca6b8f17f588d0d2c15e5ece1d3d5.1796904868.git.sebastian.brzezinka@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7408:EE_|PH0PR11MB5112:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1ce3b5c3-cdb6-4284-3e9f-08df5a124e51
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|5023799004|261021135927099003|22082099003|18002099003|261021133027099003|261021130227099003|261021123027099003|261022075727099003|261021121427099003|261028144727099003|261102123227099003|261022115727099003|261026140227099003|261026121527099003|261026130827099003|261026135527099003|261022113327099003|261022105027099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: wYDMlOjd+TqmX3T0TRuMA7JDn0YJRk0E99/ikmeMXUmPpkAMJAAcCWMP0s9GVDG1KcsqOVbY/BrcMktd0Rz/Iuqe77vQ3g5p85q7CF/je7tlVZe1Jw/Q8sBWiXmCiy3BwoWFOagi3GQUoB6PBZhz7vLPplImWN6c6stkh5Xs2E8P+QNpW7QAYIwNwJhUhaBWb8rubRvVxeYV6+qrPNNb1MG2SEGjzDLkWwnj+poZ31tSMUX5Q13DH1snGppUywOb5foI7cA5pGEdsotmMjHysaQgNJvIZcQyTKBox06O+KQhR6O/38hCtlAcc2cSLq9OPaqPsteV6x4sNz4kcEXYLZ2PSxttv5Nyi3lfvcSED5rNBpcl3vIZmKJNXx3gLaNfuJA6GTwUAjezOvu5m33YExqHjRE8o5K0SKAlI0iCHbgOz1zb9satuA6Cep16sOdgwVWPsDgmUuQZkA4VGQY1OhOI8QXR3/sgw349APMybJ1aiT8WPX06DbfE74PLYvykIc4lUtbHDZYmCfBWKhApk67Ni87L7AyC+pUnmY1LiBlhqultIRiJ8op77YB4wU1AKljB0X1gbJ/CD2j1G++MfTO0HGoSuZcELxbzpHqL50U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS0PR11MB7408.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(5023799004)(261021135927099003)(22082099003)(18002099003)(261021133027099003)(261021130227099003)(261021123027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022115727099003)(261026140227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261022113327099003)(261022105027099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SlQ2cDN1UjlseW5rQjQ1dU10cVhremRDd1JOUW9xZXRPb2M5L0FnOFlaRDcr?=
- =?utf-8?B?SmhLV0ZiMXg0U1o1dXhHWGJQUUdzU1pwaWRadjl5N3lTSkVkaHpKM3M1TG9o?=
- =?utf-8?B?SGxxNWxRZUJiRnhvdTN1MEFVeEFyR1ZmOFlKenkzdjVCVlZ5dllaeXBpdEUy?=
- =?utf-8?B?ekJHQXljaHdoRDFNS1JaOWtXTkJEWXd1d2FPOVBKSzJQeWQ5Y3dITXc2cWFL?=
- =?utf-8?B?TjJnbWN4ZW4zNTB5SjVNcThEUzY5dm9EVkhRMTF0RTZxZnpqNjJVODJIOWZB?=
- =?utf-8?B?aXp1cndrSGxTQnBteWNDRXN2NVFWa3U5RVhxKzBVQXRkNStSeTJ2eS9aMjhT?=
- =?utf-8?B?M0xMamUwRHN2SzRZSFRrZHgxb0FDcjNYaFdxekxMeTZXRGwwdFNjNHd1Z1Q4?=
- =?utf-8?B?VnBTaG9EWFV2Q3NsaGxmblRvblErQTIwZXkyVlFKZHg3WjE5SGt2cW9ZR0Rm?=
- =?utf-8?B?VTZKNFZrV2UrVXBTNGJjaFlnOTErVEE4WWhxbDR5eGkzVVEzM2E2bmNHL2Nz?=
- =?utf-8?B?RDVyMnlmTWl2Tm45SmFialdMc2srbXh1M1N2Z2c0NmpOdHppVEFYaFptcitk?=
- =?utf-8?B?bG4rZ0Z2M0xUdGUrWlR1MnFFV0xIQmtja1FRYXJHUlVFQjEwZEVDaVljdXVM?=
- =?utf-8?B?amVCVGtWK2Vadm1vRi9BTWlDTis5QlNvcE04LzRxQWIyUDdkTWUyY3lVdHRp?=
- =?utf-8?B?dnJWVE0wMnJyNkVMZGsvV3JNUG1JV2srUjkzbGNURWVRK2Iydm1KQjVMNmto?=
- =?utf-8?B?SUdRa0pXUndGRXRBRjVRWUFvaWlKM0FHK3BZUUI0aE9Ja05ETHY0dGkrckdT?=
- =?utf-8?B?S3NpdVg2QVNNdmMyUFFwbG5oejF3d0xYU0daNXpUK2J4bVYraWtXVzFuMXBq?=
- =?utf-8?B?MlJIbjM4blZib25TNk5ZTUNPWC9FU01LU1hMbkp4ZmFadGV1Tm5jU2tyVzRH?=
- =?utf-8?B?OHkzQlZaZlRuOUVqSEhQZ05XS1dwRUJiSFoxa1JmdFJPUzdic2U4UEpEK0Zh?=
- =?utf-8?B?NGZGOExNQWdGN2FOeEN5T1RXL1VDTnhIVmd4TkdzaWpWRnhzSVI3N3c3V3pG?=
- =?utf-8?B?ai9odzFJbW95S05SWEJsNEc5VkRhaWozZEZHYVFLbXNxbUJlNUdVQnAvSFN1?=
- =?utf-8?B?OUtQWjVSYnB4cmUxZGpOWmt4NjRqL1lZRlBicEhsakpYYkZpeVJqMExXRDdX?=
- =?utf-8?B?T084QjZ5dzFqN00vMzdLeVMwTHh3c3F5SEQvNnRXTEFKc1luSXFHQUdiaXNW?=
- =?utf-8?B?LzZjRmEwS0d1RHRWeWxOZWxzNGJDODNpZmc5MWloYUhqVHBaUnp0MjZWUXZv?=
- =?utf-8?B?RXFBS3BLQi9TbUJXb21LdGtIZlVpejhubGZyTWhSb2lac2hSTFdpQVhuZ2tM?=
- =?utf-8?B?NDBPeDYzVlMwUHZrRXFJR0JLeitXSzBZVnJhUWxRSENsOXJGWkt3Tld4dUFY?=
- =?utf-8?B?Z1YzUEJ5SzJJQW9EY3FMbE1IZzBMU1dQZ0VQS0ZsOXAxSHlIT2NQZmNwY3Iw?=
- =?utf-8?B?Q0d6eFdqRU5JQUVwTXBmci9IMGRUckQ0Zi9taUdrREtGM3dmU2VzVGlVKzVS?=
- =?utf-8?B?M2dXUjNETTRHWkV2dnFXemhGN0ZNNE42VDJKYWszRkRhQ0hPejNDWUxBTXRs?=
- =?utf-8?B?bElMVURsRzlCMjVDdk54SmhiMkVjeU9KdUIyNVoxMnVkYmRtM21FZ2xmcGhN?=
- =?utf-8?B?THpUeGZScFVZbTJhM2lpSS9NMkxjelliWjdGTWRZdVNlNkJ0RUJCR1Y1TGN1?=
- =?utf-8?B?ajVlZUl5WEVvOFhmemxaNmF4YUdEWnY2d21mNjZPTEdxMXJ6Z2RQaWs5VldU?=
- =?utf-8?B?LzlnRmVhU2kyaG1jM1REL0grZC9JQnRva0NnN3ZIV1c3SlJ1NWgzZndub0lV?=
- =?utf-8?B?V1ZodmMySmIwUnBmM01ReitmcnFlTEZDWkRTb0RXakxERDc3aVZlM2NnKzJ0?=
- =?utf-8?B?em1FV294TFp5WUxhRUtOUkNCc3F0UXpKZW1YV3RlK2JQY3NMbkpMUldyT1Na?=
- =?utf-8?B?SVdOUCtZS0dWcVR1ckVBcHBoMHZFWVM0anNpNWIvUUdXLzhsVHE2Vmhyb2dQ?=
- =?utf-8?B?dXRYaEUyTkNyeERkODl2aTZTVGc4ek50cWRJVEkybzQwbWswRzNnZzBCVW1n?=
- =?utf-8?B?eHF4QUhETkpyYjdudHQrU3R0T3ZnMG1FUnV3NWo3T2ZUOFRZc2tqY25Gb2F3?=
- =?utf-8?B?K25CS3EyNGtxNWROM0pJVHZ4OGcwcTlpQ2ZCWTA5R0dTMmxYc05DMzJncFBx?=
- =?utf-8?B?RjlGb0wvWWpKNHU3K3JsTmErK0ZNZkU3UVk4di9uSk42enpETkJqcC9sb2x0?=
- =?utf-8?B?bXJtZ2Z0UDRpMHE3VVgyUWZGWEVlRGkvaUlhaHRFcFlJdUNhbW44d1A0Ukx6?=
- =?utf-8?Q?YGFDu4fdwEhqiQhxbGxrCz0AfG1AJnPDS6WrS?=
-X-Exchange-RoutingPolicyChecked: cmmr2SDhZmCfy1k3+iFLHU4wwujLDpazwzBo/cN5kqS7qeCYWq2w7Vz46QMrCAmF5gurrEwugp1UBrhXarT7mjvfQMxRWp7Cc83UIusnIfw0Ls05YBwEOTwe07XVaMDR8V9bMYX7HO+yzEeSUiieUITY/N1j6gS1LsVoQ9vpoVWs7nv7tv524H66QmLvVjkhFilQ+w0ftJLS8DklMRwZFGetPeg6wrba4B/ThA5v/BEHXLVru3KJcplb7+aE9cLAHpRrmtYQSxwt3aeDtrdL/nDvTg7HYLNxyARzEogOSRR2fWpFlcQeZT5nI1xL/iwMxC1BrrzYsN3kk2kE+udRVw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1ce3b5c3-cdb6-4284-3e9f-08df5a124e51
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7408.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:44:38.2233 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: n2jsSVhkj1ck35KvUldzIjy/kCPeCIz13w6ii84STXsc+mMtw+RGWkFDoTclEcUrTBQsyxlmP/TtAzdSm4EG92I8YYJnE62y1mNl6EwL2pw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5112
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <740f29536f1ca6b8f17f588d0d2c15e5ece1d3d5.1796904868.git.sebastian.brzezinka@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -162,94 +69,490 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 08:45:47AM +0000, Patchwork wrote:
->   Patch Details
->
->   Series:  Test unbinding PCI device while OA stream is open (rev3)         
->   URL:     https://patchwork.freedesktop.org/series/177301/                 
->   State:   failure                                                          
->   Details: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16304/index.html 
->
->        CI Bug Log - changes from XEIGT_9235_FULL -> XEIGTPW_16304_FULL
->
->Summary
->
->   FAILURE
->
->   Serious unknown changes coming with XEIGTPW_16304_FULL absolutely need to
->   be
->   verified manually.
->
->   If you think the reported changes have nothing to do with the changes
->   introduced in XEIGTPW_16304_FULL, please notify your bug team
->   (I915-ci-infra@lists.freedesktop.org) to allow them
->   to document this new failure mode, which will reduce false positives in
->   CI.
->
->Participating hosts (3 -> 3)
->
->   No changes in participating hosts
->
->Possible new issues
->
->   Here are the unknown changes that may have been introduced in
->   XEIGTPW_16304_FULL:
->
->  IGT changes
->
->    Possible regressions
->
->     * igt@core_hotunplug@hotrebind-with-load:
->
->          * shard-bmg: PASS -> ABORT +5 other tests abort
->     * igt@xe_oa@map-oa-buffer:
->
->          * shard-bmg: NOTRUN -> ABORT +6 other tests abort
+Hi Sebastian,
+On 2026-12-10 at 13:19:07 +0100, Sebastian Brzezinka wrote:
+> Replace  array element count with the ARRAY_SIZE() helper from
+> igt_macros.h, and include that header where it was not yet included.
 
-This failure is fixed by:
+This looks fine but maybe one of previous changes in igt core
+or some other place makes internal igt test fail:
 
-9d9f429ed638 drm/xe/hwmon: Remove registration_lock
+Summary of Failures:
 
-and it's not related to the kernel/igt OA series.
->
->New tests
->
->   New tests have been introduced between XEIGT_9235_FULL and
->   XEIGTPW_16304_FULL:
->
->  New IGT tests (6)
->
->     * igt@xe_oa@unbind-rebind-stream:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [11.51, 12.71] s
->     * igt@xe_oa@unbind-rebind-stream@all-units:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [2.21, 2.51] s
->     * igt@xe_oa@unbind-rebind-stream@close:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [2.36, 2.55] s
->     * igt@xe_oa@unbind-rebind-stream@disabled:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [2.44, 2.60] s
->     * igt@xe_oa@unbind-rebind-stream@exec-queue:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [2.22, 2.53] s
->     * igt@xe_oa@unbind-rebind-stream@open:
->
->          * Statuses : 2 pass(s)
->          * Exec time: [2.26, 2.50] s
->
->Known issues
->
+3/519 igt-gpu-tools:lib igt_describe FAIL 0.17s killed by signal 6 SIGABRT
+
+Ok:                514
+Expected Fail:     4
+Fail:              1
+
+After setup, compile and run tests:
+ninja -C build
+meson test -C build --num-processes 4
+
+Without your series all tests run without problems.
+
+
+Regards,
+Kamil
+
+> 
+> Signed-off-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+> ---
+>  benchmarks/gem_userptr_benchmark.c        | 9 +++++----
+>  lib/i915/intel_decode.c                   | 6 +++---
+>  lib/igt_infoframe.c                       | 5 +++--
+>  lib/tests/igt_audio.c                     | 3 ++-
+>  lib/tests/igt_hook.c                      | 3 ++-
+>  lib/tests/igt_hook_integration.c          | 5 +++--
+>  runner/resultgen.c                        | 3 ++-
+>  tests/amdgpu/amd_vrr_range.c              | 3 ++-
+>  tests/chamelium/kms_chamelium_audio.c     | 3 ++-
+>  tests/intel/gem_eio.c                     | 2 +-
+>  tests/intel/kms_busy.c                    | 2 +-
+>  tests/intel/prime_mmap.c                  | 2 +-
+>  tests/intel/xe_exec_queue_property.c      | 3 ++-
+>  tests/intel/xe_sysfs_preempt_timeout.c    | 2 +-
+>  tests/intel/xe_sysfs_scheduler.c          | 3 ++-
+>  tests/intel/xe_sysfs_timeslice_duration.c | 2 +-
+>  tests/kms_flip.c                          | 7 ++++---
+>  tools/dpcd_reg.c                          | 4 +++-
+>  tools/intel_vbt_decode.c                  | 4 ++--
+>  19 files changed, 42 insertions(+), 29 deletions(-)
+> 
+> diff --git a/benchmarks/gem_userptr_benchmark.c b/benchmarks/gem_userptr_benchmark.c
+> index 30472d26f..cba7b414f 100644
+> --- a/benchmarks/gem_userptr_benchmark.c
+> +++ b/benchmarks/gem_userptr_benchmark.c
+> @@ -46,6 +46,7 @@
+>  
+>  #include "drm.h"
+>  #include "i915_drm.h"
+> +#include "igt_macros.h"
+>  
+>  #include "drmtest.h"
+>  #include "intel_batchbuffer.h"
+> @@ -310,7 +311,7 @@ static void do_impact_tests(unsigned int n, const char *pfix, const char *pfix2,
+>  
+>  static void test_impact_overlap(int fd, const char *prefix)
+>  {
+> -	unsigned int total = sizeof(nr_bos) / sizeof(nr_bos[0]);
+> +	unsigned int total = ARRAY_SIZE(nr_bos);
+>  	unsigned int subtest, i;
+>  	uint32_t handles[nr_bos[total-1]];
+>  	void *block = NULL;
+> @@ -348,7 +349,7 @@ static void test_impact_overlap(int fd, const char *prefix)
+>  
+>  static void test_impact(int fd, const char *prefix)
+>  {
+> -	unsigned int total = sizeof(nr_bos) / sizeof(nr_bos[0]);
+> +	unsigned int total = ARRAY_SIZE(nr_bos);
+>  	unsigned int subtest, i;
+>  	uint32_t handles[nr_bos[total-1]];
+>  	void *ptr;
+> @@ -405,8 +406,8 @@ static void test_multiple(int fd, unsigned int batch, int random)
+>  	int i;
+>  	unsigned long map_size = batch * BO_SIZE + PAGE_SIZE - 1;
+>  
+> -	assert(batch < (sizeof(handles) / sizeof(handles[0])));
+> -	assert(batch < (sizeof(map) / sizeof(map[0])));
+> +	assert(batch < ARRAY_SIZE(handles));
+> +	assert(batch < ARRAY_SIZE(map));
+>  
+>  	ptr = mmap(NULL, map_size, PROT_READ | PROT_WRITE,
+>  			MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+> diff --git a/lib/i915/intel_decode.c b/lib/i915/intel_decode.c
+> index 330174b58..b720616bb 100644
+> --- a/lib/i915/intel_decode.c
+> +++ b/lib/i915/intel_decode.c
+> @@ -258,7 +258,7 @@ decode_mi(struct intel_decode *ctx)
+>  	}, *opcode_mi = NULL;
+>  
+>  	/* check instruction length */
+> -	for (opcode = 0; opcode < sizeof(opcodes_mi) / sizeof(opcodes_mi[0]);
+> +	for (opcode = 0; opcode < ARRAY_SIZE(opcodes_mi);
+>  	     opcode++) {
+>  		if ((data[0] & 0x1f800000) >> 23 == opcodes_mi[opcode].opcode) {
+>  			len = 1;
+> @@ -348,7 +348,7 @@ decode_mi(struct intel_decode *ctx)
+>  		return len;
+>  	}
+>  
+> -	for (opcode = 0; opcode < sizeof(opcodes_mi) / sizeof(opcodes_mi[0]);
+> +	for (opcode = 0; opcode < ARRAY_SIZE(opcodes_mi);
+>  	     opcode++) {
+>  		if ((data[0] & 0x1f800000) >> 23 == opcodes_mi[opcode].opcode) {
+>  			unsigned int i;
+> @@ -552,7 +552,7 @@ decode_2d(struct intel_decode *ctx)
+>  		return len;
+>  	}
+>  
+> -	for (opcode = 0; opcode < sizeof(opcodes_2d) / sizeof(opcodes_2d[0]);
+> +	for (opcode = 0; opcode < ARRAY_SIZE(opcodes_2d);
+>  	     opcode++) {
+>  		if ((data[0] & 0x1fc00000) >> 22 == opcodes_2d[opcode].opcode) {
+>  			unsigned int i;
+> diff --git a/lib/igt_infoframe.c b/lib/igt_infoframe.c
+> index 2e14fe70b..36fc06126 100644
+> --- a/lib/igt_infoframe.c
+> +++ b/lib/igt_infoframe.c
+> @@ -24,6 +24,7 @@
+>   */
+>  
+>  #include "config.h"
+> +#include "igt_macros.h"
+>  
+>  #include <string.h>
+>  
+> @@ -51,7 +52,7 @@ static const int sampling_freqs[] = {
+>  	192000,
+>  };
+>  
+> -static const size_t sampling_freqs_len = sizeof(sampling_freqs) / sizeof(sampling_freqs[0]);
+> +static const size_t sampling_freqs_len = ARRAY_SIZE(sampling_freqs);
+>  
+>  static const int sample_sizes[] = {
+>  	-1, /* refer to stream header */
+> @@ -60,7 +61,7 @@ static const int sample_sizes[] = {
+>  	24,
+>  };
+>  
+> -static const size_t sample_sizes_len = sizeof(sample_sizes) / sizeof(sample_sizes[0]);
+> +static const size_t sample_sizes_len = ARRAY_SIZE(sample_sizes);
+>  
+>  bool infoframe_avi_parse(struct infoframe_avi *infoframe, int version,
+>  			 const uint8_t *buf, size_t buf_size)
+> diff --git a/lib/tests/igt_audio.c b/lib/tests/igt_audio.c
+> index e57449856..ad7ebcbd5 100644
+> --- a/lib/tests/igt_audio.c
+> +++ b/lib/tests/igt_audio.c
+> @@ -24,6 +24,7 @@
+>   */
+>  
+>  #include "config.h"
+> +#include "igt_macros.h"
+>  
+>  #include <stdlib.h>
+>  
+> @@ -38,7 +39,7 @@
+>  
+>  static const int test_freqs[] = { 300, 700, 5000 };
+>  
+> -static const size_t test_freqs_len = sizeof(test_freqs) / sizeof(test_freqs[0]);
+> +static const size_t test_freqs_len = ARRAY_SIZE(test_freqs);
+>  
+>  #define TEST_EXTRA_FREQ 500
+>  
+> diff --git a/lib/tests/igt_hook.c b/lib/tests/igt_hook.c
+> index 0328c3a3c..5f6b6fc31 100644
+> --- a/lib/tests/igt_hook.c
+> +++ b/lib/tests/igt_hook.c
+> @@ -9,6 +9,7 @@
+>  
+>  #include "igt_core.h"
+>  #include "igt_hook.h"
+> +#include "igt_macros.h"
+>  
+>  static const char *env_var_names[] = {
+>  	"IGT_HOOK_EVENT",
+> @@ -20,7 +21,7 @@ static const char *env_var_names[] = {
+>  	"IGT_HOOK_RESULT",
+>  };
+>  
+> -#define num_env_vars (sizeof(env_var_names) / sizeof(env_var_names[0]))
+> +#define num_env_vars ARRAY_SIZE(env_var_names)
+>  
+>  static int env_var_name_lookup(char *line)
+>  {
+> diff --git a/lib/tests/igt_hook_integration.c b/lib/tests/igt_hook_integration.c
+> index 3b35065ab..6d8778f81 100644
+> --- a/lib/tests/igt_hook_integration.c
+> +++ b/lib/tests/igt_hook_integration.c
+> @@ -9,6 +9,7 @@
+>  #include <string.h>
+>  
+>  #include "igt_core.h"
+> +#include "igt_macros.h"
+>  
+>  #include "igt_tests_common.h"
+>  
+> @@ -49,7 +50,7 @@ const char *pre_subtest_b_env[] = SUBTEST_ENV("pre-subtest", "b", "");
+>  const char *post_subtest_b_env[] = SUBTEST_ENV("post-subtest", "b", "SUCCESS");
+>  const char *post_test_env[] = TEST_ENV("post-test", "FAIL");
+>  
+> -#define num_env_vars (sizeof(pre_test_env) / sizeof(pre_test_env[0]))
+> +#define num_env_vars ARRAY_SIZE(pre_test_env)
+>  
+>  static void set_fake_argv(const char *arg0, ...)
+>  {
+> @@ -64,7 +65,7 @@ static void set_fake_argv(const char *arg0, ...)
+>  
+>  	for (arg = arg0; arg != NULL; arg = va_arg(ap, typeof(arg))) {
+>  		internal_assert(buf_size + strlen(arg) < sizeof(fake_argv_buffer));
+> -		internal_assert((size_t)fake_argc < sizeof(fake_argv) / sizeof(fake_argv[0]));
+> +		internal_assert((size_t)fake_argc < ARRAY_SIZE(fake_argv));
+>  
+>  		strcpy(fake_argv_buffer + buf_size, arg);
+>  		fake_argv[fake_argc++] = fake_argv_buffer + buf_size;
+> diff --git a/runner/resultgen.c b/runner/resultgen.c
+> index 94cdd0e2e..f399a5885 100644
+> --- a/runner/resultgen.c
+> +++ b/runner/resultgen.c
+> @@ -15,6 +15,7 @@
+>  
+>  #include "igt_aux.h"
+>  #include "igt_core.h"
+> +#include "igt_macros.h"
+>  #include "runnercomms.h"
+>  #include "resultgen.h"
+>  #include "settings.h"
+> @@ -180,7 +181,7 @@ static void parse_result_string(const char *resultstring, size_t len, const char
+>  	}
+>  
+>  	*result = NULL;
+> -	for (i = 0; i < (sizeof(resultmap) / sizeof(resultmap[0])); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(resultmap); i++) {
+>  		if (!strncmp(resultstring, resultmap[i].output_str, wordlen)) {
+>  			*result = resultmap[i].result_str;
+>  			break;
+> diff --git a/tests/amdgpu/amd_vrr_range.c b/tests/amdgpu/amd_vrr_range.c
+> index 0312e22c2..83856393f 100644
+> --- a/tests/amdgpu/amd_vrr_range.c
+> +++ b/tests/amdgpu/amd_vrr_range.c
+> @@ -21,6 +21,7 @@
+>   */
+>  
+>  #include "igt.h"
+> +#include "igt_macros.h"
+>  #include "igt_sysfs.h"
+>  #include "igt_device.h"
+>  #include "igt_amd.h"
+> @@ -206,7 +207,7 @@ static int find_test_edid_index(uint32_t connector_type)
+>  {
+>  	int i;
+>  
+> -	for(i = 0; i < sizeof(edid_database)/sizeof(edid_database[0]); ++i) {
+> +	for (i = 0; i < ARRAY_SIZE(edid_database); ++i) {
+>  		if (edid_database[i].connector_type == connector_type) {
+>  			return i;
+>  		}
+> diff --git a/tests/chamelium/kms_chamelium_audio.c b/tests/chamelium/kms_chamelium_audio.c
+> index f091c034b..4aaa11386 100644
+> --- a/tests/chamelium/kms_chamelium_audio.c
+> +++ b/tests/chamelium/kms_chamelium_audio.c
+> @@ -34,6 +34,7 @@
+>  
+>  #include "igt_eld.h"
+>  #include "igt_infoframe.h"
+> +#include "igt_macros.h"
+>  #include "kms_chamelium_helper.h"
+>  
+>  /**
+> @@ -136,7 +137,7 @@ static const snd_pcm_format_t test_formats[] = {
+>  };
+>  
+>  static const size_t test_formats_count =
+> -	sizeof(test_formats) / sizeof(test_formats[0]);
+> +	ARRAY_SIZE(test_formats);
+>  
+>  static void audio_state_init(struct audio_state *state, chamelium_data_t *data,
+>  			     struct alsa *alsa, struct chamelium_port *port,
+> diff --git a/tests/intel/gem_eio.c b/tests/intel/gem_eio.c
+> index 81c9af101..9367b940c 100644
+> --- a/tests/intel/gem_eio.c
+> +++ b/tests/intel/gem_eio.c
+> @@ -1175,7 +1175,7 @@ int igt_main()
+>  		};
+>  		unsigned int i;
+>  
+> -		for (i = 0; i < sizeof(waits) / sizeof(waits[0]); i++) {
+> +		for (i = 0; i < ARRAY_SIZE(waits); i++) {
+>  			igt_subtest_f("wait-%s", waits[i].name)
+>  				test_wait(fd, 0, waits[i].wait);
+>  
+> diff --git a/tests/intel/kms_busy.c b/tests/intel/kms_busy.c
+> index a8eb4bf33..6d89b5aa8 100644
+> --- a/tests/intel/kms_busy.c
+> +++ b/tests/intel/kms_busy.c
+> @@ -535,7 +535,7 @@ int igt_main_args("e", NULL, help_str, opt_handler, NULL)
+>  		igt_disallow_hang(display.drm_fd, hang);
+>  	}
+>  
+> -	for (i = 0; i < sizeof(tests) / sizeof (tests[0]); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+>  		struct gem_engine_properties saved_gpu_timeouts[GEM_MAX_ENGINES];
+>  		int num_engines;
+>  
+> diff --git a/tests/intel/prime_mmap.c b/tests/intel/prime_mmap.c
+> index 3cd727ed7..240fbff8a 100644
+> --- a/tests/intel/prime_mmap.c
+> +++ b/tests/intel/prime_mmap.c
+> @@ -471,7 +471,7 @@ test_invalid_sync_flags(uint32_t region, uint64_t size)
+>  
+>  	igt_assert(__gem_create_in_memory_regions(fd, &handle, &size, region) == 0);
+>  	dma_buf_fd = prime_handle_to_fd(fd, handle);
+> -	for (i = 0; i < sizeof(invalid_flags) / sizeof(invalid_flags[0]); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(invalid_flags); i++) {
+>  		memset(&sync, 0, sizeof(sync));
+>  		sync.flags = invalid_flags[i];
+>  
+> diff --git a/tests/intel/xe_exec_queue_property.c b/tests/intel/xe_exec_queue_property.c
+> index 31a2ec2a7..e51790581 100644
+> --- a/tests/intel/xe_exec_queue_property.c
+> +++ b/tests/intel/xe_exec_queue_property.c
+> @@ -31,6 +31,7 @@
+>  #include <sys/types.h>
+>  
+>  #include "igt.h"
+> +#include "igt_macros.h"
+>  #include "igt_sysfs.h"
+>  #include "lib/igt_syncobj.h"
+>  #include "lib/intel_reg.h"
+> @@ -219,7 +220,7 @@ int igt_main()
+>  
+>  	const char *property[][3] = { {"timeslice_duration_us", "timeslice_duration_min", "timeslice_duration_max"},
+>  	};
+> -	int count = sizeof(property) / sizeof(property[0]);
+> +	int count = ARRAY_SIZE(property);
+>  	bool has_sysfs;
+>  	int xe;
+>  	int gt;
+> diff --git a/tests/intel/xe_sysfs_preempt_timeout.c b/tests/intel/xe_sysfs_preempt_timeout.c
+> index d8d297803..08c9f5b29 100644
+> --- a/tests/intel/xe_sysfs_preempt_timeout.c
+> +++ b/tests/intel/xe_sysfs_preempt_timeout.c
+> @@ -186,7 +186,7 @@ int igt_main()
+>  	const char *property[][3] = { {"preempt_timeout_us",
+>  				       "preempt_timeout_min",
+>  				       "preempt_timeout_max"}, };
+> -	int count = sizeof(property) / sizeof(property[0]);
+> +	int count = ARRAY_SIZE(property);
+>  	int gt_count = 0;
+>  	int fd = -1, sys_fd, gt;
+>  	int engines_fd[MAX_GTS], gt_fd[MAX_GTS];
+> diff --git a/tests/intel/xe_sysfs_scheduler.c b/tests/intel/xe_sysfs_scheduler.c
+> index cbf25762a..edb6d6221 100644
+> --- a/tests/intel/xe_sysfs_scheduler.c
+> +++ b/tests/intel/xe_sysfs_scheduler.c
+> @@ -44,6 +44,7 @@
+>  #include <unistd.h>
+>  
+>  #include "igt.h"
+> +#include "igt_macros.h"
+>  #include "igt_sysfs.h"
+>  
+>  #include "xe_drm.h"
+> @@ -238,7 +239,7 @@ int igt_main()
+>  	};
+>  
+>  	unsigned int store[MAX_GTS][XE_MAX_ENGINE_INSTANCE][3][3];
+> -	int count = sizeof(property) / sizeof(property[0]);
+> +	int count = ARRAY_SIZE(property);
+>  	int gt_count = 0;
+>  	int xe = -1;
+>  	int sys_fd;
+> diff --git a/tests/intel/xe_sysfs_timeslice_duration.c b/tests/intel/xe_sysfs_timeslice_duration.c
+> index 661b4b747..187246bbe 100644
+> --- a/tests/intel/xe_sysfs_timeslice_duration.c
+> +++ b/tests/intel/xe_sysfs_timeslice_duration.c
+> @@ -162,7 +162,7 @@ int igt_main()
+>  	const char *property[][3] = { {"timeslice_duration_us",
+>  				       "timeslice_duration_min",
+>  				       "timeslice_duration_max"}, };
+> -	int count = sizeof(property) / sizeof(property[0]);
+> +	int count = ARRAY_SIZE(property);
+>  	int gt_count = 0;
+>  	int fd = -1, sys_fd, gt;
+>  	int engines_fd[MAX_GTS], gt_fd[MAX_GTS];
+> diff --git a/tests/kms_flip.c b/tests/kms_flip.c
+> index 103f16f65..2e52becd0 100755
+> --- a/tests/kms_flip.c
+> +++ b/tests/kms_flip.c
+> @@ -30,6 +30,7 @@
+>   */
+>  
+>  #include "config.h"
+> +#include "igt_macros.h"
+>  
+>  #include "igt.h"
+>  #include "i915/intel_drrs.h"
+> @@ -2169,7 +2170,7 @@ int igt_main_args("cep", NULL, help_str, opt_handler, NULL)
+>  
+>  		if (should_skip_ts_checks()) {
+>  			igt_info("Skipping timestamp checks\n");
+> -			for (i = 0; i < sizeof(tests) / sizeof(tests[0]); i++)
+> +			for (i = 0; i < ARRAY_SIZE(tests); i++)
+>  				tests[i].flags &= ~(TEST_CHECK_TS | TEST_VBLANK_EXPIRED_SEQ);
+>  		}
+>  		max_dotclock = igt_get_max_dotclock(drm_fd);
+> @@ -2179,7 +2180,7 @@ int igt_main_args("cep", NULL, help_str, opt_handler, NULL)
+>  	igt_subtest("nonblocking-read")
+>  		test_nonblocking_read(drm_fd);
+>  
+> -	for (i = 0; i < sizeof(tests) / sizeof (tests[0]); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+>  		igt_describe("Basic test for validating modeset, dpms and pageflips");
+>  		igt_subtest_with_dynamic_f("%s%s",
+>  			      tests[i].flags & TEST_BASIC ? "basic-" : "",
+> @@ -2195,7 +2196,7 @@ int igt_main_args("cep", NULL, help_str, opt_handler, NULL)
+>  	}
+>  
+>  	igt_fork_signal_helper();
+> -	for (i = 0; i < sizeof(tests) / sizeof (tests[0]); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+>  		/* relative blocking vblank waits that get constantly interrupt
+>  		 * take forver. So don't do them. */
+>  		if ((tests[i].flags & TEST_VBLANK_BLOCK) &&
+> diff --git a/tools/dpcd_reg.c b/tools/dpcd_reg.c
+> index 7d497e36a..12505efe7 100644
+> --- a/tools/dpcd_reg.c
+> +++ b/tools/dpcd_reg.c
+> @@ -36,6 +36,8 @@
+>  #include <limits.h>
+>  #include <stdbool.h>
+>  
+> +#include "igt_macros.h"
+> +
+>  #define MAX_DP_OFFSET	0xfffff
+>  #define DRM_AUX_MINORS	256
+>  
+> @@ -269,7 +271,7 @@ static int dpcd_dump(int fd)
+>  	size_t count;
+>  	int ret, i;
+>  
+> -	for (i = 0; i < sizeof(dump_list) / sizeof(dump_list[0]); i++) {
+> +	for (i = 0; i < ARRAY_SIZE(dump_list); i++) {
+>  		count = dump_list[i].count ? dump_list[i].count: 1;
+>  		ret = dpcd_read(fd, dump_list[i].offset, count);
+>  		if (ret != EXIT_SUCCESS) {
+> diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
+> index 04d9df748..0f3325272 100644
+> --- a/tools/intel_vbt_decode.c
+> +++ b/tools/intel_vbt_decode.c
+> @@ -858,7 +858,7 @@ static const struct {
+>  	{ DEVICE_TYPE_MIPI, "MIPI" },
+>  };
+>  static const int num_child_device_types =
+> -	sizeof(child_device_types) / sizeof(child_device_types[0]);
+> +	ARRAY_SIZE(child_device_types);
+>  
+>  static const char *child_device_type(unsigned short type)
+>  {
+> @@ -922,7 +922,7 @@ static const struct {
+>  	{ .handle = DEVICE_HANDLE_LFP2, .name = "LFP2",                 },
+>  };
+>  static const int num_child_device_handles =
+> -	sizeof(child_device_handles) / sizeof(child_device_handles[0]);
+> +	ARRAY_SIZE(child_device_handles);
+>  
+>  static const char *child_device_handle(struct context *context,
+>  				       uint16_t handle)
+> -- 
+> 2.56.1
+> 
