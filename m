@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F78606A31D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCDF606A31D
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2JTjQJt
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=btRRW6ZF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D2E5410E9C7;
-	Mon, 14 Dec 2026 08:01:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D72910F0E0
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:00:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40BCB10F32D;
+	Mon, 14 Dec 2026 08:03:45 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44E9110E1A3
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:02:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797235239; x=1828771239;
+ t=1797235358; x=1828771358;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:content-transfer-encoding:in-reply-to;
- bh=h0jXABI/bufVnXQtOUPO7D3moHASUeLOK5oKTa1wW+k=;
- b=h2JTjQJt4td5UKpTfPW/FVlPIieKsDjQHNr86uH1oXrB6cw7i9IkGB7J
- UohKazJTNAXPp0eV/pjxbiR7JU1/OSyCx6tiMpE4C2H34SzFmftiIc4nj
- yCWiwMpMOVmC3tC6x/9g5sQQ/hNxXZ+fVz3ZgjBoGPsEP0EbkcvMEDG98
- 3rjPfGoM/EbJbgkffmtrOIG6FFbAtI2Tm/rjSKpDiAYcZ7bESh+ICg9uK
- jHZ5XY3kOC67ir2gZ81Z4EG5XVVSUGkU+loBBVbF+L+1eJTNpT31Vw5fP
- QSEK+MwzMyKxww1mpS3Ldkyo1GfRq2RyU1yhhLbZBFp6fITTU3iJzJI9n A==;
-X-CSE-ConnectionGUID: Zr5zCwOfTVSVNHyk2emWQA==
-X-CSE-MsgGUID: Kiy3g0toQ9qQ0dpfgVzqUw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6163801"
+ bh=yqqdbC7uxYlJbc0+Bb5jtTGQ6XXeUVwuqV3N1ryJIyc=;
+ b=btRRW6ZFWX6SpcmPwnozPHEyjaarCMdjG4S0neofCqLav5DPtOkHBrT5
+ XVoKDHUSiy6gx3lc9VltvOEdMXC4bbjU992UewX40mtIC9WlDVhqjz08j
+ NANW3p+oU+uA7VeItbbrnnog1eEknlJ4zLOY51kV+QAG/zmy2uGv9R6n3
+ k2OoQEEWY/Rcg7KbfPC944YHTt0TYkp+HS8XDqZUShNi/sPFRAUgGyeNR
+ IOwv57eb1pIEvhWoNFIQOK3jiTldrjW5WvSp196qzQjDBonyN0iNl9XGi
+ eDW6yFO4uJAc5/nFtWdZyW4xqdJP5Cd7QVZSnPfUhbssoOKGtHVEzgGor w==;
+X-CSE-ConnectionGUID: PN0lpAU5T4yO2+IBFGWyTw==
+X-CSE-MsgGUID: aWP5qu8CRX23zSSTVI/XIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6134697"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6163801"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:00:38 -0800
-X-CSE-ConnectionGUID: wK1rTgbiS7SujpQnfDV5Mw==
-X-CSE-MsgGUID: SxmuU/1mTH26rP2sROcN9A==
+   d="scan'208";a="6134697"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 00:02:37 -0800
+X-CSE-ConnectionGUID: KeYAaohVRpm3+x1JEhNdSA==
+X-CSE-MsgGUID: NO9vZQk5RNS3bivPonlKig==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="8060484"
+   d="scan'208";a="18197559"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.138])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:00:36 -0800
-Date: Mon, 14 Dec 2026 09:00:33 +0100
+ 14 Dec 2026 00:02:35 -0800
+Date: Mon, 14 Dec 2026 09:02:33 +0100
 From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>
 Cc: igt-dev@lists.freedesktop.org, 
  Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>
-Subject: Re: [PATCH 02/16] lib/gpu_cmds: pass shader to
- xe*_fill_interface_descriptor
-Message-ID: <4ubscx6yhrsgixqe335e2kyenx3tcxhmhoorxvx33vxqgtiz2o@tqctx2v2verz>
+Subject: Re: [PATCH 03/16] lib/gpu_cmds: pass shader to
+ xehp_emit_state_compute_mode
+Message-ID: <3xoljb7z63miry4qzpjrxu4c5n7rvxucvpk4o4mhsc26k6kojv@7e4lgkuna5fl>
 References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
- <20261211-xe3p_lib_changes-v1-2-93a5a8f34274@intel.com>
+ <20261211-xe3p_lib_changes-v1-3-93a5a8f34274@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211-xe3p_lib_changes-v1-2-93a5a8f34274@intel.com>
+In-Reply-To: <20261211-xe3p_lib_changes-v1-3-93a5a8f34274@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,12 +77,10 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 03:30:54PM +0100, Andrzej Hajda wrote:
-> xe*_fill_interface_descriptor uses already multiple fields from
-> gpgpu_shader and will use more in the future.
-> Passing the shader as an argument will allow avoid:
-> - extending argument list of the function every time new setting is added,
-> - using workarounds, like patching interface descriptor later.
+On Fri, Dec 11, 2026 at 03:30:55PM +0100, Andrzej Hajda wrote:
+> xehp_emit_state_compute_mode already uses two fields from the shader.
+> In the future it will require more. Passing shader as the argument will
+> allow to avoid constant refactoring and args inflation.
 
 Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
 
@@ -92,164 +90,119 @@ Zbigniew
 > 
 > Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 > ---
->  lib/gpgpu_fill.c              |  6 ++----
->  lib/gpgpu_shader.c            |  6 ++----
->  lib/gpu_cmds.c                | 15 +++++----------
->  lib/gpu_cmds.h                |  9 ++++-----
->  tests/intel/xe_cw_post_sync.c |  6 ++----
->  5 files changed, 15 insertions(+), 27 deletions(-)
+>  lib/gpgpu_fill.c              |  4 ++--
+>  lib/gpgpu_shader.c            |  4 ++--
+>  lib/gpu_cmds.c                | 10 +++++-----
+>  lib/gpu_cmds.h                |  2 +-
+>  tests/intel/xe_cw_post_sync.c |  4 ++--
+>  5 files changed, 12 insertions(+), 12 deletions(-)
 > 
 > diff --git a/lib/gpgpu_fill.c b/lib/gpgpu_fill.c
-> index 855dd5fdc2c6..ccc3754f4052 100644
+> index ccc3754f4052..d5e6f6a999df 100644
 > --- a/lib/gpgpu_fill.c
 > +++ b/lib/gpgpu_fill.c
-> @@ -458,8 +458,7 @@ void xehp_gpgpu_fillfunc(int fd,
->  	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
->  
->  	kernel = __xehp_gpgpu_kernel(fd, buf);
-> -	xehp_fill_interface_descriptor(ibb, buf, kernel->instr,
-> -				       kernel->size * 4, &idd);
-> +	xehp_fill_interface_descriptor(ibb, buf, kernel, &idd);
->  	gpgpu_shader_destroy(kernel);
->  
->  	intel_bb_ptr_set(ibb, 0);
-> @@ -498,8 +497,7 @@ void xe3p_gpgpu_fillfunc(int fd,
->  	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
->  
->  	kernel = __xe3p_gpgpu_kernel(fd);
-> -	xe3p_fill_interface_descriptor(ibb, buf, kernel->instr,
-> -				       kernel->size * 4, &idd);
-> +	xe3p_fill_interface_descriptor(ibb, kernel, &idd);
->  	gpgpu_shader_destroy(kernel);
->  
->  	intel_bb_ptr_set(ibb, 0);
+> @@ -467,7 +467,7 @@ void xehp_gpgpu_fillfunc(int fd,
+>  	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+>  		  PIPELINE_SELECT_GPGPU);
+>  	xehp_emit_state_base_address(ibb);
+> -	xehp_emit_state_compute_mode(ibb, false, 0);
+> +	xehp_emit_state_compute_mode(ibb, kernel);
+>  	xehp_emit_state_binding_table_pool_alloc(ibb);
+>  	xehp_emit_cfe_state(ibb, THREADS);
+>  	xehp_emit_compute_walk(ibb, x, y, width, height, &idd, color);
+> @@ -506,7 +506,7 @@ void xe3p_gpgpu_fillfunc(int fd,
+>  	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+>  		  PIPELINE_SELECT_GPGPU);
+>  	xe3p_emit_state_base_address(ibb);
+> -	xehp_emit_state_compute_mode(ibb, false, 0);
+> +	xehp_emit_state_compute_mode(ibb, kernel);
+>  	xe3p_emit_fill_compute_walk2(ibb, buf->width * buf->bpp / 8, buf->height,
+>  				     xe_canonical_va(fd, buf->addr.offset),
+>  				     x, y, width, height, &idd, color);
 > diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-> index c0f7214e4874..a86d62dc456f 100644
+> index a86d62dc456f..b5c219eeb5ba 100644
 > --- a/lib/gpgpu_shader.c
 > +++ b/lib/gpgpu_shader.c
-> @@ -168,8 +168,7 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
+> @@ -186,7 +186,7 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
+>  	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+>  		     PIPELINE_SELECT_GPGPU);
+>  	xehp_emit_state_base_address(ibb);
+> -	xehp_emit_state_compute_mode(ibb, shdr->vrt != VRT_DISABLED, 0);
+> +	xehp_emit_state_compute_mode(ibb, shdr);
+>  	xehp_emit_state_binding_table_pool_alloc(ibb);
+>  	xehp_emit_cfe_state(ibb, xe_query_eu_thread_count(ibb->fd, 0));
 >  
->  	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
+> @@ -232,7 +232,7 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
+>  	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+>  		     PIPELINE_SELECT_GPGPU);
+>  	xe3p_emit_state_base_address(ibb);
+> -	xehp_emit_state_compute_mode(ibb, shdr->vrt != VRT_DISABLED, shdr->exceptions);
+> +	xehp_emit_state_compute_mode(ibb, shdr);
 >  
-> -	xehp_fill_interface_descriptor(ibb, target, shdr->instr,
-> -				       4 * shdr->size, &idd);
-> +	xehp_fill_interface_descriptor(ibb, target, shdr, &idd);
->  	idd.desc2.illegal_opcode_exception_enable = shdr->illegal_opcode_exception_enable;
->  	idd.desc5.num_threads_in_tg = shdr->num_threads_in_tg;
->  
-> @@ -221,8 +220,7 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
->  
->  	intel_bb_add_intel_buf(ibb, target, true);
->  	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
-> -	xe3p_fill_interface_descriptor(ibb, target, shdr->instr,
-> -				       4 * shdr->size, &idd);
-> +	xe3p_fill_interface_descriptor(ibb, shdr, &idd);
->  	idd.dw02.illegal_opcode_exception_enable = shdr->illegal_opcode_exception_enable;
->  	if (sip && sip->size)
->  		sip_offset = fill_sip(ibb, sip->instr, 4 * sip->size);
+>  	if (sip_offset) {
+>  		struct drm_i915_gem_exec_object2 *object =
 > diff --git a/lib/gpu_cmds.c b/lib/gpu_cmds.c
-> index 4bf207202ee8..cc2ded19215d 100644
+> index cc2ded19215d..86f58ca5fe20 100644
 > --- a/lib/gpu_cmds.c
 > +++ b/lib/gpu_cmds.c
-> @@ -22,6 +22,7 @@
->   *
->   */
->  
-> +#include "gpgpu_shader.h"
->  #include "gpu_cmds.h"
->  #include "intel_mocs.h"
->  #include "xe/xe_util.h"
-> @@ -880,20 +881,16 @@ void xelp_emit_vfe_state(struct intel_bb *ibb, uint32_t threads,
->  			      curbe_size, legacy_mode);
+> @@ -1008,17 +1008,17 @@ xehp_emit_cfe_state(struct intel_bb *ibb, uint32_t threads)
+>  	intel_bb_out(ibb, 0);
 >  }
 >  
-> -/*
-> - * XEHP
-> - */
->  void
->  xehp_fill_interface_descriptor(struct intel_bb *ibb,
->  			       struct intel_buf *dst,
-> -			       const uint32_t kernel[][4],
-> -			       size_t size,
-> +			       const struct gpgpu_shader *shdr,
->  			       struct xehp_interface_descriptor_data *idd)
+> -void
+> -xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions)
+> +void xehp_emit_state_compute_mode(struct intel_bb *ibb, struct gpgpu_shader *shdr)
 >  {
->  	uint32_t binding_table_offset, kernel_offset;
+> -
+>  	uint32_t dword_length = intel_graphics_ver(ibb->devid) >= IP_VER(20, 0);
 >  
->  	binding_table_offset = fill_binding_table(ibb, dst);
-> -	kernel_offset = gen7_fill_kernel(ibb, kernel, size);
-> +	kernel_offset = gen7_fill_kernel(ibb, shdr->instr, 4 * shdr->size);
+>  	intel_bb_out(ibb, XEHP_STATE_COMPUTE_MODE | dword_length);
+> -	intel_bb_out(ibb, vrt ? (0x10001) << 10 : 0); /* Enable variable number of threads */
+> +	intel_bb_out(ibb, (shdr->vrt != VRT_DISABLED)
+> +				? (0x10001 << 10) /* Enable variable number of threads */
+> +				: 0);
 >  
->  	memset(idd, 0, sizeof(*idd));
->  	idd->desc0.kernel_start_pointer = (kernel_offset >> 6);
-> @@ -912,14 +909,12 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
+>  	if (dword_length)
+> -		intel_bb_out(ibb, exceptions);
+> +		intel_bb_out(ibb, shdr->exceptions);
+>  }
 >  
 >  void
->  xe3p_fill_interface_descriptor(struct intel_bb *ibb,
-> -			       struct intel_buf *dst,
-> -			       const uint32_t kernel[][4],
-> -			       size_t size,
-> +			       const struct gpgpu_shader *shdr,
->  			       struct xe3p_interface_descriptor_data *idd)
->  {
->  	uint64_t kernel_offset;
->  
-> -	kernel_offset = gen7_fill_kernel(ibb, kernel, size);
-> +	kernel_offset = gen7_fill_kernel(ibb, shdr->instr, 4 * shdr->size);
->  	kernel_offset += ibb->batch_offset;
->  	kernel_offset = xe_canonical_va(ibb->fd, kernel_offset);
->  
 > diff --git a/lib/gpu_cmds.h b/lib/gpu_cmds.h
-> index 5f0b0d688d84..ddfe0da656cc 100644
+> index ddfe0da656cc..5737dd4bc77a 100644
 > --- a/lib/gpu_cmds.h
 > +++ b/lib/gpu_cmds.h
-> @@ -39,6 +39,8 @@
->  #include "intel_bufops.h"
->  #include <assert.h>
->  
-> +struct gpgpu_shader;
-> +
->  struct xe3p_cw2_interrupt_data {
->  	uint32_t post_sync_op;
->  	uint64_t post_sync_addr;
-> @@ -132,8 +134,7 @@ gen7_emit_media_objects(struct intel_bb *ibb,
->  void
->  xehp_fill_interface_descriptor(struct intel_bb *ibb,
->  			       struct intel_buf *dst,
-> -			       const uint32_t kernel[][4],
-> -			       size_t size,
-> +			       const struct gpgpu_shader *shdr,
+> @@ -138,7 +138,7 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
 >  			       struct xehp_interface_descriptor_data *idd);
 >  
 >  void
-> @@ -141,9 +142,7 @@ xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions
+> -xehp_emit_state_compute_mode(struct intel_bb *ibb, bool vrt, uint32_t exceptions);
+> +xehp_emit_state_compute_mode(struct intel_bb *ibb, struct gpgpu_shader *shdr);
 >  
 >  void
 >  xe3p_fill_interface_descriptor(struct intel_bb *ibb,
-> -			       struct intel_buf *dst,
-> -			       const uint32_t kernel[][4],
-> -			       size_t size,
-> +			       const struct gpgpu_shader *shdr,
->  			       struct xe3p_interface_descriptor_data *idd);
->  
->  void
 > diff --git a/tests/intel/xe_cw_post_sync.c b/tests/intel/xe_cw_post_sync.c
-> index 49d2c2e871b8..b679b0f29d57 100644
+> index b679b0f29d57..bcd0ed6e3dfa 100644
 > --- a/tests/intel/xe_cw_post_sync.c
 > +++ b/tests/intel/xe_cw_post_sync.c
-> @@ -142,10 +142,8 @@ static void *thread1_fn(void *arg)
+> @@ -150,7 +150,7 @@ static void *thread1_fn(void *arg)
+>  		     PIPELINE_SELECT_GPGPU);
 >  
->  	intel_bb_ptr_set(ibb, BATCH_STATE_SPLIT);
+>  	xe3p_emit_state_base_address(ibb);
+> -	xehp_emit_state_compute_mode(ibb, shader1->vrt != VRT_DISABLED, 0);
+> +	xehp_emit_state_compute_mode(ibb, shader1);
 >  
-> -	xe3p_fill_interface_descriptor(ibb, short_buf, shader1->instr,
-> -				       4 * shader1->size, &idd1);
-> -	xe3p_fill_interface_descriptor(ibb, poll_buf, shader2->instr,
-> -				       4 * shader2->size, &idd2);
-> +	xe3p_fill_interface_descriptor(ibb, shader1, &idd1);
-> +	xe3p_fill_interface_descriptor(ibb, shader2, &idd2);
+>  	inline_data1 = intel_bb_ptr(ibb) + 4 * 32;
+>  	width = w_dim.x * 16;
+> @@ -165,7 +165,7 @@ static void *thread1_fn(void *arg)
+>  			 xe_canonical_va(t_data->fd, short_buf->addr.offset),
+>  			 short_buf, w_dim.x);
 >  
->  	intel_bb_ptr_set(ibb, 0);
->  	intel_bb_out(ibb, GEN7_PIPELINE_SELECT | GEN9_PIPELINE_SELECTION_MASK |
+> -	xehp_emit_state_compute_mode(ibb, shader2->vrt != VRT_DISABLED, 0);
+> +	xehp_emit_state_compute_mode(ibb, shader2);
+>  	inline_data2 = intel_bb_ptr(ibb) + 4 * 32;
+>  	xe3p_emit_compute_walk2(ibb, 0, 0, width, w_dim.y, &idd2,
+>  				w_dim.x * w_dim.y, NULL);
 > 
 > -- 
 > 2.55.0
