@@ -2,63 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688AB606A31D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309CA606A682
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 08:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gPKPXHgU
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XXPxzXmG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1DE4D10E9C7;
-	Mon, 14 Dec 2026 08:09:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE8E910E0DE
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:08:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D431E10E43C;
+	Mon, 14 Dec 2026 08:19:13 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A810910E43C
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:18:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797235705; x=1828771705;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=RNt8bSxo/pmb6xn3tUvc0BNkzfDdatGDs7y5IRZkUQ4=;
- b=gPKPXHgU9lhAROA5i2Nge2/Ay+XJk5PdEQOWAJQnRs+Jp3kDHf0+4mil
- kNEV+9zG5zqtMp4YDpIZg92etQfUIAg636HaCYfzLPp5mw6uBS5VTZS6O
- 8NDvm0O5+mivO5KpIszTFnq71FjSt1v/Tj+kCxk+qCcICEl7vaNOBKe0z
- XwiAjIqwG4N3q3uRMG/UlmnAXMIxce3GR/dLv0pROWI/LQ3lU30HqnHGf
- MaKOcb239GyeyS8iBXoPfzW0Jq1qIt0aloNt0SPc8cEk+hiL1VszMqhd6
- cw7/r9TXtzBRrhmvIgAU06CENuZiqFGb+4V0ugePeQXFdKrYG6sL4sbmT w==;
-X-CSE-ConnectionGUID: df58FU6DRYCkSFLczteDPg==
-X-CSE-MsgGUID: xBA3tjXxRzycXcKTfdMEqQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6175548"
+ t=1797236285; x=1828772285;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=U+E77fBJxVrWfJsP1BshOr0PUCDTBt3spfdQMKYxrXs=;
+ b=XXPxzXmGoYZ8FE8rElFIm4lcCgtmtjVxyEPLoMd8MMFDXXc0aVTDG5sm
+ jGBPw1YHke7BuO4k93O68f+vC3pgSzeeUZpmO1HSNdoPVJhYiJTCCcqjc
+ niTeF0dSl49+4Yz9vOTy5e4TSyHO1AwKcl2O1YkZ61SYUoZsCIhhWW0r0
+ DVf4SedODjFx+jX1vl9hhAkRBmZ3C+3XfKc/XgqophDj9XlRnNQbu6sEp
+ 926igK/YvlbzDnHmJeXsYfiQhsp4RY5Fvm/IeQsgN9y3BTgZM1hwdDhKW
+ IyTev0ggfT/lygrIkdJcNETz8aNUtJTU22b24nfU2WdOAv8uP3lfKQoY9 w==;
+X-CSE-ConnectionGUID: lfncKWWRSDaLG8P3gXUNMQ==
+X-CSE-MsgGUID: aVRI89fiTEKD9xq2eecKkw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6282428"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6175548"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:08:25 -0800
-X-CSE-ConnectionGUID: Rh16tDcpRTWLm5gnObazgA==
-X-CSE-MsgGUID: LKlVjWKMSUWeZB8jm3L6wA==
+   d="scan'208";a="6282428"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 00:18:05 -0800
+X-CSE-ConnectionGUID: GQDSGAzTS2mltpiE0Pu44g==
+X-CSE-MsgGUID: evLcqKBnRRyS88mVBXvBsg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17016077"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.138])
+   d="scan'208";a="16575511"
+Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 00:08:22 -0800
-Date: Mon, 14 Dec 2026 09:08:20 +0100
-From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>
-Cc: igt-dev@lists.freedesktop.org, 
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
- Jakub Legowski <jakub.legowski@intel.com>
-Subject: Re: [PATCH 06/16] lib/iga64_macros: provide non-regioning version of
- payload macros
-Message-ID: <ib4cr6y7yyn5leg2tcswey2urmajuokcpta64kdnzt5zzersm3@ttkqnk63cegm>
-References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
- <20261211-xe3p_lib_changes-v1-6-93a5a8f34274@intel.com>
+ 14 Dec 2026 00:18:04 -0800
+From: Sobin Thomas <sobin.thomas@intel.com>
+To: igt-dev@lists.freedesktop.org,
+	nishit.sharma@intel.com
+Cc: priyanka.dandamudi@intel.com, matthew.brost@intel.com,
+ kamil.konieczny@intel.com, Sobin Thomas <sobin.thomas@intel.com>
+Subject: [PATCH i-g-t v10 0/6] Add BO Allocation and VM Bind stress infra
+Date: Mon, 14 Dec 2026 08:17:51 +0000
+Message-ID: <20261214081757.801463-1-sobin.thomas@intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211-xe3p_lib_changes-v1-6-93a5a8f34274@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,135 +63,35 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 03:30:58PM +0100, Andrzej Hajda wrote:
-> In some contexts (mad instruction) different regioning should be used.
-> Dropping regioning and type in macros allows to customize it per user.
+This series adds the base BO allocation infra for excercising Xe VM
+Bind/Unbind with varying BO Sizes and execution workloads
 
-Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+This infra supports individual and array VM binds, random sized BO
+allocation , threaded execution across engines, unaligned VA access and
+leak/eviction scenarios
 
---
-Zbigniew
+Sobin Thomas (6):
+  lib/xe: Add __xe_vm_bind_array() returning errno
+  tests/intel: Add BO allocation stress coverage
+  tests/intel: Add random-size BO leak tests
+  tests/intel: Add array-of-binds random-size allocation tests
+  tests/intel: Add threaded random-size allocation stress tests
+  tests/intel: Add oversubscribe concurrent bind stress subtest
 
-> 
-> Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
-> ---
->  lib/gpgpu_fill.c.gen.iga64_codes.c                |  2 +-
->  lib/gpgpu_shader.c.gen.iga64_codes.c              |  2 +-
->  lib/iga64_macros.h                                | 22 ++++++++++++++--------
->  tests/intel/xe_eudebug_online.c.gen.iga64_codes.c |  2 +-
->  tests/intel/xe_exec_sip.c.gen.iga64_codes.c       |  2 +-
->  tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c |  2 +-
->  6 files changed, 19 insertions(+), 13 deletions(-)
-> 
-> diff --git a/lib/gpgpu_fill.c.gen.iga64_codes.c b/lib/gpgpu_fill.c.gen.iga64_codes.c
-> index f54c32afaa25..dce3d4ba289f 100644
-> --- a/lib/gpgpu_fill.c.gen.iga64_codes.c
-> +++ b/lib/gpgpu_fill.c.gen.iga64_codes.c
-> @@ -3,7 +3,7 @@
->  
->  #include "gpgpu_shader.h"
->  
-> -#define MD5_SUM_IGA64_ASMS 6bc130f820f6031eb017bb5945f612c0
-> +#define MD5_SUM_IGA64_ASMS c111f799d2e16a48b151d3b560a3aac3
->  
->  struct iga64_template const iga64_code_xe3p_gpgpu_fill[] = {
->  	{ .gfx_ver = 3500, .size = 144, .code = (const uint32_t []) {
-> diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
-> index 25621f9366a9..ab545b1a672c 100644
-> --- a/lib/gpgpu_shader.c.gen.iga64_codes.c
-> +++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
-> @@ -3,7 +3,7 @@
->  
->  #include "gpgpu_shader.h"
->  
-> -#define MD5_SUM_IGA64_ASMS 2e95a2f5bfc69c6a74f2fb4569ba3fc4
-> +#define MD5_SUM_IGA64_ASMS e8a4a5e7e962d037f8d101329dd25f64
->  
->  struct iga64_template const iga64_code_read_a64_d32[] = {
->  	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
-> diff --git a/lib/iga64_macros.h b/lib/iga64_macros.h
-> index 79d585cb683c..9ccc8ebbde34 100644
-> --- a/lib/iga64_macros.h
-> +++ b/lib/iga64_macros.h
-> @@ -17,17 +17,23 @@
->  #endif
->  
->  /* GPGPU_R0Payload fields, Bspec: 55396, 56587 */
-> -#define R0_TGIDX r0.1:ud
-> -#define R0_TGIDY r0.6:ud
-> -#define R0_FFTID r0.5:ud
-> +#  define TGID_X r0.1
-> +#  define TGID_Y r0.6
-> +#  define R0_TGIDX TGID_X:ud
-> +#  define R0_TGIDY TGID_Y:ud
-> +#  define R0_FFTID r0.5:ud
->  
-> -/* Inline data from COMPUTE_WALKER*, Bspec: 47203, 73584
-> +/* Inline data from COMPUTE_WALKER*, Bspec: 47203
->   * Filled by __xe*_gpgpu_execfunc.
->   */
-> -#define R1_TGT_ADDRESS r1.0:uq
-> -#define R1_TGT_WIDTH r1.2:ud
-> -#define R1_TGT_HEIGHT r1.3:ud
-> -#define R1_DIM_X r1.4:ud
-> +#  define TGT_ADDRESS r1.0
-> +#  define TGT_WIDTH r1.2
-> +#  define TGT_HEIGHT r1.3
-> +#  define DIM_X r1.4
-> +#  define R1_TGT_ADDRESS TGT_ADDRESS:uq
-> +#  define R1_TGT_WIDTH TGT_WIDTH:ud
-> +#  define R1_TGT_HEIGHT TGT_HEIGHT:ud
-> +#  define R1_DIM_X DIM_X:ud
->  
->  #define SET_SHARED_MEDIA_BLOCK_MSG_HDR(dst, y, width)	\
->  (W)	mov (8)		dst.0:ud	0x0:ud		;\
-> diff --git a/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c b/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
-> index 9b97c8ef8ec8..e6427b5604ba 100644
-> --- a/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
-> +++ b/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
-> @@ -3,7 +3,7 @@
->  
->  #include "gpgpu_shader.h"
->  
-> -#define MD5_SUM_IGA64_ASMS 30e6842da49b20a25956f297e7d6ed6b
-> +#define MD5_SUM_IGA64_ASMS 574b0a8fc7663205d08a40fd01652d70
->  
->  struct iga64_template const iga64_code_store_sr0_0[] = {
->  	{ .gfx_ver = 3500, .size = 52, .code = (const uint32_t []) {
-> diff --git a/tests/intel/xe_exec_sip.c.gen.iga64_codes.c b/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
-> index 8d6be234331e..37560976e743 100644
-> --- a/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
-> +++ b/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
-> @@ -3,7 +3,7 @@
->  
->  #include "gpgpu_shader.h"
->  
-> -#define MD5_SUM_IGA64_ASMS f580d50b24d551b8ef2f5f1fa0ad7d43
-> +#define MD5_SUM_IGA64_ASMS 6a7e389099486480abcfab7fbf536427
->  
->  struct iga64_template const iga64_code_xe_exec_sip_illegal[] = {
->  	{ .gfx_ver = 1250, .size = 8, .code = (const uint32_t []) {
-> diff --git a/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c b/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
-> index 8ed55e2dc758..a5bc7f1495ad 100644
-> --- a/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
-> +++ b/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
-> @@ -3,7 +3,7 @@
->  
->  #include "gpgpu_shader.h"
->  
-> -#define MD5_SUM_IGA64_ASMS c9681e16fe48f96df83a486d696d0af3
-> +#define MD5_SUM_IGA64_ASMS 31aabb33d87acd0369d32ac8d6696a7c
->  
->  struct iga64_template const iga64_code_xe_l2_prefetch_fault_prefetch[] = {
->  	{ .gfx_ver = 3500, .size = 28, .code = (const uint32_t []) {
-> 
-> -- 
-> 2.55.0
-> 
+ lib/xe/xe_ioctl.c         |   22 +-
+ lib/xe/xe_ioctl.h         |    4 +
+ tests/intel/xe_bo_alloc.c | 1615 +++++++++++++++++++++++++++++++++++++
+ tests/meson.build         |    1 +
+ 4 files changed, 1637 insertions(+), 5 deletions(-)
+ create mode 100644 tests/intel/xe_bo_alloc.c
+
+-- 
+2.55.0
+
