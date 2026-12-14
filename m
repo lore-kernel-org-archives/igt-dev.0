@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06299606A31D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:15:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1608606A31D
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JH85i+kX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdDeBHwj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B053410E0A8;
-	Mon, 14 Dec 2026 06:15:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2068710E0A8
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 06:14:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5756710E080;
+	Mon, 14 Dec 2026 06:16:52 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 346BD10E0A8
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 06:15:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797228885; x=1828764885;
+ t=1797228938; x=1828764938;
  h=message-id:date:subject:to:references:from:in-reply-to:
  content-transfer-encoding:mime-version;
- bh=oTwkXT5Vc7oH84oa21FlCpRTeov7XlV5i1FJSzl0kSM=;
- b=JH85i+kXU+sKJmD/1lSjCfHYl3WKNXn4x+LYKU/2PtSveNIeSCHMr4/R
- 8LQj34cn9HWBR2qW4tyz15GRiEnk4ZFKYp9cNHc3ZEHwDD7RVT28HAqpN
- fXTkWCLI0dCdVIU15GHSJvU1ImS3Q/T0G7LExrS75AdSXZw5su7rAAKD9
- uh/D1PYLxe4DFIhVhUc6g+wU9frJLq73eKW1CdWzi/LDTNH8c6KPWfuh/
- ox6R2EZV7fpUGkQ1+hnqGsWmKbCSNiK11zWrLym1ySznRTpJqQF+4e3Nl
- iFajd0cyldz7wxGmLKxph+6KEBRxHp8iFIoHYHDIKJyhNF5dr7prmCoII w==;
-X-CSE-ConnectionGUID: rez/27bASw+5R/aUxWL+wg==
-X-CSE-MsgGUID: RfjHdkQpTRK8+r6NYHld1A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6112315"
+ bh=+pmX8OeUTogoWqbbtcFQxAI3YDqaFAHCiqXbwvNfAjA=;
+ b=bdDeBHwjAl+2KkjTIAJg/jdoCUmj43+p0b3IDuhjtqg77NXjGK9EOLVu
+ 5iTd5BK6HeH9kLSkw0BDJYwIf4Ls/+WDTANiQn4/IF7DG2u6sVDYMx3U9
+ bfaCG6QkvMkI9nUcXKp0O8VdoHs3ioytIorvVMI6mnnjiq0E9Jv26LLfI
+ 0gdtC17m2w4CMDn0iN4RVeZCxNLY0Y/8PPzpXxN4s1bALhr7PksYAx1pm
+ sQGbG2Wr9ukl6Lv55jqvMTVyH8mO569KMcRix3TROqQFQFNnkB/HqPpTU
+ icV37gpUKnfCXIXI7gcQ8vodzflFlyb9hVTXKwZj5xZ3d8mnWIUmsUG8D g==;
+X-CSE-ConnectionGUID: oSj7K5lYRqe8ozvaXX3w+g==
+X-CSE-MsgGUID: dHgvFOSdSmKRIK9rIN/1TQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6113842"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6112315"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 22:14:40 -0800
-X-CSE-ConnectionGUID: DUfXwFkPQMOLI0C13tUntw==
-X-CSE-MsgGUID: RPvK14VkRdyiR3UJKxGuuw==
+   d="scan'208";a="6113842"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 13 Dec 2026 22:15:37 -0800
+X-CSE-ConnectionGUID: iifjp5WXQ8qWV95ywprZGQ==
+X-CSE-MsgGUID: di1+tl7qRiKSj1wkBxML5w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16687304"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 13 Dec 2026 22:14:40 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+   d="scan'208";a="16314454"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+ by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 13 Dec 2026 22:15:36 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 22:14:39 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ 15.2.2562.58; Sun, 13 Dec 2026 22:15:36 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 13 Dec 2026 22:14:39 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.39) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Sun, 13 Dec 2026 22:15:36 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.5) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 22:14:39 -0800
+ 15.2.2562.57; Sun, 13 Dec 2026 22:15:35 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hwAPYoaBuHK1b8D3UzzSzyEG2Mc7CDeYb9RsoegcYymYjfE7mUZ/rbaoxNvfhoq3gcqZPD1eIjDa95+9kZxro0FkijCPmRIocHEHklw1qL3AAExFLpr5TckshqqjkmGkM98mLbnDsPk/6zP1nxmHNk6sgAldzngcojvZQMxBnwS5tHe7ztdHtkkwnjy/GpniQfcPwB+2dEE1o65IIfcCW3473wBuzgEtue3fPO2dGbr83FL9xoTLIkoWGGtD+2NHnYHbqLVadYJZQsz0jHtkaRr89vWXg6HkR2Z8ZSbMk6ip3lazNR18uV7frCDAh0RIqL3VuajH+a9OChpOT6mx6w==
+ b=Hh5Du2MDZBLmo6dnavKMcG7bRrZ5qxVOxLv9YECcSZ9bj4SpJmMRmBsXp0joRLu/sHhsKsQhqpiD7K4KpJWMbtHOblvU9gUPp5Fk76hUxwdyhWkSs2Ab1xaNrgElwDG+ZT3iqjq4pm631tOBpLFaGPhjX6H7itfqInHTOJaqoAUOrU33VO46dsByTAmiPALWca72ER+22hYR8BvJloCUwq858yPjJzMi7RPJvEid2DSvX0AUcejfbBFOHajO/DIne5jySbGy+VdTLj9XLYsmZHDTeVxXQ8FMKD7euI2Anbu6gkXx7+vXP/bfeP44mcsCi3YZgf/X3RrTNx1x3RH9zg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oTwkXT5Vc7oH84oa21FlCpRTeov7XlV5i1FJSzl0kSM=;
- b=ex9RM3xUTC9N6fMuvX7pRn32VX6SwtQ8ybvQEpGHpaX6EGQ6U9UjH5ZQjDxqxXadmo8GsREpBS8y0y/Z2Pem/hD16un4xkeR+1d0hv4ZLZw0o5iO8Ua6/rhT9FPERwI2Qp1jJMMMytMt8ptnEh4gT/ApGPSbwO0DP9BufdjHP1wcHtNIAVNux7095vDG4muk6F9sbPvw4T/HXnstxJ1v/8zIxCKuaqZRjNaJ675C9podUfUY9agXEIs/nlDiCq9+nN6yhLW7YNoWWDETA7VLA1oMKeM1nJ0s2yUO90QMMwFoTxg/ZXWKJ7ULGFaeqUxiz84/we8UpnQZfS52780HvA==
+ bh=+pmX8OeUTogoWqbbtcFQxAI3YDqaFAHCiqXbwvNfAjA=;
+ b=UCKVwPN1CCXK2qhGccz6MYw8IecpPMeXdZOaJdIuWAuXhKXQBlC8nMNfZDcZI4LBUe08rxmnh9/YJ1KNK1Wue3Zf5OqfFN6UKHecI3EGSHmq9ITG1gdATPmgE8DU8V/tXM0qMXkxz3CC+n99gPa83hMLk64Rz3k3xNSpys4UH0eXknDYdPsj0bVd7fzmz158htSPubOLIog4nBQwBnz/0QuXL60Dtr9iANJgUNZTnnKLN8LaJgALyGUHaB/7ErcGzN54SMdUt1eAr2yv+fzY3kZnK8aHQC/JsRSr/FYaMwNcfavRrwVxZB/eK+FK0XQLWBXvPFCp4djDZKwvG4db4Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,92 +68,91 @@ Received: from IA3PR11MB9205.namprd11.prod.outlook.com (2603:10b6:208:573::7)
  by IA3PR11MB179642.namprd11.prod.outlook.com (2603:10b6:208:61f::7)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 06:14:36 +0000
+ 2026 06:15:29 +0000
 Received: from IA3PR11MB9205.namprd11.prod.outlook.com
  ([fe80::7a6a:5bf7:f1d9:dbe]) by IA3PR11MB9205.namprd11.prod.outlook.com
  ([fe80::7a6a:5bf7:f1d9:dbe%5]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 06:14:36 +0000
-Message-ID: <6198bb03-061f-47f2-99bf-3ab2fed2142e@intel.com>
-Date: Mon, 14 Dec 2026 11:44:28 +0530
+ 06:15:29 +0000
+Message-ID: <1f574ca6-e95b-4584-8e7d-0f1705412ca1@intel.com>
+Date: Mon, 14 Dec 2026 11:45:22 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/8] tests/intel/xe_oa: Check vm_ops->access on OA
- buffer mmaps across unbind
+Subject: Re: [PATCH v3 6/8] tests/intel/xe_oa: Check that blocked OA stream
+ waiters are woken up on unbind
 To: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
  <igt-dev@lists.freedesktop.org>
 References: <20261210231855.363995-10-umesh.nerlige.ramappa@intel.com>
- <20261210231855.363995-15-umesh.nerlige.ramappa@intel.com>
+ <20261210231855.363995-16-umesh.nerlige.ramappa@intel.com>
 Content-Language: en-US
 From: Shekhar Chauhan <shekhar.chauhan@intel.com>
-In-Reply-To: <20261210231855.363995-15-umesh.nerlige.ramappa@intel.com>
+In-Reply-To: <20261210231855.363995-16-umesh.nerlige.ramappa@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0321.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:21a::19) To IA3PR11MB9205.namprd11.prod.outlook.com
+X-ClientProxiedBy: MA5P287CA0313.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:21a::17) To IA3PR11MB9205.namprd11.prod.outlook.com
  (2603:10b6:208:573::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA3PR11MB9205:EE_|IA3PR11MB179642:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2f8ae625-0ae0-4b7e-c6d5-08df59a98708
+X-MS-Office365-Filtering-Correlation-Id: bdc1c692-420f-48e8-3a3a-08df59a9a6e7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
  ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|10067099003|56012099006|261022075727099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261022113327099003|261026140227099003|261026121527099003|261009223027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: qXgbLYDsIFPAzbjWuNUEj6fSNDMh5wy2fDsUdYymmi1qlYgG2EUY80BjOxZSRXWqmwX7o3/vjFWUDofLZ/0qtPwUu5QR4GrotpZwwEz7T5oCUzbtJaKWW284d7kxTrT8qmkn+5qZ9HzNL57Mu2kHNExnIPBoOQmghO+BgXw2zX8rYRGQoS1cfStbpVgM08XdypV50KRuq5NfdzJcL1VPaXlEmKKYTH78w+qX6y1R78xnahTCqHRt4QNHaAg5Zh5veyt3NpkZ9908xIl4EFuihMzOZGuhRC1xqpsFDT+4FHZdZMUtISS7TWhLnCnH+Td2PrulJ3GjBK9XpoKBisTglU5N2mUodExHjYfMUxWW8AJwSGnWDnfIxjORG6p/CerfnKG8nnbE0O84sr7ImkazpXCM40CrfW8T90PKNsYbekI2w4KwMM1O2QQJPd/FT7nIOPqOH326rEWFD//+W5v/r48MG7pcFZ0eGWtxQqZJg6Vtll2xq3MZ2eBvv2BAiqG4jMl5rzos6CqFQaIo+lRizF0yRXG+08CMrbxZZNp0mFgyrDM49fmQRkdwkS6XE030mtOkkpb/ulU1IDveeW09tG/W364MqDXuFHBIgGopwyBk6Dx3llEWYrUv1M8Ib7w2d5cugNPFyQr24GIN49f23/RA1VCoOtb3WfVYyKFiVxk=
+X-Microsoft-Antispam-Message-Info: SwD+YupTjg1p9reVE7VahtBtkrWpccB8X3Yxrk/8ejIdavMzuicDCfpQ9aaoDEposJgzHLnr9IFCGWp2cTwVyORozSyS6bvPtIJzIFzSI+gabZi8yKQX2pLcMMmUjY3cPC7B5Q8/V2zrTnZpMLqfammdnTYFwAnq/MYm0n8sHSAwfzACWPKn8P3QYGBs7CO7Mom9dEUkllDIJTgVGBek3pf91+j3eSU8yqEdHyhyOmxXPI1uOOMAtL/ALqx4K/6AlJp9EZn+UPLU8WYNvJkn29EH4PUUN6KYVWi96KwqoZUsZeZxFUeEYACF/7GEMmcuMj9q29u8zTLzl729c8u+klR2SIK3H/b3RyFitGggt4XLdHumcZ0DToIiFmbVO3LRc0Pv5NNL7RXz/O5/uLcB61tqMmaLjJglLsIXSNLXwMK7aNDLVYNWNkB+84q8/lh5zfXEDYoSXZ3qsDhmCVgnb93LjkREyy5PRLWWBeUVxAhWzTulGDMyuZzsEeUZ45W7jGkuxHw1xvB5JTfPVqDTfHVLZikpUxbKHu/v0XDgdHerK5nggOYTT+pDSayMhHEaRJk6U2+0gR7Nu7OO5XvjwfWaBtZk+zhs+pNgRHo0QFTIgeXLQEtutfaITGaWG/KDWLYEN8iN6rNt4LdhiPmaUQ52HMS/9WytIEMT/d+K2cI=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9205.namprd11.prod.outlook.com; PTR:; CAT:NONE;
  SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022113327099003)(261026140227099003)(261026121527099003)(261009223027099003)(11063799006)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V1Bsbk9FeEdtbUd5VWRwaWlteW9CSDJNTFBGbkg5ekN0bFMxYVRaRzNpVFhC?=
- =?utf-8?B?Vkk2K2Ria3VUSHNvaUh1TlZzbzdjY0NaUm02ZWNkeVYrSmxUZkQvQk9GOXZT?=
- =?utf-8?B?ZVl2NWJ3SE42TGordGFyaC9NaHZpWXpmYW9UeVBRNWVxWUVXWEwrWSs5TG5K?=
- =?utf-8?B?Z0NYMk1IeVkrMjhkRkR4NTJwT2ZaOXNJV3I1dE9vM2Nydk9sM09HWXpzWW5S?=
- =?utf-8?B?WXY1OHBaRWxlbnJVaVJ0bjQ1NWtzaUk1ZjB6MC9WaWZXbDNRTy9GSUYvbVhX?=
- =?utf-8?B?ajl3VFBpb3F5ZDlzY1pNZWVGV01CU3ZzS0drMWNJSzgzbUF1SWFEbnpjSmw5?=
- =?utf-8?B?UjhtMFBWQUFkaWFveGxpeFBFQ2VyMkEwWURIcnBvY0FkNWN5eUpCQk9KcXRr?=
- =?utf-8?B?S3ZFb2ZqTW1xNElLQUI2dXZ0M0NHajFRME44UVE0N1UrcWpodTlON3RlSGs2?=
- =?utf-8?B?Q0dxQm9ER2ZzYjF2ZktrbGFXblM4Qksyek83OXRSMW1Rc3hkRjNvNitTZ1A2?=
- =?utf-8?B?WWJBdXpzVUQvb2NLZndOQnZaNmVRNldYWHBkMVJrMDE4Q3NRQXlNNDJTVmJE?=
- =?utf-8?B?cjBNOWE1TTZSa2dzNkw0TndwUmFjRHl6bk5tUVAzTjBXNk50eVdoY003bDhq?=
- =?utf-8?B?T2JmY1hqTXFwN1c3Qy9aRU9nZzJOeFB3ZUo3Uk5ibDVucmd2YlZrNlJENlY1?=
- =?utf-8?B?M3JCK2tDMk4zWUVCQndLbHJMZXgzRHMvMlpOeHQxRHVwd2ZwcVg3UHhwQjRo?=
- =?utf-8?B?WTNkS0JYU2lHTTM4c2YxWk9vcEVhVUxTS2NDZWNSUHZqdEgyTVFkRnFRS3Nr?=
- =?utf-8?B?ajZFOHFRNUpDYjVZUlhSS3IzQmVMQjJXK2hBS091SFV3RlZDZE43Z285eDZa?=
- =?utf-8?B?R001V3gwRDVmVnloN1RLWmI4UGVyODRlNVpTSzAreDJaZ3lhd2d0cDJFQXB2?=
- =?utf-8?B?aEp2cUt6TVRSWWZZRkx4cnRVaWR1ZklodXdCK1RnT25UbGM5R21QT3RuaXFZ?=
- =?utf-8?B?K2VNVExpckh5cGJXUUdxRk5PQ21CN013NUIrNUM2TVU4eUZOSGlxR053OHNL?=
- =?utf-8?B?TWJidm82WDlKL0EvdEJwMXYzUGNraU1OQkZhOHFuajlPMldRa0V5NG9NamVL?=
- =?utf-8?B?amNWWTZqdWdkaS9JZGVpdWIxYjNuV29RMkdqV1dTMjRxNmdDOUVrV0hMUnZC?=
- =?utf-8?B?TGFYVVhUMEtqbDFJZDZ1M1Q4ZmJqdVZmZ0xZMWgrZjIvODNTd1ptVW85T0RX?=
- =?utf-8?B?bm8xWldqRHQ5T0VvR09BcEsvSmVEQXB0QTB4akpQc040L3NEZzMreS84Qyta?=
- =?utf-8?B?bWVHVWxvNEduZjVSRWtSaHlLKzdMaUZ4WExQQVpVMExKMVB0VFYzRVFNSytX?=
- =?utf-8?B?OGJxM3BtVWphSlpCS0FmcHd2Q2xXTk9MR1o1amU2cUZ2dG1tUUI3dlZQRVN6?=
- =?utf-8?B?cXJBeVhUSGxRQmVpN2hLSko3WXdlZlRoMko2ODlXNXFFNjcwMlcxZzdJWWVw?=
- =?utf-8?B?RUhmVW9saUFHSTkvR01Fa1BoVGpyYmNPVGRyZmJzMjk2cFBQZHZlRVpETGwv?=
- =?utf-8?B?ZEp1d0k4R25OdmtJZVhJdmJSL3JNNTl1a2JzWm9VaWxyKzY4TnNta3QwWVdU?=
- =?utf-8?B?YW9qVTZBWEU5VlpKSVltOUxabWl0MTJxQWd4cEl6dDNMWVo0YjdoMU1MTVdX?=
- =?utf-8?B?cUVFNWlCbVVkMThSa09tekV5TVhxa1JQL3dzNmpmbHZJRXF5cW95YXVYWG1S?=
- =?utf-8?B?YVFyNlQ3U0NQOUU1TkE2ZjAzY01zdTEzeHZVNlJ0ZU9ycTRmb1ZlVEpuTzhi?=
- =?utf-8?B?QSs2Yy9seG1TRnVtTCs5UUdma0pSYkNOdENQdWRNUUFwSUdZQzhsZi83SitC?=
- =?utf-8?B?SW1pc0hrQjVqSWZPK01jNXFHTVlwWWlOVkU2VTJmOEJKNG8yMUNWVnNWVUx4?=
- =?utf-8?B?TGRKWkVZY3pMQnF2Ly9IcjJ4L2xHSHJCMnQrUjJCMjBic2ZJd08vRnF5WjdV?=
- =?utf-8?B?TTE4N0ZDZ0h5SlNLYUFWREROTC85aEJuZ0tVMnl2YS8veVlUUDFNaG5YQTls?=
- =?utf-8?B?d1NMYkk3L2owckluTC9acGZZMlZ3K0tlWHE2eDBRUCtOV3cxWHZvdncrVE9L?=
- =?utf-8?B?WWhjQitqbUw4YmRidXBFTStHYmltZWRPS2thbGwvdWtDMmlpWnNNbjBnd2I4?=
- =?utf-8?B?NnhsQzFSWGVWYWFDOGtieEU4b1p4MW1rYllQTHhiTE5zL1ZpVjRCeE1QY05T?=
- =?utf-8?B?UHBBMFVYQS83dHU1aW42NXUzaTUyU01rMEpzYk5pVWhoNzFSWUVPZlRPazBN?=
- =?utf-8?B?NHpxUHdTNWExeFpvZE45VGdXdDBPcXRUay9HMVQvQUsyOWhFMm8xZmxXdFRP?=
- =?utf-8?Q?sLuw4jV8+l8Vgorc=3D?=
-X-Exchange-RoutingPolicyChecked: l+c8X/FN1t5WiNkqlcdiXCnLLajqp6ti5Lk4qIm6Np5xLb0H7T77r/Q5MeJkB8DUKzxi+Mku+i3iJuPPE+aBPMY/P28Og1XWanNmnQwyTQoT37Ciz94G7pt8Q0jxz7f6+jHcAxIVxo8gduTHNNIfiteBlFZf56kisoHJOkjIzCikHH0rknE3U0rv7yaynTBezQSbnrNoXJytfhiF66hi0l4HKAqB348wk3Alzd+C1YUOdo1q38T9HcGO/ROWTTEznSe7IkYJQ/qaSGc0yaQChYpSpznAnYwIthDtx9PpTQg2yjn5R2ZJxlEve9iIpMGXZq1eOvDCwqA29BbTxaUgYA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f8ae625-0ae0-4b7e-c6d5-08df59a98708
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QU5XL2gwWlBBVFlIUjNYbHdjZUdjSTAvdFM1dC9IS1hIdDJXQWM1R2cwejNY?=
+ =?utf-8?B?VlA2Z0gzblJyQ0Q0WnlwOHI5U2M5TDVVYVBTMmdTWTFRSUJ5UEZ4aWErby9z?=
+ =?utf-8?B?K2x5OUxvUEdUVmVRVC9SODIrRHpjc01UbjU3YlBCTDFndHl6ZGJMbEdHQWVU?=
+ =?utf-8?B?bmtqNDIrSTZPZk4vNnpDK0lOajhkdjB5Z3FUK2krbytmdWIyWHVmS0YzYUNh?=
+ =?utf-8?B?YXJlVTZkcHFYTEd3WGh2clU1N2ZvNGVEaDNWOSs3MkZObzE0UGxaalBHRExU?=
+ =?utf-8?B?OE0ydGxTV3N3SEdmME1rSmVKbjdhQjIya3FybWdGS3VUcElWQ2xhOHdqS1lh?=
+ =?utf-8?B?VUtsOGFqK3J6WUt6VU5iakdFUnR0TVNJTjJTbytKdTF5VmhZYUJweU9xUyt3?=
+ =?utf-8?B?QWF2SXRiWnNBdDI3V2Q2M0FVN0IzZDdvZWxaU3FLazN5SE4zQmpyT1M4TWQw?=
+ =?utf-8?B?VUJKWFVJaHZVMUJDMk9qYk1kRTdsLzNyaTc1U2ZoTDJ1WnpMZlhyNmRXSGNB?=
+ =?utf-8?B?M252bVFTSXRCMHdYUXBjM3NhbG50R3VTdGVVWTNZbmhwUFJxRUZ4b0hObEZS?=
+ =?utf-8?B?dExxVk1ucUo2M1VHYk9ZNzN2SlV5d2U1NzJpUjBKeEgxM2p0YXNPekd6TCto?=
+ =?utf-8?B?SFVIeHNLQTJuMkd2SXBHY3pYM2hHSCtNMldhRlJCdys0NG1FWnlISTlXR0Iw?=
+ =?utf-8?B?S3hQOWUwWmVGY1BEbmtXY2hpU0kzSjg4Nlo2U3ZZdmtEdEpHVkp3SjJ0Ujcr?=
+ =?utf-8?B?MDZMQ2pQRHdlVEpFK282N3NucmYrelU0ck14b2VMWSt3SG1OTDkyb1BYdUs5?=
+ =?utf-8?B?TE1zbTIwbytjcjloR2hBWEhGeWZ2eENXTVhMck1TSDYvL3g0VGhMWlYwcHc3?=
+ =?utf-8?B?WlRoaTRvVnl2UnpGZFBCVEkyKzJseWxTNEtVMmdyK01POG5Xdjg4VXdyRU96?=
+ =?utf-8?B?MFphemxWL3M0WnZXWnhZZlh1QjRRQ25rUW1sdW5DRE5zbzlPbGp1aEdHRGE0?=
+ =?utf-8?B?NmFNVWt2NXRlTmtsNnFZZFVHODd1aldNS3RZbWExUmdJQ1ZoN3MxU2JDeE0z?=
+ =?utf-8?B?Q1h4MHdDeUs4N0lhZTJlSFgrNmZwRlpWSm1HNUxRbjdaK2VFWG1yNlNDSjFY?=
+ =?utf-8?B?VXZnTUsvRFJ6R2pCdEVHQTZTZVgrSTFlbWJaLzNDTFpWYTBqajFjc25xa2tO?=
+ =?utf-8?B?UlNaK0FVTTgvbThEMGl5QmQwS2xYdFVmbUVTcmsydVdQQ2JJMTBvVWpsZURq?=
+ =?utf-8?B?Y1NXc3IrU1RoVG5mS2FENXp1ck9mVlZMajFreEVadFJ1SUtQMWNTQi9Va25S?=
+ =?utf-8?B?aitQNVFGa3I1T2hQTUJwU2c5RklCVkowVWFpaUxHT01Ecm1ieEJ2SUZEdUsv?=
+ =?utf-8?B?RFdpOUJyN1RWTzQ2bG4vYTkvalZiNVVzL3RWaFl1SXlnWW0zUjdaTHFIQlpR?=
+ =?utf-8?B?alRrRUcwMWtadnFIem5FQXpHL2h1VE01aUQ3NkJUTGlSSTVOSkNuLy8vV1BS?=
+ =?utf-8?B?K0NBejlOU0ZGaHBIM3JEZ1FpalJOT2JuNit5RGozcEI3RnVQUUZONVMvOWVk?=
+ =?utf-8?B?NkNmalk4SzdZTnd0clVsVFhEV21tZ2xCa2tDVVkydW1sRjJVRy9mSklTcExN?=
+ =?utf-8?B?TjhnSHQ0cWRiaU1wUTN5S0Q1Ri9DaVhPQlhNRWQzZHZjeElBbGhObEhKTmJH?=
+ =?utf-8?B?QXIxMWZEb3FuUC9odklYSWhUNGtHdm9BUE1sVC9BMlpTNUlQbldQR1M5eEZX?=
+ =?utf-8?B?TGZFZGNqbUdEWTJ3eXkwSC85UnBEQ251Y2xqWFQ3Vjg0YklnVVFxVGxIMzJz?=
+ =?utf-8?B?eW1Fb3h3d1hONlJQMDlHb3RLVy9zVXBoT0hIYkRyOFEyV3VuZGpEaGlhUWtV?=
+ =?utf-8?B?MytCSG1RWGhWdzBpNjMyaUdJSnpuZ0VVWUhIVUZqeHl6MHhwY0Z6RTJMNEdI?=
+ =?utf-8?B?aGd2L1paaWJBYi9MNnJ5RkQvblFvWXVaV3o0UlY5WGJueHEwbjB6SGRhbWNN?=
+ =?utf-8?B?blY4SkhzdFZmZU1mNjNuY2VjelB4UU9ndEZOeVVsOXAyRlVRdldKTGNBcDZl?=
+ =?utf-8?B?d0FjcittRkhFOUo4Z2gwYmhRaW51d0R4dkJUTUlodjVpVjFRNlFjSm9OZlU3?=
+ =?utf-8?B?REdoRWVCd3lBb3RjODVrTTMvTGdsc3BCZkJTMG5kdjF1QkkxS1k1KzJmejNw?=
+ =?utf-8?B?SVhreFNtNjljTTl2RVVkbWNpZHV1azFsZExpY3RYRVVLdFJ5VC9QQXJPekhJ?=
+ =?utf-8?B?cEwxejluQnpBN096ZElVdkFNQllOY0hJSURITTdjTEZzdm1TUnJSNzFVMjlP?=
+ =?utf-8?B?STNacnFqRWpXT2ZiZVNUMDd4THpEditBSGwvclM3RSt0WGFzbUYvdz09?=
+X-Exchange-RoutingPolicyChecked: nlPgWLzhwG1XUTH2Zmp8sVJPsW/9H6+ianuzdLmC65tPJ0pbIv4hNCuJPZQ0rAlIlR8p+WooBWtG3ghw1hAF51vhjbADAsSUUlZ+/sdBhlP4QxSF3CmLPHx/Y8bd52yDuWbtxEEuHNlg0Os07MB8bGUXhQJzXDJcm7O8KSIwuDHDN7DJ+hgFS30tEvwRBL/3Wp7hP6eHdhUcPZydnHp7imOyo9iz6aejL4kkUp1QaZBRb2Ltn9R7kREnakwXOOoYJ13M2kPdnE9v6cbCLPVYrQBuiQHRCYmw1JCY5ZKXz/4y01tXgfQlv+EfloaIVRfw3veV8VWg3+44tlgxkJJaFQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: bdc1c692-420f-48e8-3a3a-08df59a9a6e7
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9205.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:14:36.3606 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:15:29.5463 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FSzDjCg9AshV0vYPx7t8OqaASWneovTjxjh6Dig0/+gvKDfOw7wvzNtdYsk3I8tOmPnkPYjo93b5Qq7kQXzMg0VEYQtJ9fDF8JMzGPU0RsA=
+X-MS-Exchange-CrossTenant-UserPrincipalName: EnyC6d6ETRNvAMXJFP4ISHlxhaDu4Gil9hgIB/PEoNMcdVJK9+L4HGEidKrxGVSGDcxDb1lmya7KIwheh9bNoOCLEwLn/FzlEcqsBAOpPZk=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB179642
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -177,107 +176,254 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 12/11/2026 4:49, Umesh Nerlige Ramappa wrote:
-> The OA buffer mapping is VM_PFNMAP, so reading it through
-> /proc/self/mem goes through the vm_ops->access() of the mapping. Check
-> that this works before unbind and fails with EIO after, since access is
-> refused once the device is unplugged.
+> Add a variant that opens the stream disabled. A disabled stream
+> produces no OA data, so a reader blocked in read() and a poller blocked
+> in poll() stay blocked until the stream dies. Check that unbind wakes
+> them up with ENODEV and POLLERR | POLLHUP.
 >
 > Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-LGTM,
+
+Looks good,
 Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
+
 > ---
-> v2: save errno (Shekhar)
+> v2: Call pthread_cancel() before pthread_join() (Shekhar)
 > ---
->   tests/intel/xe_oa.c | 40 ++++++++++++++++++++++++++++++++++++++--
->   1 file changed, 38 insertions(+), 2 deletions(-)
+>   tests/intel/xe_oa.c | 147 ++++++++++++++++++++++++++++++++++++++++++--
+>   1 file changed, 141 insertions(+), 6 deletions(-)
 >
 > diff --git a/tests/intel/xe_oa.c b/tests/intel/xe_oa.c
-> index e4b63c982200..cd4d694ea5f6 100644
+> index cd4d694ea5f6..d713c42ba009 100644
 > --- a/tests/intel/xe_oa.c
 > +++ b/tests/intel/xe_oa.c
-> @@ -2831,6 +2831,26 @@ static void probe_stream_after_removal(int fd, const char *when)
->   	igt_assert_eq(err, ENODEV);
+> @@ -17,6 +17,7 @@
+>   #include <dirent.h>
+>   #include <time.h>
+>   #include <poll.h>
+> +#include <pthread.h>
+>   #include <math.h>
+>   
+>   #include "drm.h"
+> @@ -2864,6 +2865,7 @@ static bool mem_is_zero(const void *vaddr, size_t len)
+>   }
+>   
+>   #define UNBIND_CLOSE_BEFORE_REBIND	(1 << 0)
+> +#define UNBIND_STREAM_DISABLED		(1 << 1)
+>   
+>   #define UNBIND_MAX_STREAMS	16
+>   
+> @@ -2878,12 +2880,24 @@ struct unbind_stream {
+>   	size_t size;
+>   };
+>   
+> +struct unbind_waiter {
+> +	pthread_t thread;
+> +	int fd;
+> +	size_t report_size;
+> +	int ret;
+> +	int err;
+> +	short revents;
+> +};
+> +
+>   static char unbind_pci_slot[NAME_MAX];
+>   static bool unbind_state_stale;
+>   static struct unbind_stream unbind_streams[UNBIND_MAX_STREAMS];
+>   static int unbind_num_streams;
+> +static struct unbind_waiter unbind_reader_waiter, unbind_poller_waiter;
+> +static bool unbind_waiters_started;
+>   
+> -static void unbind_stream_open(struct unbind_stream *s, const struct drm_xe_oa_unit *oau)
+> +static void unbind_stream_open(struct unbind_stream *s, const struct drm_xe_oa_unit *oau,
+> +			       unsigned int flags)
+>   {
+>   	struct intel_xe_perf_metric_set *test_set = oa_unit_metric_set(oau);
+>   	uint64_t fmt = test_set->perf_oa_format;
+> @@ -2904,6 +2918,10 @@ static void unbind_stream_open(struct unbind_stream *s, const struct drm_xe_oa_u
+>   	s->properties[n++] = __ff(fmt);
+>   	s->properties[n++] = DRM_XE_OA_PROPERTY_OA_PERIOD_EXPONENT;
+>   	s->properties[n++] = oa_exponent_default;
+> +	if (flags & UNBIND_STREAM_DISABLED) {
+> +		s->properties[n++] = DRM_XE_OA_PROPERTY_OA_DISABLED;
+> +		s->properties[n++] = true;
+> +	}
+>   	igt_assert_lte(n, ARRAY_SIZE(s->properties));
+>   
+>   	s->param.num_properties = n / 2;
+> @@ -2985,6 +3003,109 @@ static void unbind_stream_check_dead(struct unbind_stream *s, const char *when)
+>   	igt_assert_eq(errno, ENODEV);
 >   }
 >   
 > +/*
-> + * Read through /proc/self/mem. The OA buffer mapping is VM_PFNMAP, so this goes through
-> + * the vm_ops->access() of the mapping rather than through its page tables.
+> + * Blocking read until it fails. Run on a disabled stream, which produces no OA data, so the
+> + * read blocks until the stream dies.
 > + */
-> +static ssize_t read_proc_self_mem(const void *vaddr, void *buf, size_t len)
+> +static void *unbind_reader(void *arg)
 > +{
-> +	ssize_t ret;
-> +	int fd, err;
+> +	struct unbind_waiter *w = arg;
+> +	size_t size = w->report_size * 64;
+> +	uint8_t *buf = malloc(size);
 > +
-> +	fd = open("/proc/self/mem", O_RDONLY);
-> +	igt_assert_lte(0, fd);
+> +	/* No igt_assert outside the main thread, report through the waiter result */
+> +	if (!buf) {
+> +		w->ret = -1;
+> +		w->err = ENOMEM;
+> +		return NULL;
+> +	}
 > +
-> +	ret = pread(fd, buf, len, (off_t)(uintptr_t)vaddr);
-> +	err = errno;
-> +	close(fd);
-> +	errno = err;
+> +	/* buf must be freed if the thread is cancelled while blocked in read() */
+> +	pthread_cleanup_push(free, buf);
+> +	do {
+> +		w->ret = read(w->fd, buf, size);
+> +		w->err = errno;
+> +	} while (w->ret > 0 || (w->ret < 0 && (w->err == EINTR || w->err == EIO)));
+> +	pthread_cleanup_pop(1);
 > +
-> +	return ret;
+> +	return NULL;
 > +}
 > +
->   static bool mem_is_zero(const void *vaddr, size_t len)
->   {
->   	const uint8_t *p = vaddr;
-> @@ -2868,6 +2888,7 @@ static void unbind_stream_open(struct unbind_stream *s, const struct drm_xe_oa_u
->   	struct intel_xe_perf_metric_set *test_set = oa_unit_metric_set(oau);
->   	uint64_t fmt = test_set->perf_oa_format;
->   	struct drm_xe_oa_stream_info info = {};
-> +	uint32_t val;
->   	int n = 0;
->   
->   	s->oa_unit_id = oau->oa_unit_id;
-> @@ -2899,6 +2920,9 @@ static void unbind_stream_open(struct unbind_stream *s, const struct drm_xe_oa_u
->   
->   	/* Fault in the mapping while the device is still bound */
->   	(void)READ_ONCE(*(const volatile uint32_t *)s->vaddr);
+> +/* Poll until the stream reports an error, also on a disabled stream so it blocks */
+> +static void *unbind_poller(void *arg)
+> +{
+> +	struct unbind_waiter *w = arg;
+> +	struct pollfd pfd = { .fd = w->fd, .events = POLLIN };
 > +
-> +	/* vm_ops->access() works on the mapping while the device is bound */
-> +	igt_assert_eq(read_proc_self_mem(s->vaddr, &val, sizeof(val)), sizeof(val));
->   }
->   
->   static void unbind_stream_close(struct unbind_stream *s)
-> @@ -2931,7 +2955,10 @@ static void unbind_stream_check_live(struct unbind_stream *s)
->   static void unbind_stream_check_dead(struct unbind_stream *s, const char *when)
->   {
->   	size_t page_size = sysconf(_SC_PAGESIZE);
-> +	uint32_t val;
-> +	ssize_t ret;
->   	void *vaddr;
-> +	int err;
->   
->   	igt_debug("[%s] checking stream on oa unit %d\n", when, s->oa_unit_id);
->   
-> @@ -2944,6 +2971,14 @@ static void unbind_stream_check_dead(struct unbind_stream *s, const char *when)
->   	igt_assert(mem_is_zero(s->vaddr, page_size));
->   	igt_assert(mem_is_zero((uint8_t *)s->vaddr + s->size - page_size, page_size));
->   
-> +	/* vm_ops->access() on the mapping is refused once the device is gone */
-> +	ret = read_proc_self_mem(s->vaddr, &val, sizeof(val));
-> +	err = errno;
-> +	igt_debug("[%s] /proc/self/mem read: ret=%zd errno=%s\n", when, ret,
-> +		  ret < 0 ? strerror(err) : "-");
-> +	igt_assert_eq(ret, -1);
-> +	igt_assert_eq(err, EIO);
+> +	do {
+> +		pfd.revents = 0;
+> +		w->ret = poll(&pfd, 1, -1);
+> +		w->err = errno;
+> +	} while ((w->ret > 0 && !(pfd.revents & (POLLERR | POLLHUP))) ||
+> +		 (w->ret < 0 && w->err == EINTR));
 > +
->   	/* New mappings are refused */
->   	vaddr = mmap(NULL, s->size, PROT_READ, MAP_PRIVATE, s->fd, 0);
->   	igt_assert(vaddr == MAP_FAILED);
-> @@ -2986,8 +3021,9 @@ static void unbind_rebind_recover(void)
+> +	w->revents = pfd.revents;
+> +	return NULL;
+> +}
+> +
+> +static void unbind_waiters_start(struct unbind_stream *s)
+> +{
+> +	struct unbind_waiter *reader = &unbind_reader_waiter, *poller = &unbind_poller_waiter;
+> +
+> +	memset(reader, 0, sizeof(*reader));
+> +	memset(poller, 0, sizeof(*poller));
+> +	reader->fd = s->fd;
+> +	poller->fd = s->fd;
+> +	reader->report_size = s->report_size;
+> +
+> +	igt_assert_eq(pthread_create(&reader->thread, NULL, unbind_reader, reader), 0);
+> +	if (pthread_create(&poller->thread, NULL, unbind_poller, poller)) {
+> +		/* The reader is blocked in read(), cancel it to wake it up */
+> +		pthread_cancel(reader->thread);
+> +		pthread_join(reader->thread, NULL);
+> +		igt_assert_f(false, "failed to create poller thread\n");
+> +	}
+> +	unbind_waiters_started = true;
+> +
+> +	/* Let the waiters block */
+> +	usleep(100 * 1000);
+> +}
+> +
+> +static void unbind_waiters_join(void)
+> +{
+> +	struct unbind_waiter *reader = &unbind_reader_waiter, *poller = &unbind_poller_waiter;
+> +
+> +	igt_set_timeout(60, "OA stream waiters not woken up on unbind");
+> +	pthread_join(reader->thread, NULL);
+> +	pthread_join(poller->thread, NULL);
+> +	unbind_waiters_started = false;
+> +	igt_reset_timeout();
+> +
+> +	igt_debug("reader: ret=%d errno=%s\n", reader->ret, strerror(reader->err));
+> +	igt_assert_eq(reader->ret, -1);
+> +	igt_assert_eq(reader->err, ENODEV);
+> +
+> +	igt_debug("poller: ret=%d revents=0x%x\n", poller->ret, poller->revents);
+> +	igt_assert_eq(poller->ret, 1);
+> +	igt_assert_eq(poller->revents, POLLERR | POLLHUP);
+> +}
+> +
+> +/*
+> + * Stop waiters left behind by a test that bailed out, e.g. a failed unbind or waiters that
+> + * were not woken up by it. They are still blocked in read()/poll(), so cancel them.
+> + */
+> +static void unbind_waiters_cancel(void)
+> +{
+> +	if (!unbind_waiters_started)
+> +		return;
+> +
+> +	pthread_cancel(unbind_reader_waiter.thread);
+> +	pthread_cancel(unbind_poller_waiter.thread);
+> +	pthread_join(unbind_reader_waiter.thread, NULL);
+> +	pthread_join(unbind_poller_waiter.thread, NULL);
+> +	unbind_waiters_started = false;
+> +}
+> +
+>   /*
+>    * Restore a bound device and fresh device state if an unbind/rebind test bailed out
+>    * half way, so the remaining subtests can run.
+> @@ -2994,6 +3115,8 @@ static void unbind_rebind_recover(void)
+>   	char path[PATH_MAX];
+>   	int i;
+>   
+> +	unbind_waiters_cancel();
+> +
+>   	for (i = 0; i < unbind_num_streams; i++) {
+>   		struct unbind_stream *s = &unbind_streams[i];
+>   
+> @@ -3021,24 +3144,32 @@ static void unbind_rebind_recover(void)
 >   /**
 >    * SUBTEST: unbind-rebind-stream
 >    * Description: Open OA streams with mmapped OA buffers and test the effects of unbind
-> - *		and rebind: streams die, mmaps read a zeroed dummy page, no new streams can
-> - *		be opened on the removed device and the device works after rebind.
-> + *		and rebind: streams die, mmaps read a zeroed dummy page and refuse access
-> + *		through /proc/self/mem, no new streams can be opened on the removed device
-> + *		and the device works after rebind.
+> - *		and rebind: streams die, mmaps read a zeroed dummy page and refuse access
+> - *		through /proc/self/mem, no new streams can be opened on the removed device
+> - *		and the device works after rebind.
+> + *		and rebind: streams die, waiters are woken up, mmaps read a zeroed dummy
+> + *		page and refuse access through /proc/self/mem, no new streams can be
+> + *		opened on the removed device and the device works after rebind.
 >    */
 >   static void test_unbind_rebind(const struct drm_xe_oa_unit *oau0, unsigned int flags)
 >   {
+>   	struct unbind_stream *streams = unbind_streams;
+>   	struct unbind_stream *primary = &streams[0];
+> +	bool disabled = flags & UNBIND_STREAM_DISABLED;
+>   	int ret, i;
+>   
+>   	igt_device_get_pci_slot_name(drm_fd, unbind_pci_slot);
+>   	igt_debug("Device %s\n", unbind_pci_slot);
+>   
+>   	unbind_num_streams = 0;
+> -	unbind_stream_open(&streams[unbind_num_streams++], oau0);
+> +	unbind_stream_open(&streams[unbind_num_streams++], oau0, flags);
+>   	igt_debug("Opened %d OA stream(s)\n", unbind_num_streams);
+>   
+> -	unbind_stream_check_live(primary);
+> +	/*
+> +	 * A disabled stream produces no OA data, so a reader and a poller stay blocked on it
+> +	 * until unbind kills the stream
+> +	 */
+> +	if (disabled)
+> +		unbind_waiters_start(primary);
+> +	else
+> +		unbind_stream_check_live(primary);
+>   
+>   	/* Guard against a wedged unbind/bind */
+>   	igt_set_timeout(60, "xe unbind timed out (wedged?)");
+> @@ -3049,6 +3180,9 @@ static void test_unbind_rebind(const struct drm_xe_oa_unit *oau0, unsigned int f
+>   	igt_reset_timeout();
+>   	igt_assert_f(ret == 0, "xe unbind failed: %s\n", strerror(-ret));
+>   
+> +	if (disabled)
+> +		unbind_waiters_join();
+> +
+>   	for (i = 0; i < unbind_num_streams; i++)
+>   		unbind_stream_check_dead(&streams[i], "after-unbind");
+>   
+> @@ -5568,6 +5702,7 @@ int igt_main_args("b:td", long_options, help_str, opt_handler, NULL)
+>   		} unbind_variants[] = {
+>   			{ "close", UNBIND_CLOSE_BEFORE_REBIND },
+>   			{ "open", 0 },
+> +			{ "disabled", UNBIND_STREAM_DISABLED },
+>   		};
+>   
+>   		for (int i = 0; i < ARRAY_SIZE(unbind_variants); i++) {
 
 -- 
 Shekhar Chauhan
