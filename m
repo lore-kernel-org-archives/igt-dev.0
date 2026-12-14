@@ -2,26 +2,26 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499E9606A32D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EC4606A31D
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 06:55:54 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F31A610E04E;
-	Mon, 14 Dec 2026 06:40:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DCEC210E086;
+	Mon, 14 Dec 2026 06:55:53 +0000 (UTC)
 Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E570B10E04E;
- Mon, 14 Dec 2026 06:39:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B27710E086;
+ Mon, 14 Dec 2026 06:54:51 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============8776285337867109327=="
+ boundary="===============3438714411902144552=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Ferr=5Finje?=
- =?utf-8?q?ction=3A_Ignore_correctable_error_threshold_crossed_warning_=28re?=
- =?utf-8?q?v2=29?=
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Ferr=5Fin?=
+ =?utf-8?q?jection=3A_Ignore_correctable_error_threshold_crossed_warning_=28?=
+ =?utf-8?q?rev2=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Ravi Kishore Koppuravuri" <ravi.kishore.koppuravuri@intel.com>
 Cc: igt-dev@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 06:39:48 -0000
-Message-ID: <179723038893.4820.16504691747023207805@6630a4f26a2b>
+Date: Mon, 14 Dec 2026 06:54:51 -0000
+Message-ID: <179723129136.4957.7933793770114890923@6630a4f26a2b>
 X-Patchwork-Hint: ignore
 References: <20261210121636.2514467-1-ravi.kishore.koppuravuri@intel.com>
 In-Reply-To: <20261210121636.2514467-1-ravi.kishore.koppuravuri@intel.com>
@@ -37,13 +37,13 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8776285337867109327==
+--===============3438714411902144552==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -56,7 +56,7 @@ State : success
 
 == Summary ==
 
-CI Bug Log - changes from XEIGT_9240_BAT -> XEIGTPW_16321_BAT
+CI Bug Log - changes from IGT_9240 -> IGTPW_16321
 ====================================================
 
 Summary
@@ -66,12 +66,12 @@ Summary
 
   No regressions found.
 
-  
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16321/index.html
 
-Participating hosts (15 -> 15)
+Participating hosts (39 -> 37)
 ------------------------------
 
-  No changes in participating hosts
+  Missing    (2): bat-dg2-13 bat-adls-6 
 
 
 Changes
@@ -83,17 +83,19 @@ Changes
 Build changes
 -------------
 
+  * CI: CI-20190529 -> None
   * IGT: IGT_9240 -> IGTPW_16321
 
+  CI-20190529: 20190529
+  CI_DRM_19730: 3a454572bff94eafc06b0d9969dac9f244d2001f @ git://anongit.freedesktop.org/gfx-ci/linux
   IGTPW_16321: 16321
   IGT_9240: 9240
-  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16321/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16321/index.html
 
---===============8776285337867109327==
+--===============3438714411902144552==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -117,28 +119,31 @@ Content-Transfer-Encoding: 7bit
 <tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181120/">https://patchwork.freedesktop.org/series/181120/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16321/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16321/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16321/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16321/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from XEIGT_9240_BAT -&gt; XEIGTPW_16321_BAT</h1>
+    <h1>CI Bug Log - changes from IGT_9240 -&gt; IGTPW_16321</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
-<h2>Participating hosts (15 -&gt; 15)</h2>
-<p>No changes in participating hosts</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16321/index.html</p>
+<h2>Participating hosts (39 -&gt; 37)</h2>
+<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
 <h2>Changes</h2>
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
+<li>CI: CI-20190529 -&gt; None</li>
 <li>IGT: IGT_9240 -&gt; IGTPW_16321</li>
 </ul>
-<p>IGTPW_16321: 16321<br />
-  IGT_9240: 9240<br />
-  xe-6358-3a454572bff94eafc06b0d9969dac9f244d2001f: 3a454572bff94eafc06b0d9969dac9f244d2001f</p>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19730: 3a454572bff94eafc06b0d9969dac9f244d2001f @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGTPW_16321: 16321<br />
+  IGT_9240: 9240</p>
 
 </body>
 </html>
 
---===============8776285337867109327==--
+--===============3438714411902144552==--
