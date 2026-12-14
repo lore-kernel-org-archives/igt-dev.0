@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E32606A327
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:25:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D479606A327
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 09:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=GvLXL5xl
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=R5arQflQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 77A8110F3D7;
-	Mon, 14 Dec 2026 09:25:48 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011037.outbound.protection.outlook.com [52.101.52.37])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7CDBC10F3E5
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 09:20:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 85D9310F3E6;
+	Mon, 14 Dec 2026 09:26:49 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010070.outbound.protection.outlook.com [52.101.85.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5D7EE10F3D7
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 09:20:45 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rg9KXO1L0nEiD/35y8OCPYdjtfb6Sj36tQVxkCAwVIjmUI0r7cACz6auHnAWE2QZfxU2fQ0ct7HQNFUXv5GBd8lqsN3WefC2TZEnWyhkf9S0NLD13hthUNmte19lFK4GuRzsP1QF2OPFLCA3ojYo5poyFcghxpWcVMDRjGWqQV3sZuIOR27JqUYttyaceD5xfIGNPFYuvWZc/KdPBLkbPhjvgHmacvPvckM6ibFOWh4YrLbNwYe4PgbpCt0D0s5f3hnuzqHLfI8ikZ8V0N9+RvwiRKwuJdYIs/zZ+32bRhvUouiopl1t3WQgNAxhC7DPcJHTFp7x3PrWbvxuk6K6cw==
+ b=ZephkhiAWnACTqh3Ya5WKpk1orjc7Rclq5wRAlnsZ93HU4XsxmEhnI3ulUy+YC1ZkEY+dAF192IDjdwNRtbqfwa8ZAHiOVei4nGhzMX3tAuVn60+mRP3wNpoY9rkF+r7R3JXVRIO/BUZYI7GkbTh63aRlBlq2FpTHDM1WWl+slMkWeIZjL0O7W25JRQhL3nIIPVwYb5srPpr8nRo+sgIs1OJ70PVLUBvoyhjemZDj9hT7oqWgVqiTZqDWAFxgz1cU2hvZEThvrt9ErDqxr2lnFIoulpZ04cr+Kc96UHOVBei5AL08xMAqXB+5QhOxr/E9GlPRmrCqecDbXZXLLwmZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fP8JJVDXfQRTs5olD35Y2pGCFY+KCAIO2z8dIK+7aA8=;
- b=yFcpZuZF7JDMdy5c+UjH25Picu20E8XAOSzj1q/dsqLINSpLb8W3riYvEKep9UGNyhzGCGiJZ+j42XkQqsfjFKX+T2sM1z3W+fYaQ0QZvz+fXY3EtjfnxKaH8sYfY/X7VQfrWBjDbzjiLR4INDwSHLCkUNbKxg0qKoRjLk6l4kjOC4lZhooa+ibblAkLZshj44oFdjGIn9TBW4HzJuUQ+tx7nuFPJ7Qv49IOzJOZD6Qwol478WJtJhjkY3oUDV2rvNiLYtf23on4FNx6U9Pb2jfHfUi7x8Zh62iRVRzLlwa33zocDcslR7Ekp7ox9J/JIOzjfpKCvAy5git8D8oEhg==
+ bh=1w15BEHst9wj06XC7+8VJ7fIXzX3UcwE1UoCWiOXv4g=;
+ b=b/pUHD+cJaRCBBi4gF1/mJm7MmgqvRmB1oz4Potw7D0gI1A9+wYP8wi9hWvHw+U1gD0wgBxK40BEH429NlVvUL1t+PICsw+feFddQ7Atl5Y/8tYaQNrEDVCseWveG6jqGDcmkJNJSgxdQbAfQ8l9yBsIq5rRnrfPggp94LQRebYJkTT8Mjk4ydqdl02YVhfYr8C0Vnqd9gkl/SKhVDCXRxqRT4N0NT3TGkqAgVlwwIJBHxCEk5CHFHogE1E0VqzdkZGOlU7AXU4coUsqNCaJAx8w7foAFPx2A5Jc2pkGcjpuRPL1tn+Ua7AgxFV9XXsvBB190v/HE5S+x1GVnDxhkA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fP8JJVDXfQRTs5olD35Y2pGCFY+KCAIO2z8dIK+7aA8=;
- b=GvLXL5xlx/EOZc9hN72h3OsZ9W8Zzd5fSlq/S4VfmR7cC/HG294C6wD2ffGFsUgXAcOwLXSkGpI31bf3DWs5RuVGJNG1kdFnG9TmD8z2aPFhjS8i1IWCLI9o21a0ofRl6IYbDf2MwnMyCx1FmosxjBXAr+YONx6AUfu6+blFKrU=
-Received: from CH0PR03CA0184.namprd03.prod.outlook.com (2603:10b6:610:e4::9)
- by SACPR12MB056849.namprd12.prod.outlook.com (2603:10b6:806:543::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 09:20:45 +0000
-Received: from DS8PEPF000000E1.namprd05.prod.outlook.com
- (2603:10b6:610:e4:cafe::7e) by CH0PR03CA0184.outlook.office365.com
- (2603:10b6:610:e4::9) with Microsoft SMTP Server (version=TLS1_3,
+ bh=1w15BEHst9wj06XC7+8VJ7fIXzX3UcwE1UoCWiOXv4g=;
+ b=R5arQflQ105Ithys38WJIZw31+ijju4akt8VPBVcFCzGWbqereUrypB5mjvoQnmJQJZ6b7/dTWF4ziQSkCopmpllRPSCc7Q1jh+LnGdxu/t9Hyorhq63rjxyvxWTN0aLuwgAkLwzpg5MELSBiMA2+8NUgOgto7yM7M4j5/paRNY=
+Received: from DS1P221CA0008.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:451::7) by
+ DM3PR12MB9390.namprd12.prod.outlook.com (2603:10b6:0:42::19) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.19; Mon, 14 Dec 2026 09:20:38 +0000
+Received: from DS8PEPF000000E3.namprd05.prod.outlook.com
+ (2603:10b6:8:451:cafe::4e) by DS1P221CA0008.outlook.office365.com
+ (2603:10b6:8:451::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 09:20:44 +0000
+ 14 Dec 2026 09:20:38 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,25 +46,25 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- DS8PEPF000000E1.mail.protection.outlook.com (10.167.23.197) with Microsoft
+ DS8PEPF000000E3.mail.protection.outlook.com (10.167.23.200) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:20:44 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 09:20:38 +0000
 Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 03:20:43 -0600
+ 2026 03:20:37 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 03:20:42 -0600
+ Transport; Mon, 14 Dec 2026 03:20:36 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <igt-dev@lists.freedesktop.org>
 CC: Vitaly Prosyak <vitaly.prosyak@amd.com>, Alex Deucher
  <alexander.deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>,
  <James.Zhu@amd.com>, Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH i-g-t 7/7] tests/amdgpu: check host-trap session,
- TMA and GPUVM isolation
-Date: Mon, 14 Dec 2026 17:19:26 +0800
-Message-ID: <20261214092029.1179937-7-Jesse.Zhang@amd.com>
+Subject: [PATCH i-g-t 4/7] tests/amdgpu: check SQ wave counts at AUTO and
+ STANDARD pstate
+Date: Mon, 14 Dec 2026 17:19:23 +0800
+Message-ID: <20261214092029.1179937-4-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214092029.1179937-1-Jesse.Zhang@amd.com>
 References: <20261214092029.1179937-1-Jesse.Zhang@amd.com>
@@ -74,29 +74,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E1:EE_|SACPR12MB056849:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c1e82d9-15f3-4f35-289c-08df59c38800
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000E3:EE_|DM3PR12MB9390:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4240adf3-9039-4d87-9f76-08df59c38440
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261022113327099003|261021130227099003|261021133027099003|261021135927099003|261022115727099003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261026130827099003|261026135527099003|261022105027099003|6133799003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: y8ZmxVBSnh1uLuhAJrm05XA4W66k/64Xo438sz7ut1DKu53T/VgjqcJ04geC4UnGk/UPTqW55JxQTGexQmzNPG3k8HsIo5a6wECqPj3JfSCBuSqc0x+T1DSn+UX4u++sUj8JFJqG6Ir8b/nmJVf0mdY0rO5YzfwPjeZD/Qu3CUNWbUOgTMcONnfUKjoeAlyJcfXka7BSikTinEvxZrwjGpeln75fwsmEZ+q6X1El6/iSM3MWMGlIZWkgkETASYiAS3qHmn0zVHM7rdTRGeYO8gTFKb4TeC2aIR50R5lqT92vKhbLQ69zHE/EXBL5FOmDVE248w6zQOtQjgLk/khrW5YME5wutR+4VJfZOT6ctglKSDROG9Xa+tCzHlllKh5Qs+XB0Xmj8WqwMbTqgFG8xCKZGeEC6JdwIo/T4D5yE3SqAwLGc7WX9JYXNkxWdH73uNvJOEY3DZQkWx622O9buewkkYm6EBYsuZIXxJDg2tstw+QoubHDwR4IHEHAszHWreDSrMMUwJBtJaypiopu0EwwsT9O6dbekVPQy7UkDUeXWinRuHhvUe77hHMsXzNX9lWGvb88TJiXyjWRrq4WSS8AzXoKRAjRAzs3wzRj5fDu6irHX/7JNKzl2uffgMgYIw1eP1CYh3OY3k4rqHHxK5SnaTNw8+XHKBEsB4hJEf38vWd9ATzhbI/xJTn/8j1uKKC720qAvGVbIyHGK875UA==
+ ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|6133799003|261021130227099003|261021123027099003|261021133027099003|261021121427099003|261021135927099003|261009223027099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|3023799007|22082099003|18002099003|56012099006|261026135527099003|261026121527099003|261026130827099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: cBpi7JtJy/GuhTeihmwlYeKbtuDGu6VPr3hQwbGwRDnyY7yBL/GUonpKUytQM5AyL2aoDG1i9CPABmDcdF5BZkqHVXc/S9gN513aiNT4GjZgVGRmsuVbUhys3vX8zeVBw7m/kRgi9wQDYFOdfqLJ8SJVVhoCLJgJnI6/JTta006popcGD2wfgssxN13RX2C6bsatXe/JpfoMtYXZBGp+bTCiShuW2vA2/JZX66ZIXR6JMU/5pB7MaFlRi0MtZH5rAQYP+W2YEziNEWo/H+r0J3Q0IojtG8aGFiDrlGA/qJZwOjipz10l6WSzOz7nXJH96QBekYcMIDp76FF1TCYVzNxJ9EilZ1NDUmixg4X8uYqFLx+UDnL7H1zUbfp5XzE48IkhdkMadybHQ7S4OoaIAkOX753LSExuErRhxdw14A4+g9Yd3KxzfJLzHhjNEaicSx0HYjaYeMHyILIcl4HmHpjDUVPG+j2NovVv53KI2pI1mIUDpMjXEh7DHxldqtwlw/PcSDCVkKCELfK0ZJkADKr9scK53p/rpGvF62j7JBqRsyDfQxSwmUAXf6cpFWcQeG6563AgoNFcH7k7Cuhm2BTyV/gBcTFsqeYL+z0qQcgkNTrl4FUPJl+smYjTCn5P9iJjdj2wvpsisspW4Qc4o3DXyS7sPyHib8yZ5D/x8fTjmTJmqssRPQgyEoEcV/35LIDrOKKD14k+OIXXj3j3WA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261022113327099003)(261021130227099003)(261021133027099003)(261021135927099003)(261022115727099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261022105027099003)(6133799003)(11063799006)(3023799007);
+ SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261021130227099003)(261021123027099003)(261021133027099003)(261021121427099003)(261021135927099003)(261009223027099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(3023799007)(22082099003)(18002099003)(56012099006)(261026135527099003)(261026121527099003)(261026130827099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: CU6MqqyCfxByGomWASC6Wf3KUrhQvhONUIe4YSqw1xaNdLrKl5XoUfOvChdI3OlDrzmEDlEGE8317SUN9ulx0HCkOYC2xYsCuSmwqk5X/jm5kcE4CzD/pIxb1K9B90o4jSNUIxng5G1A6kvNoslk8Usg89ASBP+S9Nf4Z7LcCLv6ewAKreopljZCHbhAr+bLONsgP8vZzKzBcTz9ccaTuxkS4ixz3PusbEAUHoAIjWpmiEdwfoOGXYM8HItyA/s8xyNn0DBPv8o1DmSfMrJH/L8bRRTdTL5KyK7p8j3Gi1GDOltDIqdD87f1IS2eWg3s+hGO5yqOqW9do408BfZWLXHBix5/IihV5fZPul3cCoIHRhfkySdQDxHPlNvuQjAD8ePkAYr7oRI4X/bYt3npTrJKB7GU2vmATTFT8qUZ7tboJJyWUoL96OSWxCSrCk1g
+X-MS-Exchange-AntiSpam-MessageData-0: Xy/gYZ8QJq38xYDhanxL05i7W74ExyVaxYcdkLhyNywq7Iu/dqWKpO4srhG3KUbzXmOcyeDV3R0RUD3V21phgpdkRE7443HPkuwPdVJAoIRwyda1/B9G6qOku2KegIPUT2kRWIOJwfWf0VfTIufPlQra8lTdsa+ltG4Qa8GRqXUdwUkGNhUjL3APCiBbBWcO145gDSSncnliREm9Izk7e6RY29kpECqsDlt517qxcdw4iB6FIEXgAvYYz9ZXYhnImCnX1eNdE9Eadwl3SnY+U9r0oErOCGW6eC/8Am8HDwy4AWWWOYqynTQ+8+1s8az+i/GJMJYV5moQvTPRm9smkfLc/4GNb0a+wJavWVvMG97HxI2/6Gl1VVqiL+L6xhYJzOeFSgBXqFdA2U5du97k1K+HnckXS8gOlQdPI298dXnQYRvyMauQbsjaN3xCrj54
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:20:44.4492 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c1e82d9-15f3-4f35-289c-08df59c38800
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:20:38.1608 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4240adf3-9039-4d87-9f76-08df59c38440
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS8PEPF000000E1.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DS8PEPF000000E3.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SACPR12MB056849
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9390
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,11 +115,8 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Validate sampling across same-file sessions, live TMA replacement and
-independent GPUVMs. Check PC ranges and inactive sample buffers.
-
-Install the separately mapped trap handler before queue creation and
-restrict dispatches to SA0 on affected GFX11 revisions.
+Sum SQ_WAVES across active WGPs for one and four wave32 dispatches.
+Expect 16 and 64 waves under both AUTO and STANDARD power states.
 
 Cc: James Zhu <James.Zhu@amd.com>
 Cc: Vitaly Prosyak <vitaly.prosyak@amd.com>
@@ -127,447 +124,291 @@ Cc: Alex Deucher <alexander.deucher@amd.com>
 Cc: Christian Koenig <christian.koenig@amd.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- tests/amdgpu/amd_pcs.c | 304 ++++++++++++++++++++++++++++++++---------
- 1 file changed, 236 insertions(+), 68 deletions(-)
+ lib/amdgpu/amd_pmc.c       | 112 +++++++++++++++++++++++++++++++++----
+ lib/amdgpu/amd_pmc.h       |   3 +
+ lib/amdgpu/amd_registers.h |   7 +++
+ tests/amdgpu/amd_pmc.c     |  48 +++++++++++++++-
+ 4 files changed, 157 insertions(+), 13 deletions(-)
 
-diff --git a/tests/amdgpu/amd_pcs.c b/tests/amdgpu/amd_pcs.c
-index dc01abb5f..c81826121 100644
---- a/tests/amdgpu/amd_pcs.c
-+++ b/tests/amdgpu/amd_pcs.c
-@@ -9,6 +9,7 @@
- 
- #include "igt.h"
- #include "igt_debugfs.h"
-+#include "lib/amdgpu/amd_memory.h"
- #include "lib/amdgpu/amd_pmc.h"
- #include "lib/amdgpu/amd_PM4.h"
- #include "lib/amdgpu/amd_registers.h"
-@@ -332,9 +333,11 @@ static void test_recovery(amdgpu_device_handle dev, struct drm_amdgpu_pcs_sample
- /* One compute user queue mapping holds the IB, shader, L2 TBA and L2 TMA. */
- enum {
- 	PCS_SHADER_OFFSET = 2048,
--	PCS_TBA_OFFSET = 4096,
--	PCS_TMA_OFFSET = 8192,
--	PCS_BO_SIZE = 12288,
-+	PCS_PEER_SHADER_OFFSET = 3072,
-+	PCS_CMD_SIZE = 4096,
-+	PCS_TMA_OFFSET = 4096,
-+	PCS_SECOND_TMA_OFFSET = 8192,
-+	PCS_TRAP_SIZE = 12288,
- };
- 
- struct hosttrap_samples {
-@@ -344,12 +347,19 @@ struct hosttrap_samples {
- };
- 
- _Static_assert(offsetof(struct hosttrap_samples, pc) == 8, "L2 handler PC array offset");
--_Static_assert(PCS_TMA_OFFSET + sizeof(struct hosttrap_samples) <= PCS_BO_SIZE, "TMA size");
-+_Static_assert(PCS_TMA_OFFSET + sizeof(struct hosttrap_samples) <= PCS_SECOND_TMA_OFFSET, "first TMA size");
-+
-+_Static_assert(PCS_SECOND_TMA_OFFSET + sizeof(struct hosttrap_samples) <= PCS_TRAP_SIZE, "second TMA size");
- 
- struct hosttrap_test {
-+	amdgpu_bo_handle trap_bo;
-+	amdgpu_va_handle trap_va;
-+	uint64_t trap_mc;
-+	void *trap_cpu;
- 	struct amdgpu_userq queue;
- 	amdgpu_device_handle peer;
--	uint32_t id, peer_id;
-+	uint32_t id, sibling_id, peer_id;
-+	size_t handler_size;
- 	bool queue_ready, installed, pmc_owned, pmc_enabled, pmc_queue_ready;
- 	struct amdgpu_userq pmc_queue;
- };
-@@ -363,34 +373,64 @@ static void submit_pcs_work(amdgpu_device_handle dev, struct amdgpu_userq *q)
- 	amdgpu_userq_cmd_submit(dev, q);
+diff --git a/lib/amdgpu/amd_pmc.c b/lib/amdgpu/amd_pmc.c
+index dbe891582..033ca628a 100644
+--- a/lib/amdgpu/amd_pmc.c
++++ b/lib/amdgpu/amd_pmc.c
+@@ -37,13 +37,13 @@ static void begin_ib(struct amdgpu_userq *q)
+ 	memset(q->cmd_ptr + RESULT_DW, 0xff, NUM_RESULTS * sizeof(uint32_t));
  }
  
--static size_t prepare_hosttrap_work(amdgpu_device_handle dev, const struct amdgpu_ip_block_version *ip,
--				    struct hosttrap_test *t, const char *mcpu, unsigned int version)
-+static void check_sample_progress(amdgpu_device_handle dev, struct amdgpu_userq *q,
-+				  const volatile struct hosttrap_samples *samples,
-+				  const char *phase)
-+{
-+	uint32_t before = samples->count;
-+	struct timespec start;
-+
-+	igt_gettime(&start);
-+	do {
-+		submit_pcs_work(dev, q);
-+	} while (samples->count == before && igt_nsec_elapsed(&start) < NSEC_PER_SEC);
-+	igt_assert_f(samples->count > before, "No new host-trap PC %s (count %u)\n", phase, before);
-+}
-+
-+static void install_hosttrap(amdgpu_device_handle dev, struct hosttrap_test *t,
-+			     unsigned int tma_offset)
+-static void submit_ib(amdgpu_device_handle device, struct amdgpu_userq *q)
++static void submit_ib(amdgpu_device_handle device, struct amdgpu_userq *q, unsigned int limit)
  {
--	struct amdgpu_userq *q = &t->queue;
- 	union drm_amdgpu_vm trap = { .in.op = AMDGPU_VM_OP_SET_L2_TRAP };
--	struct amdgpu_cmd_base *cmd;
--	size_t shader_size, handler_size;
+ 	struct amdgpu_cmd_base *cmd = q->base_cmd;
+ 	struct timespec now;
  
--	amdgpu_userq_init(dev, q, ip, AMD_IP_COMPUTE, PCS_BO_SIZE);
--	t->queue_ready = true;
--	amdgpu_userq_cmd_begin(q);
--	igt_assert_eq(amdgpu_llvm_assemble(mcpu, PcsWorkloadIsa,
--					   (uint8_t *)q->cmd_ptr + PCS_SHADER_OFFSET,
--					   PCS_TBA_OFFSET - PCS_SHADER_OFFSET, &shader_size), 0);
--	igt_assert_eq(amdgpu_llvm_assemble(mcpu, PcsHostTrapIsa,
--					   (uint8_t *)q->cmd_ptr + PCS_TBA_OFFSET,
--					   PCS_TMA_OFFSET - PCS_TBA_OFFSET, &handler_size), 0);
--	trap.in.l2trap.tba_va = q->cmd_mc + PCS_TBA_OFFSET;
--	trap.in.l2trap.tba_sz = handler_size;
--	trap.in.l2trap.tma_va = q->cmd_mc + PCS_TMA_OFFSET;
-+	trap.in.l2trap.tba_va = t->trap_mc;
-+	trap.in.l2trap.tba_sz = t->handler_size;
-+	trap.in.l2trap.tma_va = t->trap_mc + tma_offset;
- 	trap.in.l2trap.tma_sz = sizeof(struct hosttrap_samples);
- 	igt_assert_eq(drmIoctl(amdgpu_device_get_fd(dev), DRM_IOCTL_AMDGPU_VM, &trap), 0);
- 	t->installed = true;
-+}
- 
-+static size_t prepare_hosttrap_work(amdgpu_device_handle dev, const struct amdgpu_ip_block_version *ip,
-+				    struct hosttrap_test *t, const char *mcpu, uint32_t gc,
-+				    size_t shader_offset)
-+{
-+	struct amdgpu_userq *q = &t->queue;
-+	struct amdgpu_cmd_base *cmd;
-+	size_t shader_size;
-+	unsigned int version = gc >> 16;
-+
-+	/* Navi31 applies the SA0 trap workaround when it creates the queue. */
-+	igt_assert_eq(amdgpu_bo_alloc_and_map_raw(dev, PCS_TRAP_SIZE, 4096, AMDGPU_GEM_DOMAIN_GTT,
-+						  AMDGPU_GEM_CREATE_VM_ALWAYS_VALID, AMDGPU_VM_MTYPE_UC,
-+						  &t->trap_bo, &t->trap_cpu, &t->trap_mc, &t->trap_va), 0);
-+	memset(t->trap_cpu, 0, PCS_TRAP_SIZE);
-+	igt_assert_eq(amdgpu_llvm_assemble(mcpu, PcsHostTrapIsa, t->trap_cpu, PCS_TMA_OFFSET,
-+					   &t->handler_size), 0);
-+	install_hosttrap(dev, t, PCS_TMA_OFFSET);
-+
-+	amdgpu_userq_init(dev, q, ip, AMD_IP_COMPUTE, PCS_CMD_SIZE);
-+	t->queue_ready = true;
-+	amdgpu_userq_cmd_begin(q);
-+	igt_assert_eq(amdgpu_llvm_assemble(mcpu, PcsWorkloadIsa,
-+					   (uint8_t *)q->cmd_ptr + shader_offset,
-+					   PCS_CMD_SIZE - shader_offset, &shader_size), 0);
- 	cmd = q->base_cmd;
- 	amdgpu_dispatch_init(AMD_IP_COMPUTE, cmd, version);
--	amdgpu_dispatch_write_cumask(cmd, version);
--	amdgpu_dispatch_write2hw(cmd, q->cmd_mc + PCS_SHADER_OFFSET, version,
-+	if (gc >= 0x0b0000 && gc <= 0x0b0003)
-+		amdgpu_dispatch_write_cumask_mask(cmd, version, 0xffff);
-+	else
-+		amdgpu_dispatch_write_cumask(cmd, version);
-+	amdgpu_dispatch_write2hw(cmd, q->cmd_mc + shader_offset, version,
- 				 BACKEND_SE_GC_SHADER_EXEC_SUCCESS);
- 	amdgpu_userq_compute_set_sh_reg(cmd, SH_REG(mmCOMPUTE_NUM_THREAD_X),
- 					(uint32_t[]){ 32, 1, 1 }, 3);
-@@ -398,17 +438,58 @@ static size_t prepare_hosttrap_work(amdgpu_device_handle dev, const struct amdgp
- 	cmd->emit(cmd, PACKET3_COMPUTE(PACKET3_EVENT_WRITE, 0));
- 	cmd->emit(cmd, 7 | (4 << 8)); /* CS_PARTIAL_FLUSH, event index 4 */
  	cmd->emit_aligned(cmd, 7, GFX_COMPUTE_NOP);
--	igt_assert(cmd->cdw * sizeof(uint32_t) <= PCS_SHADER_OFFSET);
-+	igt_assert(cmd->cdw * sizeof(uint32_t) <= shader_offset);
- 	return shader_size;
- }
- 
--static void test_hosttrap_samples(int fd, amdgpu_device_handle dev, uint32_t major, uint32_t minor,
--				  struct drm_amdgpu_pcs_sample_info info, struct hosttrap_test *t,
--				  bool with_pmc)
-+static void check_sample_pcs(const volatile struct hosttrap_samples *samples,
-+			     uint64_t shader, size_t shader_size)
-+{
-+	uint32_t count = samples->count;
-+
-+	igt_assert_f(count, "No host-trap PC recorded for shader at %#" PRIx64 "\n", shader);
-+	igt_info("Host traps=%u, first PC=%#" PRIx64 ", shader=[%#" PRIx64 ", %#" PRIx64 ")\n",
-+		 count, samples->pc[0], shader, shader + shader_size);
-+	for (uint32_t i = 0; i < count && i < ARRAY_SIZE(samples->pc); i++) {
-+		uint64_t pc = samples->pc[i];
-+
-+		igt_assert_f(pc >= shader && pc < shader + shader_size && !(pc & 3),
-+			     "Sample %u has PC %#" PRIx64 " outside the shader instructions\n", i, pc);
-+	}
-+}
-+
-+enum hosttrap_case {
-+	HOSTTRAP_SAMPLES,
-+	HOSTTRAP_WITH_PMC,
-+	HOSTTRAP_REPLACE_TMA,
-+};
-+
-+static const struct amdgpu_ip_block_version *
-+hosttrap_compute_ip(amdgpu_device_handle dev, uint32_t major, uint32_t minor,
-+		    char mcpu[32], uint32_t *gc)
+-	igt_assert(cmd->cdw <= SHADER_DW);
++	igt_assert(cmd->cdw <= limit);
+ 	igt_assert_eq(clock_gettime(CLOCK_MONOTONIC, &now), 0);
+ 	q->ring_context->time_out = (now.tv_sec + 5ULL) * NSEC_PER_SEC + now.tv_nsec;
+ 	amdgpu_userq_cmd_submit(device, q);
+@@ -75,7 +75,7 @@ uint32_t amd_pmc_queue_enable_value(amdgpu_device_handle device, struct amdgpu_u
  {
- 	struct drm_amdgpu_info_hw_ip gfx;
- 	struct amdgpu_gpu_info gpu;
- 	const struct amdgpu_ip_block_version *ip;
-+
-+	igt_assert_eq(amdgpu_query_hw_ip_info(dev, AMD_IP_COMPUTE, 0, &gfx), 0);
-+	*gc = gfx.ip_discovery_version; /* major:minor:revision, eight bits each */
-+	igt_require_f((*gc >> 16) == 11 || (*gc >> 8) == 0x0c00,
-+		      "Host-trap test shader supports GFX11 and GFX12.0\n");
-+	igt_assert_eq(amdgpu_query_gpu_info(dev, &gpu), 0);
-+	igt_assert_eq(setup_amdgpu_ip_blocks(major, minor, &gpu, dev), 0);
-+	ip = amdgpu_userq_ip_require(dev, AMD_IP_COMPUTE);
-+	igt_require(ip);
-+	igt_require_f(amdgpu_llvm_asm_init() == 0, "LLVM assembler unavailable\n");
-+	amdgpu_format_mcpu(*gc >> 16, (*gc >> 8) & 0xff, *gc & 0xff, mcpu, 32);
-+	return ip;
-+}
-+
-+static void test_hosttrap_samples(int fd, amdgpu_device_handle dev, uint32_t major, uint32_t minor,
-+				  struct drm_amdgpu_pcs_sample_info info, struct hosttrap_test *t,
-+				  enum hosttrap_case scenario)
-+{
-+	const struct amdgpu_ip_block_version *ip;
- 	struct amdgpu_userq *q = &t->queue;
- 	const volatile struct hosttrap_samples *samples;
- 	struct timespec start;
-@@ -418,25 +499,14 @@ static void test_hosttrap_samples(int fd, amdgpu_device_handle dev, uint32_t maj
- 	uint32_t count, gc;
- 	int ret;
- 
--	igt_assert_eq(amdgpu_query_hw_ip_info(dev, AMD_IP_COMPUTE, 0, &gfx), 0);
--	gc = gfx.ip_discovery_version; /* major:minor:revision, eight bits each */
--	igt_require_f((gc >> 16) == 11 || (gc >> 8) == 0x0c00,
--		      "Host-trap test shader supports GFX11 and GFX12.0\n");
--	igt_assert_eq(amdgpu_query_gpu_info(dev, &gpu), 0);
--	igt_assert_eq(setup_amdgpu_ip_blocks(major, minor, &gpu, dev), 0);
--	ip = amdgpu_userq_ip_require(dev, AMD_IP_COMPUTE);
--	igt_require(ip);
--	igt_require_f(amdgpu_llvm_asm_init() == 0, "LLVM assembler unavailable\n");
--	amdgpu_format_mcpu(gc >> 16, (gc >> 8) & 0xff, gc & 0xff, mcpu, sizeof(mcpu));
-+	ip = hosttrap_compute_ip(dev, major, minor, mcpu, &gc);
- 
- 	info.interval = info.interval_min;
- 	ret = amdgpu_pc_sampling_create(dev, &info, &t->id);
- 	igt_require_f(ret != -EEXIST, "Another client has selected a different interval\n");
- 	igt_assert_eq(ret, 0);
--	t->peer = open_client(fd);
--	igt_assert_eq(amdgpu_pc_sampling_create(t->peer, &info, &t->peer_id), 0);
- 
--	if (with_pmc) {
-+	if (scenario == HOSTTRAP_WITH_PMC) {
- 		ret = amdgpu_profiler_reservation(dev, AMDGPU_PROFILER_RESERVE);
- 		igt_require_f(ret != -EOPNOTSUPP && ret != -EPERM, "PMC reservation unavailable\n");
- 		igt_assert_eq(ret, 0);
-@@ -449,40 +519,54 @@ static void test_hosttrap_samples(int fd, amdgpu_device_handle dev, uint32_t maj
- 		t->pmc_queue_ready = true;
- 		igt_assert_eq_u32(amd_pmc_queue_enable_value(dev, &t->pmc_queue), 1);
- 	}
--	shader_size = prepare_hosttrap_work(dev, ip, t, mcpu, gc >> 16);
-+	shader_size = prepare_hosttrap_work(dev, ip, t, mcpu, gc, PCS_SHADER_OFFSET);
- 	shader = q->cmd_mc + PCS_SHADER_OFFSET;
--	samples = (const void *)((uint8_t *)q->cmd_ptr + PCS_TMA_OFFSET);
-+	samples = (const void *)((uint8_t *)t->trap_cpu + PCS_TMA_OFFSET);
- 	igt_assert_eq(amdgpu_pc_sampling_start(dev, t->id), 0);
--	igt_gettime(&start);
--	do {
--		submit_pcs_work(dev, q);
--	} while (!samples->count && igt_nsec_elapsed(&start) < NSEC_PER_SEC);
--	if (with_pmc) {
--		igt_assert_f(samples->count, "No PC samples while PMC is enabled\n");
-+	check_sample_progress(dev, q, samples, "after START");
-+	if (scenario == HOSTTRAP_REPLACE_TMA) {
-+		const volatile struct hosttrap_samples *second =
-+			(const void *)((uint8_t *)t->trap_cpu + PCS_SECOND_TMA_OFFSET);
-+
-+		/* Every dispatch is fenced. Both buffers stay mapped for the entire session. */
-+		count = samples->count;
-+		igt_assert_eq_u32(second->count, 0);
-+		install_hosttrap(dev, t, PCS_SECOND_TMA_OFFSET);
-+		check_sample_progress(dev, q, second, "after installing the second TMA");
-+		igt_assert_eq_u32(samples->count, count);
-+		check_sample_pcs(second, shader, shader_size);
-+
-+		count = second->count;
-+		install_hosttrap(dev, t, PCS_TMA_OFFSET);
-+		check_sample_progress(dev, q, samples, "after restoring the first TMA");
-+		igt_assert_eq_u32(second->count, count);
-+		check_sample_pcs(samples, shader, shader_size);
-+		igt_assert_eq(amdgpu_pc_sampling_stop(dev, t->id), 0);
-+		return;
-+	}
-+	t->peer = open_client(fd);
-+	igt_assert_eq(amdgpu_pc_sampling_create(t->peer, &info, &t->peer_id), 0);
-+	if (scenario == HOSTTRAP_WITH_PMC) {
- 		for (unsigned int enable = 0; enable <= 1; enable++) {
- 			igt_assert_eq(amdgpu_profiler_set_pmc(dev, enable), 0);
- 			igt_assert_eq_u32(amd_pmc_queue_enable_value(dev, &t->pmc_queue), enable);
--			count = samples->count;
--			igt_gettime(&start);
--			do {
--				submit_pcs_work(dev, q);
--			} while (samples->count == count && igt_nsec_elapsed(&start) < NSEC_PER_SEC);
--			igt_assert_f(samples->count > count, "PMC toggle stopped PC sampling\n");
-+			check_sample_progress(dev, q, samples, "after PMC toggle");
- 		}
- 	}
- 	igt_assert_eq(amdgpu_pc_sampling_start(t->peer, t->peer_id), 0);
-+	igt_assert_eq(amdgpu_pc_sampling_create(dev, &info, &t->sibling_id), 0);
-+	igt_assert_eq(amdgpu_pc_sampling_start(dev, t->sibling_id), 0);
-+	/* Check each STOP before a later START can set the file's trap flag again. */
- 	igt_assert_eq(amdgpu_pc_sampling_stop(dev, t->id), 0);
-+	check_sample_progress(dev, q, samples, "after stopping one of two sessions on the file");
-+	igt_assert_eq(amdgpu_pc_sampling_stop(dev, t->id), -EALREADY);
-+	check_sample_progress(dev, q, samples, "after duplicate STOP");
-+	igt_assert_eq(amdgpu_pc_sampling_start(dev, t->sibling_id), -EALREADY);
-+	check_sample_progress(dev, q, samples, "after duplicate START");
-+	igt_assert_eq(amdgpu_pc_sampling_stop(dev, t->sibling_id), 0);
- 
- 	count = samples->count;
--	igt_assert_f(count, "No host-trap PC recorded for shader at %#" PRIx64 "\n", shader);
--	igt_info("Host traps=%u, first PC=%#" PRIx64 ", shader=[%#" PRIx64 ", %#" PRIx64 ")\n",
--		 count, samples->pc[0], shader, shader + shader_size);
--	for (uint32_t i = 0; i < count && i < ARRAY_SIZE(samples->pc); i++) {
--		uint64_t pc = samples->pc[i];
--
--		igt_assert_f(pc >= shader && pc < shader + shader_size && !(pc & 3),
--			     "Sample %u has PC %#" PRIx64 " outside the shader instructions\n", i, pc);
--	}
-+	check_sample_pcs(samples, shader, shader_size);
- 
- 	/* Keep dispatching across multiple 16-slot sweeps at the GFX12.0 minimum interval. */
- 	igt_gettime(&start);
-@@ -491,7 +575,7 @@ static void test_hosttrap_samples(int fd, amdgpu_device_handle dev, uint32_t maj
- 	} while (igt_nsec_elapsed(&start) < 100 * NSEC_PER_MSEC);
- 	igt_assert_eq_u32(samples->count, count);
- 	igt_assert_eq(amdgpu_pc_sampling_stop(t->peer, t->peer_id), 0);
--	if (with_pmc)
-+	if (scenario == HOSTTRAP_WITH_PMC)
- 		igt_assert_eq_u32(amd_pmc_queue_enable_value(dev, &t->pmc_queue), 1);
+ 	begin_ib(q);
+ 	copy_reg(q, mmCOMPUTE_PERFCOUNT_ENABLE, CONTROL);
+-	submit_ib(device, q);
++	submit_ib(device, q, SHADER_DW);
+ 	return q->cmd_ptr[RESULT_DW + CONTROL];
  }
  
-@@ -508,6 +592,8 @@ static void cleanup_hosttrap(int fd, amdgpu_device_handle dev, struct hosttrap_t
- 		igt_assert_eq(amdgpu_pc_sampling_destroy(t->peer, t->peer_id), 0);
- 	if (t->peer)
- 		amdgpu_device_deinitialize(t->peer);
-+	if (t->sibling_id)
-+		igt_assert_eq(amdgpu_pc_sampling_destroy(dev, t->sibling_id), 0);
- 	if (t->id)
- 		igt_assert_eq(amdgpu_pc_sampling_destroy(dev, t->id), 0);
- 	if (t->installed) {
-@@ -517,16 +603,72 @@ static void cleanup_hosttrap(int fd, amdgpu_device_handle dev, struct hosttrap_t
- 	}
- 	if (t->queue_ready)
- 		amdgpu_userq_fini(dev, &t->queue);
-+	if (t->trap_bo)
-+		amdgpu_bo_unmap_and_free(t->trap_bo, t->trap_va, t->trap_mc, PCS_TRAP_SIZE);
- 	*t = (struct hosttrap_test){};
+@@ -110,7 +110,7 @@ void amd_pmc_submit_work(amdgpu_device_handle dev, struct amdgpu_userq *q,
+ 	cmd->emit(cmd, PACKET3_COMPUTE(PACKET3_EVENT_WRITE, 0));
+ 	cmd->emit(cmd, EVENT_CS_PARTIAL_FLUSH);
+ 	q->ring_context->submit_mode = UQ_SUBMIT_ASYNC;
+-	submit_ib(dev, q);
++	submit_ib(dev, q, SHADER_DW);
+ 	q->ring_context->submit_mode = UQ_SUBMIT_NORMAL;
  }
  
-+static void test_hosttrap_gpuvm_isolation(amdgpu_device_handle dev[2], uint32_t major,
-+					  uint32_t minor, struct drm_amdgpu_pcs_sample_info info,
-+					  struct hosttrap_test t[2])
+@@ -142,7 +142,7 @@ static void read_idle_state(struct amd_pmc *pmc)
+ 	copy_reg(q, mmCP_PERFMON_CNTL, CONTROL);
+ 	copy_reg(q, mmRLC_SPM_PERFMON_RING_SIZE, RING_SIZE);
+ 	copy_selectors(q);
+-	submit_ib(pmc->device, q);
++	submit_ib(pmc->device, q, SHADER_DW);
+ 	control = result[CONTROL];
+ 	igt_assert_neq_u32(control, UINT32_MAX);
+ 	/* GFX10 stable pstate may start SPM with an empty ring. Preserve it. */
+@@ -209,6 +209,19 @@ static struct amd_pmc_sample sample_at(const uint32_t *values)
+ 	};
+ }
+ 
++static void prepare_wave32_dispatch(struct amdgpu_userq *q, unsigned int gfx_major,
++				    unsigned int shader_dw)
 +{
-+	const struct amdgpu_ip_block_version *ip;
-+	const volatile struct hosttrap_samples *samples[2];
-+	const size_t offset[] = { PCS_SHADER_OFFSET, PCS_PEER_SHADER_OFFSET };
-+	size_t size[2];
-+	char mcpu[32];
-+	uint32_t gc;
-+	int ret;
++	struct amdgpu_cmd_base *cmd = q->base_cmd;
 +
-+	ip = hosttrap_compute_ip(dev[0], major, minor, mcpu, &gc);
-+	info.interval = info.interval_min;
-+	for (int i = 0; i < 2; i++) {
-+		ret = amdgpu_pc_sampling_create(dev[i], &info, &t[i].id);
-+		igt_require_f(ret != -EEXIST, "Another client selected a different interval\n");
-+		igt_assert_eq(ret, 0);
-+		/* One START before its first queue, the other with a live queue. */
-+		if (!i)
-+			igt_assert_eq(amdgpu_pc_sampling_start(dev[i], t[i].id), 0);
-+		size[i] = prepare_hosttrap_work(dev[i], ip, &t[i], mcpu, gc, offset[i]);
-+		samples[i] = (const void *)((uint8_t *)t[i].trap_cpu + PCS_TMA_OFFSET);
-+	}
-+
-+	for (int active = 0; active < 2; active++) {
-+		int idle = 1 - active;
-+		uint32_t before = samples[idle]->count;
-+		struct timespec start;
-+
-+		if (active)
-+			igt_assert_eq(amdgpu_pc_sampling_start(dev[active], t[active].id), 0);
-+		check_sample_progress(dev[active], &t[active].queue, samples[active], "on active GPUVM");
-+		igt_gettime(&start);
-+		do {
-+			submit_pcs_work(dev[idle], &t[idle].queue);
-+		} while (igt_nsec_elapsed(&start) < 100 * NSEC_PER_MSEC);
-+		igt_assert_eq_u32(samples[idle]->count, before);
-+		igt_assert_eq(amdgpu_pc_sampling_stop(dev[active], t[active].id), 0);
-+		check_sample_pcs(samples[active], t[active].queue.cmd_mc + offset[active],
-+				 size[active]);
-+	}
-+
-+	for (int i = 0; i < 2; i++)
-+		igt_assert_eq(amdgpu_pc_sampling_start(dev[i], t[i].id), 0);
-+	for (int i = 0; i < 2; i++)
-+		check_sample_progress(dev[i], &t[i].queue, samples[i], "with both GPUVMs sampling");
-+	for (int i = 0; i < 2; i++) {
-+		igt_assert_eq(amdgpu_pc_sampling_stop(dev[i], t[i].id), 0);
-+		check_sample_pcs(samples[i], t[i].queue.cmd_mc + offset[i], size[i]);
-+	}
++	q->cmd_ptr[shader_dw] = gfx_major == 10 ? 0xbf810000 : 0xbfb00000; /* s_endpgm */
++	amdgpu_dispatch_init(AMD_IP_COMPUTE, cmd, gfx_major);
++	amdgpu_dispatch_write2hw(cmd, q->cmd_mc + shader_dw * sizeof(uint32_t), gfx_major,
++				 BACKEND_SE_GC_SHADER_EXEC_SUCCESS);
++	amdgpu_userq_compute_set_sh_reg(cmd, SH_REG(mmCOMPUTE_NUM_THREAD_X),
++					(uint32_t[]){ 32, 1, 1 }, 3);
 +}
 +
- int igt_main()
+ struct amd_pmc_sample amd_pmc_measure(struct amd_pmc *pmc, const struct amd_pmc_config *config,
+ 				      unsigned int dispatches, struct amd_pmc_sample *frozen)
  {
- 	struct drm_amdgpu_pcs_sample_info *formats, *hosttrap = NULL;
- 	amdgpu_device_handle dev, peer;
- 	uint32_t count, returned, version, major, minor;
- 	int fd, ret;
--	static struct hosttrap_test samples;
-+	static struct hosttrap_test samples, isolated[2];
-+	static amdgpu_device_handle clients[2];
+@@ -223,12 +236,7 @@ struct amd_pmc_sample amd_pmc_measure(struct amd_pmc *pmc, const struct amd_pmc_
+ 	paired = (uint32_t)config->mode0 << 28 | (uint32_t)config->mode0 << 24 |
+ 		 config->event0 << 10 | config->event0;
+ 	begin_ib(q);
+-	q->cmd_ptr[SHADER_DW] = pmc->gfx_major == 10 ? 0xbf810000 : 0xbfb00000; /* s_endpgm */
+-	amdgpu_dispatch_init(AMD_IP_COMPUTE, cmd, pmc->gfx_major);
+-	amdgpu_dispatch_write2hw(cmd, q->cmd_mc + SHADER_DW * sizeof(uint32_t), pmc->gfx_major,
+-				 BACKEND_SE_GC_SHADER_EXEC_SUCCESS);
+-	amdgpu_userq_compute_set_sh_reg(cmd, SH_REG(mmCOMPUTE_NUM_THREAD_X),
+-					(uint32_t[]){ 32, 1, 1 }, 3);
++	prepare_wave32_dispatch(q, pmc->gfx_major, SHADER_DW);
  
- 	igt_fixture() {
- 		fd = drm_open_driver_render(DRIVER_AMDGPU);
-@@ -648,7 +790,33 @@ int igt_main()
- 	igt_describe("Check sampled PCs against a running shader and stop recording while a peer samples.");
- 	igt_subtest("hosttrap-samples") {
- 		igt_require_f(hosttrap, "Host-trap sampling unavailable\n");
--		test_hosttrap_samples(fd, dev, major, minor, *hosttrap, &samples, false);
-+		test_hosttrap_samples(fd, dev, major, minor, *hosttrap, &samples, HOSTTRAP_SAMPLES);
-+	}
-+	igt_fixture() {
-+		cleanup_hosttrap(fd, dev, &samples);
-+	}
-+	igt_describe("Switch sampling between two live GPUVMs and check that only the active TMA receives PCs.");
-+	igt_subtest("hosttrap-gpuvm-isolation") {
-+		igt_require_f(hosttrap, "Host-trap sampling unavailable\n");
-+		for (int i = 0; i < 2; i++)
-+			clients[i] = open_client(fd);
-+		test_hosttrap_gpuvm_isolation(clients, major, minor, *hosttrap, isolated);
-+	}
-+	igt_fixture() {
-+		for (int i = 0; i < 2; i++) {
-+			if (!clients[i])
-+				continue;
-+			if (isolated[i].id)
-+				amdgpu_pc_sampling_stop(clients[i], isolated[i].id);
-+			cleanup_hosttrap(amdgpu_device_get_fd(clients[i]), clients[i], &isolated[i]);
-+			amdgpu_device_deinitialize(clients[i]);
-+			clients[i] = NULL;
+ 	set_uconfig(cmd, mmCP_PERFMON_CNTL, pmc->idle_control);
+ 	set_uconfig(cmd, mmCPF_PERFCOUNTER0_SELECT, paired);
+@@ -251,7 +259,7 @@ struct amd_pmc_sample amd_pmc_measure(struct amd_pmc *pmc, const struct amd_pmc_
+ 	set_uconfig(cmd, mmCPF_PERFCOUNTER0_SELECT, pmc->saved_select0);
+ 	set_uconfig(cmd, mmCPF_PERFCOUNTER0_SELECT1, pmc->saved_select1);
+ 	set_uconfig(cmd, mmCPF_PERFCOUNTER1_SELECT, pmc->saved_counter1);
+-	submit_ib(pmc->device, q);
++	submit_ib(pmc->device, q, SHADER_DW);
+ 	igt_assert_eq_u32(result[SELECT0], paired);
+ 	igt_assert_eq_u32(result[SELECT1], paired);
+ 	igt_assert_eq_u32(result[COUNTER1_SELECT] & 0xf00003ff, config->event1);
+@@ -260,3 +268,83 @@ struct amd_pmc_sample amd_pmc_measure(struct amd_pmc *pmc, const struct amd_pmc_
+ 		*frozen = sample_at(result + FROZEN0_LO);
+ 	return sample_at(result + COUNT0_LO);
+ }
++
++/* GFX11 and GFX12 expose one 32-bit SQ_WAVES counter per active WGP. */
++#define SQ_SHADER_DW	8192
++#define SQ_RESULT_DW	(SQ_SHADER_DW + 256)
++#define SQ_SLOT		(SQ_RESULT_DW - RESULT_DW)
++#define GRBM_BROADCAST	(7u << 29)
++#define SQ_MAX_WGPS	(8 * 2 * 16)
++
++uint64_t amd_pmc_sq_waves(amdgpu_device_handle device, struct amdgpu_userq *q,
++			  unsigned int gfx_major, unsigned int dispatches)
++{
++	const unsigned int regs[] = { mmSQ_PERFCOUNTER0_SELECT, mmSQ_PERFCOUNTER_CTRL, mmSQ_PERFCOUNTER_CTRL2 };
++	struct amdgpu_cmd_base *cmd = q->base_cmd;
++	struct amdgpu_gpu_info gpu;
++	uint32_t index[SQ_MAX_WGPS], saved[SQ_MAX_WGPS][ARRAY_SIZE(regs)];
++	uint32_t original_index;
++	unsigned int num_wgp = 0;
++	uint64_t sum = 0;
++
++	igt_assert(dispatches <= 32);
++	igt_assert_eq(amdgpu_query_gpu_info(device, &gpu), 0);
++	igt_require(gpu.num_shader_engines <= 8 && gpu.num_shader_arrays_per_engine <= 2);
++	for (unsigned int se = 0; se < gpu.num_shader_engines; se++) {
++		for (unsigned int sa = 0; sa < gpu.num_shader_arrays_per_engine; sa++) {
++			/* The UAPI packs SE4..7 into the last two bitmap columns. */
++			uint32_t mask = gpu.cu_bitmap[se % 4][sa + 2 * (se / 4)];
++
++			for (unsigned int wgp = 0; mask; mask >>= 2, wgp++)
++				if (mask & 3)
++					index[num_wgp++] = (se << 16) | (sa << 8) | (wgp << 2);
 +		}
 +	}
-+	igt_describe("Redirect host-trap samples between two TMAs on the same live session and queue.");
-+	igt_subtest("hosttrap-replace-tma") {
-+		igt_require_f(hosttrap, "Host-trap sampling unavailable\n");
-+		test_hosttrap_samples(fd, dev, major, minor, *hosttrap, &samples, HOSTTRAP_REPLACE_TMA);
- 	}
- 	igt_fixture() {
- 		cleanup_hosttrap(fd, dev, &samples);
-@@ -656,7 +824,7 @@ int igt_main()
- 	igt_describe("Keep collecting valid host-trap PCs across PMC enable/disable, without changing the PMC gate on PCS stop.");
- 	igt_subtest("pmc-hosttrap-samples") {
- 		igt_require_f(hosttrap, "Host-trap sampling unavailable\n");
--		test_hosttrap_samples(fd, dev, major, minor, *hosttrap, &samples, true);
-+		test_hosttrap_samples(fd, dev, major, minor, *hosttrap, &samples, HOSTTRAP_WITH_PMC);
- 	}
- 	igt_fixture() {
- 		cleanup_hosttrap(fd, dev, &samples);
++	igt_require(num_wgp > 0);
++	igt_assert(q->cmd_size >= SQ_RESULT_DW * sizeof(uint32_t) + sizeof(saved));
++	begin_ib(q);
++	copy_reg(q, mmCP_PERFMON_CNTL, CONTROL);
++	copy_reg(q, mmGRBM_GFX_INDEX, SELECT0);
++	submit_ib(device, q, SHADER_DW);
++	igt_require_f(!q->cmd_ptr[RESULT_DW + CONTROL], "Perfmon is already active\n");
++	original_index = q->cmd_ptr[RESULT_DW + SELECT0];
++	igt_assert_neq_u32(original_index, UINT32_MAX);
++
++	begin_ib(q);
++	memset(q->cmd_ptr + SQ_RESULT_DW, 0xff, num_wgp * sizeof(saved[0]));
++	for (unsigned int i = 0; i < num_wgp; i++) {
++		set_uconfig(cmd, mmGRBM_GFX_INDEX, index[i]);
++		for (unsigned int j = 0; j < ARRAY_SIZE(regs); j++)
++			copy_reg(q, regs[j], SQ_SLOT + i * ARRAY_SIZE(regs) + j);
++	}
++	set_uconfig(cmd, mmGRBM_GFX_INDEX, original_index);
++	submit_ib(device, q, SQ_SHADER_DW);
++	memcpy(saved, q->cmd_ptr + SQ_RESULT_DW, num_wgp * sizeof(saved[0]));
++	for (unsigned int i = 0; i < num_wgp; i++)
++		for (unsigned int j = 0; j < ARRAY_SIZE(regs); j++)
++			igt_assert_neq_u32(saved[i][j], UINT32_MAX);
++
++	begin_ib(q);
++	prepare_wave32_dispatch(q, gfx_major, SQ_SHADER_DW);
++	set_uconfig(cmd, mmGRBM_GFX_INDEX, GRBM_BROADCAST);
++	set_uconfig(cmd, mmSQ_PERFCOUNTER0_SELECT, 4); /* SQ_WAVES */
++	set_uconfig(cmd, mmSQ_PERFCOUNTER_CTRL, 1u << 6); /* CS_EN */
++	set_uconfig(cmd, mmSQ_PERFCOUNTER_CTRL2, 0x1ffff); /* FORCE_EN and VMID_EN, per AQLprofile */
++	set_uconfig(cmd, mmCP_PERFMON_CNTL, 0);
++	set_uconfig(cmd, mmCP_PERFMON_CNTL, PERFMON_START);
++	dispatch(cmd, dispatches);
++	set_uconfig(cmd, mmCP_PERFMON_CNTL, PERFMON_STOP | PERFMON_SAMPLE_ENABLE);
++	for (unsigned int i = 0; i < num_wgp; i++) {
++		set_uconfig(cmd, mmGRBM_GFX_INDEX, index[i]);
++		copy_reg(q, mmSQ_PERFCOUNTER0_LO, SQ_SLOT + i);
++		for (unsigned int j = 0; j < ARRAY_SIZE(regs); j++)
++			set_uconfig(cmd, regs[j], saved[i][j]);
++	}
++	set_uconfig(cmd, mmGRBM_GFX_INDEX, GRBM_BROADCAST);
++	set_uconfig(cmd, mmCP_PERFMON_CNTL, 0);
++	set_uconfig(cmd, mmGRBM_GFX_INDEX, original_index);
++	submit_ib(device, q, SQ_SHADER_DW);
++	for (unsigned int i = 0; i < num_wgp; i++)
++		sum += q->cmd_ptr[SQ_RESULT_DW + i];
++	return sum;
++}
+diff --git a/lib/amdgpu/amd_pmc.h b/lib/amdgpu/amd_pmc.h
+index 85f1dac7c..997ec406b 100644
+--- a/lib/amdgpu/amd_pmc.h
++++ b/lib/amdgpu/amd_pmc.h
+@@ -50,6 +50,9 @@ struct amd_pmc_sample amd_pmc_measure(struct amd_pmc *pmc, const struct amd_pmc_
+ 				      unsigned int dispatches, struct amd_pmc_sample *frozen);
+ uint32_t amd_pmc_queue_enable_value(amdgpu_device_handle device, struct amdgpu_userq *queue);
+ 
++uint64_t amd_pmc_sq_waves(amdgpu_device_handle device, struct amdgpu_userq *queue,
++			  unsigned int gfx_major, unsigned int dispatches);
++
+ /* Command/shader page followed by the buffer-clear dispatch output. */
+ #define AMD_PMC_OUTPUT_OFFSET 4096
+ #define AMD_PMC_OUTPUT_SIZE   (64 * 1024)
+diff --git a/lib/amdgpu/amd_registers.h b/lib/amdgpu/amd_registers.h
+index e93b62628..eb55ffa1f 100644
+--- a/lib/amdgpu/amd_registers.h
++++ b/lib/amdgpu/amd_registers.h
+@@ -65,6 +65,13 @@ enum general_reg {
+ #define mmRLC_SPM_PERFMON_RING_SIZE       (0x3720c / 4)
+ #define mmCP_PERFMON_CNTL                 (0x36020 / 4)
+ 
++/* GFX11/GFX12 GRBM instance selection and SQ performance counters. */
++#define mmGRBM_GFX_INDEX                  (0x30800 / 4)
++#define mmSQ_PERFCOUNTER0_SELECT          (0x36700 / 4)
++#define mmSQ_PERFCOUNTER_CTRL             (0x36780 / 4)
++#define mmSQ_PERFCOUNTER_CTRL2            (0x36788 / 4)
++#define mmSQ_PERFCOUNTER0_LO              (0x34700 / 4)
++
+ /* PM4 SET_SH_REG register-field offset for a named compute register. */
+ #define SH_REG(mmreg)		((mmreg) - PACKET3_SET_SH_REG_START)
+ 
+diff --git a/tests/amdgpu/amd_pmc.c b/tests/amdgpu/amd_pmc.c
+index 2c6255e73..938869acf 100644
+--- a/tests/amdgpu/amd_pmc.c
++++ b/tests/amdgpu/amd_pmc.c
+@@ -15,7 +15,7 @@
+ #include "lib/amdgpu/amd_pmc.h"
+ #include "lib/amdgpu/amd_userq.h"
+ 
+-IGT_TEST_DESCRIPTION("Verify AMDGPU profiler control on compute user queues and global CPF counters on GFX10 through GFX12.");
++IGT_TEST_DESCRIPTION("Verify AMDGPU profiler control on compute user queues and CPF/SQ counter collection.");
+ 
+ struct pmc_queue {
+ 	amdgpu_device_handle device;
+@@ -535,6 +535,50 @@ static void test_unplug_owner(struct pmc_test *t)
+ 	igt_assert_eq(ret, -ENODEV);
+ }
+ 
++static void test_sq_waves_pstate(struct pmc_test *t)
++{
++	struct amdgpu_userq *q;
++	char *level;
++	int fd, ret;
++	bool automatic;
++	uint64_t waves[2][2];
++
++	igt_require(t->gfx.hw_ip_version_major == 11 ||
++		    (t->gfx.hw_ip_version_major == 12 && !t->gfx.hw_ip_version_minor));
++	fd = igt_sysfs_open(amdgpu_device_get_fd(t->client));
++	igt_assert_fd(fd);
++	level = igt_sysfs_get(fd, "device/power_dpm_force_performance_level");
++	close(fd);
++	automatic = level && !strcmp(level, "auto");
++	free(level);
++	igt_require_f(automatic, "Requires the initial AUTO DPM policy\n");
++	q = create_queue(t, compute_userq_ip(t), t->client, AMD_PMC_WORK_SIZE);
++	igt_assert_eq(amdgpu_cs_ctx_create(t->client, &t->pmc.ctx), 0);
++	for (unsigned int pstate = 0; pstate < 2; pstate++) {
++		if (pstate) {
++			ret = amdgpu_cs_ctx_stable_pstate(t->pmc.ctx, AMDGPU_CTX_OP_SET_STABLE_PSTATE,
++							 AMDGPU_CTX_STABLE_PSTATE_STANDARD, NULL);
++			igt_require_f(ret != -EBUSY && ret != -EOPNOTSUPP, "STANDARD unavailable\n");
++			igt_assert_eq(ret, 0);
++		}
++		for (unsigned int round = 0; round < 2; round++) {
++			unsigned int dispatches = round ? 4 : 1;
++
++			igt_assert_eq(amdgpu_profiler_set_pmc(t->owner, 1), 0);
++			check_queue_pmc(t->client, q, "before SQ measurement", 1);
++			waves[pstate][round] = amd_pmc_sq_waves(t->client, q,
++							       t->gfx.hw_ip_version_major, dispatches);
++			igt_info("%s: SQ_WAVES=%" PRIu64 ", expected %u\n",
++				 pstate ? "STANDARD" : "AUTO", waves[pstate][round], 16 * dispatches);
++			igt_assert_eq(amdgpu_profiler_set_pmc(t->owner, 0), 0);
++		}
++	}
++	for (unsigned int i = 0; i < 2; i++) {
++		igt_assert_eq_u64(waves[i][0], 16);
++		igt_assert_eq_u64(waves[i][1], 64);
++	}
++}
++
+ static void cpf_init(struct pmc_test *t)
+ {
+ 	struct amdgpu_userq *queue = create_queue(t, compute_userq_ip(t), t->client, 4096);
+@@ -678,6 +722,8 @@ int igt_main()
+ 		void (*run)(struct pmc_test *);
+ 		enum { RESERVATION, PMC, CPF } feature;
+ 	} tests[] = {
++		{ "sq-waves-pstate", "Count wave32 workgroups on a quiet GPU at AUTO and STANDARD pstate.",
++		  test_sq_waves_pstate, PMC },
+ 		{ "cpf-event-select", "Compare simultaneous global CPF PMCs for 31 front-end events.",
+ 		  test_cpf_events, CPF },
+ 		{ "cpf-counter-modes", "Check ACTIVE_CYCLES, INACTIVE_CYCLES and MAX against ALWAYS_COUNT.",
 -- 
 2.50.1
 
