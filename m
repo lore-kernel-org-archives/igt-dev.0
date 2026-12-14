@@ -2,67 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06D7606A31D
-	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 16:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54F4606A32C
+	for <igt-dev@archiver.kernel.org>; Mon, 14 Dec 2026 16:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZAWbUwwe
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S+WPPymo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8719710F7C8;
-	Mon, 14 Dec 2026 16:26:08 +0000 (UTC)
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2A0E510F7CB
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 16:24:57 +0000 (UTC)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-5602bc25cd4so3807351cf.1
- for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:24:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DA2210F7D0;
+	Mon, 14 Dec 2026 16:27:10 +0000 (UTC)
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6112610F7C8
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 16:25:07 +0000 (UTC)
+Received: by mail-qv1-f69.google.com with SMTP id
+ 6a1803df08f44-92179251e32so58935586d6.1
+ for <igt-dev@lists.freedesktop.org>; Mon, 14 Dec 2026 08:25:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797265496; x=1797870296;
+ d=google.com; s=20260707; t=1797265506; x=1797870306;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Tq1HttA6azzFA3FiN5ryo5Z6qpMSm8zFxahJ5cRiCOo=;
- b=ZAWbUwwe6YRCUSX7JgYypHohbCOyL2txJJc5vmmKOth7B7gu63kNkErkGHMsKSEVod
- ETdWv81kuwXtgxloCsCbiD5wA2RbBK9KsTLlLOEMOuFbpanLkJDmjjCM7N9nkPLPwSqk
- mP6TLu44EnvehvUCmIunkAb5USTA+sbjk4FNjhgzqnT7ZtuPB9gfyZu8GZDVJ8h+hCj7
- IAifephfXxZ1FnIk5KkIUhNBXQCh3Sv58OPZ2rI/4+q1omtB9yhJbJL4v60VMCwtv3I/
- WKMCNXjQwmgLFloTAuCqMXIS7GTwFNsRrQqIy5oORCIuzni2zfy1bgfztqQuDqy/XWsv
- DHRA==
+ :content-type; bh=dZ+fYZ7SvNcvxcNXfSYTG3PHXqBuZGIJuKjBoZi0cYE=;
+ b=S+WPPymodjxkbr9xF1941PZETMAg41nFV+q4DOP9BbxfsL7ZRwA9tUWUIEt6k+bG88
+ dSjnmz+2MT9sp0F5YHbXXOEC2+f9gYNsvoe01AOupGtsedZFtldam/Yl1V3FjobG7RRZ
+ 2PVDbVrAc/oNrwZPpnXxf4AHTXpy+SsS8FO5qmpRg/kL4sAFS+NZ7QOguCAbvBvNN61Y
+ ZmG8DgRlZ08YZTDRvrskNg10DWgUaE46p+GUYpBU9F5/jT1U80XDYyZ/RSQNg/iI0ssy
+ ZyX4hMT637LxMP83Um+BHAosveftPIH0j9PV5V5bFTrlD3xx4gs3JiF1e5M9U+uwapjh
+ iWEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797265496; x=1797870296;
+ d=1e100.net; s=20260707; t=1797265506; x=1797870306;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Tq1HttA6azzFA3FiN5ryo5Z6qpMSm8zFxahJ5cRiCOo=;
- b=GwG4byZlH//xTCGasbZKMVoxRl5AzyCNZ+pii5gQ8OGqdRxRgP6cGdDr/au/B/Nvml
- vburEorRkjDzeLCHywjwV5R2Ej1KhTUCphUUJYu99NVgfDO5Gz8BjxndLPRNU+SVdS/Q
- o5LrZlJzX/bxtTW5hQS9uDQrrPs0epD3o0ZjX0H5Mdz0New2GTjxWdqczuDKI57Lh6iU
- AxEYJdBMg9KjB8MVk5bG5CWm7HEHU/VrAjyXhk9TfWhZJ9FpChttIRZQMdcvHCEAONey
- 8WDWM8+L9+sKbNaRd/NZ70jm/oAuOF/T00zsiPkwFxb+8a7UHKK+neAAVwvcPqsguCyl
- 8/Qw==
-X-Gm-Message-State: APuU4Z8nIrRdDKj6ahcUWyJPMtd1+Vcq5uKHzxzkzoWQo5W0KZqELKPT
- VkePxQ6sXOcQSK+/asUKS5D0/yKrU1tiUVbGuVrWvfo/Uv6cuRLSSmzkg/BviE8AoGkJLFDYun/
- zbJDsYqX7Aqm/Ya+0BXt9wHvsr4AYqoCBFsvKZft/Xszm5EXjSs0IaIggZbr8aQ5sKQ0PvBy0ns
- H2SuS+hVXyCMM00y4O0KxaWFOZoTs4W44d059tnBzTSutk6euTDmnQ0V+/CkW8BMbcJsQ=
-X-Received: from qtbmd9.prod.google.com ([2002:a05:622a:4689:b0:535:d04c:ec22])
+ bh=dZ+fYZ7SvNcvxcNXfSYTG3PHXqBuZGIJuKjBoZi0cYE=;
+ b=Z3XlmRpHGM/QW3KcW1P44rmAiY7+ROBx7xa4TI7JkleAZGSaZU8X+HKZsKAWEcNo5E
+ 4kkpgmZwJMzIfl+8r3XriU+vcLx6nL88KZp2ixV2IAkDSjtEJEHv5CkFwZ9UwlFvpDuz
+ m+OjBAVFQ1ybYcTtEP7CmBqjM8Wrkao/ddWwBq7kAZp+d9BeKD8DVrj5i8rOKbmBLE8B
+ hK+oSVzoFbkbo855IKPtZAIXpnfNCmQrO58EglJfB+6SNT+bzTXitod+ZoVGyCKKNCIb
+ vRpEJ386Xr5YbR+STojzILH/COvhU2mJBfY8yA1xUDEA3XESVx9yi3mQM0yMZzjaJESm
+ +XVg==
+X-Gm-Message-State: AB4q+uGiIZSD/Far5o+t3aTE+utyWYpCDtQuCp/vQpylusK5zyy/a4X1
+ 0bGDHxdzwXn3c8d53AOye8AQSev5ECtR+CZIz3tWAj2CrXYHaA8Ix4uRqBPq8x7oAfymJtsLqRQ
+ vq+7puCRLmXT1hjmqxc1Wt4X+tsTp7Y3YuxnHC8F+QoqbhY8TeYLZecJQ9IJPdRRXVg684KtfNJ
+ 5/UvHPm3CB1WdqdllEfoLE7yEVOFA4Hzyp0E0Y3Vdnd5JWtuX6gJ5ljk4JTnv/nJeH6do=
+X-Received: from qvbec20.prod.google.com ([2002:ad4:4e74:0:b0:91e:fe23:63bf])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:553:b0:55d:1944:a2a8 with SMTP id
- d75a77b69052e-55ea9db007dmr129474671cf.50.1797265495547; 
- Mon, 14 Dec 2026 08:24:55 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:24:55 -0500
-In-Reply-To: <20261212003821.18119-1-markyacoub@google.com>
+ 2002:a05:6214:410d:b0:921:6356:aee0 with SMTP id
+ 6a1803df08f44-923f5e1f9f1mr147590006d6.21.1797265505750; 
+ Mon, 14 Dec 2026 08:25:05 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:25:03 -0500
+In-Reply-To: <20261212001922.4111813-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261212003821.18119-1-markyacoub@google.com>
+References: <20261212001922.4111813-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261214162455.1268090-1-markyacoub@google.com>
-Subject: Re: [PATCH i-g-t v2] tests/intel/kms_pm_dc: Load MSR lazily only for
- PC8+ subtests
+Message-ID: <20261214162503.1270025-1-markyacoub@google.com>
+Subject: Re: [PATCH i-g-t v4 0/4] tests/kms_multipipe_modeset: Cleanup, valid
+ CRTC routing, partial-pipe subtest, and BW fallback
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
-Cc: gildekel@google.com, anshuman.gupta@intel.com, jeevan.b@intel.com, 
- mohammed.thasleem@intel.com, swati2.sharma@intel.com, 
- kamil.konieczny@linux.intel.com, dibin.moolakadan.subrahmanian@intel.com
+Cc: gildekel@google.com, karthik.b.s@intel.com, ville.syrjala@linux.intel.com, 
+ jani.nikula@intel.com, juhapekka.heikkila@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,13 +83,19 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi all,
 
-Friendly ping for review on v2. Both BAT runs passed, and the Full runs
-(IGTPW_16318_full and XEIGTPW_16318_FULL) show no kms_pm_dc regressions:
-the only kms_pm_dc entries in i915.CI.Full are the expected skips on
-BIOS-limited platforms moving from the global fixture into
-require_pc8_plus_residencies().
+Friendly ping for review on patches 2-4 (patch 1 already carries Gil's
+Reviewed-by).
 
-Adding Dibin as a recent kms_pm_dc reviewer as well.
+Both i915.CI.Full and Xe.CI.FULL completed on v4 (Patchwork 181283
+rev2) with no kms_multipipe_modeset regressions:
+- The new connected-outputs-crc-check@2x-outputs dynamic subtest passed
+  on multi-display shards and skipped as expected on 1-display shards.
+- basic-max-pipe-crc-check remained SKIP -> SKIP on all shards (only
+  the skip message text changed).
+- The only other flagged item in Xe.CI.FULL is an unrelated
+  xe_exec_sip@oob-exception-thread-enabled-nosip skip.
+
+Would appreciate a review on patches 2-4 when you have a chance.
 
 Thanks,
 Mark
