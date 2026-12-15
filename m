@@ -2,52 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9972F606A684
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 15:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C88606A321
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 15:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PMf9Tmk+
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lnjYuThG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4E6AC112090;
-	Tue, 15 Dec 2026 15:51:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4AA1810ECDF;
+	Tue, 15 Dec 2026 15:52:23 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B81A110ED35
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 15:47:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5456A10ED0B
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 15:47:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797349647; x=1828885647;
+ t=1797349654; x=1828885654;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=uSF0oGDBaEVi12eZk7jZLI26Bx+cNIgd5Vkbc+RTM50=;
- b=PMf9Tmk+fNkzQACm7xFpNNkRygSiKvBRCxIqwMRZHLZk/1JszhTXYUmr
- kjEhjcPCZiWd3hDOf/iw7YRyJMRn/uIFBts8moSU3/smTXkx+nEISUWxU
- uWBfqdBzHKwnjJlqFlbIvf5giQBosxlmH/C4v6GQVQ/VPQFKgaaNRIADv
- yoCLfK9fys79sskpG6N9b/InMpiEHS1uCFVd9oeg1x11FNN2RyacATYQW
- oy9vqpqfvFl4jbYQ6Gu7DjMEyz+7uXejjwzCdWx6pOUM0ePfTBqhxzAjs
- sp9f8p6MP0zmOrFZ/vkq65hQrTQ45O0DX36yvxhYO6Z+pteHdF8wv5VCC g==;
-X-CSE-ConnectionGUID: 401Oc0jYRJSNngaKj1H/Ig==
-X-CSE-MsgGUID: gq+WVrQcTA+suPPjz5rIog==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="663530"
+ bh=kc3ry58nLzlYKPQkebqv6N6Dwy5otOzXm5PRElKNl5I=;
+ b=lnjYuThGWXp+ty3Y+EOJV4RIhoIOvMOrX1IYy0ZaZI1wRCP4y1Jl8E7k
+ AhdjFz+HVJepuHOQj3PdExVbabs87zCVCKZfeEJoP1AXNYv4RamBtDmDy
+ PlPV491NnB0qfMBUp4Qg3GEga9UtQopagh5g010GnckQqopFE6obWphLj
+ Z2wFoEH1k1GwnRq04+p2EUNrXQW5ibcq+WvuyY6QDf4ODy+4/bzzlKCdW
+ WvKTSC3aFnA9XQ0/NNhDVss3mqkdh+gY1I0E0RsLOkjRKy7lP4IkCHut1
+ fDzOgwlOAcN7qa8eslfxSjElkZcbdKim3RQaQDAE4oIUUWdjRg0dpVRNh w==;
+X-CSE-ConnectionGUID: TjvnMdquStmSBZTvnWl0Og==
+X-CSE-MsgGUID: TmoYKLuGTMahGZ0O6diT+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="663535"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="663530"
+   d="scan'208";a="663535"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:26 -0800
-X-CSE-ConnectionGUID: 5VgIfzsYTJSQDcpbe+BFqg==
-X-CSE-MsgGUID: aBpzDm7rSLywLRw0QkwTvQ==
+ 15 Dec 2026 07:47:33 -0800
+X-CSE-ConnectionGUID: FlO601YISQyenX1JAyXY2A==
+X-CSE-MsgGUID: iUJpe2ZXRTymsRuU8BJftg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16970196"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16970222"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:25 -0800
+ 15 Dec 2026 07:47:32 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Tue, 15 Dec 2026 16:45:15 +0100
-Subject: [PATCH v2 09/17] lib/gpgpu_shader: Fix asm args in
- gpgpu_shader__end_system_routine_step_if_eq
+Date: Tue, 15 Dec 2026 16:45:19 +0100
+Subject: [PATCH v2 13/17] lib/gpgpu_shader: Add bb_sync to gpgpu_shader
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-xe3p_lib_changes-v2-9-7127568e9f02@intel.com>
+Message-Id: <20261215-xe3p_lib_changes-v2-13-7127568e9f02@intel.com>
 References: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
 In-Reply-To: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -56,20 +55,20 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
  Andrzej Hajda <andrzej.hajda@intel.com>, 
- Maciej Patelczyk <maciej.patelczyk@intel.com>
+ Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6893;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1410;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=QLQELrRvTffXsuk6tnTR9Djp+nj+hLEw+g39jqLw0JE=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrIWCHl05W57IuLCdZQwjdX1aKG2fJt30UYu9vR
- 6+wYFN71haJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCayFghwAKCRAjYrKT3hD9
- 1zMgC/0bDjl0KNKxBpvzOEiBLYjzk0yulRQnPpCEOjJmzTwu/zcaFG0fmfR25sNFpIIfahqm7RZ
- eeVlod/AK1k3Pc4blpvjd7uEfa2k9WhhfPaRnDssdNRSa8D7H/ZUX4A+LUD1yEmEIM2Hss0SS03
- GeTP0E8oNUlfTUh5qvRk+wFpTe4u8a8/3Kkt6u7p1VBytpSIsOfNUyoPC51wumjkGuflyol3hz6
- x5I0dnGwQANzBqkrk9+EgTsX5T5LXTO+xoNQWs6XFLQ+C4/0zUTjhK4ozKpXOnKdKJhbkNT1vEf
- DR530k6s1USumTuzx4Se00PDq4Z3RwZS98zFCuJdWEX8j/ZigRTCgqCSDqMf58nQ3B7/FH6sqr2
- wtp8cL+5Mh+qRDc3bo2DoKXNlJ/k7eQRAIcbUzji9149XXpsm01RFVKSJNlYh8I657kfh2bIQyI
- zivYkoRNs9xDJsrN9iZSZKHQIwARmTu7+FsJLyZ9kzTaFgmNjYkN0lKyXPGDEwOQnXGAc=
+ bh=4ucPV4v2flqk2+pcx7krZMVy25uHIM0oGBFMZlzm4fY=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrIWCJFqRifJaNimX4yVMdEC64BEsiNEYA+B9KM
+ JaB8GoDQOaJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCayFgiQAKCRAjYrKT3hD9
+ 15gKDACLOEiuoJkIGmH0e/TaELAB23qRdkxlKPoOEqzklZl43Rh4KguhqN5LYDSu11LQ8LjdJtn
+ Euo5iZt+JxMKEsAIefBnKgp8l8GLZP4uJPYtsTe893xJ9iIprdCKxjZLzjPGCFYR/x3Aqnz14vu
+ rocbYVpUf8HDDYiM99c5/34tuDvtpo0P7XpDJppAu5XwpDgAYDJEfJdDZV2qgn29uIr86uH45LK
+ ZnoHgc8XONoGrzA03FtPtkq8k02YDSU/bKjFcWbGZe0vEpoBKpm6ybyjBR0hlOvgnVrZQeIzByW
+ OAEiw+H1pb+3ZMQX1NjMIPWO3AzOMAsyuFAgD2c9sT9v0yaFuL5aTl909SuXFTop9BCzRQtIeJB
+ cztsWyCHClTpvoNdGejNhqYRPp1Cnft/MB0gBPu4GJRVh9M6XU2GEIq2ufqyyJbM2nC/8JzCU55
+ UCBU3uiwYTspaIWxJGUTf99MOVP+9AwsEmJEqyy0s5ZAH98QK8rVzcIL4C134DehyYQzo=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -90,153 +89,50 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Maciej Patelczyk <maciej.patelczyk@intel.com>
+From: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 
-To avoid further confusion let's use the same order of args in the function
-and in the assembly.
+Some tests needs bb_sync control to avoid blocking
+of intel_bb_sync inside intel_bb_exec.
 
-Signed-off-by: Maciej Patelczyk <maciej.patelczyk@intel.com>
-[ahajda: fixed arguments order, instead of the code]
-Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
+Signed-off-by: Tangudu Tilak Tirumalesh <tilak.tirumalesh.tangudu@intel.com>
 ---
- lib/gpgpu_shader.c                   |  9 +++++----
- lib/gpgpu_shader.c.gen.iga64_codes.c | 26 +++++++++++++-------------
- 2 files changed, 18 insertions(+), 17 deletions(-)
+ lib/gpgpu_shader.c | 3 ++-
+ lib/gpgpu_shader.h | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index 407ce637ced5..aaa4f991c839 100644
+index b294bd622591..5a06892b30f7 100644
 --- a/lib/gpgpu_shader.c
 +++ b/lib/gpgpu_shader.c
-@@ -880,17 +880,18 @@ void gpgpu_shader__end_system_routine_step_if_eq(struct gpgpu_shader *shdr,
- {
- 	emit_iga64_code(shdr, end_system_routine_step_if_eq, R"(
- (W)	or(1)		cr0.0:ud	cr0.0:ud	0x8000:ud
--(W)	and(1)		cr0.1:ud	cr0.1:ud	ARG(0):ud
-+(W)	and(1)		cr0.1:ud	cr0.1:ud	ARG(2):ud
- 	SET_SHARED_SPACE_ADDR(r30, ARG(0):ud, 4)
- (W)	LOAD_SPACE_DW(r31, r30)
- // clear the flag register
- (W)	mov(1)		f0.0:ud		0x0:ud
--(W)	cmp(1)(ne)f0.0	null:ud		r31.0:ud	ARG(2):ud
-+(W)	cmp(1)(ne)f0.0	null:ud		r31.0:ud	ARG(1):ud
- (W&f0.0)and(1)		cr0.1:ud	cr0.1:ud	ARG(3):ud
- // return to an application
- (W)	and(1)		cr0.0:ud	cr0.0:ud	0x7FFFFFFD:ud
--	)", 0x807fffff, /* leave breakpoint exception */
--	y_offset, value, 0x7fffff /* clear all exceptions */ );
-+	)", y_offset, value,
-+	0x807fffff, /* leave breakpoint exception */
-+	0x7fffff /* clear all exceptions */ );
+@@ -262,7 +262,7 @@ __xe3p_gpgpu_execfunc(struct intel_bb *ibb,
+ 
+ 	engine = explicit_engine ? ring : I915_EXEC_DEFAULT;
+ 
+-	intel_bb_exec(ibb, intel_bb_offset(ibb), engine | I915_EXEC_NO_RELOC, true);
++	intel_bb_exec(ibb, intel_bb_offset(ibb), engine | I915_EXEC_NO_RELOC, shdr->bb_sync);
  }
  
- /**
-diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
-index ae67c5a67b7d..a260c4b4aa6e 100644
---- a/lib/gpgpu_shader.c.gen.iga64_codes.c
-+++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
-@@ -3,7 +3,7 @@
+ static void gpgpu_alloc_gpu_addr(struct intel_bb *ibb, struct intel_buf *target)
+@@ -338,6 +338,7 @@ struct gpgpu_shader *gpgpu_shader_create(int fd)
+ 	shdr->large_grf_mode = false;
+ 	shdr->simd_size = 16;  /* Default SIMD size */
+ 	shdr->hw_local_id_generation = false;
++	shdr->bb_sync = true;
+ 	igt_assert(shdr->code);
  
- #include "gpgpu_shader.h"
+ 	return shdr;
+diff --git a/lib/gpgpu_shader.h b/lib/gpgpu_shader.h
+index 5318660efb62..372ee95ca2b5 100644
+--- a/lib/gpgpu_shader.h
++++ b/lib/gpgpu_shader.h
+@@ -37,6 +37,7 @@ struct gpgpu_shader {
+ 	bool hw_local_id_generation;
+ 	int grfs_per_thread;
+ 	int slm_size;
++	bool bb_sync;
+ };
  
--#define MD5_SUM_IGA64_ASMS f4b5c47580e19f73c017d317a68a4e5a
-+#define MD5_SUM_IGA64_ASMS 3791fa469435fc603dc142cdf9c7470d
- 
- struct iga64_template const iga64_code_read_a64_d32[] = {
- 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
-@@ -46,7 +46,7 @@ struct iga64_template const iga64_code_write_a64_d32[] = {
- struct iga64_template const iga64_code_end_system_routine_step_if_eq[] = {
- 	{ .gfx_ver = 3500, .size = 60, .code = (const uint32_t []) {
- 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
--		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
-+		0x80000965, 0x80118220, 0x02008010, 0xc0ded002,
- 		0x80000961, 0x1e050330, 0x00000104, 0x00000000,
- 		0x80000040, 0x1e258220, 0x06000124, 0xffffffff,
- 		0x80000040, 0x1e358220, 0x06000134, 0xffffffff,
-@@ -56,51 +56,51 @@ struct iga64_template const iga64_code_end_system_routine_step_if_eq[] = {
- 		0x80000061, 0x1e754220, 0x00000000, 0x00000003,
- 		0x80032033, 0x1f000002, 0xf0021e0c, 0x80030000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
- 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
- 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
--		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
-+		0x80000965, 0x80118220, 0x02008010, 0xc0ded002,
- 		0x80000941, 0x1e058220, 0x02000124, 0xc0ded000,
- 		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
- 		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
- 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1270, .size = 44, .code = (const uint32_t []) {
- 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
--		0x80000965, 0x80218220, 0x02008020, 0xc0ded000,
-+		0x80000965, 0x80218220, 0x02008020, 0xc0ded002,
- 		0x80000941, 0x1e058220, 0x02000144, 0xc0ded000,
- 		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
- 		0x80005101, 0x00010000, 0x00000000, 0x00000000,
- 		0x80004031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80002070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80002070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x81000965, 0x80218220, 0x02008020, 0xc0ded003,
- 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1260, .size = 40, .code = (const uint32_t []) {
- 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
--		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
-+		0x80000965, 0x80118220, 0x02008010, 0xc0ded002,
- 		0x80000941, 0x1e058220, 0x02000124, 0xc0ded000,
- 		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
- 		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
- 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 1250, .size = 52, .code = (const uint32_t []) {
- 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
--		0x80000965, 0x80218220, 0x02008020, 0xc0ded000,
-+		0x80000965, 0x80218220, 0x02008020, 0xc0ded002,
- 		0x80030961, 0x1e054220, 0x00000000, 0x00000000,
- 		0x80000061, 0x1e254220, 0x00000000, 0xc0ded000,
- 		0x80000061, 0x1e454220, 0x00000000, 0x00000003,
-@@ -108,21 +108,21 @@ struct iga64_template const iga64_code_end_system_routine_step_if_eq[] = {
- 		0x80001901, 0x00010000, 0x00000000, 0x00000000,
- 		0x80004031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80002070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80002070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x81000965, 0x80218220, 0x02008020, 0xc0ded003,
- 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
- 	}},
- 	{ .gfx_ver = 0, .size = 48, .code = (const uint32_t []) {
- 		0x80000166, 0x80018220, 0x02008000, 0x00008000,
--		0x80000165, 0x80218220, 0x02008020, 0xc0ded000,
-+		0x80000165, 0x80218220, 0x02008020, 0xc0ded002,
- 		0x80030161, 0x1e054220, 0x00000000, 0x00000000,
- 		0x80000061, 0x1e254220, 0x00000000, 0xc0ded000,
- 		0x80000061, 0x1e454220, 0x00000000, 0x00000003,
- 		0x80000061, 0x1e850220, 0x000000a4, 0x00000000,
- 		0x80009031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
- 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
--		0x80002070, 0x00018220, 0x22001f04, 0xc0ded002,
-+		0x80002070, 0x00018220, 0x22001f04, 0xc0ded001,
- 		0x81000165, 0x80218220, 0x02008020, 0xc0ded003,
- 		0x80000165, 0x80018220, 0x02008000, 0x7ffffffd,
- 		0x80000101, 0x00010000, 0x00000000, 0x00000000,
+ struct iga64_template {
 
 -- 
 2.55.0
