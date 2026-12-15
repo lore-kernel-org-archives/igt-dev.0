@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAADC606A31D
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 12:34:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nz633vPQ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2533606A31D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 13:04:07 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9F12A10E67B;
-	Tue, 15 Dec 2026 12:34:41 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9FD110E0CE
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 12:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797337620; x=1828873620;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=Tj4GIEyU8AgZLy8UP3XnNonvSQet69Xk9JoRbFJHeGw=;
- b=nz633vPQwIVkgCwpu7MNwrwPR3SRMYWX3ozyNI+v89VxlMwNROxiatp9
- FfzCVkiKQ3QnQ6c1cxl8B9reCu+krxXKmnmB0NIi4TGA2DKJYi5cAc/5B
- sX8dCDH+xvma6UYd6Hfl8Y7npP/T/YyCzj16p6uswneZN6E7eSUhfXL7U
- Jg5pVLOAYnMfrupqjEqzY917h/y6cI8ZG7xc9sGtiSVgpmsvC3zA7tPEh
- szT50+HMefUebih8CntwvzmDlJ4g8fB4PW1wGueStH8bWjiD4+giFENYD
- 9Z5911kUIqXugP940jLmDE7FwxNV8ibhZqJpnZkzw2VDJdMAYjugpYkFL w==;
-X-CSE-ConnectionGUID: zI2y4NMrTCmnXd6e5UD2XA==
-X-CSE-MsgGUID: bLrJ1scJSoiomd9bAI9VRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="140817"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="140817"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 04:27:00 -0800
-X-CSE-ConnectionGUID: 0TFItUuvSh2l+7nKyNhGfg==
-X-CSE-MsgGUID: pi9mTdv0Ty6+ezHE/0MpLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17058339"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.110])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 04:26:58 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: jani.nikula@intel.com
-Subject: [PATCH i-g-t 7/7] tools/intel_vbt_decode: add indent parameter to
- hex_dump()
-Date: Tue, 15 Dec 2026 14:26:24 +0200
-Message-ID: <0f3c4780da3825f8ce8cfc57235f5135e936d6df.1797337500.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1797337500.git.jani.nikula@intel.com>
-References: <cover.1797337500.git.jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A101C10FE84;
+	Tue, 15 Dec 2026 13:04:07 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 52BEE10FE84;
+ Tue, 15 Dec 2026 13:03:03 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8625885183541363415=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tools/intel=5Fvbt=5Fdecode?=
+ =?utf-8?q?=3A_decode_panel_PnP_ID_date_properly?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Jani Nikula" <jani.nikula@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 13:03:03 -0000
+Message-ID: <179733978333.1068.14000546069159698679@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261215103009.1584729-1-jani.nikula@intel.com>
+In-Reply-To: <20261215103009.1584729-1-jani.nikula@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,108 +34,114 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The hex_dump() function is used in different indentation contexts, but
-with the same indent. Pass the indent level to the function, and fix the
-indent levels.
+--===============8625885183541363415==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- tools/intel_vbt_decode.c | 32 +++++++++++++++++---------------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+== Series Details ==
 
-diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
-index 0e4a57338c10..598778c27ddd 100644
---- a/tools/intel_vbt_decode.c
-+++ b/tools/intel_vbt_decode.c
-@@ -89,14 +89,22 @@ struct edid {
- 	/* ... */
- } __packed;
- 
--static void hex_dump(const void *data, uint32_t size)
-+static void print_indent(int indent)
-+{
-+	for (int i = 0; i < indent; i++)
-+		putchar('\t');
-+}
-+
-+static void hex_dump(int indent, const void *data, uint32_t size)
- {
- 	int i;
- 	const uint8_t *p = data;
- 
- 	for (i = 0; i < size; i++) {
--		if (i % 16 == 0)
--			printf("\t%04x: ", i);
-+		if (i % 16 == 0) {
-+			print_indent(indent);
-+			printf("%04x: ", i);
-+		}
- 		printf("%02x", p[i]);
- 		if (i % 16 == 15) {
- 			if (i + 1 < size)
-@@ -110,12 +118,6 @@ static void hex_dump(const void *data, uint32_t size)
- 	printf("\n\n");
- }
- 
--static void print_indent(int indent)
--{
--	for (int i = 0; i < indent; i++)
--		putchar('\t');
--}
--
- __attribute__((__format__(printf, 3, 4)))
- static void field(int indent, const char *title, const char *format, ...)
- {
-@@ -3301,11 +3303,11 @@ static void dump_rgb_palette(struct context *context,
- 	field(1, "Is enabled", "%s (0x%02x)", YESNO(pal->is_enabled), pal->is_enabled);
- 
- 	heading(1, "Red");
--	hex_dump(pal->red, sizeof(pal->red));
-+	hex_dump(2, pal->red, sizeof(pal->red));
- 	heading(1, "Green");
--	hex_dump(pal->green, sizeof(pal->green));
-+	hex_dump(2, pal->green, sizeof(pal->green));
- 	heading(1, "Blue");
--	hex_dump(pal->blue, sizeof(pal->blue));
-+	hex_dump(2, pal->blue, sizeof(pal->blue));
- }
- 
- #define KB(x) ((x) * 1024)
-@@ -3910,7 +3912,7 @@ struct dumper dumpers[] = {
- 
- static void hex_dump_block(const struct bdb_block *block)
- {
--	hex_dump(block->data, 3 + block->size);
-+	hex_dump(1, block->data, 3 + block->size);
- }
- 
- static bool dump_section(struct context *context, int section_id)
-@@ -3996,7 +3998,7 @@ static void dump_headers(struct context *context)
- 
- 	printf("VBT header:\n");
- 	if (context->hexdump)
--		hex_dump(vbt, vbt->header_size);
-+		hex_dump(1, vbt, vbt->header_size);
- 
- 	field(1, "VBT signature", "\"%.*s\"", (int)sizeof(vbt->signature), vbt->signature);
- 	field(1, "VBT version", "0x%04x (%d.%d)",
-@@ -4016,7 +4018,7 @@ static void dump_headers(struct context *context)
- 
- 	printf("BDB header:\n");
- 	if (context->hexdump)
--		hex_dump(bdb, bdb->header_size);
-+		hex_dump(1, bdb, bdb->header_size);
- 
- 	field(1, "BDB signature", "\"%.*s\"", (int)sizeof(bdb->signature), bdb->signature);
- 	field(1, "BDB version", "%d", bdb->version);
--- 
-2.47.3
+Series: tools/intel_vbt_decode: decode panel PnP ID date properly
+URL   : https://patchwork.freedesktop.org/series/181641/
+State : success
 
+== Summary ==
+
+CI Bug Log - changes from XEIGT_9244_BAT -> XEIGTPW_16327_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 13)
+------------------------------
+
+  No changes in participating hosts
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9244 -> IGTPW_16327
+  * Linux: xe-6370-785c2eab09bda3c2fa6d8c55d757639133f21eac -> xe-6373-2adb902e67553993bad547b974bdb8c868554055
+
+  IGTPW_16327: 16327
+  IGT_9244: 9244
+  xe-6370-785c2eab09bda3c2fa6d8c55d757639133f21eac: 785c2eab09bda3c2fa6d8c55d757639133f21eac
+  xe-6373-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16327/index.html
+
+--===============8625885183541363415==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tools/intel_vbt_decode: decode panel PnP ID date properly</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181641/">https://patchwork.freedesktop.org/series/181641/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16327/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16327/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9244_BAT -&gt; XEIGTPW_16327_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 13)</h2>
+<p>No changes in participating hosts</p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9244 -&gt; IGTPW_16327</li>
+<li>Linux: xe-6370-785c2eab09bda3c2fa6d8c55d757639133f21eac -&gt; xe-6373-2adb902e67553993bad547b974bdb8c868554055</li>
+</ul>
+<p>IGTPW_16327: 16327<br />
+  IGT_9244: 9244<br />
+  xe-6370-785c2eab09bda3c2fa6d8c55d757639133f21eac: 785c2eab09bda3c2fa6d8c55d757639133f21eac<br />
+  xe-6373-2adb902e67553993bad547b974bdb8c868554055: 2adb902e67553993bad547b974bdb8c868554055</p>
+
+</body>
+</html>
+
+--===============8625885183541363415==--
