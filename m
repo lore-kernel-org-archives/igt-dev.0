@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88742606A31D
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 12:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB12606A31D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 12:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cCXoFYNs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PtsmHjGs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4021C10FE56;
-	Tue, 15 Dec 2026 12:31:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E970110FE7A;
+	Tue, 15 Dec 2026 12:32:38 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9A86A10E298
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 12:26:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE73C10E0CE
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 12:26:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797337616; x=1828873616;
+ t=1797337598; x=1828873598;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=MZDQxTwFUHeVTvem1KHFS1/zMz+sTkhQMCdCl7wD660=;
- b=cCXoFYNsUZtJxxJAxmEnoCCCSYEJdUSUTrDfm8dbU928g4gOCxCVlHEu
- K7vC1J+u49BcxcOg50XijWdGeTv/LTD43hxToYFIGTgPk7PqgoO7e6/df
- 3JUVTrnQhcDvucUnP109W5BT7oPj6LSUH3f0fR6LTpQGTOWO4jAvlY1rc
- LrbggM/7cqAqbUNzbQzutGetTAmJ+fOypyoXIJ3MQywO2Sa4yhLfXkFW+
- RfqWlnKI4JOorc3lToY2HZnSwBQwugFCQrC4xk+h7yMNLxyL756WYwoUZ
- 4PfT4VWpCMOC6QJY9BhB571ZR2psolqWrsq0LzlaQZLiJMFsp0OZOPpGj w==;
-X-CSE-ConnectionGUID: Ue5U3En4QiKde0/1Ac0AWg==
-X-CSE-MsgGUID: dFFpxe+iRvWj6Fv0giBRLQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6423522"
+ bh=0TmLbGp5xzCRhYohg/34IMCdZuZNPbBnM7XMsVwe+/o=;
+ b=PtsmHjGsrjND41edI8OIboNQMXyBZ3BMSwWj1m34KHo7IJ8JFhjOSU2/
+ 4Rr5EHNzcLwAz7ebuTP44pG/sb761wsoMme0UTGNZk0LfFcIY4uz3e/Wt
+ b8P8EiRAUWvk+79O1mnQED9/mme3xYFV9lr1ONeOCWVtbS34ecpShj9j+
+ KSm673yBa6mDmj+SNn/v7dOMbRmF5Ad/wK9lbrhRhbsBeNwaAq3hej7MZ
+ 9+T27IaNJc3aPY0gqYyJdTuFMEQRbcWKeImBi3F6f3X6CHdzYkR2XMzpA
+ /3Iy9+of9RoFwyQkPylG29Y8GG7hq6m7vOCPbJ7Ydezk4A7G5o+vLYrHj Q==;
+X-CSE-ConnectionGUID: ODquKxlXS7qkijBhB7LDtg==
+X-CSE-MsgGUID: BNk5VzWNQgqy5W0MuVj8Dw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6423498"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6423522"
+   d="scan'208";a="6423498"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 04:26:56 -0800
-X-CSE-ConnectionGUID: LwBTqknaTwKHrGntv4ZmXA==
-X-CSE-MsgGUID: mKsF7/uhRm+DuNbu2FqTiw==
+ 15 Dec 2026 04:26:38 -0800
+X-CSE-ConnectionGUID: nLReYMCYQiKbHAL4JcjnjQ==
+X-CSE-MsgGUID: 9ADFsISqQo2KJocdbCiYeQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16796021"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16795987"
 Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.244.110])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 04:26:54 -0800
+ 15 Dec 2026 04:26:36 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: jani.nikula@intel.com
-Subject: [PATCH i-g-t 6/7] tools/intel_vbt_decode: pass indent to
- print_detail_timing_data() and dump_pnp_id()
-Date: Tue, 15 Dec 2026 14:26:23 +0200
-Message-ID: <89ef6fb8889757e4bed1f8a0b3c8aff43edf4dd8.1797337500.git.jani.nikula@intel.com>
+Subject: [PATCH i-g-t 2/7] tools/intel_vbt_decode: always use tabs for indent
+Date: Tue, 15 Dec 2026 14:26:19 +0200
+Message-ID: <bb80a3e0f6a6605550651d5def504ac9b39eda1d.1797337500.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797337500.git.jani.nikula@intel.com>
 References: <cover.1797337500.git.jani.nikula@intel.com>
@@ -73,130 +72,169 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The print_detail_timing_data() and dump_pnp_id() functions are used in
-different indentation contexts, but with the same indent. Pass the
-indent level to the functions, and fix the indent levels.
+The printing sometimes uses mixed tabs and spaces for indent. Sometimes
+the space is the new indent level, and sometimes it's extra indent in
+addition to existing tab indent. Unify on tabs only.
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+
 ---
- tools/intel_vbt_decode.c | 40 ++++++++++++++++++++--------------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+
+This seems like the easiest diff to review:
+
+git show --word-diff=plain --word-diff-regex='.'
+---
+ tools/intel_vbt_decode.c | 68 ++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 34 deletions(-)
 
 diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
-index 9172588dca30..0e4a57338c10 100644
+index 3cff35e52eac..81865a44f45d 100644
 --- a/tools/intel_vbt_decode.c
 +++ b/tools/intel_vbt_decode.c
-@@ -1705,7 +1705,7 @@ static void dump_lfp_data_ptrs(struct context *context,
- }
- 
- static void
--print_detail_timing_data(const struct bdb_edid_dtd *dvo_timing)
-+print_detail_timing_data(int indent, const struct bdb_edid_dtd *dvo_timing)
- {
- 	int display, sync_start, sync_end, total;
- 
-@@ -1716,10 +1716,10 @@ print_detail_timing_data(const struct bdb_edid_dtd *dvo_timing)
+@@ -1723,10 +1723,10 @@ print_detail_timing_data(const struct bdb_edid_dtd *dvo_timing)
  				 dvo_timing->hsync_pulse_width_lo);
  	total = display +
  		((dvo_timing->hblank_hi << 8) | dvo_timing->hblank_lo);
--	field(3, "hdisplay", "%d", display);
--	field(3, "hsync", "[%d, %d] %s",
-+	field(indent, "hdisplay", "%d", display);
-+	field(indent, "hsync", "[%d, %d] %s",
- 	      sync_start, sync_end, dvo_timing->hsync_positive ? "+sync" : "-sync");
--	field(3, "htotal", "%d", total);
-+	field(indent, "htotal", "%d", total);
+-	printf("\t\t  hdisplay: %d\n", display);
+-	printf("\t\t  hsync [%d, %d] %s\n", sync_start, sync_end,
++	printf("\t\t\thdisplay: %d\n", display);
++	printf("\t\t\thsync [%d, %d] %s\n", sync_start, sync_end,
+ 	       dvo_timing->hsync_positive ? "+sync" : "-sync");
+-	printf("\t\t  htotal: %d\n", total);
++	printf("\t\t\thtotal: %d\n", total);
  
  	display = (dvo_timing->vactive_hi << 8) | dvo_timing->vactive_lo;
  	sync_start = display + ((dvo_timing->vsync_off_hi << 8) |
-@@ -1728,12 +1728,12 @@ print_detail_timing_data(const struct bdb_edid_dtd *dvo_timing)
+@@ -1735,12 +1735,12 @@ print_detail_timing_data(const struct bdb_edid_dtd *dvo_timing)
  				 dvo_timing->vsync_pulse_width_lo);
  	total = display +
  		((dvo_timing->vblank_hi << 8) | dvo_timing->vblank_lo);
--	field(3, "vdisplay", "%d", display);
--	field(3, "vsync", "[%d, %d] %s",
-+	field(indent, "vdisplay", "%d", display);
-+	field(indent, "vsync", "[%d, %d] %s",
- 	      sync_start, sync_end, dvo_timing->vsync_positive ? "+sync" : "-sync");
--	field(3, "vtotal", "%d", total);
-+	field(indent, "vtotal", "%d", total);
+-	printf("\t\t  vdisplay: %d\n", display);
+-	printf("\t\t  vsync [%d, %d] %s\n", sync_start, sync_end,
++	printf("\t\t\tvdisplay: %d\n", display);
++	printf("\t\t\tvsync [%d, %d] %s\n", sync_start, sync_end,
+ 	       dvo_timing->vsync_positive ? "+sync" : "-sync");
+-	printf("\t\t  vtotal: %d\n", total);
++	printf("\t\t\tvtotal: %d\n", total);
  
--	field(3, "clock", "%d", dvo_timing->clock * 10);
-+	field(indent, "clock", "%d", dvo_timing->clock * 10);
+-	printf("\t\t  clock: %d\n", dvo_timing->clock * 10);
++	printf("\t\t\tclock: %d\n", dvo_timing->clock * 10);
  }
  
  static char *decode_pnp_id(u16 mfg_name, char str[4])
-@@ -1748,15 +1748,15 @@ static char *decode_pnp_id(u16 mfg_name, char str[4])
- 	return str;
- }
- 
--static void dump_pnp_id(const struct bdb_edid_pnp_id *pnp_id)
-+static void dump_pnp_id(int indent, const struct bdb_edid_pnp_id *pnp_id)
+@@ -1759,12 +1759,12 @@ static void dump_pnp_id(const struct bdb_edid_pnp_id *pnp_id)
  {
  	char mfg[4];
  
--	field(3, "Mfg name", "%s (0x%x)", decode_pnp_id(pnp_id->mfg_name, mfg), pnp_id->mfg_name);
--	field(3, "Product code", "%u", pnp_id->product_code);
--	field(3, "Serial", "%u", pnp_id->serial);
--	field(3, "Mfg week", "%d", pnp_id->mfg_week);
--	field(3, "Mfg year", "%d", 1990 + pnp_id->mfg_year);
-+	field(indent, "Mfg name", "%s (0x%x)", decode_pnp_id(pnp_id->mfg_name, mfg), pnp_id->mfg_name);
-+	field(indent, "Product code", "%u", pnp_id->product_code);
-+	field(indent, "Serial", "%u", pnp_id->serial);
-+	field(indent, "Mfg week", "%d", pnp_id->mfg_week);
-+	field(indent, "Mfg year", "%d", 1990 + pnp_id->mfg_year);
+-	printf("\t\t  Mfg name: %s (0x%x)\n",
++	printf("\t\t\tMfg name: %s (0x%x)\n",
+ 	       decode_pnp_id(pnp_id->mfg_name, mfg), pnp_id->mfg_name);
+-	printf("\t\t  Product code: %u\n", pnp_id->product_code);
+-	printf("\t\t  Serial: %u\n", pnp_id->serial);
+-	printf("\t\t  Mfg week: %d\n", pnp_id->mfg_week);
+-	printf("\t\t  Mfg year: %d\n", 1990 + pnp_id->mfg_year);
++	printf("\t\t\tProduct code: %u\n", pnp_id->product_code);
++	printf("\t\t\tSerial: %u\n", pnp_id->serial);
++	printf("\t\t\tMfg week: %d\n", pnp_id->mfg_week);
++	printf("\t\t\tMfg year: %d\n", 1990 + pnp_id->mfg_year);
  }
  
  static void dump_lfp_data(struct context *context,
-@@ -1795,10 +1795,10 @@ static void dump_lfp_data(struct context *context,
- 		field(3, "PFIT", "0x%08lx", (unsigned long)fp_timing->pfit_reg_val);
+@@ -1797,15 +1797,15 @@ static void dump_lfp_data(struct context *context,
+ 		printf("\t\tResolution: %dx%d\n",
+ 		       fp_timing->x_res, fp_timing->y_res);
+ 		printf("\t\tFP timing data:\n");
+-		printf("\t\t  LVDS: 0x%08lx\n",
++		printf("\t\t\tLVDS: 0x%08lx\n",
+ 		       (unsigned long)fp_timing->lvds_reg_val);
+-		printf("\t\t  PP_ON_DELAYS: 0x%08lx\n",
++		printf("\t\t\tPP_ON_DELAYS: 0x%08lx\n",
+ 		       (unsigned long)fp_timing->pp_on_reg_val);
+-		printf("\t\t  PP_OFF_DELAYS: 0x%08lx\n",
++		printf("\t\t\tPP_OFF_DELAYS: 0x%08lx\n",
+ 		       (unsigned long)fp_timing->pp_off_reg_val);
+-		printf("\t\t  PP_DIVISOR: 0x%08lx\n",
++		printf("\t\t\tPP_DIVISOR: 0x%08lx\n",
+ 		       (unsigned long)fp_timing->pp_cycle_reg_val);
+-		printf("\t\t  PFIT: 0x%08lx\n",
++		printf("\t\t\tPFIT: 0x%08lx\n",
+ 		       (unsigned long)fp_timing->pfit_reg_val);
  
- 		heading(2, "DVO timing");
--		print_detail_timing_data(dvo_timing);
-+		print_detail_timing_data(3, dvo_timing);
- 
- 		heading(2, "PnP ID");
--		dump_pnp_id(pnp_id);
-+		dump_pnp_id(3, pnp_id);
- 
- 		if (!ptrs->panel_name.table_size)
+ 		printf("\t\tDVO timing:\n");
+@@ -1842,10 +1842,10 @@ static void dump_lfp_data(struct context *context,
  			continue;
-@@ -2291,7 +2291,7 @@ static void dump_oem_custom(struct context *context,
- 		field(2, "Refresh rate", "%d", m->refresh_rate);
  
- 		heading(2, "DTD");
--		print_detail_timing_data(&m->dtd);
-+		print_detail_timing_data(3, &m->dtd);
+ 		printf("\t\tBlack border:\n");
+-		printf("\t\t  Top: %d\n", tail->black_border[i].top);
+-		printf("\t\t  Bottom: %d\n", tail->black_border[i].bottom);
+-		printf("\t\t  Left: %d\n", tail->black_border[i].left);
+-		printf("\t\t  Right: %d\n", tail->black_border[i].right);
++		printf("\t\t\tTop: %d\n", tail->black_border[i].top);
++		printf("\t\t\tBottom: %d\n", tail->black_border[i].bottom);
++		printf("\t\t\tLeft: %d\n", tail->black_border[i].left);
++		printf("\t\t\tRight: %d\n", tail->black_border[i].right);
  
- 		if (oem->entry_size >= 28)
- 			field(2, "Display flags 2", "%s (0x%04x)",
-@@ -2471,7 +2471,7 @@ static void dump_efp_dtd(struct context *context,
+ 		if (context->bdb->version < 231)
+ 			continue;
+@@ -2877,10 +2877,10 @@ static void dump_mipi_config(struct context *context,
+ 		printf("\tPanel %d%s\n", i, panel_str(context, i));
  
- 	for (int n = 0; n < ARRAY_SIZE(efp->dtd); n++) {
- 		heading(1, "EFP DTD #%d", n + 1);
--		print_detail_timing_data(&efp->dtd[n]);
-+		print_detail_timing_data(2, &efp->dtd[n]);
- 	}
- }
+ 		printf("\t\tGeneral Param\n");
+-		printf("\t\t\t BTA disable: %s\n", config->bta_disable ? "Disabled" : "Enabled");
+-		printf("\t\t\t Panel Rotation: %d degrees\n", config->rotation * 90);
++		printf("\t\t\tBTA disable: %s\n", config->bta_disable ? "Disabled" : "Enabled");
++		printf("\t\t\tPanel Rotation: %d degrees\n", config->rotation * 90);
  
-@@ -2611,7 +2611,7 @@ static void dump_sdvo_lvds_dtd(struct context *context,
+-		printf("\t\t\t Video Mode Color Format: ");
++		printf("\t\t\tVideo Mode Color Format: ");
+ 		if (config->videomode_color_format == 0)
+ 			printf("Not supported\n");
+ 		else if (config->videomode_color_format == 1)
+@@ -2891,24 +2891,24 @@ static void dump_mipi_config(struct context *context,
+ 			printf("RGB666 Loosely Packed\n");
+ 		else if (config->videomode_color_format == 4)
+ 			printf("RGB888\n");
+-		printf("\t\t\t PPS GPIO Pins: %s \n",
++		printf("\t\t\tPPS GPIO Pins: %s \n",
+ 		       config->pwm_blc ? "Using SOC" : "Using PMIC");
+-		printf("\t\t\t CABC Support: %s\n",
++		printf("\t\t\tCABC Support: %s\n",
+ 		       config->cabc_supported ? "supported" : "not supported");
+-		printf("\t\t\t Mode: %s\n",
++		printf("\t\t\tMode: %s\n",
+ 		       config->is_cmd_mode ? "COMMAND" : "VIDEO");
+-		printf("\t\t\t Video transfer mode: %s (0x%x)\n",
++		printf("\t\t\tVideo transfer mode: %s (0x%x)\n",
+ 		       config->video_transfer_mode == 1 ? "non-burst with sync pulse" :
+ 		       config->video_transfer_mode == 2 ? "non-burst with sync events" :
+ 		       config->video_transfer_mode == 3 ? "burst" : "<unknown>",
+ 		       config->video_transfer_mode);
+-		printf("\t\t\t Dithering: %s\n",
++		printf("\t\t\tDithering: %s\n",
+ 		       config->enable_dithering ? "done in Display Controller" : "done in Panel Controller");
  
- 	for (int n = 0; n < ARRAY_SIZE(t->dtd); n++) {
- 		heading(1, "SDVO Panel %d%s", n, sdvo_panel_str(context, n));
--		print_detail_timing_data(&t->dtd[n]);
-+		print_detail_timing_data(2, &t->dtd[n]);
- 	}
- }
+ 		printf("\t\tPort Desc\n");
+-		printf("\t\t\t Pixel overlap: %d\n", config->pixel_overlap);
+-		printf("\t\t\t Lane Count: %d\n", config->lane_cnt + 1);
+-		printf("\t\t\t Dual Link Support: ");
++		printf("\t\t\tPixel overlap: %d\n", config->pixel_overlap);
++		printf("\t\t\tLane Count: %d\n", config->lane_cnt + 1);
++		printf("\t\t\tDual Link Support: ");
+ 		if (config->dual_link == 0)
+ 			printf("not supported\n");
+ 		else if (config->dual_link == 1)
+@@ -2917,9 +2917,9 @@ static void dump_mipi_config(struct context *context,
+ 			printf("Pixel Alternative Mode\n");
  
-@@ -2622,7 +2622,7 @@ static void dump_sdvo_lvds_pnp_id(struct context *context,
+ 		printf("\t\tDphy Flags\n");
+-		printf("\t\t\t Clock Stop: %s\n",
++		printf("\t\t\tClock Stop: %s\n",
+ 		       config->enable_clk_stop ? "ENABLED" : "DISABLED");
+-		printf("\t\t\t EOT disabled: %s\n\n",
++		printf("\t\t\tEOT disabled: %s\n\n",
+ 		       config->eot_pkt_disabled ? "EOT not to be sent" : "EOT to be sent");
  
- 	for (int n = 0; n < ARRAY_SIZE(t->pnp_id); n++) {
- 		heading(1, "SDVO Panel %d%s", n, sdvo_panel_str(context, n));
--		dump_pnp_id(&t->pnp_id[n]);
-+		dump_pnp_id(2, &t->pnp_id[n]);
- 	}
- }
- 
+ 		printf("\t\tHSTxTimeOut: 0x%x\n", config->hs_tx_timeout);
 -- 
 2.47.3
 
