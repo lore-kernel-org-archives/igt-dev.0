@@ -2,53 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB41606A31D
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 22:27:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XPf4N37A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9BB606A31D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 22:38:51 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1EB1710EDD4;
-	Tue, 15 Dec 2026 22:27:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB74410EDE3
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 22:26:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797373595; x=1828909595;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=ky08Zh7odRkwkuCrqBNtC1pa31ijSRdMlnlZcwdd+3o=;
- b=XPf4N37ApKQD1Rf+wqfgWC2HtxAJ+G4Y/pxxcjCtxRJ9ZaqLdyBvnaZd
- ozXZlnEs6dKd7A6/2MtRab01nNukilcJazPo4ARszs5NyOzW4h9rwGRV7
- CvAnD6QvH4Wr5x8GiRn6TGIcROvgSZljKHvH4sChjrzzXcI+OFoUtSXX0
- MXNz1FB1CsA9u8bxLz9u0Ilq253mrhsuawAJg3WclhcpeVEmPr85cDpnZ
- 1TB+9i7IwBfCr0mTg91Y1NOT9xuvSnky0xvPvnYeF+roMFZpCLaPe4PCQ
- 8O66UAIPTku1bshZ0j0UtgUcIsrJWhiCo/TQF9Jetnrj7FH3maU1enjLz A==;
-X-CSE-ConnectionGUID: w0QlszTCSqOA0dsai3n0ww==
-X-CSE-MsgGUID: 20fdCWv6Qam12FYQEVr17Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6459580"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6459580"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 14:26:35 -0800
-X-CSE-ConnectionGUID: /PALmIPRS6eOVsQdOCsvRA==
-X-CSE-MsgGUID: H6+/OmyvTrihCeL/k44w1Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="17054232"
-Received: from cyp05.fm.intel.com ([10.36.55.41])
- by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 14:26:35 -0800
-From: Zongyao Bai <zongyao.bai@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: Zongyao Bai <zongyao.bai@intel.com>
-Subject: [PATCH] tests/intel/xe_exec_system_allocator: skip evict subtests
- without VRAM
-Date: Tue, 15 Dec 2026 14:26:30 -0800
-Message-ID: <20261215222630.3019482-1-zongyao.bai@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1428011236D;
+	Tue, 15 Dec 2026 22:38:51 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DD82B112363;
+ Tue, 15 Dec 2026 22:37:46 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5035553040403730208=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_lib/gpgpu=3A_Core_library_f?=
+ =?utf-8?q?ixes_and_improvements_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Andrzej Hajda" <andrzej.hajda@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 22:37:46 -0000
+Message-ID: <179737426690.5649.15871757495543265070@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
+In-Reply-To: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,56 +34,177 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The evict-* and processes-evict-* subtests size their allocations from
-the VRAM size to force eviction.  Without VRAM that size is zero, nothing
-is allocated and the subtests pass without testing anything.
+--===============5035553040403730208==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Skip them when the device has no VRAM, as the other eviction tests do.
+== Series Details ==
 
-Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
----
- tests/intel/xe_exec_system_allocator.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Series: lib/gpgpu: Core library fixes and improvements (rev2)
+URL   : https://patchwork.freedesktop.org/series/181260/
+State : success
 
-diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
-index 55e06aa2a..538c10fcf 100644
---- a/tests/intel/xe_exec_system_allocator.c
-+++ b/tests/intel/xe_exec_system_allocator.c
-@@ -2880,18 +2880,24 @@ int igt_main()
- 				    CPU_FAULT_SAME_PAGE);
- 
- 	for (const struct section *s = esections; s->name; s++) {
--		igt_subtest_f("evict-%s", s->name)
-+		igt_subtest_f("evict-%s", s->name) {
-+			igt_require(xe_has_vram(fd));
-+
- 			xe_for_each_engine(fd, hwe) {
- 				many_allocs(fd, hwe,
- 					    xe_visible_vram_size(fd, hwe->gt_id),
- 					    SZ_8M, SZ_1M, NULL, s->flags);
- 				break;
- 			}
-+		}
- 	}
- 
- 	for (const struct section *s = esections; s->name; s++) {
--		igt_subtest_f("processes-evict-%s", s->name)
-+		igt_subtest_f("processes-evict-%s", s->name) {
-+			igt_require(xe_has_vram(fd));
-+
- 			processes_evict(fd, SZ_8M, SZ_1M, s->flags);
-+		}
- 	}
- 
- 	for (const struct section *s = msections; s->name; s++) {
--- 
-2.43.0
+== Summary ==
 
+CI Bug Log - changes from XEIGT_9246_BAT -> XEIGTPW_16330_BAT
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (13 -> 12)
+------------------------------
+
+  Additional (1): bat-bmg-vm 
+  Missing    (2): bat-ptl-1 bat-ptl-2 
+
+Known issues
+------------
+
+  Here are the changes found in XEIGTPW_16330_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@xe_exec_multi_queue@many-queues-userptr-invalidate:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][1] ([Intel XE#8364]) +13 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html
+
+  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][2] ([Intel XE#2229])
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+
+  * igt@xe_pat@pat-index-xehpc:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][3] ([Intel XE#1420] / [Intel XE#7590])
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html
+
+  * igt@xe_pat@pat-index-xelp:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][4] ([Intel XE#2245] / [Intel XE#7590])
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html
+
+  * igt@xe_pat@pat-index-xelpg:
+    - bat-bmg-vm:         NOTRUN -> [SKIP][5] ([Intel XE#2236] / [Intel XE#7590])
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html
+
+  
+  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
+  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
+  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
+  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
+  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9246 -> IGTPW_16330
+
+  IGTPW_16330: 16330
+  IGT_9246: 9246
+  xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e: 36501da5bce428233429f709d91f50cff1ff2a0e
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/index.html
+
+--===============5035553040403730208==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>lib/gpgpu: Core library fixes and improvements (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181260/">https://patchwork.freedesktop.org/series/181260/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9246_BAT -&gt; XEIGTPW_16330_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (13 -&gt; 12)</h2>
+<p>Additional (1): bat-bmg-vm <br />
+  Missing    (2): bat-ptl-1 bat-ptl-2 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in XEIGTPW_16330_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-userptr-invalidate:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_exec_multi_queue@many-queues-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xehpc:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelp:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelpg:</p>
+<ul>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16330/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9246 -&gt; IGTPW_16330</li>
+</ul>
+<p>IGTPW_16330: 16330<br />
+  IGT_9246: 9246<br />
+  xe-6376-36501da5bce428233429f709d91f50cff1ff2a0e: 36501da5bce428233429f709d91f50cff1ff2a0e</p>
+
+</body>
+</html>
+
+--===============5035553040403730208==--
