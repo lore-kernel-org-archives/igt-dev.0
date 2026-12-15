@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CF3606A321
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 16:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1539F606A32D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nMzhmJZ1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bt0AxRIJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E61B10ECFB;
-	Tue, 15 Dec 2026 16:00:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD64811207C;
+	Tue, 15 Dec 2026 16:01:30 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D6ABF10ED2A
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 15:47:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA49B10ED0F
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 15:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797349656; x=1828885656;
+ t=1797349658; x=1828885658;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=lFZidWFp6MftkkC2jtDd6FcyzsHjgHSHSEImRYZ2tX8=;
- b=nMzhmJZ1AMBINYWMQ1QrrrkIdNsFJDAUmPRPEH5b9dfa3RQh1yehyNcj
- 2UZjZfBofIFVqPdAovpydr21934ednjuiWz2oZ/OOZfmi78itDhe8uy2o
- Pk354P4HloH/IdUqvwJMMpbekzz4n+ZVGqx5s2cT3bThnAFlbLv63HPwh
- UANurQ75q4zF9TFsqGsxiZfub1BPwzt15zwE0cBTK8xndp8C8gO0SorP6
- WUi5my9W9as0xoVXqsvYs7GbDlFQfApT/dcDgTMosJ6oyGHaonwAqpCNq
- 8h61yH+C8XGXvhjqdWkuy6sJbzi4c/kTlSoWX/GFhNMc/KvFRCgODzePo A==;
-X-CSE-ConnectionGUID: Dt8ZLAPhRqKdvffWTfL/Yw==
-X-CSE-MsgGUID: gbXyr0aMS/ewXkqFF9K5sA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="663536"
+ bh=3T18Cq7B6GvQcHnBcRjkCxILS99gD/LEdfpLDrqIw64=;
+ b=bt0AxRIJjMvH4UqjRL2TgMlNxgq2QrjNFM9h7wqUV6J2sqjZkgRFZXUE
+ 14WAT9hQvcVd+Hk4/UHXplDxAUJ+G6EW7bDhTD4GC9KOOsRweGKtU17YR
+ UZgV8EFf0FKeJQfR5fVO2/6932lNsw98EadKFm5slxlyl2kyCn5XC7VVh
+ pd0GS3N0cJ62/LEIx1RDa6AUF345jSoI2IOflIDH83tETqH2H+5dQSoiP
+ NlTp3oWbBWjtXl2Mljd22wVQNx/5goXobsSmO7na2nlhp0nVX/bmFX196
+ RzE8FldoLcFzepc1D76dk/hHCUCIrncm2K/3RapzILbYcjMBatvzadVp0 g==;
+X-CSE-ConnectionGUID: AGaG3bHuTAumle/+3w267w==
+X-CSE-MsgGUID: 0YCPF4b4Q/2VHLHs6Dso9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="663538"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="663536"
+   d="scan'208";a="663538"
 Received: from orviesa003.jf.intel.com ([10.64.159.143])
  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:35 -0800
-X-CSE-ConnectionGUID: njF45zZ2R/Oil0ZHLeseUQ==
-X-CSE-MsgGUID: 9TCFnK8ISkm1b5jl1rYHYw==
+ 15 Dec 2026 07:47:37 -0800
+X-CSE-ConnectionGUID: kLNlUlN8T9WLa8+8rY6ASg==
+X-CSE-MsgGUID: 3cRbl/E2Qq2W4rq+hZtRuA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16970234"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16970247"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:47:34 -0800
+ 15 Dec 2026 07:47:36 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Tue, 15 Dec 2026 16:45:20 +0100
-Subject: [PATCH v2 14/17] lib/gpgpu_shader: do not add sync.nop after nop
- instruction
+Date: Tue, 15 Dec 2026 16:45:21 +0100
+Subject: [PATCH v2 15/17] lib/gpgpu_shader: assign num_threads_in_tg in
+ fill_interface_descriptor
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-xe3p_lib_changes-v2-14-7127568e9f02@intel.com>
+Message-Id: <20261215-xe3p_lib_changes-v2-15-7127568e9f02@intel.com>
 References: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
 In-Reply-To: <20261215-xe3p_lib_changes-v2-0-7127568e9f02@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -55,20 +55,21 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1961;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2357;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=lFZidWFp6MftkkC2jtDd6FcyzsHjgHSHSEImRYZ2tX8=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrIWCKUU3zuwC61GjR5Ylz4vmDtxn03lrWoA2zN
- mWZXtXBiDSJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCayFgigAKCRAjYrKT3hD9
- 1/ORC/9zHqNZdgcesmBhaZRcsZWom/+2xpKh3oPptRwo2E1gClVZtKPDJQrgmN6Ig9zmhcUETz0
- QUyGf05tQb4MZn77HlEMyzdJNeQRLqP45YyIv8ancfPWnQ5kreQ/6V70IIGu1PWSF1InZmbxpO7
- GU5HdpaB2sJFIyEy7E7VzcJOTn2Bc0n5vTlMHRRWePlk7IgAPXD6L+59L+XTv2Bhzjy658NcCkB
- AM+oSPe6vccS/5EUkqiEU6e2mYy9nzXeSVqXn9khSsIDA4jHn61st2rPaWEbqfyZEJ9KBsRdKA8
- ZK5r9e3A74mdxWZ/JcGQkzu8VieLkUgmjJrv6GNtRe+xsZa9Mbj4u81xphbEQ8AcvYTm2np7CVC
- VA9wJxCFPAHnhIW8K3TdueBBAxfufGvkb15UnHUTiBBJZ/+1Uw59CDCrfFY/ltfDnUC4sp06CkN
- kP8q/eapNk4kxji1Gf2LHTETbRA0AJdKBpYd3A289wyRzxP91JbPheo38W5qTt5Ok91Ns=
+ bh=elhBZgGyssRK81tByMhXKdcFL2mqqzZT36vMUAWIMFI=;
+ b=kA0DAAoBI2Kyk94Q/dcByyZiAGshYIqjtASYQAYXU5ybfUprilKBsyzD7MQootcM1JhSOep6K
+ okBswQAAQoAHRYhBPyoRDE03b9d4X8DTSNispPeEP3XBQJrIWCKAAoJECNispPeEP3Xb4YMAIil
+ gu5duHe5X9ze8zKoXGpMbrwePd0keGpxS1DGRAHacXxmchOVhtAtrra1d9ahlg8b94NCjddRB1J
+ EiF4t3bycHPRPuakrUyOFEiS2dmp8IEFJMVtqTpkIEN66jyk3FK+xZz8ADJprBELhwryb/ciJx7
+ h4ENDy+tJqhxc0t3b7ZPiPF4SiPxepFQVkK7uQoLYmh+6NDoHa98o4AvrB685WLDwpfRBcQ+AF5
+ 6dncCZZ0IiWcbNP6E2kQ+Ohcg8LEUlGzEhZlP2oMK5UlAnWnFxoauQhthJ3ca5iG7r3gWqD8EYk
+ WklU71havW4wkEwn5efBYj4jzx6960aKoxprjFUTrGvbc8voZTbgtGoTFabtUI5kFNKV/6Sd6dU
+ j0xJPE34owMEzItqg8V4JscKh3+HyIwYbTiSDIZnzNSiRG3w0m69dW8Cwxf1BZ6/iUUoqX8rb0g
+ FcbqGDTdDuzWCC52NHonOKzi+OrIZpA85qR0p5c/jzJTrM1Fk4+kRnuRTj1A==
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -89,59 +90,65 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Compiler sometimes adds synchronization instruction (sync.nop)
-at the end of the assembly snippet with default compilation
-options.
-We do not need this, and it can affect tests as they often assumes
-that nop snipped is single instruction.
+From: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 
+The number of threads in a thread group was assigned to the interface
+descriptor in the per-generation *_gpgpu_execfunc helpers, while the
+descriptor fill helpers hardcoded a value of 1. This meant the fill
+helpers produced an inconsistent descriptor on their own and the xe3p
+path ignored shdr->num_threads_in_tg entirely.
+
+Move the assignment into the corresponding *_fill_interface_descriptor
+helpers. Since gpgpu_shader_create() initializes num_threads_in_tg to 1,
+the value can be copied unconditionally, so drop the hardcoded 1 in the
+xehp and xe3p descriptor fill paths and the redundant assignment in
+__xehp_gpgpu_execfunc.
+
+Signed-off-by: Sanjay Yadav <sanjay.kumar.yadav@intel.com>
 Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
-Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
- lib/gpgpu_shader.c                   | 1 +
- lib/gpgpu_shader.c.gen.iga64_codes.c | 9 ++-------
- 2 files changed, 3 insertions(+), 7 deletions(-)
+ lib/gpgpu_shader.c | 1 -
+ lib/gpu_cmds.c     | 8 ++------
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-index 5a06892b30f7..5a4cae9d0bf1 100644
+index 5a4cae9d0bf1..7162c8c77117 100644
 --- a/lib/gpgpu_shader.c
 +++ b/lib/gpgpu_shader.c
-@@ -546,6 +546,7 @@ void gpgpu_shader__wait(struct gpgpu_shader *shdr)
- void gpgpu_shader__nop(struct gpgpu_shader *shdr)
- {
- 	emit_iga64_code(shdr, nop, R"(
-+#define IGA64_FLAGS ""
- (W)	nop
- 	)");
+@@ -175,7 +175,6 @@ __xehp_gpgpu_execfunc(struct intel_bb *ibb,
+ 
+ 	xehp_fill_interface_descriptor(ibb, target, shdr, &idd);
+ 	idd.desc2.illegal_opcode_exception_enable = should_enable_illegal_opcode_exception(shdr);
+-	idd.desc5.num_threads_in_tg = shdr->num_threads_in_tg;
+ 
+ 	if (sip && sip->size)
+ 		sip_offset = fill_sip(ibb, sip->instr, 4 * sip->size);
+diff --git a/lib/gpu_cmds.c b/lib/gpu_cmds.c
+index d2eae0a1c58e..066ab0e64075 100644
+--- a/lib/gpu_cmds.c
++++ b/lib/gpu_cmds.c
+@@ -938,7 +938,7 @@ xehp_fill_interface_descriptor(struct intel_bb *ibb,
+ 	idd->desc4.binding_table_entry_count = 0;
+ 	idd->desc4.binding_table_pointer = (binding_table_offset >> 5);
+ 
+-	idd->desc5.num_threads_in_tg = 1;
++	idd->desc5.num_threads_in_tg = shdr->num_threads_in_tg;
  }
-diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
-index a260c4b4aa6e..d21f23d7c762 100644
---- a/lib/gpgpu_shader.c.gen.iga64_codes.c
-+++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
-@@ -3,7 +3,7 @@
  
- #include "gpgpu_shader.h"
+ /* bspec: 77779 */
+@@ -984,11 +984,7 @@ xe3p_fill_interface_descriptor(struct intel_bb *ibb,
+ 	if (shdr->grfs_per_thread)
+ 		idd2_set_grfs_per_thread(idd, shdr);
  
--#define MD5_SUM_IGA64_ASMS 3791fa469435fc603dc142cdf9c7470d
-+#define MD5_SUM_IGA64_ASMS 1eec31cce25b96a006139844fecc05fc
+-	/*
+-	* For testing purposes, use only one thread per thread group.
+-	* This makes it possible to identify threads by thread group id.
+-	*/
+-	idd->dw05.number_of_threads_in_gpgpu_thread_group = 1;
++	idd->dw05.number_of_threads_in_gpgpu_thread_group = shdr->num_threads_in_tg;
  
- struct iga64_template const iga64_code_read_a64_d32[] = {
- 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
-@@ -753,13 +753,8 @@ struct iga64_template const iga64_code_eot[] = {
- };
- 
- struct iga64_template const iga64_code_nop[] = {
--	{ .gfx_ver = 1250, .size = 8, .code = (const uint32_t []) {
--		0x00000060, 0x00000000, 0x00000000, 0x00000000,
--		0x80000901, 0x00010000, 0x00000000, 0x00000000,
--	}},
--	{ .gfx_ver = 0, .size = 8, .code = (const uint32_t []) {
-+	{ .gfx_ver = 0, .size = 4, .code = (const uint32_t []) {
- 		0x00000060, 0x00000000, 0x00000000, 0x00000000,
--		0x80000101, 0x00010000, 0x00000000, 0x00000000,
- 	}}
- };
- 
+ 	if (shdr->slm_size)
+ 		idd2_set_slm_size(idd, shdr);
 
 -- 
 2.55.0
