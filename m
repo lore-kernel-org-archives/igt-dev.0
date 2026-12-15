@@ -2,65 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75366606A31D
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 19:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F37606A31D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 19:44:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aWaJK6Zi
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c0tESupB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2835C10EDAC;
-	Tue, 15 Dec 2026 19:43:09 +0000 (UTC)
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1C19510E03B
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 19:41:57 +0000 (UTC)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-5602bc25cd4so16071731cf.1
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 11:41:57 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4A1E410E185;
+	Tue, 15 Dec 2026 19:44:08 +0000 (UTC)
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com
+ [209.85.219.69])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CBF3310E03B
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 19:42:17 +0000 (UTC)
+Received: by mail-qv1-f69.google.com with SMTP id
+ 6a1803df08f44-921e1950a0dso20229086d6.2
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 11:42:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797363716; x=1797968516;
+ d=google.com; s=20260707; t=1797363737; x=1797968537;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=2KWDPvdWt60gGHvRUBGfCwStXDwWTC/byPPa2A2RPSY=;
- b=aWaJK6Zi6+mbbCfm0ASNyeoajw2ET1zglCQi+C3Sm2kdz9jM2hGqzfT3+qWAE9m/fc
- 3xRP2Y5GmactlKM+WZXH8GFbDL4kgfQHbTXXl/PQt6FN8fBVd8NpORNBMqtLdCGaEZ54
- FtYKe/Y8QCvuVIEPeZG/gu6gm49j5AwG73VLUcmn8IYSeMaVhC8ykPTp+0vVFwuCCw9t
- IOdELnF/c4EBHI5FjXswkbO5uYxH93+wamyKkxhXwyKBsQkclrCHHqZEvwlFcGDIXazH
- vIeDGJ+bjFN9RJ9fls3sGYpt+B/qXEPjaYVgKvuCUtEXVIGfRo+Q7EH6mYsLI+XacOh9
- StlA==
+ :content-type; bh=L6uRiVYftAF5ffSuR2CpbLbPIERq2G7hmwhuGGBxM0A=;
+ b=c0tESupBzQTto19uSCawL8ph8rreZesZSHX15qYo5yNZEoof/Z7pp1XjHihsWTKbjQ
+ cEI44Fhv+7e9BALHsw6CmhR3EcsoCe7qFa8R1fIixanxjB0IcSvUicpN+6ZGMB8fgSDH
+ 1Vdf2+ORd7xcYQ11vUXBqZ1aLc3VvygMZ+s07dm8c8mmW2lSpwJYqMG5pbfIqHrqzp1k
+ PrxV376F0/wzxUYZk+/9c0HTDT6THGEhqaSalq7CZNdglHXtlvdB3rJBLShoIZ9Ng9/7
+ cxc0WE2O6NzOg1e4SX55iu35K0i9B0ouIH5iz4DpB9kWICP4jSHpsH8kbOq775FQBP3l
+ YVDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797363716; x=1797968516;
+ d=1e100.net; s=20260707; t=1797363737; x=1797968537;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=2KWDPvdWt60gGHvRUBGfCwStXDwWTC/byPPa2A2RPSY=;
- b=ZS+WbqMAzKydYhAjL8rJf1XKjUKME34+AdqIeUAUuvi/cnYCOLwmZE9db1ylmwV3y8
- zd75PVioLJqVJf9Z45jGv1eNGHGG4eq73Zz8UTVNiKi4wG96bRqUZ2N+ijKwevCApL/F
- mZTalwdM6lg+kXGYLMrmOEGuV1S0y0uKblr0W97oCMejUBY7YdLvG4z7TWCwzIwGekwB
- otA2mLCnvh9F+swFC+wHtMqBX18hXZkNeuaAWV/Q+4fN0ypsZwL6+zf9UDvrHXFMXycG
- hALSTcuxz5SPeKjSfc8zqcrnIeVXbuk+2rq9TcYts6fNteVhD2fopXfz06IjCdJPQXF/
- FzGw==
-X-Gm-Message-State: AB4q+uG0eFYKMNVNbk5MXf44CEkZyS9oH7PvKmoUvIKTx9zK45SUm1bv
- /4y0j2OjwXZR9ibZe5jG40pQOqtYGLMkBkfd3JfXhf4pzWmMchKFI6jD+7UyJE3qq+o8OPViLMm
- 7v8OYE4yvJ5FoM0aQelxIsvqLUq2Vs4PTfVXVk5TAwey7TEBgnNN/ybfQE8UOM9nHIPGESpCqYj
- zFpnhuk3e5FQTcQ/Ks8DJPBbrFkqm1eiwHEZw8phoikI0mvJy65nY1+lZh1tOWrD8Iu60=
-X-Received: from qvbef6.prod.google.com ([2002:a05:6214:a66:b0:924:965:1595])
+ bh=L6uRiVYftAF5ffSuR2CpbLbPIERq2G7hmwhuGGBxM0A=;
+ b=0Et2983Sl5ytQzDJ6TBPjNbW2JG9B31SxenwHOU7ECtMWWUxPlF3yTe+m6pe/BOjz9
+ efciJj5dUjKTAz07YEmpEdZii+ODVDI0TVwJvsDpBGRNWA9c08KwGG0+fhmuuUPvFm2O
+ SH11z212qv2Rm6+W2gVUwJJ7ehkPmXTWeHEz8fyor6rYPNzFwfzUVx8BVn6B4z2Ddxyy
+ iCHCckzUZHG1UOazMJjPZ+OBkibhBzpP0N4DAO0ftSzJYYsmUmU1vKrtTy1pyExOLNe+
+ /jWsEBL4FbKGEh0pr7iqLNOrNcQofGH5e9sYEhxYzCNTGyvhA5XkAv++Tl+2oxrOpLfp
+ M28w==
+X-Gm-Message-State: AB4q+uGn3v4N5WA+zDc2MLhS8B6FUOO1r8DbcMmfxtYlCmiuHV/15HmA
+ Wh784UD6gk7c6nGZ0S6hhNFyn7vH8NzVRWUNpvaXHrAKVdKKNhtJmvweEqsQy9BcvhjhzBlvc1h
+ ds8+sMnsuQcuYKkyerz97Tg==
+X-Received: from qvar24-n2.prod.google.com
+ ([2002:a0c:f158:0:20b0:921:dd77:66a4])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5a13:0:b0:55d:1944:a2a8 with SMTP id
- d75a77b69052e-5603dd37bf7mr8487051cf.50.1797363715534; 
- Tue, 15 Dec 2026 11:41:55 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:41:54 -0500
-In-Reply-To: <20261212001922.4111813-2-markyacoub@google.com>
+ 2002:a05:6214:250a:b0:921:33c7:9c36 with SMTP id
+ 6a1803df08f44-924358f733fmr4953596d6.39.1797363736374; 
+ Tue, 15 Dec 2026 11:42:16 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:42:15 -0500
+In-Reply-To: <CAF60PtxwSWc3M+H9ChbWF8-USt=aks_rDfQNBOkUaefvRGPNJw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261212001922.4111813-2-markyacoub@google.com>
+References: <CAF60PtxwSWc3M+H9ChbWF8-USt=aks_rDfQNBOkUaefvRGPNJw@mail.gmail.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215194154.1034731-1-markyacoub@google.com>
-Subject: Re: [PATCH i-g-t v4 1/4] tests/kms_multipipe_modeset: Clean up CRCs, 
- planes, outputs, and DRM fd
+Message-ID: <20261215194215.1037283-1-markyacoub@google.com>
+Subject: Re: [PATCH i-g-t v4 2/4] lib/igt_kms: Add
+ igt_assign_crtcs_for_outputs() helper
 From: Mark Yacoub <markyacoub@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: gildekel@google.com, bbrotherton@google.com, karthik.b.s@intel.com, 
+To: bbrotherton@google.com
+Cc: igt-dev@lists.freedesktop.org, gildekel@google.com, karthik.b.s@intel.com, 
  ville.syrjala@linux.intel.com, jani.nikula@intel.com, 
  juhapekka.heikkila@gmail.com
 Content-Type: text/plain; charset="UTF-8"
@@ -82,11 +82,16 @@ X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks for the review! Merged patch 1/4 to master as commit
-b7f4ff841ce5 ("tests/kms_multipipe_modeset: Clean up CRCs, planes,
-outputs, and DRM fd").
+Hi Brett,
 
-Sending the remaining 3 patches as v5 shortly.
+Thanks for the review. Applied both nits in v5:
+
+- Added _Static_assert(IGT_MAX_PIPES <= 32, ...) in
+  match_output_to_crtc() (matching lib/igt_kms.c's existing
+  _Static_assert style).
+- Added !display->n_crtcs to the early return check in
+  igt_assign_crtcs_for_outputs().
+- Carried your Reviewed-by on v5 patch 1/3 (v4 patch 1/4 is now merged).
 
 Thanks,
 Mark
