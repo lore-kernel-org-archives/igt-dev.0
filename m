@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A31606A31D
-	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D8D606A31D
+	for <igt-dev@archiver.kernel.org>; Tue, 15 Dec 2026 08:36:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=krXpcD8b
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ibc7ShQQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A93A510F449;
-	Tue, 15 Dec 2026 08:21:22 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0615410E244
- for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 08:20:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A914510E6E3;
+	Tue, 15 Dec 2026 08:36:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A062010E6E3
+ for <igt-dev@lists.freedesktop.org>; Tue, 15 Dec 2026 08:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797322814; x=1828858814;
+ t=1797323724; x=1828859724;
  h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=Z2d2P2Bb3KZCWa8CCGiZMo9I/0Q1SRyZimJDrNivvr0=;
- b=krXpcD8bTQW65Q++WHnmGXNkOVliJEyL4ou29lhkxKwzlMyE2n2LJ6zX
- RC8sof7gHE7H4clpNfB0x+fo+YpVeOCJvRJqrkoU+BLYxNqr/rbzOWpti
- MLF2IKJbQD88JjNthVUKX9SQhmaKHqb0DFFTf7m0lZd5DYm4pITbHZDyL
- e5cvFpliZ4s+OF46475m9F5cE6avM8+dWh4tj3FHzFR7hIEOFTNFh4d2J
- V4OtNWZq3LwyXRBNQKkUFlVCRfHlPHJbREUCNA8M8tl8EsvxW+SV0p7tW
- LZVFeGgK/BjQdbaCl/p9Rzvu3fwH3u3l7qfOUt9EMT0mCEKwK0XAGoUgu A==;
-X-CSE-ConnectionGUID: 2bKOqmx9QaejdPs/Tvd/Bg==
-X-CSE-MsgGUID: f9c+PIqwTGm6s0stIYerOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6242580"
+ mime-version:in-reply-to;
+ bh=Nvd3zc0M+cQYJRilJtETIziEYEwQnfqhp8X7XPlEzyc=;
+ b=Ibc7ShQQAjCyN6e/kMocC74sB95B2G0rL2to59JTJyI0/QsCggDG/HPU
+ ynN3lnOAGK7VjVQJjvih6lCGHXq0783qty7dOyEFMADvRiGjtpMLnZt99
+ BdnYTnDDfC6ktvZEeUji+GFEqobbHlMbvrm/BZb7I7zFgusRL9MMNohBJ
+ 5to79jGMbkZx2m8Qs8GjPjnCTwapHQ46eyUD1ul2gQ5zJQQ8HOS8IzDIo
+ kX0I+lxdg+VV93UfIjENuwbe3T4wd/yduY/lOcJwR/WzunRbwke1vCQKL
+ iZOlAVwdSrB3GupvoOY3ArxT7Dw0D1NKUw9MJEMGKLplnxQVaQICuIE8x g==;
+X-CSE-ConnectionGUID: WgjmDEQsQyWkcVs4cVvrPw==
+X-CSE-MsgGUID: Dbsdi5/+T+S8KfRy5pUZKg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6401831"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6242580"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 00:19:51 -0800
-X-CSE-ConnectionGUID: Z08/zqV9T0u9AlvBLBT5Cw==
-X-CSE-MsgGUID: i3PLW+wjRAWEiuc7EaICJQ==
+   d="scan'208";a="6401831"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 00:35:23 -0800
+X-CSE-ConnectionGUID: ySKZUkuET4O1AqgOcWudug==
+X-CSE-MsgGUID: kqxYzkykTMSvHvJuq9334w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16958375"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17084850"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.244.79])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 00:19:47 -0800
-Date: Tue, 15 Dec 2026 09:19:39 +0100
+ 15 Dec 2026 00:35:22 -0800
+Date: Tue, 15 Dec 2026 09:35:19 +0100
 From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>
 Cc: igt-dev@lists.freedesktop.org, 
@@ -50,14 +50,13 @@ Cc: igt-dev@lists.freedesktop.org,
  Maciej Patelczyk <maciej.patelczyk@intel.com>
 Subject: Re: [PATCH 09/16] lib/gpgpu_shader: Fix address in
  gpgpu_shader__end_system_routine_step_if_eq
-Message-ID: <lcuim6e6pwhtfsxvk2bpwcpjznwjj6w2blengb3upc2jmmvaya@m4whkdc7a4dv>
+Message-ID: <bloillkrxqmsxbawt7exqeoo4wa724hqd35ma4uommmtk7azva@tizbcsi2buku>
 References: <20261211-xe3p_lib_changes-v1-0-93a5a8f34274@intel.com>
  <20261211-xe3p_lib_changes-v1-9-93a5a8f34274@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 In-Reply-To: <20261211-xe3p_lib_changes-v1-9-93a5a8f34274@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,16 +85,6 @@ On Fri, Dec 11, 2026 at 03:31:01PM +0100, Andrzej Hajda wrote:
 > For gpgpu_shader__end_system_routine_step_if_eq() the ARG(0) is a
 > control register bits to mask. The Address is in ARG(1) which is
 > y_offset.
-
-Function proto doesn't match to the above:
-
-void gpgpu_shader__end_system_routine_step_if_eq(struct gpgpu_shader *shdr,
-▸       ▸       ▸       ▸       ▸       ▸        uint32_t y_offset,
-▸       ▸       ▸       ▸       ▸       ▸        uint32_t value)
-
---
-Zbigniew
-
 > 
 > Signed-off-by: Maciej Patelczyk <maciej.patelczyk@intel.com>
 > ---
@@ -113,6 +102,27 @@ Zbigniew
 >  (W)	and(1)		cr0.1:ud	cr0.1:ud	ARG(0):ud
 > -	SET_SHARED_SPACE_ADDR(r30, ARG(0):ud, 4)
 > +	SET_SHARED_SPACE_ADDR(r30, ARG(1):ud, 4)
+
+I've took a look to the code after applying the patch because
+it doesn't provide full context here.
+
+I think to avoid bugs in the future best would be to unify ARG(0)
+and ARG(1) usage. I see:
+
+	)", 0x807fffff, /* leave breakpoint exception */
+	y_offset, value, 0x7fffff /* clear all exceptions */ );
+
+I think for keep SET_SHARED_SPACE_ADDR(r30, ARG(0)) I would reorder
+arguments to:
+
+	)", y_offset, value,
+	    0x807fffff, /* leave breakpoint exception */
+	    0x7fffff /* clear all exceptions */ );
+
+--
+Zbigniew
+
+
 >  (W)	LOAD_SPACE_DW(r31, r30)
 >  // clear the flag register
 >  (W)	mov(1)		f0.0:ud		0x0:ud
