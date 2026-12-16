@@ -2,62 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7BB606A31D
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 14:31:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02807606A320
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 14:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hgRuzvgt
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NhBvEyra
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E07521129AD;
-	Wed, 16 Dec 2026 14:31:17 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E0F51129AF
+	by gabe.freedesktop.org (Postfix) with ESMTP id A744E10E218;
+	Wed, 16 Dec 2026 14:32:19 +0000 (UTC)
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E04DF1129B0
  for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 14:28:03 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-9308eafb465so74700585a.2
+Received: by mail-yw1-f199.google.com with SMTP id
+ 00721157ae682-86c3a053d9bso36577577b3.0
  for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 06:28:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797431282; x=1798036082;
+ d=google.com; s=20260707; t=1797431283; x=1798036083;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=8PUTz9yXsLbkyLXaz2Nux84ByrPGw9/HtI5lEVwldcc=;
- b=hgRuzvgtqnt1WaY1GccBQyjlwTHgyXtnGzCpgdGK+p58T1g1YF7TKit6I5NzadBgUs
- AOy1l5jUdZYWdpYEHCRM1spNbaH2UhNO8E9c9IwXC99/p9T8VQv1XYT/3X0wimfB3dbu
- eumjRjr6YRPFpM1lli/ZzJiVNu20PtrYnHtTKjCk2DxNl8T5Gew/dx6EDq6yL0RXUZ3/
- NMlmynEGIZ0KaqP70+E8ZshKR2fIUtUB9xpOZ+rQRz4Cbybxi0DlR6SzvA0eeGGhNd1u
- T9sp0s0K+EKYZvaVNvvB05kXNK+0RKt2Bx2nW9N+i3tMFo18ChIehGviu942gX9qXqDx
- VBAw==
+ :content-type; bh=+8HCPjhDVOQKa8GYhQbGxnqiFkMFfcqV6zO1/oHADDg=;
+ b=NhBvEyra5EwY8u2Cu6db3GL3jCVmDhxSBXifMNO2JT4mY/+p/6p8eMu/8wg8ZfcKJn
+ zzhKPPbzFxiEzkGcv4es5Zt6dVlfUGOycZq6UdiefVlx/Uc2s6u6Txz59LWs3kLoThN9
+ gq3fwJn8JnOg8tKd98b6BYlgbx+NEWGqehM9ff6x+xpGgIdvnDq05wQSD8aX628PWlSe
+ 1M5ghsWma6yctj8Phb47qMcGLuvjg62f73s3v45tuh38y5TnXRf3WAFmC8bfsR7wJBII
+ wk5bLmJOSDt/OLJVbPdl4Qg5fkhZZzk7zObiNDH0YeRCQPlUzRzIAftF4cKQMqUrES3v
+ glTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797431282; x=1798036082;
+ d=1e100.net; s=20260707; t=1797431283; x=1798036083;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=8PUTz9yXsLbkyLXaz2Nux84ByrPGw9/HtI5lEVwldcc=;
- b=fkDkGol/HZvF4Gf8X6BqC2eZIpyOVa6oW5kagVdOr8STyRdFZ9vhFShyJKFEu4JdMK
- xi50WsdoJSwJdlH8ttCNSblSuLeETg2Pv7Lvj3YHQ2tSOclrXAjsCSSign7/BMJqJlz/
- G8C34WFdKFX0/t6jUUwtSDKFzcEr6HXGX879TArldemnSms0tfxbfFFe01C3SAnoltJf
- ueu4ZNOYw8XUyLvMBVdl+0vnRNYHBKR3va9qS8PWQow82U010N8x+XfTprBK9S0+wVrM
- ptd+bHcKxWCWgtEg3I2iX46+E+oYpHDjDv7Q8h+7SsjObHY0NHoZgZTAebivlaLUCPof
- N99A==
-X-Gm-Message-State: AB4q+uE8D0UslEeXTxxv+cNtKjvOg+FEd++wt5niSsvlxnN3DCdrxIja
- moJ1pgAt01/JngRZeeZAp+i2iCRIindSnKUscvHLq33Dy6nXBt43LydPUh5VtlHIYnmWJQcO5DK
- 7v7ZKdslHKhtRhMxVkC33Lvs/jyysoIisLWf+zBBQHYZBEmr2NU5PVaTfpSvRBld48pZnTCuo8W
- PERC1jgQa+Jh3tdi2Iaykx2I41XwWmCDMV/nEPRJSBLL3gVE43yZ+XowpSpvWm0w8mBFk=
-X-Received: from qvbmd4.prod.google.com ([2002:a05:6214:5884:b0:921:dad1:8136])
+ bh=+8HCPjhDVOQKa8GYhQbGxnqiFkMFfcqV6zO1/oHADDg=;
+ b=gaQ332RSR3uyUXeRXuiSxFr/rwLpcZ9zwJKsJTWLhuaEtFBiZvc2+OdqoGmRj/Lr6t
+ FF+ulz90OpeUlktwrGUyARbx6uzUbj0esbiaPVCnG7syeRh9e7sEo4SjmieyNpmb8KB9
+ +Z89LJMDvcnLdrsOCBOXmOWKVUGGxhCxVkRoWmfsIt4iP0tiaSbXN2VaEpm4pT2UV1BM
+ eLEoCwcS3ZkTkcyZgH4XaEs5uOX6RPH9jrBGXZBENdML5nWB3U5Kiyp/iqqfsO+IkWeZ
+ nfFm9VsNyLUedoya8y/NXKqD8YtxAhSOqhPhGbdExCTP+pICi/AKfPgkQIA52kMc9vYf
+ ew7Q==
+X-Gm-Message-State: AB4q+uFXDEfYooFa5qElR1J05ooz4dX/1ATuW6NUKJru4PnuUYSIrvng
+ NHRwwkMc7GCWTgBsSgcCRzKwuGcIlIHERRiU6Igwjk1hymDoG7VPpPCztWpSUyPHRaRXVIM0Gw+
+ 9BYKwcBcgb7a49ig55C1lsqlBjUhrSKHfpmUh0y6JyrGrYxLJFQ89p4vGuo4/8D+XZNQ52nO31l
+ buKJqD9TGOOuyBoNGaPHW5xYURCSzLiAzblbXxsd8cQm/jBf5tjv/LFXskFzfGBG2OlOc=
+X-Received: from ywbg11-n2.prod.google.com
+ ([2002:a05:690c:e18b:20b0:8b4:cca7:549d])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:400c:b0:93e:f931:a886 with SMTP id
- af79cd13be357-94d8081b6ffmr401360385a.57.1797431281555; 
- Wed, 16 Dec 2026 06:28:01 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:27:57 -0500
+ 2002:a05:690c:800a:10b0:8b7:5954:a729 with SMTP id
+ 00721157ae682-8b7baf5294amr10392247b3.2.1797431282695; 
+ Wed, 16 Dec 2026 06:28:02 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:27:58 -0500
 In-Reply-To: <20261216142758.3713717-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216142758.3713717-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216142758.3713717-3-markyacoub@google.com>
-Subject: [PATCH i-g-t 2/3] tests/kms_hdr: Call igt_require_pipe_crc() in
- fixture
+Message-ID: <20261216142758.3713717-4-markyacoub@google.com>
+Subject: [PATCH i-g-t 3/3] tests/kms_hdr: Skip unsupported formats in
+ test_hdr()
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
@@ -81,33 +82,43 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-prepare_test() calls igt_crtc_crc_new() unconditionally for every
-subtest without checking whether the driver supports pipe CRCs. On
-drivers that do not expose crtc-0/crc/control in debugfs,
-pipe_crc_new() hits igt_assert(pipe_crc->ctl_fd != -1) and fails the
-test instead of skipping.
+test_hdr() creates a framebuffer for each format in hdr_test_formats[]
+(including DRM_FORMAT_XRGB16161616F) without checking whether the
+primary plane supports that format and modifier. Drivers without FP16
+support hit an assertion failure inside igt_create_fb() before reaching
+igt_dynamic_f().
 
-Call igt_require_pipe_crc(data.fd) in the setup fixture before
-igt_display_require(), matching other CRC-dependent KMS tests, so
-drivers without pipe CRC support skip cleanly.
+Check igt_plane_has_format_mod() after prepare_test() and skip
+unsupported formats cleanly, mirroring the format check in
+test_bpc_switch().
 
+Fixes: 5d46625cfb21 ("tests/kms_hdr: add FP16 format coverage")
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/kms_hdr.c | 1 +
- 1 file changed, 1 insertion(+)
+ tests/kms_hdr.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/tests/kms_hdr.c b/tests/kms_hdr.c
-index e273c6932..8cbd12de3 100644
+index 8cbd12de3..c7deb6031 100644
 --- a/tests/kms_hdr.c
 +++ b/tests/kms_hdr.c
-@@ -731,6 +731,7 @@ int igt_main()
- 		data.fd = drm_open_driver_master(DRIVER_ANY);
+@@ -647,6 +647,16 @@ static void test_hdr(data_t *data, uint32_t flags)
+ 				prepare_test(data, output,
+ 					     crtc);
  
- 		kmstest_set_vt_graphics_mode();
-+		igt_require_pipe_crc(data.fd);
- 
- 		igt_display_require(&data.display, data.fd);
- 		igt_require(data.display.is_atomic);
++				if (!igt_plane_has_format_mod(data->primary,
++							      hdr_test_formats[i],
++							      DRM_FORMAT_MOD_LINEAR)) {
++					igt_info("%s: Primary plane doesn't support format %s.\n",
++						 igt_output_name(output),
++						 igt_format_str(hdr_test_formats[i]));
++					test_fini(data);
++					continue;
++				}
++
+ 				data->mode = igt_output_get_mode(output);
+ 				data->w = data->mode->hdisplay;
+ 				data->h = data->mode->vdisplay;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
