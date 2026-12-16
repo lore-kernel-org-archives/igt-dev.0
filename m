@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CED606A338
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F520606A6A4
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 20:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bohIdta/
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oJ0pJM99
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3995310E3B1;
-	Wed, 16 Dec 2026 20:36:49 +0000 (UTC)
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C23A710EEF6
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 20:34:42 +0000 (UTC)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-92109408212so38758076d6.1
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 12:34:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D725110EECA;
+	Wed, 16 Dec 2026 20:37:48 +0000 (UTC)
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
+ [209.85.128.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F28810EECA
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 20:34:41 +0000 (UTC)
+Received: by mail-yw1-f200.google.com with SMTP id
+ 00721157ae682-8b7c709b68cso11793337b3.1
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 12:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797453282; x=1798058082;
+ d=google.com; s=20260707; t=1797453280; x=1798058080;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=mptyKrCnYfD6nF15o3yOOUhGtQYMm5eqalov6G62v4w=;
- b=bohIdta/FL4s1QDrE5R9avTTBfWad5NsV2ZTT/76O8q2ns2+zswIHbEGDQFuDqJRhp
- +q5dJkWlQjMmW/tfd+mex9cJXn4qHAT3dQDa/5dSulo1NRexs0CwHTwfN8/2Jxc4K3A5
- /ke0cGrGF5RXCnI+b4zAInsbMPIJyIOJ8h9tXvZbC6pZ1gCd7LXIJPjOV1pGNQ/VRquA
- G3lA6LANFRfO3Qpb7Vugn6jqmMdAKLoL02YnxzCVdRlkEPfYN3Xf46FQ6blb0Sle6FR3
- tktO4iarPQXIZuP3fw6DWkuq+D+jpxjjFRLeNp00Pwz3hs7yAzVNNPIZnOQqLqeq2kj5
- vSwA==
+ :content-type; bh=caJ7V1xQIQpCtfDRzcPGUiyYbWqjrysvCpIgvU7L6w8=;
+ b=oJ0pJM99b0tfNhW76r/KqrXOGNvz/FgWL3ktlx83sOANrgNSzHkWpOjcMgOnuZuqxz
+ YayuRjleZA4kxJ9ostrR/S81sp0wzt7Y2xtHgQKZSzDkckXqxPbFlXBdEPttKed4iccR
+ Gepu0rhpRgg05ZDaJg562f42d7S1F4NiYJo8BN/R1RAtb6E2WSzuxnLmMuZUl8pHDh1w
+ skCHAUiw29dgLrxD5HVX2aovRNYKaZflYLUX+Tw+t6IkGePo0dy0FTVARdm3chkcyvEg
+ DMnSCXBBp7OdAlJt8UNNLe/Kb508M0dbx+I8RomRyobVPo3sbJTkVWURTKJuNp77yoi8
+ 7h2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797453282; x=1798058082;
+ d=1e100.net; s=20260707; t=1797453280; x=1798058080;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mptyKrCnYfD6nF15o3yOOUhGtQYMm5eqalov6G62v4w=;
- b=q7VZCSS8jBctFFaWnChtJXz+eJcLTklYBUk2ffoEYBNRZMmullOzQxUYV3Ac8y/Zre
- r/ERjd4Fi4ce68/I1+gln5bZveS9yyCPmcCki3jeV1Y003hku7/x2z5NduxcizSBXWLG
- 7DUEDNOPHxa+djhhTB15hn4EN26IGw0D+gepMGgBmA+OXuoAkKrT12cf5stPmFGjtqJw
- 6sSOGZRmjWAjg/anCjCRnkcA8qt7HyRDsIAbFAewbFObWddDFWqfCp1hOijOGjDoS+UL
- 1pZzrkCveLHnbo5KRwC3GE/J5K3CDnkP2udF1tpmzyqDYOtj7TqKRk3ffM7XHE46IhXh
- YKmA==
-X-Gm-Message-State: AB4q+uEyFdE0YySC9mjLVEXfWpeSfAslhXRL9j8bHV4nPdAzedKoifaW
- qYKfbmT6UH/yC7v/phR17RPlzXjS0VeRMys8qYeFkGO0t2oLvQdZ1UxKJM4nQK8BdhIDdudUxol
- 4HpUw5Eutkx2RpTEh40aSbAcuUaPJQ3Pm5SZAJ3bznCAs9pYSDDCzH2VFSlVKVCr4gteetL+KBk
- n+Mu6dVXijYAAn6m08K+6KhXYxZsiMH7RtxcsIt4CGZrXBOoi13Nh5d6DyJaC+pZFeU+I=
-X-Received: from qvbhu15.prod.google.com
- ([2002:a05:6214:234f:b0:923:e69f:9f14])
+ bh=caJ7V1xQIQpCtfDRzcPGUiyYbWqjrysvCpIgvU7L6w8=;
+ b=Z3MGwo/xeKsNzkf4qH1ppCAbY+OF2Olf1XB9+0u3xemH1V9dofXlK1xjIl0yUX382j
+ aU4OIO+cCl0Lja+hsEeZsG7CQg3wv/h6g0Ohby7D5UAkbZSt+kAL3Z1AGOytslsXwmcf
+ v+NcZLtC2ubQLDp1ZWYf2DsCoqNuXRXdx7zelNMUfmDk5LpvkXR5f+8BkRTuF2tc8fUm
+ 6vzGVKmMXepZHyykHTUY51ZWt3M5GuAl6qRIfRGUcmBBtQXtfHiRXeV9ePXcMtZdP2Dx
+ VYZwmkV9APAWSMLGoXJ9hckGI2TuswpUcpSBk2fuKh2ZrBL0NhPkxOQ+0D7UVGT3vvJe
+ 0ROQ==
+X-Gm-Message-State: AB4q+uH3f3OqbQFdN54CKxVSphPPrEN4wykF/i8T+8n7LImjK11ai4hg
+ 5lbrhCDt/i2E2zjRN6+8BWcmwokH8TiETcBenjbhX7+J4+e+tmrWIEWpRgoTE14MLF7CAA2/bl+
+ Gw4o6adtKBKKVvbauL6wem1KUCmI5DmNmpOAqrLsD7I8BoF/mpbM9tqUlwtjVFyAyovBPGRg3Xp
+ TeY/ZVcLCTzdBJGApBqy6Bz3XkgVq2UnIGBb88htInTUO0MwG8iGzZa1DGc+MOPFewloM=
+X-Received: from ywbdt17.prod.google.com
+ ([2002:a05:690c:2511:b0:8b4:c8ff:2947])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:85cb:10b0:924:3cfe:7c51 with SMTP id
- 6a1803df08f44-9243cfe7f34mr34054706d6.44.1797453281446; 
- Wed, 16 Dec 2026 12:34:41 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:34:36 -0500
+ 2002:a05:690c:9301:20b0:8b4:dc8e:2e6f with SMTP id
+ 00721157ae682-8b7bb2b22c6mr10413187b3.63.1797453279777; 
+ Wed, 16 Dec 2026 12:34:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 15:34:34 -0500
 In-Reply-To: <20261216203436.1998960-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216203436.1998960-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216203436.1998960-4-markyacoub@google.com>
-Subject: [PATCH i-g-t 3/3] tests/kms_color_pipeline: Move to common tests and
- open DRIVER_ANY
+Message-ID: <20261216203436.1998960-2-markyacoub@google.com>
+Subject: [PATCH i-g-t 1/3] tests/kms_colorop_helper: Check LUT limits and
+ FIXED_MATRIX read-only
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
@@ -82,76 +82,84 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 79d3771d186a ("tests/intel/kms_color_pipeline: move
-driver-specific test to intel's folder") moved kms_color_pipeline under
-tests/intel/ and restricted it to DRIVER_INTEL | DRIVER_XE on the
-assumption that other drivers supporting colorops also expose writeback
-connectors for kms_colorop.
+Make can_use_colorop() safe and complete across non-Intel drivers:
 
-Non-Intel KMS drivers that support pipe CRC without a writeback
-connector (such as mediatek-drm) skip all plane subtests in kms_colorop
-and need CRC-based plane color pipeline coverage. With the portability
-fixes in place, nothing in kms_color_pipeline.c is Intel-specific, and
-crtc_output_combo_valid() only adds Intel bigjoiner checks on Intel
-devices.
-
-Move kms_color_pipeline.c back to tests/, open DRIVER_ANY, and add
-igt_require(has_plane_color_pipeline) in the fixture (matching
-kms_chamelium_color_pipeline) so kernels without
-DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE skip immediately. Drivers with no
-plane exposing COLOR_PIPELINE skip each subtest.
+- Probe KMS_COLOROP_FIXED_MATRIX with read-only
+  igt_colorop_has_prop_enum_value() instead of mutating
+  igt_colorop_try_prop_enum(), matching KMS_COLOROP_ENUMERATED_LUT1D.
+- Check IGT_COLOROP_SIZE <= MAX_COLOR_LUT_ENTRIES for
+  KMS_COLOROP_CUSTOM_LUT1D so fill_custom_1dlut() cannot write past the
+  fixed-size lut table.
+- Match 3D LUT SIZE and LUT3D_INTERPOLATION in can_use_colorop() instead
+  of calling igt_skip_on() mid-setup in set_colorop(), avoiding half-set
+  pipeline state on skip.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/{intel => }/kms_color_pipeline.c | 3 ++-
- tests/meson.build                      | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
- rename tests/{intel => }/kms_color_pipeline.c (99%)
+ tests/kms_colorop_helper.c | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/tests/intel/kms_color_pipeline.c b/tests/kms_color_pipeline.c
-similarity index 99%
-rename from tests/intel/kms_color_pipeline.c
-rename to tests/kms_color_pipeline.c
-index 4042df087..0afb45852 100644
---- a/tests/intel/kms_color_pipeline.c
-+++ b/tests/kms_color_pipeline.c
-@@ -745,7 +745,7 @@ int igt_main()
- 	data_t data = {};
+diff --git a/tests/kms_colorop_helper.c b/tests/kms_colorop_helper.c
+index 388b990ca..88d072ee6 100644
+--- a/tests/kms_colorop_helper.c
++++ b/tests/kms_colorop_helper.c
+@@ -267,17 +267,25 @@ static bool can_use_colorop(igt_display_t *display, igt_colorop_t *colorop, kms_
+ 	case KMS_COLOROP_CTM_3X4:
+ 		return (igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) == DRM_COLOROP_CTM_3X4);
+ 	case KMS_COLOROP_CUSTOM_LUT1D:
+-		if (igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) == DRM_COLOROP_1D_LUT)
+-			return true;
+-		return false;
++		/* fill_custom_1dlut() writes SIZE entries into a fixed-size table */
++		return igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) ==
++		       DRM_COLOROP_1D_LUT &&
++		       igt_colorop_get_prop(display, colorop, IGT_COLOROP_SIZE) <=
++		       MAX_COLOR_LUT_ENTRIES;
+ 	case KMS_COLOROP_MULTIPLIER:
+ 		return (igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) == DRM_COLOROP_MULTIPLIER);
+ 	case KMS_COLOROP_LUT3D:
+-		return (igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) == DRM_COLOROP_3D_LUT);
++		/* The test's 3D LUT data is built for one size and interpolation */
++		return igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) ==
++		       DRM_COLOROP_3D_LUT &&
++		       igt_colorop_get_prop(display, colorop, IGT_COLOROP_SIZE) ==
++		       desired->lut3d_info.size &&
++		       igt_colorop_get_prop(display, colorop, IGT_COLOROP_LUT3D_INTERPOLATION) ==
++		       desired->lut3d_info.interpolation;
+ 	case KMS_COLOROP_FIXED_MATRIX:
+ 		if (igt_colorop_get_prop(display, colorop, IGT_COLOROP_TYPE) == DRM_COLOROP_FIXED_MATRIX &&
+-		    igt_colorop_try_prop_enum(colorop, IGT_COLOROP_FIXED_MATRIX_TYPE,
+-					      kms_colorop_fixed_matrix_names[desired->fixed_matrix_info.fixed_matrix_type]))
++		    igt_colorop_has_prop_enum_value(colorop, IGT_COLOROP_FIXED_MATRIX_TYPE,
++						    kms_colorop_fixed_matrix_names[desired->fixed_matrix_info.fixed_matrix_type]))
+ 			return true;
+ 		return false;
+ 	default:
+@@ -385,7 +393,6 @@ static void configure_3dlut(igt_display_t *display, kms_colorop_t *colorop, uint
  
- 	igt_fixture() {
--		data.drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
-+		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
+ static void set_colorop(igt_display_t *display, kms_colorop_t *colorop)
+ {
+-	enum drm_colorop_lut3d_interpolation_type interpolation;
+ 	uint64_t lut_size = 0;
+ 	uint64_t mult = 1;
  
- 		/*
- 		 * Plane color pipeline support requires atomic modesetting.
-@@ -764,6 +764,7 @@ int igt_main()
- 		igt_display_require(&data.display, data.drm_fd);
- 		data.display.has_plane_color_pipeline = has_plane_color_pipeline;
- 		igt_require(data.display.is_atomic);
-+		igt_require(has_plane_color_pipeline);
- 	}
- 
- 	igt_subtest_group()
-diff --git a/tests/meson.build b/tests/meson.build
-index f543e955e..a7c657a46 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -25,6 +25,7 @@ test_progs = [
- 	'kms_atomic_transition',
- 	'kms_bw',
- 	'kms_color',
-+	'kms_color_pipeline',
- 	'kms_concurrent',
- 	'kms_colorop',
- 	'kms_content_protection',
-@@ -251,7 +252,6 @@ intel_kms_progs = [
- 	'kms_busy',
- 	'kms_ccs',
- 	'kms_cdclk',
--	'kms_color_pipeline',
- 	'kms_dirtyfb',
- 	'kms_dp_link_training',
-         'kms_dp_linktrain_fallback',
+@@ -409,14 +416,8 @@ static void set_colorop(igt_display_t *display, kms_colorop_t *colorop)
+ 		igt_colorop_set_prop_value(colorop->colorop, IGT_COLOROP_MULTIPLIER, mult);
+ 		break;
+ 	case KMS_COLOROP_LUT3D:
+-		lut_size = igt_colorop_get_prop(display, colorop->colorop, IGT_COLOROP_SIZE);
+-		interpolation = igt_colorop_get_prop(display, colorop->colorop, IGT_COLOROP_LUT3D_INTERPOLATION);
+-
+-		/* Check driver's lut size, color depth and interpolation with kms_colorop */
+-		igt_skip_on(colorop->lut3d_info.size != lut_size);
+-		igt_skip_on(colorop->lut3d_info.interpolation != interpolation);
+-
+-		configure_3dlut(display, colorop, lut_size);
++		/* can_use_colorop() already matched SIZE and interpolation */
++		configure_3dlut(display, colorop, colorop->lut3d_info.size);
+ 		break;
+ 	case KMS_COLOROP_FIXED_MATRIX:
+ 		igt_colorop_set_prop_enum(colorop->colorop, IGT_COLOROP_FIXED_MATRIX_TYPE,
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
