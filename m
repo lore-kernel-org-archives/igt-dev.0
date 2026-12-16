@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69837606A698
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8CC606A6A3
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CYV99gyP
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FU/9jYIl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B22010E2FC;
-	Wed, 16 Dec 2026 18:05:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9EB29112B6F;
+	Wed, 16 Dec 2026 18:06:28 +0000 (UTC)
 Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com
  [209.85.160.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 84DE3112B7D
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 18:04:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4CDC3112B74
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 18:04:20 +0000 (UTC)
 Received: by mail-qt1-f181.google.com with SMTP id
- d75a77b69052e-56020306a65so3261cf.1
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 10:04:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797444255; cv=none;
+ d75a77b69052e-55df91cf1e0so60411cf.0
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 10:04:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797444259; cv=none;
  d=google.com; s=arc-20260327;
- b=o9gHX2cfXCNUV2wQcrpIX6bpa8dfOJ29Yh9Kr9JoUEc7fmAkFchMuLFI7d/MBV/umf
- Ptilsz8OTG8Q02eyOihihwIpuEwM8Tw3hrKVUnL40ZxLaIm6UR1rg8mH+gjvfbzRdFzf
- p1yGkCGR0SzPZbFbTMG0Itv3ROY+btOZH9B80sq/1FBTQ+V6e5NHS2Rnqzmmc+eXHy/u
- 09NDrRf5DqRVTXaPYhhcA2Le9woyXLEpmWq8wmwup3Ruu/RyoVnH7FWdsUIt8YkVaQ1f
- e6kB56L1/0ouk8mY0lwdMbPxkUJV+LHTvzeIURriM7EiT8qDIyefw2om7uz3VikeAYwU
- GV4w==
+ b=rCOMS8t++PhCcRyXOw13Vx97E0Gy0JckXH8dbOcfnn7uM6izW9nGu24JfxQbT0Wmzf
+ UvzNhS0OJ9hdVsGEU6KvnUj2+0rz5ZoeMF8LULAHU0+Y2ltoGNhccBhwkJ5a9yULRcY7
+ j1JjU4BDD40/9h7wsBrcl49DKZzLaH5DlkIMAAoZVSJytPPqfeufHJYgE0xYWammIgcZ
+ Ib1g5e78CzA1gp1so3lsTDVUDQl4/PUh6NCyF226dXSRNM1vdxP4/538WM0XnchtXTJd
+ kx4QyDtyKEAsxGA+iF+GJkKZPeugr2IgG9L/OQutfUo8qDur8tZvkm3YvDvjNYAiy1OK
+ C4Wg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:references
- :in-reply-to:dkim-signature;
- bh=kbVpg9UfAiyy2PoCg3tRSbH64MRuKPAXLWbwb/XV5iI=;
+ h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+ :from:dkim-signature;
+ bh=lF45OX374pEFL+GY8gRudCoAkkJpv4RdzBZJtDzdezw=;
  fh=GT2caCyQl2dgMORzzuRraWHbP4qDQ/nbT6815916rQU=;
- b=RzpGokZX6KJa6dmJ7AnE2Pw5N084yy7Ybz1+ziR4+9sARRv/tRFrH9wqaP7O2qS5Lr
- JRsWYBjLfLn9IO2GYDDroZbMCZSmW1PYF0N9gyuhMhj044ppLdcVs2qo3mrfAWad/71M
- 9uOwH1/zycssLHNr27G33qJ4RLydEo8MZ5SObMxmHbiX4s5xqlGwcR7HmGFgTo5P/iui
- IAix1TW7SPDmza36Mee155L+EeFQZBzg94S3K3BuWeirPf28T398x+LDBoxNHK870WeJ
- D6iuxqOiWGwWMPXXcvFfJ30vfDK31Bl8m/2wexJ2m8OguqYlGduRkNLc7XQClhmCV9b5
- ZAfA==; darn=lists.freedesktop.org
+ b=LKhxMyHaKSPqPmBREYdp/bZpj8ZhxU94dJrxbZs4F+m9n7SVoKX7k4fmPEPud2I6gg
+ OGDpCGmkmS7s1WGb9372HRAD5H+DzD0arOMN7X9BjJh4uJjRWB7LLPxBJu+yteTxXLub
+ MnKwUbNBQJzqxvKOzs2KE1tHVzSK+ESeUorSGY/rzhfIjh6jsa/ahVg9qec97Oeyq8u6
+ Ael5ZuoelpFfba038eTiuyB2OsFMOH69DZJCGiaI/rRCuoVbBS/8xpvGF9OEkArTYlro
+ VKHULQXahzjM34kFDa+LtLoxcdqqtA4p4hUnLPy9wdZ6vahs0DKC9eJMP1gDmjV57khD
+ 4iXg==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797444255; x=1798049055;
+ d=google.com; s=20260707; t=1797444259; x=1798049059;
  darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=kbVpg9UfAiyy2PoCg3tRSbH64MRuKPAXLWbwb/XV5iI=;
- b=CYV99gyP/yd7U9+CGIAYGFuZKoXge6u6TAq5QzbA8nBc9MGLKUIVTXHQKLoNtGlZJY
- z9LWgMG/q+baQXa+CBCHXGuNJm7C49pZHZasI2UDjfN/96ym060bBOp7bpRmDnvqhdIU
- 7iuXxgyhZBvNjw7AYezrvq82keodMKeiEyReK9VDIuSRLKplVLf6oj1mJ79fbk+o/hxR
- ccEMKU0JEilZbB5Mu57AxfPgtIT6E1njIEgnzr3BpFplul5BDbgJq/bP68oKBUXqvLIf
- GCt9p43mCyRxSNWnSxNsKuxu+9XJ6sdAfxAJjap8qCx3EEd6aBLyWGV9e+CBlVTiFxjm
- +ykQ==
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=lF45OX374pEFL+GY8gRudCoAkkJpv4RdzBZJtDzdezw=;
+ b=FU/9jYIlm+03rOIxYRIWNIA6xt8ERF2gLIIPVOQ+kX8jZZEwKDNcleNlSUUOgBq1gZ
+ PszjwF5n8z4vUwy5+ntEyPugNuITlMAfBh7EX1w0BvvReX/i+IshUxfsg+6QJehhFE6K
+ jKnWDc0RyxT3IUivtetqF7LqZbrdKQc1zjA/Xa1wf8aSH40ssCfJ9i0jj7pOLLjHRsDR
+ +Y5A0J9KZexnFlnyutcQ6zUWA4t2GV8OtfZPJH49+q/+niEuZrVWJ4xEk7GJyKik15VR
+ q6LjrKcfibN0rs68aAVEGfM6eW5oCo1wSLOpUXbg6eS8pXDp9EGN1gju81xrVjmzFGF6
+ JkTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797444255; x=1798049055;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=kbVpg9UfAiyy2PoCg3tRSbH64MRuKPAXLWbwb/XV5iI=;
- b=RpTS16B3ojG/XpCJ/XhqCT8/IRhMj+C1x0unEo5IDyzml1ipFJNo7AqGE9pdy3mhfF
- IzZP+4qGMoGS7QdMzW/Y8IEWOM7GqTovoKYhBjVGwPbRDe7O/TYoOmZ8cZY4m+hMibUT
- B3MzQxDjmGwgi4Z0K5HEJRUDkeZZUSdPK6T8A47FZUf6o01f3/JpA4LWj5o6NuellEcA
- Gl5pg13FEm1jM3MDpWJiLYoh1QERKGxLj3CH4nnzdPt16hbUQzzKJIlqj7R9EbKbZsXc
- ZbeZOLiVXBZneHSLqImPB0W3yYh1YLjqU7w1Wjlv2c+DN7ADY8tutKl4CBFz8WECWvUo
- 9xBg==
-X-Gm-Message-State: AB4q+uGs26Hrh8Ni0VrXxA9VfH079NvA6FyfGaULG+byiJmMNwfgAy4V
- dFv1/XmaZChUPy02x6pMwlEjSnDwxIoZ+/ntI59Lf9VZ8jxWxzrmOabsNC/HvBdeZWf3oX/LcQ0
- oI7r1XmcV7N2R2k0hJBHDaKugn400jpFSUf5yeZ29
-X-Gm-Gg: AZFdTZekZZ+zoG3pTU21VVVVYBbBSjYwuyf1yS675cxj0XyCnO3yqbatxsdxkaUriQM
- TUbnlv4viE9SC7CZ9hN3/i4Xv7BZyEungBBOwjoqmfA4mlQ6tJkAkIuqktcczinN033vbnC7CqR
- p63LpbiU1owEP+QAzYKhTPdPa7JYtDPmLJ+n6ZbSy5ZbCQF8AkkCpU1jQz8Ywhzak94ihPxz80x
- hQRwheI8ZfJHpeQFAW4J77I5uJ7pzOra1/EGRTREaLi2/XCStF5XtlscgQIBm/2jz/En2yXIz2e
- V2X1KBbB/NPyFZaDGaaQlNSOBaT1Zt4HU7zjzoQ/TKu/wBOXrj8Ke1WREUb36EOCes646fxhOPm
- pU6YSHnVRgR2S6zSX+S3jFP9T1UhIkbVfcGEXZID3gvsc7McAac8nvndLS4nTDQkv5uB1+1FewA
- LGQdbEb9DoSPA5mLxfrTmFOal0iCM47EKPk608vqRgDg==
-X-Received: by 2002:a05:622a:a9d4:10b0:560:217c:2a2b with SMTP id
- d75a77b69052e-5604a1e5a55mr1629061cf.10.1797444254600; Wed, 16 Dec 2026
- 10:04:14 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797444259; x=1798049059;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=lF45OX374pEFL+GY8gRudCoAkkJpv4RdzBZJtDzdezw=;
+ b=TPjJZNaJ30IPy/HCfz8ivoSw8y1YBg9fhFFa7tYXxn+wDUEJ7q1zPNduqLzIHAjAbT
+ It9Qnt1dejSnvrpIEdcn6cjBZn0e7vwTKGcQYt61SdsvRGkAPcLjIF1g+gsf2CmMWURo
+ CAoGoFjZgPbJFjZpNbW56JSwuNaPcsap8M+p+lm9ChHQgQ6jjWIT3XBM+o3M5lL5IYtC
+ fTDzvuQf4A6itLB7i7XtXkU7n+nCqzK8h5eIEK+H7GHaneslssZktTjWidMcL7dVCkct
+ PiXkJC6aswCwPAK2S37QwPW6S6GJu0WiBN5xbB3JoDOd0ScKwSA+jMcR206jHxCegP8j
+ xjNA==
+X-Gm-Message-State: AB4q+uFk7rj8VVXE1HuLECmOoBs8Kxj/eqzQYbp3NpXAdpUBrdhes5Bq
+ mrvmHJsp7cHSCc75ZaZ+w+/SHl9eWHc6fJiRyCMsRS/DbEjqBVr5y4yDhpwP780uelsSjvKPHhV
+ CklZT0owyj0YPFEolnhVKPo+vFeV+8nz23Xld+o5E
+X-Gm-Gg: AZFdTZc/iQNo5k8J7ZAsygvCFxFZeuM3c6L5KqwlD5sz71Bmuu+VLjH1tis3zt320OJ
+ vFQaqakijLng2+LGlqxweD6X3TrIn36DHHwqzV2wQ+p6JvyePZITQ60CevEESqpRIIWxpbmlmMB
+ 7cO87iHhD2pEsqj3wwJdLZGjrB8GuArTEjLEg0g144GKbzUYKaoJFX8idTVtElQhEDBzfB5Skk8
+ NXqX0DHUe6a3Xl+woEvS3gVTwfyCDKF0J8tbY7GZe/ibIidQDYz/pnSxMj8KB0GARwCZesFA0/J
+ Wc49Ne8IgPQw17v/F+CQjwjT6Dqwqu2RuXifF/HE95huoaNmUMmdhz85y2NeuITKxeZxWoV7P0T
+ WF7ah3WMkgkhSqLkRL3C5ifp1qCO7B0LX6HaddakFvXUK6Sh1Tqj8BhBeHfCe018VgAEjh+Rh9T
+ BGl4pWTvP1lJELNaGPQ7RRPtES0fLJ2dICNlXVDpmQy/VKWF6yAmLnbzb/2QaebFQ=
+X-Received: by 2002:a05:622a:58c4:b0:536:6ae9:f55f with SMTP id
+ d75a77b69052e-5604a19e24cmr1516761cf.7.1797444258671; Wed, 16 Dec 2026
+ 10:04:18 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 18:04:13 +0000
+ HTTPREST; Wed, 16 Dec 2026 12:04:17 -0600
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 17:07:01 +0000
-In-Reply-To: <20261216161402.425614-2-markyacoub@google.com>
-References: <20261216161402.425614-2-markyacoub@google.com>
+ HTTPREST; Wed, 16 Dec 2026 17:48:53 +0000
+From: Brett Brotherton <bbrotherton@google.com>
+In-Reply-To: <20261216161402.425614-3-markyacoub@google.com>
+References: <20261216161402.425614-3-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Brett Brotherton <bbrotherton@google.com>
-Date: Wed, 16 Dec 2026 18:04:13 +0000
-X-Gm-Features: Aa3M54ovEpbec_zHKjMBxqKaYVW3t8E2-FchUqQUMK9hHg4pQGvFdqGVm58V044
-Message-ID: <CAF60PtxsHtgwMhJUoU3mNrqktmkmPsCBJr8K2iRkuqLG_L9gFA@mail.gmail.com>
-Subject: Re: [PATCH i-g-t 1/3] lib/igt_aux: Restore pm_test on suspend failure
- or exit
+Date: Wed, 16 Dec 2026 12:04:17 -0600
+X-Gm-Features: Aa3M54oK9GYjOOig0wtkCk6otPxRFmNkCD-ivqnqzD4Muw8GWIjrGX3QW_gSm98
+Message-ID: <CAF60PtxiSygxiNGzhxV_94yTax22sev4Hd-7NqB-gNg=QNYvAw@mail.gmail.com>
+Subject: Re: [PATCH i-g-t 2/3] lib/igt_aux: Fall back to pm_test=devices on
+ Android
 To: Mark Yacoub <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
@@ -102,42 +102,64 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Return the sysfs write status from suspend_via_sysfs() so cleanup runs
-> before asserting (preserving errno across cleanup), and save the
-> initial pm_test value so the exit handler restores it on abnormal
-> exit.
+> - * #SUSPEND_TEST_NONE specifies a full suspend cycle.
+> + * #SUSPEND_TEST_NONE specifies a full suspend cycle. On Android it is replaced
+> + * by #SUSPEND_TEST_DEVICES when /sys/power/pm_test is writable.
 
-The pm_test save/restore across suspend_via_sysfs() failure, errno
-preservation, and dropping the early return when
-/sys/module/printk/parameters/ is missing look solid.
+Minor nit: lib/igt_aux.h still documents @SUSPEND_TEST_NONE as "no
+testing, perform a full suspend/resume cycle" without matching this
+update.
 
-> @@ -951,6 +951,14 @@ static void igt_aux_pm_suspend_dbg_restore_exit_handler(int sig)
->  	if (!faccessat(power_dir, "pm_debug_messages", R_OK |  W_OK, 0))
->  		igt_sysfs_set_boolean(power_dir, "pm_debug_messages", __pm_debug_messages_state);
->
-> +	/* A failed or killed suspend test must not leave pm_test set. */
-> +	if (__pm_test_saved_state < SUSPEND_TEST_NUM &&
-> +	    !faccessat(power_dir, "pm_test", W_OK, 0) &&
-> +	    !igt_sysfs_set(power_dir, "pm_test",
-> +			   suspend_test_name[__pm_test_saved_state]))
-> +		igt_warn("Unable to restore pm_test Err:%d\n", errno);
-> +	__pm_test_saved_state = SUSPEND_TEST_NUM;
-> +
->  	close(power_dir);
+> +#ifdef ANDROID
+> +	/*
+> +	 * Android's toybox rtcwake lacks -n (--dry-run), and full system
+> +	 * suspend over ADB-over-USB/TCP can drop or wedge the test transport.
+> +	 * Fall back to pm_test=devices when /sys/power/pm_test is writable so
+> +	 * driver suspend/resume paths still run.
+> +	 */
+> +	if (test == SUSPEND_TEST_NONE &&
+> +	    faccessat(power_dir, "pm_test", R_OK | W_OK, 0) == 0) {
+> +		igt_info("Android: using pm_test=devices instead of rtcwake\n");
+> +		test = SUSPEND_TEST_DEVICES;
+> +	}
+> +#endif
 
-Optional nit: the pre-existing igt_sysfs_set_boolean() calls for
-console_suspend and pm_debug_messages above this block assert via
-igt_assert_f() if a write fails, which would abort the exit handler
-before pm_test restoration runs (and console_suspend has no W_OK check).
-Restoring pm_test right after opening power_dir (or switching those to
-non-asserting __igt_sysfs_set_boolean() + igt_warn()) would avoid that.
+I think silently rewriting SUSPEND_TEST_NONE to SUSPEND_TEST_DEVICES
+inside igt_system_suspend_autoresume() under #ifdef ANDROID changes
+the API contract for callers in ways that mask or break tests:
 
-Reviewed-by: Brett Brotherton <bbrotherton@google.com>
+1. SUSPEND_TEST_DEVICES stops before suspend_late/suspend_noirq,
+   platform/core suspend, and hardware sleep. Tests that measure
+   hardware residency, battery drain, or full power-loss state
+   survival (for example xe_pm_residency, perf_pmu, kms_pm_dc,
+   amd_suspend power-S0/S3, and gem_exec_suspend) will silently pass
+   without entering hardware sleep. Subtests that already pair full vs
+   devices-only runs (e.g. basic-S3 vs basic-S3-devices in amd_suspend,
+   gem_exec_suspend, gem_ctx_isolation, and i915_pm_rpm) also become
+   duplicates.
+
+2. This also catches SUSPEND_STATE_DISK (including
+   igt_system_hibernate_autoresume() and S4 subtests), turning
+   hibernation into a 5-second in-memory device suspend instead of
+   suspend-to-disk.
+
+3. Timing mismatch: tests like tests/chamelium/kms_chamelium_hpd.c
+   schedule events at igt_get_autoresume_delay(state) / 2 (7.5s default
+   for MEM), whereas pm_test=devices wakes via pm_test_delay (5s
+   default), so the DUT resumes before the HPD toggle fires.
+
+4. Existing tests that run on systems without rtcwake handle this at
+   the call site (e.g. the is_mtk_device() -> SUSPEND_TEST_DEVICES
+   pattern in kms_cursor_crc, kms_pipe_crc_basic, and kms_mst).
+
+Would it make more sense to fix the rtcwake -n probe in
+suspend_via_rtcwake() separately, and handle pm_test=devices via an
+explicit caller/runner opt-in (or running the *-devices subtests)
+rather than a compile-time #ifdef ANDROID override of SUSPEND_TEST_NONE?
