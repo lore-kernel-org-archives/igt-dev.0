@@ -2,29 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D539C606A31D
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 00:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00564606A321
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 00:23:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PSPJjSvH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 829761123CA;
-	Wed, 16 Dec 2026 00:02:51 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1BDD41123D5;
- Wed, 16 Dec 2026 00:01:48 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5796343356255313991=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id A40BA1123FB;
+	Wed, 16 Dec 2026 00:23:19 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 786AF10E070
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 00:22:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797380532; x=1828916532;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=iJmkfESgVprulXxLSALSaBaGZGtKvJhUiw6vMxVaKpY=;
+ b=PSPJjSvHSwtp9v1QzoMcEsvdtUgTJ2qaJZKtBvUSx39kmtIj98M9cB9B
+ bS7ak9RE1cpfEsxbrA77u+tD0+dNl6zP/4TxGsIKfxkSk8CX5atMtEy7a
+ kQGhnVzDua39m9YX1FTk7tnGzu18MgpMCBOiGQn+62E3iuMcT+ZX4OgiC
+ e6GNiTPHmO6K/v2EZCC/yKjxI4SeUgCZjgNyKir7zHkjAJn5l+nujuaI/
+ u+RmCDldKqX1RFqde9yBtxjwugZ68SnVYAM0uf0eg3aM1sXhA5GgSt4L7
+ vdh3tfIJhXHCvDG/iif78arIQO6FiSWMdvjKYetQxZgAfrm77Pl2jv4x3 w==;
+X-CSE-ConnectionGUID: WHWGaBlZQju+7W/VvEzxsw==
+X-CSE-MsgGUID: RL3+7SOtQr6BhD92SssmwA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6377630"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6377630"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 16:22:10 -0800
+X-CSE-ConnectionGUID: sioW09iSReOINqCHw2O2yg==
+X-CSE-MsgGUID: q+evKi9rTGqpmLcDMPTnKw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="17287725"
+Received: from cyp05.fm.intel.com ([10.36.55.41])
+ by fmviesa005.fm.intel.com with ESMTP; 15 Dec 2026 16:22:09 -0800
+From: Zongyao Bai <zongyao.bai@intel.com>
+To: igt-dev@lists.freedesktop.org
+Cc: Zongyao Bai <zongyao.bai@intel.com>
+Subject: [PATCH i-g-t] tests/intel/xe_exec_system_allocator: size
+ processes-evict by VRAM region
+Date: Tue, 15 Dec 2026 16:22:06 -0800
+Message-ID: <20261216002206.3049344-1-zongyao.bai@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_tests/kms=5Fmultipipe=5Fm?=
- =?utf-8?q?odeset=3A_Valid_CRTC_routing=2C_partial-pipe_subtest=2C_and_BW_fa?=
- =?utf-8?q?llback?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Mark Yacoub" <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 16 Dec 2026 00:01:48 -0000
-Message-ID: <179737930810.5648.4277719009657482621@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261215194349.1047045-1-markyacoub@google.com>
-In-Reply-To: <20261215194349.1047045-1-markyacoub@google.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -35,384 +59,288 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5796343356255313991==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+processes_evict() splits the VRAM between its children per GT. When
+several GTs use the same VRAM region, that VRAM is counted once per GT
+and the children allocate about twice as much as intended. The excess
+is evicted to system memory and swap, which may run out and get the
+test killed by the OOM killer.
 
-== Series Details ==
+Plan the allocations per VRAM region instead, whatever the number of
+GTs sharing it: 9/8 of the VRAM of the region, rounded up so that it
+always exceeds the VRAM, handed out in whole allocations to the engines
+of the region.
 
-Series: tests/kms_multipipe_modeset: Valid CRTC routing, partial-pipe subtest, and BW fallback
-URL   : https://patchwork.freedesktop.org/series/181704/
-State : failure
+The part that spills to system memory is the planned allocation of a
+region minus its available VRAM. Skip before forking if MemAvailable is
+less than 1.5 times that, rather than letting the OOM killer take the
+machine down.
 
-== Summary ==
+The evict subtests size their allocations from the CPU visible VRAM,
+which only forces an eviction if all the VRAM is CPU visible. The
+system allocator can also use the VRAM that the CPU cannot see, so with
+a small BAR the allocations may fit in the VRAM and the test passes
+without any eviction. Skip evict-* and processes-evict-* in that case.
 
-CI Bug Log - changes from IGT_9246 -> IGTPW_16332
-====================================================
+Move igt_require_mem_kb() up so that it can be used here, no functional
+change.
 
-Summary
--------
+Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+---
+ tests/intel/xe_exec_system_allocator.c | 172 +++++++++++++++++++------
+ 1 file changed, 133 insertions(+), 39 deletions(-)
 
-  **FAILURE**
+diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
+index 55e06aa2a..6d5dcfbbb 100644
+--- a/tests/intel/xe_exec_system_allocator.c
++++ b/tests/intel/xe_exec_system_allocator.c
+@@ -183,6 +183,7 @@ static void signal_pdata(struct process_data *pdata)
+ #define CPU_FAULT_THREADS	(0x1 << 2)
+ #define CPU_FAULT_PROCESS	(0x1 << 3)
+ #define CPU_FAULT_SAME_PAGE	(0x1 << 4)
++#define EVICT			(0x1 << 5)
+ 
+ static void process_check(void *ptr, uint64_t alloc_size, uint64_t stride,
+ 			  unsigned int flags)
+@@ -586,13 +587,11 @@ static void __aligned_partial_free(struct aligned_alloc_type  *aligned_alloc_typ
+  */
+ 
+ static void
+-many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+-	    uint64_t total_alloc, uint64_t alloc_size, uint64_t stride,
+-	    pthread_barrier_t *barrier, unsigned int flags)
++__many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
++	      int num_allocs, uint64_t alloc_size, uint64_t stride,
++	      pthread_barrier_t *barrier, unsigned int flags)
+ {
+ 	uint32_t vm, exec_queue;
+-	int num_allocs = flags & BENCHMARK ? 1 :
+-		(9 * (total_alloc / alloc_size)) / 8;
+ 	struct aligned_alloc_type *allocs;
+ 	uint32_t *bos = NULL;
+ 	struct timespec tv = {};
+@@ -679,8 +678,38 @@ many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+ 	xe_vm_destroy(fd, vm);
+ }
+ 
++/*
++ * The evict subtests size their allocations from the CPU visible VRAM, which
++ * only forces an eviction if all the VRAM is CPU visible.  With a small BAR the
++ * system allocator is free to use the VRAM that the CPU cannot see, so the
++ * allocations may fit in the VRAM and nothing gets evicted.
++ */
++static void evict_require_full_bar(int fd, int gt)
++{
++	uint64_t visible = xe_visible_vram_size(fd, gt);
++	uint64_t total = xe_vram_size(fd, gt);
++
++	igt_skip_on_f(visible < total,
++		      "Small BAR: %" PRIu64 " of %" PRIu64
++		      " MiB of VRAM CPU visible\n", visible >> 20, total >> 20);
++}
++
++static void
++many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
++	    uint64_t total_alloc, uint64_t alloc_size, uint64_t stride,
++	    pthread_barrier_t *barrier, unsigned int flags)
++{
++	int num_allocs = flags & BENCHMARK ? 1 :
++		(9 * (total_alloc / alloc_size)) / 8;
++
++	if (flags & EVICT)
++		evict_require_full_bar(fd, eci->gt_id);
++
++	__many_allocs(fd, eci, num_allocs, alloc_size, stride, barrier, flags);
++}
++
+ static void process_evict(struct drm_xe_engine_class_instance *hwe,
+-			  uint64_t total_alloc, uint64_t alloc_size,
++			  int num_allocs, uint64_t alloc_size,
+ 			  uint64_t stride, unsigned int flags)
+ {
+ 	struct process_data *pdata;
+@@ -693,42 +722,125 @@ static void process_evict(struct drm_xe_engine_class_instance *hwe,
+ 	wait_pdata(pdata);
+ 
+ 	fd = drm_open_driver(DRIVER_XE);
+-	many_allocs(fd, hwe, total_alloc, alloc_size, stride, &pdata->barrier,
+-		    flags);
++	__many_allocs(fd, hwe, num_allocs, alloc_size, stride, &pdata->barrier,
++		      flags);
+ 	drm_close_driver(fd);
+ 
+ 	close(map_fd);
+ 	munmap(pdata, sizeof(*pdata));
+ }
+ 
++/**
++ * igt_require_mem_kb:
++ * @needed_kb: minimum required free memory in kB
++ *
++ * Skip the test if MemAvailable is below @needed_kb.  Used to avoid OOM
++ * kills in memory-hungry multi-process subtests.
++ */
++static void igt_require_mem_kb(uint64_t needed_kb)
++{
++	/* igt_get_meminfo() returns bytes; convert to kB for comparison */
++	uint64_t avail_kb = igt_get_meminfo("MemAvailable") >> 10;
++
++	igt_skip_on_f(avail_kb < needed_kb,
++		      "Not enough memory: need %" PRIu64
++		      " kB, have %" PRIu64 " kB\n",
++		      needed_kb, avail_kb);
++}
++
++/*
++ * Several GTs can share one VRAM region (e.g. the two GTs of a tile), so the
++ * VRAM has to be divided between all engines using the same region, not only
++ * between the engines of a single GT.
++ *
++ * The allocations are planned per region: 9/8 of the VRAM, rounded up so that
++ * the total always exceeds the VRAM, handed out in whole allocations to the
++ * engines of the region.  Dividing per engine first would round down once per
++ * engine and could leave the total below the size of the VRAM.
++ */
++struct evict_plan {
++	int n_allocs;		/* allocations of this engine */
++	int region_allocs;	/* allocations of all engines of the region */
++	bool first;		/* first engine of the region */
++};
++
++static struct evict_plan
++get_evict_plan(int fd, struct drm_xe_engine_class_instance *eci,
++	       uint64_t alloc_size)
++{
++	struct drm_xe_engine_class_instance *hwe;
++	uint64_t region = vram_memory(fd, eci->gt_id);
++	uint64_t chunks = DIV_ROUND_UP(xe_visible_vram_size(fd, eci->gt_id),
++				       alloc_size);
++	struct evict_plan plan;
++	int n_engine = 0, idx = 0;
++
++	xe_for_each_engine(fd, hwe) {
++		if (vram_memory(fd, hwe->gt_id) != region)
++			continue;
++		if (hwe == eci)
++			idx = n_engine;
++		n_engine++;
++	}
++
++	plan.region_allocs = DIV_ROUND_UP(9 * chunks, 8);
++	plan.n_allocs = plan.region_allocs / n_engine +
++		(idx < plan.region_allocs % n_engine);
++	plan.first = !idx;
++
++	return plan;
++}
++
+ static void
+ processes_evict(int fd, uint64_t alloc_size, uint64_t stride,
+ 		unsigned int flags)
+ {
+ 	struct drm_xe_engine_class_instance *hwe;
+ 	struct process_data *pdata;
+-	int n_engine_gt[2] = { 0, 0 }, n_engine = 0;
++	uint64_t overflow = 0;
++	int n_engine = 0;
+ 	int map_fd;
+ 
++	/*
++	 * Each region allocates more than its available VRAM, the rest has to
++	 * be evicted to system memory.  Skip before forking if that does not
++	 * fit, as igt_skip() cannot be used from the forked children and the
++	 * OOM killer would otherwise hit the whole system.  Ask for 50% on top
++	 * of the overflow for page tables, struct pages of the device private
++	 * memory and the processes.
++	 */
++	xe_for_each_engine(fd, hwe) {
++		struct evict_plan plan;
++		uint64_t planned, avail;
++
++		evict_require_full_bar(fd, hwe->gt_id);
++		plan = get_evict_plan(fd, hwe, alloc_size);
++		n_engine++;
++		if (!plan.first)
++			continue;
++
++		planned = (uint64_t)plan.region_allocs * alloc_size;
++		avail = xe_visible_available_vram_size(fd, hwe->gt_id);
++		igt_debug("GT%d region: %d allocations of %" PRIu64
++			  " bytes, %" PRIu64 " bytes of VRAM available\n",
++			  hwe->gt_id, plan.region_allocs, alloc_size, avail);
++		if (planned > avail)
++			overflow += planned - avail;
++	}
++	igt_require_mem_kb((overflow + overflow / 2) >> 10);
++
+ 	map_fd = open(sync_file, O_RDWR | O_CREAT, 0x666);
+ 	posix_fallocate(map_fd, 0, sizeof(*pdata));
+ 	pdata = mmap(NULL, sizeof(*pdata), PROT_READ |
+ 		     PROT_WRITE, MAP_SHARED, map_fd, 0);
+ 
+-	xe_for_each_engine(fd, hwe) {
+-		igt_assert(hwe->gt_id < 2);
+-		n_engine_gt[hwe->gt_id]++;
+-		n_engine++;
+-	}
+-
+ 	init_pdata(pdata, n_engine);
+ 
+ 	xe_for_each_engine(fd, hwe) {
++		int n_allocs = get_evict_plan(fd, hwe, alloc_size).n_allocs;
++
+ 		igt_fork(child, 1)
+-			process_evict(hwe,
+-				      xe_visible_vram_size(fd, hwe->gt_id) /
+-				      n_engine_gt[hwe->gt_id], alloc_size,
+-				      stride, flags);
++			process_evict(hwe, n_allocs, alloc_size, stride, flags);
+ 	}
+ 
+ 	signal_pdata(pdata);
+@@ -1177,24 +1289,6 @@ static void igt_require_hugepages(void)
+ 		      "No huge pages available!\n");
+ }
+ 
+-/**
+- * igt_require_mem_kb:
+- * @needed_kb: minimum required free memory in kB
+- *
+- * Skip the test if MemAvailable is below @needed_kb.  Used to avoid OOM
+- * kills in memory-hungry multi-process subtests (MMAP|NEW without FREE).
+- */
+-static void igt_require_mem_kb(uint64_t needed_kb)
+-{
+-	/* igt_get_meminfo() returns bytes; convert to kB for comparison */
+-	uint64_t avail_kb = igt_get_meminfo("MemAvailable") >> 10;
+-
+-	igt_skip_on_f(avail_kb < needed_kb,
+-		      "Not enough memory: need %" PRIu64
+-		      " kB, have %" PRIu64 " kB\n",
+-		      needed_kb, avail_kb);
+-}
+-
+ static void
+ madvise_swizzle_op_exec(int fd, uint32_t vm, struct test_exec_data *data,
+ 			size_t bo_size, uint64_t addr, int index)
+@@ -2590,8 +2684,8 @@ int igt_main()
+ 		{ NULL },
+ 	};
+ 	const struct section esections[] = {
+-		{ "malloc", 0 },
+-		{ "malloc-mix-bo", MIX_BO_ALLOC },
++		{ "malloc", EVICT },
++		{ "malloc-mix-bo", EVICT | MIX_BO_ALLOC },
+ 		{ NULL },
+ 	};
+ 	const struct section msections[] = {
+-- 
+2.43.0
 
-  Serious unknown changes coming with IGTPW_16332 absolutely need to be
-  verified manually.
-  
-  If you think the reported changes have nothing to do with the changes
-  introduced in IGTPW_16332, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
-  to document this new failure mode, which will reduce false positives in CI.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/index.html
-
-Participating hosts (39 -> 38)
-------------------------------
-
-  Additional (1): bat-arlh-2 
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-Possible new issues
--------------------
-
-  Here are the unknown changes that may have been introduced in IGTPW_16332:
-
-### IGT changes ###
-
-#### Possible regressions ####
-
-  * igt@i915_pm_rpm@module-reload:
-    - bat-arlh-3:         [PASS][1] -> [INCOMPLETE][2]
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/bat-arlh-3/igt@i915_pm_rpm@module-reload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-3/igt@i915_pm_rpm@module-reload.html
-
-  
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16332 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@fbdev@eof:
-    - bat-arlh-2:         NOTRUN -> [SKIP][3] ([i915#11345] / [i915#11346]) +3 other tests skip
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@fbdev@eof.html
-
-  * igt@fbdev@info:
-    - bat-arlh-2:         NOTRUN -> [SKIP][4] ([i915#11346] / [i915#1849])
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@fbdev@info.html
-
-  * igt@gem_lmem_swapping@basic:
-    - bat-arlh-2:         NOTRUN -> [SKIP][5] ([i915#10213] / [i915#11346] / [i915#11671]) +3 other tests skip
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_lmem_swapping@basic.html
-
-  * igt@gem_mmap@basic:
-    - bat-arlh-2:         NOTRUN -> [SKIP][6] ([i915#11343] / [i915#11346])
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_mmap@basic.html
-
-  * igt@gem_render_tiled_blits@basic:
-    - bat-arlh-2:         NOTRUN -> [SKIP][7] ([i915#10197] / [i915#10211] / [i915#11346] / [i915#11725] / [i915#4079])
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_render_tiled_blits@basic.html
-
-  * igt@gem_tiled_blits@basic:
-    - bat-arlh-2:         NOTRUN -> [SKIP][8] ([i915#11346] / [i915#12637]) +4 other tests skip
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_tiled_blits@basic.html
-
-  * igt@gem_tiled_pread_basic@basic:
-    - bat-arlh-2:         NOTRUN -> [SKIP][9] ([i915#11346] / [i915#15657])
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_tiled_pread_basic@basic.html
-
-  * igt@i915_pm_rps@basic-api:
-    - bat-arlh-2:         NOTRUN -> [SKIP][10] ([i915#10209] / [i915#11346] / [i915#11681])
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@i915_pm_rps@basic-api.html
-
-  * igt@intel_hwmon@hwmon-read:
-    - bat-arlh-2:         NOTRUN -> [SKIP][11] ([i915#11346] / [i915#11680] / [i915#7707]) +1 other test skip
-   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@intel_hwmon@hwmon-read.html
-
-  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
-    - bat-arlh-2:         NOTRUN -> [SKIP][12] ([i915#10200] / [i915#11346] / [i915#11666] / [i915#12203])
-   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
-
-  * igt@kms_addfb_basic@basic-x-tiled-legacy:
-    - bat-arlh-2:         NOTRUN -> [SKIP][13] ([i915#10200] / [i915#11346] / [i915#11666]) +8 other tests skip
-   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_addfb_basic@basic-x-tiled-legacy.html
-
-  * igt@kms_force_connector_basic@force-connector-state:
-    - bat-arlh-2:         NOTRUN -> [SKIP][14] ([i915#11346]) +5 other tests skip
-   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_force_connector_basic@force-connector-state.html
-
-  * igt@kms_pipe_crc_basic@nonblocking-crc:
-    - bat-arlh-2:         NOTRUN -> [SKIP][15] ([i915#11190] / [i915#11346]) +16 other tests skip
-   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_pipe_crc_basic@nonblocking-crc.html
-
-  * igt@kms_psr@psr-primary-page-flip:
-    - bat-arlh-2:         NOTRUN -> [SKIP][16] ([i915#11346] / [i915#15855]) +9 other tests skip
-   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_psr@psr-primary-page-flip.html
-
-  * igt@kms_setmode@basic-clone-single-crtc:
-    - bat-arlh-2:         NOTRUN -> [SKIP][17] ([i915#10208] / [i915#11346] / [i915#8809])
-   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_setmode@basic-clone-single-crtc.html
-
-  * igt@prime_vgem@basic-fence-read:
-    - bat-arlh-2:         NOTRUN -> [SKIP][18] ([i915#10212] / [i915#11346] / [i915#11726])
-   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-fence-read.html
-
-  * igt@prime_vgem@basic-read:
-    - bat-arlh-2:         NOTRUN -> [SKIP][19] ([i915#10214] / [i915#11346] / [i915#11726])
-   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-read.html
-
-  * igt@prime_vgem@basic-write:
-    - bat-arlh-2:         NOTRUN -> [SKIP][20] ([i915#10216] / [i915#11346] / [i915#11723])
-   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-write.html
-
-  
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][21] ([i915#13400]) -> [PASS][22]
-   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/bat-rpls-4/igt@vgem_basic@unload.html
-   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#10197]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10197
-  [i915#10200]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10200
-  [i915#10208]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10208
-  [i915#10209]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10209
-  [i915#10211]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10211
-  [i915#10212]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10212
-  [i915#10213]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10213
-  [i915#10214]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10214
-  [i915#10216]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10216
-  [i915#11190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11190
-  [i915#11343]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11343
-  [i915#11345]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11345
-  [i915#11346]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346
-  [i915#11666]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11666
-  [i915#11671]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671
-  [i915#11680]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680
-  [i915#11681]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11681
-  [i915#11723]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11723
-  [i915#11725]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11725
-  [i915#11726]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11726
-  [i915#12203]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12203
-  [i915#12637]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12637
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#15657]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657
-  [i915#15855]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15855
-  [i915#1849]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849
-  [i915#4079]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079
-  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
-  [i915#8809]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8809
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9246 -> IGTPW_16332
-
-  CI-20190529: 20190529
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16332: 16332
-  IGT_9246: 9246
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/index.html
-
---===============5796343356255313991==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/kms_multipipe_modeset: Valid CRTC routing, partial-pipe subtest, and BW fallback</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181704/">https://patchwork.freedesktop.org/series/181704/</a></td></tr>
-<tr><td><b>State:</b></td><td>failure</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9246 -&gt; IGTPW_16332</h1>
-<h2>Summary</h2>
-<p><strong>FAILURE</strong></p>
-<p>Serious unknown changes coming with IGTPW_16332 absolutely need to be<br />
-  verified manually.</p>
-<p>If you think the reported changes have nothing to do with the changes<br />
-  introduced in IGTPW_16332, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
-  to document this new failure mode, which will reduce false positives in CI.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/index.html</p>
-<h2>Participating hosts (39 -&gt; 38)</h2>
-<p>Additional (1): bat-arlh-2 <br />
-  Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Possible new issues</h2>
-<p>Here are the unknown changes that may have been introduced in IGTPW_16332:</p>
-<h3>IGT changes</h3>
-<h4>Possible regressions</h4>
-<ul>
-<li>igt@i915_pm_rpm@module-reload:<ul>
-<li>bat-arlh-3:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/bat-arlh-3/igt@i915_pm_rpm@module-reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-3/igt@i915_pm_rpm@module-reload.html">INCOMPLETE</a></li>
-</ul>
-</li>
-</ul>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16332 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@fbdev@eof:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@fbdev@eof.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11345">i915#11345</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@fbdev@info:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849">i915#1849</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_lmem_swapping@basic:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_lmem_swapping@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10213">i915#10213</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671">i915#11671</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_mmap@basic:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_mmap@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11343">i915#11343</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_render_tiled_blits@basic:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_render_tiled_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10197">i915#10197</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10211">i915#10211</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11725">i915#11725</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079">i915#4079</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_tiled_blits@basic:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_tiled_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12637">i915#12637</a>) +4 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_tiled_pread_basic@basic:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657">i915#15657</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@i915_pm_rps@basic-api:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@i915_pm_rps@basic-api.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10209">i915#10209</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11681">i915#11681</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@intel_hwmon@hwmon-read:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680">i915#11680</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10200">i915#10200</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11666">i915#11666</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12203">i915#12203</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_addfb_basic@basic-x-tiled-legacy:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_addfb_basic@basic-x-tiled-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10200">i915#10200</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11666">i915#11666</a>) +8 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_force_connector_basic@force-connector-state:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_force_connector_basic@force-connector-state.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a>) +5 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@nonblocking-crc:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_pipe_crc_basic@nonblocking-crc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11190">i915#11190</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a>) +16 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-primary-page-flip:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_psr@psr-primary-page-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15855">i915#15855</a>) +9 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_setmode@basic-clone-single-crtc:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10208">i915#10208</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8809">i915#8809</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@prime_vgem@basic-fence-read:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10212">i915#10212</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11726">i915#11726</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@prime_vgem@basic-read:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10214">i915#10214</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11726">i915#11726</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@prime_vgem@basic-write:</p>
-<ul>
-<li>bat-arlh-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-arlh-2/igt@prime_vgem@basic-write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10216">i915#10216</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11346">i915#11346</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11723">i915#11723</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16332/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9246 -&gt; IGTPW_16332</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16332: 16332<br />
-  IGT_9246: 9246</p>
-
-</body>
-</html>
-
---===============5796343356255313991==--
