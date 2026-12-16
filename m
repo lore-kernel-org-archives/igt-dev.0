@@ -2,161 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E21A606A337
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 09:32:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fKBwBV6o
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255A8606A31F
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 09:42:20 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BEB2310E2DB;
-	Wed, 16 Dec 2026 09:32:27 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4FF1010E77E
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 09:31:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797413481; x=1828949481;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=hy6DyWcHJx8W4Rl0vwjwufXZ0kNZU9J21c1scyGRQpk=;
- b=fKBwBV6o+9MpCpmQPiOVS366J5JhHJ2ZAKwRKIeRLSu1gLFkAiu31b8m
- UEPRq7L8ZufQHs2eTjL7iGg71gveNIhTN5gCEMLBnsogqNt6ONxq1h9uh
- YGzqSmvWDQs9yRWZ1FMLV9GNvRw/VrUMxDToUuP+tJYQF8IfA4fMWzT4f
- MIPeTAsZcbK49y1NMIHIZq4nt48xwlJ69YShXLLYjp4iCJ4/nJ4TSndds
- VXTwZKA/11199hZSTZsLx7l3i5TbyiYI0QRkjvp1wfJ4rg/dvSILwvOYK
- EFu5rohRCumAercwd4b82plCdj6SxqFvTyBgUKvxS9fp2Nmtg4ZhJ3wyI g==;
-X-CSE-ConnectionGUID: /g27VPRIT5uDnCrc0251+w==
-X-CSE-MsgGUID: cl5yfvd1SBu6LkXZqnz5Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6372713"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6372713"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:31:20 -0800
-X-CSE-ConnectionGUID: hwej29loT/CHP0wJJLU6jA==
-X-CSE-MsgGUID: 6YIhWPAyREGtqDOYh/r+AA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17141515"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
- by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:31:19 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 01:31:18 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 01:31:18 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.64) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 01:31:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PHb6ehkSKRInigCFa2CVzNFSVPpmg+D8pkdhKjDDoKL3B6K8ucbs4F9jTEIO0iRw6LtgmOg+YdF3frNIm4Ylp7upce5vxGBL+wRjBp+Uw3VZgZIISA3VCe4UPMzLXHbjLrQsZjzlUNyXqjWArUswmQmmOb3a6zyUtt0HXvwqtLrKzntpp0kEqc7SBdIcOIaHCRMkOt79eKbbd6RJNry2TAkeCujhmrtnPSeGjYc1lthtWGrcYOxGliqmjzw37VPMSG5CtF8qRyTC/bSVASvr/qciGziTO4Ydf3u0evehy8SmHAg5pXmYG9+il4kKECP2aXWt2GF09HFR2d02mlejkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hy6DyWcHJx8W4Rl0vwjwufXZ0kNZU9J21c1scyGRQpk=;
- b=mm6VYUpmfv3wFUn+UAzkkDcVFKOuvjb59+WIXcaVvLHnoK3oq9cxAj0m7AvbGqzEeAa4mFgrZJJKT7wQBkl6SJ/ftAYCDZxPV3Mv4ZhH7a/vlBozme37fEe+cNG1xxGrxs6m6mbxPcWZkfEahwGfrDXNjTsf7WpklQQ+V6ufbdoyBsCwXT/iBJDweHM9rFcw8u8FSa5PyyobHbNWYVikWImLSdV591LycNmhpXLnyGadvDx7FacHyv0FqzUUwfLVSdZcKX040l8WaChANopvJN2HKZH12tTBU7/mxNwMzVDRsNhpkcG/PGa23y9h6lPysXATXLQez3p3WE6ukmHHiQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from EAYPR11MB115281.namprd11.prod.outlook.com
- (2603:10b6:303:2fa::10) by PH0PR11MB9612.namprd11.prod.outlook.com
- (2603:10b6:510:3b0::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 09:31:09 +0000
-Received: from EAYPR11MB115281.namprd11.prod.outlook.com
- ([fe80::5eae:5253:53f8:c769]) by EAYPR11MB115281.namprd11.prod.outlook.com
- ([fe80::5eae:5253:53f8:c769%6]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 09:31:09 +0000
-Date: Wed, 16 Dec 2026 09:30:59 +0000
-From: Krzysztof Karas <krzysztof.karas@intel.com>
-To: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-CC: <igt-dev@lists.freedesktop.org>, <kamil.konieczny@linux.intel.com>,
- <krzysztof.niemiec@intel.com>, <jani.nikula@intel.com>
-Subject: Re: [PATCH i-g-t v3 2/4] lib: Include igt_macros.h where
- ARRAY_SIZE() is used
-Message-ID: <5xxhxreyg72iaj442vm225hlwfcvhvb4v4rwp5lib6pasnt5mv@wh3ehpfawquo>
-"Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173,
- 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316"
-References: <cover.1797328495.git.sebastian.brzezinka@intel.com>
- <2bba2898fe7e01d9118d800dc6ee2206adfeb976.1797328495.git.sebastian.brzezinka@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2bba2898fe7e01d9118d800dc6ee2206adfeb976.1797328495.git.sebastian.brzezinka@intel.com>
-X-ClientProxiedBy: VI1PR09CA0125.eurprd09.prod.outlook.com
- (2603:10a6:803:78::48) To EAYPR11MB115281.namprd11.prod.outlook.com
- (2603:10b6:303:2fa::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B72E710E084;
+	Wed, 16 Dec 2026 09:42:19 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF82D112675;
+ Wed, 16 Dec 2026 09:41:16 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4078466970402186089=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EAYPR11MB115281:EE_|PH0PR11MB9612:EE_
-X-MS-Office365-Filtering-Correlation-Id: f200979f-f553-4c76-fd2c-08df5b5750fa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|1800799024|366016|56012099006|11063799006|4143699003|6133799003|3023799007|18002099003|22082099003|261026121527099003|261026140227099003|261022113327099003|261021121427099003|261021135927099003|261022115727099003|261022105027099003|261021123027099003|261028144727099003|261022075727099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: TtIveH0naOtEgrNFu/np0+lqXhK+9doLSQs4EiHbCIoGATZrLT44088SEtw/UoAEybnbBbBX1cLzkm7xooEywx9HX/fimSnc4ZQSuv2EOTeZThH/JTP1ItruQOyFIK1RWCukfdX80YMmmTUNwdH6lJmHLRQ6vEuoWwLagSOG+NRnt7sS3NsK7hX6gzVKcQMHsxHdXIDggnLhKUQLiPvCxzev+w7i/ODaFfdZC/Ih00ZO/vwgqA24rFY7vusEO90w8nu0FLQnc+/RrtXRLWc/Y6ditg6KaUDfUvnZ3kelEzWigXvgSFOBW3KoRIuE5KiOgyki0JFMP2w3AWdKTBMX0PcGSCD3OzzHgzLyMSHdwSb9k86+Wy747Zr/e9q92CrsnpW4Nb3NWZXQ7vgSwfrOOHCZ6RHsQY7NZGlBUx5+1S+ikZaqsD7r5PfarjVxUPLkc0oW5SuRcb6P++FbJVx9DhREXNDjfB4WpXElgyhhmn4yXBVxxwjVuIDLD318mgBczbOWfEfVzM303d6IyP5JCXWbWjJQo2Ia52y4+PWv2m/kIlRTVjROtVCLnDnJY12IKi0JhbU9cgRC0sLoPOVOA97TnZ/H8/PIVrt7zjjCKJ8eVdM+eX9tBclKqlWuwwSlPLsFPSEnHzY/gM2JY1nwpDWsKjxVAEyYYKw4Ux1sNcE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:EAYPR11MB115281.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(56012099006)(11063799006)(4143699003)(6133799003)(3023799007)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261022113327099003)(261021121427099003)(261021135927099003)(261022115727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261022075727099003)(261102123227099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OXhrYis3eDZmZ2FGV0dKU3pJZG9zV1ExbUFGWDRuTU0rRGJvQjR2UTlENWxs?=
- =?utf-8?B?K1RjcCt3dTVXYWRKa2h5TG9HNU5tSXNsRTRXQlI0ZlduaXFNempQZm5RYU85?=
- =?utf-8?B?QWJaQWVUamhZYmpNVWdGYVU1UU16N09aTGUzc3FpaHpvUWhFdWVVeGpFM08y?=
- =?utf-8?B?UCtmRTA2N1R4djB2TXJLRFpPWDFERXRvV29Pb2cxVmdDYm90ZGs2VExzbWZQ?=
- =?utf-8?B?TFhHY2d6dDRNakJDaU85NUZtSldHU3hGWDJ5bm8xM0luYkMwWDdzSXphaTBF?=
- =?utf-8?B?ZVdCZDF1V3o3ZzlDWU9WNUhiVGJldmRTYVFkVDRwUGp3UXEzb1IveVUyQk8x?=
- =?utf-8?B?MC9GRkdneFFmZGRBbHZNNWhnM2RvT2NyRjRVOU11djVYTkJ2S2NmWWNzaE5h?=
- =?utf-8?B?KzNhcE5rckN6WG9aYWI4dW8vOGR0VjZGOXlMZ29UaWpTM053ZTdocGErMUV0?=
- =?utf-8?B?V01SSk5mMEFicHhKdENUenFwWjJ6RDh5V2RiVDdLYlFndFNxYko0N2VlWTJB?=
- =?utf-8?B?UExML3dKU1Y2TnExZUgzWTFWbHhtOWUwRzJaRDZQZHdxRms4QXVTa1o3a0xw?=
- =?utf-8?B?VFdMdHhiMXZwR3NTUFhJNFpMcGk2ejhzcVJqM0pXNU43VXFNRFpMc2prWS8v?=
- =?utf-8?B?MXZhQkEzT1hyNnoySlQzUTc0c1VRY1hnMmk4SDVQbmh4Rk16Uml2YllVN2Mv?=
- =?utf-8?B?Sm1PWE9PUW45RDVKQXJpakJUSUJMcEg0TVFBY1ZlMEx0d1JsSTZPQzAzV29B?=
- =?utf-8?B?QWtLWEVNdng2Y2Y1SGdrdFY2T1lFeUZqMFpsWG0xWkQ2cWFaTzFMWjNFbEJ1?=
- =?utf-8?B?WG94R3hsUGJkNXJmanFEMjBCd2Z4bHBpL2lObWZzRnA0YXc1L0cvTlQxYWR2?=
- =?utf-8?B?WGVKaU1ZN3NOU3NSOHR2ZEYvZXVxMjNmY0xZemFLOU9HelUvRVJGSlBWUFRh?=
- =?utf-8?B?QktTU21PekNTTnI5d1g3cXZtU3ROWFJ6U2JyS1hZeXRXQlNDSnQvc3RsaW1L?=
- =?utf-8?B?Q2EyeDdyMTlzV1FmNS9yTTBYQ2V1M1ovRFVXTTRMeTZVSjRaQ1EvU0tRb2dW?=
- =?utf-8?B?RnhVZXhGRFpCcUxXcUZiKzZZblNUalFYaGtydXp5QXg3dDJRTVdvL2dwS3NK?=
- =?utf-8?B?OUx5TXBObHNUNFhjNHkvaTJ2VUdXRFdPWFJjbUJEaWUzMHpKM2N4QzEzN1F3?=
- =?utf-8?B?cElIaUpyWFFwenJ3dGthSFJYcnhuc29sTFo5MXFuenk4ZEZLaERlQVgwT0JR?=
- =?utf-8?B?bTYwK05CYzVTYWsvQjIrTXAzVjVRTWtKMC85LzBxMDRmeStFbGl0N3FBandE?=
- =?utf-8?B?S2ZSZ3BkVEZlU0ZNZUhzYktSd3ZaMzdhZ3pmNUVVWi9sK05BamNvZW5jeElG?=
- =?utf-8?B?aEJnaVd2M0xjRU9rM0t4c1NJRG9KeWtQT2Y2dDhhS3J1UFphUi9zSjdTaWJR?=
- =?utf-8?B?c2ZOZzZnd1c3K2dtb1Vtc3VEWGF6V0dlOWN1TVlXRmllU0FBMHRWMFpqMldk?=
- =?utf-8?B?OWcvK2JPQnhXSzhNWTdaMThuNWhqNkJJbXFDaVo0cWEzNkVFM0lFbUxBbGtu?=
- =?utf-8?B?V3hOVG4yWENFY1phUDZEWnVSaUJIdHdPUGtVUzlHTU9sK0paazNjWGg0RGdE?=
- =?utf-8?B?bFYwMkdiazh0TUIvUStSQVBtajhRbVZQbTRrcythUkhlTDBaK3pKaUovZzVG?=
- =?utf-8?B?b0l6cnQ4SnUxVnUrTmZlaW1EK2F3WENwY2E0RjdKTzN0VDlYem53cU94VDRi?=
- =?utf-8?B?eFdaK1I4TnVDTWs1bkxOWGZYZkhReHRUeVh5WDBWNHhFY2piRDRZczRUR09B?=
- =?utf-8?B?UlhuQm5oM0lUT1JNek5HNmhaUVlSV3NPb2UxeUxLaGZPd0d1a1Y3ZzlxZXBS?=
- =?utf-8?B?WHEyQk5CYzFsaXQxcnhoaW1TUTVQT0l0UWVHZnRKZWgwUThia0tMT1k2bTAy?=
- =?utf-8?B?TmMrVGZlRzRrcFEzR2R4UVN6RkVML1NWNHNVWXNTM05QM09lUmpxS2VObUdN?=
- =?utf-8?B?R2xxOGlUa1lxMzZnSDUyOUtvSFdiL05Td2JSNjdVaXg3MFRRb3JiK3llM2JX?=
- =?utf-8?B?S2pxRzYzV2dHMEhoYS9TbXV0RnFLQnpwSVhZZnNjSVBMNzVZQ0RRVitBUWhy?=
- =?utf-8?B?VENKd2F1dmdzcmFmQ0p6VkJVLzdWSkZsOHI2Qm1NU0ZLL0ZyR05ONldob0VY?=
- =?utf-8?B?UnkrTW0yclBlcEUvUHJOL2JhRXFnK3Y1UTc2OGlKYis0aDlFWWVhRUh5eDdo?=
- =?utf-8?B?b0dvOUNlZ2FDNnpqVEZxL3Qrc2xHYVlVenlkQU1lK2pITGFZRnR2L2dzWk1X?=
- =?utf-8?B?bGxFRDJmVHRGNlp2OGcrdk9ZU0J1S0t6R3NPN3hqaFowVWlGbjk1N1ltTWta?=
- =?utf-8?Q?LFC3c+G1rvQTW23Y=3D?=
-X-Exchange-RoutingPolicyChecked: JYnyNlSflNBM0Yt/nO2IS3l9cbsNDZ2w4mZQ2E2bAQXKPOWnVNugmSbaY6tRe9Y81bRW0z7yt8UUpJLnYTqiv3EWkH7WF0Wt8NSKggzMv8WDQ1PCVu0E2ch/DCRTMzlaxeaEqpaAEdvS2cd/s+2GDb/c//bZd5VJbOkkNQxCXwdytoukSbOAmFpZ4rZhw0atAB4aCmynk2sST88HDtQrsJ9v0YK83C6JBF58I6Uvh1OWUUx8erkqzyoaywdu5mlvieHhSVmTHtUueoyajNBcTIWq6N4KjJdEAYu7QH9ZOpLKGJmS+KYm3gFIQpc9d3tSvNbc48UwRDPnIBrsPeZynA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f200979f-f553-4c76-fd2c-08df5b5750fa
-X-MS-Exchange-CrossTenant-AuthSource: EAYPR11MB115281.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:31:09.2557 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DgHTOxpuCqgRG6PUxpiA5DhXqfX33ZcBsHI1qLlO//R8DRfOCXbmkJA9FRyDMA9Li8b+LoGnGUEJa/LW3HaG6fqcRP4EYBHHIEccbb0/aRc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB9612
-X-OriginatorOrg: intel.com
+Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EFull=3A_failure_for_tools/intel=5Fvbt=5Fdeco?=
+ =?utf-8?q?de=3A_overhaul_printing?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Jani Nikula" <jani.nikula@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 09:41:16 -0000
+Message-ID: <179741407695.10003.12587374122240235274@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <cover.1797337500.git.jani.nikula@intel.com>
+In-Reply-To: <cover.1797337500.git.jani.nikula@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -167,3583 +34,8386 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MPART_ALT_DIFF_COUNT,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+--===============4078466970402186089==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Reviewed-by: Krzysztof Karas <krzysztof.karas@intel.com>
+== Series Details ==
 
-On 2026-12-15 at 11:12:54 +0100, Sebastian Brzezinka wrote:
-> drmtest.h included igt_macros.h only so that existing users of
-> ARRAY_SIZE() kept working. drmtest.h itself does not use the macro,
-> so having it pull in the header is an unnecessary dependency.
-> 
-> Add an explicit #include "igt_macros.h" to every file that uses
-> ARRAY_SIZE() and drop the include from drmtest.h
-> 
-> lib/tests/igt_describe.c compares the --describe output, which
-> contains the __LINE__ of every subtest, against hardcoded line
-> numbers. Adding the include shifts those lines by one, so update the
-> expected values accordingly.
-> 
-> Signed-off-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-> ---
->  benchmarks/gem_wsim.c                         |  1 +
->  benchmarks/xe_exec_ctx.c                      |  1 +
->  lib/amdgpu/amd_command_submission.c           |  1 +
->  lib/amdgpu/amd_spm.c                          |  1 +
->  .../compute_utils/amd_dispatch_helpers.c      |  1 +
->  lib/drmtest.c                                 |  1 +
->  lib/drmtest.h                                 |  1 -
->  lib/gpgpu_shader.c                            |  1 +
->  lib/gpgpu_shader.h                            |  2 ++
->  lib/i915/gem_engine_topology.c                |  1 +
->  lib/i915/intel_fbc.c                          |  1 +
->  lib/i915/intel_memory_region.c                |  1 +
->  lib/i915/intel_memory_region.h                |  1 +
->  lib/igt_amd.c                                 |  1 +
->  lib/igt_aux.c                                 |  1 +
->  lib/igt_color.c                               |  1 +
->  lib/igt_color_encoding.c                      |  1 +
->  lib/igt_core.c                                |  1 +
->  lib/igt_device_scan.c                         |  1 +
->  lib/igt_drm_fdinfo.c                          |  1 +
->  lib/igt_dummyload.c                           |  1 +
->  lib/igt_fb.c                                  |  1 +
->  lib/igt_kms.c                                 |  1 +
->  lib/igt_msm.c                                 |  1 +
->  lib/igt_pm.c                                  |  1 +
->  lib/igt_power.c                               |  1 +
->  lib/igt_store.c                               |  1 +
->  lib/igt_vmwgfx.c                              |  1 +
->  lib/igt_vrr.c                                 |  1 +
->  lib/imagination/pvr_device_info.c             |  1 +
->  lib/intel_aux_pgtable.c                       |  1 +
->  lib/intel_batchbuffer.c                       |  1 +
->  lib/intel_bufops.c                            |  1 +
->  lib/intel_compute.c                           |  1 +
->  lib/monitor_edids/dp_edids.h                  |  1 +
->  lib/monitor_edids/hdmi_edids.h                |  1 +
->  lib/monitor_edids/monitor_edids_helper.c      |  1 +
->  lib/tests/igt_abort.c                         |  1 +
->  lib/tests/igt_assert.c                        |  1 +
->  lib/tests/igt_conflicting_args.c              |  1 +
->  lib/tests/igt_describe.c                      | 21 ++++++++++---------
->  lib/tests/igt_dynamic_subtests.c              |  1 +
->  lib/tests/igt_exit_handler.c                  |  1 +
->  lib/tests/igt_fork.c                          |  1 +
->  lib/tests/igt_invalid_subtest_name.c          |  1 +
->  lib/tests/igt_kms_array_diff.c                |  1 +
->  lib/tests/igt_list_only.c                     |  1 +
->  lib/tests/igt_nesting.c                       |  1 +
->  lib/tests/igt_no_exit.c                       |  1 +
->  lib/tests/igt_no_subtest.c                    |  1 +
->  lib/tests/igt_segfault.c                      |  1 +
->  lib/tests/igt_sysfs_choice.c                  |  1 +
->  lib/tests/igt_thread.c                        |  1 +
->  lib/xe/xe_legacy.c                            |  1 +
->  lib/xe/xe_oa.c                                |  1 +
->  lib/xe/xe_query.c                             |  1 +
->  lib/xe/xe_spin.c                              |  1 +
->  lib/xe/xe_sriov_provisioning.c                |  1 +
->  lib/xe/xe_util.h                              |  1 +
->  runner/runner_json_tests.c                    |  1 +
->  runner/runner_tests.c                         |  1 +
->  tests/amdgpu/amd_color.c                      |  1 +
->  tests/amdgpu/amd_cursor_overlay.c             |  1 +
->  tests/amdgpu/amd_dispatch.c                   |  1 +
->  tests/amdgpu/amd_dp_dsc.c                     |  1 +
->  tests/amdgpu/amd_fuzzing.c                    |  1 +
->  tests/amdgpu/amd_link_settings.c              |  1 +
->  tests/amdgpu/amd_plane.c                      |  1 +
->  tests/amdgpu/amd_queue_reset.c                |  1 +
->  tests/amdgpu/amd_ras.c                        |  1 +
->  tests/amdgpu/amd_spm.c                        |  1 +
->  tests/amdgpu/amd_vpe.c                        |  1 +
->  tests/chamelium/kms_chamelium_color.c         |  1 +
->  .../chamelium/kms_chamelium_color_pipeline.c  |  1 +
->  tests/chamelium/kms_chamelium_edid.c          |  1 +
->  tests/dmabuf_sync_file.c                      |  1 +
->  tests/drm_virtgpu.c                           |  1 +
->  tests/fbdev.c                                 |  1 +
->  tests/imagination/pvr_dev_query.c             |  1 +
->  tests/imagination/pvr_heap_info.c             |  1 +
->  tests/imagination/pvr_hwrt.c                  |  1 +
->  tests/imagination/pvr_submit_jobs.c           |  1 +
->  tests/imagination/pvr_vm_map.c                |  1 +
->  tests/intel/api_intel_allocator.c             |  1 +
->  tests/intel/api_intel_bb.c                    |  1 +
->  tests/intel/gem_bad_reloc.c                   |  1 +
->  tests/intel/gem_blits.c                       |  1 +
->  tests/intel/gem_close.c                       |  1 +
->  tests/intel/gem_create.c                      |  1 +
->  tests/intel/gem_ctx_create.c                  |  1 +
->  tests/intel/gem_ctx_isolation.c               |  1 +
->  tests/intel/gem_ctx_param.c                   |  1 +
->  tests/intel/gem_ctx_persistence.c             |  1 +
->  tests/intel/gem_ctx_shared.c                  |  1 +
->  tests/intel/gem_ctx_switch.c                  |  1 +
->  tests/intel/gem_eio.c                         |  1 +
->  tests/intel/gem_exec_await.c                  |  1 +
->  tests/intel/gem_exec_balancer.c               |  1 +
->  tests/intel/gem_exec_capture.c                |  1 +
->  tests/intel/gem_exec_endless.c                |  1 +
->  tests/intel/gem_exec_fair.c                   |  1 +
->  tests/intel/gem_exec_fence.c                  |  1 +
->  tests/intel/gem_exec_latency.c                |  1 +
->  tests/intel/gem_exec_nop.c                    |  1 +
->  tests/intel/gem_exec_params.c                 |  1 +
->  tests/intel/gem_exec_reloc.c                  |  1 +
->  tests/intel/gem_exec_schedule.c               |  1 +
->  tests/intel/gem_fenced_exec_thrash.c          |  1 +
->  tests/intel/gem_gtt_hog.c                     |  1 +
->  tests/intel/gem_linear_blits.c                |  1 +
->  tests/intel/gem_mmap.c                        |  1 +
->  tests/intel/gem_mmap_gtt.c                    |  1 +
->  tests/intel/gem_mmap_offset.c                 |  1 +
->  tests/intel/gem_mmap_wc.c                     |  1 +
->  tests/intel/gem_render_copy.c                 |  1 +
->  tests/intel/gem_reset_stats.c                 |  1 +
->  tests/intel/gem_softpin.c                     |  1 +
->  tests/intel/gem_sync.c                        |  1 +
->  tests/intel/gem_tiled_fence_blits.c           |  1 +
->  tests/intel/gem_unfence_active_buffers.c      |  1 +
->  tests/intel/gem_unref_active_buffers.c        |  1 +
->  tests/intel/gem_userptr_blits.c               |  1 +
->  tests/intel/gem_workarounds.c                 |  1 +
->  tests/intel/gen7_exec_parse.c                 |  1 +
->  tests/intel/gen9_exec_parse.c                 |  1 +
->  tests/intel/i915_drm_fdinfo.c                 |  1 +
->  tests/intel/i915_module_load.c                |  1 +
->  tests/intel/i915_pm_rc6_residency.c           |  1 +
->  tests/intel/i915_pm_rpm.c                     |  1 +
->  tests/intel/i915_pm_rps.c                     |  1 +
->  tests/intel/i915_query.c                      |  1 +
->  tests/intel/kms_big_fb.c                      |  1 +
->  tests/intel/kms_busy.c                        |  1 +
->  tests/intel/kms_ccs.c                         |  1 +
->  tests/intel/kms_color_pipeline.c              |  1 +
->  tests/intel/kms_dp_link_training.c            |  1 +
->  tests/intel/kms_draw_crc.c                    |  1 +
->  tests/intel/kms_dsc.c                         |  1 +
->  tests/intel/kms_fbc_dirty_rect.c              |  1 +
->  tests/intel/kms_fence_pin_leak.c              |  1 +
->  tests/intel/kms_flip_scaled_crc.c             |  1 +
->  tests/intel/kms_hdmi_audio_bw.c               |  1 +
->  tests/intel/kms_pm_backlight.c                |  1 +
->  tests/intel/kms_pm_dc.c                       |  1 +
->  tests/intel/kms_pm_rpm.c                      |  1 +
->  tests/intel/kms_psr.c                         |  1 +
->  tests/intel/kms_psr2_sf.c                     |  1 +
->  tests/intel/kms_psr_stress_test.c             |  1 +
->  tests/intel/kms_sharpness_filter.c            |  1 +
->  tests/intel/perf.c                            |  1 +
->  tests/intel/perf_pmu.c                        |  1 +
->  tests/intel/prime_mmap.c                      |  1 +
->  tests/intel/prime_self_import.c               |  1 +
->  tests/intel/sysfs_heartbeat_interval.c        |  1 +
->  tests/intel/sysfs_preempt_timeout.c           |  1 +
->  tests/intel/sysfs_timeslice_duration.c        |  1 +
->  tests/intel/xe_compute.c                      |  1 +
->  tests/intel/xe_configfs.c                     |  1 +
->  tests/intel/xe_copy_basic.c                   |  1 +
->  tests/intel/xe_create.c                       |  1 +
->  tests/intel/xe_debugfs.c                      |  1 +
->  tests/intel/xe_dma_buf_sync.c                 |  1 +
->  tests/intel/xe_drm_fdinfo.c                   |  1 +
->  tests/intel/xe_err_injection.c                |  1 +
->  tests/intel/xe_eu_stall.c                     |  1 +
->  tests/intel/xe_evict.c                        |  1 +
->  tests/intel/xe_exec_atomic.c                  |  1 +
->  tests/intel/xe_exec_balancer.c                |  1 +
->  tests/intel/xe_exec_basic.c                   |  1 +
->  tests/intel/xe_exec_compute_mode.c            |  1 +
->  tests/intel/xe_exec_fault_mode.c              |  1 +
->  tests/intel/xe_exec_mix_modes.c               |  1 +
->  tests/intel/xe_exec_multi_queue.c             |  1 +
->  tests/intel/xe_exec_reset.c                   |  1 +
->  tests/intel/xe_exec_store.c                   |  1 +
->  tests/intel/xe_exec_system_allocator.c        |  1 +
->  tests/intel/xe_exec_threads.c                 |  1 +
->  tests/intel/xe_live_ktest.c                   |  1 +
->  tests/intel/xe_madvise.c                      |  1 +
->  tests/intel/xe_multigpu_svm.c                 |  1 +
->  tests/intel/xe_oa.c                           |  1 +
->  tests/intel/xe_page_reclaim.c                 |  1 +
->  tests/intel/xe_pat.c                          |  1 +
->  tests/intel/xe_peer2peer.c                    |  1 +
->  tests/intel/xe_pm.c                           |  1 +
->  tests/intel/xe_pm_residency.c                 |  1 +
->  tests/intel/xe_pmt.c                          |  1 +
->  tests/intel/xe_pmu.c                          |  1 +
->  tests/intel/xe_prime_self_import.c            |  1 +
->  tests/intel/xe_query.c                        |  1 +
->  tests/intel/xe_ras.c                          |  1 +
->  tests/intel/xe_spin_batch.c                   |  1 +
->  tests/intel/xe_sriov_mmio_regs.c              |  1 +
->  tests/intel/xe_sriov_scheduling.c             |  1 +
->  tests/intel/xe_sysfs_preempt_timeout.c        |  1 +
->  tests/intel/xe_sysfs_timeslice_duration.c     |  1 +
->  tests/intel/xe_tlb.c                          |  1 +
->  tests/intel/xe_vm.c                           |  1 +
->  tests/intel/xe_waitfence.c                    |  1 +
->  tests/intel/xe_wedged.c                       |  1 +
->  tests/kms_addfb_basic.c                       |  1 +
->  tests/kms_atomic.c                            |  1 +
->  tests/kms_atomic_transition.c                 |  1 +
->  tests/kms_bw.c                                |  1 +
->  tests/kms_color.c                             |  1 +
->  tests/kms_color_helper.c                      |  1 +
->  tests/kms_colorop.c                           |  1 +
->  tests/kms_content_protection.c                |  1 +
->  tests/kms_cursor_crc.c                        |  1 +
->  tests/kms_cursor_edge_walk.c                  |  1 +
->  tests/kms_cursor_legacy.c                     |  1 +
->  tests/kms_dither.c                            |  1 +
->  tests/kms_force_connector_basic.c             |  1 +
->  tests/kms_getfb.c                             |  1 +
->  tests/kms_hdr.c                               |  1 +
->  tests/kms_invalid_mode.c                      |  1 +
->  tests/kms_pipe_crc_basic.c                    |  1 +
->  tests/kms_plane.c                             |  1 +
->  tests/kms_plane_alpha_blend.c                 |  1 +
->  tests/kms_plane_cursor.c                      |  1 +
->  tests/kms_plane_lowres.c                      |  1 +
->  tests/kms_plane_multiple.c                    |  1 +
->  tests/kms_plane_scaling.c                     |  1 +
->  tests/kms_prime.c                             |  1 +
->  tests/kms_prop_blob.c                         |  1 +
->  tests/kms_properties.c                        |  1 +
->  tests/kms_rmfb.c                              |  1 +
->  tests/kms_rotation_crc.c                      |  1 +
->  tests/kms_setmode.c                           |  1 +
->  tests/kms_tiled_display.c                     |  1 +
->  tests/kms_universal_plane.c                   |  1 +
->  tests/kms_vrr.c                               |  1 +
->  tests/kms_writeback.c                         |  1 +
->  tests/msm/msm_bo.c                            |  1 +
->  tests/msm/msm_perfcntrs.c                     |  1 +
->  tests/msm/msm_recovery.c                      |  1 +
->  tests/msm/msm_shrink.c                        |  1 +
->  tests/msm/msm_submit.c                        |  1 +
->  tests/msm/msm_submitoverhead.c                |  1 +
->  tests/nouveau_crc.c                           |  1 +
->  tests/panfrost/panfrost_get_param.c           |  1 +
->  tests/prime_vgem.c                            |  1 +
->  tests/syncobj_timeline.c                      |  1 +
->  tests/syncobj_wait.c                          |  1 +
->  tests/unigraf/unigraf_lt.c                    |  1 +
->  tests/v3d/v3d_get_param.c                     |  1 +
->  tests/v3d/v3d_job_submission.c                |  1 +
->  tests/v3d/v3d_perfmon.c                       |  1 +
->  tests/v3d/v3d_submit_cl.c                     |  1 +
->  tests/v3d/v3d_submit_csd.c                    |  1 +
->  tests/vkms/vkms_configfs.c                    |  1 +
->  tests/vmwgfx/vmw_ref_count.c                  |  1 +
->  tools/hsw_compute_wrpll.c                     |  1 +
->  tools/igt_hdmi_compliance.c                   |  1 +
->  tools/igt_power.c                             |  1 +
->  tools/intel_audio_dump.c                      |  1 +
->  tools/intel_display_poller.c                  |  1 +
->  tools/intel_gpu_frequency.c                   |  1 +
->  tools/intel_hdcp.c                            |  1 +
->  tools/intel_infoframes.c                      |  1 +
->  tools/intel_opregion_decode.c                 |  1 +
->  tools/intel_reg.c                             |  1 +
->  tools/intel_reg_decode.c                      |  1 +
->  tools/intel_reg_spec.c                        |  1 +
->  tools/intel_tiling_detect.c                   |  1 +
->  tools/intel_vbt_decode.c                      |  1 +
->  tools/intel_watermark.c                       |  1 +
->  tools/xe-perf/xe_perf_recorder.c              |  1 +
->  268 files changed, 278 insertions(+), 11 deletions(-)
-> 
-> diff --git a/benchmarks/gem_wsim.c b/benchmarks/gem_wsim.c
-> index a538cb404..1417e12e9 100644
-> --- a/benchmarks/gem_wsim.c
-> +++ b/benchmarks/gem_wsim.c
-> @@ -48,6 +48,7 @@
->  #include "drm.h"
->  #include "drmtest.h"
->  #include "igt_device_scan.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "intel_reg.h"
->  #include "ioctl_wrappers.h"
-> diff --git a/benchmarks/xe_exec_ctx.c b/benchmarks/xe_exec_ctx.c
-> index d08c97402..f09c24962 100644
-> --- a/benchmarks/xe_exec_ctx.c
-> +++ b/benchmarks/xe_exec_ctx.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include <stdio.h>
-> +#include "igt_macros.h"
->  #include "intel_reg.h"
->  #include "ioctl_wrappers.h"
->  #include "lib/igt_syncobj.h"
-> diff --git a/lib/amdgpu/amd_command_submission.c b/lib/amdgpu/amd_command_submission.c
-> index aa9b37d87..38be31698 100644
-> --- a/lib/amdgpu/amd_command_submission.c
-> +++ b/lib/amdgpu/amd_command_submission.c
-> @@ -6,6 +6,7 @@
->   */
->  
->  #include <amdgpu.h>
-> +#include "igt_macros.h"
->  #include "lib/amdgpu/amd_memory.h"
->  #include "lib/amdgpu/amd_sdma.h"
->  #include "lib/amdgpu/amd_PM4.h"
-> diff --git a/lib/amdgpu/amd_spm.c b/lib/amdgpu/amd_spm.c
-> index c070decc9..242da92f0 100644
-> --- a/lib/amdgpu/amd_spm.c
-> +++ b/lib/amdgpu/amd_spm.c
-> @@ -11,6 +11,7 @@
->  #include "amd_memory.h"
->  #include "amd_ip_blocks.h"
->  #include "amdgpu_asic_addr.h"
-> +#include "igt_macros.h"
->  #include "shaders/amd_llvm_asm.h"
->  
->  #include <errno.h>
-> diff --git a/lib/amdgpu/compute_utils/amd_dispatch_helpers.c b/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-> index cbaea3e98..3ba255f9f 100644
-> --- a/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-> +++ b/lib/amdgpu/compute_utils/amd_dispatch_helpers.c
-> @@ -7,6 +7,7 @@
->  
->  #include "amdgpu/compute_utils/amd_dispatch_helpers.h"
->  #include "amdgpu/amd_memory.h"
-> +#include "igt_macros.h"
->  #include <amdgpu_drm.h>
->  #include "amdgpu/amd_PM4.h"
->  #include "amdgpu/amd_ip_blocks.h"
-> diff --git a/lib/drmtest.c b/lib/drmtest.c
-> index 1e789d2af..9ab700ac4 100644
-> --- a/lib/drmtest.c
-> +++ b/lib/drmtest.c
-> @@ -49,6 +49,7 @@
->  #include "drmtest.h"
->  #include "i915_drm.h"
->  #include "i915/gem.h"
-> +#include "igt_macros.h"
->  #include "xe/xe_query.h"
->  #include "intel_chipset.h"
->  #include "intel_io.h"
-> diff --git a/lib/drmtest.h b/lib/drmtest.h
-> index 6e556df45..9583c4aa3 100644
-> --- a/lib/drmtest.h
-> +++ b/lib/drmtest.h
-> @@ -37,7 +37,6 @@
->  #include <xf86drm.h>
->  
->  #include "igt_core.h"
-> -#include "igt_macros.h"
->  
->  int __get_drm_device_name(int fd, char *name, int name_size);
->  
-> diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
-> index e153c362f..3fbf4461e 100644
-> --- a/lib/gpgpu_shader.c
-> +++ b/lib/gpgpu_shader.c
-> @@ -7,6 +7,7 @@
->  
->  #include <i915_drm.h>
->  
-> +#include "igt_macros.h"
->  #include "igt_map.h"
->  #include "ioctl_wrappers.h"
->  #include "gpgpu_shader.h"
-> diff --git a/lib/gpgpu_shader.h b/lib/gpgpu_shader.h
-> index 082cadd3e..0d1c7c8de 100644
-> --- a/lib/gpgpu_shader.h
-> +++ b/lib/gpgpu_shader.h
-> @@ -10,6 +10,8 @@
->  #include <stdint.h>
->  #include <stdlib.h>
->  
-> +#include "igt_macros.h"
-> +
->  struct intel_bb;
->  struct intel_buf;
->  
-> diff --git a/lib/i915/gem_engine_topology.c b/lib/i915/gem_engine_topology.c
-> index c25106034..300093c0c 100644
-> --- a/lib/i915/gem_engine_topology.c
-> +++ b/lib/i915/gem_engine_topology.c
-> @@ -27,6 +27,7 @@
->  #include <unistd.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "intel_chipset.h"
->  #include "ioctl_wrappers.h"
-> diff --git a/lib/i915/intel_fbc.c b/lib/i915/intel_fbc.c
-> index 894293f30..df472f66e 100644
-> --- a/lib/i915/intel_fbc.c
-> +++ b/lib/i915/intel_fbc.c
-> @@ -6,6 +6,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_psr.h"
->  
->  #include "intel_fbc.h"
-> diff --git a/lib/i915/intel_memory_region.c b/lib/i915/intel_memory_region.c
-> index a1829e799..ac6a362aa 100644
-> --- a/lib/i915/intel_memory_region.c
-> +++ b/lib/i915/intel_memory_region.c
-> @@ -33,6 +33,7 @@
->  #include <pthread.h>
->  
->  #include "i915/gem_create.h"
-> +#include "igt_macros.h"
->  #include "intel_reg.h"
->  #include "drmtest.h"
->  #include "ioctl_wrappers.h"
-> diff --git a/lib/i915/intel_memory_region.h b/lib/i915/intel_memory_region.h
-> index 4641b18c1..983ba7fdc 100644
-> --- a/lib/i915/intel_memory_region.h
-> +++ b/lib/i915/intel_memory_region.h
-> @@ -22,6 +22,7 @@
->   */
->  #include "i915_drm.h"
->  #include "igt_collection.h"
-> +#include "igt_macros.h"
->  
->  #ifndef INTEL_MEMORY_REGION_H
->  #define INTEL_MEMORY_REGION_H
-> diff --git a/lib/igt_amd.c b/lib/igt_amd.c
-> index ba1cfabcf..a116fe641 100644
-> --- a/lib/igt_amd.c
-> +++ b/lib/igt_amd.c
-> @@ -25,6 +25,7 @@
->  
->  #include "igt_amd.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include <amdgpu_drm.h>
->  
-> diff --git a/lib/igt_aux.c b/lib/igt_aux.c
-> index dec8073d3..0ac9c35c2 100644
-> --- a/lib/igt_aux.c
-> +++ b/lib/igt_aux.c
-> @@ -60,6 +60,7 @@
->  
->  #include "drmtest.h"
->  #include "i915_drm.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "igt_aux.h"
->  #include "igt_debugfs.h"
-> diff --git a/lib/igt_color.c b/lib/igt_color.c
-> index 582fc6c0c..9982e72ad 100644
-> --- a/lib/igt_color.c
-> +++ b/lib/igt_color.c
-> @@ -15,6 +15,7 @@
->  #include "igt_color.h"
->  #include "igt_color_encoding.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_x86.h"
->  
->  const struct igt_color_tf srgb_eotf = {2.4f, (float)(1/1.055), (float)(0.055/1.055), (float)(1/12.92), 0.04045f, 0, 0};
-> diff --git a/lib/igt_color_encoding.c b/lib/igt_color_encoding.c
-> index 1d01c7eb0..dd651d107 100644
-> --- a/lib/igt_color_encoding.c
-> +++ b/lib/igt_color_encoding.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt_color_encoding.h"
-> +#include "igt_macros.h"
->  #include "igt_matrix.h"
->  #include "igt_core.h"
->  #include "igt_fb.h"
-> diff --git a/lib/igt_core.c b/lib/igt_core.c
-> index 7fbd7a6fb..f5dd8535a 100644
-> --- a/lib/igt_core.c
-> +++ b/lib/igt_core.c
-> @@ -80,6 +80,7 @@
->  #include "igt_sysrq.h"
->  #include "igt_rc.h"
->  #include "igt_list.h"
-> +#include "igt_macros.h"
->  #include "igt_map.h"
->  #include "igt_platform_filter.h"
->  #include "igt_device_scan.h"
-> diff --git a/lib/igt_device_scan.c b/lib/igt_device_scan.c
-> index decf19646..8089b5e6b 100644
-> --- a/lib/igt_device_scan.c
-> +++ b/lib/igt_device_scan.c
-> @@ -27,6 +27,7 @@
->  #include "igt_core.h"
->  #include "igt_device_scan.h"
->  #include "igt_list.h"
-> +#include "igt_macros.h"
->  #include "igt_map.h"
->  #include "intel_chipset.h"
->  
-> diff --git a/lib/igt_drm_fdinfo.c b/lib/igt_drm_fdinfo.c
-> index 056eb2ca8..eecc6d8fb 100644
-> --- a/lib/igt_drm_fdinfo.c
-> +++ b/lib/igt_drm_fdinfo.c
-> @@ -33,6 +33,7 @@
->  #include <unistd.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_drm_fdinfo.h"
->  
-> diff --git a/lib/igt_dummyload.c b/lib/igt_dummyload.c
-> index 500a7a3fa..5c9d8bcf8 100644
-> --- a/lib/igt_dummyload.c
-> +++ b/lib/igt_dummyload.c
-> @@ -41,6 +41,7 @@
->  #include "igt_device.h"
->  #include "igt_dummyload.h"
->  #include "igt_gt.h"
-> +#include "igt_macros.h"
->  #include "igt_vgem.h"
->  #include "intel_allocator.h"
->  #include "intel_chipset.h"
-> diff --git a/lib/igt_fb.c b/lib/igt_fb.c
-> index e993d7d71..e89812f87 100644
-> --- a/lib/igt_fb.c
-> +++ b/lib/igt_fb.c
-> @@ -35,6 +35,7 @@
->  #include "drmtest.h"
->  #include "i915/gem_create.h"
->  #include "i915/gem_mman.h"
-> +#include "igt_macros.h"
->  #include "intel_blt.h"
->  #include "intel_mocs.h"
->  #include "intel_pat.h"
-> diff --git a/lib/igt_kms.c b/lib/igt_kms.c
-> index d554d42e9..b03b1a91d 100644
-> --- a/lib/igt_kms.c
-> +++ b/lib/igt_kms.c
-> @@ -27,6 +27,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include <assert.h>
->  #include <inttypes.h>
-> diff --git a/lib/igt_msm.c b/lib/igt_msm.c
-> index a236898b6..f0a6fa4dc 100644
-> --- a/lib/igt_msm.c
-> +++ b/lib/igt_msm.c
-> @@ -34,6 +34,7 @@
->  #include "drmtest.h"
->  #include "igt_aux.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  #include "ioctl_wrappers.h"
->  
-> diff --git a/lib/igt_pm.c b/lib/igt_pm.c
-> index f4d5d5c7b..c6b58c405 100644
-> --- a/lib/igt_pm.c
-> +++ b/lib/igt_pm.c
-> @@ -44,6 +44,7 @@
->  #include "igt_aux.h"
->  #include "igt_device_scan.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  #include "igt_pci.h"
->  #include "igt_pm.h"
->  #include "igt_sysfs.h"
-> diff --git a/lib/igt_power.c b/lib/igt_power.c
-> index d3052f3cf..3b4ec2e68 100644
-> --- a/lib/igt_power.c
-> +++ b/lib/igt_power.c
-> @@ -8,6 +8,7 @@
->  
->  #include "igt.h"
->  #include "igt_hwmon.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_power.h"
->  #include "igt_sysfs.h"
-> diff --git a/lib/igt_store.c b/lib/igt_store.c
-> index ce29355c3..7bbe61c11 100644
-> --- a/lib/igt_store.c
-> +++ b/lib/igt_store.c
-> @@ -6,6 +6,7 @@
->  #include "i915/gem_create.h"
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "igt_store.h"
->  #include "intel_chipset.h"
->  #include "intel_reg.h"
-> diff --git a/lib/igt_vmwgfx.c b/lib/igt_vmwgfx.c
-> index 6d021045a..40787688c 100644
-> --- a/lib/igt_vmwgfx.c
-> +++ b/lib/igt_vmwgfx.c
-> @@ -4,6 +4,7 @@
->   * “Broadcom” refers to Broadcom Inc. and/or its subsidiaries.
->   */
->  
-> +#include "igt_macros.h"
->  #include "igt_vmwgfx.h"
->  
->  /**
-> diff --git a/lib/igt_vrr.c b/lib/igt_vrr.c
-> index 16c229db5..de8b33160 100644
-> --- a/lib/igt_vrr.c
-> +++ b/lib/igt_vrr.c
-> @@ -5,6 +5,7 @@
->  
->  #include <inttypes.h>
->  
-> +#include "igt_macros.h"
->  #include "igt_vrr.h"
->  #include "igt_sysfs.h"
->  
-> diff --git a/lib/imagination/pvr_device_info.c b/lib/imagination/pvr_device_info.c
-> index 3575d2527..dfb37e0d4 100644
-> --- a/lib/imagination/pvr_device_info.c
-> +++ b/lib/imagination/pvr_device_info.c
-> @@ -10,6 +10,7 @@
->  #include <string.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "pvr_device_info.h"
->  
->  #include "device_info/g6110.h"
-> diff --git a/lib/intel_aux_pgtable.c b/lib/intel_aux_pgtable.c
-> index de0740e95..bbf2f7936 100644
-> --- a/lib/intel_aux_pgtable.c
-> +++ b/lib/intel_aux_pgtable.c
-> @@ -2,6 +2,7 @@
->  #include <stdint.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "intel_aux_pgtable.h"
->  #include "intel_batchbuffer.h"
->  #include "intel_bufops.h"
-> diff --git a/lib/intel_batchbuffer.c b/lib/intel_batchbuffer.c
-> index 3be3d7f74..429444a6c 100644
-> --- a/lib/intel_batchbuffer.c
-> +++ b/lib/intel_batchbuffer.c
-> @@ -38,6 +38,7 @@
->  #include "i915/gem_mman.h"
->  #include "intel_blt.h"
->  #include "igt_aux.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "intel_batchbuffer.h"
->  #include "intel_bufops.h"
-> diff --git a/lib/intel_bufops.c b/lib/intel_bufops.c
-> index 2d013ca65..fbd3df9dd 100644
-> --- a/lib/intel_bufops.c
-> +++ b/lib/intel_bufops.c
-> @@ -27,6 +27,7 @@
->  
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_x86.h"
->  #include "intel_bufops.h"
->  #include "intel_mocs.h"
-> diff --git a/lib/intel_compute.c b/lib/intel_compute.c
-> index 12362742c..5f72f8053 100644
-> --- a/lib/intel_compute.c
-> +++ b/lib/intel_compute.c
-> @@ -13,6 +13,7 @@
->  #include "gen7_media.h"
->  #include "gen8_media.h"
->  #include "gen9_media.h"
-> +#include "igt_macros.h"
->  #include "intel_compute.h"
->  #include "intel_mocs.h"
->  #include "lib/igt_syncobj.h"
-> diff --git a/lib/monitor_edids/dp_edids.h b/lib/monitor_edids/dp_edids.h
-> index 077933812..ddbf736c8 100644
-> --- a/lib/monitor_edids/dp_edids.h
-> +++ b/lib/monitor_edids/dp_edids.h
-> @@ -12,6 +12,7 @@
->  #ifndef TESTS_CHAMELIUM_MONITOR_EDIDS_DP_EDIDS_H_
->  #define TESTS_CHAMELIUM_MONITOR_EDIDS_DP_EDIDS_H_
->  
-> +#include "igt_macros.h"
->  #include "monitor_edids_helper.h"
->  
->  monitor_edid DP_EDIDS_4K[] = {
-> diff --git a/lib/monitor_edids/hdmi_edids.h b/lib/monitor_edids/hdmi_edids.h
-> index 398424177..33262eb0f 100644
-> --- a/lib/monitor_edids/hdmi_edids.h
-> +++ b/lib/monitor_edids/hdmi_edids.h
-> @@ -12,6 +12,7 @@
->  #ifndef TESTS_CHAMELIUM_MONITOR_EDIDS_HDMI_EDIDS_H_
->  #define TESTS_CHAMELIUM_MONITOR_EDIDS_HDMI_EDIDS_H_
->  
-> +#include "igt_macros.h"
->  #include "monitor_edids_helper.h"
->  
->  monitor_edid HDMI_EDIDS_4K[] = {
-> diff --git a/lib/monitor_edids/monitor_edids_helper.c b/lib/monitor_edids/monitor_edids_helper.c
-> index a3434e20f..3553d820c 100644
-> --- a/lib/monitor_edids/monitor_edids_helper.c
-> +++ b/lib/monitor_edids/monitor_edids_helper.c
-> @@ -8,6 +8,7 @@
->   * Authors: Mark Yacoub <markyacoub@chromium.org>
->   */
->  
-> +#include "igt_macros.h"
->  #include "monitor_edids_helper.h"
->  
->  #include <stdlib.h>
-> diff --git a/lib/tests/igt_abort.c b/lib/tests/igt_abort.c
-> index 9947caa2a..1f09f774f 100644
-> --- a/lib/tests/igt_abort.c
-> +++ b/lib/tests/igt_abort.c
-> @@ -24,6 +24,7 @@
->  
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_assert.c b/lib/tests/igt_assert.c
-> index 09d7e6c03..37096f05e 100644
-> --- a/lib/tests/igt_assert.c
-> +++ b/lib/tests/igt_assert.c
-> @@ -35,6 +35,7 @@
->  
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_conflicting_args.c b/lib/tests/igt_conflicting_args.c
-> index b5fe2d781..237905d98 100644
-> --- a/lib/tests/igt_conflicting_args.c
-> +++ b/lib/tests/igt_conflicting_args.c
-> @@ -32,6 +32,7 @@
->  
->  #include "drmtest.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_tests_common.h"
->  
->  static struct option long_options[2];
-> diff --git a/lib/tests/igt_describe.c b/lib/tests/igt_describe.c
-> index 2a0980929..877f7d0d5 100644
-> --- a/lib/tests/igt_describe.c
-> +++ b/lib/tests/igt_describe.c
-> @@ -26,6 +26,7 @@
->  #include <stdlib.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "igt_tests_common.h"
->  
->  char prog[] = "igt_describe";
-> @@ -107,33 +108,33 @@ __noreturn static void fake_main(void)
->  static const char DESCRIBE_ALL_OUTPUT[] = \
->  	"the top level description\n"
->  	"\n"
-> -	"SUB A " __FILE__ ":42:\n"
-> +	"SUB A " __FILE__ ":43:\n"
->  	"  Basic A\n"
->  	"\n"
-> -	"SUB B " __FILE__ ":51:\n"
-> +	"SUB B " __FILE__ ":52:\n"
->  	"  Group with B, C & D\n"
->  	"\n"
->  	"  Basic B\n"
->  	"\n"
-> -	"SUB C " __FILE__ ":60:\n"
-> +	"SUB C " __FILE__ ":61:\n"
->  	"  Group with B, C & D\n"
->  	"\n"
->  	"  Group with C & D\n"
->  	"\n"
->  	"  Basic C\n"
->  	"\n"
-> -	"SUB D " __FILE__ ":64:\n"
-> +	"SUB D " __FILE__ ":65:\n"
->  	"  Group with B, C & D\n"
->  	"\n"
->  	"  Group with C & D\n"
->  	"\n"
-> -	"SUB E " __FILE__ ":72:\n"
-> +	"SUB E " __FILE__ ":73:\n"
->  	"  NO DOCUMENTATION!\n"
->  	"\n"
-> -	"SUB F " __FILE__ ":77:\n"
-> +	"SUB F " __FILE__ ":78:\n"
->  	"  NO DOCUMENTATION!\n"
->  	"\n"
-> -	"SUB G " __FILE__ ":86:\n"
-> +	"SUB G " __FILE__ ":87:\n"
->  	"  this description should be so long that it wraps itself nicely in the terminal this\n"
->  	"  description should be so long that it wraps itself nicely in the terminal this description\n"
->  	"  should be so long that it wraps itself nicely in the terminal this description should be so\n"
-> @@ -141,17 +142,17 @@ static const char DESCRIBE_ALL_OUTPUT[] = \
->  	"  wraps itself nicely in the terminal this description should be so long that it wraps itself\n"
->  	"  nicely in the terminal\n"
->  	"\n"
-> -	"SUB F " __FILE__ ":93:\n"
-> +	"SUB F " __FILE__ ":94:\n"
->  	"  verylongwordthatshoudlbeprintedeventhoughitspastthewrppinglimitverylongwordthatshoudlbeprintedeventhoughitspastthewrappinglimit\n"
->  	"  verylongwordthatshoudlbeprintedeventhoughitspastthewrappinglimitverylongwordthatshoudlbeprintedeventhoughitspastthewrappinglimit\n"
->  	"\n"
-> -	"SUB G " __FILE__ ":97:\n"
-> +	"SUB G " __FILE__ ":98:\n"
->  	"  Subtest with dynamic subsubtests\n\n";
->  
->  static const char JUST_C_OUTPUT[] = \
->  	"the top level description\n"
->  	"\n"
-> -	"SUB C " __FILE__ ":60:\n"
-> +	"SUB C " __FILE__ ":61:\n"
->  	"  Group with B, C & D\n"
->  	"\n"
->  	"  Group with C & D\n"
-> diff --git a/lib/tests/igt_dynamic_subtests.c b/lib/tests/igt_dynamic_subtests.c
-> index b18cfae6c..89b17b848 100644
-> --- a/lib/tests/igt_dynamic_subtests.c
-> +++ b/lib/tests/igt_dynamic_subtests.c
-> @@ -26,6 +26,7 @@
->  
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_exit_handler.c b/lib/tests/igt_exit_handler.c
-> index 873acbf91..960ab72b5 100644
-> --- a/lib/tests/igt_exit_handler.c
-> +++ b/lib/tests/igt_exit_handler.c
-> @@ -27,6 +27,7 @@
->  #include <sys/wait.h>
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_fork.c b/lib/tests/igt_fork.c
-> index 163e16a73..379d7c2e3 100644
-> --- a/lib/tests/igt_fork.c
-> +++ b/lib/tests/igt_fork.c
-> @@ -31,6 +31,7 @@
->  
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_invalid_subtest_name.c b/lib/tests/igt_invalid_subtest_name.c
-> index b790482c0..50faef27b 100644
-> --- a/lib/tests/igt_invalid_subtest_name.c
-> +++ b/lib/tests/igt_invalid_subtest_name.c
-> @@ -26,6 +26,7 @@
->  
->  #include "igt_core.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_kms_array_diff.c b/lib/tests/igt_kms_array_diff.c
-> index ebdc3b62b..7f85b545f 100644
-> --- a/lib/tests/igt_kms_array_diff.c
-> +++ b/lib/tests/igt_kms_array_diff.c
-> @@ -12,6 +12,7 @@
->  #include "drmtest.h"
->  #include "igt_core.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * TEST: get_array_diff
-> diff --git a/lib/tests/igt_list_only.c b/lib/tests/igt_list_only.c
-> index b18d13d3d..769606b6e 100644
-> --- a/lib/tests/igt_list_only.c
-> +++ b/lib/tests/igt_list_only.c
-> @@ -26,6 +26,7 @@
->   */
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  int main(int argc, char **argv)
->  {
-> diff --git a/lib/tests/igt_nesting.c b/lib/tests/igt_nesting.c
-> index 526c7a75a..08e8e0e4d 100644
-> --- a/lib/tests/igt_nesting.c
-> +++ b/lib/tests/igt_nesting.c
-> @@ -23,6 +23,7 @@
->   */
->  
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_tests_common.h"
->  #include "drmtest.h"
->  
-> diff --git a/lib/tests/igt_no_exit.c b/lib/tests/igt_no_exit.c
-> index d303eba76..1e712479b 100644
-> --- a/lib/tests/igt_no_exit.c
-> +++ b/lib/tests/igt_no_exit.c
-> @@ -28,6 +28,7 @@
->  #include <sys/wait.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_no_subtest.c b/lib/tests/igt_no_subtest.c
-> index 92e6c277e..fc3a2b808 100644
-> --- a/lib/tests/igt_no_subtest.c
-> +++ b/lib/tests/igt_no_subtest.c
-> @@ -26,6 +26,7 @@
->   */
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  int main(int argc, char **argv)
->  {
-> diff --git a/lib/tests/igt_segfault.c b/lib/tests/igt_segfault.c
-> index 56efa9125..78aba4380 100644
-> --- a/lib/tests/igt_segfault.c
-> +++ b/lib/tests/igt_segfault.c
-> @@ -42,6 +42,7 @@
->  
->  #include "drmtest.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_tests_common.h"
->  
-> diff --git a/lib/tests/igt_sysfs_choice.c b/lib/tests/igt_sysfs_choice.c
-> index c573a0dff..f7dc5ce19 100644
-> --- a/lib/tests/igt_sysfs_choice.c
-> +++ b/lib/tests/igt_sysfs_choice.c
-> @@ -5,6 +5,7 @@
->  #include <errno.h>
->  #include "drmtest.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "igt_sysfs_choice.h"
->  
-> diff --git a/lib/tests/igt_thread.c b/lib/tests/igt_thread.c
-> index eb92326dc..6314bf61e 100644
-> --- a/lib/tests/igt_thread.c
-> +++ b/lib/tests/igt_thread.c
-> @@ -26,6 +26,7 @@
->  
->  #include "drmtest.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_tests_common.h"
->  
->  char prog[] = "igt_thread";
-> diff --git a/lib/xe/xe_legacy.c b/lib/xe/xe_legacy.c
-> index e9fde2b6e..fb54b4e77 100644
-> --- a/lib/xe/xe_legacy.c
-> +++ b/lib/xe/xe_legacy.c
-> @@ -3,6 +3,7 @@
->   * Copyright © 2025 Intel Corporation
->   */
->  
-> +#include "igt_macros.h"
->  #include "intel_pat.h"
->  #include "lib/igt_syncobj.h"
->  #include "linux_scaffold.h"
-> diff --git a/lib/xe/xe_oa.c b/lib/xe/xe_oa.c
-> index 891f4868a..7c135e2d6 100644
-> --- a/lib/xe/xe_oa.c
-> +++ b/lib/xe/xe_oa.c
-> @@ -17,6 +17,7 @@
->  #include <unistd.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "intel_hwconfig_types.h"
->  #include "ioctl_wrappers.h"
-> diff --git a/lib/xe/xe_query.c b/lib/xe/xe_query.c
-> index 7a930f57e..cc6394646 100644
-> --- a/lib/xe/xe_query.c
-> +++ b/lib/xe/xe_query.c
-> @@ -21,6 +21,7 @@
->  
->  #include "drmtest.h"
->  #include "igt_debugfs.h"
-> +#include "igt_macros.h"
->  #include "ioctl_wrappers.h"
->  #include "igt_map.h"
->  #include "intel_common.h"
-> diff --git a/lib/xe/xe_spin.c b/lib/xe/xe_spin.c
-> index 6bedf13e5..f95de23b8 100644
-> --- a/lib/xe/xe_spin.c
-> +++ b/lib/xe/xe_spin.c
-> @@ -12,6 +12,7 @@
->  #include "drmtest.h"
->  #include "igt.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "intel_reg.h"
->  
-> diff --git a/lib/xe/xe_sriov_provisioning.c b/lib/xe/xe_sriov_provisioning.c
-> index f8dda09fb..db0e11bb1 100644
-> --- a/lib/xe/xe_sriov_provisioning.c
-> +++ b/lib/xe/xe_sriov_provisioning.c
-> @@ -8,6 +8,7 @@
->  #include "drmtest.h"
->  #include "igt_core.h"
->  #include "igt_debugfs.h"
-> +#include "igt_macros.h"
->  #include "igt_sriov_device.h"
->  #include "igt_sysfs.h"
->  #include "igt_sysfs_choice.h"
-> diff --git a/lib/xe/xe_util.h b/lib/xe/xe_util.h
-> index d4e5e8b03..67fd2a945 100644
-> --- a/lib/xe/xe_util.h
-> +++ b/lib/xe/xe_util.h
-> @@ -13,6 +13,7 @@
->  #include <stdint.h>
->  #include <xe_drm.h>
->  
-> +#include "igt_macros.h"
->  #include "xe_query.h"
->  
->  #define XE_IS_SYSMEM_MEMORY_REGION(fd, region) \
-> diff --git a/runner/runner_json_tests.c b/runner/runner_json_tests.c
-> index e485d699e..df224dd5e 100644
-> --- a/runner/runner_json_tests.c
-> +++ b/runner/runner_json_tests.c
-> @@ -5,6 +5,7 @@
->  #include <jansson.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "resultgen.h"
->  
->  static char testdatadir[] = JSON_TESTS_DIRECTORY;
-> diff --git a/runner/runner_tests.c b/runner/runner_tests.c
-> index 798fee8ef..ab64c281a 100644
-> --- a/runner/runner_tests.c
-> +++ b/runner/runner_tests.c
-> @@ -7,6 +7,7 @@
->  #include <jansson.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "runnercomms.h"
->  
->  #include "settings.h"
-> diff --git a/tests/amdgpu/amd_color.c b/tests/amdgpu/amd_color.c
-> index eb1eb581a..5577c13dd 100644
-> --- a/tests/amdgpu/amd_color.c
-> +++ b/tests/amdgpu/amd_color.c
-> @@ -21,6 +21,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  IGT_TEST_DESCRIPTION("Test Color Features for DRM conformance");
->  
-> diff --git a/tests/amdgpu/amd_cursor_overlay.c b/tests/amdgpu/amd_cursor_overlay.c
-> index 7af48d74a..0d0c72c5a 100644
-> --- a/tests/amdgpu/amd_cursor_overlay.c
-> +++ b/tests/amdgpu/amd_cursor_overlay.c
-> @@ -7,6 +7,7 @@
->  #include "igt_kms.h"
->  #include "amdgpu_drm.h"
->  #include "amdgpu.h"
-> +#include "igt_macros.h"
->  
->  /*
->   * Only two ASICs of FAMILY_RV are DCN 2.1.
-> diff --git a/tests/amdgpu/amd_dispatch.c b/tests/amdgpu/amd_dispatch.c
-> index f87c66c76..8e2fb6371 100644
-> --- a/tests/amdgpu/amd_dispatch.c
-> +++ b/tests/amdgpu/amd_dispatch.c
-> @@ -8,6 +8,7 @@
->  #include <fcntl.h>
->  #include <sys/stat.h>
->  #include <sys/sysmacros.h>
-> +#include "igt_macros.h"
->  #include "lib/amdgpu/amd_memory.h"
->  #include "lib/amdgpu/amd_command_submission.h"
->  #include "lib/amdgpu/compute_utils/amd_dispatch_helpers.h"
-> diff --git a/tests/amdgpu/amd_dp_dsc.c b/tests/amdgpu/amd_dp_dsc.c
-> index 6c8e76e00..28e555335 100644
-> --- a/tests/amdgpu/amd_dp_dsc.c
-> +++ b/tests/amdgpu/amd_dp_dsc.c
-> @@ -22,6 +22,7 @@
->  
->  #include "igt.h"
->  #include "igt_amd.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  #include <fcntl.h>
->  #include <signal.h>
-> diff --git a/tests/amdgpu/amd_fuzzing.c b/tests/amdgpu/amd_fuzzing.c
-> index 17b242644..e83ec4607 100644
-> --- a/tests/amdgpu/amd_fuzzing.c
-> +++ b/tests/amdgpu/amd_fuzzing.c
-> @@ -37,6 +37,7 @@
->   *   not general malformed-argument fuzzing.
->   */
->  
-> +#include "igt_macros.h"
->  #include "lib/amdgpu/amd_memory.h"
->  #include "lib/amdgpu/amd_gfx.h"
->  #include "lib/amdgpu/amd_ip_blocks.h"
-> diff --git a/tests/amdgpu/amd_link_settings.c b/tests/amdgpu/amd_link_settings.c
-> index ae5f4bb5e..606461088 100644
-> --- a/tests/amdgpu/amd_link_settings.c
-> +++ b/tests/amdgpu/amd_link_settings.c
-> @@ -22,6 +22,7 @@
->  
->  #include "igt.h"
->  #include "igt_amd.h"
-> +#include "igt_macros.h"
->  
->  typedef struct
->  {
-> diff --git a/tests/amdgpu/amd_plane.c b/tests/amdgpu/amd_plane.c
-> index 0e849b9b4..55a9ecad8 100644
-> --- a/tests/amdgpu/amd_plane.c
-> +++ b/tests/amdgpu/amd_plane.c
-> @@ -21,6 +21,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "libdrm/amdgpu.h"
->  #include "libdrm/amdgpu_drm.h"
->  
-> diff --git a/tests/amdgpu/amd_queue_reset.c b/tests/amdgpu/amd_queue_reset.c
-> index f984c3326..e731fe71b 100644
-> --- a/tests/amdgpu/amd_queue_reset.c
-> +++ b/tests/amdgpu/amd_queue_reset.c
-> @@ -18,6 +18,7 @@
->  
->  #include "igt.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "lib/amdgpu/amd_PM4.h"
->  #include "lib/amdgpu/amd_ip_blocks.h"
-> diff --git a/tests/amdgpu/amd_ras.c b/tests/amdgpu/amd_ras.c
-> index 380fe80c5..87bd3dfbb 100644
-> --- a/tests/amdgpu/amd_ras.c
-> +++ b/tests/amdgpu/amd_ras.c
-> @@ -10,6 +10,7 @@
->  
->  #include <amdgpu.h>
->  #include "amdgpu_drm.h"
-> +#include "igt_macros.h"
->  
->  #include "igt.h"
->  #include "lib/amdgpu/amd_ip_blocks.h"
-> diff --git a/tests/amdgpu/amd_spm.c b/tests/amdgpu/amd_spm.c
-> index 911954f3a..fe74a10fd 100644
-> --- a/tests/amdgpu/amd_spm.c
-> +++ b/tests/amdgpu/amd_spm.c
-> @@ -2,6 +2,7 @@
->  /* Copyright 2026 Advanced Micro Devices, Inc. */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/amdgpu/amd_ip_blocks.h"
->  #include "lib/amdgpu/amd_spm.h"
->  #include "lib/amdgpu/amd_memory.h"
-> diff --git a/tests/amdgpu/amd_vpe.c b/tests/amdgpu/amd_vpe.c
-> index 45c1becac..aea6e5583 100644
-> --- a/tests/amdgpu/amd_vpe.c
-> +++ b/tests/amdgpu/amd_vpe.c
-> @@ -5,6 +5,7 @@
->  
->  #include "amdgpu_drm.h"
->  #include "amd_vpe.h"
-> +#include "igt_macros.h"
->  
->  #include "igt.h"
->  
-> diff --git a/tests/chamelium/kms_chamelium_color.c b/tests/chamelium/kms_chamelium_color.c
-> index 31629ec58..dfbac2d81 100644
-> --- a/tests/chamelium/kms_chamelium_color.c
-> +++ b/tests/chamelium/kms_chamelium_color.c
-> @@ -30,6 +30,7 @@
->   * Mega feature: Color Management
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_color_helper.h"
->  #include "kms_chamelium_helper.h"
->  
-> diff --git a/tests/chamelium/kms_chamelium_color_pipeline.c b/tests/chamelium/kms_chamelium_color_pipeline.c
-> index 908508888..11df5f8ca 100644
-> --- a/tests/chamelium/kms_chamelium_color_pipeline.c
-> +++ b/tests/chamelium/kms_chamelium_color_pipeline.c
-> @@ -11,6 +11,7 @@
->   * Mega feature: Color Management
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_chamelium_helper.h"
->  #include "kms_color_helper.h"
->  #include "kms_colorop_helper.h"
-> diff --git a/tests/chamelium/kms_chamelium_edid.c b/tests/chamelium/kms_chamelium_edid.c
-> index e014ba3aa..50c18e242 100644
-> --- a/tests/chamelium/kms_chamelium_edid.c
-> +++ b/tests/chamelium/kms_chamelium_edid.c
-> @@ -38,6 +38,7 @@
->  #include <stdatomic.h>
->  #include <xf86drmMode.h>
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  
->  #include "config.h"
->  #include "igt.h"
-> diff --git a/tests/dmabuf_sync_file.c b/tests/dmabuf_sync_file.c
-> index 118727697..d828c8120 100644
-> --- a/tests/dmabuf_sync_file.c
-> +++ b/tests/dmabuf_sync_file.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_vgem.h"
->  #include "sw_sync.h"
->  #include "dmabuf_sync_file.h"
-> diff --git a/tests/drm_virtgpu.c b/tests/drm_virtgpu.c
-> index f4b35d4df..9a2cf5650 100644
-> --- a/tests/drm_virtgpu.c
-> +++ b/tests/drm_virtgpu.c
-> @@ -22,6 +22,7 @@
->  #include <sys/ioctl.h>
->  
->  #include "drm.h"
-> +#include "igt_macros.h"
->  #include "virtgpu_drm.h"
->  #include "igt.h"
->  
-> diff --git a/tests/fbdev.c b/tests/fbdev.c
-> index a1f855ea4..6cd878ff4 100644
-> --- a/tests/fbdev.c
-> +++ b/tests/fbdev.c
-> @@ -29,6 +29,7 @@
->   * Mega feature: General Display Features
->   */
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include "igt.h"
->  
-> diff --git a/tests/imagination/pvr_dev_query.c b/tests/imagination/pvr_dev_query.c
-> index 8995ea777..e75927153 100644
-> --- a/tests/imagination/pvr_dev_query.c
-> +++ b/tests/imagination/pvr_dev_query.c
-> @@ -6,6 +6,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_pvr.h"
->  
->  #include "pvr_drm.h"
-> diff --git a/tests/imagination/pvr_heap_info.c b/tests/imagination/pvr_heap_info.c
-> index 9b98d5cbd..11afa2673 100644
-> --- a/tests/imagination/pvr_heap_info.c
-> +++ b/tests/imagination/pvr_heap_info.c
-> @@ -6,6 +6,7 @@
->  #include <stdint.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_pvr.h"
->  
->  #include "pvr_drm.h"
-> diff --git a/tests/imagination/pvr_hwrt.c b/tests/imagination/pvr_hwrt.c
-> index e6d944fed..8c8143bfc 100644
-> --- a/tests/imagination/pvr_hwrt.c
-> +++ b/tests/imagination/pvr_hwrt.c
-> @@ -6,6 +6,7 @@
->  #include <stdint.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_pvr.h"
->  
->  #include "pvr_drm.h"
-> diff --git a/tests/imagination/pvr_submit_jobs.c b/tests/imagination/pvr_submit_jobs.c
-> index 21ccb03fd..d0ac5d2bd 100644
-> --- a/tests/imagination/pvr_submit_jobs.c
-> +++ b/tests/imagination/pvr_submit_jobs.c
-> @@ -2,6 +2,7 @@
->  /* Copyright (c) 2026 Imagination Technologies Ltd. All Rights Reserved */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_pvr.h"
->  
->  #include "pvr_drm.h"
-> diff --git a/tests/imagination/pvr_vm_map.c b/tests/imagination/pvr_vm_map.c
-> index c74cc4f62..3a6c28c5f 100644
-> --- a/tests/imagination/pvr_vm_map.c
-> +++ b/tests/imagination/pvr_vm_map.c
-> @@ -7,6 +7,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_os.h"
->  #include "igt_pvr.h"
->  #include "igt_sizes.h"
-> diff --git a/tests/intel/api_intel_allocator.c b/tests/intel/api_intel_allocator.c
-> index 464576d1b..6370b3635 100644
-> --- a/tests/intel/api_intel_allocator.c
-> +++ b/tests/intel/api_intel_allocator.c
-> @@ -8,6 +8,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_aux.h"
-> +#include "igt_macros.h"
->  #include "intel_allocator.h"
->  #include "intel_pat.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/api_intel_bb.c b/tests/intel/api_intel_bb.c
-> index 67e923cef..c5fca2f2b 100644
-> --- a/tests/intel/api_intel_bb.c
-> +++ b/tests/intel/api_intel_bb.c
-> @@ -25,6 +25,7 @@
->  #include "igt_crc.h"
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/gem_bad_reloc.c b/tests/intel/gem_bad_reloc.c
-> index 8a5f4eae4..3b1a1dbed 100644
-> --- a/tests/intel/gem_bad_reloc.c
-> +++ b/tests/intel/gem_bad_reloc.c
-> @@ -41,6 +41,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem bad reloc
->   * Description: Simulates SNA behaviour using negative self-relocations for
-> diff --git a/tests/intel/gem_blits.c b/tests/intel/gem_blits.c
-> index 3f7fb1564..8e7da28d9 100644
-> --- a/tests/intel/gem_blits.c
-> +++ b/tests/intel/gem_blits.c
-> @@ -22,6 +22,7 @@
->   *
->   */
->  
-> +#include "igt_macros.h"
->  #include "intel_batchbuffer.h"
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> diff --git a/tests/intel/gem_close.c b/tests/intel/gem_close.c
-> index 23bfe25dd..1184687b4 100644
-> --- a/tests/intel/gem_close.c
-> +++ b/tests/intel/gem_close.c
-> @@ -24,6 +24,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_types.h"
->  /**
->   * TEST: gem close
-> diff --git a/tests/intel/gem_create.c b/tests/intel/gem_create.c
-> index 51ae3e90b..6b5667460 100644
-> --- a/tests/intel/gem_create.c
-> +++ b/tests/intel/gem_create.c
-> @@ -48,6 +48,7 @@
->  
->  #include "drm.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "ioctl_wrappers.h"
->  #include "intel_batchbuffer.h"
->  #include "intel_io.h"
-> diff --git a/tests/intel/gem_ctx_create.c b/tests/intel/gem_ctx_create.c
-> index be7d46571..a0fbd4a56 100644
-> --- a/tests/intel/gem_ctx_create.c
-> +++ b/tests/intel/gem_ctx_create.c
-> @@ -33,6 +33,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "sw_sync.h"
->  /**
-> diff --git a/tests/intel/gem_ctx_isolation.c b/tests/intel/gem_ctx_isolation.c
-> index e1585cbc6..7869a6cde 100644
-> --- a/tests/intel/gem_ctx_isolation.c
-> +++ b/tests/intel/gem_ctx_isolation.c
-> @@ -25,6 +25,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_dummyload.h"
-> +#include "igt_macros.h"
->  #include "igt_types.h"
->  /**
->   * TEST: gem ctx isolation
-> diff --git a/tests/intel/gem_ctx_param.c b/tests/intel/gem_ctx_param.c
-> index 30463209b..0e2f4dba7 100644
-> --- a/tests/intel/gem_ctx_param.c
-> +++ b/tests/intel/gem_ctx_param.c
-> @@ -30,6 +30,7 @@
->  #include "igt.h"
->  #include "i915/gem_create.h"
->  #include "i915/gem_vm.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem ctx param
->   * Description: Basic test for context set/get param input validation.
-> diff --git a/tests/intel/gem_ctx_persistence.c b/tests/intel/gem_ctx_persistence.c
-> index 6645743a9..85e24a104 100644
-> --- a/tests/intel/gem_ctx_persistence.c
-> +++ b/tests/intel/gem_ctx_persistence.c
-> @@ -40,6 +40,7 @@
->  #include "igt_debugfs.h"
->  #include "igt_dummyload.h"
->  #include "igt_gt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_params.h"
->  #include "ioctl_wrappers.h" /* gem_wait()! */
-> diff --git a/tests/intel/gem_ctx_shared.c b/tests/intel/gem_ctx_shared.c
-> index fc15ecd1f..cb41b0e57 100644
-> --- a/tests/intel/gem_ctx_shared.c
-> +++ b/tests/intel/gem_ctx_shared.c
-> @@ -42,6 +42,7 @@
->  #include "i915/gem_engine_topology.h"
->  #include "i915/gem_vm.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_types.h"
->  #include "igt_rand.h"
->  #include "igt_vgem.h"
-> diff --git a/tests/intel/gem_ctx_switch.c b/tests/intel/gem_ctx_switch.c
-> index 2c1b84bbe..184908de1 100644
-> --- a/tests/intel/gem_ctx_switch.c
-> +++ b/tests/intel/gem_ctx_switch.c
-> @@ -45,6 +45,7 @@
->  #include "i915/gem_ring.h"
->  #include "i915/gem_vm.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem ctx switch
->   * Feature: context feature
-> diff --git a/tests/intel/gem_eio.c b/tests/intel/gem_eio.c
-> index 729aaf7cc..81c9af101 100644
-> --- a/tests/intel/gem_eio.c
-> +++ b/tests/intel/gem_eio.c
-> @@ -50,6 +50,7 @@
->  #include "igt_dummyload.h"
->  #include "igt_fb.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  #include "igt_stats.h"
->  #include "igt_sysfs.h"
->  #include "sw_sync.h"
-> diff --git a/tests/intel/gem_exec_await.c b/tests/intel/gem_exec_await.c
-> index 6a71893d1..07ac67f19 100644
-> --- a/tests/intel/gem_exec_await.c
-> +++ b/tests/intel/gem_exec_await.c
-> @@ -34,6 +34,7 @@
->  #include "i915/gem_vm.h"
->  #include "igt_aux.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "igt_sysfs.h"
->  #include "igt_types.h"
-> diff --git a/tests/intel/gem_exec_balancer.c b/tests/intel/gem_exec_balancer.c
-> index 19c612bb3..d107762c7 100644
-> --- a/tests/intel/gem_exec_balancer.c
-> +++ b/tests/intel/gem_exec_balancer.c
-> @@ -34,6 +34,7 @@
->  #include "i915/gem_vm.h"
->  #include "igt.h"
->  #include "igt_gt.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_sysfs.h"
->  #include "igt_types.h"
-> diff --git a/tests/intel/gem_exec_capture.c b/tests/intel/gem_exec_capture.c
-> index 15058e28d..ef57ddd9e 100644
-> --- a/tests/intel/gem_exec_capture.c
-> +++ b/tests/intel/gem_exec_capture.c
-> @@ -30,6 +30,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "igt_sysfs.h"
->  /**
-> diff --git a/tests/intel/gem_exec_endless.c b/tests/intel/gem_exec_endless.c
-> index f3ed8556c..462222f4a 100644
-> --- a/tests/intel/gem_exec_endless.c
-> +++ b/tests/intel/gem_exec_endless.c
-> @@ -27,6 +27,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_types.h"
->  #include "sw_sync.h"
-> diff --git a/tests/intel/gem_exec_fair.c b/tests/intel/gem_exec_fair.c
-> index ac23714b7..d8fa9077f 100644
-> --- a/tests/intel/gem_exec_fair.c
-> +++ b/tests/intel/gem_exec_fair.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include <poll.h>
->  #include <pthread.h>
-> diff --git a/tests/intel/gem_exec_fence.c b/tests/intel/gem_exec_fence.c
-> index bc2755031..08eb9b326 100644
-> --- a/tests/intel/gem_exec_fence.c
-> +++ b/tests/intel/gem_exec_fence.c
-> @@ -29,6 +29,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_dummyload.h"
-> +#include "igt_macros.h"
->  #include "igt_store.h"
->  #include "igt_syncobj.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/gem_exec_latency.c b/tests/intel/gem_exec_latency.c
-> index 36ad5d23a..6cb5fa233 100644
-> --- a/tests/intel/gem_exec_latency.c
-> +++ b/tests/intel/gem_exec_latency.c
-> @@ -38,6 +38,7 @@
->  #include <sched.h>
->  
->  #include "drm.h"
-> +#include "igt_macros.h"
->  
->  #include "igt.h"
->  #include "igt_device.h"
-> diff --git a/tests/intel/gem_exec_nop.c b/tests/intel/gem_exec_nop.c
-> index 975ec35d0..d362121c9 100644
-> --- a/tests/intel/gem_exec_nop.c
-> +++ b/tests/intel/gem_exec_nop.c
-> @@ -44,6 +44,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "igt_sysfs.h"
->  #include "intel_ctx.h"
-> diff --git a/tests/intel/gem_exec_params.c b/tests/intel/gem_exec_params.c
-> index c405190a0..7a0d38ca4 100644
-> --- a/tests/intel/gem_exec_params.c
-> +++ b/tests/intel/gem_exec_params.c
-> @@ -43,6 +43,7 @@
->  #include "i915/gem_ring.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  /**
->   * TEST: gem exec params
-> diff --git a/tests/intel/gem_exec_reloc.c b/tests/intel/gem_exec_reloc.c
-> index e480337a0..16811e537 100644
-> --- a/tests/intel/gem_exec_reloc.c
-> +++ b/tests/intel/gem_exec_reloc.c
-> @@ -30,6 +30,7 @@
->  #include "igt_device.h"
->  #include "igt_dummyload.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  /**
->   * TEST: gem exec reloc
-> diff --git a/tests/intel/gem_exec_schedule.c b/tests/intel/gem_exec_schedule.c
-> index da88e81a6..f7aa522af 100644
-> --- a/tests/intel/gem_exec_schedule.c
-> +++ b/tests/intel/gem_exec_schedule.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include <linux/userfaultfd.h>
->  
-> diff --git a/tests/intel/gem_fenced_exec_thrash.c b/tests/intel/gem_fenced_exec_thrash.c
-> index 59aa32bbd..2db0ba3cf 100644
-> --- a/tests/intel/gem_fenced_exec_thrash.c
-> +++ b/tests/intel/gem_fenced_exec_thrash.c
-> @@ -33,6 +33,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem fenced exec thrash
->   * Description: Test execbuf fence accounting.
-> diff --git a/tests/intel/gem_gtt_hog.c b/tests/intel/gem_gtt_hog.c
-> index c2853665f..ab8893679 100644
-> --- a/tests/intel/gem_gtt_hog.c
-> +++ b/tests/intel/gem_gtt_hog.c
-> @@ -42,6 +42,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem gtt hog
->   * Category: Core
-> diff --git a/tests/intel/gem_linear_blits.c b/tests/intel/gem_linear_blits.c
-> index c1733138b..2130a3cfc 100644
-> --- a/tests/intel/gem_linear_blits.c
-> +++ b/tests/intel/gem_linear_blits.c
-> @@ -47,6 +47,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_types.h"
->  #include "intel_blt.h"
->  /**
-> diff --git a/tests/intel/gem_mmap.c b/tests/intel/gem_mmap.c
-> index 9fb188567..bdb006588 100644
-> --- a/tests/intel/gem_mmap.c
-> +++ b/tests/intel/gem_mmap.c
-> @@ -26,6 +26,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/gem_mmap_gtt.c b/tests/intel/gem_mmap_gtt.c
-> index 51f2a5fee..95572dd1d 100644
-> --- a/tests/intel/gem_mmap_gtt.c
-> +++ b/tests/intel/gem_mmap_gtt.c
-> @@ -40,6 +40,7 @@
->  #include <sys/stat.h>
->  #include <sys/wait.h>
->  #include "drm.h"
-> +#include "igt_macros.h"
->  
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> diff --git a/tests/intel/gem_mmap_offset.c b/tests/intel/gem_mmap_offset.c
-> index d3c56ab40..a699ba791 100644
-> --- a/tests/intel/gem_mmap_offset.c
-> +++ b/tests/intel/gem_mmap_offset.c
-> @@ -32,6 +32,7 @@
->  #include <sys/wait.h>
->  #include <unistd.h>
->  #include "drm.h"
-> +#include "igt_macros.h"
->  
->  #include "i915/gem_create.h"
->  #include "i915/intel_memory_region.h"
-> diff --git a/tests/intel/gem_mmap_wc.c b/tests/intel/gem_mmap_wc.c
-> index c56fefda2..b1dc4efaf 100644
-> --- a/tests/intel/gem_mmap_wc.c
-> +++ b/tests/intel/gem_mmap_wc.c
-> @@ -26,6 +26,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/gem_render_copy.c b/tests/intel/gem_render_copy.c
-> index 5e7941d5a..3a8f2ef2f 100644
-> --- a/tests/intel/gem_render_copy.c
-> +++ b/tests/intel/gem_render_copy.c
-> @@ -46,6 +46,7 @@
->  
->  #include "i915/gem.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_x86.h"
->  #include "intel_bufops.h"
->  /**
-> diff --git a/tests/intel/gem_reset_stats.c b/tests/intel/gem_reset_stats.c
-> index b6cd44001..2b309f65f 100644
-> --- a/tests/intel/gem_reset_stats.c
-> +++ b/tests/intel/gem_reset_stats.c
-> @@ -45,6 +45,7 @@
->  #include "i915/gem_create.h"
->  #include "i915/gem_ring.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "sw_sync.h"
->  /**
-> diff --git a/tests/intel/gem_softpin.c b/tests/intel/gem_softpin.c
-> index 3fafde94b..18b11aa43 100644
-> --- a/tests/intel/gem_softpin.c
-> +++ b/tests/intel/gem_softpin.c
-> @@ -29,6 +29,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "intel_allocator.h"
->  /**
-> diff --git a/tests/intel/gem_sync.c b/tests/intel/gem_sync.c
-> index c6063e8f7..e60a90b5a 100644
-> --- a/tests/intel/gem_sync.c
-> +++ b/tests/intel/gem_sync.c
-> @@ -31,6 +31,7 @@
->  #include "igt_dummyload.h"
->  #include "igt_gt.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  /**
->   * TEST: gem sync
-> diff --git a/tests/intel/gem_tiled_fence_blits.c b/tests/intel/gem_tiled_fence_blits.c
-> index 4eb1194c1..5644c1ea6 100644
-> --- a/tests/intel/gem_tiled_fence_blits.c
-> +++ b/tests/intel/gem_tiled_fence_blits.c
-> @@ -44,6 +44,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_x86.h"
->  /**
->   * TEST: gem tiled fence blits
-> diff --git a/tests/intel/gem_unfence_active_buffers.c b/tests/intel/gem_unfence_active_buffers.c
-> index 924afcbc8..0188293bc 100644
-> --- a/tests/intel/gem_unfence_active_buffers.c
-> +++ b/tests/intel/gem_unfence_active_buffers.c
-> @@ -52,6 +52,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem unfence active buffers
->   * Description: Check for use-after-free in the fence stealing code.
-> diff --git a/tests/intel/gem_unref_active_buffers.c b/tests/intel/gem_unref_active_buffers.c
-> index a778c6881..1c1da38e1 100644
-> --- a/tests/intel/gem_unref_active_buffers.c
-> +++ b/tests/intel/gem_unref_active_buffers.c
-> @@ -41,6 +41,7 @@
->  #include "igt.h"
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> +#include "igt_macros.h"
->  /**
->   * TEST: gem unref active buffers
->   * Description: Test unreferencing of active buffers.
-> diff --git a/tests/intel/gem_userptr_blits.c b/tests/intel/gem_userptr_blits.c
-> index d8d227100..bcb035a3f 100644
-> --- a/tests/intel/gem_userptr_blits.c
-> +++ b/tests/intel/gem_userptr_blits.c
-> @@ -57,6 +57,7 @@
->  
->  #include "drm.h"
->  #include "i915_drm.h"
-> +#include "igt_macros.h"
->  
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> diff --git a/tests/intel/gem_workarounds.c b/tests/intel/gem_workarounds.c
-> index 07f0a7da6..388c5147d 100644
-> --- a/tests/intel/gem_workarounds.c
-> +++ b/tests/intel/gem_workarounds.c
-> @@ -31,6 +31,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_types.h"
->  /**
->   * TEST: gem workarounds
-> diff --git a/tests/intel/gen7_exec_parse.c b/tests/intel/gen7_exec_parse.c
-> index b9f5de234..86196bced 100644
-> --- a/tests/intel/gen7_exec_parse.c
-> +++ b/tests/intel/gen7_exec_parse.c
-> @@ -33,6 +33,7 @@
->  #include "igt_device.h"
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  /**
->   * TEST: gen7 exec parse
-> diff --git a/tests/intel/gen9_exec_parse.c b/tests/intel/gen9_exec_parse.c
-> index 961bf5e46..d1a9b2a4b 100644
-> --- a/tests/intel/gen9_exec_parse.c
-> +++ b/tests/intel/gen9_exec_parse.c
-> @@ -32,6 +32,7 @@
->  #include "i915/gem_create.h"
->  #include "i915/gem_submission.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  /**
->   * TEST: gen9 exec parse
-> diff --git a/tests/intel/i915_drm_fdinfo.c b/tests/intel/i915_drm_fdinfo.c
-> index d8158afdf..41e9e2444 100644
-> --- a/tests/intel/i915_drm_fdinfo.c
-> +++ b/tests/intel/i915_drm_fdinfo.c
-> @@ -32,6 +32,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "i915/gem_vm.h"
-> +#include "igt_macros.h"
->  #include "intel_ctx.h"
->  /**
->   * TEST: i915 drm fdinfo
-> diff --git a/tests/intel/i915_module_load.c b/tests/intel/i915_module_load.c
-> index 68e238646..c86c22583 100644
-> --- a/tests/intel/i915_module_load.c
-> +++ b/tests/intel/i915_module_load.c
-> @@ -21,6 +21,7 @@
->   * IN THE SOFTWARE.
->   */
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <dirent.h>
->  #include <sys/utsname.h>
->  /**
-> diff --git a/tests/intel/i915_pm_rc6_residency.c b/tests/intel/i915_pm_rc6_residency.c
-> index 346796fb2..a273dba5c 100644
-> --- a/tests/intel/i915_pm_rc6_residency.c
-> +++ b/tests/intel/i915_pm_rc6_residency.c
-> @@ -37,6 +37,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_debugfs.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_power.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/i915_pm_rpm.c b/tests/intel/i915_pm_rpm.c
-> index d46229d45..4282a5911 100644
-> --- a/tests/intel/i915_pm_rpm.c
-> +++ b/tests/intel/i915_pm_rpm.c
-> @@ -26,6 +26,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include <stdio.h>
->  #include <stdint.h>
-> diff --git a/tests/intel/i915_pm_rps.c b/tests/intel/i915_pm_rps.c
-> index f97a716be..34705e3ca 100644
-> --- a/tests/intel/i915_pm_rps.c
-> +++ b/tests/intel/i915_pm_rps.c
-> @@ -41,6 +41,7 @@
->  #include "igt.h"
->  #include "igt_aux.h"
->  #include "igt_dummyload.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_rand.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/i915_query.c b/tests/intel/i915_query.c
-> index 7b2549611..09f059aca 100644
-> --- a/tests/intel/i915_query.c
-> +++ b/tests/intel/i915_query.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "intel_hwconfig_types.h"
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
-> diff --git a/tests/intel/kms_big_fb.c b/tests/intel/kms_big_fb.c
-> index c99cf51df..e02786cf3 100644
-> --- a/tests/intel/kms_big_fb.c
-> +++ b/tests/intel/kms_big_fb.c
-> @@ -30,6 +30,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/kms_busy.c b/tests/intel/kms_busy.c
-> index 60e12e728..a8eb4bf33 100644
-> --- a/tests/intel/kms_busy.c
-> +++ b/tests/intel/kms_busy.c
-> @@ -35,6 +35,7 @@
->  
->  #include "i915/gem.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  
->  /**
-> diff --git a/tests/intel/kms_ccs.c b/tests/intel/kms_ccs.c
-> index 9740fe1ae..9d0654060 100644
-> --- a/tests/intel/kms_ccs.c
-> +++ b/tests/intel/kms_ccs.c
-> @@ -35,6 +35,7 @@
->  
->  #include "igt.h"
->  #include "igt_halffloat.h"
-> +#include "igt_macros.h"
->  
->  #include "i915/gem_create.h"
->  #include "intel_pat.h"
-> diff --git a/tests/intel/kms_color_pipeline.c b/tests/intel/kms_color_pipeline.c
-> index 41a0e244a..ab627790e 100644
-> --- a/tests/intel/kms_color_pipeline.c
-> +++ b/tests/intel/kms_color_pipeline.c
-> @@ -11,6 +11,7 @@
->   * Mega feature: Color Management
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_color_helper.h"
->  #include "kms_colorop_helper.h"
->  
-> diff --git a/tests/intel/kms_dp_link_training.c b/tests/intel/kms_dp_link_training.c
-> index c1f5d45df..9b52dabd2 100644
-> --- a/tests/intel/kms_dp_link_training.c
-> +++ b/tests/intel/kms_dp_link_training.c
-> @@ -61,6 +61,7 @@
->  #include "igt.h"
->  #include "igt_dp.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  #include "intel/kms_joiner_helper.h"
->  #include "intel/kms_mst_helper.h"
->  
-> diff --git a/tests/intel/kms_draw_crc.c b/tests/intel/kms_draw_crc.c
-> index 9f7f21387..7baab4b22 100644
-> --- a/tests/intel/kms_draw_crc.c
-> +++ b/tests/intel/kms_draw_crc.c
-> @@ -33,6 +33,7 @@
->  #include "i915/gem.h"
->  #include "igt.h"
->  #include "igt_halffloat.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: fill-fb
-> diff --git a/tests/intel/kms_dsc.c b/tests/intel/kms_dsc.c
-> index a9e4d976b..f5bc8c3f6 100644
-> --- a/tests/intel/kms_dsc.c
-> +++ b/tests/intel/kms_dsc.c
-> @@ -38,6 +38,7 @@
->   * Mega feature: VDSC
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_dsc_helper.h"
->  
->  /**
-> diff --git a/tests/intel/kms_fbc_dirty_rect.c b/tests/intel/kms_fbc_dirty_rect.c
-> index f025a57ae..b594182ea 100644
-> --- a/tests/intel/kms_fbc_dirty_rect.c
-> +++ b/tests/intel/kms_fbc_dirty_rect.c
-> @@ -14,6 +14,7 @@
->  #include <sys/types.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  #include "igt_sysfs.h"
->  #include "i915/gem.h"
-> diff --git a/tests/intel/kms_fence_pin_leak.c b/tests/intel/kms_fence_pin_leak.c
-> index aad6550f7..ee8e1f006 100644
-> --- a/tests/intel/kms_fence_pin_leak.c
-> +++ b/tests/intel/kms_fence_pin_leak.c
-> @@ -38,6 +38,7 @@
->  
->  #include "i915/gem.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST:
-> diff --git a/tests/intel/kms_flip_scaled_crc.c b/tests/intel/kms_flip_scaled_crc.c
-> index a25781fb2..f03cbfd8f 100644
-> --- a/tests/intel/kms_flip_scaled_crc.c
-> +++ b/tests/intel/kms_flip_scaled_crc.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: flip-64bpp-ytile-to-32bpp-ytilegen12rcccs-upscaling
-> diff --git a/tests/intel/kms_hdmi_audio_bw.c b/tests/intel/kms_hdmi_audio_bw.c
-> index eb34acd04..867fe951a 100644
-> --- a/tests/intel/kms_hdmi_audio_bw.c
-> +++ b/tests/intel/kms_hdmi_audio_bw.c
-> @@ -15,6 +15,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include <math.h>
->  #include <string.h>
-> diff --git a/tests/intel/kms_pm_backlight.c b/tests/intel/kms_pm_backlight.c
-> index 58c0b4427..7c6a32c37 100644
-> --- a/tests/intel/kms_pm_backlight.c
-> +++ b/tests/intel/kms_pm_backlight.c
-> @@ -46,6 +46,7 @@
->  #include "igt.h"
->  #include "igt_device.h"
->  #include "igt_device_scan.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: bad-brightness
-> diff --git a/tests/intel/kms_pm_dc.c b/tests/intel/kms_pm_dc.c
-> index 88e47c32a..bc381056d 100644
-> --- a/tests/intel/kms_pm_dc.c
-> +++ b/tests/intel/kms_pm_dc.c
-> @@ -39,6 +39,7 @@
->  
->  #include "igt.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_psr.h"
->  #include "igt_sysfs.h"
->  #include "igt_device.h"
-> diff --git a/tests/intel/kms_pm_rpm.c b/tests/intel/kms_pm_rpm.c
-> index 60d0b2792..ad8fc0c7b 100644
-> --- a/tests/intel/kms_pm_rpm.c
-> +++ b/tests/intel/kms_pm_rpm.c
-> @@ -35,6 +35,7 @@
->  #include "igt_device.h"
->  #include "igt_edid.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "intel_blt.h"
->  #include "intel_common.h"
-> diff --git a/tests/intel/kms_psr.c b/tests/intel/kms_psr.c
-> index c8e3ed2e7..13623af20 100644
-> --- a/tests/intel/kms_psr.c
-> +++ b/tests/intel/kms_psr.c
-> @@ -32,6 +32,7 @@
->  
->  #include "i915/intel_fbc.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_psr.h"
->  #include "intel_mocs.h"
-> diff --git a/tests/intel/kms_psr2_sf.c b/tests/intel/kms_psr2_sf.c
-> index fa7090ce8..e520da25c 100644
-> --- a/tests/intel/kms_psr2_sf.c
-> +++ b/tests/intel/kms_psr2_sf.c
-> @@ -32,6 +32,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_psr.h"
->  #include "kms_dsc_helper.h"
-> diff --git a/tests/intel/kms_psr_stress_test.c b/tests/intel/kms_psr_stress_test.c
-> index 0c9f0a0ef..01f2be5e6 100644
-> --- a/tests/intel/kms_psr_stress_test.c
-> +++ b/tests/intel/kms_psr_stress_test.c
-> @@ -10,6 +10,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_psr.h"
->  #include <errno.h>
-> diff --git a/tests/intel/kms_sharpness_filter.c b/tests/intel/kms_sharpness_filter.c
-> index a8578cf4f..70da27c00 100644
-> --- a/tests/intel/kms_sharpness_filter.c
-> +++ b/tests/intel/kms_sharpness_filter.c
-> @@ -13,6 +13,7 @@
->  
->  #include "igt.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: filter-basic
-> diff --git a/tests/intel/perf.c b/tests/intel/perf.c
-> index b6b2cce50..0291a3441 100644
-> --- a/tests/intel/perf.c
-> +++ b/tests/intel/perf.c
-> @@ -42,6 +42,7 @@
->  #include "i915/gem_engine_topology.h"
->  #include "i915/perf.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_sysfs.h"
->  #include "drm.h"
-> diff --git a/tests/intel/perf_pmu.c b/tests/intel/perf_pmu.c
-> index 3a7f34109..06e1e27c9 100644
-> --- a/tests/intel/perf_pmu.c
-> +++ b/tests/intel/perf_pmu.c
-> @@ -44,6 +44,7 @@
->  #include "igt_core.h"
->  #include "igt_device.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_sysfs.h"
->  #include "igt_pm.h"
-> diff --git a/tests/intel/prime_mmap.c b/tests/intel/prime_mmap.c
-> index fcce9597b..3cd727ed7 100644
-> --- a/tests/intel/prime_mmap.c
-> +++ b/tests/intel/prime_mmap.c
-> @@ -48,6 +48,7 @@
->  #include "i915/gem_create.h"
->  #include "i915/gem_mman.h"
->  #include "igt_debugfs.h"
-> +#include "igt_macros.h"
->  #include "ioctl_wrappers.h"
->  #include "i915/intel_memory_region.h"
->  /**
-> diff --git a/tests/intel/prime_self_import.c b/tests/intel/prime_self_import.c
-> index ef01ff713..ea32fb215 100644
-> --- a/tests/intel/prime_self_import.c
-> +++ b/tests/intel/prime_self_import.c
-> @@ -32,6 +32,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/sysfs_heartbeat_interval.c b/tests/intel/sysfs_heartbeat_interval.c
-> index 97d4c3279..40c85958c 100644
-> --- a/tests/intel/sysfs_heartbeat_interval.c
-> +++ b/tests/intel/sysfs_heartbeat_interval.c
-> @@ -31,6 +31,7 @@
->  #include <sys/wait.h>
->  #include <unistd.h>
->  
-> +#include "igt_macros.h"
->  #include "igt_params.h"
->  #include "drmtest.h"
->  #include "i915/gem.h"
-> diff --git a/tests/intel/sysfs_preempt_timeout.c b/tests/intel/sysfs_preempt_timeout.c
-> index 1971b85c2..e2b9499e5 100644
-> --- a/tests/intel/sysfs_preempt_timeout.c
-> +++ b/tests/intel/sysfs_preempt_timeout.c
-> @@ -30,6 +30,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_params.h"
->  #include "drmtest.h"
->  #include "i915/gem.h"
-> diff --git a/tests/intel/sysfs_timeslice_duration.c b/tests/intel/sysfs_timeslice_duration.c
-> index f10a86777..0cb8d7a93 100644
-> --- a/tests/intel/sysfs_timeslice_duration.c
-> +++ b/tests/intel/sysfs_timeslice_duration.c
-> @@ -30,6 +30,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_params.h"
->  #include "drmtest.h"
->  #include "i915/gem.h"
-> diff --git a/tests/intel/xe_compute.c b/tests/intel/xe_compute.c
-> index ee376fd88..2729f3d49 100644
-> --- a/tests/intel/xe_compute.c
-> +++ b/tests/intel/xe_compute.c
-> @@ -14,6 +14,7 @@
->  #include <string.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "intel_compute.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_configfs.c b/tests/intel/xe_configfs.c
-> index 3ebd8fc07..fc691276c 100644
-> --- a/tests/intel/xe_configfs.c
-> +++ b/tests/intel/xe_configfs.c
-> @@ -9,6 +9,7 @@
->  #include "igt_device.h"
->  #include "igt_fs.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_sriov_device.h"
->  #include "igt_sysfs.h"
->  #include "xe/xe_query.h"
-> diff --git a/tests/intel/xe_copy_basic.c b/tests/intel/xe_copy_basic.c
-> index 55081f938..a15f603ed 100644
-> --- a/tests/intel/xe_copy_basic.c
-> +++ b/tests/intel/xe_copy_basic.c
-> @@ -7,6 +7,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "intel_blt.h"
->  #include "lib/intel_cmds_info.h"
-> diff --git a/tests/intel/xe_create.c b/tests/intel/xe_create.c
-> index fd1993b21..b8ff65a1b 100644
-> --- a/tests/intel/xe_create.c
-> +++ b/tests/intel/xe_create.c
-> @@ -13,6 +13,7 @@
->  #include <string.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "xe_drm.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_debugfs.c b/tests/intel/xe_debugfs.c
-> index 6b2cf2f37..4d703e3c5 100644
-> --- a/tests/intel/xe_debugfs.c
-> +++ b/tests/intel/xe_debugfs.c
-> @@ -9,6 +9,7 @@
->  #include "igt.h"
->  #include "igt_debugfs.h"
->  #include "igt_dir.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "xe/xe_query.h"
->  
-> diff --git a/tests/intel/xe_dma_buf_sync.c b/tests/intel/xe_dma_buf_sync.c
-> index 7291f1767..d10062007 100644
-> --- a/tests/intel/xe_dma_buf_sync.c
-> +++ b/tests/intel/xe_dma_buf_sync.c
-> @@ -12,6 +12,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_drm_fdinfo.c b/tests/intel/xe_drm_fdinfo.c
-> index 8449a4f17..ad74ff05a 100644
-> --- a/tests/intel/xe_drm_fdinfo.c
-> +++ b/tests/intel/xe_drm_fdinfo.c
-> @@ -9,6 +9,7 @@
->  #include "igt_core.h"
->  #include "igt_device.h"
->  #include "igt_drm_fdinfo.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_err_injection.c b/tests/intel/xe_err_injection.c
-> index 78974ee3c..5b90e9c07 100644
-> --- a/tests/intel/xe_err_injection.c
-> +++ b/tests/intel/xe_err_injection.c
-> @@ -20,6 +20,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_drm_ras_nl.h"
->  #include "lib/intel_chipset.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_eu_stall.c b/tests/intel/xe_eu_stall.c
-> index 1ff25fa45..459b6c634 100644
-> --- a/tests/intel/xe_eu_stall.c
-> +++ b/tests/intel/xe_eu_stall.c
-> @@ -44,6 +44,7 @@
->  
->  #include "igt.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "xe_drm.h"
->  #include "xe/xe_ioctl.h"
->  #include "xe/xe_query.h"
-> diff --git a/tests/intel/xe_evict.c b/tests/intel/xe_evict.c
-> index 203c26b5f..4e35d022b 100644
-> --- a/tests/intel/xe_evict.c
-> +++ b/tests/intel/xe_evict.c
-> @@ -13,6 +13,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_exec_atomic.c b/tests/intel/xe_exec_atomic.c
-> index f138a510e..2b74972f1 100644
-> --- a/tests/intel/xe_exec_atomic.c
-> +++ b/tests/intel/xe_exec_atomic.c
-> @@ -7,6 +7,7 @@
->  */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "xe/xe_ioctl.h"
->  #include "xe/xe_query.h"
-> diff --git a/tests/intel/xe_exec_balancer.c b/tests/intel/xe_exec_balancer.c
-> index 4aaef7666..db5cb304e 100644
-> --- a/tests/intel/xe_exec_balancer.c
-> +++ b/tests/intel/xe_exec_balancer.c
-> @@ -15,6 +15,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_exec_basic.c b/tests/intel/xe_exec_basic.c
-> index 5335bffc4..3e485eac4 100644
-> --- a/tests/intel/xe_exec_basic.c
-> +++ b/tests/intel/xe_exec_basic.c
-> @@ -12,6 +12,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_multigpu.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_exec_compute_mode.c b/tests/intel/xe_exec_compute_mode.c
-> index 438ea163f..c0a0513bc 100644
-> --- a/tests/intel/xe_exec_compute_mode.c
-> +++ b/tests/intel/xe_exec_compute_mode.c
-> @@ -14,6 +14,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include <sys/ioctl.h>
-> diff --git a/tests/intel/xe_exec_fault_mode.c b/tests/intel/xe_exec_fault_mode.c
-> index b01dd282c..035be39f4 100644
-> --- a/tests/intel/xe_exec_fault_mode.c
-> +++ b/tests/intel/xe_exec_fault_mode.c
-> @@ -15,6 +15,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_exec_mix_modes.c b/tests/intel/xe_exec_mix_modes.c
-> index e1d649a6c..6b6f7b7f0 100644
-> --- a/tests/intel/xe_exec_mix_modes.c
-> +++ b/tests/intel/xe_exec_mix_modes.c
-> @@ -15,6 +15,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_exec_multi_queue.c b/tests/intel/xe_exec_multi_queue.c
-> index a3aa21c88..0b0420853 100644
-> --- a/tests/intel/xe_exec_multi_queue.c
-> +++ b/tests/intel/xe_exec_multi_queue.c
-> @@ -12,6 +12,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "xe_drm.h"
->  #include "igt_core.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/xe_exec_reset.c b/tests/intel/xe_exec_reset.c
-> index 2dda4a907..7adb9844d 100644
-> --- a/tests/intel/xe_exec_reset.c
-> +++ b/tests/intel/xe_exec_reset.c
-> @@ -17,6 +17,7 @@
->  #include "igt.h"
->  #include "igt_device.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_exec_store.c b/tests/intel/xe_exec_store.c
-> index b9753dc22..099cddcac 100644
-> --- a/tests/intel/xe_exec_store.c
-> +++ b/tests/intel/xe_exec_store.c
-> @@ -7,6 +7,7 @@
->  */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "xe/xe_ioctl.h"
->  #include "xe/xe_query.h"
-> diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
-> index 55e06aa2a..eccc7d9fb 100644
-> --- a/tests/intel/xe_exec_system_allocator.c
-> +++ b/tests/intel/xe_exec_system_allocator.c
-> @@ -17,6 +17,7 @@
->  #include <time.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "intel_pat.h"
->  #include "lib/igt_syncobj.h"
-> diff --git a/tests/intel/xe_exec_threads.c b/tests/intel/xe_exec_threads.c
-> index 5f3da6b2c..c3daefdce 100644
-> --- a/tests/intel/xe_exec_threads.c
-> +++ b/tests/intel/xe_exec_threads.c
-> @@ -20,6 +20,7 @@
->  #include <sys/wait.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/igt_thread.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_live_ktest.c b/tests/intel/xe_live_ktest.c
-> index b6dcb29d4..91eae40a8 100644
-> --- a/tests/intel/xe_live_ktest.c
-> +++ b/tests/intel/xe_live_ktest.c
-> @@ -1,5 +1,6 @@
->  #include "igt.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * TEST: Xe driver live kunit tests
-> diff --git a/tests/intel/xe_madvise.c b/tests/intel/xe_madvise.c
-> index 383115a74..5994ad95d 100644
-> --- a/tests/intel/xe_madvise.c
-> +++ b/tests/intel/xe_madvise.c
-> @@ -12,6 +12,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "xe_drm.h"
->  
->  #include "intel_gpu_commands.h"
-> diff --git a/tests/intel/xe_multigpu_svm.c b/tests/intel/xe_multigpu_svm.c
-> index e04e9692e..30c2bbdfc 100644
-> --- a/tests/intel/xe_multigpu_svm.c
-> +++ b/tests/intel/xe_multigpu_svm.c
-> @@ -8,6 +8,7 @@
->  
->  #include "drmtest.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_multigpu.h"
->  
->  #include "intel_blt.h"
-> diff --git a/tests/intel/xe_oa.c b/tests/intel/xe_oa.c
-> index 240992df3..cb577b1b3 100644
-> --- a/tests/intel/xe_oa.c
-> +++ b/tests/intel/xe_oa.c
-> @@ -23,6 +23,7 @@
->  #include "drm.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_pci.h"
->  #include "igt_syncobj.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/xe_page_reclaim.c b/tests/intel/xe_page_reclaim.c
-> index 3bd44285c..81608606b 100644
-> --- a/tests/intel/xe_page_reclaim.c
-> +++ b/tests/intel/xe_page_reclaim.c
-> @@ -6,6 +6,7 @@
->  #include <fcntl.h>
->  #include <linux_scaffold.h>
->  
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "intel_pat.h"
->  #include "ioctl_wrappers.h"
-> diff --git a/tests/intel/xe_pat.c b/tests/intel/xe_pat.c
-> index d81f3b3f5..fb903ae04 100644
-> --- a/tests/intel/xe_pat.c
-> +++ b/tests/intel/xe_pat.c
-> @@ -18,6 +18,7 @@
->  #include "igt_device.h"
->  #include "igt_fs.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_map.h"
->  #include "igt_sriov_device.h"
->  #include "igt_syncobj.h"
-> diff --git a/tests/intel/xe_peer2peer.c b/tests/intel/xe_peer2peer.c
-> index cb9ef740c..45d6e3422 100644
-> --- a/tests/intel/xe_peer2peer.c
-> +++ b/tests/intel/xe_peer2peer.c
-> @@ -6,6 +6,7 @@
->  #include "drm.h"
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "intel_blt.h"
->  #include "intel_mocs.h"
->  #include "lib/igt_sysfs.h"
-> diff --git a/tests/intel/xe_pm.c b/tests/intel/xe_pm.c
-> index 543f46f5b..af372a566 100644
-> --- a/tests/intel/xe_pm.c
-> +++ b/tests/intel/xe_pm.c
-> @@ -21,6 +21,7 @@
->  #include <linux/i2c.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_device.h"
->  #include "lib/igt_kmod.h"
->  #include "lib/igt_pm.h"
-> diff --git a/tests/intel/xe_pm_residency.c b/tests/intel/xe_pm_residency.c
-> index 3f97e882d..d006a3db4 100644
-> --- a/tests/intel/xe_pm_residency.c
-> +++ b/tests/intel/xe_pm_residency.c
-> @@ -17,6 +17,7 @@
->  
->  #include "igt.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "igt_power.h"
->  #include "igt_sysfs.h"
->  
-> diff --git a/tests/intel/xe_pmt.c b/tests/intel/xe_pmt.c
-> index 90c607971..f6b784a2c 100644
-> --- a/tests/intel/xe_pmt.c
-> +++ b/tests/intel/xe_pmt.c
-> @@ -11,6 +11,7 @@
->  #include <linux/limits.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "linux_scaffold.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_pmu.c b/tests/intel/xe_pmu.c
-> index 31b5cbafe..b51f15f3f 100644
-> --- a/tests/intel/xe_pmu.c
-> +++ b/tests/intel/xe_pmu.c
-> @@ -95,6 +95,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_sriov_device.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/intel/xe_prime_self_import.c b/tests/intel/xe_prime_self_import.c
-> index 564930486..cf8cdc709 100644
-> --- a/tests/intel/xe_prime_self_import.c
-> +++ b/tests/intel/xe_prime_self_import.c
-> @@ -39,6 +39,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/intel/xe_query.c b/tests/intel/xe_query.c
-> index b6db50b20..09b7a4b3f 100644
-> --- a/tests/intel/xe_query.c
-> +++ b/tests/intel/xe_query.c
-> @@ -15,6 +15,7 @@
->  #include <string.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "linux_scaffold.h"
->  #include "xe_drm.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_ras.c b/tests/intel/xe_ras.c
-> index c98a10f00..05e543634 100644
-> --- a/tests/intel/xe_ras.c
-> +++ b/tests/intel/xe_ras.c
-> @@ -8,6 +8,7 @@
->  #include <unistd.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  
->  /**
-> diff --git a/tests/intel/xe_spin_batch.c b/tests/intel/xe_spin_batch.c
-> index 08f628b3b..13f3d1aa6 100644
-> --- a/tests/intel/xe_spin_batch.c
-> +++ b/tests/intel/xe_spin_batch.c
-> @@ -1,4 +1,5 @@
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "lib/intel_mocs.h"
->  #include "lib/intel_pat.h"
-> diff --git a/tests/intel/xe_sriov_mmio_regs.c b/tests/intel/xe_sriov_mmio_regs.c
-> index 1e7c9ff61..a739e1b6e 100644
-> --- a/tests/intel/xe_sriov_mmio_regs.c
-> +++ b/tests/intel/xe_sriov_mmio_regs.c
-> @@ -3,6 +3,7 @@
->   * Copyright(c) 2026 Intel Corporation. All rights reserved.
->   */
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "igt_sriov_device.h"
->  #include "intel_chipset.h"
->  #include "xe/xe_mmio.h"
-> diff --git a/tests/intel/xe_sriov_scheduling.c b/tests/intel/xe_sriov_scheduling.c
-> index e1ef2208e..4baa2a692 100644
-> --- a/tests/intel/xe_sriov_scheduling.c
-> +++ b/tests/intel/xe_sriov_scheduling.c
-> @@ -3,6 +3,7 @@
->   * Copyright © 2025 Intel Corporation
->   */
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_perf.h"
->  #include "igt_sriov_device.h"
->  #include "igt_syncobj.h"
-> diff --git a/tests/intel/xe_sysfs_preempt_timeout.c b/tests/intel/xe_sysfs_preempt_timeout.c
-> index 9ddedf98f..d8d297803 100644
-> --- a/tests/intel/xe_sysfs_preempt_timeout.c
-> +++ b/tests/intel/xe_sysfs_preempt_timeout.c
-> @@ -24,6 +24,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "igt_sysfs.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_sysfs_timeslice_duration.c b/tests/intel/xe_sysfs_timeslice_duration.c
-> index 6aad2902b..661b4b747 100644
-> --- a/tests/intel/xe_sysfs_timeslice_duration.c
-> +++ b/tests/intel/xe_sysfs_timeslice_duration.c
-> @@ -24,6 +24,7 @@
->  #include <fcntl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "igt_sysfs.h"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_tlb.c b/tests/intel/xe_tlb.c
-> index b322096d5..f9419b837 100644
-> --- a/tests/intel/xe_tlb.c
-> +++ b/tests/intel/xe_tlb.c
-> @@ -6,6 +6,7 @@
->  *    Sai Gowtham Ch <sai.gowtham.ch@intel.com>
->  */
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "xe/xe_gt.c"
->  #include "xe/xe_ioctl.h"
-> diff --git a/tests/intel/xe_vm.c b/tests/intel/xe_vm.c
-> index 7c868db30..969d3a2ee 100644
-> --- a/tests/intel/xe_vm.c
-> +++ b/tests/intel/xe_vm.c
-> @@ -11,6 +11,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "intel_pat.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
-> diff --git a/tests/intel/xe_waitfence.c b/tests/intel/xe_waitfence.c
-> index 91172eea7..5ce77c70a 100644
-> --- a/tests/intel/xe_waitfence.c
-> +++ b/tests/intel/xe_waitfence.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "lib/igt_syncobj.h"
->  #include "lib/intel_reg.h"
->  #include "xe_drm.h"
-> diff --git a/tests/intel/xe_wedged.c b/tests/intel/xe_wedged.c
-> index 07e04927b..0ce0beeca 100644
-> --- a/tests/intel/xe_wedged.c
-> +++ b/tests/intel/xe_wedged.c
-> @@ -20,6 +20,7 @@
->  #include "igt.h"
->  #include "igt_device.h"
->  #include "igt_kmod.h"
-> +#include "igt_macros.h"
->  #include "igt_sriov_device.h"
->  #include "igt_syncobj.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/kms_addfb_basic.c b/tests/kms_addfb_basic.c
-> index c8889c53c..bf8053ece 100644
-> --- a/tests/kms_addfb_basic.c
-> +++ b/tests/kms_addfb_basic.c
-> @@ -34,6 +34,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_atomic.c b/tests/kms_atomic.c
-> index 20bb80182..6ed9d00a5 100644
-> --- a/tests/kms_atomic.c
-> +++ b/tests/kms_atomic.c
-> @@ -44,6 +44,7 @@
->  #include <xf86drmMode.h>
->  #include <cairo.h>
->  #include "drm.h"
-> +#include "igt_macros.h"
->  #include "ioctl_wrappers.h"
->  #include "drmtest.h"
->  #include "igt.h"
-> diff --git a/tests/kms_atomic_transition.c b/tests/kms_atomic_transition.c
-> index a05a98575..8efd1a571 100644
-> --- a/tests/kms_atomic_transition.c
-> +++ b/tests/kms_atomic_transition.c
-> @@ -32,6 +32,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_rand.h"
->  #include "drmtest.h"
->  #include "sw_sync.h"
-> diff --git a/tests/kms_bw.c b/tests/kms_bw.c
-> index a56b4ee61..723af475f 100644
-> --- a/tests/kms_bw.c
-> +++ b/tests/kms_bw.c
-> @@ -31,6 +31,7 @@
->  #include "drm_mode.h"
->  #include "igt.h"
->  #include "drm.h"
-> +#include "igt_macros.h"
->  #include <stdio.h>
->  #include <xf86drmMode.h>
->  
-> diff --git a/tests/kms_color.c b/tests/kms_color.c
-> index c6401d38c..bd0ee371c 100644
-> --- a/tests/kms_color.c
-> +++ b/tests/kms_color.c
-> @@ -30,6 +30,7 @@
->   * Mega feature: Color Management
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_color_helper.h"
->  
->  /**
-> diff --git a/tests/kms_color_helper.c b/tests/kms_color_helper.c
-> index a50ac3a37..6329e0dec 100644
-> --- a/tests/kms_color_helper.c
-> +++ b/tests/kms_color_helper.c
-> @@ -22,6 +22,7 @@
->   *
->   */
->  
-> +#include "igt_macros.h"
->  #include "kms_color_helper.h"
->  
->  bool crtc_output_combo_valid(data_t *data, igt_crtc_t *crtc)
-> diff --git a/tests/kms_colorop.c b/tests/kms_colorop.c
-> index f69285fef..c640a75b6 100644
-> --- a/tests/kms_colorop.c
-> +++ b/tests/kms_colorop.c
-> @@ -3,6 +3,7 @@
->   * Copyright 2025 Advanced Micro Devices, Inc.
->   */
->  
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  #include "kms_colorop_helper.h"
->  
-> diff --git a/tests/kms_content_protection.c b/tests/kms_content_protection.c
-> index d931ce768..66236b2ab 100644
-> --- a/tests/kms_content_protection.c
-> +++ b/tests/kms_content_protection.c
-> @@ -37,6 +37,7 @@
->  #include <libudev.h>
->  #include "igt.h"
->  #include "igt_edid.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include "igt_kms.h"
->  #include "igt_kmod.h"
-> diff --git a/tests/kms_cursor_crc.c b/tests/kms_cursor_crc.c
-> index a060f8e24..d9d9243c6 100644
-> --- a/tests/kms_cursor_crc.c
-> +++ b/tests/kms_cursor_crc.c
-> @@ -38,6 +38,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <limits.h>
->  #include <stdbool.h>
-> diff --git a/tests/kms_cursor_edge_walk.c b/tests/kms_cursor_edge_walk.c
-> index 7b6bee67e..b625cb367 100644
-> --- a/tests/kms_cursor_edge_walk.c
-> +++ b/tests/kms_cursor_edge_walk.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <limits.h>
->  #include <stdbool.h>
-> diff --git a/tests/kms_cursor_legacy.c b/tests/kms_cursor_legacy.c
-> index 62339855e..d6d6491df 100644
-> --- a/tests/kms_cursor_legacy.c
-> +++ b/tests/kms_cursor_legacy.c
-> @@ -36,6 +36,7 @@
->  #include "i915/gem.h"
->  #include "igt.h"
->  #include "igt_amd.h"
-> +#include "igt_macros.h"
->  #include "igt_psr.h"
->  #include "igt_rand.h"
->  #include "igt_stats.h"
-> diff --git a/tests/kms_dither.c b/tests/kms_dither.c
-> index 236e5c7c0..d84865bf5 100644
-> --- a/tests/kms_dither.c
-> +++ b/tests/kms_dither.c
-> @@ -34,6 +34,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <fcntl.h>
->  #include <termios.h>
->  #include <unistd.h>
-> diff --git a/tests/kms_force_connector_basic.c b/tests/kms_force_connector_basic.c
-> index dac507da9..18c1c1226 100644
-> --- a/tests/kms_force_connector_basic.c
-> +++ b/tests/kms_force_connector_basic.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: force-load-detect
-> diff --git a/tests/kms_getfb.c b/tests/kms_getfb.c
-> index 972a38d7d..bded2436c 100644
-> --- a/tests/kms_getfb.c
-> +++ b/tests/kms_getfb.c
-> @@ -36,6 +36,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <unistd.h>
->  #include <stdlib.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_hdr.c b/tests/kms_hdr.c
-> index e273c6932..2f68e8b22 100644
-> --- a/tests/kms_hdr.c
-> +++ b/tests/kms_hdr.c
-> @@ -29,6 +29,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <ctype.h>
->  #include <errno.h>
->  #include <fcntl.h>
-> diff --git a/tests/kms_invalid_mode.c b/tests/kms_invalid_mode.c
-> index 5f4bcdaef..f1be8f6e9 100644
-> --- a/tests/kms_invalid_mode.c
-> +++ b/tests/kms_invalid_mode.c
-> @@ -32,6 +32,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "xe/xe_query.h"
->  #include <limits.h>
->  #include <stdbool.h>
-> diff --git a/tests/kms_pipe_crc_basic.c b/tests/kms_pipe_crc_basic.c
-> index f1f89f11f..3f48dd8ae 100644
-> --- a/tests/kms_pipe_crc_basic.c
-> +++ b/tests/kms_pipe_crc_basic.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include <errno.h>
->  #include <stdbool.h>
-> diff --git a/tests/kms_plane.c b/tests/kms_plane.c
-> index 388b869ea..32aad8bb7 100644
-> --- a/tests/kms_plane.c
-> +++ b/tests/kms_plane.c
-> @@ -33,6 +33,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_vec.h"
->  #include <errno.h>
->  #include <stdbool.h>
-> diff --git a/tests/kms_plane_alpha_blend.c b/tests/kms_plane_alpha_blend.c
-> index 3a2649833..8e9667a1a 100644
-> --- a/tests/kms_plane_alpha_blend.c
-> +++ b/tests/kms_plane_alpha_blend.c
-> @@ -33,6 +33,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: alpha-%s
-> diff --git a/tests/kms_plane_cursor.c b/tests/kms_plane_cursor.c
-> index 4b69f1a17..f2923bf62 100644
-> --- a/tests/kms_plane_cursor.c
-> +++ b/tests/kms_plane_cursor.c
-> @@ -29,6 +29,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  /**
->   * SUBTEST: overlay
-> diff --git a/tests/kms_plane_lowres.c b/tests/kms_plane_lowres.c
-> index 24cab295e..03a47a64f 100644
-> --- a/tests/kms_plane_lowres.c
-> +++ b/tests/kms_plane_lowres.c
-> @@ -33,6 +33,7 @@
->  
->  #include "igt.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_plane_multiple.c b/tests/kms_plane_multiple.c
-> index 15497d03e..3162c2eb9 100644
-> --- a/tests/kms_plane_multiple.c
-> +++ b/tests/kms_plane_multiple.c
-> @@ -32,6 +32,7 @@
->  
->  #include "igt.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_plane_scaling.c b/tests/kms_plane_scaling.c
-> index a698f4fa8..d4f2ab348 100644
-> --- a/tests/kms_plane_scaling.c
-> +++ b/tests/kms_plane_scaling.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_vec.h"
->  #include <ctype.h>
->  #include <math.h>
-> diff --git a/tests/kms_prime.c b/tests/kms_prime.c
-> index bb85b2e2e..207048c09 100644
-> --- a/tests/kms_prime.c
-> +++ b/tests/kms_prime.c
-> @@ -38,6 +38,7 @@
->  #include "igt.h"
->  #include "igt_device.h"
->  #include "igt_debugfs.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  
->  #include "lib/intel_blt.h"
-> diff --git a/tests/kms_prop_blob.c b/tests/kms_prop_blob.c
-> index 83c396936..17e26d7f3 100644
-> --- a/tests/kms_prop_blob.c
-> +++ b/tests/kms_prop_blob.c
-> @@ -34,6 +34,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_properties.c b/tests/kms_properties.c
-> index 843fe7b29..c1b94ffa2 100644
-> --- a/tests/kms_properties.c
-> +++ b/tests/kms_properties.c
-> @@ -31,6 +31,7 @@
->  
->  #include "igt.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_rmfb.c b/tests/kms_rmfb.c
-> index 80bd51bcb..126ff0f6f 100644
-> --- a/tests/kms_rmfb.c
-> +++ b/tests/kms_rmfb.c
-> @@ -32,6 +32,7 @@
->  
->  #include "igt.h"
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_rotation_crc.c b/tests/kms_rotation_crc.c
-> index a2c22f698..eb8a4d942 100644
-> --- a/tests/kms_rotation_crc.c
-> +++ b/tests/kms_rotation_crc.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <math.h>
->  
->  /**
-> diff --git a/tests/kms_setmode.c b/tests/kms_setmode.c
-> index 702261581..74e9c5074 100644
-> --- a/tests/kms_setmode.c
-> +++ b/tests/kms_setmode.c
-> @@ -31,6 +31,7 @@
->   */
->  
->  #include "config.h"
-> +#include "igt_macros.h"
->  
->  #include "igt.h"
->  #include <cairo.h>
-> diff --git a/tests/kms_tiled_display.c b/tests/kms_tiled_display.c
-> index 7c1074709..0fd3e76fa 100644
-> --- a/tests/kms_tiled_display.c
-> +++ b/tests/kms_tiled_display.c
-> @@ -45,6 +45,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "poll.h"
->  #include "drm_mode.h"
->  #include "drm_fourcc.h"
-> diff --git a/tests/kms_universal_plane.c b/tests/kms_universal_plane.c
-> index 291e4a6e3..59243582b 100644
-> --- a/tests/kms_universal_plane.c
-> +++ b/tests/kms_universal_plane.c
-> @@ -30,6 +30,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include <errno.h>
->  #include <stdbool.h>
->  #include <stdio.h>
-> diff --git a/tests/kms_vrr.c b/tests/kms_vrr.c
-> index 5c8b95d1f..15336c173 100644
-> --- a/tests/kms_vrr.c
-> +++ b/tests/kms_vrr.c
-> @@ -29,6 +29,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_pm.h"
->  #include "igt_psr.h"
->  #include "i915/intel_drrs.h"
-> diff --git a/tests/kms_writeback.c b/tests/kms_writeback.c
-> index 7c30e8ee3..b5e3b4975 100644
-> --- a/tests/kms_writeback.c
-> +++ b/tests/kms_writeback.c
-> @@ -42,6 +42,7 @@
->  #include "igt.h"
->  #include "igt_core.h"
->  #include "igt_fb.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  
->  /**
-> diff --git a/tests/msm/msm_bo.c b/tests/msm/msm_bo.c
-> index e91824aa6..fa73f49d2 100644
-> --- a/tests/msm/msm_bo.c
-> +++ b/tests/msm/msm_bo.c
-> @@ -6,6 +6,7 @@
->  #include <errno.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  
->  IGT_TEST_DESCRIPTION("MSM buffer object management");
-> diff --git a/tests/msm/msm_perfcntrs.c b/tests/msm/msm_perfcntrs.c
-> index e425ee255..3af156fd5 100644
-> --- a/tests/msm/msm_perfcntrs.c
-> +++ b/tests/msm/msm_perfcntrs.c
-> @@ -7,6 +7,7 @@
->  
->  #include "igt.h"
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  #include "msm_drm.h"
->  
-> diff --git a/tests/msm/msm_recovery.c b/tests/msm/msm_recovery.c
-> index 21e3cb076..9eef6665c 100644
-> --- a/tests/msm/msm_recovery.c
-> +++ b/tests/msm/msm_recovery.c
-> @@ -26,6 +26,7 @@
->  
->  #include "igt.h"
->  #include "igt_fs.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  
->  static struct msm_device *dev;
-> diff --git a/tests/msm/msm_shrink.c b/tests/msm/msm_shrink.c
-> index 8c701c4e2..2bd3fa87d 100644
-> --- a/tests/msm/msm_shrink.c
-> +++ b/tests/msm/msm_shrink.c
-> @@ -26,6 +26,7 @@
->  #include <sys/mman.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  #include "igt_os.h"
->  #include "igt_sysfs.h"
-> diff --git a/tests/msm/msm_submit.c b/tests/msm/msm_submit.c
-> index 452466e35..02c654a9b 100644
-> --- a/tests/msm/msm_submit.c
-> +++ b/tests/msm/msm_submit.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  
->  int igt_main()
-> diff --git a/tests/msm/msm_submitoverhead.c b/tests/msm/msm_submitoverhead.c
-> index 8a60fd92b..55a3ed33a 100644
-> --- a/tests/msm/msm_submitoverhead.c
-> +++ b/tests/msm/msm_submitoverhead.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_msm.h"
->  
->  /*
-> diff --git a/tests/nouveau_crc.c b/tests/nouveau_crc.c
-> index 11a491e17..38a56cd01 100644
-> --- a/tests/nouveau_crc.c
-> +++ b/tests/nouveau_crc.c
-> @@ -24,6 +24,7 @@
->  
->  #include <fcntl.h>
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  
->  IGT_TEST_DESCRIPTION(
-> diff --git a/tests/panfrost/panfrost_get_param.c b/tests/panfrost/panfrost_get_param.c
-> index 8e8b19380..013401839 100644
-> --- a/tests/panfrost/panfrost_get_param.c
-> +++ b/tests/panfrost/panfrost_get_param.c
-> @@ -23,6 +23,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_panfrost.h"
->  #include <unistd.h>
->  #include <stdlib.h>
-> diff --git a/tests/prime_vgem.c b/tests/prime_vgem.c
-> index ac20ee1cf..fc9fc5f94 100644
-> --- a/tests/prime_vgem.c
-> +++ b/tests/prime_vgem.c
-> @@ -28,6 +28,7 @@
->  #include "i915/gem.h"
->  #include "i915/gem_create.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_vgem.h"
->  #include "intel_batchbuffer.h"	/* igt_blitter_copy() */
->  /**
-> diff --git a/tests/syncobj_timeline.c b/tests/syncobj_timeline.c
-> index ccb9e8e6f..8b4a1988e 100644
-> --- a/tests/syncobj_timeline.c
-> +++ b/tests/syncobj_timeline.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  #include "igt_syncobj.h"
->  #include <unistd.h>
-> diff --git a/tests/syncobj_wait.c b/tests/syncobj_wait.c
-> index c65c085c6..3d1fd9d1c 100644
-> --- a/tests/syncobj_wait.c
-> +++ b/tests/syncobj_wait.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "sw_sync.h"
->  #include "igt_syncobj.h"
->  #include <unistd.h>
-> diff --git a/tests/unigraf/unigraf_lt.c b/tests/unigraf/unigraf_lt.c
-> index e46f4262e..028719b35 100644
-> --- a/tests/unigraf/unigraf_lt.c
-> +++ b/tests/unigraf/unigraf_lt.c
-> @@ -19,6 +19,7 @@
->  #include "igt_dp.h"
->  #include "igt_edid.h"
->  #include "igt_kms.h"
-> +#include "igt_macros.h"
->  #include "unigraf/unigraf.h"
->  
->  /**
-> diff --git a/tests/v3d/v3d_get_param.c b/tests/v3d/v3d_get_param.c
-> index 833ff5bf0..730742cd3 100644
-> --- a/tests/v3d/v3d_get_param.c
-> +++ b/tests/v3d/v3d_get_param.c
-> @@ -22,6 +22,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_v3d.h"
->  
->  IGT_TEST_DESCRIPTION("Tests for the V3D's get params IOCTL");
-> diff --git a/tests/v3d/v3d_job_submission.c b/tests/v3d/v3d_job_submission.c
-> index 720450d03..ab17cd494 100644
-> --- a/tests/v3d/v3d_job_submission.c
-> +++ b/tests/v3d/v3d_job_submission.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_v3d.h"
->  #include "igt_syncobj.h"
->  
-> diff --git a/tests/v3d/v3d_perfmon.c b/tests/v3d/v3d_perfmon.c
-> index f30d4aad7..242fa243e 100644
-> --- a/tests/v3d/v3d_perfmon.c
-> +++ b/tests/v3d/v3d_perfmon.c
-> @@ -7,6 +7,7 @@
->  #include <sys/ioctl.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_syncobj.h"
->  #include "igt_v3d.h"
->  #include "sw_sync.h"
-> diff --git a/tests/v3d/v3d_submit_cl.c b/tests/v3d/v3d_submit_cl.c
-> index c30fdebb7..c26187172 100644
-> --- a/tests/v3d/v3d_submit_cl.c
-> +++ b/tests/v3d/v3d_submit_cl.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_v3d.h"
->  #include "igt_syncobj.h"
->  
-> diff --git a/tests/v3d/v3d_submit_csd.c b/tests/v3d/v3d_submit_csd.c
-> index 4b342c79a..44417248e 100644
-> --- a/tests/v3d/v3d_submit_csd.c
-> +++ b/tests/v3d/v3d_submit_csd.c
-> @@ -4,6 +4,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_v3d.h"
->  #include "igt_syncobj.h"
->  
-> diff --git a/tests/vkms/vkms_configfs.c b/tests/vkms/vkms_configfs.c
-> index a1c3f77fa..80f256ca9 100644
-> --- a/tests/vkms/vkms_configfs.c
-> +++ b/tests/vkms/vkms_configfs.c
-> @@ -22,6 +22,7 @@
->  #include "drmtest.h"
->  #include "igt.h"
->  #include "igt_device_scan.h"
-> +#include "igt_macros.h"
->  #include "igt_vkms.h"
->  
->  struct invalid_value {
-> diff --git a/tests/vmwgfx/vmw_ref_count.c b/tests/vmwgfx/vmw_ref_count.c
-> index af3872249..f6b629ba6 100644
-> --- a/tests/vmwgfx/vmw_ref_count.c
-> +++ b/tests/vmwgfx/vmw_ref_count.c
-> @@ -4,6 +4,7 @@
->   * “Broadcom” refers to Broadcom Inc. and/or its subsidiaries.
->   */
->  
-> +#include "igt_macros.h"
->  #include "igt_vmwgfx.h"
->  
->  IGT_TEST_DESCRIPTION("Perform tests related to vmwgfx's ref_count codepaths.");
-> diff --git a/tools/hsw_compute_wrpll.c b/tools/hsw_compute_wrpll.c
-> index b1eeb7c7c..9cbfa73c3 100644
-> --- a/tools/hsw_compute_wrpll.c
-> +++ b/tools/hsw_compute_wrpll.c
-> @@ -27,6 +27,7 @@
->  #include <stdint.h>
->  #include <stdlib.h>
->  
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "drmtest.h"
->  
-> diff --git a/tools/igt_hdmi_compliance.c b/tools/igt_hdmi_compliance.c
-> index 02fb037b5..3ecdda152 100644
-> --- a/tools/igt_hdmi_compliance.c
-> +++ b/tools/igt_hdmi_compliance.c
-> @@ -21,6 +21,7 @@
->   */
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "igt_sysfs.h"
->  #include <fcntl.h>
->  #include <signal.h>
-> diff --git a/tools/igt_power.c b/tools/igt_power.c
-> index 9458315a3..2180f5aeb 100644
-> --- a/tools/igt_power.c
-> +++ b/tools/igt_power.c
-> @@ -10,6 +10,7 @@
->  #include <stdlib.h>
->  
->  #include "drmtest.h"
-> +#include "igt_macros.h"
->  #include "igt_power.h"
->  
->  struct measurement {
-> diff --git a/tools/intel_audio_dump.c b/tools/intel_audio_dump.c
-> index 5761fc1bb..db06d3471 100644
-> --- a/tools/intel_audio_dump.c
-> +++ b/tools/intel_audio_dump.c
-> @@ -32,6 +32,7 @@
->  #include <string.h>
->  #include <err.h>
->  #include <arpa/inet.h>
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "intel_reg.h"
->  #include "intel_chipset.h"
-> diff --git a/tools/intel_display_poller.c b/tools/intel_display_poller.c
-> index df333597e..c726d1e74 100644
-> --- a/tools/intel_display_poller.c
-> +++ b/tools/intel_display_poller.c
-> @@ -32,6 +32,7 @@
->  #include <stdio.h>
->  #include <err.h>
->  #include <string.h>
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "intel_io.h"
->  #include "intel_reg.h"
-> diff --git a/tools/intel_gpu_frequency.c b/tools/intel_gpu_frequency.c
-> index 7df7f331d..189570dc6 100644
-> --- a/tools/intel_gpu_frequency.c
-> +++ b/tools/intel_gpu_frequency.c
-> @@ -32,6 +32,7 @@
->  
->  #include "drmtest.h"
->  #include "igt_device.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  
->  #define VERSION "1.0"
-> diff --git a/tools/intel_hdcp.c b/tools/intel_hdcp.c
-> index 336ea70e1..bdaceb4fd 100644
-> --- a/tools/intel_hdcp.c
-> +++ b/tools/intel_hdcp.c
-> @@ -8,6 +8,7 @@
->  #include <ctype.h>
->  
->  #include "igt.h"
-> +#include "igt_macros.h"
->  
->  #define MAX_HDCP_BUF_LEN	5000
->  
-> diff --git a/tools/intel_infoframes.c b/tools/intel_infoframes.c
-> index aefb7fc15..82e8b003a 100644
-> --- a/tools/intel_infoframes.c
-> +++ b/tools/intel_infoframes.c
-> @@ -30,6 +30,7 @@
->  #include <stdlib.h>
->  #include <string.h>
->  #include <getopt.h>
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "intel_chipset.h"
->  #include "drmtest.h"
-> diff --git a/tools/intel_opregion_decode.c b/tools/intel_opregion_decode.c
-> index b0a503e1a..0ff5b3dd1 100644
-> --- a/tools/intel_opregion_decode.c
-> +++ b/tools/intel_opregion_decode.c
-> @@ -38,6 +38,7 @@
->  #include <sys/stat.h>
->  #include <sys/types.h>
->  
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "drmtest.h"
->  
-> diff --git a/tools/intel_reg.c b/tools/intel_reg.c
-> index 49afe91c0..e84644681 100644
-> --- a/tools/intel_reg.c
-> +++ b/tools/intel_reg.c
-> @@ -35,6 +35,7 @@
->  #include "i915/gem_create.h"
->  #include "igt.h"
->  #include "igt_gt.h"
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "intel_chipset.h"
->  
-> diff --git a/tools/intel_reg_decode.c b/tools/intel_reg_decode.c
-> index 5a632e09d..6b5d48c7c 100644
-> --- a/tools/intel_reg_decode.c
-> +++ b/tools/intel_reg_decode.c
-> @@ -34,6 +34,7 @@
->  #include <string.h>
->  #include <strings.h>
->  
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "intel_reg.h"
->  
-> diff --git a/tools/intel_reg_spec.c b/tools/intel_reg_spec.c
-> index e51c90ec9..e32cbc9be 100644
-> --- a/tools/intel_reg_spec.c
-> +++ b/tools/intel_reg_spec.c
-> @@ -30,6 +30,7 @@
->  #include <stdlib.h>
->  #include <string.h>
->  
-> +#include "igt_macros.h"
->  #include "intel_reg_spec.h"
->  
->  static const struct port_desc port_descs[] = {
-> diff --git a/tools/intel_tiling_detect.c b/tools/intel_tiling_detect.c
-> index 7b13fdcfe..ba0a6cf32 100644
-> --- a/tools/intel_tiling_detect.c
-> +++ b/tools/intel_tiling_detect.c
-> @@ -12,6 +12,7 @@
->  #include <sys/types.h>
->  #include "drm.h"
->  #include "igt.h"
-> +#include "igt_macros.h"
->  #include "intel_blt.h"
->  #include "intel_common.h"
->  #include "intel_mocs.h"
-> diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
-> index 9451a7731..04d9df748 100644
-> --- a/tools/intel_vbt_decode.c
-> +++ b/tools/intel_vbt_decode.c
-> @@ -41,6 +41,7 @@
->  #include "drmtest.h"
->  #include "igt_aux.h"
->  #include "igt_halffloat.h"
-> +#include "igt_macros.h"
->  #include "intel_chipset.h"
->  #include "intel_io.h"
->  #include "linux_scaffold.h"
-> diff --git a/tools/intel_watermark.c b/tools/intel_watermark.c
-> index 4ebd6eb93..ddafaca42 100644
-> --- a/tools/intel_watermark.c
-> +++ b/tools/intel_watermark.c
-> @@ -29,6 +29,7 @@
->  #include <stdbool.h>
->  #include <err.h>
->  #include <string.h>
-> +#include "igt_macros.h"
->  #include "intel_io.h"
->  #include "intel_chipset.h"
->  #include "drmtest.h"
-> diff --git a/tools/xe-perf/xe_perf_recorder.c b/tools/xe-perf/xe_perf_recorder.c
-> index 6ec29558d..ef219cb22 100644
-> --- a/tools/xe-perf/xe_perf_recorder.c
-> +++ b/tools/xe-perf/xe_perf_recorder.c
-> @@ -26,6 +26,7 @@
->  #include <unistd.h>
->  
->  #include "igt_core.h"
-> +#include "igt_macros.h"
->  #include "intel_batchbuffer.h"
->  #include "intel_chipset.h"
->  #include "ioctl_wrappers.h"
-> -- 
-> 2.56.1
-> 
+Series: tools/intel_vbt_decode: overhaul printing
+URL   : https://patchwork.freedesktop.org/series/181656/
+State : failure
 
--- 
-Best Regards,
-Krzysztof
+== Summary ==
+
+CI Bug Log - changes from IGT_9246_full -> IGTPW_16328_full
+====================================================
+
+Summary
+-------
+
+  **FAILURE**
+
+  Serious unknown changes coming with IGTPW_16328_full absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in IGTPW_16328_full, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/index.html
+
+Participating hosts (9 -> 8)
+------------------------------
+
+  Missing    (1): shard-snb 
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in IGTPW_16328_full:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@gem_linear_blits@interruptible:
+    - shard-dg1:          [PASS][1] -> [FAIL][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg1-16/igt@gem_linear_blits@interruptible.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@gem_linear_blits@interruptible.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-pri-shrfb-draw-render:
+    - shard-glk10:        NOTRUN -> [DMESG-WARN][3]
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-pri-shrfb-draw-render.html
+
+  
+New tests
+---------
+
+  New tests have been introduced between IGT_9246_full and IGTPW_16328_full:
+
+### New IGT tests (1) ###
+
+  * igt@kms_atomic@4-tiled-32bpp-rotate-0:
+    - Statuses :
+    - Exec time: [None] s
+
+  
+
+Known issues
+------------
+
+  Here are the changes found in IGTPW_16328_full that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@api_intel_bb@crc32:
+    - shard-rkl:          NOTRUN -> [SKIP][4] ([i915#6230])
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@api_intel_bb@crc32.html
+
+  * igt@device_reset@cold-reset-bound:
+    - shard-glk:          NOTRUN -> [SKIP][5] ([i915#17537])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@device_reset@cold-reset-bound.html
+
+  * igt@gem_basic@multigpu-create-close:
+    - shard-rkl:          NOTRUN -> [SKIP][6] ([i915#7697]) +1 other test skip
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_basic@multigpu-create-close.html
+    - shard-dg2:          NOTRUN -> [SKIP][7] ([i915#7697])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@gem_basic@multigpu-create-close.html
+
+  * igt@gem_ccs@block-copy-compressed:
+    - shard-glk10:        NOTRUN -> [SKIP][8] ([i915#17499])
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_ccs@block-copy-compressed.html
+
+  * igt@gem_ccs@block-multicopy-compressed:
+    - shard-glk:          NOTRUN -> [SKIP][9] ([i915#17499]) +2 other tests skip
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_ccs@block-multicopy-compressed.html
+
+  * igt@gem_ccs@large-ctrl-surf-copy:
+    - shard-tglu:         NOTRUN -> [SKIP][10] ([i915#17854])
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gem_ccs@large-ctrl-surf-copy.html
+
+  * igt@gem_ccs@suspend-resume:
+    - shard-rkl:          NOTRUN -> [SKIP][11] ([i915#9323])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_ccs@suspend-resume.html
+
+  * igt@gem_change_handle@change_prime:
+    - shard-glk:          NOTRUN -> [SKIP][12] ([i915#17971]) +4 other tests skip
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_change_handle@change_prime.html
+    - shard-rkl:          NOTRUN -> [SKIP][13] ([i915#17971])
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_change_handle@change_prime.html
+
+  * igt@gem_change_handle@new_handle_zero:
+    - shard-glk11:        NOTRUN -> [SKIP][14] ([i915#17971])
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_change_handle@new_handle_zero.html
+
+  * igt@gem_close_race@multigpu-basic-process:
+    - shard-glk:          NOTRUN -> [SKIP][15] ([i915#17568])
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_close_race@multigpu-basic-process.html
+
+  * igt@gem_ctx_isolation@preservation-s3@bcs0:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][16] ([i915#13356] / [i915#16466]) +1 other test incomplete
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_ctx_isolation@preservation-s3@bcs0.html
+
+  * igt@gem_ctx_sseu@invalid-args:
+    - shard-glk:          NOTRUN -> [SKIP][17] ([i915#17496])
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_ctx_sseu@invalid-args.html
+
+  * igt@gem_ctx_sseu@invalid-sseu:
+    - shard-rkl:          NOTRUN -> [SKIP][18] ([i915#280])
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_ctx_sseu@invalid-sseu.html
+
+  * igt@gem_eio@kms:
+    - shard-rkl:          NOTRUN -> [DMESG-WARN][19] ([i915#13363])
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_eio@kms.html
+    - shard-tglu:         [PASS][20] -> [DMESG-WARN][21] ([i915#13363])
+   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-4/igt@gem_eio@kms.html
+   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_eio@kms.html
+
+  * igt@gem_exec_balancer@parallel:
+    - shard-rkl:          NOTRUN -> [SKIP][22] ([i915#4525]) +1 other test skip
+   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_exec_balancer@parallel.html
+    - shard-tglu:         NOTRUN -> [SKIP][23] ([i915#4525])
+   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gem_exec_balancer@parallel.html
+
+  * igt@gem_exec_balancer@parallel-contexts:
+    - shard-glk:          NOTRUN -> [SKIP][24] ([i915#17547]) +2 other tests skip
+   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@gem_exec_balancer@parallel-contexts.html
+
+  * igt@gem_exec_balancer@parallel-keep-in-fence:
+    - shard-glk11:        NOTRUN -> [SKIP][25] ([i915#17547])
+   [25]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_exec_balancer@parallel-keep-in-fence.html
+    - shard-rkl:          NOTRUN -> [SKIP][26] ([i915#14544] / [i915#4525])
+   [26]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_exec_balancer@parallel-keep-in-fence.html
+
+  * igt@gem_exec_capture@capture-invisible@smem0:
+    - shard-glk:          NOTRUN -> [SKIP][27] ([i915#6334]) +1 other test skip
+   [27]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_exec_capture@capture-invisible@smem0.html
+
+  * igt@gem_exec_capture@capture-recoverable:
+    - shard-glk:          NOTRUN -> [SKIP][28] ([i915#17711])
+   [28]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_exec_capture@capture-recoverable.html
+
+  * igt@gem_exec_endless@dispatch@bcs0:
+    - shard-glk:          NOTRUN -> [SKIP][29] ([i915#17571])
+   [29]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_exec_endless@dispatch@bcs0.html
+
+  * igt@gem_exec_params@secure-non-master:
+    - shard-rkl:          NOTRUN -> [SKIP][30] ([i915#17416])
+   [30]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_params@secure-non-master.html
+
+  * igt@gem_exec_params@secure-non-root:
+    - shard-glk:          NOTRUN -> [SKIP][31] ([i915#17523])
+   [31]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@gem_exec_params@secure-non-root.html
+
+  * igt@gem_exec_reloc@basic-cpu-gtt-noreloc:
+    - shard-dg2:          NOTRUN -> [SKIP][32] ([i915#3281])
+   [32]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_exec_reloc@basic-cpu-gtt-noreloc.html
+    - shard-rkl:          NOTRUN -> [SKIP][33] ([i915#3281]) +6 other tests skip
+   [33]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_reloc@basic-cpu-gtt-noreloc.html
+
+  * igt@gem_exec_reloc@basic-wc-cpu-noreloc:
+    - shard-mtlp:         NOTRUN -> [SKIP][34] ([i915#3281]) +1 other test skip
+   [34]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@gem_exec_reloc@basic-wc-cpu-noreloc.html
+
+  * igt@gem_exec_schedule@semaphore-power:
+    - shard-rkl:          NOTRUN -> [SKIP][35] ([i915#7276])
+   [35]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_exec_schedule@semaphore-power.html
+    - shard-dg1:          NOTRUN -> [SKIP][36] ([i915#4812])
+   [36]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_exec_schedule@semaphore-power.html
+    - shard-mtlp:         NOTRUN -> [SKIP][37] ([i915#4537] / [i915#4812])
+   [37]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gem_exec_schedule@semaphore-power.html
+    - shard-dg2:          NOTRUN -> [SKIP][38] ([i915#4537] / [i915#4812])
+   [38]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@gem_exec_schedule@semaphore-power.html
+
+  * igt@gem_fence_thrash@bo-copy:
+    - shard-dg2:          NOTRUN -> [SKIP][39] ([i915#4860])
+   [39]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gem_fence_thrash@bo-copy.html
+    - shard-dg1:          NOTRUN -> [SKIP][40] ([i915#4860])
+   [40]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_fence_thrash@bo-copy.html
+    - shard-mtlp:         NOTRUN -> [SKIP][41] ([i915#4860])
+   [41]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@gem_fence_thrash@bo-copy.html
+
+  * igt@gem_huc_copy@huc-copy:
+    - shard-rkl:          NOTRUN -> [SKIP][42] ([i915#2190])
+   [42]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@gem_huc_copy@huc-copy.html
+    - shard-glk:          NOTRUN -> [SKIP][43] ([i915#17456] / [i915#2190])
+   [43]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_huc_copy@huc-copy.html
+
+  * igt@gem_lmem_swapping@smem-oom:
+    - shard-tglu:         NOTRUN -> [SKIP][44] ([i915#4613]) +4 other tests skip
+   [44]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_lmem_swapping@smem-oom.html
+
+  * igt@gem_lmem_swapping@verify:
+    - shard-glk11:        NOTRUN -> [SKIP][45] ([i915#17503]) +1 other test skip
+   [45]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_lmem_swapping@verify.html
+
+  * igt@gem_lmem_swapping@verify-ccs:
+    - shard-glk:          NOTRUN -> [SKIP][46] ([i915#17503] / [i915#4613]) +3 other tests skip
+   [46]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_lmem_swapping@verify-ccs.html
+    - shard-rkl:          NOTRUN -> [SKIP][47] ([i915#4613]) +3 other tests skip
+   [47]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_lmem_swapping@verify-ccs.html
+
+  * igt@gem_mmap_gtt@basic-write-cpu-read-gtt:
+    - shard-mtlp:         NOTRUN -> [SKIP][48] ([i915#4077]) +4 other tests skip
+   [48]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@gem_mmap_gtt@basic-write-cpu-read-gtt.html
+    - shard-dg2:          NOTRUN -> [SKIP][49] ([i915#4077])
+   [49]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@gem_mmap_gtt@basic-write-cpu-read-gtt.html
+    - shard-dg1:          NOTRUN -> [SKIP][50] ([i915#4077])
+   [50]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-15/igt@gem_mmap_gtt@basic-write-cpu-read-gtt.html
+
+  * igt@gem_mmap_wc@bad-object:
+    - shard-dg2:          NOTRUN -> [SKIP][51] ([i915#4083])
+   [51]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gem_mmap_wc@bad-object.html
+    - shard-dg1:          NOTRUN -> [SKIP][52] ([i915#4083])
+   [52]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_mmap_wc@bad-object.html
+
+  * igt@gem_mmap_wc@read-write:
+    - shard-mtlp:         NOTRUN -> [SKIP][53] ([i915#4083]) +3 other tests skip
+   [53]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@gem_mmap_wc@read-write.html
+
+  * igt@gem_partial_pwrite_pread@reads-uncached:
+    - shard-mtlp:         NOTRUN -> [SKIP][54] ([i915#3282]) +1 other test skip
+   [54]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@gem_partial_pwrite_pread@reads-uncached.html
+
+  * igt@gem_partial_pwrite_pread@write:
+    - shard-dg1:          NOTRUN -> [SKIP][55] ([i915#3282])
+   [55]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@gem_partial_pwrite_pread@write.html
+
+  * igt@gem_partial_pwrite_pread@writes-after-reads:
+    - shard-rkl:          NOTRUN -> [SKIP][56] ([i915#3282]) +6 other tests skip
+   [56]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_partial_pwrite_pread@writes-after-reads.html
+
+  * igt@gem_pread@exhaustion:
+    - shard-tglu:         NOTRUN -> [WARN][57] ([i915#2658])
+   [57]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gem_pread@exhaustion.html
+
+  * igt@gem_pwrite@basic-exhaustion:
+    - shard-dg2:          NOTRUN -> [SKIP][58] ([i915#3282]) +2 other tests skip
+   [58]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@gem_pwrite@basic-exhaustion.html
+
+  * igt@gem_pxp@create-valid-protected-context:
+    - shard-glk11:        NOTRUN -> [SKIP][59] ([i915#17521]) +1 other test skip
+   [59]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_pxp@create-valid-protected-context.html
+
+  * igt@gem_pxp@fail-invalid-protected-context:
+    - shard-glk10:        NOTRUN -> [SKIP][60] ([i915#17521])
+   [60]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_pxp@fail-invalid-protected-context.html
+
+  * igt@gem_pxp@hw-rejects-pxp-buffer:
+    - shard-tglu:         NOTRUN -> [SKIP][61] ([i915#13398])
+   [61]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gem_pxp@hw-rejects-pxp-buffer.html
+
+  * igt@gem_pxp@reject-modify-context-protection-off-1:
+    - shard-glk:          NOTRUN -> [SKIP][62] ([i915#17521]) +4 other tests skip
+   [62]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_pxp@reject-modify-context-protection-off-1.html
+
+  * igt@gem_render_copy@y-tiled-ccs-to-y-tiled-mc-ccs:
+    - shard-glk:          NOTRUN -> [SKIP][63] ([i915#17492]) +4 other tests skip
+   [63]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@gem_render_copy@y-tiled-ccs-to-y-tiled-mc-ccs.html
+
+  * igt@gem_render_copy@y-tiled-mc-ccs-to-vebox-yf-tiled:
+    - shard-mtlp:         NOTRUN -> [SKIP][64] ([i915#8428]) +1 other test skip
+   [64]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@gem_render_copy@y-tiled-mc-ccs-to-vebox-yf-tiled.html
+
+  * igt@gem_render_copy@y-tiled-to-vebox-y-tiled:
+    - shard-dg2:          NOTRUN -> [SKIP][65] ([i915#5190] / [i915#8428]) +2 other tests skip
+   [65]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_render_copy@y-tiled-to-vebox-y-tiled.html
+
+  * igt@gem_render_copy@y-tiled-to-vebox-yf-tiled:
+    - shard-glk11:        NOTRUN -> [SKIP][66] ([i915#17492])
+   [66]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_render_copy@y-tiled-to-vebox-yf-tiled.html
+
+  * igt@gem_render_copy@yf-tiled-to-vebox-yf-tiled:
+    - shard-glk10:        NOTRUN -> [SKIP][67] ([i915#17492])
+   [67]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_render_copy@yf-tiled-to-vebox-yf-tiled.html
+
+  * igt@gem_set_tiling_vs_gtt:
+    - shard-mtlp:         NOTRUN -> [SKIP][68] ([i915#4079]) +1 other test skip
+   [68]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@gem_set_tiling_vs_gtt.html
+
+  * igt@gem_softpin@evict-snoop:
+    - shard-glk11:        NOTRUN -> [SKIP][69] ([i915#17551])
+   [69]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_softpin@evict-snoop.html
+
+  * igt@gem_softpin@noreloc-s3:
+    - shard-glk11:        NOTRUN -> [INCOMPLETE][70] ([i915#13356] / [i915#13809] / [i915#16193])
+   [70]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_softpin@noreloc-s3.html
+
+  * igt@gem_tiled_pread_basic@basic:
+    - shard-rkl:          NOTRUN -> [SKIP][71] ([i915#15656])
+   [71]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@gem_tiled_pread_basic@basic.html
+
+  * igt@gem_userptr_blits@coherency-sync:
+    - shard-rkl:          NOTRUN -> [SKIP][72] ([i915#17433] / [i915#3297])
+   [72]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_userptr_blits@coherency-sync.html
+    - shard-glk10:        NOTRUN -> [SKIP][73] ([i915#16871])
+   [73]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_userptr_blits@coherency-sync.html
+
+  * igt@gem_userptr_blits@dmabuf-sync:
+    - shard-tglu:         NOTRUN -> [SKIP][74] ([i915#3297] / [i915#3323])
+   [74]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_userptr_blits@dmabuf-sync.html
+
+  * igt@gem_userptr_blits@forbidden-operations:
+    - shard-rkl:          NOTRUN -> [SKIP][75] ([i915#3282] / [i915#3297])
+   [75]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_userptr_blits@forbidden-operations.html
+
+  * igt@gem_userptr_blits@unsync-unmap:
+    - shard-glk:          NOTRUN -> [SKIP][76] ([i915#17507]) +2 other tests skip
+   [76]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_userptr_blits@unsync-unmap.html
+
+  * igt@gem_workarounds@suspend-resume-context:
+    - shard-rkl:          [PASS][77] -> [INCOMPLETE][78] ([i915#13356] / [i915#17880])
+   [77]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@gem_workarounds@suspend-resume-context.html
+   [78]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_workarounds@suspend-resume-context.html
+
+  * igt@gen3_mixed_blits:
+    - shard-glk:          NOTRUN -> [SKIP][79] ([i915#17688])
+   [79]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gen3_mixed_blits.html
+
+  * igt@gen7_exec_parse@basic-allowed:
+    - shard-tglu:         NOTRUN -> [SKIP][80] ([i915#17455]) +3 other tests skip
+   [80]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gen7_exec_parse@basic-allowed.html
+    - shard-mtlp:         NOTRUN -> [SKIP][81] ([i915#17455])
+   [81]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gen7_exec_parse@basic-allowed.html
+    - shard-dg1:          NOTRUN -> [SKIP][82] ([i915#17455])
+   [82]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@gen7_exec_parse@basic-allowed.html
+
+  * igt@gen7_exec_parse@basic-rejected:
+    - shard-rkl:          NOTRUN -> [SKIP][83] ([i915#17455]) +3 other tests skip
+   [83]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gen7_exec_parse@basic-rejected.html
+
+  * igt@gen7_exec_parse@batch-without-end:
+    - shard-glk:          NOTRUN -> [SKIP][84] ([i915#17505]) +2 other tests skip
+   [84]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gen7_exec_parse@batch-without-end.html
+
+  * igt@gen7_exec_parse@chained-batch:
+    - shard-glk10:        NOTRUN -> [SKIP][85] ([i915#17505])
+   [85]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gen7_exec_parse@chained-batch.html
+
+  * igt@gen7_exec_parse@load-register-reg:
+    - shard-glk11:        NOTRUN -> [SKIP][86] ([i915#17505])
+   [86]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gen7_exec_parse@load-register-reg.html
+
+  * igt@gen9_exec_parse@bb-chained:
+    - shard-dg2:          NOTRUN -> [SKIP][87] ([i915#2856])
+   [87]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gen9_exec_parse@bb-chained.html
+
+  * igt@gen9_exec_parse@bb-secure:
+    - shard-tglu:         NOTRUN -> [SKIP][88] ([i915#2527] / [i915#2856])
+   [88]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gen9_exec_parse@bb-secure.html
+
+  * igt@gen9_exec_parse@bb-start-far:
+    - shard-rkl:          NOTRUN -> [SKIP][89] ([i915#2527]) +3 other tests skip
+   [89]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gen9_exec_parse@bb-start-far.html
+
+  * igt@gpu_buddy@gpu_buddy:
+    - shard-glk:          NOTRUN -> [SKIP][90] ([i915#17514])
+   [90]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@gpu_buddy@gpu_buddy.html
+
+  * igt@i915_drm_fdinfo@most-busy-idle-check-all:
+    - shard-mtlp:         NOTRUN -> [SKIP][91] ([i915#14073]) +6 other tests skip
+   [91]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@i915_drm_fdinfo@most-busy-idle-check-all.html
+
+  * igt@i915_drm_fdinfo@most-busy-idle-check-all@rcs0:
+    - shard-dg1:          NOTRUN -> [SKIP][92] ([i915#14073]) +5 other tests skip
+   [92]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@i915_drm_fdinfo@most-busy-idle-check-all@rcs0.html
+
+  * igt@i915_drm_fdinfo@most-busy-idle-check-all@vecs1:
+    - shard-dg2:          NOTRUN -> [SKIP][93] ([i915#14073]) +7 other tests skip
+   [93]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@i915_drm_fdinfo@most-busy-idle-check-all@vecs1.html
+
+  * igt@i915_module_load@resize-bar:
+    - shard-tglu:         NOTRUN -> [SKIP][94] ([i915#6412])
+   [94]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@i915_module_load@resize-bar.html
+    - shard-glk:          NOTRUN -> [SKIP][95] ([i915#17566])
+   [95]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@i915_module_load@resize-bar.html
+
+  * igt@i915_pm_freq_api@freq-basic-api:
+    - shard-glk:          NOTRUN -> [SKIP][96] ([i915#17526])
+   [96]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@i915_pm_freq_api@freq-basic-api.html
+
+  * igt@i915_pm_freq_api@freq-reset:
+    - shard-glk11:        NOTRUN -> [SKIP][97] ([i915#17526])
+   [97]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@i915_pm_freq_api@freq-reset.html
+
+  * igt@i915_pm_freq_api@freq-reset-multiple:
+    - shard-rkl:          NOTRUN -> [SKIP][98] ([i915#8399])
+   [98]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@i915_pm_freq_api@freq-reset-multiple.html
+
+  * igt@i915_pm_freq_mult@media-freq@gt0:
+    - shard-tglu:         NOTRUN -> [SKIP][99] ([i915#6590]) +1 other test skip
+   [99]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@i915_pm_freq_mult@media-freq@gt0.html
+
+  * igt@i915_pm_rc6_residency@rc6-fence:
+    - shard-tglu:         NOTRUN -> [WARN][100] ([i915#13790] / [i915#2681]) +1 other test warn
+   [100]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@i915_pm_rc6_residency@rc6-fence.html
+
+  * igt@i915_pm_rps@engine-order:
+    - shard-glk:          [PASS][101] -> [FAIL][102] ([i915#14896])
+   [101]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk3/igt@i915_pm_rps@engine-order.html
+   [102]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@i915_pm_rps@engine-order.html
+
+  * igt@i915_pm_rps@thresholds-idle-park:
+    - shard-mtlp:         NOTRUN -> [SKIP][103] ([i915#11681])
+   [103]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@i915_pm_rps@thresholds-idle-park.html
+
+  * igt@i915_query@query-topology-unsupported:
+    - shard-glk:          NOTRUN -> [SKIP][104] ([i915#17563])
+   [104]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@i915_query@query-topology-unsupported.html
+
+  * igt@i915_query@test-query-geometry-subslices:
+    - shard-glk10:        NOTRUN -> [SKIP][105] ([i915#17673])
+   [105]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@i915_query@test-query-geometry-subslices.html
+
+  * igt@i915_suspend@fence-restore-tiled2untiled:
+    - shard-glk:          [PASS][106] -> [INCOMPLETE][107] ([i915#13356] / [i915#16182] / [i915#4817])
+   [106]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk4/igt@i915_suspend@fence-restore-tiled2untiled.html
+   [107]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@i915_suspend@fence-restore-tiled2untiled.html
+    - shard-rkl:          [PASS][108] -> [INCOMPLETE][109] ([i915#4817])
+   [108]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@i915_suspend@fence-restore-tiled2untiled.html
+   [109]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@i915_suspend@fence-restore-tiled2untiled.html
+
+  * igt@i915_suspend@sysfs-reader:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][110] ([i915#13356] / [i915#16182] / [i915#4817]) +1 other test incomplete
+   [110]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@i915_suspend@sysfs-reader.html
+
+  * igt@kms_addfb_basic@basic-x-tiled-legacy:
+    - shard-mtlp:         NOTRUN -> [SKIP][111] ([i915#4212])
+   [111]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_addfb_basic@basic-x-tiled-legacy.html
+
+  * igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-hdmi-a-1:
+    - shard-glk:          NOTRUN -> [FAIL][112] ([i915#14888]) +3 other tests fail
+   [112]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-hdmi-a-1.html
+
+  * igt@kms_async_flips@async-flip-suspend-resume:
+    - shard-rkl:          [PASS][113] -> [INCOMPLETE][114] ([i915#12761] / [i915#18073])
+   [113]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@kms_async_flips@async-flip-suspend-resume.html
+   [114]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_async_flips@async-flip-suspend-resume.html
+
+  * igt@kms_async_flips@async-flip-suspend-resume@pipe-a-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [INCOMPLETE][115] ([i915#12761] / [i915#18073])
+   [115]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_async_flips@async-flip-suspend-resume@pipe-a-hdmi-a-2.html
+
+  * igt@kms_atomic@plane-cursor-legacy@pipe-a-edp-1:
+    - shard-mtlp:         NOTRUN -> [DMESG-WARN][116] ([i915#13562]) +1 other test dmesg-warn
+   [116]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_atomic@plane-cursor-legacy@pipe-a-edp-1.html
+
+  * igt@kms_atomic@plane-primary-overlay-mutable-zpos:
+    - shard-mtlp:         NOTRUN -> [SKIP][117] ([i915#3555])
+   [117]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+    - shard-glk:          NOTRUN -> [SKIP][118] ([i915#17485])
+   [118]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+    - shard-dg2:          NOTRUN -> [SKIP][119] ([i915#9531])
+   [119]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+    - shard-rkl:          NOTRUN -> [SKIP][120] ([i915#9531])
+   [120]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+    - shard-dg1:          NOTRUN -> [SKIP][121] ([i915#9531])
+   [121]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+    - shard-tglu:         NOTRUN -> [SKIP][122] ([i915#9531])
+   [122]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_atomic@plane-primary-overlay-mutable-zpos.html
+
+  * igt@kms_atomic_transition@plane-all-modeset-transition-internal-panels:
+    - shard-glk:          NOTRUN -> [SKIP][123] ([i915#1769])
+   [123]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_atomic_transition@plane-all-modeset-transition-internal-panels.html
+
+  * igt@kms_big_fb@4-tiled-16bpp-rotate-90:
+    - shard-tglu:         NOTRUN -> [SKIP][124] ([i915#17432] / [i915#5286]) +3 other tests skip
+   [124]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_big_fb@4-tiled-16bpp-rotate-90.html
+    - shard-mtlp:         NOTRUN -> [SKIP][125] ([i915#17431]) +1 other test skip
+   [125]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_big_fb@4-tiled-16bpp-rotate-90.html
+
+  * igt@kms_big_fb@4-tiled-32bpp-rotate-0:
+    - shard-rkl:          NOTRUN -> [SKIP][126] ([i915#4538] / [i915#5286]) +4 other tests skip
+   [126]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_big_fb@4-tiled-32bpp-rotate-0.html
+
+  * igt@kms_big_fb@4-tiled-32bpp-rotate-270:
+    - shard-glk:          NOTRUN -> [SKIP][127] ([i915#17478]) +12 other tests skip
+   [127]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_big_fb@4-tiled-32bpp-rotate-270.html
+
+  * igt@kms_big_fb@4-tiled-addfb:
+    - shard-rkl:          NOTRUN -> [SKIP][128] ([i915#14544] / [i915#5286])
+   [128]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_big_fb@4-tiled-addfb.html
+    - shard-glk:          NOTRUN -> [SKIP][129] ([i915#17556])
+   [129]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_big_fb@4-tiled-addfb.html
+
+  * igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-0-hflip:
+    - shard-mtlp:         NOTRUN -> [FAIL][130] ([i915#15733] / [i915#5138])
+   [130]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-0-hflip.html
+    - shard-glk11:        NOTRUN -> [SKIP][131] ([i915#17478]) +1 other test skip
+   [131]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-0-hflip.html
+
+  * igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-180-hflip:
+    - shard-glk10:        NOTRUN -> [SKIP][132] ([i915#17478]) +1 other test skip
+   [132]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-180-hflip.html
+
+  * igt@kms_big_fb@linear-16bpp-rotate-90:
+    - shard-glk:          NOTRUN -> [SKIP][133] ([i915#17500]) +14 other tests skip
+   [133]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_big_fb@linear-16bpp-rotate-90.html
+
+  * igt@kms_big_fb@linear-32bpp-rotate-270:
+    - shard-dg2:          NOTRUN -> [SKIP][134] ([i915#17431]) +1 other test skip
+   [134]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_big_fb@linear-32bpp-rotate-270.html
+    - shard-dg1:          NOTRUN -> [SKIP][135] ([i915#3638])
+   [135]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-16/igt@kms_big_fb@linear-32bpp-rotate-270.html
+
+  * igt@kms_big_fb@linear-32bpp-rotate-90:
+    - shard-rkl:          NOTRUN -> [SKIP][136] ([i915#17431] / [i915#3638]) +3 other tests skip
+   [136]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_big_fb@linear-32bpp-rotate-90.html
+
+  * igt@kms_big_fb@linear-8bpp-rotate-270:
+    - shard-tglu:         NOTRUN -> [SKIP][137] ([i915#17431]) +4 other tests skip
+   [137]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_big_fb@linear-8bpp-rotate-270.html
+
+  * igt@kms_big_fb@linear-max-hw-stride-32bpp-rotate-180-hflip:
+    - shard-mtlp:         NOTRUN -> [SKIP][138] ([i915#3828])
+   [138]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_big_fb@linear-max-hw-stride-32bpp-rotate-180-hflip.html
+    - shard-glk10:        NOTRUN -> [SKIP][139] ([i915#17524])
+   [139]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@linear-max-hw-stride-32bpp-rotate-180-hflip.html
+
+  * igt@kms_big_fb@y-tiled-16bpp-rotate-270:
+    - shard-glk11:        NOTRUN -> [SKIP][140] ([i915#17500]) +3 other tests skip
+   [140]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_big_fb@y-tiled-16bpp-rotate-270.html
+
+  * igt@kms_big_fb@y-tiled-addfb:
+    - shard-dg2:          NOTRUN -> [SKIP][141] ([i915#5190])
+   [141]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_big_fb@y-tiled-addfb.html
+
+  * igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-0-hflip:
+    - shard-glk10:        NOTRUN -> [SKIP][142] ([i915#17500]) +2 other tests skip
+   [142]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-0-hflip.html
+
+  * igt@kms_big_fb@y-tiled-max-hw-stride-64bpp-rotate-180-hflip:
+    - shard-mtlp:         NOTRUN -> [SKIP][143] ([i915#17432]) +2 other tests skip
+   [143]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_big_fb@y-tiled-max-hw-stride-64bpp-rotate-180-hflip.html
+
+  * igt@kms_big_fb@yf-tiled-16bpp-rotate-180:
+    - shard-tglu:         NOTRUN -> [SKIP][144] ([i915#17432]) +4 other tests skip
+   [144]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_big_fb@yf-tiled-16bpp-rotate-180.html
+
+  * igt@kms_big_fb@yf-tiled-32bpp-rotate-180:
+    - shard-rkl:          NOTRUN -> [SKIP][145] ([i915#14544] / [i915#4538]) +1 other test skip
+   [145]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_big_fb@yf-tiled-32bpp-rotate-180.html
+
+  * igt@kms_big_fb@yf-tiled-8bpp-rotate-90:
+    - shard-dg2:          NOTRUN -> [SKIP][146] ([i915#4538] / [i915#5190]) +1 other test skip
+   [146]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_big_fb@yf-tiled-8bpp-rotate-90.html
+    - shard-dg1:          NOTRUN -> [SKIP][147] ([i915#4538]) +1 other test skip
+   [147]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_big_fb@yf-tiled-8bpp-rotate-90.html
+
+  * igt@kms_big_fb@yf-tiled-addfb-size-offset-overflow:
+    - shard-mtlp:         NOTRUN -> [SKIP][148] ([i915#6187])
+   [148]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_big_fb@yf-tiled-addfb-size-offset-overflow.html
+
+  * igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-0-hflip:
+    - shard-rkl:          NOTRUN -> [SKIP][149] ([i915#4538]) +6 other tests skip
+   [149]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-0-hflip.html
+
+  * igt@kms_ccs@bad-rotation-90-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [SKIP][150] ([i915#14098] / [i915#6095]) +46 other tests skip
+   [150]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_ccs@bad-rotation-90-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2.html
+
+  * igt@kms_ccs@bad-rotation-90-yf-tiled-ccs@pipe-c-hdmi-a-2:
+    - shard-glk11:        NOTRUN -> [SKIP][151] ([i915#17491]) +28 other tests skip
+   [151]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_ccs@bad-rotation-90-yf-tiled-ccs@pipe-c-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc:
+    - shard-glk11:        NOTRUN -> [SKIP][152] ([i915#17490] / [i915#17491]) +9 other tests skip
+   [152]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc.html
+
+  * igt@kms_ccs@crc-primary-rotation-180-4-tiled-bmg-ccs:
+    - shard-tglu:         NOTRUN -> [SKIP][153] ([i915#12313]) +1 other test skip
+   [153]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_ccs@crc-primary-rotation-180-4-tiled-bmg-ccs.html
+    - shard-glk:          NOTRUN -> [SKIP][154] ([i915#17525])
+   [154]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_ccs@crc-primary-rotation-180-4-tiled-bmg-ccs.html
+
+  * igt@kms_ccs@crc-primary-rotation-180-4-tiled-lnl-ccs:
+    - shard-rkl:          NOTRUN -> [SKIP][155] ([i915#12313])
+   [155]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-rotation-180-4-tiled-lnl-ccs.html
+
+  * igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-mc-ccs:
+    - shard-glk10:        NOTRUN -> [SKIP][156] ([i915#17490] / [i915#17491]) +11 other tests skip
+   [156]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-mc-ccs.html
+
+  * igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-rc-ccs@pipe-b-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [SKIP][157] ([i915#6095]) +72 other tests skip
+   [157]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-rc-ccs@pipe-b-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-rotation-180-y-tiled-gen12-mc-ccs:
+    - shard-mtlp:         NOTRUN -> [SKIP][158] ([i915#6095]) +4 other tests skip
+   [158]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_ccs@crc-primary-rotation-180-y-tiled-gen12-mc-ccs.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-mc-ccs@pipe-c-hdmi-a-1:
+    - shard-tglu:         NOTRUN -> [SKIP][159] ([i915#6095]) +64 other tests skip
+   [159]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-mc-ccs@pipe-c-hdmi-a-1.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc:
+    - shard-glk:          NOTRUN -> [SKIP][160] ([i915#17490] / [i915#17491]) +45 other tests skip
+   [160]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [SKIP][161] ([i915#14544] / [i915#6095])
+   [161]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [SKIP][162] ([i915#14098] / [i915#14544] / [i915#6095])
+   [162]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-a-edp-1:
+    - shard-mtlp:         [PASS][163] -> [FAIL][164] ([i915#17158])
+   [163]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-a-edp-1.html
+   [164]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-a-edp-1.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-b-edp-1:
+    - shard-mtlp:         [PASS][165] -> [INCOMPLETE][166] ([i915#15582])
+   [165]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-b-edp-1.html
+   [166]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-b-edp-1.html
+
+  * igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-2:
+    - shard-rkl:          [PASS][167] -> [INCOMPLETE][168] ([i915#15582]) +1 other test incomplete
+   [167]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-2.html
+   [168]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-c-hdmi-a-1:
+    - shard-dg2:          NOTRUN -> [SKIP][169] ([i915#6095]) +15 other tests skip
+   [169]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-c-hdmi-a-1.html
+
+  * igt@kms_ccs@crc-sprite-planes-basic-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-3:
+    - shard-dg2:          NOTRUN -> [SKIP][170] ([i915#10307] / [i915#6095]) +148 other tests skip
+   [170]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_ccs@crc-sprite-planes-basic-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-3.html
+
+  * igt@kms_ccs@missing-ccs-buffer-y-tiled-ccs@pipe-d-hdmi-a-1:
+    - shard-dg2:          NOTRUN -> [SKIP][171] ([i915#10307] / [i915#10434] / [i915#6095]) +1 other test skip
+   [171]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_ccs@missing-ccs-buffer-y-tiled-ccs@pipe-d-hdmi-a-1.html
+
+  * igt@kms_ccs@missing-ccs-buffer-yf-tiled-ccs@pipe-b-hdmi-a-1:
+    - shard-dg1:          NOTRUN -> [SKIP][172] ([i915#6095]) +195 other tests skip
+   [172]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_ccs@missing-ccs-buffer-yf-tiled-ccs@pipe-b-hdmi-a-1.html
+
+  * igt@kms_ccs@random-ccs-data-y-tiled-gen12-mc-ccs@pipe-b-hdmi-a-2:
+    - shard-glk10:        NOTRUN -> [SKIP][173] ([i915#17491]) +29 other tests skip
+   [173]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_ccs@random-ccs-data-y-tiled-gen12-mc-ccs@pipe-b-hdmi-a-2.html
+
+  * igt@kms_ccs@random-ccs-data-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-1:
+    - shard-glk:          NOTRUN -> [SKIP][174] ([i915#17491]) +122 other tests skip
+   [174]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_ccs@random-ccs-data-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-1.html
+
+  * igt@kms_cdclk@mode-rejected-max-dotclock:
+    - shard-glk:          NOTRUN -> [SKIP][175] ([i915#17550]) +1 other test skip
+   [175]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cdclk@mode-rejected-max-dotclock.html
+
+  * igt@kms_cdclk@mode-transition-all-outputs:
+    - shard-tglu:         NOTRUN -> [SKIP][176] ([i915#3742]) +1 other test skip
+   [176]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_cdclk@mode-transition-all-outputs.html
+
+  * igt@kms_cdclk@plane-scaling:
+    - shard-rkl:          NOTRUN -> [SKIP][177] ([i915#3742])
+   [177]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_cdclk@plane-scaling.html
+
+  * igt@kms_chamelium_color@ctm-0-75:
+    - shard-glk:          NOTRUN -> [SKIP][178] ([i915#17489]) +2 other tests skip
+   [178]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_chamelium_color@ctm-0-75.html
+
+  * igt@kms_chamelium_color@ctm-blue-to-red:
+    - shard-glk10:        NOTRUN -> [SKIP][179] ([i915#17489])
+   [179]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_chamelium_color@ctm-blue-to-red.html
+
+  * igt@kms_chamelium_color@ctm-limited-range:
+    - shard-tglu:         NOTRUN -> [SKIP][180] ([i915#17427]) +3 other tests skip
+   [180]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_chamelium_color@ctm-limited-range.html
+    - shard-mtlp:         NOTRUN -> [SKIP][181] ([i915#17427]) +4 other tests skip
+   [181]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_chamelium_color@ctm-limited-range.html
+    - shard-dg2:          NOTRUN -> [SKIP][182] ([i915#17427])
+   [182]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_chamelium_color@ctm-limited-range.html
+    - shard-dg1:          NOTRUN -> [SKIP][183] ([i915#17427])
+   [183]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_chamelium_color@ctm-limited-range.html
+
+  * igt@kms_chamelium_color@ctm-red-to-blue:
+    - shard-glk11:        NOTRUN -> [SKIP][184] ([i915#17489])
+   [184]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_color@ctm-red-to-blue.html
+
+  * igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim:
+    - shard-rkl:          NOTRUN -> [SKIP][185] ([i915#17427]) +1 other test skip
+   [185]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim.html
+
+  * igt@kms_chamelium_color_pipeline@plane-lut1d:
+    - shard-glk:          NOTRUN -> [SKIP][186] ([i915#17497]) +4 other tests skip
+   [186]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_chamelium_color_pipeline@plane-lut1d.html
+
+  * igt@kms_chamelium_color_pipeline@plane-lut1d-lut1d:
+    - shard-glk11:        NOTRUN -> [SKIP][187] ([i915#17497]) +1 other test skip
+   [187]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_color_pipeline@plane-lut1d-lut1d.html
+
+  * igt@kms_chamelium_color_pipeline@plane-lut1d-post-ctm3x4:
+    - shard-rkl:          NOTRUN -> [SKIP][188] ([i915#16471] / [i915#17427])
+   [188]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_color_pipeline@plane-lut1d-post-ctm3x4.html
+
+  * igt@kms_chamelium_color_pipeline@plane-lut1d-pre-ctm3x4:
+    - shard-tglu:         NOTRUN -> [SKIP][189] ([i915#16471] / [i915#17427]) +1 other test skip
+   [189]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_chamelium_color_pipeline@plane-lut1d-pre-ctm3x4.html
+
+  * igt@kms_chamelium_edid@dp-edid-change-during-suspend:
+    - shard-glk:          NOTRUN -> [SKIP][190] ([i915#17483]) +16 other tests skip
+   [190]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_chamelium_edid@dp-edid-change-during-suspend.html
+
+  * igt@kms_chamelium_edid@hdmi-edid-stress-resolution-non-4k:
+    - shard-dg2:          NOTRUN -> [SKIP][191] ([i915#11151] / [i915#7828]) +2 other tests skip
+   [191]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_chamelium_edid@hdmi-edid-stress-resolution-non-4k.html
+
+  * igt@kms_chamelium_edid@vga-edid-read:
+    - shard-glk10:        NOTRUN -> [SKIP][192] ([i915#17483])
+   [192]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_chamelium_edid@vga-edid-read.html
+
+  * igt@kms_chamelium_frames@dp-frame-dump:
+    - shard-dg1:          NOTRUN -> [SKIP][193] ([i915#11151] / [i915#7828])
+   [193]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_chamelium_frames@dp-frame-dump.html
+
+  * igt@kms_chamelium_frames@hdmi-crc-nonplanar-formats:
+    - shard-glk11:        NOTRUN -> [SKIP][194] ([i915#17483])
+   [194]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_frames@hdmi-crc-nonplanar-formats.html
+
+  * igt@kms_chamelium_hpd@dp-hpd-after-runtime-suspend-d3hot:
+    - shard-dg2:          NOTRUN -> [SKIP][195] ([i915#11151])
+   [195]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_chamelium_hpd@dp-hpd-after-runtime-suspend-d3hot.html
+    - shard-rkl:          NOTRUN -> [SKIP][196] ([i915#11151]) +1 other test skip
+   [196]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_hpd@dp-hpd-after-runtime-suspend-d3hot.html
+
+  * igt@kms_chamelium_hpd@dp-hpd-enable-disable-mode:
+    - shard-rkl:          NOTRUN -> [SKIP][197] ([i915#11151] / [i915#7828]) +7 other tests skip
+   [197]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_hpd@dp-hpd-enable-disable-mode.html
+    - shard-tglu:         NOTRUN -> [SKIP][198] ([i915#11151] / [i915#7828]) +7 other tests skip
+   [198]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_chamelium_hpd@dp-hpd-enable-disable-mode.html
+
+  * igt@kms_chamelium_hpd@dp-hpd-storm-disable:
+    - shard-mtlp:         NOTRUN -> [SKIP][199] ([i915#11151] / [i915#7828]) +1 other test skip
+   [199]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_chamelium_hpd@dp-hpd-storm-disable.html
+
+  * igt@kms_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709-lim-lut1d:
+    - shard-glk:          NOTRUN -> [SKIP][200] ([i915#17510]) +3 other tests skip
+   [200]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709-lim-lut1d.html
+
+  * igt@kms_color_pipeline@plane-lut1d-ctm3x4:
+    - shard-glk11:        NOTRUN -> [SKIP][201] ([i915#17510])
+   [201]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_color_pipeline@plane-lut1d-ctm3x4.html
+
+  * igt@kms_color_pipeline@plane-lut1d-lut1d:
+    - shard-glk10:        NOTRUN -> [SKIP][202] ([i915#17510])
+   [202]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_color_pipeline@plane-lut1d-lut1d.html
+
+  * igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-c-plane-4:
+    - shard-rkl:          NOTRUN -> [SKIP][203] ([i915#16990]) +5 other tests skip
+   [203]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-c-plane-4.html
+
+  * igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-d-plane-4:
+    - shard-dg2:          NOTRUN -> [SKIP][204] ([i915#16990]) +7 other tests skip
+   [204]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-d-plane-4.html
+
+  * igt@kms_content_protection@atomic:
+    - shard-glk:          NOTRUN -> [SKIP][205] ([i915#17508]) +2 other tests skip
+   [205]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_content_protection@atomic.html
+
+  * igt@kms_content_protection@atomic-dpms@pipe-a-dp-2:
+    - shard-dg2:          NOTRUN -> [FAIL][206] ([i915#15539])
+   [206]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_content_protection@atomic-dpms@pipe-a-dp-2.html
+
+  * igt@kms_content_protection@dp-mst-lic-type-1:
+    - shard-glk10:        NOTRUN -> [SKIP][207] ([i915#17502])
+   [207]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_content_protection@dp-mst-lic-type-1.html
+
+  * igt@kms_content_protection@dp-mst-type-0:
+    - shard-glk11:        NOTRUN -> [SKIP][208] ([i915#17502])
+   [208]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_content_protection@dp-mst-type-0.html
+
+  * igt@kms_content_protection@dp-mst-type-0-hdcp14:
+    - shard-glk:          NOTRUN -> [SKIP][209] ([i915#17502])
+   [209]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_content_protection@dp-mst-type-0-hdcp14.html
+
+  * igt@kms_content_protection@dp-mst-type-1:
+    - shard-dg2:          NOTRUN -> [SKIP][210] ([i915#15330] / [i915#3299])
+   [210]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-6/igt@kms_content_protection@dp-mst-type-1.html
+    - shard-rkl:          NOTRUN -> [SKIP][211] ([i915#15330] / [i915#3116])
+   [211]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_content_protection@dp-mst-type-1.html
+
+  * igt@kms_content_protection@legacy:
+    - shard-rkl:          NOTRUN -> [SKIP][212] ([i915#15865]) +2 other tests skip
+   [212]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_content_protection@legacy.html
+
+  * igt@kms_content_protection@srm:
+    - shard-mtlp:         NOTRUN -> [SKIP][213] ([i915#15865]) +1 other test skip
+   [213]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_content_protection@srm.html
+
+  * igt@kms_content_protection@suspend-resume:
+    - shard-glk11:        NOTRUN -> [SKIP][214] ([i915#17508])
+   [214]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_content_protection@suspend-resume.html
+    - shard-tglu:         NOTRUN -> [SKIP][215] ([i915#15865]) +1 other test skip
+   [215]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_content_protection@suspend-resume.html
+
+  * igt@kms_cursor_crc@cursor-offscreen-512x512:
+    - shard-glk:          NOTRUN -> [SKIP][216] ([i915#17533])
+   [216]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-offscreen-512x512.html
+
+  * igt@kms_cursor_crc@cursor-onscreen-32x32:
+    - shard-tglu:         NOTRUN -> [SKIP][217] ([i915#3555]) +2 other tests skip
+   [217]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_cursor_crc@cursor-onscreen-32x32.html
+
+  * igt@kms_cursor_crc@cursor-onscreen-512x170:
+    - shard-glk10:        NOTRUN -> [SKIP][218] ([i915#17533])
+   [218]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_cursor_crc@cursor-onscreen-512x170.html
+
+  * igt@kms_cursor_crc@cursor-onscreen-max-size:
+    - shard-mtlp:         NOTRUN -> [SKIP][219] ([i915#3555] / [i915#8814]) +1 other test skip
+   [219]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_cursor_crc@cursor-onscreen-max-size.html
+
+  * igt@kms_cursor_crc@cursor-random-128x42@pipe-c-hdmi-a-1:
+    - shard-rkl:          NOTRUN -> [FAIL][220] ([i915#13566]) +10 other tests fail
+   [220]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_cursor_crc@cursor-random-128x42@pipe-c-hdmi-a-1.html
+
+  * igt@kms_cursor_crc@cursor-random-32x10:
+    - shard-glk10:        NOTRUN -> [SKIP][221] ([i915#17504])
+   [221]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_cursor_crc@cursor-random-32x10.html
+
+  * igt@kms_cursor_crc@cursor-random-32x32:
+    - shard-glk:          NOTRUN -> [SKIP][222] ([i915#17504]) +5 other tests skip
+   [222]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_cursor_crc@cursor-random-32x32.html
+
+  * igt@kms_cursor_crc@cursor-random-512x170:
+    - shard-tglu:         NOTRUN -> [SKIP][223] ([i915#13049])
+   [223]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_cursor_crc@cursor-random-512x170.html
+
+  * igt@kms_cursor_crc@cursor-random-512x512:
+    - shard-rkl:          NOTRUN -> [SKIP][224] ([i915#13049])
+   [224]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_cursor_crc@cursor-random-512x512.html
+
+  * igt@kms_cursor_crc@cursor-rapid-movement-256x85:
+    - shard-mtlp:         NOTRUN -> [SKIP][225] ([i915#8814])
+   [225]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_cursor_crc@cursor-rapid-movement-256x85.html
+
+  * igt@kms_cursor_crc@cursor-rapid-movement-512x170:
+    - shard-glk11:        NOTRUN -> [SKIP][226] ([i915#17533])
+   [226]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_cursor_crc@cursor-rapid-movement-512x170.html
+
+  * igt@kms_cursor_crc@cursor-sliding-128x42:
+    - shard-rkl:          [PASS][227] -> [FAIL][228] ([i915#13566])
+   [227]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-8/igt@kms_cursor_crc@cursor-sliding-128x42.html
+   [228]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_cursor_crc@cursor-sliding-128x42.html
+
+  * igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d-hdmi-a-1:
+    - shard-tglu:         [PASS][229] -> [FAIL][230] ([i915#13566]) +10 other tests fail
+   [229]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-5/igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d-hdmi-a-1.html
+   [230]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d-hdmi-a-1.html
+
+  * igt@kms_cursor_crc@cursor-sliding-32x10:
+    - shard-glk11:        NOTRUN -> [SKIP][231] ([i915#17504])
+   [231]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_cursor_crc@cursor-sliding-32x10.html
+
+  * igt@kms_cursor_crc@cursor-suspend:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][232] ([i915#12358] / [i915#13356] / [i915#14152] / [i915#7882])
+   [232]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-suspend.html
+
+  * igt@kms_cursor_crc@cursor-suspend@pipe-a-hdmi-a-1:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][233] ([i915#12358] / [i915#13356] / [i915#14152])
+   [233]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-suspend@pipe-a-hdmi-a-1.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic:
+    - shard-rkl:          NOTRUN -> [SKIP][234] ([i915#4103])
+   [234]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic.html
+    - shard-mtlp:         NOTRUN -> [SKIP][235] ([i915#16119] / [i915#4213])
+   [235]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - shard-glk:          NOTRUN -> [SKIP][236] ([i915#17457]) +1 other test skip
+   [236]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+
+  * igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions:
+    - shard-mtlp:         NOTRUN -> [SKIP][237] ([i915#17428] / [i915#9809]) +3 other tests skip
+   [237]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions.html
+
+  * igt@kms_cursor_legacy@cursorb-vs-flipb-varying-size:
+    - shard-dg2:          NOTRUN -> [SKIP][238] ([i915#13046] / [i915#17454] / [i915#5354]) +1 other test skip
+   [238]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_cursor_legacy@cursorb-vs-flipb-varying-size.html
+
+  * igt@kms_dirtyfb@drrs-dirtyfb-ioctl:
+    - shard-glk:          NOTRUN -> [SKIP][239] ([i915#17515])
+   [239]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_dirtyfb@drrs-dirtyfb-ioctl.html
+
+  * igt@kms_dither@fb-8bpc-vs-panel-6bpc:
+    - shard-rkl:          NOTRUN -> [SKIP][240] ([i915#3555] / [i915#3804])
+   [240]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_dither@fb-8bpc-vs-panel-6bpc.html
+
+  * igt@kms_dither@fb-8bpc-vs-panel-6bpc@pipe-a-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [SKIP][241] ([i915#3804])
+   [241]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_dither@fb-8bpc-vs-panel-6bpc@pipe-a-hdmi-a-2.html
+
+  * igt@kms_dp_aux_dev@basic:
+    - shard-dg2:          [PASS][242] -> [SKIP][243] ([i915#1257])
+   [242]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_dp_aux_dev@basic.html
+   [243]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_dp_aux_dev@basic.html
+    - shard-glk:          NOTRUN -> [SKIP][244] ([i915#17538])
+   [244]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_dp_aux_dev@basic.html
+
+  * igt@kms_dp_link_training@non-uhbr-mst:
+    - shard-dg2:          NOTRUN -> [SKIP][245] ([i915#17289])
+   [245]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_dp_link_training@non-uhbr-mst.html
+    - shard-rkl:          NOTRUN -> [SKIP][246] ([i915#17289])
+   [246]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_dp_link_training@non-uhbr-mst.html
+    - shard-dg1:          NOTRUN -> [SKIP][247] ([i915#17289])
+   [247]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_dp_link_training@non-uhbr-mst.html
+    - shard-tglu:         NOTRUN -> [SKIP][248] ([i915#17289])
+   [248]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_dp_link_training@non-uhbr-mst.html
+    - shard-mtlp:         NOTRUN -> [SKIP][249] ([i915#17289])
+   [249]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_dp_link_training@non-uhbr-mst.html
+
+  * igt@kms_dp_link_training@non-uhbr-mst-direct-train:
+    - shard-rkl:          NOTRUN -> [SKIP][250] ([i915#17287])
+   [250]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_dp_link_training@non-uhbr-mst-direct-train.html
+
+  * igt@kms_dp_link_training@non-uhbr-mst-tbtalt-train:
+    - shard-tglu:         NOTRUN -> [SKIP][251] ([i915#17291])
+   [251]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_dp_link_training@non-uhbr-mst-tbtalt-train.html
+    - shard-glk:          NOTRUN -> [SKIP][252] ([i915#17616])
+   [252]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_dp_link_training@non-uhbr-mst-tbtalt-train.html
+
+  * igt@kms_dp_link_training@non-uhbr-sst:
+    - shard-glk10:        NOTRUN -> [SKIP][253] ([i915#17664])
+   [253]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_dp_link_training@non-uhbr-sst.html
+
+  * igt@kms_dp_link_training@non-uhbr-sst-direct-train:
+    - shard-rkl:          NOTRUN -> [SKIP][254] ([i915#17286])
+   [254]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_dp_link_training@non-uhbr-sst-direct-train.html
+
+  * igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train:
+    - shard-mtlp:         NOTRUN -> [SKIP][255] ([i915#17290])
+   [255]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train.html
+    - shard-rkl:          NOTRUN -> [SKIP][256] ([i915#17290])
+   [256]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train.html
+
+  * igt@kms_dp_linktrain_fallback@dp-fallback:
+    - shard-dg2:          NOTRUN -> [SKIP][257] ([i915#16867])
+   [257]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_dp_linktrain_fallback@dp-fallback.html
+
+  * igt@kms_dp_linktrain_fallback@dsc-fallback:
+    - shard-glk10:        NOTRUN -> [SKIP][258] ([i915#17680])
+   [258]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_dp_linktrain_fallback@dsc-fallback.html
+
+  * igt@kms_dsc@dsc-basic:
+    - shard-glk11:        NOTRUN -> [SKIP][259] ([i915#17458]) +1 other test skip
+   [259]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_dsc@dsc-fractional-bpp-ultrajoiner:
+    - shard-glk:          NOTRUN -> [SKIP][260] ([i915#17458]) +5 other tests skip
+   [260]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_dsc@dsc-fractional-bpp-ultrajoiner.html
+
+  * igt@kms_dsc@dsc-with-bpc:
+    - shard-rkl:          NOTRUN -> [SKIP][261] ([i915#16361]) +1 other test skip
+   [261]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_dsc@dsc-with-bpc.html
+
+  * igt@kms_dsc@dsc-with-output-formats:
+    - shard-tglu:         NOTRUN -> [SKIP][262] ([i915#16361]) +2 other tests skip
+   [262]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_dsc@dsc-with-output-formats.html
+
+  * igt@kms_fbcon_fbt@fbc-suspend:
+    - shard-mtlp:         [PASS][263] -> [FAIL][264] ([i915#17189] / [i915#17349])
+   [263]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-7/igt@kms_fbcon_fbt@fbc-suspend.html
+   [264]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_fbcon_fbt@fbc-suspend.html
+    - shard-glk10:        NOTRUN -> [INCOMPLETE][265] ([i915#13356] / [i915#9878])
+   [265]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_fbcon_fbt@fbc-suspend.html
+    - shard-rkl:          [PASS][266] -> [INCOMPLETE][267] ([i915#9878])
+   [266]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_fbcon_fbt@fbc-suspend.html
+   [267]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_fbcon_fbt@fbc-suspend.html
+
+  * igt@kms_fbcon_fbt@psr:
+    - shard-tglu:         NOTRUN -> [SKIP][268] ([i915#16680])
+   [268]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_fbcon_fbt@psr.html
+
+  * igt@kms_feature_discovery@display-3x:
+    - shard-rkl:          NOTRUN -> [SKIP][269] ([i915#16081])
+   [269]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_feature_discovery@display-3x.html
+
+  * igt@kms_feature_discovery@hdr:
+    - shard-dg2:          NOTRUN -> [SKIP][270] ([i915#16600])
+   [270]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_feature_discovery@hdr.html
+    - shard-rkl:          NOTRUN -> [SKIP][271] ([i915#16600])
+   [271]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_feature_discovery@hdr.html
+    - shard-dg1:          NOTRUN -> [SKIP][272] ([i915#16600])
+   [272]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_feature_discovery@hdr.html
+    - shard-tglu:         NOTRUN -> [SKIP][273] ([i915#16600])
+   [273]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_feature_discovery@hdr.html
+    - shard-mtlp:         NOTRUN -> [SKIP][274] ([i915#16600])
+   [274]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_feature_discovery@hdr.html
+
+  * igt@kms_feature_discovery@vrr:
+    - shard-glk:          NOTRUN -> [SKIP][275] ([i915#17539]) +1 other test skip
+   [275]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_feature_discovery@vrr.html
+
+  * igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible:
+    - shard-tglu:         NOTRUN -> [SKIP][276] ([i915#9934])
+   [276]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible.html
+
+  * igt@kms_flip@2x-modeset-vs-vblank-race:
+    - shard-tglu:         NOTRUN -> [SKIP][277] ([i915#3637] / [i915#9934]) +7 other tests skip
+   [277]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_flip@2x-modeset-vs-vblank-race.html
+
+  * igt@kms_flip@2x-plain-flip:
+    - shard-rkl:          NOTRUN -> [SKIP][278] ([i915#9934]) +6 other tests skip
+   [278]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_flip@2x-plain-flip.html
+
+  * igt@kms_flip@2x-plain-flip-ts-check:
+    - shard-mtlp:         NOTRUN -> [SKIP][279] ([i915#3637] / [i915#9934])
+   [279]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_flip@2x-plain-flip-ts-check.html
+
+  * igt@kms_flip@2x-plain-flip-ts-check-interruptible:
+    - shard-dg2:          NOTRUN -> [SKIP][280] ([i915#9934])
+   [280]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_flip@2x-plain-flip-ts-check-interruptible.html
+
+  * igt@kms_flip@flip-vs-fences-interruptible:
+    - shard-dg2:          NOTRUN -> [SKIP][281] ([i915#8381])
+   [281]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_flip@flip-vs-fences-interruptible.html
+
+  * igt@kms_flip@flip-vs-suspend:
+    - shard-rkl:          [PASS][282] -> [INCOMPLETE][283] ([i915#16276] / [i915#6113])
+   [282]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-8/igt@kms_flip@flip-vs-suspend.html
+   [283]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_flip@flip-vs-suspend.html
+
+  * igt@kms_flip@flip-vs-suspend@a-hdmi-a2:
+    - shard-rkl:          NOTRUN -> [INCOMPLETE][284] ([i915#16276] / [i915#6113])
+   [284]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_flip@flip-vs-suspend@a-hdmi-a2.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-64bpp-4tile-upscaling:
+    - shard-glk10:        NOTRUN -> [SKIP][285] ([i915#17484])
+   [285]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-64bpp-4tile-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-yftileccs-to-64bpp-yftile-upscaling:
+    - shard-glk11:        NOTRUN -> [SKIP][286] ([i915#17493])
+   [286]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_flip_scaled_crc@flip-32bpp-yftileccs-to-64bpp-yftile-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-ytile-to-32bpp-ytilegen12rcccs-downscaling:
+    - shard-dg2:          NOTRUN -> [SKIP][287] ([i915#15643] / [i915#5190]) +1 other test skip
+   [287]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_flip_scaled_crc@flip-32bpp-ytile-to-32bpp-ytilegen12rcccs-downscaling.html
+    - shard-mtlp:         NOTRUN -> [SKIP][288] ([i915#15643]) +1 other test skip
+   [288]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_flip_scaled_crc@flip-32bpp-ytile-to-32bpp-ytilegen12rcccs-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling:
+    - shard-glk:          NOTRUN -> [SKIP][289] ([i915#17522]) +3 other tests skip
+   [289]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling:
+    - shard-rkl:          NOTRUN -> [SKIP][290] ([i915#14544] / [i915#15643])
+   [290]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling.html
+    - shard-dg1:          NOTRUN -> [SKIP][291] ([i915#15643])
+   [291]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-16bpp-4tile-upscaling:
+    - shard-rkl:          NOTRUN -> [SKIP][292] ([i915#15643]) +3 other tests skip
+   [292]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-16bpp-4tile-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling:
+    - shard-tglu:         NOTRUN -> [SKIP][293] ([i915#15643]) +1 other test skip
+   [293]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tiledg2rcccs-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-linear-to-32bpp-linear-upscaling:
+    - shard-glk10:        NOTRUN -> [SKIP][294] ([i915#17522]) +1 other test skip
+   [294]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_flip_scaled_crc@flip-64bpp-linear-to-32bpp-linear-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilercccs-downscaling:
+    - shard-glk:          NOTRUN -> [SKIP][295] ([i915#17493]) +3 other tests skip
+   [295]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilercccs-downscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-p010-4tile-to-p016-4tile:
+    - shard-glk:          NOTRUN -> [SKIP][296] ([i915#17484]) +1 other test skip
+   [296]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_flip_scaled_crc@flip-p010-4tile-to-p016-4tile.html
+
+  * igt@kms_frontbuffer_tracking@fbc-1p-offscreen-pri-shrfb-draw-mmap-wc:
+    - shard-dg2:          NOTRUN -> [SKIP][297] ([i915#15104] / [i915#15990])
+   [297]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_tracking@fbc-1p-offscreen-pri-shrfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt:
+    - shard-dg2:          NOTRUN -> [SKIP][298] ([i915#15991] / [i915#5354]) +9 other tests skip
+   [298]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html
+    - shard-dg1:          NOTRUN -> [SKIP][299] ([i915#17428]) +10 other tests skip
+   [299]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-17/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbc-2p-primscrn-pri-indfb-draw-mmap-gtt:
+    - shard-rkl:          NOTRUN -> [SKIP][300] ([i915#14544] / [i915#17428] / [i915#1825])
+   [300]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbc-2p-primscrn-pri-indfb-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@fbc-suspend:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][301] ([i915#10056] / [i915#13356] / [i915#16593])
+   [301]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_frontbuffer_tracking@fbc-suspend.html
+
+  * igt@kms_frontbuffer_tracking@fbc-tiling-4:
+    - shard-glk:          NOTRUN -> [SKIP][302] ([i915#17559])
+   [302]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_frontbuffer_tracking@fbc-tiling-4.html
+    - shard-rkl:          NOTRUN -> [SKIP][303] ([i915#5439]) +1 other test skip
+   [303]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_frontbuffer_tracking@fbc-tiling-4.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-indfb-msflip-blt:
+    - shard-dg2:          NOTRUN -> [SKIP][304] ([i915#15989]) +1 other test skip
+   [304]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-indfb-msflip-blt.html
+    - shard-dg1:          NOTRUN -> [SKIP][305] ([i915#15989]) +1 other test skip
+   [305]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-indfb-msflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-pri-shrfb-draw-mmap-wc:
+    - shard-rkl:          [PASS][306] -> [SKIP][307] ([i915#15989]) +9 other tests skip
+   [306]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-pri-shrfb-draw-mmap-wc.html
+   [307]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-pri-shrfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-cur-indfb-draw-pwrite:
+    - shard-rkl:          NOTRUN -> [SKIP][308] ([i915#17428]) +78 other tests skip
+   [308]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-cur-indfb-draw-pwrite.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-2p-scndscrn-shrfb-plflip-blt:
+    - shard-tglu:         NOTRUN -> [SKIP][309] ([i915#17428]) +83 other tests skip
+   [309]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@fbchdr-2p-scndscrn-shrfb-plflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-gtt:
+    - shard-glk:          [PASS][310] -> [SKIP][311] ([i915#17517]) +4 other tests skip
+   [310]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk8/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-gtt.html
+   [311]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-suspend:
+    - shard-glk10:        NOTRUN -> [INCOMPLETE][312] ([i915#13356] / [i915#16056] / [i915#16593])
+   [312]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbchdr-suspend.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-tiling-4:
+    - shard-rkl:          NOTRUN -> [SKIP][313] ([i915#14544] / [i915#5439])
+   [313]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbchdr-tiling-4.html
+    - shard-glk11:        NOTRUN -> [SKIP][314] ([i915#17559])
+   [314]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_frontbuffer_tracking@fbchdr-tiling-4.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-tiling-y:
+    - shard-mtlp:         NOTRUN -> [SKIP][315] ([i915#10055])
+   [315]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_frontbuffer_tracking@fbchdr-tiling-y.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-1p-primscrn-pri-indfb-draw-mmap-cpu:
+    - shard-dg1:          NOTRUN -> [SKIP][316] ([i915#15102]) +1 other test skip
+   [316]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_frontbuffer_tracking@fbcpsr-1p-primscrn-pri-indfb-draw-mmap-cpu.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-1p-shrfb-fliptrack-mmap-gtt:
+    - shard-mtlp:         NOTRUN -> [SKIP][317] ([i915#15990] / [i915#8708]) +1 other test skip
+   [317]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_frontbuffer_tracking@fbcpsr-1p-shrfb-fliptrack-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-cur-indfb-draw-mmap-gtt:
+    - shard-rkl:          NOTRUN -> [SKIP][318] ([i915#17428] / [i915#1825]) +10 other tests skip
+   [318]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-cur-indfb-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-indfb-plflip-blt:
+    - shard-glk11:        NOTRUN -> [SKIP][319] ([i915#17482]) +32 other tests skip
+   [319]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-indfb-plflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-indfb-draw-mmap-wc:
+    - shard-dg2:          NOTRUN -> [SKIP][320] ([i915#15990] / [i915#8708]) +4 other tests skip
+   [320]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-indfb-draw-mmap-wc.html
+    - shard-dg1:          NOTRUN -> [SKIP][321] ([i915#15990] / [i915#8708]) +2 other tests skip
+   [321]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-indfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-onoff:
+    - shard-glk10:        NOTRUN -> [SKIP][322] ([i915#17482]) +23 other tests skip
+   [322]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-onoff.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-rte:
+    - shard-rkl:          NOTRUN -> [SKIP][323] ([i915#15102]) +39 other tests skip
+   [323]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-rte.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-2p-scndscrn-cur-indfb-onoff:
+    - shard-mtlp:         NOTRUN -> [SKIP][324] ([i915#15991] / [i915#17428]) +15 other tests skip
+   [324]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_frontbuffer_tracking@fbcpsrhdr-2p-scndscrn-cur-indfb-onoff.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-farfromfence-mmap-gtt:
+    - shard-mtlp:         NOTRUN -> [SKIP][325] ([i915#15990]) +6 other tests skip
+   [325]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_frontbuffer_tracking@fbcpsrhdr-farfromfence-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary:
+    - shard-mtlp:         NOTRUN -> [SKIP][326] ([i915#15989]) +12 other tests skip
+   [326]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsrhdr-rgb565-draw-blt:
+    - shard-rkl:          NOTRUN -> [SKIP][327] ([i915#14544] / [i915#15102]) +4 other tests skip
+   [327]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsrhdr-rgb565-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-shrfb-draw-mmap-gtt:
+    - shard-tglu:         NOTRUN -> [SKIP][328] ([i915#15989]) +20 other tests skip
+   [328]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-shrfb-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-cpu:
+    - shard-dg2:          [PASS][329] -> [SKIP][330] ([i915#15989]) +15 other tests skip
+   [329]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-cpu.html
+   [330]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-cpu.html
+
+  * igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-wc:
+    - shard-dg2:          NOTRUN -> [SKIP][331] ([i915#15990]) +10 other tests skip
+   [331]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-wc.html
+    - shard-dg1:          NOTRUN -> [SKIP][332] ([i915#15990]) +6 other tests skip
+   [332]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-blt:
+    - shard-rkl:          NOTRUN -> [SKIP][333] ([i915#14544] / [i915#17428]) +4 other tests skip
+   [333]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-blt.html
+
+  * igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-mmap-wc:
+    - shard-glk:          NOTRUN -> [SKIP][334] ([i915#17517]) +64 other tests skip
+   [334]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@hdr-rgb101010-draw-pwrite:
+    - shard-rkl:          NOTRUN -> [SKIP][335] ([i915#15989]) +16 other tests skip
+   [335]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_frontbuffer_tracking@hdr-rgb101010-draw-pwrite.html
+
+  * igt@kms_frontbuffer_tracking@pipe-fbc-rte:
+    - shard-tglu:         NOTRUN -> [SKIP][336] ([i915#9766])
+   [336]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@pipe-fbc-rte.html
+    - shard-glk10:        NOTRUN -> [SKIP][337] ([i915#17534])
+   [337]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@pipe-fbc-rte.html
+
+  * igt@kms_frontbuffer_tracking@psr-1p-pri-indfb-multidraw:
+    - shard-glk:          NOTRUN -> [SKIP][338] ([i915#17482]) +133 other tests skip
+   [338]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_frontbuffer_tracking@psr-1p-pri-indfb-multidraw.html
+
+  * igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-wc:
+    - shard-mtlp:         NOTRUN -> [SKIP][339] ([i915#15991] / [i915#17428] / [i915#1825]) +15 other tests skip
+   [339]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@psr-rgb565-draw-mmap-gtt:
+    - shard-tglu:         NOTRUN -> [SKIP][340] ([i915#15102]) +42 other tests skip
+   [340]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_frontbuffer_tracking@psr-rgb565-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@psrhdr-1p-primscrn-cur-indfb-move:
+    - shard-dg2:          NOTRUN -> [SKIP][341] ([i915#15102]) +4 other tests skip
+   [341]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_tracking@psrhdr-1p-primscrn-cur-indfb-move.html
+
+  * igt@kms_frontbuffer_tracking@psrhdr-2p-primscrn-pri-shrfb-draw-mmap-cpu:
+    - shard-dg2:          NOTRUN -> [SKIP][342] ([i915#15991]) +10 other tests skip
+   [342]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_frontbuffer_tracking@psrhdr-2p-primscrn-pri-shrfb-draw-mmap-cpu.html
+
+  * igt@kms_hdmi_audio_bw@audio-bw-hblank160:
+    - shard-glk:          NOTRUN -> [FAIL][343] ([i915#17102])
+   [343]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_hdmi_audio_bw@audio-bw-hblank160.html
+
+  * igt@kms_hdmi_audio_bw@suspend-disk-audio-recovery:
+    - shard-rkl:          NOTRUN -> [SKIP][344] ([i915#17964])
+   [344]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_hdmi_audio_bw@suspend-disk-audio-recovery.html
+    - shard-glk:          NOTRUN -> [SKIP][345] ([i915#17964])
+   [345]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_hdmi_audio_bw@suspend-disk-audio-recovery.html
+
+  * igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery:
+    - shard-tglu:         [PASS][346] -> [WARN][347] ([i915#17966])
+   [346]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-3/igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery.html
+   [347]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery.html
+
+  * igt@kms_hdr@bpc-switch:
+    - shard-dg2:          [PASS][348] -> [SKIP][349] ([i915#16518] / [i915#3555] / [i915#8228])
+   [348]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_hdr@bpc-switch.html
+   [349]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_hdr@bpc-switch.html
+
+  * igt@kms_hdr@bpc-switch-suspend:
+    - shard-rkl:          NOTRUN -> [SKIP][350] ([i915#16644] / [i915#3555] / [i915#8228])
+   [350]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_hdr@bpc-switch-suspend.html
+
+  * igt@kms_hdr@brightness-with-hdr:
+    - shard-tglu:         NOTRUN -> [SKIP][351] ([i915#12713])
+   [351]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_hdr@brightness-with-hdr.html
+
+  * igt@kms_hdr@invalid-metadata-sizes:
+    - shard-tglu:         NOTRUN -> [SKIP][352] ([i915#3555] / [i915#8228]) +1 other test skip
+   [352]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_hdr@invalid-metadata-sizes.html
+    - shard-glk11:        NOTRUN -> [SKIP][353] ([i915#17498])
+   [353]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_hdr@invalid-metadata-sizes.html
+
+  * igt@kms_hdr@static-toggle:
+    - shard-rkl:          [PASS][354] -> [SKIP][355] ([i915#16644] / [i915#3555] / [i915#8228])
+   [354]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_hdr@static-toggle.html
+   [355]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_hdr@static-toggle.html
+
+  * igt@kms_hdr@static-toggle-dpms:
+    - shard-glk:          NOTRUN -> [SKIP][356] ([i915#17498]) +2 other tests skip
+   [356]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_hdr@static-toggle-dpms.html
+
+  * igt@kms_joiner@basic-big-joiner:
+    - shard-glk:          NOTRUN -> [SKIP][357] ([i915#17512]) +1 other test skip
+   [357]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_joiner@basic-big-joiner.html
+
+  * igt@kms_joiner@basic-force-big-joiner:
+    - shard-dg2:          NOTRUN -> [SKIP][358] ([i915#15459])
+   [358]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_joiner@basic-force-big-joiner.html
+    - shard-rkl:          NOTRUN -> [SKIP][359] ([i915#15459])
+   [359]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_joiner@basic-force-big-joiner.html
+
+  * igt@kms_joiner@basic-force-ultra-joiner:
+    - shard-glk:          NOTRUN -> [SKIP][360] ([i915#17567]) +2 other tests skip
+   [360]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_joiner@basic-force-ultra-joiner.html
+
+  * igt@kms_joiner@invalid-modeset-big-joiner:
+    - shard-tglu:         NOTRUN -> [SKIP][361] ([i915#15460])
+   [361]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_joiner@invalid-modeset-big-joiner.html
+
+  * igt@kms_joiner@invalid-modeset-force-big-joiner:
+    - shard-glk11:        NOTRUN -> [SKIP][362] ([i915#17678])
+   [362]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_joiner@invalid-modeset-force-big-joiner.html
+
+  * igt@kms_mst@mst-suspend-read-crc:
+    - shard-glk:          NOTRUN -> [SKIP][363] ([i915#17579])
+   [363]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_mst@mst-suspend-read-crc.html
+    - shard-rkl:          NOTRUN -> [SKIP][364] ([i915#16451])
+   [364]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_mst@mst-suspend-read-crc.html
+
+  * igt@kms_panel_fitting@atomic-fastset:
+    - shard-rkl:          NOTRUN -> [SKIP][365] ([i915#6301])
+   [365]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_panel_fitting@atomic-fastset.html
+
+  * igt@kms_panel_fitting@legacy:
+    - shard-glk11:        NOTRUN -> [SKIP][366] ([i915#17577])
+   [366]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_panel_fitting@legacy.html
+
+  * igt@kms_pipe_b_c_ivb@disable-pipe-b-enable-pipe-c:
+    - shard-glk:          NOTRUN -> [SKIP][367] ([i915#17540])
+   [367]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_pipe_b_c_ivb@disable-pipe-b-enable-pipe-c.html
+
+  * igt@kms_pipe_crc_basic@suspend-read-crc:
+    - shard-rkl:          NOTRUN -> [INCOMPLETE][368] ([i915#12756] / [i915#13476])
+   [368]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pipe_crc_basic@suspend-read-crc.html
+
+  * igt@kms_pipe_crc_basic@suspend-read-crc@pipe-a-hdmi-a-2:
+    - shard-rkl:          NOTRUN -> [INCOMPLETE][369] ([i915#13476])
+   [369]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pipe_crc_basic@suspend-read-crc@pipe-a-hdmi-a-2.html
+
+  * igt@kms_pipe_stress@stress-xrgb8888-4tiled:
+    - shard-glk11:        NOTRUN -> [SKIP][370] ([i915#17601])
+   [370]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pipe_stress@stress-xrgb8888-4tiled.html
+
+  * igt@kms_pipe_stress@stress-xrgb8888-untiled:
+    - shard-glk:          NOTRUN -> [DMESG-FAIL][371] ([i915#118])
+   [371]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_pipe_stress@stress-xrgb8888-untiled.html
+
+  * igt@kms_pipe_stress@stress-xrgb8888-yftiled:
+    - shard-tglu:         NOTRUN -> [SKIP][372] ([i915#14712]) +1 other test skip
+   [372]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_pipe_stress@stress-xrgb8888-yftiled.html
+    - shard-glk10:        NOTRUN -> [DMESG-WARN][373] ([i915#118])
+   [373]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pipe_stress@stress-xrgb8888-yftiled.html
+
+  * igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier:
+    - shard-glk10:        NOTRUN -> [SKIP][374] ([i915#17479]) +1 other test skip
+   [374]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier.html
+    - shard-mtlp:         NOTRUN -> [SKIP][375] ([i915#15709])
+   [375]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier.html
+
+  * igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier-source-clamping:
+    - shard-tglu:         NOTRUN -> [SKIP][376] ([i915#15709]) +1 other test skip
+   [376]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier-source-clamping.html
+    - shard-glk11:        NOTRUN -> [SKIP][377] ([i915#17479]) +1 other test skip
+   [377]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier-source-clamping.html
+
+  * igt@kms_plane@pixel-format-4-tiled-dg2-rc-ccs-modifier:
+    - shard-rkl:          NOTRUN -> [SKIP][378] ([i915#14544] / [i915#15709])
+   [378]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_plane@pixel-format-4-tiled-dg2-rc-ccs-modifier.html
+
+  * igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-modifier-source-clamping:
+    - shard-glk:          NOTRUN -> [SKIP][379] ([i915#17479]) +9 other tests skip
+   [379]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-modifier-source-clamping.html
+
+  * igt@kms_plane@pixel-format-x-tiled-modifier@pipe-a-plane-7:
+    - shard-tglu:         NOTRUN -> [SKIP][380] ([i915#16386]) +3 other tests skip
+   [380]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_plane@pixel-format-x-tiled-modifier@pipe-a-plane-7.html
+
+  * igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-4:
+    - shard-glk:          NOTRUN -> [SKIP][381] ([i915#17494]) +3 other tests skip
+   [381]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-4.html
+
+  * igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-5:
+    - shard-rkl:          NOTRUN -> [SKIP][382] ([i915#16386]) +1 other test skip
+   [382]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-5.html
+
+  * igt@kms_plane@pixel-format-yf-tiled-modifier:
+    - shard-rkl:          NOTRUN -> [SKIP][383] ([i915#15709]) +3 other tests skip
+   [383]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_plane@pixel-format-yf-tiled-modifier.html
+
+  * igt@kms_plane@planar-pixel-format-settings@nv12-tile4-src-y:
+    - shard-glk10:        NOTRUN -> [SKIP][384] ([i915#17700])
+   [384]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_plane@planar-pixel-format-settings@nv12-tile4-src-y.html
+
+  * igt@kms_plane@plane-panning-bottom-right-suspend:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][385] ([i915#13026] / [i915#13356]) +1 other test incomplete
+   [385]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_plane@plane-panning-bottom-right-suspend.html
+
+  * igt@kms_plane_alpha_blend@constant-alpha-max:
+    - shard-glk:          NOTRUN -> [FAIL][386] ([i915#10647] / [i915#12169])
+   [386]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_alpha_blend@constant-alpha-max.html
+
+  * igt@kms_plane_alpha_blend@constant-alpha-max@pipe-c-hdmi-a-1:
+    - shard-glk:          NOTRUN -> [FAIL][387] ([i915#10647]) +1 other test fail
+   [387]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_alpha_blend@constant-alpha-max@pipe-c-hdmi-a-1.html
+
+  * igt@kms_plane_lowres@tiling-4:
+    - shard-rkl:          NOTRUN -> [SKIP][388] ([i915#3555]) +1 other test skip
+   [388]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_plane_lowres@tiling-4.html
+
+  * igt@kms_plane_scaling@2x-scaler-multi-pipe:
+    - shard-tglu:         NOTRUN -> [SKIP][389] ([i915#17428] / [i915#17454]) +4 other tests skip
+   [389]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_plane_scaling@2x-scaler-multi-pipe.html
+    - shard-mtlp:         NOTRUN -> [SKIP][390] ([i915#15887] / [i915#17428] / [i915#9809])
+   [390]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_plane_scaling@2x-scaler-multi-pipe.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled:
+    - shard-glk11:        NOTRUN -> [DMESG-WARN][391] ([i915#18022])
+   [391]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-a-hdmi-a-1-xrgb8888:
+    - shard-glk11:        NOTRUN -> [DMESG-WARN][392] ([i915#118])
+   [392]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-a-hdmi-a-1-xrgb8888.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-y210:
+    - shard-dg1:          NOTRUN -> [SKIP][393] ([i915#17843]) +11 other tests skip
+   [393]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-y210.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-yuyv:
+    - shard-glk:          NOTRUN -> [SKIP][394] ([i915#17833]) +17 other tests skip
+   [394]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-yuyv.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled:
+    - shard-dg2:          NOTRUN -> [SKIP][395] ([i915#17832])
+   [395]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled@pipe-a-hdmi-a-2-y210:
+    - shard-rkl:          NOTRUN -> [SKIP][396] ([i915#17843]) +17 other tests skip
+   [396]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled@pipe-a-hdmi-a-2-y210.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-x-tiled@pipe-c-hdmi-a-1-yuyv:
+    - shard-glk11:        NOTRUN -> [SKIP][397] ([i915#17833]) +17 other tests skip
+   [397]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale-max-crc-x-tiled@pipe-c-hdmi-a-1-yuyv.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-yf-tiled:
+    - shard-tglu:         NOTRUN -> [SKIP][398] ([i915#17832]) +1 other test skip
+   [398]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_plane_scaling@plane-downscale-max-crc-yf-tiled.html
+
+  * igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-b:
+    - shard-glk:          NOTRUN -> [SKIP][399] ([i915#17529]) +1 other test skip
+   [399]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-b.html
+
+  * igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-c:
+    - shard-glk:          NOTRUN -> [SKIP][400] ([i915#17528]) +1 other test skip
+   [400]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-c.html
+
+  * igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-yf-tiled:
+    - shard-rkl:          NOTRUN -> [SKIP][401] ([i915#17832])
+   [401]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-yf-tiled.html
+
+  * igt@kms_plane_scaling@plane-upscale-max-crc-rotation-270-y-tiled@pipe-c-hdmi-a-1-rgb565:
+    - shard-glk:          NOTRUN -> [SKIP][402] ([i915#17843]) +5 other tests skip
+   [402]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_plane_scaling@plane-upscale-max-crc-rotation-270-y-tiled@pipe-c-hdmi-a-1-rgb565.html
+
+  * igt@kms_pm_backlight@bad-brightness:
+    - shard-glk10:        NOTRUN -> [SKIP][403] ([i915#17462])
+   [403]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pm_backlight@bad-brightness.html
+    - shard-tglu:         NOTRUN -> [SKIP][404] ([i915#12343] / [i915#9812])
+   [404]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_pm_backlight@bad-brightness.html
+
+  * igt@kms_pm_backlight@fade-with-suspend:
+    - shard-glk:          NOTRUN -> [SKIP][405] ([i915#17462]) +1 other test skip
+   [405]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_pm_backlight@fade-with-suspend.html
+
+  * igt@kms_pm_dc@dc5-dpms-negative:
+    - shard-mtlp:         NOTRUN -> [SKIP][406] ([i915#13441])
+   [406]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_pm_dc@dc5-dpms-negative.html
+
+  * igt@kms_pm_dc@dc5-dpms-suspend-resume:
+    - shard-glk:          [PASS][407] -> [INCOMPLETE][408] ([i915#13356] / [i915#16938])
+   [407]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk6/igt@kms_pm_dc@dc5-dpms-suspend-resume.html
+   [408]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_pm_dc@dc5-dpms-suspend-resume.html
+
+  * igt@kms_pm_dc@dc5-pageflip-negative:
+    - shard-tglu:         NOTRUN -> [SKIP][409] ([i915#9685])
+   [409]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_pm_dc@dc5-pageflip-negative.html
+
+  * igt@kms_pm_dc@dc5-psr:
+    - shard-glk11:        NOTRUN -> [SKIP][410] ([i915#17564])
+   [410]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pm_dc@dc5-psr.html
+
+  * igt@kms_pm_dc@dc6-dpms:
+    - shard-dg2:          NOTRUN -> [SKIP][411] ([i915#15751])
+   [411]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_pm_dc@dc6-dpms.html
+    - shard-rkl:          NOTRUN -> [FAIL][412] ([i915#16479])
+   [412]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_pm_dc@dc6-dpms.html
+    - shard-dg1:          NOTRUN -> [SKIP][413] ([i915#18107])
+   [413]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_pm_dc@dc6-dpms.html
+    - shard-tglu:         NOTRUN -> [FAIL][414] ([i915#16479])
+   [414]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_pm_dc@dc6-dpms.html
+    - shard-glk10:        NOTRUN -> [SKIP][415] ([i915#18107])
+   [415]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pm_dc@dc6-dpms.html
+
+  * igt@kms_pm_dc@dc6-psr:
+    - shard-glk:          NOTRUN -> [SKIP][416] ([i915#17564])
+   [416]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_pm_dc@dc6-psr.html
+    - shard-rkl:          NOTRUN -> [SKIP][417] ([i915#15948])
+   [417]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_pm_dc@dc6-psr.html
+    - shard-tglu:         NOTRUN -> [SKIP][418] ([i915#15948])
+   [418]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_pm_dc@dc6-psr.html
+
+  * igt@kms_pm_lpsp@kms-lpsp:
+    - shard-rkl:          NOTRUN -> [SKIP][419] ([i915#3828])
+   [419]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_pm_lpsp@kms-lpsp.html
+
+  * igt@kms_pm_lpsp@screens-disabled:
+    - shard-glk:          NOTRUN -> [SKIP][420] ([i915#17573])
+   [420]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_pm_lpsp@screens-disabled.html
+
+  * igt@kms_pm_rpm@dpms-lpsp:
+    - shard-glk11:        NOTRUN -> [SKIP][421] ([i915#15073])
+   [421]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pm_rpm@dpms-lpsp.html
+
+  * igt@kms_pm_rpm@modeset-lpsp-stress:
+    - shard-dg2:          [PASS][422] -> [SKIP][423] ([i915#15073]) +1 other test skip
+   [422]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_pm_rpm@modeset-lpsp-stress.html
+   [423]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_pm_rpm@modeset-lpsp-stress.html
+    - shard-dg1:          [PASS][424] -> [SKIP][425] ([i915#15073]) +1 other test skip
+   [424]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg1-14/igt@kms_pm_rpm@modeset-lpsp-stress.html
+   [425]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_pm_rpm@modeset-lpsp-stress.html
+    - shard-glk:          NOTRUN -> [SKIP][426] ([i915#15073])
+   [426]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_pm_rpm@modeset-lpsp-stress.html
+
+  * igt@kms_pm_rpm@modeset-non-lpsp:
+    - shard-tglu:         NOTRUN -> [SKIP][427] ([i915#15073])
+   [427]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_pm_rpm@modeset-non-lpsp.html
+
+  * igt@kms_pm_rpm@modeset-non-lpsp-stress:
+    - shard-rkl:          [PASS][428] -> [SKIP][429] ([i915#15073]) +1 other test skip
+   [428]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-3/igt@kms_pm_rpm@modeset-non-lpsp-stress.html
+   [429]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_pm_rpm@modeset-non-lpsp-stress.html
+
+  * igt@kms_pm_rpm@pc8-residency:
+    - shard-glk:          NOTRUN -> [SKIP][430] ([i915#17710])
+   [430]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_pm_rpm@pc8-residency.html
+
+  * igt@kms_pm_rpm@system-suspend-idle:
+    - shard-rkl:          [PASS][431] -> [INCOMPLETE][432] ([i915#14419])
+   [431]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_pm_rpm@system-suspend-idle.html
+   [432]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pm_rpm@system-suspend-idle.html
+
+  * igt@kms_prime@basic-crc-hybrid:
+    - shard-glk:          NOTRUN -> [SKIP][433] ([i915#17569])
+   [433]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_prime@basic-crc-hybrid.html
+
+  * igt@kms_properties@colorop-properties-atomic:
+    - shard-glk11:        NOTRUN -> [SKIP][434] ([i915#17481])
+   [434]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_properties@colorop-properties-atomic.html
+
+  * igt@kms_psr2_sf@fbc-pr-overlay-plane-move-continuous-exceed-fully-sf:
+    - shard-tglu:         NOTRUN -> [SKIP][435] ([i915#11520]) +9 other tests skip
+   [435]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_psr2_sf@fbc-pr-overlay-plane-move-continuous-exceed-fully-sf.html
+
+  * igt@kms_psr2_sf@fbc-pr-overlay-primary-update-sf-dmg-area:
+    - shard-rkl:          NOTRUN -> [SKIP][436] ([i915#11520]) +7 other tests skip
+   [436]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_psr2_sf@fbc-pr-overlay-primary-update-sf-dmg-area.html
+    - shard-dg1:          NOTRUN -> [SKIP][437] ([i915#11520]) +1 other test skip
+   [437]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-13/igt@kms_psr2_sf@fbc-pr-overlay-primary-update-sf-dmg-area.html
+
+  * igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area:
+    - shard-glk:          NOTRUN -> [SKIP][438] ([i915#11520]) +10 other tests skip
+   [438]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area.html
+
+  * igt@kms_psr2_sf@fbc-psr2-cursor-plane-update-sf:
+    - shard-glk10:        NOTRUN -> [SKIP][439] ([i915#11520]) +4 other tests skip
+   [439]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_psr2_sf@fbc-psr2-cursor-plane-update-sf.html
+
+  * igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf:
+    - shard-dg2:          NOTRUN -> [SKIP][440] ([i915#11520]) +1 other test skip
+   [440]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf.html
+
+  * igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-a-edp-1:
+    - shard-mtlp:         NOTRUN -> [SKIP][441] ([i915#9808])
+   [441]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-a-edp-1.html
+
+  * igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-b-edp-1:
+    - shard-mtlp:         NOTRUN -> [SKIP][442] ([i915#12316]) +3 other tests skip
+   [442]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-b-edp-1.html
+
+  * igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area:
+    - shard-glk11:        NOTRUN -> [SKIP][443] ([i915#11520]) +1 other test skip
+   [443]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area.html
+
+  * igt@kms_psr2_su@page_flip-p010:
+    - shard-glk:          NOTRUN -> [SKIP][444] ([i915#17546])
+   [444]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_psr2_su@page_flip-p010.html
+
+  * igt@kms_psr@fbc-psr-no-drrs:
+    - shard-glk10:        NOTRUN -> [SKIP][445] ([i915#17480]) +3 other tests skip
+   [445]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_psr@fbc-psr-no-drrs.html
+
+  * igt@kms_psr@fbc-psr2-cursor-mmap-gtt:
+    - shard-glk:          NOTRUN -> [SKIP][446] ([i915#17480]) +29 other tests skip
+   [446]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_psr@fbc-psr2-cursor-mmap-gtt.html
+
+  * igt@kms_psr@fbc-psr2-cursor-plane-onoff:
+    - shard-dg2:          NOTRUN -> [SKIP][447] ([i915#1072] / [i915#9732]) +2 other tests skip
+   [447]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_psr@fbc-psr2-cursor-plane-onoff.html
+    - shard-dg1:          NOTRUN -> [SKIP][448] ([i915#1072] / [i915#9732]) +1 other test skip
+   [448]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_psr@fbc-psr2-cursor-plane-onoff.html
+
+  * igt@kms_psr@fbc-psr2-primary-mmap-gtt:
+    - shard-tglu:         NOTRUN -> [SKIP][449] ([i915#9732]) +20 other tests skip
+   [449]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_psr@fbc-psr2-primary-mmap-gtt.html
+    - shard-mtlp:         NOTRUN -> [SKIP][450] ([i915#9688]) +4 other tests skip
+   [450]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_psr@fbc-psr2-primary-mmap-gtt.html
+
+  * igt@kms_psr@fbc-psr2-sprite-render:
+    - shard-rkl:          NOTRUN -> [SKIP][451] ([i915#1072] / [i915#9732]) +17 other tests skip
+   [451]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_psr@fbc-psr2-sprite-render.html
+
+  * igt@kms_psr@psr2-suspend:
+    - shard-glk11:        NOTRUN -> [SKIP][452] ([i915#17480]) +6 other tests skip
+   [452]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr@psr2-suspend.html
+
+  * igt@kms_psr_stress_test@flip-primary-invalidate-overlay:
+    - shard-glk11:        NOTRUN -> [SKIP][453] ([i915#17554])
+   [453]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr_stress_test@flip-primary-invalidate-overlay.html
+
+  * igt@kms_psr_stress_test@invalidate-primary-flip-overlay:
+    - shard-tglu:         NOTRUN -> [SKIP][454] ([i915#15949])
+   [454]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_psr_stress_test@invalidate-primary-flip-overlay.html
+    - shard-glk:          NOTRUN -> [SKIP][455] ([i915#17554])
+   [455]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_psr_stress_test@invalidate-primary-flip-overlay.html
+
+  * igt@kms_rotation_crc@multiplane-rotation-cropping-bottom:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][456] ([i915#15500] / [i915#16184])
+   [456]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_rotation_crc@multiplane-rotation-cropping-bottom.html
+
+  * igt@kms_rotation_crc@multiplane-rotation-cropping-top:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][457] ([i915#15492] / [i915#16184])
+   [457]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_rotation_crc@multiplane-rotation-cropping-top.html
+
+  * igt@kms_rotation_crc@primary-4-tiled-reflect-x-0:
+    - shard-glk10:        NOTRUN -> [SKIP][458] ([i915#17488]) +2 other tests skip
+   [458]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_rotation_crc@primary-4-tiled-reflect-x-0.html
+
+  * igt@kms_rotation_crc@primary-y-tiled-reflect-x-0:
+    - shard-glk:          NOTRUN -> [SKIP][459] ([i915#17488]) +2 other tests skip
+   [459]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_rotation_crc@primary-y-tiled-reflect-x-0.html
+
+  * igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0:
+    - shard-rkl:          NOTRUN -> [SKIP][460] ([i915#17432] / [i915#5289])
+   [460]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0.html
+    - shard-tglu:         NOTRUN -> [SKIP][461] ([i915#17432] / [i915#5289])
+   [461]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0.html
+
+  * igt@kms_scaling_modes@scaling-mode-full:
+    - shard-glk:          NOTRUN -> [SKIP][462] ([i915#17501])
+   [462]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_scaling_modes@scaling-mode-full.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - shard-dg2:          NOTRUN -> [SKIP][463] ([i915#3555])
+   [463]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@kms_tiled_display@basic-test-pattern:
+    - shard-mtlp:         NOTRUN -> [SKIP][464] ([i915#8623])
+   [464]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_tiled_display@basic-test-pattern.html
+    - shard-glk:          NOTRUN -> [FAIL][465] ([i915#10959])
+   [465]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_tiled_display@basic-test-pattern.html
+
+  * igt@kms_tiled_display@basic-test-pattern-with-chamelium:
+    - shard-glk:          NOTRUN -> [SKIP][466] ([i915#17705])
+   [466]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html
+
+  * igt@kms_vblank@ts-continuation-dpms-suspend@pipe-c-hdmi-a-1:
+    - shard-glk:          NOTRUN -> [INCOMPLETE][467] ([i915#12276] / [i915#13356])
+   [467]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_vblank@ts-continuation-dpms-suspend@pipe-c-hdmi-a-1.html
+
+  * igt@kms_vrr@flip-suspend:
+    - shard-glk10:        NOTRUN -> [SKIP][468] ([i915#17520])
+   [468]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_vrr@flip-suspend.html
+    - shard-rkl:          NOTRUN -> [SKIP][469] ([i915#15243] / [i915#18089] / [i915#3555])
+   [469]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_vrr@flip-suspend.html
+
+  * igt@kms_vrr@lobf:
+    - shard-glk:          NOTRUN -> [SKIP][470] ([i915#17561])
+   [470]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_vrr@lobf.html
+
+  * igt@kms_vrr@negative-basic:
+    - shard-glk:          NOTRUN -> [SKIP][471] ([i915#17520]) +2 other tests skip
+   [471]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_vrr@negative-basic.html
+    - shard-dg2:          NOTRUN -> [SKIP][472] ([i915#18102] / [i915#3555] / [i915#9906])
+   [472]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_vrr@negative-basic.html
+    - shard-rkl:          NOTRUN -> [SKIP][473] ([i915#18089] / [i915#3555] / [i915#9906])
+   [473]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_vrr@negative-basic.html
+
+  * igt@kms_vrr@seamless-rr-switch-drrs:
+    - shard-rkl:          NOTRUN -> [SKIP][474] ([i915#14544] / [i915#18089] / [i915#9906])
+   [474]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_vrr@seamless-rr-switch-drrs.html
+
+  * igt@kms_vrr@seamless-rr-switch-vrr:
+    - shard-dg2:          NOTRUN -> [SKIP][475] ([i915#18102] / [i915#9906])
+   [475]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-6/igt@kms_vrr@seamless-rr-switch-vrr.html
+    - shard-rkl:          NOTRUN -> [SKIP][476] ([i915#18089] / [i915#9906])
+   [476]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_vrr@seamless-rr-switch-vrr.html
+    - shard-dg1:          NOTRUN -> [SKIP][477] ([i915#18089] / [i915#9906])
+   [477]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-13/igt@kms_vrr@seamless-rr-switch-vrr.html
+    - shard-tglu:         NOTRUN -> [SKIP][478] ([i915#18089] / [i915#9906])
+   [478]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_vrr@seamless-rr-switch-vrr.html
+    - shard-mtlp:         NOTRUN -> [SKIP][479] ([i915#18088] / [i915#8808] / [i915#9906])
+   [479]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_vrr@seamless-rr-switch-vrr.html
+    - shard-glk11:        NOTRUN -> [SKIP][480] ([i915#17520])
+   [480]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_vrr@seamless-rr-switch-vrr.html
+
+  * igt@perf@mi-rpc:
+    - shard-dg2:          NOTRUN -> [SKIP][481] ([i915#2434])
+   [481]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@perf@mi-rpc.html
+    - shard-rkl:          NOTRUN -> [SKIP][482] ([i915#2434])
+   [482]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@perf@mi-rpc.html
+
+  * igt@perf@per-context-mode-unprivileged:
+    - shard-dg2:          NOTRUN -> [SKIP][483] ([i915#17455]) +1 other test skip
+   [483]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@perf@per-context-mode-unprivileged.html
+    - shard-dg1:          NOTRUN -> [SKIP][484] ([i915#17455] / [i915#2433])
+   [484]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-17/igt@perf@per-context-mode-unprivileged.html
+
+  * igt@perf_pmu@busy-idle-check-all@ccs0:
+    - shard-mtlp:         [PASS][485] -> [FAIL][486] ([i915#4349])
+   [485]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-8/igt@perf_pmu@busy-idle-check-all@ccs0.html
+   [486]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@perf_pmu@busy-idle-check-all@ccs0.html
+
+  * igt@perf_pmu@busy-idle-check-all@vcs0:
+    - shard-dg2:          [PASS][487] -> [FAIL][488] ([i915#4349]) +5 other tests fail
+   [487]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-8/igt@perf_pmu@busy-idle-check-all@vcs0.html
+   [488]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@perf_pmu@busy-idle-check-all@vcs0.html
+
+  * igt@perf_pmu@busy-idle-check-all@vecs0:
+    - shard-dg1:          [PASS][489] -> [FAIL][490] ([i915#4349]) +3 other tests fail
+   [489]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg1-15/igt@perf_pmu@busy-idle-check-all@vecs0.html
+   [490]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@perf_pmu@busy-idle-check-all@vecs0.html
+
+  * igt@perf_pmu@module-unload:
+    - shard-mtlp:         NOTRUN -> [FAIL][491] ([i915#17119])
+   [491]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@perf_pmu@module-unload.html
+
+  * igt@perf_pmu@rc6@other-idle-gt0:
+    - shard-glk:          NOTRUN -> [SKIP][492] ([i915#17583])
+   [492]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@perf_pmu@rc6@other-idle-gt0.html
+
+  * igt@prime_udl@share-import:
+    - shard-rkl:          NOTRUN -> [SKIP][493] ([i915#16420])
+   [493]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@prime_udl@share-import.html
+
+  
+#### Possible fixes ####
+
+  * igt@gem_ccs@suspend-resume:
+    - shard-dg2:          [INCOMPLETE][494] ([i915#13356] / [i915#16348]) -> [PASS][495]
+   [494]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-7/igt@gem_ccs@suspend-resume.html
+   [495]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_ccs@suspend-resume.html
+
+  * igt@gem_ccs@suspend-resume@tile64-compressed-compfmt0-lmem0-lmem0:
+    - shard-dg2:          [INCOMPLETE][496] ([i915#16348]) -> [PASS][497]
+   [496]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-7/igt@gem_ccs@suspend-resume@tile64-compressed-compfmt0-lmem0-lmem0.html
+   [497]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_ccs@suspend-resume@tile64-compressed-compfmt0-lmem0-lmem0.html
+
+  * igt@gem_ctx_isolation@preservation-s3:
+    - shard-rkl:          [INCOMPLETE][498] ([i915#13356]) -> [PASS][499] +1 other test pass
+   [498]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-3/igt@gem_ctx_isolation@preservation-s3.html
+   [499]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_ctx_isolation@preservation-s3.html
+
+  * igt@gem_exec_reloc@basic-concurrent0:
+    - shard-tglu:         [ABORT][500] ([i915#17862]) -> [PASS][501]
+   [500]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-5/igt@gem_exec_reloc@basic-concurrent0.html
+   [501]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gem_exec_reloc@basic-concurrent0.html
+
+  * igt@gem_workarounds@suspend-resume-context:
+    - shard-mtlp:         [FAIL][502] ([i915#17151]) -> [PASS][503]
+   [502]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-1/igt@gem_workarounds@suspend-resume-context.html
+   [503]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@gem_workarounds@suspend-resume-context.html
+
+  * igt@i915_pm_freq_api@freq-suspend@gt1:
+    - shard-mtlp:         [FAIL][504] ([i915#17828]) -> [PASS][505] +2 other tests pass
+   [504]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-5/igt@i915_pm_freq_api@freq-suspend@gt1.html
+   [505]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@i915_pm_freq_api@freq-suspend@gt1.html
+
+  * igt@i915_suspend@fence-restore-untiled:
+    - shard-rkl:          [INCOMPLETE][506] ([i915#4817]) -> [PASS][507] +1 other test pass
+   [506]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-3/igt@i915_suspend@fence-restore-untiled.html
+   [507]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@i915_suspend@fence-restore-untiled.html
+
+  * igt@kms_async_flips@async-flip-suspend-resume@pipe-d-edp-1:
+    - shard-mtlp:         [FAIL][508] ([i915#17150]) -> [PASS][509] +1 other test pass
+   [508]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-5/igt@kms_async_flips@async-flip-suspend-resume@pipe-d-edp-1.html
+   [509]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_async_flips@async-flip-suspend-resume@pipe-d-edp-1.html
+
+  * igt@kms_big_fb@4-tiled-64bpp-rotate-0:
+    - shard-mtlp:         [FAIL][510] ([i915#12469] / [i915#15733] / [i915#5138]) -> [PASS][511]
+   [510]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-2/igt@kms_big_fb@4-tiled-64bpp-rotate-0.html
+   [511]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_big_fb@4-tiled-64bpp-rotate-0.html
+
+  * igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs-cc:
+    - shard-rkl:          [INCOMPLETE][512] ([i915#15582]) -> [PASS][513]
+   [512]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs-cc.html
+   [513]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs-cc.html
+
+  * igt@kms_cursor_crc@cursor-onscreen-128x42:
+    - shard-tglu:         [FAIL][514] ([i915#13566]) -> [PASS][515] +4 other tests pass
+   [514]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-9/igt@kms_cursor_crc@cursor-onscreen-128x42.html
+   [515]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_cursor_crc@cursor-onscreen-128x42.html
+
+  * igt@kms_flip@2x-flip-vs-expired-vblank-interruptible:
+    - shard-glk:          [FAIL][516] ([i915#13027]) -> [PASS][517] +1 other test pass
+   [516]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk4/igt@kms_flip@2x-flip-vs-expired-vblank-interruptible.html
+   [517]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_flip@2x-flip-vs-expired-vblank-interruptible.html
+
+  * igt@kms_flip_tiling@flip-change-tiling:
+    - shard-mtlp:         [DMESG-FAIL][518] ([i915#16175]) -> [PASS][519]
+   [518]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling.html
+   [519]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_flip_tiling@flip-change-tiling.html
+
+  * igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-linear-to-4-mc-ccs:
+    - shard-mtlp:         [DMESG-WARN][520] ([i915#16175]) -> [PASS][521]
+   [520]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-linear-to-4-mc-ccs.html
+   [521]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-linear-to-4-mc-ccs.html
+
+  * igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-x-to-4-rc-ccs:
+    - shard-mtlp:         [FAIL][522] ([i915#15733]) -> [PASS][523] +2 other tests pass
+   [522]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-x-to-4-rc-ccs.html
+   [523]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-x-to-4-rc-ccs.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-1p-offscreen-pri-shrfb-draw-pwrite:
+    - shard-rkl:          [SKIP][524] ([i915#15989]) -> [PASS][525] +2 other tests pass
+   [524]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@kms_frontbuffer_tracking@fbchdr-1p-offscreen-pri-shrfb-draw-pwrite.html
+   [525]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbchdr-1p-offscreen-pri-shrfb-draw-pwrite.html
+
+  * igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-wc:
+    - shard-glk:          [SKIP][526] ([i915#17517]) -> [PASS][527] +9 other tests pass
+   [526]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk4/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-wc.html
+   [527]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-indfb-draw-pwrite:
+    - shard-dg2:          [SKIP][528] ([i915#15989]) -> [PASS][529] +12 other tests pass
+   [528]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-6/igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-indfb-draw-pwrite.html
+   [529]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-indfb-draw-pwrite.html
+
+  * igt@kms_hdmi_audio_bw@audio-bw-hblank80:
+    - shard-dg2:          [SKIP][530] ([i915#17357]) -> [PASS][531]
+   [530]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_hdmi_audio_bw@audio-bw-hblank80.html
+   [531]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_hdmi_audio_bw@audio-bw-hblank80.html
+
+  * igt@kms_hdmi_inject@inject-4k:
+    - shard-mtlp:         [SKIP][532] ([i915#15725]) -> [PASS][533]
+   [532]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-1/igt@kms_hdmi_inject@inject-4k.html
+   [533]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_hdmi_inject@inject-4k.html
+
+  * igt@kms_hdr@static-toggle-suspend:
+    - shard-dg2:          [SKIP][534] ([i915#16518] / [i915#3555] / [i915#8228]) -> [PASS][535] +1 other test pass
+   [534]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-6/igt@kms_hdr@static-toggle-suspend.html
+   [535]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_hdr@static-toggle-suspend.html
+
+  * igt@kms_joiner@invalid-modeset-force-big-joiner:
+    - shard-dg2:          [SKIP][536] ([i915#15459]) -> [PASS][537]
+   [536]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-8/igt@kms_joiner@invalid-modeset-force-big-joiner.html
+   [537]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_joiner@invalid-modeset-force-big-joiner.html
+
+  * igt@kms_pm_backlight@fade-with-suspend:
+    - shard-mtlp:         [INCOMPLETE][538] ([i915#17032]) -> [PASS][539]
+   [538]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-5/igt@kms_pm_backlight@fade-with-suspend.html
+   [539]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_pm_backlight@fade-with-suspend.html
+
+  * igt@kms_pm_lpsp@kms-lpsp:
+    - shard-dg2:          [SKIP][540] ([i915#9340]) -> [PASS][541]
+   [540]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-8/igt@kms_pm_lpsp@kms-lpsp.html
+   [541]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_pm_lpsp@kms-lpsp.html
+
+  * igt@kms_pm_rpm@dpms-lpsp:
+    - shard-rkl:          [SKIP][542] ([i915#15073]) -> [PASS][543] +2 other tests pass
+   [542]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-3/igt@kms_pm_rpm@dpms-lpsp.html
+   [543]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_pm_rpm@dpms-lpsp.html
+
+  * igt@kms_pm_rpm@modeset-non-lpsp:
+    - shard-dg2:          [SKIP][544] ([i915#15073]) -> [PASS][545] +3 other tests pass
+   [544]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-4/igt@kms_pm_rpm@modeset-non-lpsp.html
+   [545]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_pm_rpm@modeset-non-lpsp.html
+
+  * igt@kms_vblank@ts-continuation-dpms-suspend@pipe-a-hdmi-a-1:
+    - shard-glk:          [INCOMPLETE][546] ([i915#12276] / [i915#13356]) -> [PASS][547]
+   [546]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk1/igt@kms_vblank@ts-continuation-dpms-suspend@pipe-a-hdmi-a-1.html
+   [547]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_vblank@ts-continuation-dpms-suspend@pipe-a-hdmi-a-1.html
+
+  * igt@perf_pmu@busy-double-start@vcs1:
+    - shard-mtlp:         [FAIL][548] ([i915#4349]) -> [PASS][549] +1 other test pass
+   [548]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-7/igt@perf_pmu@busy-double-start@vcs1.html
+   [549]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@perf_pmu@busy-double-start@vcs1.html
+
+  * igt@perf_pmu@busy-double-start@vecs1:
+    - shard-dg2:          [FAIL][550] ([i915#4349]) -> [PASS][551] +4 other tests pass
+   [550]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-4/igt@perf_pmu@busy-double-start@vecs1.html
+   [551]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-6/igt@perf_pmu@busy-double-start@vecs1.html
+
+  
+#### Warnings ####
+
+  * igt@api_intel_bb@blit-reloc-purge-cache:
+    - shard-rkl:          [SKIP][552] ([i915#8411]) -> [SKIP][553] ([i915#14544] / [i915#8411])
+   [552]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@api_intel_bb@blit-reloc-purge-cache.html
+   [553]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@api_intel_bb@blit-reloc-purge-cache.html
+
+  * igt@gem_change_handle@new_handle_exceeds_int_max:
+    - shard-rkl:          [SKIP][554] ([i915#14544] / [i915#17971]) -> [SKIP][555] ([i915#17971]) +1 other test skip
+   [554]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_change_handle@new_handle_exceeds_int_max.html
+   [555]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_change_handle@new_handle_exceeds_int_max.html
+
+  * igt@gem_ctx_isolation@preservation-s3:
+    - shard-mtlp:         [INCOMPLETE][556] ([i915#13356] / [i915#17244]) -> [FAIL][557] ([i915#17176]) +1 other test fail
+   [556]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-6/igt@gem_ctx_isolation@preservation-s3.html
+   [557]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gem_ctx_isolation@preservation-s3.html
+
+  * igt@gem_exec_balancer@parallel-balancer:
+    - shard-rkl:          [SKIP][558] ([i915#14544] / [i915#4525]) -> [SKIP][559] ([i915#4525])
+   [558]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_exec_balancer@parallel-balancer.html
+   [559]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_balancer@parallel-balancer.html
+
+  * igt@gem_exec_params@secure-non-root:
+    - shard-rkl:          [SKIP][560] ([i915#14544] / [i915#17416]) -> [SKIP][561] ([i915#17416])
+   [560]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_exec_params@secure-non-root.html
+   [561]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gem_exec_params@secure-non-root.html
+
+  * igt@gem_exec_reloc@basic-wc-gtt-active:
+    - shard-rkl:          [SKIP][562] ([i915#14544] / [i915#3281]) -> [SKIP][563] ([i915#3281]) +3 other tests skip
+   [562]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_exec_reloc@basic-wc-gtt-active.html
+   [563]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_exec_reloc@basic-wc-gtt-active.html
+
+  * igt@gem_lmem_evict@dontneed-evict-race:
+    - shard-rkl:          [SKIP][564] ([i915#4613] / [i915#7582]) -> [SKIP][565] ([i915#14544] / [i915#4613] / [i915#7582])
+   [564]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-3/igt@gem_lmem_evict@dontneed-evict-race.html
+   [565]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_lmem_evict@dontneed-evict-race.html
+
+  * igt@gem_lmem_swapping@parallel-random-verify-ccs:
+    - shard-rkl:          [SKIP][566] ([i915#4613]) -> [SKIP][567] ([i915#14544] / [i915#4613]) +1 other test skip
+   [566]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@gem_lmem_swapping@parallel-random-verify-ccs.html
+   [567]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_lmem_swapping@parallel-random-verify-ccs.html
+
+  * igt@gem_lmem_swapping@random:
+    - shard-rkl:          [SKIP][568] ([i915#14544] / [i915#4613]) -> [SKIP][569] ([i915#4613])
+   [568]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_lmem_swapping@random.html
+   [569]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_lmem_swapping@random.html
+
+  * igt@gem_readwrite@beyond-eob:
+    - shard-rkl:          [SKIP][570] ([i915#14544] / [i915#3282]) -> [SKIP][571] ([i915#3282])
+   [570]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_readwrite@beyond-eob.html
+   [571]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_readwrite@beyond-eob.html
+
+  * igt@gem_readwrite@read-write:
+    - shard-rkl:          [SKIP][572] ([i915#3282]) -> [SKIP][573] ([i915#14544] / [i915#3282]) +2 other tests skip
+   [572]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@gem_readwrite@read-write.html
+   [573]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_readwrite@read-write.html
+
+  * igt@gem_set_tiling_vs_blt@tiled-to-untiled:
+    - shard-rkl:          [SKIP][574] ([i915#14544] / [i915#8411]) -> [SKIP][575] ([i915#8411])
+   [574]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_set_tiling_vs_blt@tiled-to-untiled.html
+   [575]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_set_tiling_vs_blt@tiled-to-untiled.html
+
+  * igt@gem_userptr_blits@invalid-mmap-offset-unsync:
+    - shard-rkl:          [SKIP][576] ([i915#14544] / [i915#3297]) -> [SKIP][577] ([i915#3297]) +2 other tests skip
+   [576]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_userptr_blits@invalid-mmap-offset-unsync.html
+   [577]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_userptr_blits@invalid-mmap-offset-unsync.html
+
+  * igt@gem_userptr_blits@relocations:
+    - shard-rkl:          [SKIP][578] ([i915#14544] / [i915#3281] / [i915#3297]) -> [SKIP][579] ([i915#3281] / [i915#3297])
+   [578]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gem_userptr_blits@relocations.html
+   [579]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_userptr_blits@relocations.html
+
+  * igt@gen7_exec_parse@bitmasks:
+    - shard-rkl:          [SKIP][580] ([i915#17455]) -> [SKIP][581] ([i915#14544] / [i915#17455])
+   [580]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-4/igt@gen7_exec_parse@bitmasks.html
+   [581]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gen7_exec_parse@bitmasks.html
+
+  * igt@gen9_exec_parse@shadow-peek:
+    - shard-rkl:          [SKIP][582] ([i915#14544] / [i915#2527]) -> [SKIP][583] ([i915#2527]) +2 other tests skip
+   [582]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@gen9_exec_parse@shadow-peek.html
+   [583]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gen9_exec_parse@shadow-peek.html
+
+  * igt@i915_pm_freq_api@freq-basic-api:
+    - shard-rkl:          [SKIP][584] ([i915#14544] / [i915#8399]) -> [SKIP][585] ([i915#8399])
+   [584]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@i915_pm_freq_api@freq-basic-api.html
+   [585]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@i915_pm_freq_api@freq-basic-api.html
+
+  * igt@i915_pm_rc6_residency@rc6-idle:
+    - shard-rkl:          [SKIP][586] ([i915#14498] / [i915#14544]) -> [SKIP][587] ([i915#14498])
+   [586]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@i915_pm_rc6_residency@rc6-idle.html
+   [587]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@i915_pm_rc6_residency@rc6-idle.html
+
+  * igt@i915_power@sanity:
+    - shard-rkl:          [SKIP][588] ([i915#14544] / [i915#7984]) -> [SKIP][589] ([i915#7984])
+   [588]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@i915_power@sanity.html
+   [589]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@i915_power@sanity.html
+
+  * igt@i915_query@query-topology-unsupported:
+    - shard-rkl:          [SKIP][590] ([i915#16079]) -> [SKIP][591] ([i915#14544] / [i915#16079])
+   [590]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@i915_query@query-topology-unsupported.html
+   [591]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@i915_query@query-topology-unsupported.html
+
+  * igt@intel_hwmon@hwmon-read:
+    - shard-rkl:          [SKIP][592] ([i915#14544] / [i915#7707]) -> [SKIP][593] ([i915#7707]) +1 other test skip
+   [592]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@intel_hwmon@hwmon-read.html
+   [593]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@intel_hwmon@hwmon-read.html
+
+  * igt@kms_big_fb@4-tiled-16bpp-rotate-0:
+    - shard-rkl:          [SKIP][594] ([i915#14544] / [i915#4538] / [i915#5286]) -> [SKIP][595] ([i915#4538] / [i915#5286]) +1 other test skip
+   [594]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_big_fb@4-tiled-16bpp-rotate-0.html
+   [595]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_big_fb@4-tiled-16bpp-rotate-0.html
+
+  * igt@kms_big_fb@4-tiled-addfb-size-offset-overflow:
+    - shard-rkl:          [SKIP][596] ([i915#14544] / [i915#5286]) -> [SKIP][597] ([i915#5286])
+   [596]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_big_fb@4-tiled-addfb-size-offset-overflow.html
+   [597]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_big_fb@4-tiled-addfb-size-offset-overflow.html
+
+  * igt@kms_big_fb@4-tiled-max-hw-stride-32bpp-rotate-0-hflip-async-flip:
+    - shard-rkl:          [SKIP][598] ([i915#4538] / [i915#5286]) -> [SKIP][599] ([i915#14544] / [i915#4538] / [i915#5286]) +1 other test skip
+   [598]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-8/igt@kms_big_fb@4-tiled-max-hw-stride-32bpp-rotate-0-hflip-async-flip.html
+   [599]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_big_fb@4-tiled-max-hw-stride-32bpp-rotate-0-hflip-async-flip.html
+
+  * igt@kms_big_fb@x-tiled-16bpp-rotate-90:
+    - shard-rkl:          [SKIP][600] ([i915#14544] / [i915#17431] / [i915#3638]) -> [SKIP][601] ([i915#17431] / [i915#3638]) +1 other test skip
+   [600]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_big_fb@x-tiled-16bpp-rotate-90.html
+   [601]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_big_fb@x-tiled-16bpp-rotate-90.html
+
+  * igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-180:
+    - shard-rkl:          [SKIP][602] ([i915#14544] / [i915#4538]) -> [SKIP][603] ([i915#4538]) +3 other tests skip
+   [602]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-180.html
+   [603]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-180.html
+
+  * igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2:
+    - shard-rkl:          [SKIP][604] ([i915#6095]) -> [SKIP][605] ([i915#14544] / [i915#6095]) +1 other test skip
+   [604]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2.html
+   [605]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2.html
+
+  * igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2:
+    - shard-rkl:          [SKIP][606] ([i915#14098] / [i915#6095]) -> [SKIP][607] ([i915#14098] / [i915#14544] / [i915#6095]) +2 other tests skip
+   [606]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2.html
+   [607]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs:
+    - shard-rkl:          [SKIP][608] ([i915#12805] / [i915#14544]) -> [SKIP][609] ([i915#12805])
+   [608]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs.html
+   [609]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-a-hdmi-a-2:
+    - shard-rkl:          [SKIP][610] ([i915#14544] / [i915#6095]) -> [SKIP][611] ([i915#6095]) +4 other tests skip
+   [610]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-a-hdmi-a-2.html
+   [611]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-a-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2:
+    - shard-rkl:          [SKIP][612] ([i915#14098] / [i915#14544] / [i915#6095]) -> [SKIP][613] ([i915#14098] / [i915#6095]) +8 other tests skip
+   [612]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2.html
+   [613]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2.html
+
+  * igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc:
+    - shard-mtlp:         [FAIL][614] ([i915#17158]) -> [INCOMPLETE][615] ([i915#15582])
+   [614]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc.html
+   [615]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc.html
+
+  * igt@kms_chamelium_color@ctm-0-50:
+    - shard-rkl:          [SKIP][616] ([i915#14544] / [i915#17427]) -> [SKIP][617] ([i915#17427]) +1 other test skip
+   [616]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_chamelium_color@ctm-0-50.html
+   [617]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_chamelium_color@ctm-0-50.html
+
+  * igt@kms_chamelium_color@ctm-green-to-red:
+    - shard-rkl:          [SKIP][618] ([i915#17427]) -> [SKIP][619] ([i915#14544] / [i915#17427]) +1 other test skip
+   [618]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@kms_chamelium_color@ctm-green-to-red.html
+   [619]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_color@ctm-green-to-red.html
+
+  * igt@kms_chamelium_color_pipeline@plane-ctm3x4-lut1d:
+    - shard-rkl:          [SKIP][620] ([i915#14544] / [i915#16471] / [i915#17427]) -> [SKIP][621] ([i915#16471] / [i915#17427])
+   [620]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_chamelium_color_pipeline@plane-ctm3x4-lut1d.html
+   [621]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_color_pipeline@plane-ctm3x4-lut1d.html
+
+  * igt@kms_chamelium_color_pipeline@plane-lut3d-green-only:
+    - shard-rkl:          [SKIP][622] ([i915#16471] / [i915#17427]) -> [SKIP][623] ([i915#14544] / [i915#16471] / [i915#17427])
+   [622]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-4/igt@kms_chamelium_color_pipeline@plane-lut3d-green-only.html
+   [623]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_color_pipeline@plane-lut3d-green-only.html
+
+  * igt@kms_chamelium_edid@vga-edid-read:
+    - shard-rkl:          [SKIP][624] ([i915#11151] / [i915#14544] / [i915#7828]) -> [SKIP][625] ([i915#11151] / [i915#7828]) +4 other tests skip
+   [624]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_chamelium_edid@vga-edid-read.html
+   [625]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_chamelium_edid@vga-edid-read.html
+
+  * igt@kms_chamelium_frames@hdmi-crc-fast:
+    - shard-rkl:          [SKIP][626] ([i915#11151] / [i915#7828]) -> [SKIP][627] ([i915#11151] / [i915#14544] / [i915#7828]) +1 other test skip
+   [626]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_chamelium_frames@hdmi-crc-fast.html
+   [627]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_frames@hdmi-crc-fast.html
+
+  * igt@kms_content_protection@atomic:
+    - shard-dg2:          [FAIL][628] ([i915#15539]) -> [SKIP][629] ([i915#15865])
+   [628]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_content_protection@atomic.html
+   [629]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_content_protection@atomic.html
+
+  * igt@kms_content_protection@atomic-dpms:
+    - shard-dg2:          [SKIP][630] ([i915#15865]) -> [FAIL][631] ([i915#15539])
+   [630]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-5/igt@kms_content_protection@atomic-dpms.html
+   [631]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_content_protection@atomic-dpms.html
+
+  * igt@kms_content_protection@dp-mst-lic-type-0-hdcp14:
+    - shard-rkl:          [SKIP][632] ([i915#15330]) -> [SKIP][633] ([i915#14544] / [i915#15330])
+   [632]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@kms_content_protection@dp-mst-lic-type-0-hdcp14.html
+   [633]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_content_protection@dp-mst-lic-type-0-hdcp14.html
+
+  * igt@kms_content_protection@mei-interface:
+    - shard-rkl:          [SKIP][634] ([i915#14544] / [i915#15865]) -> [SKIP][635] ([i915#15865]) +2 other tests skip
+   [634]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_content_protection@mei-interface.html
+   [635]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_content_protection@mei-interface.html
+
+  * igt@kms_cursor_crc@cursor-offscreen-512x170:
+    - shard-dg2:          [SKIP][636] ([i915#13049] / [i915#3359]) -> [SKIP][637] ([i915#13049])
+   [636]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_cursor_crc@cursor-offscreen-512x170.html
+   [637]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_cursor_crc@cursor-offscreen-512x170.html
+
+  * igt@kms_cursor_crc@cursor-offscreen-512x512:
+    - shard-dg2:          [SKIP][638] ([i915#13049]) -> [SKIP][639] ([i915#13049] / [i915#3359]) +1 other test skip
+   [638]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-4/igt@kms_cursor_crc@cursor-offscreen-512x512.html
+   [639]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_cursor_crc@cursor-offscreen-512x512.html
+
+  * igt@kms_cursor_crc@cursor-random-32x10:
+    - shard-rkl:          [SKIP][640] ([i915#14544] / [i915#3555]) -> [SKIP][641] ([i915#3555])
+   [640]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_cursor_crc@cursor-random-32x10.html
+   [641]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_cursor_crc@cursor-random-32x10.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - shard-rkl:          [SKIP][642] ([i915#4103]) -> [SKIP][643] ([i915#14544] / [i915#4103])
+   [642]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-8/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+   [643]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+
+  * igt@kms_dp_link_training@uhbr-mst-tbtalt-train:
+    - shard-rkl:          [SKIP][644] ([i915#14544] / [i915#17285]) -> [SKIP][645] ([i915#17285]) +1 other test skip
+   [644]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_dp_link_training@uhbr-mst-tbtalt-train.html
+   [645]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_dp_link_training@uhbr-mst-tbtalt-train.html
+
+  * igt@kms_dsc@dsc-basic-ultrajoiner:
+    - shard-rkl:          [SKIP][646] ([i915#14544] / [i915#16361]) -> [SKIP][647] ([i915#16361]) +1 other test skip
+   [646]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_dsc@dsc-basic-ultrajoiner.html
+   [647]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_dsc@dsc-basic-ultrajoiner.html
+
+  * igt@kms_dsc@dsc-with-output-formats-bigjoiner:
+    - shard-rkl:          [SKIP][648] ([i915#16361]) -> [SKIP][649] ([i915#14544] / [i915#16361]) +1 other test skip
+   [648]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_dsc@dsc-with-output-formats-bigjoiner.html
+   [649]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_dsc@dsc-with-output-formats-bigjoiner.html
+
+  * igt@kms_feature_discovery@display-4x:
+    - shard-rkl:          [SKIP][650] ([i915#14544] / [i915#16081]) -> [SKIP][651] ([i915#16081])
+   [650]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_feature_discovery@display-4x.html
+   [651]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_feature_discovery@display-4x.html
+
+  * igt@kms_flip@2x-blocking-wf_vblank:
+    - shard-rkl:          [SKIP][652] ([i915#14544] / [i915#9934]) -> [SKIP][653] ([i915#9934]) +2 other tests skip
+   [652]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_flip@2x-blocking-wf_vblank.html
+   [653]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_flip@2x-blocking-wf_vblank.html
+
+  * igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible:
+    - shard-rkl:          [SKIP][654] ([i915#9934]) -> [SKIP][655] ([i915#14544] / [i915#9934]) +1 other test skip
+   [654]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible.html
+   [655]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible.html
+
+  * igt@kms_flip@2x-flip-vs-suspend:
+    - shard-glk:          [INCOMPLETE][656] ([i915#12745] / [i915#13356] / [i915#17183] / [i915#4839]) -> [INCOMPLETE][657] ([i915#12745] / [i915#13356] / [i915#17183] / [i915#4839] / [i915#6113])
+   [656]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk9/igt@kms_flip@2x-flip-vs-suspend.html
+   [657]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_flip@2x-flip-vs-suspend.html
+
+  * igt@kms_flip@flip-vs-suspend:
+    - shard-glk:          [INCOMPLETE][658] ([i915#12314] / [i915#12745] / [i915#13356] / [i915#17183] / [i915#4839] / [i915#6113]) -> [INCOMPLETE][659] ([i915#12745] / [i915#13356] / [i915#17183] / [i915#4839])
+   [658]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk5/igt@kms_flip@flip-vs-suspend.html
+   [659]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_flip@flip-vs-suspend.html
+
+  * igt@kms_flip@flip-vs-suspend-interruptible:
+    - shard-glk:          [INCOMPLETE][660] ([i915#12745] / [i915#13356] / [i915#17183] / [i915#4839] / [i915#6113]) -> [INCOMPLETE][661] ([i915#12745] / [i915#13356] / [i915#17183] / [i915#4839])
+   [660]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk2/igt@kms_flip@flip-vs-suspend-interruptible.html
+   [661]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_flip@flip-vs-suspend-interruptible.html
+
+  * igt@kms_flip@flip-vs-suspend@a-hdmi-a1:
+    - shard-glk:          [INCOMPLETE][662] ([i915#12314] / [i915#12745] / [i915#13356] / [i915#17183] / [i915#6113]) -> [INCOMPLETE][663] ([i915#12745] / [i915#13356] / [i915#17183])
+   [662]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk5/igt@kms_flip@flip-vs-suspend@a-hdmi-a1.html
+   [663]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_flip@flip-vs-suspend@a-hdmi-a1.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tile-upscaling:
+    - shard-rkl:          [SKIP][664] ([i915#15643]) -> [SKIP][665] ([i915#14544] / [i915#15643])
+   [664]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tile-upscaling.html
+   [665]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tile-upscaling.html
+
+  * igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yftile-upscaling:
+    - shard-rkl:          [SKIP][666] ([i915#14544] / [i915#15643]) -> [SKIP][667] ([i915#15643]) +3 other tests skip
+   [666]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yftile-upscaling.html
+   [667]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yftile-upscaling.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - shard-rkl:          [SKIP][668] ([i915#17452]) -> [SKIP][669] ([i915#14544] / [i915#17452])
+   [668]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-4/igt@kms_force_connector_basic@force-load-detect.html
+   [669]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_force_connector_basic@force-load-detect.html
+    - shard-mtlp:         [SKIP][670] ([i915#15672]) -> [SKIP][671] ([i915#17452])
+   [670]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-mtlp-1/igt@kms_force_connector_basic@force-load-detect.html
+   [671]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-shrfb-draw-mmap-wc:
+    - shard-rkl:          [SKIP][672] ([i915#14544] / [i915#17428] / [i915#1825]) -> [SKIP][673] ([i915#17428] / [i915#1825]) +3 other tests skip
+   [672]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-shrfb-draw-mmap-wc.html
+   [673]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-shrfb-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb-pgflip-blt:
+    - shard-rkl:          [SKIP][674] ([i915#14544] / [i915#17428]) -> [SKIP][675] ([i915#17428]) +28 other tests skip
+   [674]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb-pgflip-blt.html
+   [675]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_frontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb-pgflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@fbcpsr-rgb101010-draw-mmap-wc:
+    - shard-rkl:          [SKIP][676] ([i915#14544] / [i915#15102]) -> [SKIP][677] ([i915#15102]) +20 other tests skip
+   [676]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-rgb101010-draw-mmap-wc.html
+   [677]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_frontbuffer_tracking@fbcpsr-rgb101010-draw-mmap-wc.html
+
+  * igt@kms_frontbuffer_tracking@hdr-suspend:
+    - shard-glk:          [INCOMPLETE][678] ([i915#13356] / [i915#16056] / [i915#16593]) -> [SKIP][679] ([i915#17517])
+   [678]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-glk8/igt@kms_frontbuffer_tracking@hdr-suspend.html
+   [679]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_frontbuffer_tracking@hdr-suspend.html
+
+  * igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-gtt:
+    - shard-rkl:          [SKIP][680] ([i915#17428] / [i915#1825]) -> [SKIP][681] ([i915#14544] / [i915#17428] / [i915#1825]) +2 other tests skip
+   [680]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-8/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-gtt.html
+   [681]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-gtt.html
+
+  * igt@kms_frontbuffer_tracking@psr-2p-scndscrn-indfb-msflip-blt:
+    - shard-rkl:          [SKIP][682] ([i915#17428]) -> [SKIP][683] ([i915#14544] / [i915#17428]) +19 other tests skip
+   [682]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_frontbuffer_tracking@psr-2p-scndscrn-indfb-msflip-blt.html
+   [683]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@psr-2p-scndscrn-indfb-msflip-blt.html
+
+  * igt@kms_frontbuffer_tracking@psrhdr-rgb101010-draw-pwrite:
+    - shard-rkl:          [SKIP][684] ([i915#15102]) -> [SKIP][685] ([i915#14544] / [i915#15102]) +6 other tests skip
+   [684]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-4/igt@kms_frontbuffer_tracking@psrhdr-rgb101010-draw-pwrite.html
+   [685]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@psrhdr-rgb101010-draw-pwrite.html
+
+  * igt@kms_hdr@brightness-with-hdr:
+    - shard-dg1:          [SKIP][686] ([i915#1187] / [i915#12713]) -> [SKIP][687] ([i915#12713])
+   [686]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg1-13/igt@kms_hdr@brightness-with-hdr.html
+   [687]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_hdr@brightness-with-hdr.html
+
+  * igt@kms_joiner@invalid-modeset-ultra-joiner:
+    - shard-rkl:          [SKIP][688] ([i915#14544] / [i915#15458]) -> [SKIP][689] ([i915#15458])
+   [688]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_joiner@invalid-modeset-ultra-joiner.html
+   [689]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_joiner@invalid-modeset-ultra-joiner.html
+
+  * igt@kms_pipe_b_c_ivb@enable-pipe-c-while-b-has-3-lanes:
+    - shard-rkl:          [SKIP][690] ([i915#14544] / [i915#17455]) -> [SKIP][691] ([i915#17455])
+   [690]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_pipe_b_c_ivb@enable-pipe-c-while-b-has-3-lanes.html
+   [691]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_pipe_b_c_ivb@enable-pipe-c-while-b-has-3-lanes.html
+
+  * igt@kms_plane@pixel-format-y-tiled-gen12-mc-ccs-modifier:
+    - shard-rkl:          [SKIP][692] ([i915#14544] / [i915#15709]) -> [SKIP][693] ([i915#15709]) +1 other test skip
+   [692]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_plane@pixel-format-y-tiled-gen12-mc-ccs-modifier.html
+   [693]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_plane@pixel-format-y-tiled-gen12-mc-ccs-modifier.html
+
+  * igt@kms_plane_multiple@tiling-4:
+    - shard-rkl:          [SKIP][694] ([i915#14259] / [i915#14544]) -> [SKIP][695] ([i915#14259])
+   [694]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_plane_multiple@tiling-4.html
+   [695]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_plane_multiple@tiling-4.html
+
+  * igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-4-tiled:
+    - shard-rkl:          [SKIP][696] ([i915#14544] / [i915#17832]) -> [SKIP][697] ([i915#17832])
+   [696]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-4-tiled.html
+   [697]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-4-tiled.html
+
+  * igt@kms_pm_backlight@fade:
+    - shard-rkl:          [SKIP][698] ([i915#12343] / [i915#14544] / [i915#5354]) -> [SKIP][699] ([i915#12343] / [i915#5354])
+   [698]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_pm_backlight@fade.html
+   [699]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_pm_backlight@fade.html
+
+  * igt@kms_pm_backlight@fade-with-dpms:
+    - shard-rkl:          [SKIP][700] ([i915#12343] / [i915#5354]) -> [SKIP][701] ([i915#12343] / [i915#14544] / [i915#5354]) +1 other test skip
+   [700]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_pm_backlight@fade-with-dpms.html
+   [701]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pm_backlight@fade-with-dpms.html
+
+  * igt@kms_pm_rpm@modeset-lpsp-stress-no-wait:
+    - shard-rkl:          [SKIP][702] ([i915#14544] / [i915#15073]) -> [SKIP][703] ([i915#15073])
+   [702]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_pm_rpm@modeset-lpsp-stress-no-wait.html
+   [703]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_pm_rpm@modeset-lpsp-stress-no-wait.html
+
+  * igt@kms_prime@basic-crc-hybrid:
+    - shard-rkl:          [SKIP][704] ([i915#14544] / [i915#6524]) -> [SKIP][705] ([i915#6524])
+   [704]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_prime@basic-crc-hybrid.html
+   [705]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_prime@basic-crc-hybrid.html
+
+  * igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area:
+    - shard-rkl:          [SKIP][706] ([i915#11520]) -> [SKIP][707] ([i915#11520] / [i915#14544])
+   [706]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-7/igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area.html
+   [707]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area.html
+
+  * igt@kms_psr2_sf@psr2-overlay-plane-update-sf-dmg-area:
+    - shard-rkl:          [SKIP][708] ([i915#11520] / [i915#14544]) -> [SKIP][709] ([i915#11520]) +2 other tests skip
+   [708]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_psr2_sf@psr2-overlay-plane-update-sf-dmg-area.html
+   [709]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_psr2_sf@psr2-overlay-plane-update-sf-dmg-area.html
+
+  * igt@kms_psr@pr-primary-mmap-cpu:
+    - shard-rkl:          [SKIP][710] ([i915#1072] / [i915#14544] / [i915#9732]) -> [SKIP][711] ([i915#1072] / [i915#9732]) +4 other tests skip
+   [710]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_psr@pr-primary-mmap-cpu.html
+   [711]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_psr@pr-primary-mmap-cpu.html
+
+  * igt@kms_psr@psr-suspend:
+    - shard-rkl:          [SKIP][712] ([i915#1072] / [i915#9732]) -> [SKIP][713] ([i915#1072] / [i915#14544] / [i915#9732]) +2 other tests skip
+   [712]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-2/igt@kms_psr@psr-suspend.html
+   [713]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_psr@psr-suspend.html
+
+  * igt@kms_rotation_crc@primary-4-tiled-reflect-x-0:
+    - shard-rkl:          [SKIP][714] ([i915#14544] / [i915#5289]) -> [SKIP][715] ([i915#5289])
+   [714]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_rotation_crc@primary-4-tiled-reflect-x-0.html
+   [715]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_rotation_crc@primary-4-tiled-reflect-x-0.html
+
+  * igt@kms_rotation_crc@primary-yf-tiled-reflect-x-180:
+    - shard-rkl:          [SKIP][716] ([i915#14544] / [i915#17432] / [i915#5289]) -> [SKIP][717] ([i915#17432] / [i915#5289])
+   [716]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-180.html
+   [717]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-180.html
+
+  * igt@kms_rotation_crc@sprite-rotation-270:
+    - shard-dg2:          [SKIP][718] ([i915#12755] / [i915#15867]) -> [SKIP][719] ([i915#15867])
+   [718]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-5/igt@kms_rotation_crc@sprite-rotation-270.html
+   [719]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_rotation_crc@sprite-rotation-270.html
+
+  * igt@kms_tiled_display@basic-test-pattern-with-chamelium:
+    - shard-rkl:          [SKIP][720] ([i915#8623]) -> [SKIP][721] ([i915#14544] / [i915#8623])
+   [720]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-4/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html
+   [721]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_tiled_display@basic-test-pattern-with-chamelium.html
+
+  * igt@kms_vrr@flip-basic:
+    - shard-rkl:          [SKIP][722] ([i915#15243] / [i915#18089] / [i915#3555]) -> [SKIP][723] ([i915#14544] / [i915#15243] / [i915#18089] / [i915#3555])
+   [722]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-5/igt@kms_vrr@flip-basic.html
+   [723]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_vrr@flip-basic.html
+
+  * igt@kms_vrr@flip-basic-fastset:
+    - shard-dg2:          [SKIP][724] ([i915#18088] / [i915#18102] / [i915#9906]) -> [SKIP][725] ([i915#18102] / [i915#9906]) +1 other test skip
+   [724]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_vrr@flip-basic-fastset.html
+   [725]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_vrr@flip-basic-fastset.html
+
+  * igt@kms_vrr@flip-dpms:
+    - shard-dg2:          [SKIP][726] ([i915#15243] / [i915#18088] / [i915#18102] / [i915#3555]) -> [SKIP][727] ([i915#15243] / [i915#18102] / [i915#3555])
+   [726]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-11/igt@kms_vrr@flip-dpms.html
+   [727]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_vrr@flip-dpms.html
+
+  * igt@kms_vrr@max-min:
+    - shard-dg2:          [SKIP][728] ([i915#18102] / [i915#9906]) -> [SKIP][729] ([i915#18088] / [i915#18102] / [i915#9906])
+   [728]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-dg2-7/igt@kms_vrr@max-min.html
+   [729]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_vrr@max-min.html
+
+  * igt@perf@gen8-unprivileged-single-ctx-counters:
+    - shard-rkl:          [SKIP][730] ([i915#14544] / [i915#2436]) -> [SKIP][731] ([i915#2436])
+   [730]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-rkl-6/igt@perf@gen8-unprivileged-single-ctx-counters.html
+   [731]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@perf@gen8-unprivileged-single-ctx-counters.html
+
+  * igt@perf_pmu@module-unload:
+    - shard-tglu:         [FAIL][732] ([i915#17119]) -> [ABORT][733] ([i915#17131])
+   [732]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9246/shard-tglu-7/igt@perf_pmu@module-unload.html
+   [733]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@perf_pmu@module-unload.html
+
+  
+  [i915#10055]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10055
+  [i915#10056]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10056
+  [i915#10307]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10307
+  [i915#10434]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10434
+  [i915#10647]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10647
+  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
+  [i915#10959]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/10959
+  [i915#11151]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11151
+  [i915#11520]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11520
+  [i915#11681]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11681
+  [i915#118]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/118
+  [i915#1187]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1187
+  [i915#12169]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12169
+  [i915#12276]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12276
+  [i915#12313]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12313
+  [i915#12314]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12314
+  [i915#12316]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12316
+  [i915#12343]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12343
+  [i915#12358]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12358
+  [i915#12469]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12469
+  [i915#1257]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1257
+  [i915#12713]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12713
+  [i915#12745]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12745
+  [i915#12755]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12755
+  [i915#12756]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12756
+  [i915#12761]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12761
+  [i915#12805]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12805
+  [i915#13026]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13026
+  [i915#13027]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13027
+  [i915#13046]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13046
+  [i915#13049]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13049
+  [i915#13356]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356
+  [i915#13363]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13363
+  [i915#13398]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13398
+  [i915#13441]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13441
+  [i915#13476]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13476
+  [i915#13562]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13562
+  [i915#13566]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13566
+  [i915#13790]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13790
+  [i915#13809]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13809
+  [i915#14073]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14073
+  [i915#14098]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14098
+  [i915#14152]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14152
+  [i915#14259]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14259
+  [i915#14419]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14419
+  [i915#14498]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14498
+  [i915#14544]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544
+  [i915#14712]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14712
+  [i915#14888]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14888
+  [i915#14896]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14896
+  [i915#15073]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073
+  [i915#15102]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15102
+  [i915#15104]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15104
+  [i915#15243]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15243
+  [i915#15330]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15330
+  [i915#15458]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15458
+  [i915#15459]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15459
+  [i915#15460]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15460
+  [i915#15492]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15492
+  [i915#15500]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15500
+  [i915#15539]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15539
+  [i915#15582]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15582
+  [i915#15643]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643
+  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
+  [i915#15672]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15672
+  [i915#15709]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15709
+  [i915#15725]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15725
+  [i915#15733]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15733
+  [i915#15751]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15751
+  [i915#15865]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15865
+  [i915#15867]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15867
+  [i915#15887]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15887
+  [i915#15948]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15948
+  [i915#15949]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15949
+  [i915#15989]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15989
+  [i915#15990]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15990
+  [i915#15991]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15991
+  [i915#16056]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16056
+  [i915#16079]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16079
+  [i915#16081]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16081
+  [i915#16119]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16119
+  [i915#16175]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16175
+  [i915#16182]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16182
+  [i915#16184]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16184
+  [i915#16193]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16193
+  [i915#16276]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16276
+  [i915#16348]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16348
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#16386]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16386
+  [i915#16420]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16420
+  [i915#16451]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16451
+  [i915#16466]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16466
+  [i915#16471]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16471
+  [i915#16479]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16479
+  [i915#16518]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16518
+  [i915#16593]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16593
+  [i915#16600]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16600
+  [i915#16644]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16644
+  [i915#16680]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16680
+  [i915#16867]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16867
+  [i915#16871]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16871
+  [i915#16938]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16938
+  [i915#16990]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16990
+  [i915#17032]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17032
+  [i915#17102]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17102
+  [i915#17119]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17119
+  [i915#17131]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17131
+  [i915#17150]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17150
+  [i915#17151]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17151
+  [i915#17158]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17158
+  [i915#17176]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17176
+  [i915#17183]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17183
+  [i915#17189]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17189
+  [i915#17244]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17244
+  [i915#17285]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17285
+  [i915#17286]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17286
+  [i915#17287]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17287
+  [i915#17289]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17289
+  [i915#17290]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17290
+  [i915#17291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17291
+  [i915#17349]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17349
+  [i915#17357]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17357
+  [i915#17416]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17416
+  [i915#17427]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17427
+  [i915#17428]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428
+  [i915#17431]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17431
+  [i915#17432]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17432
+  [i915#17433]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17433
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#17454]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17454
+  [i915#17455]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17455
+  [i915#17456]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17456
+  [i915#17457]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17457
+  [i915#17458]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17458
+  [i915#17462]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17462
+  [i915#17478]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17478
+  [i915#17479]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17479
+  [i915#17480]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17480
+  [i915#17481]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17481
+  [i915#17482]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17482
+  [i915#17483]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17483
+  [i915#17484]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17484
+  [i915#17485]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17485
+  [i915#17488]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17488
+  [i915#17489]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17489
+  [i915#17490]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17490
+  [i915#17491]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17491
+  [i915#17492]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17492
+  [i915#17493]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17493
+  [i915#17494]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17494
+  [i915#17496]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17496
+  [i915#17497]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17497
+  [i915#17498]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17498
+  [i915#17499]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17499
+  [i915#17500]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17500
+  [i915#17501]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17501
+  [i915#17502]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17502
+  [i915#17503]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17503
+  [i915#17504]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17504
+  [i915#17505]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17505
+  [i915#17507]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17507
+  [i915#17508]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17508
+  [i915#17510]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17510
+  [i915#17512]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17512
+  [i915#17514]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17514
+  [i915#17515]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17515
+  [i915#17517]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17517
+  [i915#17520]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17520
+  [i915#17521]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17521
+  [i915#17522]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17522
+  [i915#17523]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17523
+  [i915#17524]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17524
+  [i915#17525]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17525
+  [i915#17526]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17526
+  [i915#17528]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17528
+  [i915#17529]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17529
+  [i915#17533]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17533
+  [i915#17534]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17534
+  [i915#17537]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17537
+  [i915#17538]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17538
+  [i915#17539]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17539
+  [i915#17540]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17540
+  [i915#17546]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17546
+  [i915#17547]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17547
+  [i915#17550]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17550
+  [i915#17551]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17551
+  [i915#17554]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17554
+  [i915#17556]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17556
+  [i915#17559]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17559
+  [i915#17561]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17561
+  [i915#17563]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17563
+  [i915#17564]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17564
+  [i915#17566]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17566
+  [i915#17567]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17567
+  [i915#17568]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17568
+  [i915#17569]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17569
+  [i915#17571]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17571
+  [i915#17573]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17573
+  [i915#17577]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17577
+  [i915#17579]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17579
+  [i915#17583]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17583
+  [i915#17601]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17601
+  [i915#17616]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17616
+  [i915#17664]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17664
+  [i915#17673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17673
+  [i915#17678]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17678
+  [i915#17680]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17680
+  [i915#17688]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17688
+  [i915#1769]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1769
+  [i915#17700]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17700
+  [i915#17705]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17705
+  [i915#17710]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17710
+  [i915#17711]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17711
+  [i915#17828]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17828
+  [i915#17832]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17832
+  [i915#17833]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17833
+  [i915#17843]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17843
+  [i915#17854]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17854
+  [i915#17862]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17862
+  [i915#17880]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17880
+  [i915#17964]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17964
+  [i915#17966]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17966
+  [i915#17971]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17971
+  [i915#18022]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18022
+  [i915#18073]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18073
+  [i915#18088]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18088
+  [i915#18089]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18089
+  [i915#18102]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18102
+  [i915#18107]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18107
+  [i915#1825]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1825
+  [i915#2190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190
+  [i915#2433]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2433
+  [i915#2434]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2434
+  [i915#2436]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2436
+  [i915#2527]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2527
+  [i915#2658]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2658
+  [i915#2681]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2681
+  [i915#280]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/280
+  [i915#2856]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2856
+  [i915#3116]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3116
+  [i915#3281]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3281
+  [i915#3282]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3282
+  [i915#3297]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3297
+  [i915#3299]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3299
+  [i915#3323]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3323
+  [i915#3359]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3359
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#3637]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3637
+  [i915#3638]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3638
+  [i915#3742]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3742
+  [i915#3804]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3804
+  [i915#3828]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3828
+  [i915#4077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077
+  [i915#4079]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079
+  [i915#4083]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4083
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4212]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4212
+  [i915#4213]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4213
+  [i915#4349]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349
+  [i915#4525]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4525
+  [i915#4537]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4537
+  [i915#4538]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4538
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#4812]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4812
+  [i915#4817]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4817
+  [i915#4839]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4839
+  [i915#4860]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4860
+  [i915#5138]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5138
+  [i915#5190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5190
+  [i915#5286]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5286
+  [i915#5289]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5289
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#5439]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5439
+  [i915#6095]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095
+  [i915#6113]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6113
+  [i915#6187]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6187
+  [i915#6230]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6230
+  [i915#6301]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6301
+  [i915#6334]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6334
+  [i915#6412]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6412
+  [i915#6524]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6524
+  [i915#6590]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6590
+  [i915#7276]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7276
+  [i915#7582]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7582
+  [i915#7697]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7697
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#7828]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7828
+  [i915#7882]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7882
+  [i915#7984]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7984
+  [i915#8228]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8228
+  [i915#8381]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8381
+  [i915#8399]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8399
+  [i915#8411]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8411
+  [i915#8428]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8428
+  [i915#8623]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8623
+  [i915#8708]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8708
+  [i915#8808]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8808
+  [i915#8814]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8814
+  [i915#9323]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9323
+  [i915#9340]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9340
+  [i915#9531]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9531
+  [i915#9685]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9685
+  [i915#9688]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9688
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+  [i915#9766]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9766
+  [i915#9808]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9808
+  [i915#9809]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9809
+  [i915#9812]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9812
+  [i915#9878]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9878
+  [i915#9906]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9906
+  [i915#9934]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9934
+
+
+Build changes
+-------------
+
+  * CI: CI-20190529 -> None
+  * IGT: IGT_9246 -> IGTPW_16328
+
+  CI-20190529: 20190529
+  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGTPW_16328: 16328
+  IGT_9246: 9246
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/index.html
+
+--===============4078466970402186089==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+
+<!DOCTYPE html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id=3D"css-table-select" type=3D"text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tools/intel_vbt_decode: overhaul printing</t=
+d></tr>
+<tr><td><b>URL:</b></td><td><a href=3D"https://patchwork.freedesktop.org/se=
+ries/181656/">https://patchwork.freedesktop.org/series/181656/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/index.html">https://intel-gfx-ci.01.org/tree/drm-t=
+ip/IGTPW_16328/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from IGT_9246_full -&gt; IGTPW_16328_full</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with IGTPW_16328_full absolutely need to =
+be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br=
+ />
+  introduced in IGTPW_16328_full, please notify your bug team (I915-ci-infr=
+a@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in C=
+I.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/index=
+.html</p>
+<h2>Participating hosts (9 -&gt; 8)</h2>
+<p>Missing    (1): shard-snb </p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in IGTPW_1632=
+8_full:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>
+<p>igt@gem_linear_blits@interruptible:</p>
+<ul>
+<li>shard-dg1:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg1-16/igt@gem_linear_blits@interruptible.html">PASS</a> -&=
+gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-d=
+g1-14/igt@gem_linear_blits@interruptible.html">FAIL</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-pri-shrfb-draw-render:</=
+p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbchdr-2=
+p-primscrn-pri-shrfb-draw-render.html">DMESG-WARN</a></li>
+</ul>
+</li>
+</ul>
+<h2>New tests</h2>
+<p>New tests have been introduced between IGT_9246_full and IGTPW_16328_ful=
+l:</p>
+<h3>New IGT tests (1)</h3>
+<ul>
+<li>igt@kms_atomic@4-tiled-32bpp-rotate-0:<ul>
+<li>Statuses :</li>
+<li>Exec time: [None] s</li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in IGTPW_16328_full that come from known issu=
+es:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@api_intel_bb@crc32:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@api_intel_bb@crc32.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6230">=
+i915#6230</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@device_reset@cold-reset-bound:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@device_reset@cold-reset-bound.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/17537">i915#17537</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_basic@multigpu-create-close:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_basic@multigpu-create-close.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/7697">i915#7697</a>) +1 other test skip</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@gem_basic@multigpu-create-close.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/7697">i915#7697</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ccs@block-copy-compressed:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_ccs@block-copy-compressed.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17499">i915#17499</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ccs@block-multicopy-compressed:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_ccs@block-multicopy-compressed=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17499">i915#17499</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ccs@large-ctrl-surf-copy:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gem_ccs@large-ctrl-surf-copy.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17854">i915#17854</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ccs@suspend-resume:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_ccs@suspend-resume.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/93=
+23">i915#9323</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_change_handle@change_prime:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_change_handle@change_prime.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17971">i915#17971</a>) +4 other tests skip</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_change_handle@change_prime.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17971">i915#17971</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_change_handle@new_handle_zero:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_change_handle@new_handle_zero=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17971">i915#17971</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_close_race@multigpu-basic-process:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_close_race@multigpu-basic-proc=
+ess.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17568">i915#17568</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ctx_isolation@preservation-s3@bcs0:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_ctx_isolation@preservation-s3@=
+bcs0.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/16466">i915#16466</a>) +1 other test inc=
+omplete</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ctx_sseu@invalid-args:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_ctx_sseu@invalid-args.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+17496">i915#17496</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ctx_sseu@invalid-sseu:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_ctx_sseu@invalid-sseu.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/280">i915#280</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_eio@kms:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_eio@kms.html">DMESG-WARN</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13363">=
+i915#13363</a>)</li>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-4/igt@gem_eio@kms.html">PASS</a> -&gt; <a href=3D"http=
+s://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_eio@k=
+ms.html">DMESG-WARN</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/13363">i915#13363</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_balancer@parallel:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_exec_balancer@parallel.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/4525">i915#4525</a>) +1 other test skip</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gem_exec_balancer@parallel.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/4525">i915#4525</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_balancer@parallel-contexts:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@gem_exec_balancer@parallel-context=
+s.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17547">i915#17547</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_balancer@parallel-keep-in-fence:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_exec_balancer@parallel-keep-i=
+n-fence.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17547">i915#17547</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_exec_balancer@parallel-keep-i=
+n-fence.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/4525">i915#4525</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_capture@capture-invisible@smem0:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_exec_capture@capture-invisible=
+@smem0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/6334">i915#6334</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_capture@capture-recoverable:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_exec_capture@capture-recoverab=
+le.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17711">i915#17711</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_endless@dispatch@bcs0:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@gem_exec_endless@dispatch@bcs0.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17571">i915#17571</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_params@secure-non-master:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_params@secure-non-master=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17416">i915#17416</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_params@secure-non-root:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@gem_exec_params@secure-non-root.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17523">i915#17523</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_reloc@basic-cpu-gtt-noreloc:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_exec_reloc@basic-cpu-gtt-nore=
+loc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/3281">i915#3281</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_reloc@basic-cpu-gtt-nore=
+loc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/3281">i915#3281</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_reloc@basic-wc-cpu-noreloc:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@gem_exec_reloc@basic-wc-cpu-nore=
+loc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/3281">i915#3281</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_schedule@semaphore-power:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_exec_schedule@semaphore-power=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/7276">i915#7276</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_exec_schedule@semaphore-powe=
+r.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/4812">i915#4812</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gem_exec_schedule@semaphore-powe=
+r.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/4537">i915#4537</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/4812">i915#4812</a>)</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@gem_exec_schedule@semaphore-power=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/4537">i915#4537</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/4812">i915#4812</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_fence_thrash@bo-copy:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gem_fence_thrash@bo-copy.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/4860">i915#4860</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_fence_thrash@bo-copy.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/4860">i915#4860</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@gem_fence_thrash@bo-copy.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/4860">i915#4860</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_huc_copy@huc-copy:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@gem_huc_copy@huc-copy.html">SKIP<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/219=
+0">i915#2190</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_huc_copy@huc-copy.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1745=
+6">i915#17456</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/2190">i915#2190</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@smem-oom:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_lmem_swapping@smem-oom.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/4613">i915#4613</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@verify:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_lmem_swapping@verify.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+17503">i915#17503</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@verify-ccs:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_lmem_swapping@verify-ccs.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17503">i915#17503</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_lmem_swapping@verify-ccs.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_mmap_gtt@basic-write-cpu-read-gtt:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@gem_mmap_gtt@basic-write-cpu-rea=
+d-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/4077">i915#4077</a>) +4 other tests skip</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@gem_mmap_gtt@basic-write-cpu-read=
+-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/4077">i915#4077</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-15/igt@gem_mmap_gtt@basic-write-cpu-rea=
+d-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/4077">i915#4077</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_mmap_wc@bad-object:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gem_mmap_wc@bad-object.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4=
+083">i915#4083</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@gem_mmap_wc@bad-object.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4=
+083">i915#4083</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_mmap_wc@read-write:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@gem_mmap_wc@read-write.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4=
+083">i915#4083</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_partial_pwrite_pread@reads-uncached:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@gem_partial_pwrite_pread@reads-u=
+ncached.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/3282">i915#3282</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_partial_pwrite_pread@write:</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@gem_partial_pwrite_pread@write.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/3282">i915#3282</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_partial_pwrite_pread@writes-after-reads:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_partial_pwrite_pread@writes-a=
+fter-reads.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/3282">i915#3282</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pread@exhaustion:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gem_pread@exhaustion.html">WARN<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/265=
+8">i915#2658</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pwrite@basic-exhaustion:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@gem_pwrite@basic-exhaustion.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/3282">i915#3282</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pxp@create-valid-protected-context:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_pxp@create-valid-protected-co=
+ntext.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17521">i915#17521</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pxp@fail-invalid-protected-context:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_pxp@fail-invalid-protected-co=
+ntext.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17521">i915#17521</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pxp@hw-rejects-pxp-buffer:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gem_pxp@hw-rejects-pxp-buffer.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/13398">i915#13398</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_pxp@reject-modify-context-protection-off-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@gem_pxp@reject-modify-context-prot=
+ection-off-1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/17521">i915#17521</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_copy@y-tiled-ccs-to-y-tiled-mc-ccs:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@gem_render_copy@y-tiled-ccs-to-y-t=
+iled-mc-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17492">i915#17492</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_copy@y-tiled-mc-ccs-to-vebox-yf-tiled:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@gem_render_copy@y-tiled-mc-ccs-t=
+o-vebox-yf-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/8428">i915#8428</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_copy@y-tiled-to-vebox-y-tiled:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_render_copy@y-tiled-to-vebox-=
+y-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/5190">i915#5190</a> / <a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/8428">i915#8428</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_copy@y-tiled-to-vebox-yf-tiled:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_render_copy@y-tiled-to-vebox-=
+yf-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/17492">i915#17492</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_copy@yf-tiled-to-vebox-yf-tiled:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_render_copy@yf-tiled-to-vebox=
+-yf-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/17492">i915#17492</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_set_tiling_vs_gtt:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@gem_set_tiling_vs_gtt.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/40=
+79">i915#4079</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_softpin@evict-snoop:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_softpin@evict-snoop.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7551">i915#17551</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_softpin@noreloc-s3:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gem_softpin@noreloc-s3.html">INCO=
+MPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/13809">i915#13809</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/16193">i915#16193</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@gem_tiled_pread_basic@basic.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/15656">i915#15656</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@coherency-sync:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_userptr_blits@coherency-sync.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/17433">i915#17433</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/3297">i915#3297</a>)</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gem_userptr_blits@coherency-sync.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/16871">i915#16871</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@dmabuf-sync:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@gem_userptr_blits@dmabuf-sync.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/3297">i915#3297</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/3323">i915#3323</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@forbidden-operations:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_userptr_blits@forbidden-opera=
+tions.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/3282">i915#3282</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/3297">i915#3297</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@unsync-unmap:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gem_userptr_blits@unsync-unmap.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17507">i915#17507</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_workarounds@suspend-resume-context:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@gem_workarounds@suspend-resume-context.html">PASS=
+</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/=
+shard-rkl-3/igt@gem_workarounds@suspend-resume-context.html">INCOMPLETE</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356"=
+>i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17880">i915#17880</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen3_mixed_blits:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gen3_mixed_blits.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17688">i9=
+15#17688</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@basic-allowed:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@gen7_exec_parse@basic-allowed.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17455">i915#17455</a>) +3 other tests skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gen7_exec_parse@basic-allowed.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17455">i915#17455</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@gen7_exec_parse@basic-allowed.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17455">i915#17455</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@basic-rejected:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gen7_exec_parse@basic-rejected.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17455">i915#17455</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@batch-without-end:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@gen7_exec_parse@batch-without-end.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/17505">i915#17505</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@chained-batch:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@gen7_exec_parse@chained-batch.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17505">i915#17505</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@load-register-reg:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@gen7_exec_parse@load-register-reg=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17505">i915#17505</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen9_exec_parse@bb-chained:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@gen9_exec_parse@bb-chained.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/2856">i915#2856</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen9_exec_parse@bb-secure:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@gen9_exec_parse@bb-secure.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/2527">i915#2527</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/2856">i915#2856</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen9_exec_parse@bb-start-far:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gen9_exec_parse@bb-start-far.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/2527">i915#2527</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gpu_buddy@gpu_buddy:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@gpu_buddy@gpu_buddy.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17514"=
+>i915#17514</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_drm_fdinfo@most-busy-idle-check-all:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@i915_drm_fdinfo@most-busy-idle-c=
+heck-all.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/14073">i915#14073</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_drm_fdinfo@most-busy-idle-check-all@rcs0:</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@i915_drm_fdinfo@most-busy-idle-c=
+heck-all@rcs0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/14073">i915#14073</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_drm_fdinfo@most-busy-idle-check-all@vecs1:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@i915_drm_fdinfo@most-busy-idle-ch=
+eck-all@vecs1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/14073">i915#14073</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_module_load@resize-bar:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@i915_module_load@resize-bar.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/6412">i915#6412</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@i915_module_load@resize-bar.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/17566">i915#17566</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_api@freq-basic-api:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@i915_pm_freq_api@freq-basic-api.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17526">i915#17526</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_api@freq-reset:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@i915_pm_freq_api@freq-reset.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17526">i915#17526</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_api@freq-reset-multiple:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@i915_pm_freq_api@freq-reset-multi=
+ple.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/8399">i915#8399</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_mult@media-freq@gt0:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@i915_pm_freq_mult@media-freq@gt0=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/6590">i915#6590</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rc6_residency@rc6-fence:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@i915_pm_rc6_residency@rc6-fence.=
+html">WARN</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/13790">i915#13790</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/2681">i915#2681</a>) +1 other test warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rps@engine-order:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk3/igt@i915_pm_rps@engine-order.html">PASS</a> -&gt; <a h=
+ref=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk5/igt@=
+i915_pm_rps@engine-order.html">FAIL</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/14896">i915#14896</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rps@thresholds-idle-park:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@i915_pm_rps@thresholds-idle-park=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/11681">i915#11681</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_query@query-topology-unsupported:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@i915_query@query-topology-unsuppor=
+ted.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17563">i915#17563</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_query@test-query-geometry-subslices:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@i915_query@test-query-geometry-su=
+bslices.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17673">i915#17673</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_suspend@fence-restore-tiled2untiled:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk4/igt@i915_suspend@fence-restore-tiled2untiled.html">PAS=
+S</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328=
+/shard-glk5/igt@i915_suspend@fence-restore-tiled2untiled.html">INCOMPLETE</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1335=
+6">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/16182">i915#16182</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/4817">i915#4817</a>)</li>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@i915_suspend@fence-restore-tiled2untiled.html">PA=
+SS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_1632=
+8/shard-rkl-6/igt@i915_suspend@fence-restore-tiled2untiled.html">INCOMPLETE=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/48=
+17">i915#4817</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_suspend@sysfs-reader:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@i915_suspend@sysfs-reader.html">IN=
+COMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/16182">i915#16182</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/4817">i915#4817</a>) +1 other test in=
+complete</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@basic-x-tiled-legacy:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_addfb_basic@basic-x-tiled-le=
+gacy.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/4212">i915#4212</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_async_flips@alternate-sync-async-flip-atomic@pipe-a-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_async_flips@alternate-sync-asy=
+nc-flip-atomic@pipe-a-hdmi-a-1.html">FAIL</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/14888">i915#14888</a>) +3 other test=
+s fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_async_flips@async-flip-suspend-resume:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@kms_async_flips@async-flip-suspend-resume.html">P=
+ASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_163=
+28/shard-rkl-6/igt@kms_async_flips@async-flip-suspend-resume.html">INCOMPLE=
+TE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+12761">i915#12761</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/18073">i915#18073</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_async_flips@async-flip-suspend-resume@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_async_flips@async-flip-suspen=
+d-resume@pipe-a-hdmi-a-2.html">INCOMPLETE</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/12761">i915#12761</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18073">i915#18073</a=
+>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_atomic@plane-cursor-legacy@pipe-a-edp-1:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_atomic@plane-cursor-legacy@p=
+ipe-a-edp-1.html">DMESG-WARN</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/13562">i915#13562</a>) +1 other test dmesg-warn</=
+li>
+</ul>
+</li>
+<li>
+<p>igt@kms_atomic@plane-primary-overlay-mutable-zpos:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_atomic@plane-primary-overlay=
+-mutable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_atomic@plane-primary-overlay-m=
+utable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17485">i915#17485</a>)</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_atomic@plane-primary-overlay-=
+mutable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/9531">i915#9531</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_atomic@plane-primary-overlay-=
+mutable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/9531">i915#9531</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_atomic@plane-primary-overlay=
+-mutable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9531">i915#9531</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_atomic@plane-primary-overlay=
+-mutable-zpos.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9531">i915#9531</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_atomic_transition@plane-all-modeset-transition-internal-panels:<=
+/p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_atomic_transition@plane-all-mo=
+deset-transition-internal-panels.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/1769">i915#1769</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-16bpp-rotate-90:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_big_fb@4-tiled-16bpp-rotate-=
+90.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17432">i915#17432</a> / <a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/5286">i915#5286</a>) +3 other tests skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_big_fb@4-tiled-16bpp-rotate-=
+90.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17431">i915#17431</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-32bpp-rotate-0:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_big_fb@4-tiled-32bpp-rotate-0=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/5286">i915#5286</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-32bpp-rotate-270:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_big_fb@4-tiled-32bpp-rotate-27=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17478">i915#17478</a>) +12 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-addfb:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_big_fb@4-tiled-addfb.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/5286">i915#5286</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_big_fb@4-tiled-addfb.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7556">i915#17556</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-0-hflip:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_big_fb@4-tiled-max-hw-stride=
+-64bpp-rotate-0-hflip.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/15733">i915#15733</a> / <a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/5138">i915#5138</a>)</li>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_big_fb@4-tiled-max-hw-stride-=
+64bpp-rotate-0-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/17478">i915#17478</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-max-hw-stride-64bpp-rotate-180-hflip:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@4-tiled-max-hw-stride-=
+64bpp-rotate-180-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/17478">i915#17478</a>) +1 other test skip</l=
+i>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-16bpp-rotate-90:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_big_fb@linear-16bpp-rotate-90.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/17500">i915#17500</a>) +14 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-32bpp-rotate-270:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_big_fb@linear-32bpp-rotate-27=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17431">i915#17431</a>) +1 other test skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-16/igt@kms_big_fb@linear-32bpp-rotate-2=
+70.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/3638">i915#3638</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-32bpp-rotate-90:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_big_fb@linear-32bpp-rotate-90=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17431">i915#17431</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/3638">i915#3638</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-8bpp-rotate-270:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_big_fb@linear-8bpp-rotate-27=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17431">i915#17431</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@linear-max-hw-stride-32bpp-rotate-180-hflip:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_big_fb@linear-max-hw-stride-=
+32bpp-rotate-180-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/3828">i915#3828</a>)</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@linear-max-hw-stride-3=
+2bpp-rotate-180-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/17524">i915#17524</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-16bpp-rotate-270:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_big_fb@y-tiled-16bpp-rotate-2=
+70.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17500">i915#17500</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-addfb:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_big_fb@y-tiled-addfb.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+5190">i915#5190</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-max-hw-stride-32bpp-rotate-0-hflip:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_big_fb@y-tiled-max-hw-stride-=
+32bpp-rotate-0-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/17500">i915#17500</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@y-tiled-max-hw-stride-64bpp-rotate-180-hflip:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_big_fb@y-tiled-max-hw-stride=
+-64bpp-rotate-180-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/17432">i915#17432</a>) +2 other tests skip<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-16bpp-rotate-180:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_big_fb@yf-tiled-16bpp-rotate=
+-180.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17432">i915#17432</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-32bpp-rotate-180:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_big_fb@yf-tiled-32bpp-rotate-=
+180.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/4538">i915#4538</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-8bpp-rotate-90:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_big_fb@yf-tiled-8bpp-rotate-9=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/5190">i915#5190</a>) +1 other test skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_big_fb@yf-tiled-8bpp-rotate-=
+90.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/4538">i915#4538</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-addfb-size-offset-overflow:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_big_fb@yf-tiled-addfb-size-o=
+ffset-overflow.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/6187">i915#6187</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-0-hflip:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_big_fb@yf-tiled-max-hw-stride=
+-32bpp-rotate-0-hflip.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/4538">i915#4538</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@bad-rotation-90-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_ccs@bad-rotation-90-4-tiled-d=
+g2-rc-ccs-cc@pipe-c-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/14098">i915#14098</a> / <a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +=
+46 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@bad-rotation-90-yf-tiled-ccs@pipe-c-hdmi-a-2:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_ccs@bad-rotation-90-yf-tiled-=
+ccs@pipe-c-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/17491">i915#17491</a>) +28 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-basic-4-tiled-mtl-rc-ccs-cc:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_ccs@crc-primary-basic-4-tiled=
+-mtl-rc-ccs-cc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17490">i915#17490</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/17491">i915#17491</a>) +9 other test=
+s skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-rotation-180-4-tiled-bmg-ccs:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_ccs@crc-primary-rotation-180=
+-4-tiled-bmg-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/12313">i915#12313</a>) +1 other test skip</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_ccs@crc-primary-rotation-180-4=
+-tiled-bmg-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17525">i915#17525</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-rotation-180-4-tiled-lnl-ccs:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-rotation-180-=
+4-tiled-lnl-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/12313">i915#12313</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-mc-ccs:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_ccs@crc-primary-rotation-180-=
+4-tiled-mtl-mc-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/17490">i915#17490</a> / <a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/17491">i915#17491</a>) +11 other=
+ tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-rotation-180-4-tiled-mtl-rc-ccs@pipe-b-hdmi-a-2:=
+</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-rotation-180-=
+4-tiled-mtl-rc-ccs@pipe-b-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +72 other t=
+ests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-rotation-180-y-tiled-gen12-mc-ccs:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_ccs@crc-primary-rotation-180=
+-y-tiled-gen12-mc-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-mc-ccs@pipe-c-hdmi-a-1:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_ccs@crc-primary-suspend-4-t=
+iled-dg2-mc-ccs@pipe-c-hdmi-a-1.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +64 other test=
+s skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_ccs@crc-primary-suspend-4-tile=
+d-dg2-rc-ccs-cc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/17490">i915#17490</a> / <a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/17491">i915#17491</a>) +45 other te=
+sts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-til=
+ed-mtl-mc-ccs@pipe-a-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"ht=
+tps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>)<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-til=
+ed-mtl-mc-ccs@pipe-c-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/14098">i915#14098</a> / <a href=3D"ht=
+tps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a>=
+ / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095"=
+>i915#6095</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-a-edp-1:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-c=
+c@pipe-a-edp-1.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-til=
+ed-mtl-rc-ccs-cc@pipe-a-edp-1.html">FAIL</a> (<a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/17158">i915#17158</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc@pipe-b-edp-1:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-c=
+c@pipe-b-edp-1.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-til=
+ed-mtl-rc-ccs-cc@pipe-b-edp-1.html">INCOMPLETE</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/15582">i915#15582</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@=
+pipe-a-hdmi-a-2.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_ccs@crc-primary-suspend-y-til=
+ed-gen12-rc-ccs@pipe-a-hdmi-a-2.html">INCOMPLETE</a> (<a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/15582">i915#15582</a>) +1 oth=
+er test incomplete</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs@pipe-c-hdmi-a-1:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_ccs@crc-primary-suspend-y-til=
+ed-gen12-rc-ccs@pipe-c-hdmi-a-1.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +15 other test=
+s skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-sprite-planes-basic-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-3:<=
+/p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_ccs@crc-sprite-planes-basic-4=
+-tiled-mtl-mc-ccs@pipe-a-hdmi-a-3.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/10307">i915#10307</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095=
+</a>) +148 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@missing-ccs-buffer-y-tiled-ccs@pipe-d-hdmi-a-1:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_ccs@missing-ccs-buffer-y-tile=
+d-ccs@pipe-d-hdmi-a-1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/10307">i915#10307</a> / <a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/10434">i915#10434</a> / <a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#60=
+95</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@missing-ccs-buffer-yf-tiled-ccs@pipe-b-hdmi-a-1:</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_ccs@missing-ccs-buffer-yf-ti=
+led-ccs@pipe-b-hdmi-a-1.html">SKIP</a> (<a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +195 other tests skip<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@random-ccs-data-y-tiled-gen12-mc-ccs@pipe-b-hdmi-a-2:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_ccs@random-ccs-data-y-tiled-g=
+en12-mc-ccs@pipe-b-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17491">i915#17491</a>) +29 other tests =
+skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@random-ccs-data-y-tiled-gen12-rc-ccs@pipe-a-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_ccs@random-ccs-data-y-tiled-ge=
+n12-rc-ccs@pipe-a-hdmi-a-1.html">SKIP</a> (<a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/17491">i915#17491</a>) +122 other tests =
+skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cdclk@mode-rejected-max-dotclock:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cdclk@mode-rejected-max-dotclo=
+ck.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17550">i915#17550</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cdclk@mode-transition-all-outputs:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_cdclk@mode-transition-all-ou=
+tputs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/3742">i915#3742</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cdclk@plane-scaling:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_cdclk@plane-scaling.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3=
+742">i915#3742</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-0-75:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_chamelium_color@ctm-0-75.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17489">i915#17489</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-blue-to-red:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_chamelium_color@ctm-blue-to-r=
+ed.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17489">i915#17489</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-limited-range:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_chamelium_color@ctm-limited-=
+range.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17427">i915#17427</a>) +3 other tests skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_chamelium_color@ctm-limited-=
+range.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17427">i915#17427</a>) +4 other tests skip</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_chamelium_color@ctm-limited-r=
+ange.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17427">i915#17427</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_chamelium_color@ctm-limited-=
+range.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17427">i915#17427</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-red-to-blue:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_color@ctm-red-to-bl=
+ue.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17489">i915#17489</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-fixed-matrix-yuv-rgb-bt2020-lim:<=
+/p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_chamelium_color_pipeline@plan=
+e-fixed-matrix-yuv-rgb-bt2020-lim.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/17427">i915#17427</a>) +1 other t=
+est skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-lut1d:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_chamelium_color_pipeline@plane=
+-lut1d.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/17497">i915#17497</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-lut1d-lut1d:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_color_pipeline@plan=
+e-lut1d-lut1d.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/17497">i915#17497</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-lut1d-post-ctm3x4:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_color_pipeline@plan=
+e-lut1d-post-ctm3x4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/16471">i915#16471</a> / <a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/17427">i915#17427</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-lut1d-pre-ctm3x4:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_chamelium_color_pipeline@pla=
+ne-lut1d-pre-ctm3x4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/16471">i915#16471</a> / <a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/17427">i915#17427</a>) +1 other=
+ test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_edid@dp-edid-change-during-suspend:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_chamelium_edid@dp-edid-change-=
+during-suspend.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17483">i915#17483</a>) +16 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_edid@hdmi-edid-stress-resolution-non-4k:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_chamelium_edid@hdmi-edid-stre=
+ss-resolution-non-4k.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/11151">i915#11151</a> / <a href=3D"https://git=
+lab.freedesktop.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +2 other =
+tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_edid@vga-edid-read:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_chamelium_edid@vga-edid-read.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/17483">i915#17483</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_frames@dp-frame-dump:</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_chamelium_frames@dp-frame-du=
+mp.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/7828">i915#7828</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_frames@hdmi-crc-nonplanar-formats:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_chamelium_frames@hdmi-crc-non=
+planar-formats.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17483">i915#17483</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_hpd@dp-hpd-after-runtime-suspend-d3hot:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_chamelium_hpd@dp-hpd-after-ru=
+ntime-suspend-d3hot.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/11151">i915#11151</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_hpd@dp-hpd-after-ru=
+ntime-suspend-d3hot.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/11151">i915#11151</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_hpd@dp-hpd-enable-disable-mode:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_chamelium_hpd@dp-hpd-enable-d=
+isable-mode.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +7 other tests ski=
+p</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_chamelium_hpd@dp-hpd-enable-=
+disable-mode.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +7 other tests sk=
+ip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_hpd@dp-hpd-storm-disable:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_chamelium_hpd@dp-hpd-storm-d=
+isable.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-fixed-matrix-yuv-rgb-bt709-lim-lut1d:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_color_pipeline@plane-fixed-mat=
+rix-yuv-rgb-bt709-lim-lut1d.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17510">i915#17510</a>) +3 other tests s=
+kip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-lut1d-ctm3x4:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_color_pipeline@plane-lut1d-ct=
+m3x4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17510">i915#17510</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-lut1d-lut1d:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_color_pipeline@plane-lut1d-lu=
+t1d.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17510">i915#17510</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-c-plane-4:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_color_pipeline@plane-lut1d-po=
+st-ctm3x4@pipe-c-plane-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/16990">i915#16990</a>) +5 other tests skip=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_color_pipeline@plane-lut1d-post-ctm3x4@pipe-d-plane-4:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_color_pipeline@plane-lut1d-po=
+st-ctm3x4@pipe-d-plane-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/16990">i915#16990</a>) +7 other tests skip=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@atomic:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_content_protection@atomic.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/17508">i915#17508</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@atomic-dpms@pipe-a-dp-2:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_content_protection@atomic-dp=
+ms@pipe-a-dp-2.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/15539">i915#15539</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-lic-type-1:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_content_protection@dp-mst-lic=
+-type-1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17502">i915#17502</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-type-0:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_content_protection@dp-mst-typ=
+e-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17502">i915#17502</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-type-0-hdcp14:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_content_protection@dp-mst-type=
+-0-hdcp14.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/17502">i915#17502</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-type-1:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-6/igt@kms_content_protection@dp-mst-typ=
+e-1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/15330">i915#15330</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/3299">i915#3299</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_content_protection@dp-mst-typ=
+e-1.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/15330">i915#15330</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/3116">i915#3116</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@legacy:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_content_protection@legacy.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/15865">i915#15865</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@srm:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_content_protection@srm.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/15865">i915#15865</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@suspend-resume:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_content_protection@suspend-re=
+sume.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17508">i915#17508</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_content_protection@suspend-r=
+esume.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/15865">i915#15865</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-offscreen-512x512:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-offscreen-51=
+2x512.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17533">i915#17533</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-onscreen-32x32:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_cursor_crc@cursor-onscreen-3=
+2x32.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/3555">i915#3555</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-onscreen-512x170:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_cursor_crc@cursor-onscreen-51=
+2x170.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17533">i915#17533</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-onscreen-max-size:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_cursor_crc@cursor-onscreen-m=
+ax-size.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/8814">i915#8814</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-128x42@pipe-c-hdmi-a-1:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_cursor_crc@cursor-random-128x=
+42@pipe-c-hdmi-a-1.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/13566">i915#13566</a>) +10 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-32x10:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_cursor_crc@cursor-random-32x1=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17504">i915#17504</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-32x32:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_cursor_crc@cursor-random-32x32=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17504">i915#17504</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-512x170:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_cursor_crc@cursor-random-512=
+x170.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/13049">i915#13049</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-512x512:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_cursor_crc@cursor-random-512x=
+512.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/13049">i915#13049</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-rapid-movement-256x85:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_cursor_crc@cursor-rapid-move=
+ment-256x85.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/8814">i915#8814</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-rapid-movement-512x170:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_cursor_crc@cursor-rapid-movem=
+ent-512x170.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17533">i915#17533</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-sliding-128x42:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-8/igt@kms_cursor_crc@cursor-sliding-128x42.html">PASS</=
+a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/sh=
+ard-rkl-3/igt@kms_cursor_crc@cursor-sliding-128x42.html">FAIL</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13566">i915#135=
+66</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d-hdmi-a-1:</p>
+<ul>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-5/igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d-hdmi=
+-a-1.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-t=
+ip/IGTPW_16328/shard-tglu-7/igt@kms_cursor_crc@cursor-sliding-128x42@pipe-d=
+-hdmi-a-1.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/13566">i915#13566</a>) +10 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-sliding-32x10:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_cursor_crc@cursor-sliding-32x=
+10.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17504">i915#17504</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-suspend:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-suspend.html=
+">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/12358">i915#12358</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/14152">i915#14152</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7882">i915#7882=
+</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-suspend@pipe-a-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_crc@cursor-suspend@pipe=
+-a-hdmi-a-1.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/12358">i915#12358</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/13356">i915#13356</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14152">i915#141=
+52</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_cursor_legacy@basic-busy-flip=
+-before-cursor-atomic.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/4103">i915#4103</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_cursor_legacy@basic-busy-fli=
+p-before-cursor-atomic.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/16119">i915#16119</a> / <a href=3D"https://g=
+itlab.freedesktop.org/drm/i915/kernel/-/issues/4213">i915#4213</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_cursor_legacy@basic-busy-flip-=
+before-cursor-legacy.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/17457">i915#17457</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@cursorb-vs-flipb-atomic-transitions:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_cursor_legacy@cursorb-vs-fli=
+pb-atomic-transitions.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/17428">i915#17428</a> / <a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/9809">i915#9809</a>) +3 other=
+ tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@cursorb-vs-flipb-varying-size:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_cursor_legacy@cursorb-vs-flip=
+b-varying-size.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/13046">i915#13046</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/17454">i915#17454</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)=
+ +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dirtyfb@drrs-dirtyfb-ioctl:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_dirtyfb@drrs-dirtyfb-ioctl.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/17515">i915#17515</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dither@fb-8bpc-vs-panel-6bpc:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_dither@fb-8bpc-vs-panel-6bpc.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/3804">i915#3804</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dither@fb-8bpc-vs-panel-6bpc@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_dither@fb-8bpc-vs-panel-6bpc@=
+pipe-a-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/3804">i915#3804</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_aux_dev@basic:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_dp_aux_dev@basic.html">PASS</a> -&gt; <a hre=
+f=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@k=
+ms_dp_aux_dev@basic.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/1257">i915#1257</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_dp_aux_dev@basic.html">SKIP</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17538=
+">i915#17538</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-mst:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_dp_link_training@non-uhbr-mst=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17289">i915#17289</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_dp_link_training@non-uhbr-mst=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17289">i915#17289</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_dp_link_training@non-uhbr-ms=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17289">i915#17289</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_dp_link_training@non-uhbr-ms=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17289">i915#17289</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_dp_link_training@non-uhbr-ms=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17289">i915#17289</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-mst-direct-train:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_dp_link_training@non-uhbr-mst=
+-direct-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/17287">i915#17287</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-mst-tbtalt-train:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_dp_link_training@non-uhbr-ms=
+t-tbtalt-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17291">i915#17291</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_dp_link_training@non-uhbr-mst-=
+tbtalt-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/17616">i915#17616</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-sst:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_dp_link_training@non-uhbr-sst=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17664">i915#17664</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-sst-direct-train:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_dp_link_training@non-uhbr-sst=
+-direct-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/17286">i915#17286</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@non-uhbr-sst-tbtalt-train:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_dp_link_training@non-uhbr-ss=
+t-tbtalt-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17290">i915#17290</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_dp_link_training@non-uhbr-sst=
+-tbtalt-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/17290">i915#17290</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_linktrain_fallback@dp-fallback:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_dp_linktrain_fallback@dp-fall=
+back.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/16867">i915#16867</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_linktrain_fallback@dsc-fallback:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_dp_linktrain_fallback@dsc-fal=
+lback.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17680">i915#17680</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_dsc@dsc-basic.html">SKIP</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17458">=
+i915#17458</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-fractional-bpp-ultrajoiner:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_dsc@dsc-fractional-bpp-ultrajo=
+iner.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17458">i915#17458</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-with-bpc:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_dsc@dsc-with-bpc.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1636=
+1">i915#16361</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-with-output-formats:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_dsc@dsc-with-output-formats.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/16361">i915#16361</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_fbcon_fbt@fbc-suspend:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-7/igt@kms_fbcon_fbt@fbc-suspend.html">PASS</a> -&gt; <=
+a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-3=
+/igt@kms_fbcon_fbt@fbc-suspend.html">FAIL</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/17189">i915#17189</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17349">i915#17349</a=
+>)</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_fbcon_fbt@fbc-suspend.html">I=
+NCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/9878">i915#9878</a>)</li>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_fbcon_fbt@fbc-suspend.html">PASS</a> -&gt; <a=
+ href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/i=
+gt@kms_fbcon_fbt@fbc-suspend.html">INCOMPLETE</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/9878">i915#9878</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_fbcon_fbt@psr:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_fbcon_fbt@psr.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16680"=
+>i915#16680</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_feature_discovery@display-3x:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_feature_discovery@display-3x.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/16081">i915#16081</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_feature_discovery@hdr:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_feature_discovery@hdr.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/16600">i915#16600</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_feature_discovery@hdr.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/16600">i915#16600</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_feature_discovery@hdr.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/16600">i915#16600</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_feature_discovery@hdr.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/16600">i915#16600</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_feature_discovery@hdr.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/16600">i915#16600</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_feature_discovery@vrr:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_feature_discovery@vrr.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+17539">i915#17539</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_flip@2x-flip-vs-dpms-on-nop-=
+interruptible.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9934">i915#9934</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-modeset-vs-vblank-race:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_flip@2x-modeset-vs-vblank-ra=
+ce.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/3637">i915#3637</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/9934">i915#9934</a>) +7 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-plain-flip:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_flip@2x-plain-flip.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/99=
+34">i915#9934</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-plain-flip-ts-check:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_flip@2x-plain-flip-ts-check.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/3637">i915#3637</a> / <a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9934">i915#9934</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-plain-flip-ts-check-interruptible:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_flip@2x-plain-flip-ts-check-i=
+nterruptible.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/9934">i915#9934</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-fences-interruptible:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_flip@flip-vs-fences-interrupt=
+ible.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/8381">i915#8381</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-suspend:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-8/igt@kms_flip@flip-vs-suspend.html">PASS</a> -&gt; <a =
+href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/ig=
+t@kms_flip@flip-vs-suspend.html">INCOMPLETE</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/16276">i915#16276</a> / <a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6113">i915#6113</a=
+>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-suspend@a-hdmi-a2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_flip@flip-vs-suspend@a-hdmi-a=
+2.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/16276">i915#16276</a> / <a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/6113">i915#6113</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-4tile-to-64bpp-4tile-upscaling:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_flip_scaled_crc@flip-32bpp-4t=
+ile-to-64bpp-4tile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/17484">i915#17484</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-yftileccs-to-64bpp-yftile-upscaling:<=
+/p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_flip_scaled_crc@flip-32bpp-yf=
+tileccs-to-64bpp-yftile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/17493">i915#17493</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-ytile-to-32bpp-ytilegen12rcccs-downsc=
+aling:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_flip_scaled_crc@flip-32bpp-yt=
+ile-to-32bpp-ytilegen12rcccs-downscaling.html">SKIP</a> (<a href=3D"https:/=
+/gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a> / <a=
+ href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5190">i915=
+#5190</a>) +1 other test skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_flip_scaled_crc@flip-32bpp-y=
+tile-to-32bpp-ytilegen12rcccs-downscaling.html">SKIP</a> (<a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a>) +1=
+ other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-downscaling:<=
+/p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_flip_scaled_crc@flip-32bpp-yti=
+leccs-to-64bpp-ytile-downscaling.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/17522">i915#17522</a>) +3 other te=
+sts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-32bpp-ytileccs-to-64bpp-ytile-upscaling:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip_scaled_crc@flip-32bpp-yt=
+ileccs-to-64bpp-ytile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"=
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</=
+a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_flip_scaled_crc@flip-32bpp-y=
+tileccs-to-64bpp-ytile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-16bpp-4tile-upscaling:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_flip_scaled_crc@flip-64bpp-4t=
+ile-to-16bpp-4tile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a>) +3 other tests =
+skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tiledg2rcccs-downscal=
+ing:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_flip_scaled_crc@flip-64bpp-4=
+tile-to-32bpp-4tiledg2rcccs-downscaling.html">SKIP</a> (<a href=3D"https://=
+gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a>) +1 o=
+ther test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-linear-to-32bpp-linear-upscaling:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_flip_scaled_crc@flip-64bpp-li=
+near-to-32bpp-linear-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/17522">i915#17522</a>) +1 other test=
+ skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-ytile-to-32bpp-ytilercccs-downscaling=
+:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_flip_scaled_crc@flip-64bpp-yti=
+le-to-32bpp-ytilercccs-downscaling.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/17493">i915#17493</a>) +3 other =
+tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-p010-4tile-to-p016-4tile:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_flip_scaled_crc@flip-p010-4til=
+e-to-p016-4tile.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/17484">i915#17484</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-1p-offscreen-pri-shrfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_tracking@fbc-1p-=
+offscreen-pri-shrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/15104">i915#15104</a> / <a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15990">i915#15990<=
+/a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-primscrn-cur-indfb-draw-blt:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_frontbuffer_tracking@fbc-2p-p=
+rimscrn-cur-indfb-draw-blt.html">SKIP</a> (<a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/15991">i915#15991</a> / <a href=3D"https=
+://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) +9 =
+other tests skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-17/igt@kms_frontbuffer_tracking@fbc-2p-=
+primscrn-cur-indfb-draw-blt.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a>) +10 other tests =
+skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-2p-primscrn-pri-indfb-draw-mmap-gtt:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbc-2p-p=
+rimscrn-pri-indfb-draw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"=
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</=
+a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/182=
+5">i915#1825</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-suspend:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_frontbuffer_tracking@fbc-suspe=
+nd.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/10056">i915#10056</a> / <a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https:/=
+/gitlab.freedesktop.org/drm/i915/kernel/-/issues/16593">i915#16593</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbc-tiling-4:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_frontbuffer_tracking@fbc-tilin=
+g-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17559">i915#17559</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_frontbuffer_tracking@fbc-tili=
+ng-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/5439">i915#5439</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-indfb-msflip-blt:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_frontbuffer_tracking@fbchdr-1=
+p-primscrn-indfb-msflip-blt.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +1 other test sk=
+ip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_frontbuffer_tracking@fbchdr-=
+1p-primscrn-indfb-msflip-blt.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +1 other test s=
+kip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-pri-shrfb-draw-mmap-wc:<=
+/p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbchdr-1p-primscrn-pri-s=
+hrfb-draw-mmap-wc.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.o=
+rg/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_frontbuffer_tracking@fbchdr=
+-1p-primscrn-pri-shrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +9 other=
+ tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-2p-primscrn-cur-indfb-draw-pwrite:</=
+p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_frontbuffer_tracking@fbchdr-2=
+p-primscrn-cur-indfb-draw-pwrite.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a>) +78 other t=
+ests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-2p-scndscrn-shrfb-plflip-blt:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@fbchdr-=
+2p-scndscrn-shrfb-plflip-blt.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a>) +83 other tests=
+ skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-gtt:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk8/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mma=
+p-gtt.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-=
+tip/IGTPW_16328/shard-glk1/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-dr=
+aw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17517">i915#17517</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-suspend:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbchdr-s=
+uspend.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/16056">i915#16056</a> / <a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16593">i915#16593</a>)=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-tiling-4:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbchdr-t=
+iling-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/5439">i915#5439</a>)</li>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_frontbuffer_tracking@fbchdr-t=
+iling-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17559">i915#17559</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-tiling-y:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_frontbuffer_tracking@fbchdr-=
+tiling-y.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/10055">i915#10055</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-1p-primscrn-pri-indfb-draw-mmap-cpu:=
+</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_frontbuffer_tracking@fbcpsr-=
+1p-primscrn-pri-indfb-draw-mmap-cpu.html">SKIP</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) +1 other=
+ test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-1p-shrfb-fliptrack-mmap-gtt:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_frontbuffer_tracking@fbcpsr-=
+1p-shrfb-fliptrack-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/15990">i915#15990</a> / <a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8708">i915#8708</a>) +1=
+ other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-cur-indfb-draw-mmap-gtt:=
+</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_frontbuffer_tracking@fbcpsr-2=
+p-primscrn-cur-indfb-draw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1825">i915#1825=
+</a>) +10 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-indfb-plflip-blt:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_frontbuffer_tracking@fbcpsr-2=
+p-primscrn-indfb-plflip-blt.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17482">i915#17482</a>) +32 other tests =
+skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-indfb-draw-mmap-wc:<=
+/p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_frontbuffer_tracking@fbcpsr-2=
+p-primscrn-pri-indfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/15990">i915#15990</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8708">i915#8708=
+</a>) +4 other tests skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_frontbuffer_tracking@fbcpsr-=
+2p-primscrn-pri-indfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/15990">i915#15990</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8708">i915#8708=
+</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-primscrn-cur-indfb-onoff:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@fbcpsrhd=
+r-1p-primscrn-cur-indfb-onoff.html">SKIP</a> (<a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/17482">i915#17482</a>) +23 other test=
+s skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-1p-rte:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_frontbuffer_tracking@fbcpsrhd=
+r-1p-rte.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/15102">i915#15102</a>) +39 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-2p-scndscrn-cur-indfb-onoff:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_frontbuffer_tracking@fbcpsrh=
+dr-2p-scndscrn-cur-indfb-onoff.html">SKIP</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/15991">i915#15991</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a=
+>) +15 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-farfromfence-mmap-gtt:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_frontbuffer_tracking@fbcpsrh=
+dr-farfromfence-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/15990">i915#15990</a>) +6 other tests skip=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-indfb-scaledprimary:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_frontbuffer_tracking@fbcpsrh=
+dr-indfb-scaledprimary.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +12 other tests skip<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsrhdr-rgb565-draw-blt:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsrhd=
+r-rgb565-draw-blt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) +4 other t=
+ests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-shrfb-draw-mmap-gtt:</=
+p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@hdr-1p-=
+offscreen-pri-shrfb-draw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +20 other =
+tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-cpu:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shr=
+fb-draw-mmap-cpu.html">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.or=
+g/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_frontbuffer_tracking@hdr-1p-=
+primscrn-pri-shrfb-draw-mmap-cpu.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/15989">i915#15989</a>) +15 other t=
+ests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-1p-primscrn-pri-shrfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_frontbuffer_tracking@hdr-1p-p=
+rimscrn-pri-shrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/15990">i915#15990</a>) +10 other tes=
+ts skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_frontbuffer_tracking@hdr-1p-=
+primscrn-pri-shrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/15990">i915#15990</a>) +6 other tes=
+ts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-blt:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@hdr-2p-p=
+rimscrn-cur-indfb-draw-blt.html">SKIP</a> (<a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https=
+://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a>) +=
+4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-2p-primscrn-cur-indfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_frontbuffer_tracking@hdr-2p-pr=
+imscrn-cur-indfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/17517">i915#17517</a>) +64 other test=
+s skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-rgb101010-draw-pwrite:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_frontbuffer_tracking@hdr-rgb1=
+01010-draw-pwrite.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/15989">i915#15989</a>) +16 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@pipe-fbc-rte:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_frontbuffer_tracking@pipe-fb=
+c-rte.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/9766">i915#9766</a>)</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_frontbuffer_tracking@pipe-fbc=
+-rte.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17534">i915#17534</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-1p-pri-indfb-multidraw:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_frontbuffer_tracking@psr-1p-pr=
+i-indfb-multidraw.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17482">i915#17482</a>) +133 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-wc:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_frontbuffer_tracking@psr-2p-=
+primscrn-pri-shrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/15991">i915#15991</a> / <a href=3D"=
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</=
+a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/182=
+5">i915#1825</a>) +15 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-rgb565-draw-mmap-gtt:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_frontbuffer_tracking@psr-rgb=
+565-draw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/15102">i915#15102</a>) +42 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psrhdr-1p-primscrn-cur-indfb-move:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_tracking@psrhdr-=
+1p-primscrn-cur-indfb-move.html">SKIP</a> (<a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) +4 other tests sk=
+ip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psrhdr-2p-primscrn-pri-shrfb-draw-mmap-cpu:=
+</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_frontbuffer_tracking@psrhdr-2=
+p-primscrn-pri-shrfb-draw-mmap-cpu.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/15991">i915#15991</a>) +10 other=
+ tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_audio_bw@audio-bw-hblank160:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_hdmi_audio_bw@audio-bw-hblank1=
+60.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17102">i915#17102</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_audio_bw@suspend-disk-audio-recovery:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_hdmi_audio_bw@suspend-disk-au=
+dio-recovery.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/17964">i915#17964</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_hdmi_audio_bw@suspend-disk-aud=
+io-recovery.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17964">i915#17964</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery:</p>
+<ul>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-3/igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery.htm=
+l">PASS</a> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW=
+_16328/shard-tglu-8/igt@kms_hdmi_audio_bw@suspend-mem-audio-recovery.html">=
+WARN</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/17966">i915#17966</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@bpc-switch:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_hdr@bpc-switch.html">PASS</a> -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@km=
+s_hdr@bpc-switch.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/16518">i915#16518</a> / <a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8228">i915#8228</a>)=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@bpc-switch-suspend:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_hdr@bpc-switch-suspend.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/16644">i915#16644</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/8228">i915#8228</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@brightness-with-hdr:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-8/igt@kms_hdr@brightness-with-hdr.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/12713">i915#12713</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@invalid-metadata-sizes:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_hdr@invalid-metadata-sizes.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/8228">i915#8228</a>) +1 other test skip</li>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_hdr@invalid-metadata-sizes.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17498">i915#17498</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@static-toggle:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_hdr@static-toggle.html">PASS</a> -&gt; <a hre=
+f=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@k=
+ms_hdr@static-toggle.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/16644">i915#16644</a> / <a href=3D"https://git=
+lab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8228">i915#8228=
+</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@static-toggle-dpms:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_hdr@static-toggle-dpms.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/17498">i915#17498</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@basic-big-joiner:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_joiner@basic-big-joiner.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/17512">i915#17512</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@basic-force-big-joiner:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-7/igt@kms_joiner@basic-force-big-joiner=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/15459">i915#15459</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_joiner@basic-force-big-joiner=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/15459">i915#15459</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@basic-force-ultra-joiner:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_joiner@basic-force-ultra-joine=
+r.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17567">i915#17567</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@invalid-modeset-big-joiner:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-5/igt@kms_joiner@invalid-modeset-big-j=
+oiner.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/15460">i915#15460</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@invalid-modeset-force-big-joiner:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_joiner@invalid-modeset-force-=
+big-joiner.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/17678">i915#17678</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_mst@mst-suspend-read-crc:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_mst@mst-suspend-read-crc.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17579">i915#17579</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_mst@mst-suspend-read-crc.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/16451">i915#16451</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_panel_fitting@atomic-fastset:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_panel_fitting@atomic-fastset.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/6301">i915#6301</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_panel_fitting@legacy:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_panel_fitting@legacy.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+17577">i915#17577</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_b_c_ivb@disable-pipe-b-enable-pipe-c:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_pipe_b_c_ivb@disable-pipe-b-en=
+able-pipe-c.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17540">i915#17540</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@suspend-read-crc:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pipe_crc_basic@suspend-read-c=
+rc.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/12756">i915#12756</a> / <a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/13476">i915#13476</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@suspend-read-crc@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pipe_crc_basic@suspend-read-c=
+rc@pipe-a-hdmi-a-2.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/13476">i915#13476</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_stress@stress-xrgb8888-4tiled:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pipe_stress@stress-xrgb8888-4=
+tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/17601">i915#17601</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_stress@stress-xrgb8888-untiled:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_pipe_stress@stress-xrgb8888-un=
+tiled.html">DMESG-FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/118">i915#118</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_stress@stress-xrgb8888-yftiled:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_pipe_stress@stress-xrgb8888-=
+yftiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/14712">i915#14712</a>) +1 other test skip</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pipe_stress@stress-xrgb8888-y=
+ftiled.html">DMESG-WARN</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/118">i915#118</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_plane@pixel-format-4-tiled-dg=
+2-mc-ccs-modifier.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17479">i915#17479</a>) +1 other test skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_plane@pixel-format-4-tiled-d=
+g2-mc-ccs-modifier.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/15709">i915#15709</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-dg2-mc-ccs-modifier-source-clamping:<=
+/p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-9/igt@kms_plane@pixel-format-4-tiled-d=
+g2-mc-ccs-modifier-source-clamping.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/15709">i915#15709</a>) +1 other =
+test skip</li>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane@pixel-format-4-tiled-dg=
+2-mc-ccs-modifier-source-clamping.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/17479">i915#17479</a>) +1 other t=
+est skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-dg2-rc-ccs-modifier:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_plane@pixel-format-4-tiled-dg=
+2-rc-ccs-modifier.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/15709">i915#15709</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-4-tiled-mtl-rc-ccs-modifier-source-clamping:<=
+/p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_plane@pixel-format-4-tiled-mtl=
+-rc-ccs-modifier-source-clamping.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/17479">i915#17479</a>) +9 other te=
+sts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-x-tiled-modifier@pipe-a-plane-7:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-10/igt@kms_plane@pixel-format-x-tiled-=
+modifier@pipe-a-plane-7.html">SKIP</a> (<a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/16386">i915#16386</a>) +3 other tests skip<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-4:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_plane@pixel-format-x-tiled-mod=
+ifier@pipe-b-plane-4.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/17494">i915#17494</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-x-tiled-modifier@pipe-b-plane-5:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_plane@pixel-format-x-tiled-mo=
+difier@pipe-b-plane-5.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/16386">i915#16386</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-yf-tiled-modifier:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_plane@pixel-format-yf-tiled-m=
+odifier.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/15709">i915#15709</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@planar-pixel-format-settings@nv12-tile4-src-y:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_plane@planar-pixel-format-set=
+tings@nv12-tile4-src-y.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/17700">i915#17700</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@plane-panning-bottom-right-suspend:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_plane@plane-panning-bottom-rig=
+ht-suspend.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/13026">i915#13026</a> / <a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/13356">i915#13356</a>) +1 other te=
+st incomplete</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_alpha_blend@constant-alpha-max:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_alpha_blend@constant-alp=
+ha-max.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/10647">i915#10647</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/12169">i915#12169</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_alpha_blend@constant-alpha-max@pipe-c-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_alpha_blend@constant-alp=
+ha-max@pipe-c-hdmi-a-1.html">FAIL</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/10647">i915#10647</a>) +1 other test fail</l=
+i>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_lowres@tiling-4:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_plane_lowres@tiling-4.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/3555">i915#3555</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@2x-scaler-multi-pipe:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_plane_scaling@2x-scaler-mult=
+i-pipe.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/17428">i915#17428</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/17454">i915#17454</a>) +4 other tests skip</=
+li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-5/igt@kms_plane_scaling@2x-scaler-mult=
+i-pipe.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/15887">i915#15887</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/17428">i915#17428</a> / <a href=3D"https://g=
+itlab.freedesktop.org/drm/i915/kernel/-/issues/9809">i915#9809</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale=
+-max-crc-rotation-180-x-tiled.html">DMESG-WARN</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/18022">i915#18022</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-x-tiled@pipe-=
+a-hdmi-a-1-xrgb8888:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale=
+-max-crc-rotation-180-x-tiled@pipe-a-hdmi-a-1-xrgb8888.html">DMESG-WARN</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/118">i=
+915#118</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-=
+b-hdmi-a-1-y210:</p>
+<ul>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_plane_scaling@plane-downscal=
+e-max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-y210.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17843">i915#178=
+43</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-270-y-tiled@pipe-=
+b-hdmi-a-1-yuyv:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_plane_scaling@plane-downscale-=
+max-crc-rotation-270-y-tiled@pipe-b-hdmi-a-1-yuyv.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17833">i915#178=
+33</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_plane_scaling@plane-downscale=
+-max-crc-rotation-90-y-tiled.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/17832">i915#17832</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-90-y-tiled@pipe-a=
+-hdmi-a-2-y210:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_plane_scaling@plane-downscale=
+-max-crc-rotation-90-y-tiled@pipe-a-hdmi-a-2-y210.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17843">i915#178=
+43</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-x-tiled@pipe-c-hdmi-a-1-yu=
+yv:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_plane_scaling@plane-downscale=
+-max-crc-x-tiled@pipe-c-hdmi-a-1-yuyv.html">SKIP</a> (<a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/17833">i915#17833</a>) +17 ot=
+her tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-yf-tiled:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_plane_scaling@plane-downscal=
+e-max-crc-yf-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/17832">i915#17832</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-=
+b:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_scaling@plane-scaler-wit=
+h-clipping-clamping-rotation@pipe-b.html">SKIP</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/17529">i915#17529</a>) +1 other=
+ test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-scaler-with-clipping-clamping-rotation@pipe-=
+c:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_plane_scaling@plane-scaler-wit=
+h-clipping-clamping-rotation@pipe-c.html">SKIP</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/17528">i915#17528</a>) +1 other=
+ test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-upscale-max-crc-rotation-180-yf-tiled:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_plane_scaling@plane-upscale-m=
+ax-crc-rotation-180-yf-tiled.html">SKIP</a> (<a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/17832">i915#17832</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-upscale-max-crc-rotation-270-y-tiled@pipe-c-=
+hdmi-a-1-rgb565:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_plane_scaling@plane-upscale-ma=
+x-crc-rotation-270-y-tiled@pipe-c-hdmi-a-1-rgb565.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17843">i915#178=
+43</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@bad-brightness:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pm_backlight@bad-brightness.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/17462">i915#17462</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_pm_backlight@bad-brightness.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/12343">i915#12343</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/9812">i915#9812</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@fade-with-suspend:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_pm_backlight@fade-with-suspend=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/17462">i915#17462</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc5-dpms-negative:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_pm_dc@dc5-dpms-negative.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/13441">i915#13441</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc5-dpms-suspend-resume:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk6/igt@kms_pm_dc@dc5-dpms-suspend-resume.html">PASS</a> -=
+&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-=
+glk4/igt@kms_pm_dc@dc5-dpms-suspend-resume.html">INCOMPLETE</a> (<a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356">i915#13356<=
+/a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16=
+938">i915#16938</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc5-pageflip-negative:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_pm_dc@dc5-pageflip-negative.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/9685">i915#9685</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc5-psr:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pm_dc@dc5-psr.html">SKIP</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17564">=
+i915#17564</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc6-dpms:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_pm_dc@dc6-dpms.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15751"=
+>i915#15751</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_pm_dc@dc6-dpms.html">FAIL</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16479"=
+>i915#16479</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-14/igt@kms_pm_dc@dc6-dpms.html">SKIP</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18107=
+">i915#18107</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_pm_dc@dc6-dpms.html">FAIL</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16479=
+">i915#16479</a>)</li>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_pm_dc@dc6-dpms.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18107"=
+>i915#18107</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_dc@dc6-psr:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_pm_dc@dc6-psr.html">SKIP</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17564">i=
+915#17564</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_pm_dc@dc6-psr.html">SKIP</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15948">=
+i915#15948</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_pm_dc@dc6-psr.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15948"=
+>i915#15948</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_lpsp@kms-lpsp:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_pm_lpsp@kms-lpsp.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3828=
+">i915#3828</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_lpsp@screens-disabled:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_pm_lpsp@screens-disabled.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17573">i915#17573</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@dpms-lpsp:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_pm_rpm@dpms-lpsp.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1507=
+3">i915#15073</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@modeset-lpsp-stress:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_pm_rpm@modeset-lpsp-stress.html">PASS</a> -&=
+gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-d=
+g2-8/igt@kms_pm_rpm@modeset-lpsp-stress.html">SKIP</a> (<a href=3D"https://=
+gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073">i915#15073</a>) +1 o=
+ther test skip</li>
+<li>shard-dg1:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg1-14/igt@kms_pm_rpm@modeset-lpsp-stress.html">PASS</a> -&=
+gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-d=
+g1-19/igt@kms_pm_rpm@modeset-lpsp-stress.html">SKIP</a> (<a href=3D"https:/=
+/gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073">i915#15073</a>) +1 =
+other test skip</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_pm_rpm@modeset-lpsp-stress.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/15073">i915#15073</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@modeset-non-lpsp:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_pm_rpm@modeset-non-lpsp.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/15073">i915#15073</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@modeset-non-lpsp-stress:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-3/igt@kms_pm_rpm@modeset-non-lpsp-stress.html">PASS</a>=
+ -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shar=
+d-rkl-2/igt@kms_pm_rpm@modeset-non-lpsp-stress.html">SKIP</a> (<a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073">i915#15073</a=
+>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@pc8-residency:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_pm_rpm@pc8-residency.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7710">i915#17710</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@system-suspend-idle:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_pm_rpm@system-suspend-idle.html">PASS</a> -&g=
+t; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rk=
+l-6/igt@kms_pm_rpm@system-suspend-idle.html">INCOMPLETE</a> (<a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14419">i915#14419</a>)=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_prime@basic-crc-hybrid:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_prime@basic-crc-hybrid.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/17569">i915#17569</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_properties@colorop-properties-atomic:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_properties@colorop-properties=
+-atomic.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17481">i915#17481</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-pr-overlay-plane-move-continuous-exceed-fully-sf:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-2/igt@kms_psr2_sf@fbc-pr-overlay-plane=
+-move-continuous-exceed-fully-sf.html">SKIP</a> (<a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +9 other te=
+sts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-pr-overlay-primary-update-sf-dmg-area:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_psr2_sf@fbc-pr-overlay-primar=
+y-update-sf-dmg-area.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +7 other tests skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-13/igt@kms_psr2_sf@fbc-pr-overlay-prima=
+ry-update-sf-dmg-area.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_psr2_sf@fbc-pr-plane-move-sf-d=
+mg-area.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/11520">i915#11520</a>) +10 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-cursor-plane-update-sf:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_psr2_sf@fbc-psr2-cursor-plane=
+-update-sf.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/11520">i915#11520</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_psr2_sf@fbc-psr2-overlay-plan=
+e-move-continuous-sf.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-a-edp-1:<=
+/p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_psr2_sf@fbc-psr2-overlay-pla=
+ne-move-continuous-sf@pipe-a-edp-1.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/9808">i915#9808</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-overlay-plane-move-continuous-sf@pipe-b-edp-1:<=
+/p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-8/igt@kms_psr2_sf@fbc-psr2-overlay-pla=
+ne-move-continuous-sf@pipe-b-edp-1.html">SKIP</a> (<a href=3D"https://gitla=
+b.freedesktop.org/drm/i915/kernel/-/issues/12316">i915#12316</a>) +3 other =
+tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-psr2-overlay-primary-update-sf-dmg-area:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr2_sf@fbc-psr2-overlay-prim=
+ary-update-sf-dmg-area.html">SKIP</a> (<a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +1 other test skip</l=
+i>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_su@page_flip-p010:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_psr2_su@page_flip-p010.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/17546">i915#17546</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr-no-drrs:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_psr@fbc-psr-no-drrs.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7480">i915#17480</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-cursor-mmap-gtt:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_psr@fbc-psr2-cursor-mmap-gtt.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/17480">i915#17480</a>) +29 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-cursor-plane-onoff:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@kms_psr@fbc-psr2-cursor-plane-ono=
+ff.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/1072">i915#1072</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/9732">i915#9732</a>) +2 other tests skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-18/igt@kms_psr@fbc-psr2-cursor-plane-on=
+off.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/1072">i915#1072</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/9732">i915#9732</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-primary-mmap-gtt:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_psr@fbc-psr2-primary-mmap-gt=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/9732">i915#9732</a>) +20 other tests skip</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_psr@fbc-psr2-primary-mmap-gt=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/9688">i915#9688</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@fbc-psr2-sprite-render:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_psr@fbc-psr2-sprite-render.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/1072">i915#1072</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/9732">i915#9732</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr2-suspend:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr@psr2-suspend.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1748=
+0">i915#17480</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr_stress_test@flip-primary-invalidate-overlay:</p>
+<ul>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_psr_stress_test@flip-primary-=
+invalidate-overlay.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/17554">i915#17554</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr_stress_test@invalidate-primary-flip-overlay:</p>
+<ul>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-4/igt@kms_psr_stress_test@invalidate-p=
+rimary-flip-overlay.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/15949">i915#15949</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_psr_stress_test@invalidate-pri=
+mary-flip-overlay.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17554">i915#17554</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@multiplane-rotation-cropping-bottom:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_rotation_crc@multiplane-rotati=
+on-cropping-bottom.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/15500">i915#15500</a> / <a href=3D"https:/=
+/gitlab.freedesktop.org/drm/i915/kernel/-/issues/16184">i915#16184</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@multiplane-rotation-cropping-top:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk5/igt@kms_rotation_crc@multiplane-rotati=
+on-cropping-top.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/15492">i915#15492</a> / <a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/16184">i915#16184</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-4-tiled-reflect-x-0:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_rotation_crc@primary-4-tiled-=
+reflect-x-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17488">i915#17488</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-y-tiled-reflect-x-0:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_rotation_crc@primary-y-tiled-r=
+eflect-x-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/17488">i915#17488</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-yf-tiled-reflect-x-0:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_rotation_crc@primary-yf-tiled=
+-reflect-x-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/17432">i915#17432</a> / <a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/5289">i915#5289</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-7/igt@kms_rotation_crc@primary-yf-tile=
+d-reflect-x-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/17432">i915#17432</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/5289">i915#5289</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_scaling_modes@scaling-mode-full:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms_scaling_modes@scaling-mode-ful=
+l.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17501">i915#17501</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_setmode@basic-clone-single-cr=
+tc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-7/igt@kms_tiled_display@basic-test-pat=
+tern.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/8623">i915#8623</a>)</li>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk6/igt@kms_tiled_display@basic-test-patte=
+rn.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/10959">i915#10959</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern-with-chamelium:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk9/igt@kms_tiled_display@basic-test-patte=
+rn-with-chamelium.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17705">i915#17705</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vblank@ts-continuation-dpms-suspend@pipe-c-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_vblank@ts-continuation-dpms-su=
+spend@pipe-c-hdmi-a-1.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/12276">i915#12276</a> / <a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356">i915#13356</a>)<=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@flip-suspend:</p>
+<ul>
+<li>shard-glk10:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk10/igt@kms_vrr@flip-suspend.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1752=
+0">i915#17520</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_vrr@flip-suspend.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1524=
+3">i915#15243</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/18089">i915#18089</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@lobf:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk1/igt@kms_vrr@lobf.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17561">i915#1=
+7561</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@negative-basic:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk4/igt@kms_vrr@negative-basic.html">SKIP<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/175=
+20">i915#17520</a>) +2 other tests skip</li>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_vrr@negative-basic.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18=
+102">i915#18102</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_vrr@negative-basic.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18=
+089">i915#18089</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@seamless-rr-switch-drrs:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_vrr@seamless-rr-switch-drrs.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/18089">i915#18089</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@seamless-rr-switch-vrr:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-6/igt@kms_vrr@seamless-rr-switch-vrr.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/18102">i915#18102</a> / <a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_vrr@seamless-rr-switch-vrr.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/18089">i915#18089</a> / <a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-13/igt@kms_vrr@seamless-rr-switch-vrr.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/18089">i915#18089</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-tglu:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-tglu-3/igt@kms_vrr@seamless-rr-switch-vrr.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/18089">i915#18089</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@kms_vrr@seamless-rr-switch-vrr.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/18088">i915#18088</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/8808">i915#8808</a> / <a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/9906">i915#9906</a>)</li>
+<li>shard-glk11:        NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk11/igt@kms_vrr@seamless-rr-switch-vrr.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17520">i915#17520</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf@mi-rpc:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@perf@mi-rpc.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2434">i915#24=
+34</a>)</li>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@perf@mi-rpc.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2434">i915#24=
+34</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf@per-context-mode-unprivileged:</p>
+<ul>
+<li>shard-dg2:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg2-4/igt@perf@per-context-mode-unprivilege=
+d.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17455">i915#17455</a>) +1 other test skip</li>
+<li>shard-dg1:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-dg1-17/igt@perf@per-context-mode-unprivileg=
+ed.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/17455">i915#17455</a> / <a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/2433">i915#2433</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@busy-idle-check-all@ccs0:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-8/igt@perf_pmu@busy-idle-check-all@ccs0.html">PASS</a>=
+ -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shar=
+d-mtlp-6/igt@perf_pmu@busy-idle-check-all@ccs0.html">FAIL</a> (<a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349">i915#4349</a>)=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@busy-idle-check-all@vcs0:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-8/igt@perf_pmu@busy-idle-check-all@vcs0.html">PASS</a> =
+-&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard=
+-dg2-3/igt@perf_pmu@busy-idle-check-all@vcs0.html">FAIL</a> (<a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349">i915#4349</a>) +=
+5 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@busy-idle-check-all@vecs0:</p>
+<ul>
+<li>shard-dg1:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg1-15/igt@perf_pmu@busy-idle-check-all@vecs0.html">PASS</a=
+> -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/sha=
+rd-dg1-14/igt@perf_pmu@busy-idle-check-all@vecs0.html">FAIL</a> (<a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349">i915#4349</a=
+>) +3 other tests fail</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@module-unload:</p>
+<ul>
+<li>shard-mtlp:         NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-mtlp-6/igt@perf_pmu@module-unload.html">FAI=
+L</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7119">i915#17119</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@rc6@other-idle-gt0:</p>
+<ul>
+<li>shard-glk:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-glk8/igt@perf_pmu@rc6@other-idle-gt0.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/17583">i915#17583</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_udl@share-import:</p>
+<ul>
+<li>shard-rkl:          NOTRUN -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@prime_udl@share-import.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16=
+420">i915#16420</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@gem_ccs@suspend-resume:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-7/igt@gem_ccs@suspend-resume.html">INCOMPLETE</a> (<a h=
+ref=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356">i915#=
+13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/16348">i915#16348</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tre=
+e/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_ccs@suspend-resume.html">PASS</a>=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ccs@suspend-resume@tile64-compressed-compfmt0-lmem0-lmem0:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-7/igt@gem_ccs@suspend-resume@tile64-compressed-compfmt0=
+-lmem0-lmem0.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/16348">i915#16348</a>) -&gt; <a href=3D"https://=
+intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@gem_ccs@suspen=
+d-resume@tile64-compressed-compfmt0-lmem0-lmem0.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ctx_isolation@preservation-s3:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-3/igt@gem_ctx_isolation@preservation-s3.html">INCOMPLET=
+E</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+3356">i915#13356</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm=
+-tip/IGTPW_16328/shard-rkl-5/igt@gem_ctx_isolation@preservation-s3.html">PA=
+SS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_reloc@basic-concurrent0:</p>
+<ul>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-5/igt@gem_exec_reloc@basic-concurrent0.html">ABORT</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17862"=
+>i915#17862</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/=
+IGTPW_16328/shard-tglu-8/igt@gem_exec_reloc@basic-concurrent0.html">PASS</a=
+></li>
+</ul>
+</li>
+<li>
+<p>igt@gem_workarounds@suspend-resume-context:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-1/igt@gem_workarounds@suspend-resume-context.html">FAI=
+L</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+7151">i915#17151</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm=
+-tip/IGTPW_16328/shard-mtlp-2/igt@gem_workarounds@suspend-resume-context.ht=
+ml">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_api@freq-suspend@gt1:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-5/igt@i915_pm_freq_api@freq-suspend@gt1.html">FAIL</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17828"=
+>i915#17828</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/=
+IGTPW_16328/shard-mtlp-7/igt@i915_pm_freq_api@freq-suspend@gt1.html">PASS</=
+a> +2 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_suspend@fence-restore-untiled:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-3/igt@i915_suspend@fence-restore-untiled.html">INCOMPLE=
+TE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+4817">i915#4817</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-=
+tip/IGTPW_16328/shard-rkl-5/igt@i915_suspend@fence-restore-untiled.html">PA=
+SS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_async_flips@async-flip-suspend-resume@pipe-d-edp-1:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-5/igt@kms_async_flips@async-flip-suspend-resume@pipe-d=
+-edp-1.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/17150">i915#17150</a>) -&gt; <a href=3D"https://intel-gfx-ci=
+.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_async_flips@async-fli=
+p-suspend-resume@pipe-d-edp-1.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-64bpp-rotate-0:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-2/igt@kms_big_fb@4-tiled-64bpp-rotate-0.html">FAIL</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12469"=
+>i915#12469</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/15733">i915#15733</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/5138">i915#5138</a>) -&gt; <a href=3D"https://int=
+el-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@kms_big_fb@4-til=
+ed-64bpp-rotate-0.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs-cc:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_ccs@crc-primary-suspend-y-tiled-gen12-rc-ccs-=
+cc.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/15582">i915#15582</a>) -&gt; <a href=3D"https://intel-gfx-=
+ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_ccs@crc-primary-susp=
+end-y-tiled-gen12-rc-ccs-cc.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-onscreen-128x42:</p>
+<ul>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-9/igt@kms_cursor_crc@cursor-onscreen-128x42.html">FAIL=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13=
+566">i915#13566</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-=
+tip/IGTPW_16328/shard-tglu-3/igt@kms_cursor_crc@cursor-onscreen-128x42.html=
+">PASS</a> +4 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-expired-vblank-interruptible:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk4/igt@kms_flip@2x-flip-vs-expired-vblank-interruptible.h=
+tml">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/13027">i915#13027</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_flip@2x-flip-vs-expired-vblank-=
+interruptible.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_tiling@flip-change-tiling:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling.html">DMESG-F=
+AIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/16175">i915#16175</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/d=
+rm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_flip_tiling@flip-change-tiling.html=
+">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-linear-to-4-mc-ccs:<=
+/p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-=
+linear-to-4-mc-ccs.html">DMESG-WARN</a> (<a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/16175">i915#16175</a>) -&gt; <a href=3D"ht=
+tps://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_fli=
+p_tiling@flip-change-tiling@pipe-b-edp-1-linear-to-4-mc-ccs.html">PASS</a><=
+/li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-x-to-4-rc-ccs:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-7/igt@kms_flip_tiling@flip-change-tiling@pipe-b-edp-1-=
+x-to-4-rc-ccs.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/15733">i915#15733</a>) -&gt; <a href=3D"https://intel=
+-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_flip_tiling@fl=
+ip-change-tiling@pipe-b-edp-1-x-to-4-rc-ccs.html">PASS</a> +2 other tests p=
+ass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-1p-offscreen-pri-shrfb-draw-pwrite:<=
+/p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@kms_frontbuffer_tracking@fbchdr-1p-offscreen-pri-=
+shrfb-draw-pwrite.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/15989">i915#15989</a>) -&gt; <a href=3D"https://i=
+ntel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer=
+_tracking@fbchdr-1p-offscreen-pri-shrfb-draw-pwrite.html">PASS</a> +2 other=
+ tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mmap-wc:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk4/igt@kms_frontbuffer_tracking@fbchdr-rgb101010-draw-mma=
+p-wc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/17517">i915#17517</a>) -&gt; <a href=3D"https://intel-gfx-ci.0=
+1.org/tree/drm-tip/IGTPW_16328/shard-glk8/igt@kms_frontbuffer_tracking@fbch=
+dr-rgb101010-draw-mmap-wc.html">PASS</a> +9 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-indfb-draw-pwrite:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-6/igt@kms_frontbuffer_tracking@hdr-1p-offscreen-pri-ind=
+fb-draw-pwrite.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/15989">i915#15989</a>) -&gt; <a href=3D"https://inte=
+l-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_frontbuffer_t=
+racking@hdr-1p-offscreen-pri-indfb-draw-pwrite.html">PASS</a> +12 other tes=
+ts pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_audio_bw@audio-bw-hblank80:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_hdmi_audio_bw@audio-bw-hblank80.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1735=
+7">i915#17357</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-ti=
+p/IGTPW_16328/shard-dg2-7/igt@kms_hdmi_audio_bw@audio-bw-hblank80.html">PAS=
+S</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_inject@inject-4k:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-1/igt@kms_hdmi_inject@inject-4k.html">SKIP</a> (<a hre=
+f=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15725">i915#15=
+725</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16=
+328/shard-mtlp-7/igt@kms_hdmi_inject@inject-4k.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@static-toggle-suspend:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-6/igt@kms_hdr@static-toggle-suspend.html">SKIP</a> (<a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16518">i915=
+#16518</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/3555">i915#3555</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/8228">i915#8228</a>) -&gt; <a href=3D"https://intel-gfx-=
+ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_hdr@static-toggle-s=
+uspend.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@invalid-modeset-force-big-joiner:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-8/igt@kms_joiner@invalid-modeset-force-big-joiner.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/15459">i915#15459</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree=
+/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_joiner@invalid-modeset-force-big-=
+joiner.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@fade-with-suspend:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-5/igt@kms_pm_backlight@fade-with-suspend.html">INCOMPL=
+ETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/17032">i915#17032</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/d=
+rm-tip/IGTPW_16328/shard-mtlp-3/igt@kms_pm_backlight@fade-with-suspend.html=
+">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_lpsp@kms-lpsp:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-8/igt@kms_pm_lpsp@kms-lpsp.html">SKIP</a> (<a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9340">i915#9340</a>)=
+ -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shar=
+d-dg2-4/igt@kms_pm_lpsp@kms-lpsp.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@dpms-lpsp:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-3/igt@kms_pm_rpm@dpms-lpsp.html">SKIP</a> (<a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073">i915#15073</a=
+>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/sh=
+ard-rkl-8/igt@kms_pm_rpm@dpms-lpsp.html">PASS</a> +2 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@modeset-non-lpsp:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-4/igt@kms_pm_rpm@modeset-non-lpsp.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15073">i915#1=
+5073</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_1=
+6328/shard-dg2-5/igt@kms_pm_rpm@modeset-non-lpsp.html">PASS</a> +3 other te=
+sts pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vblank@ts-continuation-dpms-suspend@pipe-a-hdmi-a-1:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk1/igt@kms_vblank@ts-continuation-dpms-suspend@pipe-a-hdm=
+i-a-1.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/12276">i915#12276</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/13356">i915#13356</a>) -&gt; <a href=3D=
+"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_vb=
+lank@ts-continuation-dpms-suspend@pipe-a-hdmi-a-1.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@busy-double-start@vcs1:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-7/igt@perf_pmu@busy-double-start@vcs1.html">FAIL</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349">i9=
+15#4349</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTP=
+W_16328/shard-mtlp-2/igt@perf_pmu@busy-double-start@vcs1.html">PASS</a> +1 =
+other test pass</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@busy-double-start@vecs1:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-4/igt@perf_pmu@busy-double-start@vecs1.html">FAIL</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4349">i9=
+15#4349</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTP=
+W_16328/shard-dg2-6/igt@perf_pmu@busy-double-start@vecs1.html">PASS</a> +4 =
+other tests pass</li>
+</ul>
+</li>
+</ul>
+<h4>Warnings</h4>
+<ul>
+<li>
+<p>igt@api_intel_bb@blit-reloc-purge-cache:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@api_intel_bb@blit-reloc-purge-cache.html">SKIP</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/8411"=
+>i915#8411</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/I=
+GTPW_16328/shard-rkl-6/igt@api_intel_bb@blit-reloc-purge-cache.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1454=
+4">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/8411">i915#8411</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_change_handle@new_handle_exceeds_int_max:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_change_handle@new_handle_exceeds_int_max.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/17971">i915#17971</a>) -&gt; <a href=3D"https://intel-g=
+fx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@gem_change_handle@new=
+_handle_exceeds_int_max.html">SKIP</a> (<a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/17971">i915#17971</a>) +1 other test skip</=
+li>
+</ul>
+</li>
+<li>
+<p>igt@gem_ctx_isolation@preservation-s3:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-6/igt@gem_ctx_isolation@preservation-s3.html">INCOMPLE=
+TE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17244">i915#17244</a>) -&gt; <a href=3D"https://intel-gfx-c=
+i.01.org/tree/drm-tip/IGTPW_16328/shard-mtlp-4/igt@gem_ctx_isolation@preser=
+vation-s3.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/17176">i915#17176</a>) +1 other test fail</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_balancer@parallel-balancer:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_exec_balancer@parallel-balancer.html">SKIP</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544=
+">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/4525">i915#4525</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.or=
+g/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_exec_balancer@parallel-balan=
+cer.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/4525">i915#4525</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_params@secure-non-root:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_exec_params@secure-non-root.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i9=
+15#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/17416">i915#17416</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@gem_exec_params@secure-non-root.ht=
+ml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/17416">i915#17416</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_exec_reloc@basic-wc-gtt-active:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_exec_reloc@basic-wc-gtt-active.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544"=
+>i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/3281">i915#3281</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_exec_reloc@basic-wc-gtt-activ=
+e.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/3281">i915#3281</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_evict@dontneed-evict-race:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-3/igt@gem_lmem_evict@dontneed-evict-race.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">=
+i915#4613</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/7582">i915#7582</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/t=
+ree/drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_lmem_evict@dontneed-evict-race.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/4613">i915#4613</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/7582">i915#7582</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-verify-ccs:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@gem_lmem_swapping@parallel-random-verify-ccs.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/4613">i915#4613</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/=
+drm-tip/IGTPW_16328/shard-rkl-6/igt@gem_lmem_swapping@parallel-random-verif=
+y-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@random:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_lmem_swapping@random.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#145=
+44</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/4613">i915#4613</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm=
+-tip/IGTPW_16328/shard-rkl-2/igt@gem_lmem_swapping@random.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i91=
+5#4613</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_readwrite@beyond-eob:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_readwrite@beyond-eob.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#145=
+44</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/3282">i915#3282</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm=
+-tip/IGTPW_16328/shard-rkl-7/igt@gem_readwrite@beyond-eob.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3282">i91=
+5#3282</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_readwrite@read-write:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@gem_readwrite@read-write.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3282">i915#3282=
+</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328=
+/shard-rkl-6/igt@gem_readwrite@read-write.html">SKIP</a> (<a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3282">i91=
+5#3282</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_set_tiling_vs_blt@tiled-to-untiled:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_set_tiling_vs_blt@tiled-to-untiled.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14=
+544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/8411">i915#8411</a>) -&gt; <a href=3D"https://intel-gfx-ci.01=
+.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@gem_set_tiling_vs_blt@tiled-t=
+o-untiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/8411">i915#8411</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@invalid-mmap-offset-unsync:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_userptr_blits@invalid-mmap-offset-unsync.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/3297">i915#3297</a>) -&gt; <a href=3D"https://intel-gfx=
+-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@gem_userptr_blits@inval=
+id-mmap-offset-unsync.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/3297">i915#3297</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_userptr_blits@relocations:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gem_userptr_blits@relocations.html">SKIP</a> (<a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915=
+#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/3281">i915#3281</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/3297">i915#3297</a>) -&gt; <a href=3D"https://intel-gfx-=
+ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@gem_userptr_blits@reloca=
+tions.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/3281">i915#3281</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/3297">i915#3297</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen7_exec_parse@bitmasks:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-4/igt@gen7_exec_parse@bitmasks.html">SKIP</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17455">i915#174=
+55</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_163=
+28/shard-rkl-6/igt@gen7_exec_parse@bitmasks.html">SKIP</a> (<a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> /=
+ <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17455">=
+i915#17455</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gen9_exec_parse@shadow-peek:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@gen9_exec_parse@shadow-peek.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#1=
+4544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/2527">i915#2527</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/d=
+rm-tip/IGTPW_16328/shard-rkl-4/igt@gen9_exec_parse@shadow-peek.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2527=
+">i915#2527</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_freq_api@freq-basic-api:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@i915_pm_freq_api@freq-basic-api.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i9=
+15#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/8399">i915#8399</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tr=
+ee/drm-tip/IGTPW_16328/shard-rkl-7/igt@i915_pm_freq_api@freq-basic-api.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/8399">i915#8399</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rc6_residency@rc6-idle:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@i915_pm_rc6_residency@rc6-idle.html">SKIP</a> (<a=
+ href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14498">i91=
+5#14498</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/14544">i915#14544</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/t=
+ree/drm-tip/IGTPW_16328/shard-rkl-7/igt@i915_pm_rc6_residency@rc6-idle.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/14498">i915#14498</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_power@sanity:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@i915_power@sanity.html">SKIP</a> (<a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> /=
+ <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7984">i=
+915#7984</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGT=
+PW_16328/shard-rkl-2/igt@i915_power@sanity.html">SKIP</a> (<a href=3D"https=
+://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7984">i915#7984</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_query@query-topology-unsupported:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@i915_query@query-topology-unsupported.html">SKIP<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/160=
+79">i915#16079</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-t=
+ip/IGTPW_16328/shard-rkl-6/igt@i915_query@query-topology-unsupported.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/16079">i915#16079</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544<=
+/a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/77=
+07">i915#7707</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-ti=
+p/IGTPW_16328/shard-rkl-8/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a hre=
+f=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#770=
+7</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-16bpp-rotate-0:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_big_fb@4-tiled-16bpp-rotate-0.html">SKIP</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">=
+i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/5286">i915#5286</a>) -&gt; <a href=3D"https://intel-=
+gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_big_fb@4-tiled-1=
+6bpp-rotate-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/5286">i915#5286</a>) +1 other test skip=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-addfb-size-offset-overflow:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_big_fb@4-tiled-addfb-size-offset-overflow.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/5286">i915#5286</a>) -&gt; <a href=3D"https://intel-gf=
+x-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_big_fb@4-tiled-add=
+fb-size-offset-overflow.html">SKIP</a> (<a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/5286">i915#5286</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@4-tiled-max-hw-stride-32bpp-rotate-0-hflip-async-flip:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-8/igt@kms_big_fb@4-tiled-max-hw-stride-32bpp-rotate-0-h=
+flip-async-flip.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/5286">i915#5286</a>) -&gt; <a href=3D=
+"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_b=
+ig_fb@4-tiled-max-hw-stride-32bpp-rotate-0-hflip-async-flip.html">SKIP</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">=
+i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/4538">i915#4538</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/5286">i915#5286</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@x-tiled-16bpp-rotate-90:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_big_fb@x-tiled-16bpp-rotate-90.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544"=
+>i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17431">i915#17431</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/3638">i915#3638</a>) -&gt; <a href=3D"https://int=
+el-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_big_fb@x-tile=
+d-16bpp-rotate-90.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17431">i915#17431</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/3638">i915#3638</a>) +1 other tes=
+t skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-180:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_big_fb@yf-tiled-max-hw-stride-32bpp-rotate-18=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/4538">i915#4538</a>) -&gt; <a href=3D"https://int=
+el-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_big_fb@yf-til=
+ed-max-hw-stride-32bpp-rotate-180.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/4538">i915#4538</a>) +3 other tes=
+ts skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe=
+-a-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/6095">i915#6095</a>) -&gt; <a href=3D"https://intel-gfx=
+-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs@ccs-on-another-=
+bo-4-tiled-mtl-mc-ccs@pipe-a-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#60=
+95</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_ccs@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe=
+-c-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/14098">i915#14098</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) -&gt; <a href=3D"h=
+ttps://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_ccs=
+@ccs-on-another-bo-4-tiled-mtl-mc-ccs@pipe-c-hdmi-a-2.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14098">i915#1=
+4098</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/6095">i915#6095</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-bmg-ccs.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/12805">i915#12805</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/14544">i915#14544</a>) -&gt; <a href=3D"https://intel-gf=
+x-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_ccs@crc-primary-su=
+spend-4-tiled-bmg-ccs.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/12805">i915#12805</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-a-hdmi-a-2:</=
+p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc=
+@pipe-a-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-4/igt@km=
+s_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-a-hdmi-a-2.html">SKIP<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/609=
+5">i915#6095</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi-a-2:</=
+p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc=
+@pipe-c-hdmi-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/14098">i915#14098</a> / <a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D=
+"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6095">i915#6095</a=
+>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/sh=
+ard-rkl-4/igt@kms_ccs@crc-primary-suspend-4-tiled-dg2-rc-ccs-cc@pipe-c-hdmi=
+-a-2.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/14098">i915#14098</a> / <a href=3D"https://gitlab.freedesktop.=
+org/drm/i915/kernel/-/issues/6095">i915#6095</a>) +8 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-cc:</p>
+<ul>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-6/igt@kms_ccs@crc-primary-suspend-4-tiled-mtl-rc-ccs-c=
+c.html">FAIL</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/17158">i915#17158</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.o=
+rg/tree/drm-tip/IGTPW_16328/shard-mtlp-1/igt@kms_ccs@crc-primary-suspend-4-=
+tiled-mtl-rc-ccs-cc.html">INCOMPLETE</a> (<a href=3D"https://gitlab.freedes=
+ktop.org/drm/i915/kernel/-/issues/15582">i915#15582</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-0-50:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_chamelium_color@ctm-0-50.html">SKIP</a> (<a h=
+ref=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#=
+14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/17427">i915#17427</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tre=
+e/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_chamelium_color@ctm-0-50.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+17427">i915#17427</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color@ctm-green-to-red:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@kms_chamelium_color@ctm-green-to-red.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1742=
+7">i915#17427</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-ti=
+p/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_color@ctm-green-to-red.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17427">i915#17427</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-ctm3x4-lut1d:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_chamelium_color_pipeline@plane-ctm3x4-lut1d.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/16471">i915#16471</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/17427">i915#17427</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@km=
+s_chamelium_color_pipeline@plane-ctm3x4-lut1d.html">SKIP</a> (<a href=3D"ht=
+tps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16471">i915#16471</a>=
+ / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17427=
+">i915#17427</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_color_pipeline@plane-lut3d-green-only:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-4/igt@kms_chamelium_color_pipeline@plane-lut3d-green-on=
+ly.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/16471">i915#16471</a> / <a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/17427">i915#17427</a>) -&gt; <a href=3D"https://=
+intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_=
+color_pipeline@plane-lut3d-green-only.html">SKIP</a> (<a href=3D"https://gi=
+tlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16471">i915#1=
+6471</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17427">i915#17427</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_edid@vga-edid-read:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_chamelium_edid@vga-edid-read.html">SKIP</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11151">i=
+915#11151</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/7828">i915#7828</a>) -&gt; <a href=3D"https://intel=
+-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_chamelium_edid@=
+vga-edid-read.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +4 other tests s=
+kip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_chamelium_frames@hdmi-crc-fast:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_chamelium_frames@hdmi-crc-fast.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11151"=
+>i915#11151</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/7828">i915#7828</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_chamelium_frames@hdmi-crc-fas=
+t.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/11151">i915#11151</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/7828">i915#7828</a>) +1 other tes=
+t skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@atomic:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_content_protection@atomic.html">FAIL</a> (<a=
+ href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15539">i91=
+5#15539</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTP=
+W_16328/shard-dg2-7/igt@kms_content_protection@atomic.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15865">i915#1=
+5865</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@atomic-dpms:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-5/igt@kms_content_protection@atomic-dpms.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15865"=
+>i915#15865</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/=
+IGTPW_16328/shard-dg2-11/igt@kms_content_protection@atomic-dpms.html">FAIL<=
+/a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/155=
+39">i915#15539</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@dp-mst-lic-type-0-hdcp14:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@kms_content_protection@dp-mst-lic-type-0-hdcp14.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/15330">i915#15330</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/=
+tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_content_protection@dp-mst-lic-=
+type-0-hdcp14.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/15330">i915#15330</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_content_protection@mei-interface:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_content_protection@mei-interface.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1454=
+4">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/15865">i915#15865</a>) -&gt; <a href=3D"https://intel-gfx-ci.01=
+.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_content_protection@mei-in=
+terface.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/15865">i915#15865</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-offscreen-512x170:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_cursor_crc@cursor-offscreen-512x170.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+13049">i915#13049</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/3359">i915#3359</a>) -&gt; <a href=3D"https://intel-gfx-ci.=
+01.org/tree/drm-tip/IGTPW_16328/shard-dg2-8/igt@kms_cursor_crc@cursor-offsc=
+reen-512x170.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/13049">i915#13049</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-offscreen-512x512:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-4/igt@kms_cursor_crc@cursor-offscreen-512x512.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+3049">i915#13049</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm=
+-tip/IGTPW_16328/shard-dg2-11/igt@kms_cursor_crc@cursor-offscreen-512x512.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/13049">i915#13049</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/3359">i915#3359</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_crc@cursor-random-32x10:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_cursor_crc@cursor-random-32x10.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544"=
+>i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/3555">i915#3555</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_cursor_crc@cursor-random-32x1=
+0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-8/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-l=
+egacy.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/4103">i915#4103</a>) -&gt; <a href=3D"https://intel-gfx-ci.01=
+.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_cursor_legacy@basic-busy-=
+flip-before-cursor-legacy.html">SKIP</a> (<a href=3D"https://gitlab.freedes=
+ktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dp_link_training@uhbr-mst-tbtalt-train:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_dp_link_training@uhbr-mst-tbtalt-train.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/17285">i915#17285</a>) -&gt; <a href=3D"https://intel-gfx=
+-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_dp_link_training@uh=
+br-mst-tbtalt-train.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/17285">i915#17285</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic-ultrajoiner:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_dsc@dsc-basic-ultrajoiner.html">SKIP</a> (<a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915=
+#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/16361">i915#16361</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tr=
+ee/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_dsc@dsc-basic-ultrajoiner.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/16361">i915#16361</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-with-output-formats-bigjoiner:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_dsc@dsc-with-output-formats-bigjoiner.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/16361">i915#16361</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/d=
+rm-tip/IGTPW_16328/shard-rkl-6/igt@kms_dsc@dsc-with-output-formats-bigjoine=
+r.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/16361">i915#16361</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_feature_discovery@display-4x:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_feature_discovery@display-4x.html">SKIP</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i=
+915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/16081">i915#16081</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_feature_discovery@display-4x.=
+html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/16081">i915#16081</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-blocking-wf_vblank:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_flip@2x-blocking-wf_vblank.html">SKIP</a> (<a=
+ href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i91=
+5#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/i=
+ssues/9934">i915#9934</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tre=
+e/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_flip@2x-blocking-wf_vblank.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/9934">i915#9934</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_flip@2x-flip-vs-dpms-on-nop-interruptible.htm=
+l">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/9934">i915#9934</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree=
+/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip@2x-flip-vs-dpms-on-nop-interr=
+uptible.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedeskt=
+op.org/drm/i915/kernel/-/issues/9934">i915#9934</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@2x-flip-vs-suspend:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk9/igt@kms_flip@2x-flip-vs-suspend.html">INCOMPLETE</a> (=
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12745">i=
+915#12745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/17183">i915#17183</a> / <a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/4839">i915#4839</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk2/igt@kms=
+_flip@2x-flip-vs-suspend.html">INCOMPLETE</a> (<a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/12745">i915#12745</a> / <a href=3D"h=
+ttps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13356">i915#13356</a=
+> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1718=
+3">i915#17183</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/4839">i915#4839</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/6113">i915#6113</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-suspend:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk5/igt@kms_flip@flip-vs-suspend.html">INCOMPLETE</a> (<a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12314">i915=
+#12314</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/12745">i915#12745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.free=
+desktop.org/drm/i915/kernel/-/issues/17183">i915#17183</a> / <a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4839">i915#4839</a> / =
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6113">i9=
+15#6113</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTP=
+W_16328/shard-glk6/igt@kms_flip@flip-vs-suspend.html">INCOMPLETE</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12745">i915#1=
+2745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/17183">i915#17183</a> / <a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/4839">i915#4839</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-suspend-interruptible:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk2/igt@kms_flip@flip-vs-suspend-interruptible.html">INCOM=
+PLETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/12745">i915#12745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freede=
+sktop.org/drm/i915/kernel/-/issues/17183">i915#17183</a> / <a href=3D"https=
+://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4839">i915#4839</a> / <a=
+ href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6113">i915=
+#6113</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_=
+16328/shard-glk9/igt@kms_flip@flip-vs-suspend-interruptible.html">INCOMPLET=
+E</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+2745">i915#12745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/17183">i915#17183</a> / <a href=3D"https://g=
+itlab.freedesktop.org/drm/i915/kernel/-/issues/4839">i915#4839</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@flip-vs-suspend@a-hdmi-a1:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk5/igt@kms_flip@flip-vs-suspend@a-hdmi-a1.html">INCOMPLET=
+E</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+2314">i915#12314</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/12745">i915#12745</a> / <a href=3D"https://gitlab.freedeskto=
+p.org/drm/i915/kernel/-/issues/13356">i915#13356</a> / <a href=3D"https://g=
+itlab.freedesktop.org/drm/i915/kernel/-/issues/17183">i915#17183</a> / <a h=
+ref=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6113">i915#6=
+113</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16=
+328/shard-glk6/igt@kms_flip@flip-vs-suspend@a-hdmi-a1.html">INCOMPLETE</a> =
+(<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12745">=
+i915#12745</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/17183">i915#17183</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4tile-upscaling:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_flip_scaled_crc@flip-64bpp-4tile-to-32bpp-4ti=
+le-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/=
+i915/kernel/-/issues/15643">i915#15643</a>) -&gt; <a href=3D"https://intel-=
+gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_flip_scaled_crc@=
+flip-64bpp-4tile-to-32bpp-4tile-upscaling.html">SKIP</a> (<a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643">i9=
+15#15643</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yftile-upscaling:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yf=
+tile-upscaling.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/15643">i915#15643</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@km=
+s_flip_scaled_crc@flip-64bpp-yftile-to-32bpp-yftile-upscaling.html">SKIP</a=
+> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15643=
+">i915#15643</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-4/igt@kms_force_connector_basic@force-load-detect.html"=
+>SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/17452">i915#17452</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree=
+/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_force_connector_basic@force-load-d=
+etect.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+<li>shard-mtlp:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-mtlp-1/igt@kms_force_connector_basic@force-load-detect.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/15672">i915#15672</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tre=
+e/drm-tip/IGTPW_16328/shard-mtlp-2/igt@kms_force_connector_basic@force-load=
+-detect.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-shrfb-draw-mmap-wc:<=
+/p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-s=
+hrfb-draw-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1825">i915#1825=
+</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328=
+/shard-rkl-8/igt@kms_frontbuffer_tracking@fbcpsr-2p-primscrn-pri-shrfb-draw=
+-mmap-wc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/17428">i915#17428</a> / <a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/1825">i915#1825</a>) +3 other tests skip</=
+li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb-pgflip-blt:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb=
+-pgflip-blt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17428">i915#17428</a>) -&gt; <a href=3D=
+"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_f=
+rontbuffer_tracking@fbcpsr-2p-scndscrn-shrfb-pgflip-blt.html">SKIP</a> (<a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915=
+#17428</a>) +28 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@fbcpsr-rgb101010-draw-mmap-wc:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_frontbuffer_tracking@fbcpsr-rgb101010-draw-mm=
+ap-wc.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) -&gt; <a href=3D"https=
+://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_frontbu=
+ffer_tracking@fbcpsr-rgb101010-draw-mmap-wc.html">SKIP</a> (<a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) =
++20 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@hdr-suspend:</p>
+<ul>
+<li>shard-glk:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-glk8/igt@kms_frontbuffer_tracking@hdr-suspend.html">INCOMPL=
+ETE</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/13356">i915#13356</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/16056">i915#16056</a> / <a href=3D"https://gitlab.freedesk=
+top.org/drm/i915/kernel/-/issues/16593">i915#16593</a>) -&gt; <a href=3D"ht=
+tps://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-glk3/igt@kms_front=
+buffer_tracking@hdr-suspend.html">SKIP</a> (<a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/17517">i915#17517</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-gtt:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-8/igt@kms_frontbuffer_tracking@psr-2p-primscrn-pri-shrf=
+b-draw-mmap-gtt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/17428">i915#17428</a> / <a href=3D"https://gitlab.f=
+reedesktop.org/drm/i915/kernel/-/issues/1825">i915#1825</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@km=
+s_frontbuffer_tracking@psr-2p-primscrn-pri-shrfb-draw-mmap-gtt.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1454=
+4">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/17428">i915#17428</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/1825">i915#1825</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psr-2p-scndscrn-indfb-msflip-blt:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_frontbuffer_tracking@psr-2p-scndscrn-indfb-ms=
+flip-blt.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/17428">i915#17428</a>) -&gt; <a href=3D"https://intel-gfx-=
+ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking=
+@psr-2p-scndscrn-indfb-msflip-blt.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17428">i915#174=
+28</a>) +19 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@psrhdr-rgb101010-draw-pwrite:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-4/igt@kms_frontbuffer_tracking@psrhdr-rgb101010-draw-pw=
+rite.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/15102">i915#15102</a>) -&gt; <a href=3D"https://intel-gfx-ci.0=
+1.org/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_frontbuffer_tracking@psr=
+hdr-rgb101010-draw-pwrite.html">SKIP</a> (<a href=3D"https://gitlab.freedes=
+ktop.org/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/15102">i915#15102</a>) +6=
+ other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdr@brightness-with-hdr:</p>
+<ul>
+<li>shard-dg1:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg1-13/igt@kms_hdr@brightness-with-hdr.html">SKIP</a> (<a h=
+ref=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1187">i915#1=
+187</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/12713">i915#12713</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/=
+drm-tip/IGTPW_16328/shard-dg1-19/igt@kms_hdr@brightness-with-hdr.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12=
+713">i915#12713</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_joiner@invalid-modeset-ultra-joiner:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_joiner@invalid-modeset-ultra-joiner.html">SKI=
+P</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1=
+4544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/k=
+ernel/-/issues/15458">i915#15458</a>) -&gt; <a href=3D"https://intel-gfx-ci=
+.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_joiner@invalid-modeset=
+-ultra-joiner.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/15458">i915#15458</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_b_c_ivb@enable-pipe-c-while-b-has-3-lanes:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_pipe_b_c_ivb@enable-pipe-c-while-b-has-3-lane=
+s.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/17455">i915#17455</a>) -&gt; <a href=3D"https://i=
+ntel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_pipe_b_c_iv=
+b@enable-pipe-c-while-b-has-3-lanes.html">SKIP</a> (<a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/17455">i915#17455</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane@pixel-format-y-tiled-gen12-mc-ccs-modifier:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_plane@pixel-format-y-tiled-gen12-mc-ccs-modif=
+ier.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/15709">i915#15709</a>) -&gt; <a href=3D"https:/=
+/intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_plane@pix=
+el-format-y-tiled-gen12-mc-ccs-modifier.html">SKIP</a> (<a href=3D"https://=
+gitlab.freedesktop.org/drm/i915/kernel/-/issues/15709">i915#15709</a>) +1 o=
+ther test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_multiple@tiling-4:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_plane_multiple@tiling-4.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14259">i915#1=
+4259</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/14544">i915#14544</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree=
+/drm-tip/IGTPW_16328/shard-rkl-4/igt@kms_plane_multiple@tiling-4.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14=
+259">i915#14259</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_plane_scaling@plane-downscale-max-crc-rotation-180-4-tiled:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_plane_scaling@plane-downscale-max-crc-rotatio=
+n-180-4-tiled.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm=
+/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.fre=
+edesktop.org/drm/i915/kernel/-/issues/17832">i915#17832</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@km=
+s_plane_scaling@plane-downscale-max-crc-rotation-180-4-tiled.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17832"=
+>i915#17832</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@fade:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_pm_backlight@fade.html">SKIP</a> (<a href=3D"=
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12343">i915#12343</=
+a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/145=
+44">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/ker=
+nel/-/issues/5354">i915#5354</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.=
+org/tree/drm-tip/IGTPW_16328/shard-rkl-5/igt@kms_pm_backlight@fade.html">SK=
+IP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/=
+12343">i915#12343</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/=
+kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@fade-with-dpms:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_pm_backlight@fade-with-dpms.html">SKIP</a> (<=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12343">i9=
+15#12343</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/5354">i915#5354</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tr=
+ee/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_pm_backlight@fade-with-dpms.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/12343">i915#12343</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freed=
+esktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) +1 other test skip=
+</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@modeset-lpsp-stress-no-wait:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_pm_rpm@modeset-lpsp-stress-no-wait.html">SKIP=
+</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14=
+544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/ke=
+rnel/-/issues/15073">i915#15073</a>) -&gt; <a href=3D"https://intel-gfx-ci.=
+01.org/tree/drm-tip/IGTPW_16328/shard-rkl-7/igt@kms_pm_rpm@modeset-lpsp-str=
+ess-no-wait.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/15073">i915#15073</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_prime@basic-crc-hybrid:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_prime@basic-crc-hybrid.html">SKIP</a> (<a hre=
+f=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i915#14=
+544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/6524">i915#6524</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/dr=
+m-tip/IGTPW_16328/shard-rkl-7/igt@kms_prime@basic-crc-hybrid.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6524">=
+i915#6524</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-7/igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-area.html">S=
+KIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/11520">i915#11520</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/d=
+rm-tip/IGTPW_16328/shard-rkl-6/igt@kms_psr2_sf@fbc-pr-plane-move-sf-dmg-are=
+a.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/11520">i915#11520</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/14544">i915#14544</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr2_sf@psr2-overlay-plane-update-sf-dmg-area:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_psr2_sf@psr2-overlay-plane-update-sf-dmg-area=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/11520">i915#11520</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/14544">i915#14544</a>) -&gt; <a href=3D"https://in=
+tel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-2/igt@kms_psr2_sf@psr2=
+-overlay-plane-update-sf-dmg-area.html">SKIP</a> (<a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/11520">i915#11520</a>) +2 other t=
+ests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@pr-primary-mmap-cpu:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_psr@pr-primary-mmap-cpu.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#10=
+72</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues=
+/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/9732">i915#9732</a>) -&gt; <a href=3D"https://intel-gfx-ci=
+.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-8/igt@kms_psr@pr-primary-mmap-cp=
+u.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/1072">i915#1072</a> / <a href=3D"https://gitlab.freedesktop.org/d=
+rm/i915/kernel/-/issues/9732">i915#9732</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-suspend:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-2/igt@kms_psr@psr-suspend.html">SKIP</a> (<a href=3D"ht=
+tps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> /=
+ <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i=
+915#9732</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGT=
+PW_16328/shard-rkl-6/igt@kms_psr@psr-suspend.html">SKIP</a> (<a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / =
+<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544">i=
+915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-=
+/issues/9732">i915#9732</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-4-tiled-reflect-x-0:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_rotation_crc@primary-4-tiled-reflect-x-0.html=
+">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/iss=
+ues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i=
+915/kernel/-/issues/5289">i915#5289</a>) -&gt; <a href=3D"https://intel-gfx=
+-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@kms_rotation_crc@primar=
+y-4-tiled-reflect-x-0.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop=
+.org/drm/i915/kernel/-/issues/5289">i915#5289</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@primary-yf-tiled-reflect-x-180:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@kms_rotation_crc@primary-yf-tiled-reflect-x-180.h=
+tml">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/=
+issues/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/dr=
+m/i915/kernel/-/issues/17432">i915#17432</a> / <a href=3D"https://gitlab.fr=
+eedesktop.org/drm/i915/kernel/-/issues/5289">i915#5289</a>) -&gt; <a href=
+=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@km=
+s_rotation_crc@primary-yf-tiled-reflect-x-180.html">SKIP</a> (<a href=3D"ht=
+tps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17432">i915#17432</a>=
+ / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5289"=
+>i915#5289</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_rotation_crc@sprite-rotation-270:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-5/igt@kms_rotation_crc@sprite-rotation-270.html">SKIP</=
+a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1275=
+5">i915#12755</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kern=
+el/-/issues/15867">i915#15867</a>) -&gt; <a href=3D"https://intel-gfx-ci.01=
+.org/tree/drm-tip/IGTPW_16328/shard-dg2-11/igt@kms_rotation_crc@sprite-rota=
+tion-270.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915=
+/kernel/-/issues/15867">i915#15867</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_tiled_display@basic-test-pattern-with-chamelium:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-4/igt@kms_tiled_display@basic-test-pattern-with-chameli=
+um.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/8623">i915#8623</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.or=
+g/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_tiled_display@basic-test-pat=
+tern-with-chamelium.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.o=
+rg/drm/i915/kernel/-/issues/14544">i915#14544</a> / <a href=3D"https://gitl=
+ab.freedesktop.org/drm/i915/kernel/-/issues/8623">i915#8623</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@flip-basic:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-5/igt@kms_vrr@flip-basic.html">SKIP</a> (<a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15243">i915#15243</a> =
+/ <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18089"=
+>i915#18089</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/3555">i915#3555</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org=
+/tree/drm-tip/IGTPW_16328/shard-rkl-6/igt@kms_vrr@flip-basic.html">SKIP</a>=
+ (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14544"=
+>i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/15243">i915#15243</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/18089">i915#18089</a> / <a href=3D"https://gitlab=
+.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@flip-basic-fastset:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_vrr@flip-basic-fastset.html">SKIP</a> (<a hr=
+ef=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18088">i915#1=
+8088</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issu=
+es/18102">i915#18102</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i9=
+15/kernel/-/issues/9906">i915#9906</a>) -&gt; <a href=3D"https://intel-gfx-=
+ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-3/igt@kms_vrr@flip-basic-fasts=
+et.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kerne=
+l/-/issues/18102">i915#18102</a> / <a href=3D"https://gitlab.freedesktop.or=
+g/drm/i915/kernel/-/issues/9906">i915#9906</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@flip-dpms:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-11/igt@kms_vrr@flip-dpms.html">SKIP</a> (<a href=3D"htt=
+ps://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15243">i915#15243</a> =
+/ <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18088"=
+>i915#18088</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel=
+/-/issues/18102">i915#18102</a> / <a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/3555">i915#3555</a>) -&gt; <a href=3D"https://int=
+el-gfx-ci.01.org/tree/drm-tip/IGTPW_16328/shard-dg2-5/igt@kms_vrr@flip-dpms=
+.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/=
+-/issues/15243">i915#15243</a> / <a href=3D"https://gitlab.freedesktop.org/=
+drm/i915/kernel/-/issues/18102">i915#18102</a> / <a href=3D"https://gitlab.=
+freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_vrr@max-min:</p>
+<ul>
+<li>shard-dg2:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-dg2-7/igt@kms_vrr@max-min.html">SKIP</a> (<a href=3D"https:=
+//gitlab.freedesktop.org/drm/i915/kernel/-/issues/18102">i915#18102</a> / <=
+a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9906">i91=
+5#9906</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW=
+_16328/shard-dg2-11/igt@kms_vrr@max-min.html">SKIP</a> (<a href=3D"https://=
+gitlab.freedesktop.org/drm/i915/kernel/-/issues/18088">i915#18088</a> / <a =
+href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18102">i915=
+#18102</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/is=
+sues/9906">i915#9906</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf@gen8-unprivileged-single-ctx-counters:</p>
+<ul>
+<li>shard-rkl:          <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-rkl-6/igt@perf@gen8-unprivileged-single-ctx-counters.html">=
+SKIP</a> (<a href=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issue=
+s/14544">i915#14544</a> / <a href=3D"https://gitlab.freedesktop.org/drm/i91=
+5/kernel/-/issues/2436">i915#2436</a>) -&gt; <a href=3D"https://intel-gfx-c=
+i.01.org/tree/drm-tip/IGTPW_16328/shard-rkl-3/igt@perf@gen8-unprivileged-si=
+ngle-ctx-counters.html">SKIP</a> (<a href=3D"https://gitlab.freedesktop.org=
+/drm/i915/kernel/-/issues/2436">i915#2436</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@perf_pmu@module-unload:</p>
+<ul>
+<li>shard-tglu:         <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip=
+/IGT_9246/shard-tglu-7/igt@perf_pmu@module-unload.html">FAIL</a> (<a href=
+=3D"https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17119">i915#171=
+19</a>) -&gt; <a href=3D"https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_163=
+28/shard-tglu-3/igt@perf_pmu@module-unload.html">ABORT</a> (<a href=3D"http=
+s://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17131">i915#17131</a>)<=
+/li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>CI: CI-20190529 -&gt; None</li>
+<li>IGT: IGT_9246 -&gt; IGTPW_16328</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.fr=
+eedesktop.org/gfx-ci/linux<br />
+  IGTPW_16328: 16328<br />
+  IGT_9246: 9246</p>
+
+</body>
+</html>
+
+--===============4078466970402186089==--
