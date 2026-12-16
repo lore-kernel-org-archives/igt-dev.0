@@ -2,59 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FE5606A31D
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 19:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9AF606A321
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 19:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SSBJhpGT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OciohGiN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7CE26112BC6;
-	Wed, 16 Dec 2026 19:08:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 14C81112BBC
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 19:07:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E766E10E36A;
+	Wed, 16 Dec 2026 19:19:22 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 02A4110E36A
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 19:18:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797448032; x=1828984032;
+ t=1797448693; x=1828984693;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:in-reply-to;
- bh=4mc2beT+dySAWcKKzJTbevAl3jDvFzprmQuB4JsdV84=;
- b=SSBJhpGTfkcTzmncyxfYANYIz+cRHfmy9uveRMLlxoJ+8cOdyb2elLcV
- tI4U/upCj4zlrCmAXWam6qfU//cmIc8B5AbV0gZ19ecy3Hy4NYZ7b/mSX
- L234cOzf0fduR8boceWgssCuzmXbH09p8ze5HB1Davp/pe0Nl+kzIWRPf
- QZ1UKyuBx6eIP6svYQTSZdzWpgH/FUAHSWOdTi3YmPXVX3Uzz0T78ugsf
- QAZE9OJJOJ/WvoswYjHnFe2pmpjQDNravtJys8hGuD+yGDa5P623Qm3VC
- zELIB277IecOFKi1LiBlpLn+5E6q1VLAfbvMb0bkNLRWlAFtBwo/25MvO g==;
-X-CSE-ConnectionGUID: 43KiGu58SbGxP2COHPI6NA==
-X-CSE-MsgGUID: Pij302iYSUmnR4kih9YJ4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6428514"
+ bh=wKUXXTJ/FxWeN9PNSwzGA8zlc0IBQvQwgWQRY/NKeKc=;
+ b=OciohGiN42cuCLGnPB/f3ZIzcM4buDHeSbrAIgnPJz1FPpyqCZ6ayZZy
+ mo0U1SwgoGr5DC+l0hmsai+aiqqmVDfBvaf5WMMSr56pPdjvUy7C2Ivtx
+ zWjlqBCVkk0tplOGnhaDeopFcLtsbjg1q2yTBOdTtKkBPEtbwCerIFxYH
+ 7MKBUhgKbIvaOpslt6+WPAd9/RtfKalYML2kIGq88rlIxPBXGIq0CqX6z
+ Q8SkTN0t5Ix4hX9iR/UvUCQDMdWv6YET/y4orK/7nDBOqWWVd3ijNRVvP
+ rI0K2BCkhJODIstOVCv1xrn/k2JVPOCiicEOEQGR3BpOgnQkMq38cO2/8 Q==;
+X-CSE-ConnectionGUID: F5VeCi+NREiPw4/fg6qU9w==
+X-CSE-MsgGUID: 4JYXCsoeRruvDZePP4i73w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="157223"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6428514"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 11:07:12 -0800
-X-CSE-ConnectionGUID: yGCf9APYRfGyXes3MUic4g==
-X-CSE-MsgGUID: gchoQKX9ThSO48vPvp2T+g==
+   d="scan'208";a="157223"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 11:18:12 -0800
+X-CSE-ConnectionGUID: vXIz8chJSQq2+JRxLXJBcg==
+X-CSE-MsgGUID: eDsXteTrSBuwM+GBlhMnEw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17351934"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17598928"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 11:07:10 -0800
-Date: Wed, 16 Dec 2026 20:07:08 +0100
+ 16 Dec 2026 11:18:11 -0800
+Date: Wed, 16 Dec 2026 20:18:09 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Subject: Re: [PATCH i-g-t 7/7] tools/intel_vbt_decode: add indent parameter
- to hex_dump()
-Message-ID: <tt45p6pitq3dvzillot3crpbperljdfqsfexwkp3si5zyiflwj@d5nc43r4dw4o>
+To: igt-dev@lists.freedesktop.org
+Cc: Zongyao Bai <zongyao.bai@intel.com>, Nitin Gote <nitin.r.gote@intel.com>
+Subject: Re: [PATCH i-g-t] tests/intel/xe_exec_system_allocator: size
+ processes-evict by VRAM region
+Message-ID: <d635eniyzovb2tdxrazr2z4hb5tbxiqgk3qizlnqvwmitx7eli@aj4aofq6bmr4>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- Jani Nikula <jani.nikula@intel.com>, igt-dev@lists.freedesktop.org
-References: <cover.1797337500.git.jani.nikula@intel.com>
- <0f3c4780da3825f8ce8cfc57235f5135e936d6df.1797337500.git.jani.nikula@intel.com>
+ igt-dev@lists.freedesktop.org, Zongyao Bai <zongyao.bai@intel.com>, 
+ Nitin Gote <nitin.r.gote@intel.com>
+References: <20261216002206.3049344-1-zongyao.bai@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <0f3c4780da3825f8ce8cfc57235f5135e936d6df.1797337500.git.jani.nikula@intel.com>
+In-Reply-To: <20261216002206.3049344-1-zongyao.bai@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,108 +73,295 @@ X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
-On 2026-12-15 at 14:26:24 +0200, Jani Nikula wrote:
-> The hex_dump() function is used in different indentation contexts, but
-> with the same indent. Pass the indent level to the function, and fix the
-> indent levels.
+Hi all,
+On 2026-12-15 at 16:22:06 -0800, Zongyao Bai wrote:
+> processes_evict() splits the VRAM between its children per GT. When
+> several GTs use the same VRAM region, that VRAM is counted once per GT
+> and the children allocate about twice as much as intended. The excess
+> is evicted to system memory and swap, which may run out and get the
+> test killed by the OOM killer.
 > 
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
-LGTM
-Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Plan the allocations per VRAM region instead, whatever the number of
+> GTs sharing it: 9/8 of the VRAM of the region, rounded up so that it
+> always exceeds the VRAM, handed out in whole allocations to the engines
+> of the region.
+> 
+> The part that spills to system memory is the planned allocation of a
+> region minus its available VRAM. Skip before forking if MemAvailable is
+> less than 1.5 times that, rather than letting the OOM killer take the
+> machine down.
+> 
+> The evict subtests size their allocations from the CPU visible VRAM,
+> which only forces an eviction if all the VRAM is CPU visible. The
+> system allocator can also use the VRAM that the CPU cannot see, so with
+> a small BAR the allocations may fit in the VRAM and the test passes
+> without any eviction. Skip evict-* and processes-evict-* in that case.
+> 
+> Move igt_require_mem_kb() up so that it can be used here, no functional
+> change.
+> 
+> Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
+> ---
+>  tests/intel/xe_exec_system_allocator.c | 172 +++++++++++++++++++------
+>  1 file changed, 133 insertions(+), 39 deletions(-)
+
+There is similar change here:
+https://patchwork.freedesktop.org/series/181633/
+tests/intel/xe_exec_system_allocator: Split evict VRAM per tile, not per GT
+
+Can you help each other with review?
++cc Nitin Gote <nitin.r.gote@intel.com>
+
+
 
 Regards,
 Kamil
 
-> ---
->  tools/intel_vbt_decode.c | 32 +++++++++++++++++---------------
->  1 file changed, 17 insertions(+), 15 deletions(-)
 > 
-> diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
-> index 0e4a57338c10..598778c27ddd 100644
-> --- a/tools/intel_vbt_decode.c
-> +++ b/tools/intel_vbt_decode.c
-> @@ -89,14 +89,22 @@ struct edid {
->  	/* ... */
->  } __packed;
+> diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
+> index 55e06aa2a..6d5dcfbbb 100644
+> --- a/tests/intel/xe_exec_system_allocator.c
+> +++ b/tests/intel/xe_exec_system_allocator.c
+> @@ -183,6 +183,7 @@ static void signal_pdata(struct process_data *pdata)
+>  #define CPU_FAULT_THREADS	(0x1 << 2)
+>  #define CPU_FAULT_PROCESS	(0x1 << 3)
+>  #define CPU_FAULT_SAME_PAGE	(0x1 << 4)
+> +#define EVICT			(0x1 << 5)
 >  
-> -static void hex_dump(const void *data, uint32_t size)
-> +static void print_indent(int indent)
+>  static void process_check(void *ptr, uint64_t alloc_size, uint64_t stride,
+>  			  unsigned int flags)
+> @@ -586,13 +587,11 @@ static void __aligned_partial_free(struct aligned_alloc_type  *aligned_alloc_typ
+>   */
+>  
+>  static void
+> -many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+> -	    uint64_t total_alloc, uint64_t alloc_size, uint64_t stride,
+> -	    pthread_barrier_t *barrier, unsigned int flags)
+> +__many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+> +	      int num_allocs, uint64_t alloc_size, uint64_t stride,
+> +	      pthread_barrier_t *barrier, unsigned int flags)
+>  {
+>  	uint32_t vm, exec_queue;
+> -	int num_allocs = flags & BENCHMARK ? 1 :
+> -		(9 * (total_alloc / alloc_size)) / 8;
+>  	struct aligned_alloc_type *allocs;
+>  	uint32_t *bos = NULL;
+>  	struct timespec tv = {};
+> @@ -679,8 +678,38 @@ many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+>  	xe_vm_destroy(fd, vm);
+>  }
+>  
+> +/*
+> + * The evict subtests size their allocations from the CPU visible VRAM, which
+> + * only forces an eviction if all the VRAM is CPU visible.  With a small BAR the
+> + * system allocator is free to use the VRAM that the CPU cannot see, so the
+> + * allocations may fit in the VRAM and nothing gets evicted.
+> + */
+> +static void evict_require_full_bar(int fd, int gt)
 > +{
-> +	for (int i = 0; i < indent; i++)
-> +		putchar('\t');
+> +	uint64_t visible = xe_visible_vram_size(fd, gt);
+> +	uint64_t total = xe_vram_size(fd, gt);
+> +
+> +	igt_skip_on_f(visible < total,
+> +		      "Small BAR: %" PRIu64 " of %" PRIu64
+> +		      " MiB of VRAM CPU visible\n", visible >> 20, total >> 20);
 > +}
 > +
-> +static void hex_dump(int indent, const void *data, uint32_t size)
+> +static void
+> +many_allocs(int fd, struct drm_xe_engine_class_instance *eci,
+> +	    uint64_t total_alloc, uint64_t alloc_size, uint64_t stride,
+> +	    pthread_barrier_t *barrier, unsigned int flags)
+> +{
+> +	int num_allocs = flags & BENCHMARK ? 1 :
+> +		(9 * (total_alloc / alloc_size)) / 8;
+> +
+> +	if (flags & EVICT)
+> +		evict_require_full_bar(fd, eci->gt_id);
+> +
+> +	__many_allocs(fd, eci, num_allocs, alloc_size, stride, barrier, flags);
+> +}
+> +
+>  static void process_evict(struct drm_xe_engine_class_instance *hwe,
+> -			  uint64_t total_alloc, uint64_t alloc_size,
+> +			  int num_allocs, uint64_t alloc_size,
+>  			  uint64_t stride, unsigned int flags)
 >  {
->  	int i;
->  	const uint8_t *p = data;
+>  	struct process_data *pdata;
+> @@ -693,42 +722,125 @@ static void process_evict(struct drm_xe_engine_class_instance *hwe,
+>  	wait_pdata(pdata);
 >  
->  	for (i = 0; i < size; i++) {
-> -		if (i % 16 == 0)
-> -			printf("\t%04x: ", i);
-> +		if (i % 16 == 0) {
-> +			print_indent(indent);
-> +			printf("%04x: ", i);
-> +		}
->  		printf("%02x", p[i]);
->  		if (i % 16 == 15) {
->  			if (i + 1 < size)
-> @@ -110,12 +118,6 @@ static void hex_dump(const void *data, uint32_t size)
->  	printf("\n\n");
+>  	fd = drm_open_driver(DRIVER_XE);
+> -	many_allocs(fd, hwe, total_alloc, alloc_size, stride, &pdata->barrier,
+> -		    flags);
+> +	__many_allocs(fd, hwe, num_allocs, alloc_size, stride, &pdata->barrier,
+> +		      flags);
+>  	drm_close_driver(fd);
+>  
+>  	close(map_fd);
+>  	munmap(pdata, sizeof(*pdata));
 >  }
 >  
-> -static void print_indent(int indent)
+> +/**
+> + * igt_require_mem_kb:
+> + * @needed_kb: minimum required free memory in kB
+> + *
+> + * Skip the test if MemAvailable is below @needed_kb.  Used to avoid OOM
+> + * kills in memory-hungry multi-process subtests.
+> + */
+> +static void igt_require_mem_kb(uint64_t needed_kb)
+> +{
+> +	/* igt_get_meminfo() returns bytes; convert to kB for comparison */
+> +	uint64_t avail_kb = igt_get_meminfo("MemAvailable") >> 10;
+> +
+> +	igt_skip_on_f(avail_kb < needed_kb,
+> +		      "Not enough memory: need %" PRIu64
+> +		      " kB, have %" PRIu64 " kB\n",
+> +		      needed_kb, avail_kb);
+> +}
+> +
+> +/*
+> + * Several GTs can share one VRAM region (e.g. the two GTs of a tile), so the
+> + * VRAM has to be divided between all engines using the same region, not only
+> + * between the engines of a single GT.
+> + *
+> + * The allocations are planned per region: 9/8 of the VRAM, rounded up so that
+> + * the total always exceeds the VRAM, handed out in whole allocations to the
+> + * engines of the region.  Dividing per engine first would round down once per
+> + * engine and could leave the total below the size of the VRAM.
+> + */
+> +struct evict_plan {
+> +	int n_allocs;		/* allocations of this engine */
+> +	int region_allocs;	/* allocations of all engines of the region */
+> +	bool first;		/* first engine of the region */
+> +};
+> +
+> +static struct evict_plan
+> +get_evict_plan(int fd, struct drm_xe_engine_class_instance *eci,
+> +	       uint64_t alloc_size)
+> +{
+> +	struct drm_xe_engine_class_instance *hwe;
+> +	uint64_t region = vram_memory(fd, eci->gt_id);
+> +	uint64_t chunks = DIV_ROUND_UP(xe_visible_vram_size(fd, eci->gt_id),
+> +				       alloc_size);
+> +	struct evict_plan plan;
+> +	int n_engine = 0, idx = 0;
+> +
+> +	xe_for_each_engine(fd, hwe) {
+> +		if (vram_memory(fd, hwe->gt_id) != region)
+> +			continue;
+> +		if (hwe == eci)
+> +			idx = n_engine;
+> +		n_engine++;
+> +	}
+> +
+> +	plan.region_allocs = DIV_ROUND_UP(9 * chunks, 8);
+> +	plan.n_allocs = plan.region_allocs / n_engine +
+> +		(idx < plan.region_allocs % n_engine);
+> +	plan.first = !idx;
+> +
+> +	return plan;
+> +}
+> +
+>  static void
+>  processes_evict(int fd, uint64_t alloc_size, uint64_t stride,
+>  		unsigned int flags)
+>  {
+>  	struct drm_xe_engine_class_instance *hwe;
+>  	struct process_data *pdata;
+> -	int n_engine_gt[2] = { 0, 0 }, n_engine = 0;
+> +	uint64_t overflow = 0;
+> +	int n_engine = 0;
+>  	int map_fd;
+>  
+> +	/*
+> +	 * Each region allocates more than its available VRAM, the rest has to
+> +	 * be evicted to system memory.  Skip before forking if that does not
+> +	 * fit, as igt_skip() cannot be used from the forked children and the
+> +	 * OOM killer would otherwise hit the whole system.  Ask for 50% on top
+> +	 * of the overflow for page tables, struct pages of the device private
+> +	 * memory and the processes.
+> +	 */
+> +	xe_for_each_engine(fd, hwe) {
+> +		struct evict_plan plan;
+> +		uint64_t planned, avail;
+> +
+> +		evict_require_full_bar(fd, hwe->gt_id);
+> +		plan = get_evict_plan(fd, hwe, alloc_size);
+> +		n_engine++;
+> +		if (!plan.first)
+> +			continue;
+> +
+> +		planned = (uint64_t)plan.region_allocs * alloc_size;
+> +		avail = xe_visible_available_vram_size(fd, hwe->gt_id);
+> +		igt_debug("GT%d region: %d allocations of %" PRIu64
+> +			  " bytes, %" PRIu64 " bytes of VRAM available\n",
+> +			  hwe->gt_id, plan.region_allocs, alloc_size, avail);
+> +		if (planned > avail)
+> +			overflow += planned - avail;
+> +	}
+> +	igt_require_mem_kb((overflow + overflow / 2) >> 10);
+> +
+>  	map_fd = open(sync_file, O_RDWR | O_CREAT, 0x666);
+>  	posix_fallocate(map_fd, 0, sizeof(*pdata));
+>  	pdata = mmap(NULL, sizeof(*pdata), PROT_READ |
+>  		     PROT_WRITE, MAP_SHARED, map_fd, 0);
+>  
+> -	xe_for_each_engine(fd, hwe) {
+> -		igt_assert(hwe->gt_id < 2);
+> -		n_engine_gt[hwe->gt_id]++;
+> -		n_engine++;
+> -	}
+> -
+>  	init_pdata(pdata, n_engine);
+>  
+>  	xe_for_each_engine(fd, hwe) {
+> +		int n_allocs = get_evict_plan(fd, hwe, alloc_size).n_allocs;
+> +
+>  		igt_fork(child, 1)
+> -			process_evict(hwe,
+> -				      xe_visible_vram_size(fd, hwe->gt_id) /
+> -				      n_engine_gt[hwe->gt_id], alloc_size,
+> -				      stride, flags);
+> +			process_evict(hwe, n_allocs, alloc_size, stride, flags);
+>  	}
+>  
+>  	signal_pdata(pdata);
+> @@ -1177,24 +1289,6 @@ static void igt_require_hugepages(void)
+>  		      "No huge pages available!\n");
+>  }
+>  
+> -/**
+> - * igt_require_mem_kb:
+> - * @needed_kb: minimum required free memory in kB
+> - *
+> - * Skip the test if MemAvailable is below @needed_kb.  Used to avoid OOM
+> - * kills in memory-hungry multi-process subtests (MMAP|NEW without FREE).
+> - */
+> -static void igt_require_mem_kb(uint64_t needed_kb)
 > -{
-> -	for (int i = 0; i < indent; i++)
-> -		putchar('\t');
+> -	/* igt_get_meminfo() returns bytes; convert to kB for comparison */
+> -	uint64_t avail_kb = igt_get_meminfo("MemAvailable") >> 10;
+> -
+> -	igt_skip_on_f(avail_kb < needed_kb,
+> -		      "Not enough memory: need %" PRIu64
+> -		      " kB, have %" PRIu64 " kB\n",
+> -		      needed_kb, avail_kb);
 > -}
 > -
->  __attribute__((__format__(printf, 3, 4)))
->  static void field(int indent, const char *title, const char *format, ...)
->  {
-> @@ -3301,11 +3303,11 @@ static void dump_rgb_palette(struct context *context,
->  	field(1, "Is enabled", "%s (0x%02x)", YESNO(pal->is_enabled), pal->is_enabled);
->  
->  	heading(1, "Red");
-> -	hex_dump(pal->red, sizeof(pal->red));
-> +	hex_dump(2, pal->red, sizeof(pal->red));
->  	heading(1, "Green");
-> -	hex_dump(pal->green, sizeof(pal->green));
-> +	hex_dump(2, pal->green, sizeof(pal->green));
->  	heading(1, "Blue");
-> -	hex_dump(pal->blue, sizeof(pal->blue));
-> +	hex_dump(2, pal->blue, sizeof(pal->blue));
->  }
->  
->  #define KB(x) ((x) * 1024)
-> @@ -3910,7 +3912,7 @@ struct dumper dumpers[] = {
->  
->  static void hex_dump_block(const struct bdb_block *block)
->  {
-> -	hex_dump(block->data, 3 + block->size);
-> +	hex_dump(1, block->data, 3 + block->size);
->  }
->  
->  static bool dump_section(struct context *context, int section_id)
-> @@ -3996,7 +3998,7 @@ static void dump_headers(struct context *context)
->  
->  	printf("VBT header:\n");
->  	if (context->hexdump)
-> -		hex_dump(vbt, vbt->header_size);
-> +		hex_dump(1, vbt, vbt->header_size);
->  
->  	field(1, "VBT signature", "\"%.*s\"", (int)sizeof(vbt->signature), vbt->signature);
->  	field(1, "VBT version", "0x%04x (%d.%d)",
-> @@ -4016,7 +4018,7 @@ static void dump_headers(struct context *context)
->  
->  	printf("BDB header:\n");
->  	if (context->hexdump)
-> -		hex_dump(bdb, bdb->header_size);
-> +		hex_dump(1, bdb, bdb->header_size);
->  
->  	field(1, "BDB signature", "\"%.*s\"", (int)sizeof(bdb->signature), bdb->signature);
->  	field(1, "BDB version", "%d", bdb->version);
+>  static void
+>  madvise_swizzle_op_exec(int fd, uint32_t vm, struct test_exec_data *data,
+>  			size_t bo_size, uint64_t addr, int index)
+> @@ -2590,8 +2684,8 @@ int igt_main()
+>  		{ NULL },
+>  	};
+>  	const struct section esections[] = {
+> -		{ "malloc", 0 },
+> -		{ "malloc-mix-bo", MIX_BO_ALLOC },
+> +		{ "malloc", EVICT },
+> +		{ "malloc-mix-bo", EVICT | MIX_BO_ALLOC },
+>  		{ NULL },
+>  	};
+>  	const struct section msections[] = {
 > -- 
-> 2.47.3
+> 2.43.0
 > 
