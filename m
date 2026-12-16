@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9915606A320
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 14:30:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7BB606A31D
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 14:31:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWYufdRx
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hgRuzvgt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FFB61129AD;
-	Wed, 16 Dec 2026 14:30:16 +0000 (UTC)
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EB641129AE
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 14:28:02 +0000 (UTC)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-921d32919a3so51238256d6.2
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 06:28:02 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E07521129AD;
+	Wed, 16 Dec 2026 14:31:17 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E0F51129AF
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 14:28:03 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-9308eafb465so74700585a.2
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 06:28:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797431281; x=1798036081;
+ d=google.com; s=20260707; t=1797431282; x=1798036082;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=XNzJhnZi2lbrniJbhr7WFQGTJvI+BTW/7cFJkF6W2ts=;
- b=OWYufdRx5xkVQfX5jLrg8clmEv2+QyAjUSkE5BgYkWqtZ5MH1SYtxHH45iiu+vMo8Q
- bmT/62/0ADBSB7cwaEiGnOFWbQinCs1eNC1l7yhIsDcFDin75mEHgMLXMDXhW/ah0j15
- ZEp2BcRUztXX13ffFwyJr4WJBz+tIyY+mKVE6BUJKGvF10nZ1dGntkm3bYtVpz8uUSlZ
- VezyPPvQWsSUri/sCgvDRtDCYf5ToG8ZnZm0MimScFqqzKwVeuC01mBWvLW9EAJFDIn2
- gv++anEaer3ZxdCjfp2KBM7Jd5MjjmXUWjLmEnt1T4O9kp/E7vLF/dv4/Ow+0wOIv3qF
- yV/w==
+ :content-type; bh=8PUTz9yXsLbkyLXaz2Nux84ByrPGw9/HtI5lEVwldcc=;
+ b=hgRuzvgtqnt1WaY1GccBQyjlwTHgyXtnGzCpgdGK+p58T1g1YF7TKit6I5NzadBgUs
+ AOy1l5jUdZYWdpYEHCRM1spNbaH2UhNO8E9c9IwXC99/p9T8VQv1XYT/3X0wimfB3dbu
+ eumjRjr6YRPFpM1lli/ZzJiVNu20PtrYnHtTKjCk2DxNl8T5Gew/dx6EDq6yL0RXUZ3/
+ NMlmynEGIZ0KaqP70+E8ZshKR2fIUtUB9xpOZ+rQRz4Cbybxi0DlR6SzvA0eeGGhNd1u
+ T9sp0s0K+EKYZvaVNvvB05kXNK+0RKt2Bx2nW9N+i3tMFo18ChIehGviu942gX9qXqDx
+ VBAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797431281; x=1798036081;
+ d=1e100.net; s=20260707; t=1797431282; x=1798036082;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=XNzJhnZi2lbrniJbhr7WFQGTJvI+BTW/7cFJkF6W2ts=;
- b=ENQ7OF1Wzp8lwMxXl7Jd/H6GT6MA4J+VuNdE6lgXgxJ3GsRx0Ng/O0zA7AIt1nIdbW
- HqLBsaDmMcG0KdQsFpZO8r7aGWAmglL3P7fezIBkOjwh36SmAPVaYTFtzW0nDMeGwdV1
- hua/G641fG/W3Y0aZr0RjQ0Jx5knd5Tp3R7UneDBdzpIzSnU5ObUNTUo6QXXd7o8y7D/
- Qb1qqJAdNaAj5e3+x8j31HZi/GnbfX1Z0d1rX5JI5P5PFs0e5cUeH3kmj+CAY65ThXPJ
- YLMsmkmUJymBcyRrkpxpL2HojR0mmwSeadG4OAlEM2m03G0iq1BSJiTXTeH2JjLFg4aN
- d56w==
-X-Gm-Message-State: AB4q+uEZbuXGR9DwCQC+Nderccpa/9wMDxZmytqzoBCm8eblPFH3US3c
- vGHPRCOXZX5aLyx67PlsBG5OTUZqWADn00AZyzx39n2dTqqut3Zq39HtFTeokDRplGpG7HByReV
- +7PDTNtltncM3S904pakVhyndtohE3xPSmpb4+sY/CYQZ1Yg0aX9RVGR007ABdUY4Z2eoJ3R/eY
- QcvhlHqtwi7mwjtWnEmrOs9miDOgyPEG9LZKQmAzG2QQrAnhF0rxhlp55T16pdsTPU69I=
-X-Received: from qtbby2-n2.prod.google.com
- ([2002:a05:622a:942:20b0:55a:414c:b9f6])
+ bh=8PUTz9yXsLbkyLXaz2Nux84ByrPGw9/HtI5lEVwldcc=;
+ b=fkDkGol/HZvF4Gf8X6BqC2eZIpyOVa6oW5kagVdOr8STyRdFZ9vhFShyJKFEu4JdMK
+ xi50WsdoJSwJdlH8ttCNSblSuLeETg2Pv7Lvj3YHQ2tSOclrXAjsCSSign7/BMJqJlz/
+ G8C34WFdKFX0/t6jUUwtSDKFzcEr6HXGX879TArldemnSms0tfxbfFFe01C3SAnoltJf
+ ueu4ZNOYw8XUyLvMBVdl+0vnRNYHBKR3va9qS8PWQow82U010N8x+XfTprBK9S0+wVrM
+ ptd+bHcKxWCWgtEg3I2iX46+E+oYpHDjDv7Q8h+7SsjObHY0NHoZgZTAebivlaLUCPof
+ N99A==
+X-Gm-Message-State: AB4q+uE8D0UslEeXTxxv+cNtKjvOg+FEd++wt5niSsvlxnN3DCdrxIja
+ moJ1pgAt01/JngRZeeZAp+i2iCRIindSnKUscvHLq33Dy6nXBt43LydPUh5VtlHIYnmWJQcO5DK
+ 7v7ZKdslHKhtRhMxVkC33Lvs/jyysoIisLWf+zBBQHYZBEmr2NU5PVaTfpSvRBld48pZnTCuo8W
+ PERC1jgQa+Jh3tdi2Iaykx2I41XwWmCDMV/nEPRJSBLL3gVE43yZ+XowpSpvWm0w8mBFk=
+X-Received: from qvbmd4.prod.google.com ([2002:a05:6214:5884:b0:921:dad1:8136])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:650:b0:560:3107:4186 with SMTP id
- d75a77b69052e-5603fd21edfmr38692601cf.2.1797431280578; 
- Wed, 16 Dec 2026 06:28:00 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:27:56 -0500
+ 2002:a05:620a:400c:b0:93e:f931:a886 with SMTP id
+ af79cd13be357-94d8081b6ffmr401360385a.57.1797431281555; 
+ Wed, 16 Dec 2026 06:28:01 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:27:57 -0500
 In-Reply-To: <20261216142758.3713717-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216142758.3713717-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216142758.3713717-2-markyacoub@google.com>
-Subject: [PATCH i-g-t 1/3] lib/igt_kms: Skip unsupported drivers in
- igt_get_crtc_current_bpc()
+Message-ID: <20261216142758.3713717-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/3] tests/kms_hdr: Call igt_require_pipe_crc() in
+ fixture
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
@@ -82,61 +81,33 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igt_get_crtc_current_bpc() declares a stack buffer debugfs_name[24] and
-only populates it for Intel, AMDGPU, and MediaTek devices. On any other
-driver, it passes an uninitialized stack buffer to
-igt_debugfs_simple_read().
+prepare_test() calls igt_crtc_crc_new() unconditionally for every
+subtest without checking whether the driver supports pipe CRCs. On
+drivers that do not expose crtc-0/crc/control in debugfs,
+pipe_crc_new() hits igt_assert(pipe_crc->ctl_fd != -1) and fails the
+test instead of skipping.
 
-Select the debugfs filename via a const char pointer and call igt_skip()
-for unsupported drivers before opening the CRTC debugfs directory. Also
-close the directory fd before igt_require(res > 0) so a failed read does
-not leak it.
+Call igt_require_pipe_crc(data.fd) in the setup fixture before
+igt_display_require(), matching other CRC-dependent KMS tests, so
+drivers without pipe CRC support skip cleanly.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- lib/igt_kms.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ tests/kms_hdr.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/igt_kms.c b/lib/igt_kms.c
-index dfb478232..6c843d823 100644
---- a/lib/igt_kms.c
-+++ b/lib/igt_kms.c
-@@ -7160,25 +7160,26 @@ unsigned int igt_get_crtc_current_bpc(igt_crtc_t *crtc)
- 	igt_display_t *display = crtc->display;
- 	int drmfd = display->drm_fd;
- 	char buf[24];
--	char debugfs_name[24];
-+	const char *debugfs_name;
- 	char *start_loc;
- 	int fd, res;
- 	unsigned int current;
+diff --git a/tests/kms_hdr.c b/tests/kms_hdr.c
+index e273c6932..8cbd12de3 100644
+--- a/tests/kms_hdr.c
++++ b/tests/kms_hdr.c
+@@ -731,6 +731,7 @@ int igt_main()
+ 		data.fd = drm_open_driver_master(DRIVER_ANY);
  
--	fd = igt_crtc_debugfs_dir(crtc);
--	igt_assert(fd >= 0);
--
- 	if (is_intel_device(drmfd))
--		strcpy(debugfs_name, "i915_current_bpc");
-+		debugfs_name = "i915_current_bpc";
- 	else if (is_amdgpu_device(drmfd))
--		strcpy(debugfs_name, "amdgpu_current_bpc");
-+		debugfs_name = "amdgpu_current_bpc";
- 	else if (is_mtk_device(drmfd))
--		strcpy(debugfs_name, "mtk_current_bpc");
-+		debugfs_name = "mtk_current_bpc";
-+	else
-+		igt_skip("Current bpc debugfs not supported for this driver\n");
+ 		kmstest_set_vt_graphics_mode();
++		igt_require_pipe_crc(data.fd);
  
--	res = igt_debugfs_simple_read(fd, debugfs_name, buf, sizeof(buf));
--	igt_require(res > 0);
-+	fd = igt_crtc_debugfs_dir(crtc);
-+	igt_assert(fd >= 0);
- 
-+	res = igt_debugfs_simple_read(fd, debugfs_name, buf, sizeof(buf));
- 	close(fd);
-+	igt_require(res > 0);
- 
- 	igt_assert(start_loc = strstr(buf, "Current: "));
- 	igt_assert_eq(sscanf(start_loc, "Current: %u", &current), 1);
+ 		igt_display_require(&data.display, data.fd);
+ 		igt_require(data.display.is_atomic);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
