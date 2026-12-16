@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4D0606A32C
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 10:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89AC60A6F5A
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 10:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kvWjd71W
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IowFWOer
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC6E411271A;
-	Wed, 16 Dec 2026 10:22:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DD74112709;
+	Wed, 16 Dec 2026 10:23:43 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A05D31126DF
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 10:14:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15F631126E1
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 10:14:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797416074; x=1828952074;
+ t=1797416075; x=1828952075;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=r88Szkjbk4kub/RZiSn4Ez4bFNjEEgIYA2QOuLCzv6s=;
- b=kvWjd71WdXkyopU10FdIOTNJrg9QZqZ3exukpTUZkvccyma8ywWwxToN
- joqmwiPsJfuHimUFDneRMshZvDToLIHxsdwvTsTyE6dP0NhX4erYsv1oU
- +6fD5h7Y9f8IhvAv3Zy8t7CZywq4AO+1qi4DbGXn4Z3utiND11oJi+Uz3
- O/uMJR3i4bdtvtZH20AqD4S3uZVATKfk/g3W7/tXyvd7/qaOzi2UqN6/L
- 1xBMXZOXQJoS5FRwRcouA4rqfrPXXSli9+SZt/dkoLSWYy6YB8Ww224Mt
- TrLU6i2jiwB320QHah1zJpu56pZHQuFBRAe6ApJBdVIQHcWQ5nTBVGduS Q==;
-X-CSE-ConnectionGUID: 9AzH27DHRQCq4tVnMWJEag==
-X-CSE-MsgGUID: kNZFe4VQQUWhIJB//GxShg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6422205"
+ bh=MezRxoj6pInNpVfTy6f2qJVavaJyMUtPyzmn91WzCSQ=;
+ b=IowFWOerCEjD7W3YZ98HkUuovqBsrVWYgR2nZ2O5XkFToUFznw3SXL5A
+ UXsWqEs2/A3H3sfuKiQSCgKudxcTSOvPJw4i5n1ItSrpONp6S1LSYTxVU
+ iT/CSDygfFMmGtDsp5QVG/0PGxHgUvU5p3DrABZEU+czXBJLX2fR/74Rm
+ TjlcTBl35UADxUU9S8LL82yOJVRbSnBOS/tWGslQyEB7/KBSOpZe+6M3T
+ rCBjkG+ZwKFwSMvKQOtNC4W16GXxVv1KzkCThWhNUOR4seiIvI71MDdzN
+ ADqfynzwpmR6R5TlrQVst209w8f+z0lV/a97iMSXBaAH+JmYv4/KtZWN8 g==;
+X-CSE-ConnectionGUID: yrMeKE9dQO20AYUfSX+Jaw==
+X-CSE-MsgGUID: +YxylifUTTORcB8poXOR5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6422208"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6422205"
+   d="scan'208";a="6422208"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 02:14:33 -0800
-X-CSE-ConnectionGUID: H03NgDceSaCpWEOlO3aIHQ==
-X-CSE-MsgGUID: PpaEGdmYTNy7Exr1+pVZ+A==
+ 16 Dec 2026 02:14:34 -0800
+X-CSE-ConnectionGUID: z2wA6fhoRA2ocqpLmjYs8Q==
+X-CSE-MsgGUID: rXmoUp9xRNiNY9fX7goX8g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17097067"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17097075"
 Received: from lab-ah.igk.intel.com (HELO [127.0.1.1]) ([10.211.135.228])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 02:14:31 -0800
+ 16 Dec 2026 02:14:32 -0800
 From: Andrzej Hajda <andrzej.hajda@intel.com>
-Date: Wed, 16 Dec 2026 11:12:05 +0100
-Subject: [PATCH v3 06/17] lib/iga64_macros: provide non-regioning version
- of payload macros
+Date: Wed, 16 Dec 2026 11:12:06 +0100
+Subject: [PATCH v3 07/17] lib/iga64_macros: use stateless A64 addressing
+ for xe-xe3 sends
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-xe3p_lib_changes-v3-6-3d40ec2f4e17@intel.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-xe3p_lib_changes-v3-7-3d40ec2f4e17@intel.com>
 References: <20261216-xe3p_lib_changes-v3-0-3d40ec2f4e17@intel.com>
 In-Reply-To: <20261216-xe3p_lib_changes-v3-0-3d40ec2f4e17@intel.com>
 To: igt-dev@lists.freedesktop.org
@@ -55,20 +55,21 @@ Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
  =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
  Dominik Karol Piatkowski <dominik.karol.piatkowski@intel.com>, 
  Jakub Legowski <jakub.legowski@intel.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Sobin Thomas <sobin.thomas@intel.com>
 X-Mailer: b4 0.17-dev-6be7c
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4566;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=31957;
  i=andrzej.hajda@intel.com; h=from:subject:message-id;
- bh=GN9dU2Xor9EWu1NsdgaCiRaEfAFKtrK7CCRzGvBOCuI=;
- b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrImQF9qdXwgsjDryPJPibN7SmXGxzSeiuV1V45
- UR/e4sw566JAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCayJkBQAKCRAjYrKT3hD9
- 16W2C/9gpkda5Ws9b/9M2FMfDaX1Xor8fdMfoefG2+NLSRtX/DcOSX8LkI9e5kbnVh2XO1YEnnS
- AQQ1zs3KWdRQwjizEs7w8ocwbl/AnOQFFz0ffAyau3IHkPUsz6hKUUtRBgb89zVR+6dAv2nOHar
- cOwA6WjNgcGNfiTB72TjM0eNJEvq+IMSqHciKbdaPfzvgRs8Iw1pCmPn6X9aXWS0WlDf1n3h02g
- dJlHQ+21n17ma+aPhoLoLffpdBkba3PksbGJiuGdi6iGyOFSG6WVvb2jiiYW0JQ7Wgz4vtXTv0O
- W6JrnMU5wpL6iBeb9f6jABhfXlKIHxOFXPVAZsU5pQ+3M+ewgNMxvhDCiFaGiZ8I+fjdQNdYrsl
- ALl+IRz5Yyqv1KP+zXjAUMGUQru6mMJMxAMrIDyQRwXUboGBrCZ8IHAAG1DYsyenJaKl4BgoD1f
- ZHzlU6TLXJk1HqbxWsQzp3tXFh4izJen+ZcOz3NDhWBC2cv/8iv753hnE6oM0XM2DT9/A=
+ bh=osoRUEpiwir5zzy5fKag8RQMIaWqK53XxLvJnkbr+xw=;
+ b=owEB7QES/pANAwAKASNispPeEP3XAcsmYgBrImQFTv4M/BNqqhnn/OJLvX5xZCSOsLF0AKw6S
+ ElhI40Mb9OJAbMEAAEKAB0WIQT8qEQxNN2/XeF/A00jYrKT3hD91wUCayJkBQAKCRAjYrKT3hD9
+ 13TtDACiLMxknDDbrWXxOhSjU7/xxOOZw4u2rZGMx2a/QjvAId9NdN/q6Ef39Lofpmjo4kjIDkV
+ olJjD3L8Oz8tgrMJdjFTn9nyTAIbVG3Hy8rtI7Ltk8oyJoWCr5xkWrnDHPGdVu0/JXgOhoPmthL
+ +K8MVjtD6BWmjxcUaUIUSF9/BDXFsoLm2UjSazpIw81/UTwqokJUIJ7sV7+76SiUc1wZwGzfElO
+ EBs+10RRO8njHmeH5IRYY+G4FHtOScQmwRxJUbTUY/I8iQMyC5tmTMWcJfXRvC7l2ruzfDHIKZD
+ EApF6Jl4rG2nJ8k47RqpkKD02+REPi7TIpEP/BPQ/3BOMMqO9Kr7z+NviavzlYAocQ6s+bhduZn
+ v1i4SMZhfhRfeU0KTSe544LOcbdAGGFaFYW5dpoqISAfmOKHb9KnRd+iopb6BMvjwh4kXlgBMxf
+ MDXLoiBTQgSp3pE0173GgWsf61T22YwbV8BiyEDCE7r2aN0xGMNZnqaLWammFwhBDmbbg=
 X-Developer-Key: i=andrzej.hajda@intel.com; a=openpgp;
  fpr=FCA8443134DDBF5DE17F034D2362B293DE10FDD7
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -89,118 +90,650 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In some contexts (mad instruction) different regioning should be used.
-Dropping regioning and type in macros allows to customize it per user.
+Stateful addressing should not be used in SIP, bspec 47629, 57045.
+The patch does not touch platforms older than 12.60. Since
+they are missing support for some 64bit operation they will be
+handled in separate patchset.
+xe3p platforms already use stateless addressing.
 
-Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
+Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
 Signed-off-by: Andrzej Hajda <andrzej.hajda@intel.com>
 ---
- lib/gpgpu_fill.c.gen.iga64_codes.c                |  2 +-
- lib/gpgpu_shader.c.gen.iga64_codes.c              |  2 +-
- lib/iga64_macros.h                                | 22 ++++++++++++++--------
- tests/intel/xe_eudebug_online.c.gen.iga64_codes.c |  2 +-
- tests/intel/xe_exec_sip.c.gen.iga64_codes.c       |  2 +-
- tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c |  2 +-
- 6 files changed, 19 insertions(+), 13 deletions(-)
+ lib/gpgpu_fill.c.gen.iga64_codes.c                |   2 +-
+ lib/gpgpu_shader.c                                |   2 +-
+ lib/gpgpu_shader.c.gen.iga64_codes.c              | 297 +++++++---------------
+ lib/iga64_macros.h                                |  34 ++-
+ tests/intel/xe_eudebug_online.c.gen.iga64_codes.c |  29 +--
+ tests/intel/xe_exec_sip.c.gen.iga64_codes.c       |   2 +-
+ tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c |   2 +-
+ 7 files changed, 117 insertions(+), 251 deletions(-)
 
 diff --git a/lib/gpgpu_fill.c.gen.iga64_codes.c b/lib/gpgpu_fill.c.gen.iga64_codes.c
-index f54c32afaa25..dce3d4ba289f 100644
+index dce3d4ba289f..0e479d0b1316 100644
 --- a/lib/gpgpu_fill.c.gen.iga64_codes.c
 +++ b/lib/gpgpu_fill.c.gen.iga64_codes.c
 @@ -3,7 +3,7 @@
  
  #include "gpgpu_shader.h"
  
--#define MD5_SUM_IGA64_ASMS 6bc130f820f6031eb017bb5945f612c0
-+#define MD5_SUM_IGA64_ASMS c111f799d2e16a48b151d3b560a3aac3
+-#define MD5_SUM_IGA64_ASMS c111f799d2e16a48b151d3b560a3aac3
++#define MD5_SUM_IGA64_ASMS f3f4119ccc367f6b1d830a8255119f43
  
  struct iga64_template const iga64_code_xe3p_gpgpu_fill[] = {
  	{ .gfx_ver = 3500, .size = 144, .code = (const uint32_t []) {
+diff --git a/lib/gpgpu_shader.c b/lib/gpgpu_shader.c
+index 407ce637ced5..07cacbd2a911 100644
+--- a/lib/gpgpu_shader.c
++++ b/lib/gpgpu_shader.c
+@@ -719,7 +719,7 @@ void gpgpu_shader__common_target_write(struct gpgpu_shader *shdr,
+ (W)	mov(1)		r31.2:ud	ARG(3):ud
+ (W)	mov(1)		r31.3:ud	ARG(4):ud
+ 	SET_SHARED_SPACE_ADDR(r30, ARG(0):ud, 16)
+-(W)	STORE_SPACE_DW(r30, r31)
++(W)	STORE_SPACE_OW(r30, r31)
+ 	)", y_offset, value[0], value[1], value[2], value[3]);
+ }
+ 
 diff --git a/lib/gpgpu_shader.c.gen.iga64_codes.c b/lib/gpgpu_shader.c.gen.iga64_codes.c
-index 25621f9366a9..ab545b1a672c 100644
+index ab545b1a672c..4c4f9a2b2df5 100644
 --- a/lib/gpgpu_shader.c.gen.iga64_codes.c
 +++ b/lib/gpgpu_shader.c.gen.iga64_codes.c
 @@ -3,7 +3,7 @@
  
  #include "gpgpu_shader.h"
  
--#define MD5_SUM_IGA64_ASMS 2e95a2f5bfc69c6a74f2fb4569ba3fc4
-+#define MD5_SUM_IGA64_ASMS e8a4a5e7e962d037f8d101329dd25f64
+-#define MD5_SUM_IGA64_ASMS e8a4a5e7e962d037f8d101329dd25f64
++#define MD5_SUM_IGA64_ASMS 367f3a0238eba78744aa7209277db8bc
  
  struct iga64_template const iga64_code_read_a64_d32[] = {
  	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+@@ -61,60 +61,37 @@ struct iga64_template const iga64_code_end_system_routine_step_if_eq[] = {
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 60, .code = (const uint32_t []) {
+-		0x80000966, 0x80018220, 0x02008000, 0x00008000,
+-		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
+-		0x80000961, 0x1e050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x1e258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x1e358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x1e458220, 0x06000124, 0xffffffff,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x1f0c0000, 0xf0061e0c, 0x00800000,
+-		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+-		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
+-		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
+-		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+-	{ .gfx_ver = 2000, .size = 48, .code = (const uint32_t []) {
++	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+ 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
+ 		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
+-		0x800c0961, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x1f0c0000, 0xd0061e8c, 0x04800000,
++		0x80000941, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
+ 		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 52, .code = (const uint32_t []) {
++	{ .gfx_ver = 1270, .size = 44, .code = (const uint32_t []) {
+ 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
+ 		0x80000965, 0x80218220, 0x02008020, 0xc0ded000,
+-		0x80030961, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e254220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e454220, 0x00000000, 0x00000003,
+-		0x80000061, 0x1e850220, 0x000000a4, 0x00000000,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x80004031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
++		0x80000941, 0x1e058220, 0x02000144, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80005101, 0x00010000, 0x00000000, 0x00000000,
++		0x80004031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80002070, 0x00018220, 0x22001f04, 0xc0ded002,
+ 		0x81000965, 0x80218220, 0x02008020, 0xc0ded003,
+ 		0x80000965, 0x80018220, 0x02008000, 0x7ffffffd,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 48, .code = (const uint32_t []) {
++	{ .gfx_ver = 1260, .size = 40, .code = (const uint32_t []) {
+ 		0x80000966, 0x80018220, 0x02008000, 0x00008000,
+ 		0x80000965, 0x80118220, 0x02008010, 0xc0ded000,
+-		0x800c0961, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e154220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e254220, 0x00000000, 0x00000003,
+-		0x80000061, 0x1e450220, 0x00000054, 0x00000000,
+-		0x80032031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
++		0x80000941, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80008070, 0x00018220, 0x22001f04, 0xc0ded002,
+ 		0x84000965, 0x80118220, 0x02008010, 0xc0ded003,
+@@ -214,68 +191,47 @@ struct iga64_template const iga64_code_write_on_exception[] = {
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 64, .code = (const uint32_t []) {
+-		0x80000061, 0x05054220, 0x00000000, 0xc0ded002,
+-		0x80000061, 0x04050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x04258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x04358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x04458220, 0x06000124, 0xffffffff,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0xc0ded000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded001,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x80000965, 0x03058220, 0x02008010, 0xc0ded003,
+-		0x80000961, 0x30014220, 0x00000000, 0x00000000,
+-		0x80001a70, 0x00018220, 0x12000304, 0xc0ded004,
+-		0x84032031, 0x00000000, 0xf00e040c, 0x0080050c,
+-		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+-		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+ 	{ .gfx_ver = 2000, .size = 52, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded002,
+-		0x800c0061, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0xc0ded000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded001,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
++		0x80000069, 0x04058220, 0x02000014, 0x00000002,
++		0x80001940, 0x04058220, 0x02000404, 0xc0ded000,
++		0x80000040, 0x04158220, 0x02000064, 0xc0ded001,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
+ 		0x80000965, 0x03058220, 0x02008010, 0xc0ded003,
+ 		0x80000961, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80001a70, 0x00018220, 0x12000304, 0xc0ded004,
+-		0x84032031, 0x00000000, 0xd00e0494, 0x04800000,
++		0x84032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 60, .code = (const uint32_t []) {
++	{ .gfx_ver = 1270, .size = 52, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded002,
+-		0x80030061, 0x04054220, 0x00000000, 0x00000000,
+ 		0x80000069, 0x04058220, 0x02000024, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0xc0ded000,
+ 		0x80000040, 0x04258220, 0x020000c4, 0xc0ded001,
+-		0x80000061, 0x04454220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04850220, 0x000000a4, 0x00000000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01440424,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
+ 		0x80000965, 0x03058220, 0x02008020, 0xc0ded003,
+ 		0x80000961, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80001a70, 0x00018220, 0x12000304, 0xc0ded004,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x81004031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x81009031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 56, .code = (const uint32_t []) {
++	{ .gfx_ver = 1260, .size = 52, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded002,
+-		0x800c0061, 0x04054220, 0x00000000, 0x00000000,
+ 		0x80000069, 0x04058220, 0x02000014, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0xc0ded000,
+ 		0x80000040, 0x04158220, 0x02000064, 0xc0ded001,
+-		0x80000061, 0x04254220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04450220, 0x00000054, 0x00000000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
+ 		0x80000965, 0x03058220, 0x02008010, 0xc0ded003,
+ 		0x80000961, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80001a70, 0x00018220, 0x12000304, 0xc0ded004,
+-		0x84032031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x84032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+@@ -377,56 +333,38 @@ struct iga64_template const iga64_code_media_block_write[] = {
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 52, .code = (const uint32_t []) {
+-		0x80000061, 0x05054220, 0x00000000, 0xc0ded001,
+-		0x80000061, 0x04050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x04258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x04358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x04458220, 0x06000124, 0xffffffff,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x00000000, 0xf00e040c, 0x0080050c,
+-		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+-		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+ 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded001,
+-		0x800c0061, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x00000000, 0xd00e0494, 0x04800000,
++		0x80000069, 0x04058220, 0x02000014, 0x00000002,
++		0x80001940, 0x04058220, 0x02000404, 0x00000000,
++		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 48, .code = (const uint32_t []) {
++	{ .gfx_ver = 1270, .size = 40, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded001,
+-		0x80030061, 0x04054220, 0x00000000, 0x00000000,
+ 		0x80000069, 0x04058220, 0x02000024, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0x00000000,
+ 		0x80000040, 0x04258220, 0x020000c4, 0xc0ded000,
+-		0x80000061, 0x04454220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04850220, 0x000000a4, 0x00000000,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x80004031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01440424,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80009031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 44, .code = (const uint32_t []) {
++	{ .gfx_ver = 1260, .size = 40, .code = (const uint32_t []) {
+ 		0x80000061, 0x05054220, 0x00000000, 0xc0ded001,
+-		0x800c0061, 0x04054220, 0x00000000, 0x00000000,
+ 		0x80000069, 0x04058220, 0x02000014, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0x00000000,
+ 		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04254220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04450220, 0x00000054, 0x00000000,
+-		0x80032031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+@@ -499,56 +437,38 @@ struct iga64_template const iga64_code_media_block_write_aip[] = {
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 52, .code = (const uint32_t []) {
+-		0x80000961, 0x05050220, 0x00008020, 0x00000000,
+-		0x80000961, 0x04050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x04258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x04358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x04458220, 0x06000124, 0xffffffff,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x00000000, 0xf00e040c, 0x0080050c,
+-		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+-		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+ 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+ 		0x80000961, 0x05050220, 0x00008020, 0x00000000,
+-		0x800c0961, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x00000000, 0xd00e0494, 0x04800000,
++		0x80000969, 0x04058220, 0x02000014, 0x00000002,
++		0x80001940, 0x04058220, 0x02000404, 0x00000000,
++		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 48, .code = (const uint32_t []) {
++	{ .gfx_ver = 1270, .size = 40, .code = (const uint32_t []) {
+ 		0x80000961, 0x05050220, 0x00008040, 0x00000000,
+-		0x80030961, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04058220, 0x02000024, 0x00000002,
++		0x80000969, 0x04058220, 0x02000024, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0x00000000,
+ 		0x80000040, 0x04258220, 0x020000c4, 0xc0ded000,
+-		0x80000061, 0x04454220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04850220, 0x000000a4, 0x00000000,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x80004031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01440424,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80009031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 44, .code = (const uint32_t []) {
++	{ .gfx_ver = 1260, .size = 40, .code = (const uint32_t []) {
+ 		0x80000961, 0x05050220, 0x00008020, 0x00000000,
+-		0x800c0961, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04058220, 0x02000014, 0x00000002,
++		0x80000969, 0x04058220, 0x02000014, 0x00000002,
+ 		0x80001940, 0x04058220, 0x02000404, 0x00000000,
+ 		0x80000040, 0x04158220, 0x02000064, 0xc0ded000,
+-		0x80000061, 0x04254220, 0x00000000, 0x00000003,
+-		0x80000061, 0x04450220, 0x00000054, 0x00000000,
+-		0x80032031, 0x00000000, 0xc0000414, 0x02a00000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x80032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+@@ -601,66 +521,41 @@ struct iga64_template const iga64_code_common_target_write[] = {
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 64, .code = (const uint32_t []) {
++	{ .gfx_ver = 2000, .size = 44, .code = (const uint32_t []) {
+ 		0x80100061, 0x1f054220, 0x00000000, 0x00000000,
+ 		0x80000061, 0x1f054220, 0x00000000, 0xc0ded001,
+ 		0x80000061, 0x1f154220, 0x00000000, 0xc0ded002,
+ 		0x80000061, 0x1f254220, 0x00000000, 0xc0ded003,
+ 		0x80000061, 0x1f354220, 0x00000000, 0xc0ded004,
+-		0x80000061, 0x1e050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x1e258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x1e358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x1e458220, 0x06000124, 0xffffffff,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x0000000f,
+-		0x80032031, 0x00000000, 0xf00e1e0c, 0x00801f0c,
++		0x80000041, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x00000000, 0xfb081e0c, 0x00ac1f0c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 2000, .size = 52, .code = (const uint32_t []) {
+-		0x80100061, 0x1f054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1f054220, 0x00000000, 0xc0ded001,
+-		0x80000061, 0x1f154220, 0x00000000, 0xc0ded002,
+-		0x80000061, 0x1f254220, 0x00000000, 0xc0ded003,
+-		0x80000061, 0x1f354220, 0x00000000, 0xc0ded004,
+-		0x800c0061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x0000000f,
+-		0x80032031, 0x00000000, 0xd00e1e94, 0x04800000,
+-		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+-		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+-	{ .gfx_ver = 1270, .size = 56, .code = (const uint32_t []) {
++	{ .gfx_ver = 1270, .size = 44, .code = (const uint32_t []) {
+ 		0x80040061, 0x1f054220, 0x00000000, 0x00000000,
+ 		0x80000061, 0x1f054220, 0x00000000, 0xc0ded001,
+ 		0x80000061, 0x1f254220, 0x00000000, 0xc0ded002,
+ 		0x80000061, 0x1f454220, 0x00000000, 0xc0ded003,
+ 		0x80000061, 0x1f654220, 0x00000000, 0xc0ded004,
+-		0x80030061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e254220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e454220, 0x00000000, 0x0000000f,
+-		0x80000061, 0x1e850220, 0x000000a4, 0x00000000,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x80004031, 0x00000000, 0xc0001e14, 0x02a00000,
++		0x80000041, 0x1e058220, 0x02000144, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80009031, 0x00000000, 0xfb081e0c, 0x00ac1f0c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 52, .code = (const uint32_t []) {
++	{ .gfx_ver = 1260, .size = 44, .code = (const uint32_t []) {
+ 		0x80100061, 0x1f054220, 0x00000000, 0x00000000,
+ 		0x80000061, 0x1f054220, 0x00000000, 0xc0ded001,
+ 		0x80000061, 0x1f154220, 0x00000000, 0xc0ded002,
+ 		0x80000061, 0x1f254220, 0x00000000, 0xc0ded003,
+ 		0x80000061, 0x1f354220, 0x00000000, 0xc0ded004,
+-		0x800c0061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e154220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e254220, 0x00000000, 0x0000000f,
+-		0x80000061, 0x1e450220, 0x00000054, 0x00000000,
+-		0x80032031, 0x00000000, 0xc0001e14, 0x02a00000,
++		0x80000041, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x00000000, 0xfb081e0c, 0x00ac1f0c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+@@ -762,52 +657,32 @@ struct iga64_template const iga64_code_jump_dw_neq[] = {
+ 		0x84000020, 0x00004000, 0x00000000, 0xffffff60,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 48, .code = (const uint32_t []) {
+-		0x80000061, 0x1e050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x1e258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x1e358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x1e458220, 0x06000124, 0xffffffff,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x1f0c0000, 0xf0061e0c, 0x00800000,
+-		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+-		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
+-		0x84000020, 0x00004000, 0x00000000, 0xffffff60,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+-	{ .gfx_ver = 2000, .size = 36, .code = (const uint32_t []) {
+-		0x800c0061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e554220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e654220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e754220, 0x00000000, 0x00000003,
+-		0x80032031, 0x1f0c0000, 0xd0061e8c, 0x04800000,
++	{ .gfx_ver = 2000, .size = 28, .code = (const uint32_t []) {
++		0x80000041, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
+-		0x84000020, 0x00004000, 0x00000000, 0xffffff90,
++		0x84000020, 0x00004000, 0x00000000, 0xffffffb0,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1270, .size = 40, .code = (const uint32_t []) {
+-		0x80030061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e254220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e454220, 0x00000000, 0x00000003,
+-		0x80000061, 0x1e850220, 0x000000a4, 0x00000000,
+-		0x80001901, 0x00010000, 0x00000000, 0x00000000,
+-		0x80004031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
++	{ .gfx_ver = 1270, .size = 32, .code = (const uint32_t []) {
++		0x80000041, 0x1e058220, 0x02000144, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80005101, 0x00010000, 0x00000000, 0x00000000,
++		0x80004031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80002070, 0x00018220, 0x22001f04, 0xc0ded001,
+-		0x81000020, 0x00004000, 0x00000000, 0xffffff80,
++		0x81000020, 0x00004000, 0x00000000, 0xffffffa0,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 1260, .size = 36, .code = (const uint32_t []) {
+-		0x800c0061, 0x1e054220, 0x00000000, 0x00000000,
+-		0x80000061, 0x1e154220, 0x00000000, 0xc0ded000,
+-		0x80000061, 0x1e254220, 0x00000000, 0x00000003,
+-		0x80000061, 0x1e450220, 0x00000054, 0x00000000,
+-		0x80032031, 0x1f0c0000, 0xc0001e0c, 0x02400000,
++	{ .gfx_ver = 1260, .size = 28, .code = (const uint32_t []) {
++		0x80000041, 0x1e058220, 0x02000124, 0xc0ded000,
++		0x80001940, 0x1e050330, 0x02000104, 0x00001e04,
++		0x80032031, 0x1f0c0000, 0xfb001e0c, 0x00a00000,
+ 		0x80000061, 0x30014220, 0x00000000, 0x00000000,
+ 		0x80008070, 0x00018220, 0x22001f04, 0xc0ded001,
+-		0x84000020, 0x00004000, 0x00000000, 0xffffff90,
++		0x84000020, 0x00004000, 0x00000000, 0xffffffb0,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+ 	{ .gfx_ver = 1250, .size = 40, .code = (const uint32_t []) {
 diff --git a/lib/iga64_macros.h b/lib/iga64_macros.h
-index 79d585cb683c..9ccc8ebbde34 100644
+index 9ccc8ebbde34..02d6610e8b48 100644
 --- a/lib/iga64_macros.h
 +++ b/lib/iga64_macros.h
-@@ -17,17 +17,23 @@
+@@ -49,16 +49,11 @@
+ (W)	mov (1)		dst.2:ud	(width - 1):ud		;\
+ (W)	mov (1)		dst.4:ud	R0_FFTID
+ 
+-#if GFX_VER < 3000
+-#define SET_SURFACE_DESC(dst)			\
+-(W)	mov (8)		dst.0:ud	0x0:ud
+-#else
+ #define SET_SURFACE_DESC(dst)					\
+ (W)	mov (1)		dst.0:uq	R1_TGT_ADDRESS		;\
+ (W)	add (1)		dst.2:ud	R1_TGT_WIDTH	-1:d	;\
+ (W)	add (1)		dst.3:ud	R1_TGT_HEIGHT	-1:d	;\
+ (W)	add (1)		dst.4:ud	R1_TGT_WIDTH	-1:d
+-#endif
+ 
+ #define SET_SHARED_MEDIA_A2DBLOCK_PAYLOAD(dst, y, width)	\
+ 	SET_SURFACE_DESC(dst)					;\
+@@ -73,24 +68,35 @@
+ (W)	add (1)		dst.6:ud	R0_TGIDY	y	;\
+ (W)	mov (1)		dst.7:ud	(width - 1):ud		;\
+ 
+-#if GFX_VER < 2000
++#define SET_SHARED_A64_ADDR(dst, y)				\
++(W)	mul(1)		dst.0:ud TGT_WIDTH:ud y			;\
++(W)	add(1)		dst.0:uq TGT_ADDRESS:uq dst.0:ud	;\
++
++#define SET_THREAD_A64_ADDR(dst, x, y)				\
++(W)	shl(1)		dst.0:ud TGID_X:ud 2:ud			;\
++(W)	add(1)		dst.0:ud dst.0:ud x:ud			;\
++(W)	add(1)		dst.1:ud TGID_Y:ud y			;\
++(W)	mad(1)		dst.0:ud dst.0:ud dst.1:ud TGT_WIDTH:ud	;\
++(W)	add(1)		dst.0:uq TGT_ADDRESS:uq dst.0:ud	;\
++
++#if GFX_VER < 1260
+ #define SET_SHARED_SPACE_ADDR(dst, y, width) SET_SHARED_MEDIA_BLOCK_MSG_HDR(dst, y, width)
+ #define SET_THREAD_SPACE_ADDR(dst, x, y, width) SET_THREAD_MEDIA_BLOCK_MSG_HDR(dst, x, y, width)
+ #define LOAD_SPACE_DW(dst, src) send.dc1 (1)	dst	src	src1_null 0x0	0x2190000
+ #define STORE_SPACE_DW(dst, src) send.dc1 (1)	null	dst	src1_null 0x0	0x40A8000
++#define STORE_SPACE_OW(dst, src) send.dc1 (1)	null	dst	src1_null 0x0	0x40A8000
++#elif GFX_VER < 3500
++#define SET_SHARED_SPACE_ADDR(dst, y, width) SET_SHARED_A64_ADDR(dst, y)
++#define SET_THREAD_SPACE_ADDR(dst, x, y, width) SET_THREAD_A64_ADDR(dst, x, y)
++#define LOAD_SPACE_DW(dst, src) send.ugm(1)	dst src null:0 0x0 0x02128580 // load.ugm.d32x1t.a64.uc.uc
++#define STORE_SPACE_DW(dst, src) send.ugm(1)	null dst src:1 0x0 0x02028584 // store.ugm.d32x1t.a64.uc.uc
++#define STORE_SPACE_OW(dst, src) send.ugm(1)	null dst src:1 0x0 0x0202B584 // store.ugm.d32x4t.a64.uc.uc
+ #else
+ #define SET_SHARED_SPACE_ADDR(dst, y, width) SET_SHARED_MEDIA_A2DBLOCK_PAYLOAD(dst, y, width)
+ #define SET_THREAD_SPACE_ADDR(dst, x, y, width) SET_THREAD_MEDIA_A2DBLOCK_PAYLOAD(dst, x, y, width)
+-#if GFX_VER < 3000
+-#define LOAD_SPACE_DW(dst, src) send.tgm (1)	dst	src	null:0	0x0	0x62120003 // load_block2d.tgm.d32.a32.uc.uc  bti[0][A]
+-#define STORE_SPACE_DW(dst, src) send.tgm (1)	null	dst	null:0	0x0	0x64020007 // store_block2d.tgm.d32.a32.uc.uc  bti[0][A]
+-#elif GFX_VER < 3500
+-#define LOAD_SPACE_DW(dst, src) send.ugm (1)	dst	src	null:0	0x0	0x2120003
+-#define STORE_SPACE_DW(dst, src) send.ugm (1)	null	dst	src:1	0x0	0x2020007
+-#else
+ #define LOAD_SPACE_DW(dst, src) sendg.ugm (1)	dst	src:1	null:0	0x28003
+ #define STORE_SPACE_DW(dst, src) sendg.ugm (1)	null	dst:1	src:1	0x28007
+-#endif
++#define STORE_SPACE_OW(dst, src) sendg.ugm (1)	null	dst:1	src:1	0x28007
  #endif
  
- /* GPGPU_R0Payload fields, Bspec: 55396, 56587 */
--#define R0_TGIDX r0.1:ud
--#define R0_TGIDY r0.6:ud
--#define R0_FFTID r0.5:ud
-+#  define TGID_X r0.1
-+#  define TGID_Y r0.6
-+#  define R0_TGIDX TGID_X:ud
-+#  define R0_TGIDY TGID_Y:ud
-+#  define R0_FFTID r0.5:ud
- 
--/* Inline data from COMPUTE_WALKER*, Bspec: 47203, 73584
-+/* Inline data from COMPUTE_WALKER*, Bspec: 47203
-  * Filled by __xe*_gpgpu_execfunc.
-  */
--#define R1_TGT_ADDRESS r1.0:uq
--#define R1_TGT_WIDTH r1.2:ud
--#define R1_TGT_HEIGHT r1.3:ud
--#define R1_DIM_X r1.4:ud
-+#  define TGT_ADDRESS r1.0
-+#  define TGT_WIDTH r1.2
-+#  define TGT_HEIGHT r1.3
-+#  define DIM_X r1.4
-+#  define R1_TGT_ADDRESS TGT_ADDRESS:uq
-+#  define R1_TGT_WIDTH TGT_WIDTH:ud
-+#  define R1_TGT_HEIGHT TGT_HEIGHT:ud
-+#  define R1_DIM_X DIM_X:ud
- 
- #define SET_SHARED_MEDIA_BLOCK_MSG_HDR(dst, y, width)	\
- (W)	mov (8)		dst.0:ud	0x0:ud		;\
+ #endif
 diff --git a/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c b/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
-index 9b97c8ef8ec8..e6427b5604ba 100644
+index e6427b5604ba..c9fe9299f4b4 100644
 --- a/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
 +++ b/tests/intel/xe_eudebug_online.c.gen.iga64_codes.c
 @@ -3,7 +3,7 @@
  
  #include "gpgpu_shader.h"
  
--#define MD5_SUM_IGA64_ASMS 30e6842da49b20a25956f297e7d6ed6b
-+#define MD5_SUM_IGA64_ASMS 574b0a8fc7663205d08a40fd01652d70
+-#define MD5_SUM_IGA64_ASMS 574b0a8fc7663205d08a40fd01652d70
++#define MD5_SUM_IGA64_ASMS 82ceedbb00ad1173e89c377f82308aa5
  
  struct iga64_template const iga64_code_store_sr0_0[] = {
  	{ .gfx_ver = 3500, .size = 52, .code = (const uint32_t []) {
+@@ -21,29 +21,14 @@ struct iga64_template const iga64_code_store_sr0_0[] = {
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+ 	}},
+-	{ .gfx_ver = 3000, .size = 52, .code = (const uint32_t []) {
+-		0x00000961, 0x05050220, 0x00007000, 0x00000000,
+-		0x80000961, 0x04050330, 0x00000104, 0x00000000,
+-		0x80000040, 0x04258220, 0x06000124, 0xffffffff,
+-		0x80000040, 0x04358220, 0x06000134, 0xffffffff,
+-		0x80000040, 0x04458220, 0x06000124, 0xffffffff,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0x00000000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x00032031, 0x00000000, 0xf00e040c, 0x0080050c,
+-		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+-		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+-		0x80000901, 0x00010000, 0x00000000, 0x00000000,
+-	}},
+ 	{ .gfx_ver = 2000, .size = 40, .code = (const uint32_t []) {
+ 		0x00000961, 0x05050220, 0x00007000, 0x00000000,
+-		0x800c0961, 0x04054220, 0x00000000, 0x00000000,
+-		0x80000069, 0x04558220, 0x02000014, 0x00000002,
+-		0x80001940, 0x04558220, 0x02000454, 0x00000000,
+-		0x80000040, 0x04658220, 0x02000064, 0x00000000,
+-		0x80000061, 0x04754220, 0x00000000, 0x00000003,
+-		0x00032031, 0x00000000, 0xd00e0494, 0x04800000,
++		0x80000969, 0x04058220, 0x02000014, 0x00000002,
++		0x80001940, 0x04058220, 0x02000404, 0x00000000,
++		0x80000040, 0x04158220, 0x02000064, 0x00000000,
++		0x8000195b, 0x04040220, 0x02020404, 0x01240414,
++		0x80001940, 0x04050330, 0x02000104, 0x00000404,
++		0x00032031, 0x00000000, 0xfb08040c, 0x00a0050c,
+ 		0x80000001, 0x00010000, 0x20000000, 0x00000000,
+ 		0x80000001, 0x00010000, 0x30000000, 0x00000000,
+ 		0x80000901, 0x00010000, 0x00000000, 0x00000000,
 diff --git a/tests/intel/xe_exec_sip.c.gen.iga64_codes.c b/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
-index 9520ab667f41..43456394cbe7 100644
+index 43456394cbe7..fa39f531ffc0 100644
 --- a/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
 +++ b/tests/intel/xe_exec_sip.c.gen.iga64_codes.c
 @@ -3,7 +3,7 @@
  
  #include "gpgpu_shader.h"
  
--#define MD5_SUM_IGA64_ASMS 888c79943d64854daed8b0f666ead111
-+#define MD5_SUM_IGA64_ASMS de3b163fb8cc6ec55849b525ab10fcf8
+-#define MD5_SUM_IGA64_ASMS de3b163fb8cc6ec55849b525ab10fcf8
++#define MD5_SUM_IGA64_ASMS 96197b2df77c2635bab090ce4a5754bb
  
  struct iga64_template const iga64_code_xe_exec_sip_illegal[] = {
  	{ .gfx_ver = 1250, .size = 8, .code = (const uint32_t []) {
 diff --git a/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c b/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
-index 8ed55e2dc758..a5bc7f1495ad 100644
+index a5bc7f1495ad..ee81d288e1e4 100644
 --- a/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
 +++ b/tests/intel/xe_prefetch_fault.c.gen.iga64_codes.c
 @@ -3,7 +3,7 @@
  
  #include "gpgpu_shader.h"
  
--#define MD5_SUM_IGA64_ASMS c9681e16fe48f96df83a486d696d0af3
-+#define MD5_SUM_IGA64_ASMS 31aabb33d87acd0369d32ac8d6696a7c
+-#define MD5_SUM_IGA64_ASMS 31aabb33d87acd0369d32ac8d6696a7c
++#define MD5_SUM_IGA64_ASMS 155e453fef78872f9dbfc2851bf10a59
  
  struct iga64_template const iga64_code_xe_l2_prefetch_fault_prefetch[] = {
  	{ .gfx_ver = 3500, .size = 28, .code = (const uint32_t []) {
