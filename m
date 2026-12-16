@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C38606A32E
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 16:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C70606A320
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 16:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TlG5XE5K
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VvsbFusE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0BF8112AAA;
-	Wed, 16 Dec 2026 16:16:13 +0000 (UTC)
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8769112AA4
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5145310E9C5;
+	Wed, 16 Dec 2026 16:17:16 +0000 (UTC)
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07A9A112AA9
  for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 16:14:06 +0000 (UTC)
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-923d5f78210so42190456d6.2
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 08:14:06 -0800 (PST)
+Received: by mail-qt1-f197.google.com with SMTP id
+ d75a77b69052e-5363b06bcb2so35812311cf.2
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 08:14:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797437646; x=1798042446;
+ d=google.com; s=20260707; t=1797437645; x=1798042445;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=hdseTeJQZhI6HlACtZbmRY0YTylrF3coCGbO5HrLMrY=;
- b=TlG5XE5K1nqrryBoCJnEABwDHduMQt3miM2sBwuRVziaRz/ng+5oLFtDtpxYChdLYx
- 6llLDwFzPyiNBzhQTpfgJZUQMPHnKtrF22sqt8AeNIjW68B/N0j+PnvItUb7abWR+zdm
- PXuiYWJLpY6usZ4XORKGwA8vv543C1aUZVtYXOUjL2ENKV9ePOZddyaMOMMHYj2ZJQ34
- sOSMS2wNrwQ6EESEgNGamZuDVw4k2+h0FoUZxsc4UOZZ3G2YsUSbjZPPamfmsHFckWp+
- rZHcAPVfClwWhTvp5OVzLEHdWbMXSX6Xbe6ayB/QxS0e7u/ZRED2KaLiWkz/6xI3WavA
- Llig==
+ :content-type; bh=leted4kagbuAguASjeMPAaEbxFrRHZFU2K+NpBJ9xbA=;
+ b=VvsbFusEza+8EFMX/1TgZL4CnH724KRyRWof1hAXxvaKQTZvaWbPpzdpeMY5nXDYs+
+ aDU+foHfgsPMFHYY5ZL2ZT5j7A97yq5S2vVw1935boaLLnGFzbfHFSvyPbmRwvT1L8bw
+ QWxWlhGmA/hoMPREZASp00m5bKZIdr67ofvAyEj3PRl5cOkrnQ31ssKblFQXn7f7gXQo
+ dAGmG2hunYZZwsXofAlC64M+k4bkrQ6XuxJ9oJLdiozmCu3Hosk7G+tJKjzV3dAP4dpe
+ 9S56NbYR1//Z/sCThdEr1Ow9Kzl7TYNMd6sZNTWfu8RPqThXnAH+750ufO5+lz/dM8hk
+ Fb/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797437646; x=1798042446;
+ d=1e100.net; s=20260707; t=1797437645; x=1798042445;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=hdseTeJQZhI6HlACtZbmRY0YTylrF3coCGbO5HrLMrY=;
- b=m1GpW5FGY6cSEzpiBdl2cie1s7sUXVjLgwlRbxJPS/C3In0kLgbwmmU/PKsYsAMHer
- K8ssrdTjOJKljjFoE3eVvyYy0h3vqxfIEl7esWaQtmDMFnKSk+9/6pfgXEpWRrMAH0D9
- KXLM5v0av9BZ0f0IdhtYn4ARMsyaZZy+E4RalGCdblaXLqJAp0kON6QknkX16V+Wxd8Y
- BHQN1yXq+TtsasjrBNG+wFihDdum/A9eqy1c+e+xP7tHyMYBsKZlnwstkZ6i7R9RM48R
- shPW4vYRj087txIFFisarTPAKKt4RYQxBq8i+mo4t6MVnYhMcC6BL/a27pChdk2FAXX9
- 7cwA==
-X-Gm-Message-State: AB4q+uHtPxeoZgD1pV1JlJYxUZNqwuUYWIyYEpWn4NHHvxgnZqnkqj5R
- 7VD2GP60uKI+UEdeuogboVIU+cHMIODf0+6iIJp3mZtGhLI2fny3UArgrRrH3pA5xKM5PcsNSUG
- Dqmb3U2WKFTtS/yAHnnoFTUFCG7mPciWsfOTrFLQ62R/IsTOkVhTtQacSaCWWj8Kr19O0L2XNxb
- y3ZbtS8p8UhA3W7zuNsijWXxwvqseIvaYYGzedvMDkUZsaz7AD0sXLjc6e6+BlTrboUrA=
-X-Received: from qvho14.prod.google.com ([2002:ad4:5c8e:0:b0:924:2594:432a])
+ bh=leted4kagbuAguASjeMPAaEbxFrRHZFU2K+NpBJ9xbA=;
+ b=klEXHzYkXEiY4oeXBSYY0B/kn9r2eI9dXwZNVtmAh/I1KAhfPtgJE3PQJgDkbosqiP
+ MHpQXzGkKCLGySX5ZaOen8pmVkb+UF+o8RpotV1KvCQcY2yjSbpkZpUk4fs8730DScIW
+ k3mrbw9Z8PxYAiVDpFEfFvThdDvDiZq2wrr36pGr04tlXZ0se4uQ84zGi+eaAHkdDkC5
+ /CzUcSkgzqrlBdy8sCeKGxBuq0JT9ykKd8mhEZjszoVmWJZseamnRL8CBummjTbXBeo1
+ rGezDcmgsW9HKEHJQNyUTim78hq/hJwDYoOz4G/uGqwF+h5ebzR6vtmztj6Tq1MtusmR
+ ycIg==
+X-Gm-Message-State: AB4q+uH5ITVlNR/86YsRvksETu9JOL0VIiENoeJH4yAMWoOWqgEBXeRS
+ Pqox/PECmlr0aa7ToW6AKJZ2a0ysvmu7B61eY0mCex8aPfWKYl25nbgbOv57gTuYkH7hRwwImPC
+ 3h6aKSttKtoOwYRrBUQQozIGzdycWW04IYbZv1XHNdhyj6KOyqfXNoO0a3GiKhjsBuf323RQ05i
+ +k7HW0yzF/nORabUzI5H/uHDsiWwYcVsFOcylAC3qN/uavhYuNmt0pIjkxnoPbUC7BF2Y=
+X-Received: from qtbp4-n2.prod.google.com
+ ([2002:a05:622b:c4:20b0:54a:11c2:9b05])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:19e1:b0:923:b4ce:c229 with SMTP id
- 6a1803df08f44-924366b535emr51126606d6.28.1797437645441; 
- Wed, 16 Dec 2026 08:14:05 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:14:02 -0500
+ 2002:ac8:47cf:0:b0:560:29bc:7c20 with SMTP id
+ d75a77b69052e-5603ddf1aaemr53167661cf.47.1797437644776; 
+ Wed, 16 Dec 2026 08:14:04 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:14:01 -0500
 In-Reply-To: <20261216161402.425614-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261216161402.425614-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216161402.425614-4-markyacoub@google.com>
-Subject: [PATCH i-g-t 3/3] tests/amdgpu/amd_hotplug: Skip last_hw_sleep check
- on Android
+Message-ID: <20261216161402.425614-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/3] lib/igt_aux: Fall back to pm_test=devices on Android
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
@@ -81,65 +81,58 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Android, igt_system_suspend_autoresume() falls back from
-SUSPEND_TEST_NONE to SUSPEND_TEST_DEVICES when /sys/power/pm_test is
-writable, so suspend completes at the devices stage without entering
-hardware sleep.
+Android ships toybox rtcwake, which lacks the -n dry-run option used
+by suspend_via_rtcwake(). As a result, every subtest calling
+igt_system_suspend_autoresume() with SUSPEND_TEST_NONE skips on
+Android. Full system suspend over ADB-over-USB/TCP can also drop or
+wedge the test transport on Android devices.
 
-Skip the /sys/power/suspend_stats/last_hw_sleep pre-check and
-assertion on Android so basic-suspend still exercises suspend/resume
-and post-resume hotplug CRC verification instead of skipping or
-failing on zero hardware sleep time.
+When built for Android, fall back from SUSPEND_TEST_NONE to
+SUSPEND_TEST_DEVICES if /sys/power/pm_test is readable and writable.
+This exercises the kernel driver suspend and resume callbacks via sysfs
+without powering down the platform or firmware, leaves non-Android
+Linux unchanged, and keeps SUSPEND_TEST_NONE intact if pm_test is
+unavailable.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/amdgpu/amd_hotplug.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ lib/igt_aux.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/tests/amdgpu/amd_hotplug.c b/tests/amdgpu/amd_hotplug.c
-index 29d0df153..19b8f0e64 100644
---- a/tests/amdgpu/amd_hotplug.c
-+++ b/tests/amdgpu/amd_hotplug.c
-@@ -101,6 +101,7 @@ static void test_fini(data_t *data)
- 	igt_display_commit_atomic(display, DRM_MODE_ATOMIC_ALLOW_MODESET, 0);
- }
+diff --git a/lib/igt_aux.c b/lib/igt_aux.c
+index 31fbef933..9f441e9cf 100644
+--- a/lib/igt_aux.c
++++ b/lib/igt_aux.c
+@@ -1076,7 +1076,8 @@ static void igt_aux_enable_pm_suspend_dbg(int power_dir)
+  * delay for a test cycle can be configured by the suspend.pm_test_delay
+  * kernel parameter (5 sec by default).
+  *
+- * #SUSPEND_TEST_NONE specifies a full suspend cycle.
++ * #SUSPEND_TEST_NONE specifies a full suspend cycle. On Android it is replaced
++ * by #SUSPEND_TEST_DEVICES when /sys/power/pm_test is writable.
+  * The #SUSPEND_TEST_FREEZER..#SUSPEND_TEST_CORE test points can make it
+  * possible to collect error logs in case a full suspend cycle would prevent
+  * this by hanging the machine, or they can provide an idea of the faulty
+@@ -1095,6 +1096,19 @@ void igt_system_suspend_autoresume(enum igt_suspend_state state,
  
-+#ifndef ANDROID
- /* Return the last hw_sleep duration time */
- static int get_last_hw_sleep_time(void)
- {
-@@ -120,6 +121,7 @@ static int get_last_hw_sleep_time(void)
- 
- 	return strtol(dst, NULL, 10);
- }
+ 	igt_require((power_dir = open("/sys/power", O_RDONLY)) >= 0);
+ 	igt_require(is_state_supported(power_dir, state));
++#ifdef ANDROID
++	/*
++	 * Android's toybox rtcwake lacks -n (--dry-run), and full system
++	 * suspend over ADB-over-USB/TCP can drop or wedge the test transport.
++	 * Fall back to pm_test=devices when /sys/power/pm_test is writable so
++	 * driver suspend/resume paths still run.
++	 */
++	if (test == SUSPEND_TEST_NONE &&
++	    faccessat(power_dir, "pm_test", R_OK | W_OK, 0) == 0) {
++		igt_info("Android: using pm_test=devices instead of rtcwake\n");
++		test = SUSPEND_TEST_DEVICES;
++	}
 +#endif
+ 	igt_require(test == SUSPEND_TEST_NONE ||
+ 		    faccessat(power_dir, "pm_test", R_OK | W_OK, 0) == 0);
  
- static void test_hotplug_basic(data_t *data, bool suspend)
- {
-@@ -129,9 +131,11 @@ static void test_hotplug_basic(data_t *data, bool suspend)
- 	igt_display_t *display = &data->display;
- 	igt_crtc_t *crtc;
- 
-+#ifndef ANDROID
- 	/* Check reporting before setup or suspend; an initial zero is valid. */
- 	if (suspend)
- 		get_last_hw_sleep_time();
-+#endif
- 
- 	test_init(data);
- 
-@@ -165,8 +169,11 @@ static void test_hotplug_basic(data_t *data, bool suspend)
- 	if (suspend) {
- 		igt_system_suspend_autoresume(SUSPEND_STATE_FREEZE,
- 					      SUSPEND_TEST_NONE);
-+#ifndef ANDROID
-+		/* Android uses pm_test=devices, which never reaches hardware sleep. */
- 		igt_assert_f(get_last_hw_sleep_time() > 0,
- 					  "Suspend did not reach hardware sleep state\n");
-+#endif
- 	}
- 
- 	/* Trigger hotplug and confirm the reference image is the same. */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
