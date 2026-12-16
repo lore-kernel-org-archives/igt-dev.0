@@ -2,67 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40175606A320
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:32:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83AAD606A31D
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBiTD/Uq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gBZ7ZjpL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E864110E9F0;
-	Wed, 16 Dec 2026 18:32:43 +0000 (UTC)
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBA2810E97E
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 18:26:35 +0000 (UTC)
-Received: by mail-qt1-f199.google.com with SMTP id
- d75a77b69052e-5602bc25cd4so32221821cf.1
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 10:26:35 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37E5F10E171;
+	Wed, 16 Dec 2026 18:46:20 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C80410E171
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 18:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797445595; x=1798050395;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1XCYKfCdzGyrt+XGlrmoXU6Ex3ADP7V8LQlG+ms1ei8=;
- b=mBiTD/UqsYX9Jdfxfn/1/2TuCPLNv/T/TaDlS/mtfNRtXVxxBLiKQyAHpHibs7r7ft
- z/nZf161aP3yuAuzY4+H0wY1gKtAZQinfuakbcefq/VFhVkB9WlQ05t6sMq/d14lUzfC
- iGnHANfMzd/RwLD789ZrEvGOr6Mn+MYDxO3gyI7J95v5um7s9wdUbB0FwxuYCoo0ubqP
- IjrekpBJQheIg5dcGm5dxFvILrH0TI6HBrFRmrld6Mt97Njq3+j21zNmnc6AYVgvaurI
- k3WZ3+WJvgfxCs84iPE3Va3EN6LrxOu/iRJG9pETgCpsdvH2+AXNVsdJv/0HhQv2323J
- CG9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797445595; x=1798050395;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1XCYKfCdzGyrt+XGlrmoXU6Ex3ADP7V8LQlG+ms1ei8=;
- b=yby4Df3F8kBw/TJZxTrfWeLnTa0sk+Qr1EhoVnUlII6guMda5EUMhA4qBMO++0L4VQ
- 0cfwQZa9W66o3qYb0wf5erKkZNROFOu1TMWg1S79eVImI/NKGGHz6XX4MiPmygEiUyMo
- aCkpwvf/v2HJygv49LgsCdt/fwmwffl/bmBXx0irS+zGVIab0vD36IKSBQ45zZCF/p3M
- xmBZe0eb0saeXBh9UJ826RVtY+0Y9MaXYDXuC46d+yIP3TsnIYZLjK2Y2iZxp67qiuTT
- uywne/2oeQECfAM+ty/1cjCc4mqE13VZDIq+yWXxy3pi7XMtKcZJxgFWJf5zK0UyBuFX
- 4Bdg==
-X-Gm-Message-State: AB4q+uFxHQcLdvr5PF/hCo3t/imUfsIrRfhxAuPoraoClMYzVrd3HpKm
- 3XpBgnQjoFuH7dt7+8zvlKcOo5Q0Re/AnHbw4y3f+MQ7iK1FDwfNJI1sMkJBKibCQPmUyCF53Ym
- 3abdwBVgKSmLnCRI/VKOHNH4sKh6fPO8axbzwMXxwqVDD1l5IAFTfM9LykcQo8oWOvb013aCfgV
- 9ZfQgdUkemt7+HMDJlxeOMPTcSCBAHfqqFlLnLDWWkHrDQsqGAv6e0JASwsPKCOb0eEjI=
-X-Received: from qtww14-n1.prod.google.com
- ([2002:a05:622a:684e:10b0:55e:b0d2:26f0])
- (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:8595:b0:533:2feb:9fe0 with SMTP id
- d75a77b69052e-5603dd14ee1mr53754021cf.31.1797445594540; 
- Wed, 16 Dec 2026 10:26:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:26:27 -0500
-In-Reply-To: <20261216182628.3504071-1-markyacoub@google.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797446710; x=1828982710;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=OpE1EX49tdKuVX3g6tmNPpqyhAM6vTO4mhxqcb03huI=;
+ b=gBZ7ZjpLccikly4AFchmoYaBX1ShUJd7RMMMb9jgMWNCrBUOZiwTRm5l
+ Hu1fHUDfUZtbND1KgBGZ6o9UszVTE60HHLpVfj0WNgoZypltyrlVxZxjo
+ hH4B4Dny6tz+7gngMpwD2MaWD9Fmm//FqHDECrbNpxZeghK6m7swHIc2D
+ oOD1siACABCqnY/86hdnMF6RaqmtZ3iNEufiUQeRpvhXuU87i5oY0L07b
+ H3fMVe/3s88+h6m7ZduR0fAT4KVrowGN7G85fVI3VUKT9DDoz3nXGfSDw
+ 6mzg8akQvjk7i6xI9eE5Vi0W5wu8XXTTMgyvSdMyedP0k/MO/Krzm4Cjo w==;
+X-CSE-ConnectionGUID: tBBG+pPSRTm4EnpUdnsXtA==
+X-CSE-MsgGUID: NaEdnUSzSQW680XwRCMAhA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6455775"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6455775"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 10:45:10 -0800
+X-CSE-ConnectionGUID: VyFmj0gnT62QmwG9smEGPw==
+X-CSE-MsgGUID: Ukw7NRUxTgCo82R+pYOa7A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17946120"
+Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 10:45:09 -0800
+Date: Wed, 16 Dec 2026 19:44:51 +0100
+From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: igt-dev@lists.freedesktop.org, 
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Subject: Re: [PATCH i-g-t 1/7] tools/intel_vbt_decode: fix black border
+ bottom printing
+Message-ID: <45itflbdbiyyxk33xsbll5j2bg3bv2jrnrjzb36y7lggtj3iwx@7qntyafx6sye>
+Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
+ Jani Nikula <jani.nikula@intel.com>, igt-dev@lists.freedesktop.org, 
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+References: <cover.1797337500.git.jani.nikula@intel.com>
+ <bf8b31ba85092965963542240ad6722ef68a244a.1797337500.git.jani.nikula@intel.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261216182628.3504071-1-markyacoub@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216182628.3504071-3-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 2/3] lib/igt_aux: Fall back to rtcwake -m show when
- -n is unsupported
-From: Mark Yacoub <markyacoub@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bf8b31ba85092965963542240ad6722ef68a244a.1797337500.git.jani.nikula@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -74,81 +69,43 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-suspend_via_rtcwake() probes rtcwake with -n (--dry-run) before
-entering suspend. Toybox rtcwake (shipped on Android) does not
-implement -n and exits with an unknown-option error, causing every
-SUSPEND_TEST_NONE subtest to skip before attempting suspend.
+Hi Jani,
+On 2026-12-15 at 14:26:18 +0200, Jani Nikula wrote:
+> The black border bottom printing repeats top. Fix it.
+> 
+> Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> Fixes: 364533f8f449 ("tools/intel_vbt_decode: Decode the end of the LFP data")
+> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+LGTM
+Reviewed-by: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 
-Check whether rtcwake --help advertises --dry-run / -n before passing
--n. When it does not, probe with "rtcwake -m show" instead, which
-opens /dev/rtc0 and reads the wake alarm without suspending (while
-is_state_supported() has already verified /sys/power/state). Systems
-with util-linux rtcwake keep the existing -n dry-run path unchanged.
+Regards,
+Kamil
 
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
----
- lib/igt_aux.c | 32 +++++++++++++++++++++++++++++---
- 1 file changed, 29 insertions(+), 3 deletions(-)
-
-diff --git a/lib/igt_aux.c b/lib/igt_aux.c
-index 843f2c2d5..ddc790e50 100644
---- a/lib/igt_aux.c
-+++ b/lib/igt_aux.c
-@@ -784,6 +784,27 @@ static void set_pm_test(int power_dir, enum igt_suspend_test test)
- 
- #define SQUELCH ">/dev/null 2>&1"
- 
-+static bool rtcwake_supports_dry_run(void)
-+{
-+	FILE *fp;
-+	char buf[256];
-+	bool supported = false;
-+
-+	/* Like igt_system(), keep the signal helper off while spawning. */
-+	igt_suspend_signal_helper();
-+	fp = popen("rtcwake --help 2>&1", "r");
-+	if (fp) {
-+		while (fgets(buf, sizeof(buf), fp)) {
-+			if (strstr(buf, "--dry-run") || strstr(buf, "-n,"))
-+				supported = true;
-+		}
-+		pclose(fp);
-+	}
-+	igt_resume_signal_helper();
-+
-+	return supported;
-+}
-+
- static void suspend_via_rtcwake(enum igt_suspend_state state)
- {
- 	char cmd[128];
-@@ -795,10 +816,15 @@ static void suspend_via_rtcwake(enum igt_suspend_state state)
- 
- 	/*
- 	 * Skip if rtcwake would fail for a reason not related to the kernel's
--	 * suspend functionality.
-+	 * suspend functionality. Some implementations (such as toybox) lack
-+	 * -n (--dry-run); fall back to "rtcwake -m show" to verify RTC access
-+	 * since /sys/power/state was already checked by is_state_supported().
- 	 */
--	snprintf(cmd, sizeof(cmd), "rtcwake -n -s %d -m %s " SQUELCH,
--		 delay, suspend_state_name[state]);
-+	if (rtcwake_supports_dry_run())
-+		snprintf(cmd, sizeof(cmd), "rtcwake -n -s %d -m %s " SQUELCH,
-+			 delay, suspend_state_name[state]);
-+	else
-+		snprintf(cmd, sizeof(cmd), "rtcwake -m show " SQUELCH);
- 	ret = igt_system(cmd);
- 	igt_require_f(ret == 0, "rtcwake test failed with %i\n"
- 		     "This failure could mean that something is wrong with "
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+> ---
+>  tools/intel_vbt_decode.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/tools/intel_vbt_decode.c b/tools/intel_vbt_decode.c
+> index 9451a77318ae..3cff35e52eac 100644
+> --- a/tools/intel_vbt_decode.c
+> +++ b/tools/intel_vbt_decode.c
+> @@ -1843,7 +1843,7 @@ static void dump_lfp_data(struct context *context,
+>  
+>  		printf("\t\tBlack border:\n");
+>  		printf("\t\t  Top: %d\n", tail->black_border[i].top);
+> -		printf("\t\t  Bottom: %d\n", tail->black_border[i].top);
+> +		printf("\t\t  Bottom: %d\n", tail->black_border[i].bottom);
+>  		printf("\t\t  Left: %d\n", tail->black_border[i].left);
+>  		printf("\t\t  Right: %d\n", tail->black_border[i].right);
+>  
+> -- 
+> 2.47.3
+> 
