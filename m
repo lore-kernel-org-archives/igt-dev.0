@@ -2,95 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B4F606A68E
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 15:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCFC606A321
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 15:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hTVZnI6A
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XmUdQuGb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A764510E0A9;
-	Wed, 16 Dec 2026 15:48:41 +0000 (UTC)
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com
- [209.85.160.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 72E5110EE16
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 15:45:28 +0000 (UTC)
-Received: by mail-qt1-f179.google.com with SMTP id
- d75a77b69052e-55df91cf1e0so2321cf.0
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 07:45:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435927; cv=none;
- d=google.com; s=arc-20260327;
- b=PmH/pup/wscH6Vbd3nd9dQ3LgqTrZXctmHJ/LegkbkgiFFnJdxFLbSp94CedzJE7vx
- QiWhhJYVxrnXhnQWGWJAxHYv1DN01MffJN0+UOeC0rDrFzBCQGiFeEk/ToKVYL+wUhS3
- W9tL+6PuxbFF506eiW1EpYrPFA1P1ga2mwBYxqfumsUkc2zGNa/i9t0V23owaSw20oQZ
- sWagHVmhBBccjSq2rpCLxXohQJperL3+qsRCb2UHdPHYHZxTDinUmDvdruH/uCKagq9P
- 6w4ZroVGs6NPpnQx2crZgTMJN39p1fK0D+keBiEwizMDRT40GPmawgDKwYKPjSyVGzsI
- umAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:references
- :in-reply-to:dkim-signature;
- bh=8w6rFiK/f/wxrYmGtzURmWvr5FKbDVfy5splHe6aoMs=;
- fh=GT2caCyQl2dgMORzzuRraWHbP4qDQ/nbT6815916rQU=;
- b=Ci634wtSSyGsxPJoHpRj0HYL9ybObAOqgIoKmrw5yS6q6S+WTFsRGDnupMq/oNv5pz
- GPaCzcxBZeClm+LY3XHe2KwroBu1xRPg7f97MIPUmq2wA0e+HwBq/NBYRDoeLS6MrCYt
- 97zwhxBYl21WiEFC4F4PD5ez+vdD+8BZBSpS8uNche3Qdl1HmJFXJf+U6Ic15laUesHT
- f6PD09rpOZGV8DIeVcwgmNVaTZKNUNQG74NfidJWdzGpTWMFfiKxl0Ov4Iu8DXB/vVer
- wJV34lGLDYTCMPv+Be6FdtfHOuzfchPnZWxojrFgKdDlKyYT4/d34T0b2cIiUln0SpV3
- f10g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92AA8112A66;
+	Wed, 16 Dec 2026 15:53:13 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3DBA7112A4D
+ for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 15:52:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797435927; x=1798040727;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=8w6rFiK/f/wxrYmGtzURmWvr5FKbDVfy5splHe6aoMs=;
- b=hTVZnI6A/rpFwhD5vpd+eWHtO0wH+8PgNEDmakCy7Upw0rrkC+dKLADifVqsTlqyNN
- DSrRJrpUnl7jbz6zErh3t58HSW8dK+l6QkxXysBlpAkTPfD9Ba+v3nYiQfLeKOkFEpVn
- IgpXLi3KBBT58X1YI/EFFbJ+Uwfuh4aFEAGJpTJxZC2f4aChMqz7hoHVwSOVj6OP0i5s
- YH686aYMpa+meufdJBQM3ThvLLg4aE0nLdIXtkNvGP/+J0o7u08n2RKI7leHvlVjh6qa
- SUR1j/JyT0M2IdtS/T8NdGVURCqqJPNxlF/YUABBgGB3xRzeXmQJThP6+M2qE11M3+vk
- IJ1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797435927; x=1798040727;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=8w6rFiK/f/wxrYmGtzURmWvr5FKbDVfy5splHe6aoMs=;
- b=OA0R7iFM3Hz4D0aQaV07vRyM/R4cR6T47modO7EcaR4gINkAceyX/III1pas4U0CJf
- D6XbyBeWyjEqBSZ52GALU8WNTAyKMTWzDnYdUI3QHMdqSM5Hbl/SMXTpa1gMH7X3iK7J
- KhVJX7HwKXpG3yyArLuLpR4J2kqEAD94hyaX7dwqI5VrW0dTCYk3sQbLid8e3zZ04VTp
- m44kxGNlcmTEgyJTZi3BlV5IrYlg36SbY0H7OCx/vN4XcGg2kuwXLs9VkB9Hx9cqLk7X
- ROwI+9vS/yVFJNVUTO34M2sq7CFS//nuHtRh5jx+p5ozGmKcBA9LPq9/cDzHlPxb7chb
- /veA==
-X-Gm-Message-State: AB4q+uHbTfY6giKyI0G1xmx7/S9qde5So/hJG0ukqkwwAnMnOwAeFoM8
- Bwd5Na3C3hyCuxqDplXAnE4m88s5xe4VG8YwLHZcvjPOSzGMj8vee7534//fLeowuvi0EvJeiiN
- SxyfGQkvkZUD0S+jVnVZRv0DrLnyKeiAdV7bdKBZj
-X-Gm-Gg: AZFdTZe7qXnouS0tdey5Cdk/C71zhWbQIwHvhpYwh8znneQYbP7hi1AkiyNMY8j6iTc
- XpFFvBRJRS8/76Ju0KE2O3vcrE+Gyex5hOJ4fmSDByXdfAF0/8G+tx5zKfKssk/+29y+bHcU+FP
- Uxlwgsn3g65+dhHpXIZBcrUMShmqI3QBMwZ6zpM+ITn9FxJ78v7lIbO2jzWeyfxNzHwEYi1CzHq
- nDqNPKyI78tVpkJ1KPUBWBt6T/MlM7rbw5WqiAQ5+kGjasGhMCgSWVfZlKrUUzRHKi0Y+liCs3b
- 955VMa0Tq8w+OK7Q5rZKP4qrBP2hhv910M7jMxZrGgC8mtyeXBluTKQ+WaeeIOrtRka4vIvdpZx
- dDz52cdwYqSBbyQv8Q93dmZcm5R5EjxD3ogiCf17cSJyV11M4wiJZ/9+qasmYOADR6xo921p8GQ
- bp9I/f3dVVOLWwTMLmyteFd273PIA8KkzB0K5nO6Mz4xBcI4lZOHlzxAWgVSbXCJg=
-X-Received: by 2002:a05:622a:a0a:b0:532:eff8:3491 with SMTP id
- d75a77b69052e-5603e39256amr11967331cf.14.1797435926709; Wed, 16 Dec 2026
- 07:45:26 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 15:45:25 +0000
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 16 Dec 2026 06:54:32 -0800
-In-Reply-To: <20261216142758.3713717-3-markyacoub@google.com>
-References: <20261216142758.3713717-3-markyacoub@google.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797436323; x=1828972323;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=PLGXPbQj/kT+0lGioA1EZibcGTJQSePcYiWcIFrrcmY=;
+ b=XmUdQuGbGHM2vbROPv9apHYftCJ7HcAZqfrr/kMNBSMbYCAGxIcns+1X
+ pBy3J+w+ACb85oS1E3Fw8ZL2hZjd9UyL+3meJDO2GwhkdeGURA9oT0BRz
+ ZRT7V30tOfGpCANoAdhnGLDF+dy33BoO3ac/QPHEpwkdLy0v+uQ80iCdH
+ qezcX5Xp4mywc0iZZDW5gznnkOn5ycP0WLhp7UG3GdWdtv3PuhSD30Y8z
+ R5a2ynwMlGAI7wQxreHioKaNL0wpcBVB1nS/36gzdRHYJYy2U6t/M4Yev
+ CpIrjtd0zrFsG+AnaXPzd0UhDxNhCt5cUhrYAjAUllqmF06/lZppeYUX5 g==;
+X-CSE-ConnectionGUID: 7Uft6CfFTbSQzT9BZBdh1g==
+X-CSE-MsgGUID: w6rSuS3tRRSXshpkqgpr5w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6532451"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6532451"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:52:03 -0800
+X-CSE-ConnectionGUID: 9Tzh4HZ5Sc6RehlZA1wtqA==
+X-CSE-MsgGUID: t0pKPtaHRw+IMsXar9/baw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17490198"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO mwauld-desk.intel.com)
+ ([10.245.245.29])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 07:52:02 -0800
+From: Matthew Auld <matthew.auld@intel.com>
+To: igt-dev@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>, Jan Maslak <jan.maslak@intel.com>
+Subject: [PATCH i-g-t v2] tests/intel/xe_create: add
+ create-big-bo-interruptible subtest
+Date: Wed, 16 Dec 2026 15:51:53 +0000
+Message-ID: <20261216155152.511393-2-matthew.auld@intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Brett Brotherton <bbrotherton@google.com>
-Date: Wed, 16 Dec 2026 15:45:25 +0000
-X-Gm-Features: Aa3M54qhyvjPbs9AHXsJ6aca_aHR8Kmg0sRe5Nw0e-D--LCoEcM9dyrs5Dzjyhc
-Message-ID: <CAF60PtxVb3-Pr6qxz0avekFinDTA-tmZecnnQgWOe-iuKhHz7w@mail.gmail.com>
-Subject: Re: [PATCH i-g-t 2/3] tests/kms_hdr: Call igt_require_pipe_crc() in
- fixture
-To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,36 +64,133 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:27:57AM -0500, Mark Yacoub wrote:
-> diff --git a/tests/kms_hdr.c b/tests/kms_hdr.c
-> index e273c6932..8cbd12de3 100644
-> --- a/tests/kms_hdr.c
-> +++ b/tests/kms_hdr.c
-> @@ -731,6 +731,7 @@ int igt_main()
->  		data.fd = drm_open_driver_master(DRIVER_ANY);
->
->  		kmstest_set_vt_graphics_mode();
-> +		igt_require_pipe_crc(data.fd);
->
->  		igt_display_require(&data.display, data.fd);
->  		igt_require(data.display.is_atomic);
+Add a create-big-bo-interruptible subtest that wraps large BO
+creation and CPU mmap verification in igt_fork_signal_helper() /
+igt_stop_signal_helper() (500 Hz continuous signal interruption) and
+also supports non-VRAM (iGPU) platforms using a 512 MiB system memory BO
+(roughly matching bug report).
 
-Looks good to me. Fixture teardown is safe if this skips before
-igt_display_require() since data is zero-initialized and data.fd is
-already open.
+When a large BO creation overflows the migration batchbuffer
+suballocation pool (gt->usm.bb_pool), an interruptible suballocator wait
+aborts xe_migrate_clear() with -ERESTARTSYS, synchronously drains all
+in-flight migration jobs at err_sync:, and restarts
+DRM_IOCTL_XE_GEM_CREATE from scratch, livelocking under periodic signals
+such as Xorg's SIGALRM smart-scheduler.
 
-Optional note for a possible follow-up: invalid-metadata-sizes and
-invalid-hdr do not actually collect CRCs and only hit pipe_crc_new()
-because prepare_test() allocates data->pipe_crc unconditionally, so
-gating CRC allocation per-subtest would let invalid-metadata-sizes run
-on CRC-less drivers too. Not a blocker for this fix.
+Current working theory for user reported bug. Running this locally, it
+does indeed run forever on BMG. Patching the intr wait on kernel side,
+fixes it.
 
-Reviewed-by: Brett Brotherton <bbrotherton@google.com>
+KMD fix: https://patchwork.freedesktop.org/series/177249/
+
+v2 (Jan):
+  - Use xe_bo_create_caching() with DRM_XE_GEM_CPU_CACHING_WC so
+    system-memory BOs also exercise CCS clearing via xe_migrate_clear()
+    on iGPU (e.g. LNL).
+  - Move igt_fork_signal_helper() / igt_stop_signal_helper() into
+    setup/teardown fixtures around an igt_subtest_group() so a failed
+    dynamic subtest does not leave the signal helper running.
+
+Assisted-by: LLM
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9644
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Jan Maslak <jan.maslak@intel.com>
+---
+ tests/intel/xe_create.c | 55 ++++++++++++++++++++++++++++++++---------
+ 1 file changed, 44 insertions(+), 11 deletions(-)
+
+diff --git a/tests/intel/xe_create.c b/tests/intel/xe_create.c
+index fd1993b21..5ba3fb6d0 100644
+--- a/tests/intel/xe_create.c
++++ b/tests/intel/xe_create.c
+@@ -411,8 +411,14 @@ static void create_massive_size(int fd)
+  * Test category: functionality test
+  * Description: Verifies the creation of substantial BO within VRAM,
+  *		constituting all available CPU-visible VRAM.
++ *
++ * SUBTEST: create-big-bo-interruptible
++ * Functionality: bo
++ * Test category: functionality test
++ * Description: Verifies the creation of substantial BO while continuously
++ *		interrupted by signals.
+  */
+-static void create_big_vram(int fd, int gt)
++static void create_big(int fd, int gt)
+ {
+ 	uint64_t bo_size, size, visible_avail_size, alignment;
+ 	uint32_t bo_handle;
+@@ -422,17 +428,23 @@ static void create_big_vram(int fd, int gt)
+ 	alignment = xe_get_default_alignment(fd);
+ 	vm = xe_vm_create(fd, 0, 0);
+ 
+-	visible_avail_size = xe_visible_available_vram_size(fd, gt);
+-	igt_require(visible_avail_size);
+-
+-	bo_size = params.quantity ? params.quantity * 1024ULL * 1024ULL
+-		  : ALIGN_DOWN(visible_avail_size * params.percent / 100, alignment);
++	if (xe_has_vram(fd)) {
++		visible_avail_size = xe_visible_available_vram_size(fd, gt);
++		igt_require(visible_avail_size);
++		bo_size = params.quantity ? params.quantity * 1024ULL * 1024ULL
++			  : ALIGN_DOWN(visible_avail_size * params.percent / 100, alignment);
++		igt_info("gt%u bo_size=%"PRIu64" visible_available_vram_size=%"PRIu64"\n",
++			 gt, bo_size, visible_avail_size);
++	} else {
++		bo_size = params.quantity ? params.quantity * 1024ULL * 1024ULL
++			  : SZ_512M;
++		igt_info("system bo_size=%"PRIu64"\n", bo_size);
++	}
+ 	igt_require(bo_size);
+-	igt_info("gt%u bo_size=%"PRIu64" visible_available_vram_size=%"PRIu64"\n",
+-		gt, bo_size, visible_avail_size);
+ 
+-	bo_handle = xe_bo_create(fd, vm, bo_size, vram_if_possible(fd, gt),
+-				 DRM_XE_GEM_CREATE_FLAG_NEEDS_VISIBLE_VRAM);
++	bo_handle = xe_bo_create_caching(fd, vm, bo_size, vram_if_possible(fd, gt),
++					 DRM_XE_GEM_CREATE_FLAG_NEEDS_VISIBLE_VRAM,
++					 DRM_XE_GEM_CPU_CACHING_WC);
+ 	bo_ptr = xe_bo_map(fd, bo_handle, bo_size);
+ 
+ 	size = bo_size - 1;
+@@ -588,7 +600,28 @@ int igt_main_args("Q:p:", NULL, help_str, opt_handler, NULL)
+ 
+ 		xe_for_each_gt(xe, gt)
+ 			igt_dynamic_f("gt%u", gt)
+-				create_big_vram(xe, gt);
++				create_big(xe, gt);
++	}
++
++	igt_subtest_group() {
++		igt_fixture()
++			igt_fork_signal_helper();
++
++		igt_subtest_with_dynamic("create-big-bo-interruptible") {
++			int gt;
++
++			if (xe_has_vram(xe)) {
++				xe_for_each_gt(xe, gt)
++					igt_dynamic_f("gt%u", gt)
++						create_big(xe, gt);
++			} else {
++				igt_dynamic("system")
++					create_big(xe, 0);
++			}
++		}
++
++		igt_fixture()
++			igt_stop_signal_helper();
+ 	}
+ 
+ 	igt_subtest("create-contexts") {
+-- 
+2.56.1
+
