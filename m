@@ -2,57 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5789606A322
-	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:18:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nc9q7V16
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D5606A31D
+	for <igt-dev@archiver.kernel.org>; Wed, 16 Dec 2026 18:24:38 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71C2310E190;
-	Wed, 16 Dec 2026 18:18:27 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 352FD10E190
- for <igt-dev@lists.freedesktop.org>; Wed, 16 Dec 2026 18:17:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797445039; x=1828981039;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=MBsEHE3y+9yKjEmSSnh3VlWyrvGR1JIb53h1uWp5u4c=;
- b=nc9q7V16yQTjc5oGu7VWx9GNGQZs0Mg5BI/JElzc0plxT0QOc1XibaDc
- /845hcq7jZ6WTA938oXbgihbjB4/L087nasT0aUgewJRHvBGYpydxouBo
- bj50sYfuTFj/LU32AwHmqwZtjeO8F/om9MQp7fcA8K4DQB0eWP0gd8Bo8
- /RSxeRerZeMNFSlhIiAQeHxofU+hmzrk1/RFbQ8kDs/GdHag9rEidwM1p
- wOwQ6y+xQW/1jd+LC+bCzSfojaeZ4bYL6rnLQp3jwPIIMm5ABjOuqmTEo
- GjUJYkFJwNDc4bruliV+1kFpgdDlo/Bcq+hjscvBxUmlos5q52syO6Gjf w==;
-X-CSE-ConnectionGUID: MhAOs48rTcaMsCXTNXiWdg==
-X-CSE-MsgGUID: Tz7crOcGSZCYkHjvdifz2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6548296"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6548296"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:17:18 -0800
-X-CSE-ConnectionGUID: Fh7y4ZBmRz+bFpKEYi4OXg==
-X-CSE-MsgGUID: CkMwUZoWT+62AVzLzW8TNw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17529781"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.37])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 10:17:16 -0800
-From: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: =?UTF-8?q?Zbigniew=20Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>, 
- Matthew Brost <matthew.brost@intel.com>
-Subject: [PATCH i-g-t] tests/intel/xe_exec_system_allocator: Fix mem/file
- leakage in backed
-Date: Wed, 16 Dec 2026 19:17:13 +0100
-Message-ID: <20261216181712.1447858-2-zbigniew.kempczynski@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1080210E667;
+	Wed, 16 Dec 2026 18:24:38 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 626A4112B9D;
+ Wed, 16 Dec 2026 18:23:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6204555326555897990=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_kms=5Fhdr=3A_Fix_cross-dr?=
+ =?utf-8?q?iver_bpc=2C_CRC=2C_and_FP16_format_guards?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Mark Yacoub" <markyacoub@google.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 18:23:33 -0000
+Message-ID: <179744541339.14126.17379089937663690202@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216142758.3713717-1-markyacoub@google.com>
+In-Reply-To: <20261216142758.3713717-1-markyacoub@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,47 +34,134 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Lack of unlinking temporary files in case of FILE_BACKED leads
-to consume system memory because such files stays in /tmp forever.
-Single run is not a problem, but CI run where many tests are executed
-may left temporary files and eat many megabytes.
+--===============6204555326555897990==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Unlink these files and keep /tmp directory clean.
+== Series Details ==
 
-Signed-off-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
----
- tests/intel/xe_exec_system_allocator.c | 2 ++
- 1 file changed, 2 insertions(+)
+Series: kms_hdr: Fix cross-driver bpc, CRC, and FP16 format guards
+URL   : https://patchwork.freedesktop.org/series/181838/
+State : success
 
-diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
-index 55e06aa2a9..c0c953f600 100644
---- a/tests/intel/xe_exec_system_allocator.c
-+++ b/tests/intel/xe_exec_system_allocator.c
-@@ -131,6 +131,7 @@ static void open_sync_file(void)
- static void close_sync_file(void)
- {
- 	close(sync_fd);
-+	unlink(sync_file);
- }
- 
- struct process_data {
-@@ -1608,6 +1609,7 @@ test_exec(int fd, struct drm_xe_engine_class_instance *eci,
- 
- 				file_fd = mkstemp(name);
- 				posix_fallocate(file_fd, 0, bo_size);
-+				unlink(name);
- 			} else {
- 				mmap_flags |= MAP_ANONYMOUS;
- 			}
--- 
-2.43.0
+== Summary ==
 
+CI Bug Log - changes from IGT_9248 -> IGTPW_16339
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in IGTPW_16339 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9248/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * CI: CI-20190529 -> None
+  * IGT: IGT_9248 -> IGTPW_16339
+
+  CI-20190529: 20190529
+  CI_DRM_19760: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGTPW_16339: 16339
+  IGT_9248: 9248
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/index.html
+
+--===============6204555326555897990==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>kms_hdr: Fix cross-driver bpc, CRC, and FP16 format guards</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181838/">https://patchwork.freedesktop.org/series/181838/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from IGT_9248 -&gt; IGTPW_16339</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in IGTPW_16339 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9248/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16339/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>CI: CI-20190529 -&gt; None</li>
+<li>IGT: IGT_9248 -&gt; IGTPW_16339</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19760: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGTPW_16339: 16339<br />
+  IGT_9248: 9248</p>
+
+</body>
+</html>
+
+--===============6204555326555897990==--
