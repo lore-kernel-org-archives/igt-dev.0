@@ -2,68 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F02B606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DD9606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n1dgvWWI
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K9b7qyvi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3578C1132D8;
-	Thu, 17 Dec 2026 17:56:42 +0000 (UTC)
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
- [209.85.128.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3A5651132CE
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:51:17 +0000 (UTC)
-Received: by mail-yw1-f200.google.com with SMTP id
- 00721157ae682-8b7cae69b84so15751767b3.1
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 09:51:17 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA553113265;
+	Thu, 17 Dec 2026 17:57:43 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4EF51132D5
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:51:19 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-94b075c37beso232474185a.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 09:51:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797529876; x=1798134676;
+ d=google.com; s=20260707; t=1797529879; x=1798134679;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=EFNkcCKSDjvlCx0oVnVJf4uRr6Js9kCcSdWD05u2nco=;
- b=n1dgvWWI97FHd+buxsO6X6lWV8uiP+ytyi+xgBiqqMMNDYIJnhEbBhMS1japMTcLt5
- fnvuThRrNJw12YN2NWYcwW8AW2Oc58DqSD7bxNdlNbWPhFXskvaHM6x9S/8QeLyG5wcz
- JX1Ok2tgTtn2BToOohbiivBrkZjku0Tf7ETNDuluLYoCzPQUtgiNTew+amvAQAV4/ciR
- cS/RiB4MYdmQtgZQpdFqQRfIe+uMHJvxXnOEcrL5EyYEAM3UAuO7M+N7crQ5LZ9xQCUD
- IM6eLEHQVGaAYyyG45ORy44c+eitZbh2CXiaq7voNM0seZDfQx9z9JUjiLw6QcaYNhEN
- spsA==
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=1+pQevOBCLEGkIQ0s8nwhiw58zOPTshZyOKfAnhT0xM=;
+ b=K9b7qyvidjdtfXKLCXMbQlPOK0Mw/Qp0+vbwHCrttbmnDqJC0uYfyGuc9VAmoX+GvN
+ 0Btfz3NwsO3wS5pOF1wFYMHM+ffLk/NObPAzwspJZRAN4rsUxgwtx+2VcvcZ7Fkq/hGW
+ qO1bc87cPnw+D3IQOUBSetv62uHtX/2/pKMRZv998fFSu7zDj6XX888XirCkUYxYt7WP
+ GYx+wa1vcqDeQiCKC4VlcOgEsNq3K5+hL1lQKwnp8F2xCZIYDpMuovbxMaHPikRNd4jn
+ pNKI+Bf9hQzryODJ2560mJ24LRmC8nZgEhnCjohdWms6GSMtxj1xAYSLpJNQOdpDKD+/
+ iapA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797529876; x=1798134676;
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=EFNkcCKSDjvlCx0oVnVJf4uRr6Js9kCcSdWD05u2nco=;
- b=aicPcDd/mVjJNTyNAxkuvlCWAXS5R5BHIK66dYLUDzgOVPMoUVvVGRdhss5s5yQxgL
- 5xkOuCRYaw00KuH1HOpdo9HbngQh1en3Lvs4cZekSpmNs2kPwhpq3crGgXSBZPK4j+o1
- JbsDeBLEestoyFsX599Izi4+qpqluxXTggom44IzvFgSioU7ZBLVI4y/oqCJ9enCnB1h
- 6Ll/44+5YjEw8obgJFBQpVb7JHvRcGafejCK2SqY9+/ANEIatV+PRcM5UJ6qCV/MmewG
- Tl2qwj1y8CbKLXCMh3CJ6v4ydbcVLiSVbRJcol7jmJbI3BQDgoY4yvEVSqMgmn9CNTGe
- s60w==
-X-Gm-Message-State: AB4q+uHRkWwAbMyTL9rn6CTNgND0ODoGwUl+zJ46LRGbnwI7glRdRXzp
- 8p2mmTrJ2ylMsi8pKh5Y3ulVlXzRl+geJsEvbCSjlrBdqfFVi2+WH8KXvkh5L25vcyzeqETkQs5
- sZrPzG+lNSxf313DD46fCTwVZzfuB4DAr60ewvXiQbJL/B/lx2NvpfsVjxSRz9fM+d11f/LAHQI
- ochTL44JdXtncxs03CBt2bbCZEa2ilDQYDHKPsxgVqudP0UpEPYoTZD3TjGsuI4hIWQHA=
-X-Received: from ywbkd17.prod.google.com ([2002:a05:690c:4f91:b0:8b4:d23b:a3b])
+ d=1e100.net; s=20260707; t=1797529879; x=1798134679;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1+pQevOBCLEGkIQ0s8nwhiw58zOPTshZyOKfAnhT0xM=;
+ b=Sm0FZbE6C2/i7CGPCZM9x4rc0fgbiAJM38V0zKwY1Iq6o7Yh33F3UD3Cbip77DI8Rp
+ bCwi68DV8nKkVA8+0KZLaUh9f5U+6DYy04q5N/Qgt/sgtL9/1KG+TVD4fjvwWqpJX5qC
+ VAmQHlZQxiLNpi3Xq+aqAeD71lruMLZblO27iJWSuBFJpET+MGrXc06A+B3X6VPREIoq
+ WZYgz44KYCe5f0YasbgLfVHdvi86NXDGjGyUfO8Ly+dnR88ww/iN9fajUjO2XtVW6lR+
+ JdauOGDqKFxsgAjXr6wl5+CpD8U8bQDBigynVD1N1RtRGi15fa/+afSzj5ZZtk/pcBuU
+ 8wgw==
+X-Gm-Message-State: AB4q+uGwz8xijwKRb6bLvOlVp1+qceup/0MQBMQWUnw/Hu76b4busmBF
+ 2hQ80+V02Iac6ENeSlu/KbxDoKQrHuH8tbE5bzZHs+JfqXTgLyksBXembfTsJXl2QH0InNptjoT
+ 3YMgRtHiBO6nyUoSfKKguIBE81cz/DsCjg7z8bCiFjRlYaizJKR5hrYFPrlIvrT3MVLnRIMiPzx
+ bT/8dNeku4wl3sHeLFY/9qTPT9nZ1Uk0yKuZzCWzFCZB8ADVEzJUxrq3kK59EjG+JXcLI=
+X-Received: from qknqt19.prod.google.com ([2002:a05:620a:8a13:b0:94b:8f6:1555])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:690c:a411:10b0:8b4:d409:27f8 with SMTP id
- 00721157ae682-8b7d8a1bdc6mr6439527b3.67.1797529875812; 
- Thu, 17 Dec 2026 09:51:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:50:51 -0500
+ 2002:a05:620a:a902:b0:949:8b84:289c with SMTP id
+ af79cd13be357-94f13d27079mr355209585a.81.1797529878481; 
+ Thu, 17 Dec 2026 09:51:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:50:54 -0500
 In-Reply-To: <20261217175110.2726334-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261217175110.2726334-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217175110.2726334-2-markyacoub@google.com>
-Subject: [PATCH i-g-t 1/4] lib/igt_fb: Add igt_fb_supported_modifier() helper
+Message-ID: <20261217175110.2726334-5-markyacoub@google.com>
+Subject: [PATCH i-g-t 4/4] tests/kms_flip_tiling: Move to tests/ and allow
+ non-Intel drivers
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,203 +81,123 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drivers can advertise modifiers in IN_FORMATS (such as ARM AFBC or
-Qualcomm UBWC) that lib/igt_fb cannot allocate or tile in software.
-Passing such a modifier to igt_create_fb() hits igt_assert(false) in
-igt_get_fb_tile_size().
+kms_flip_tiling only uses generic KMS UAPI and pipe CRC, and the
+data.gen field populated via intel_get_drm_devid() is never read.
 
-Add igt_fb_supported_modifier() (with a pure igt_amd_can_tile() helper
-in lib/igt_amd) so tests iterating over plane modifiers can check
-whether IGT can create and draw a framebuffer for a modifier before
-trying, along with unit tests in lib/tests.
+Move kms_flip_tiling from tests/intel/ to tests/ (and test_progs in
+tests/meson.build), open the driver with DRIVER_ANY, remove the unused
+data.gen field, and skip plane modifiers that IGT cannot allocate or
+render via igt_fb_supported_modifier(). Name unnamed modifiers by their
+hex value in dynamic subtest names so they stay unique on drivers whose
+modifiers igt_fb_modifier_name() does not know.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- lib/igt_amd.c                | 11 +++++++++
- lib/igt_amd.h                |  1 +
- lib/igt_fb.c                 | 33 ++++++++++++++++++++++++++
- lib/igt_fb.h                 |  1 +
- lib/tests/igt_fb_modifiers.c | 46 ++++++++++++++++++++++++++++++++++++
- lib/tests/meson.build        |  1 +
- 6 files changed, 93 insertions(+)
- create mode 100644 lib/tests/igt_fb_modifiers.c
+ tests/{intel => }/kms_flip_tiling.c | 29 ++++++++++++++++++++++++-----
+ tests/meson.build                   |  2 +-
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+ rename tests/{intel => }/kms_flip_tiling.c (91%)
 
-diff --git a/lib/igt_amd.c b/lib/igt_amd.c
-index ba1cfabcf..4ec85d3c2 100644
---- a/lib/igt_amd.c
-+++ b/lib/igt_amd.c
-@@ -242,6 +242,17 @@ void igt_amd_fb_convert_plane_to_tiled(struct igt_fb *=
-dst, void *dst_buf,
- 	}
+diff --git a/tests/intel/kms_flip_tiling.c b/tests/kms_flip_tiling.c
+similarity index 91%
+rename from tests/intel/kms_flip_tiling.c
+rename to tests/kms_flip_tiling.c
+index aac48e409..f71f9b070 100644
+--- a/tests/intel/kms_flip_tiling.c
++++ b/tests/kms_flip_tiling.c
+@@ -49,7 +49,6 @@ IGT_TEST_DESCRIPTION("Test page flips and tiling scenarios");
+ typedef struct {
+ 	int drm_fd;
+ 	igt_display_t display;
+-	int gen;
+ 	uint32_t testformat;
+ 	struct igt_fb fb[2];
+ 	struct igt_fb old_fb[2];
+@@ -94,6 +93,18 @@ static bool is_basic_tiling_modifier(uint64_t mod)
+ 	       mod == I915_FORMAT_MOD_X_TILED;
  }
-=20
-+/* igt_amd_fb_convert_plane_to_tiled() only does GFX9-GFX11 64K_S, no DCC =
-planes. */
-+bool igt_amd_can_tile(uint64_t modifier)
+ 
++/* Unnamed modifiers would all be "unknown" and collide in dynamic subtest names. */
++static const char *modifier_str(uint64_t modifier, char *buf, size_t len)
 +{
-+	return IS_AMD_FMT_MOD(modifier) &&
-+	       AMD_FMT_MOD_GET(TILE_VERSION, modifier) >=3D AMD_FMT_MOD_TILE_VER_=
-GFX9 &&
-+	       AMD_FMT_MOD_GET(TILE_VERSION, modifier) < AMD_FMT_MOD_TILE_VER_GFX=
-12 &&
-+	       AMD_FMT_MOD_GET(TILE, modifier) =3D=3D AMD_FMT_MOD_TILE_GFX9_64K_S=
- &&
-+	       !AMD_FMT_MOD_GET(DCC, modifier) &&
-+	       !AMD_FMT_MOD_GET(DCC_RETILE, modifier);
++	const char *name = igt_fb_modifier_name(modifier);
++
++	if (strcmp(name, "unknown"))
++		return name;
++
++	snprintf(buf, len, "0x%" PRIx64, modifier);
++	return buf;
 +}
 +
- bool igt_amd_is_tiled(uint64_t modifier)
+ static uint64_t pageflip_timeout_us(drmModeModeInfo *mode)
  {
- 	if (IS_AMD_FMT_MOD(modifier) && AMD_FMT_MOD_GET(TILE, modifier))
-diff --git a/lib/igt_amd.h b/lib/igt_amd.h
-index 27a06f6f3..cb783e630 100644
---- a/lib/igt_amd.h
-+++ b/lib/igt_amd.h
-@@ -186,6 +186,7 @@ void igt_amd_fb_to_tiled(struct igt_fb *dst, void *dst_=
-buf, struct igt_fb *src,
- 				       void *src_buf, unsigned int plane);
- void igt_amd_fb_convert_plane_to_tiled(struct igt_fb *dst, void *dst_buf,
- 				       struct igt_fb *src, void *src_buf);
-+bool igt_amd_can_tile(uint64_t modifier);
- bool igt_amd_is_tiled(uint64_t modifier);
-=20
- /* IGT DSC helper functions */
-diff --git a/lib/igt_fb.c b/lib/igt_fb.c
-index e993d7d71..232f6f8d4 100644
---- a/lib/igt_fb.c
-+++ b/lib/igt_fb.c
-@@ -446,6 +446,39 @@ static bool is_yuv_semiplanar_plane(const struct igt_f=
-b *fb, int color_plane)
- 	       color_plane =3D=3D 1;
- }
-=20
-+/**
-+ * igt_fb_supported_modifier:
-+ * @fd: the DRM file descriptor
-+ * @modifier: tiling layout of the framebuffer (as framebuffer modifier)
-+ *
-+ * Checks whether a framebuffer with @modifier can be created by igt_creat=
-e_fb()
-+ * and drawn to by igt_get_cairo_ctx() on @fd: linear, or a tiling IGT
-+ * implements for the driver behind @fd (Intel on i915/xe, AMD GFX9-GFX11 =
-64K_S
-+ * without DCC on amdgpu, NVIDIA block linear on nouveau). Other modifiers=
-, such
-+ * as Broadcom, ARM AFBC or Qualcomm UBWC, are not supported. If @fd is no=
-t a
-+ * DRM device IGT recognizes, only DRM_FORMAT_MOD_LINEAR is supported. Eve=
-ry
-+ * Intel modifier is reported as supported on Intel, so that one IGT does =
-not
-+ * know yet fails loudly in igt_create_fb() instead of being skipped.
-+ *
-+ * Returns: true if IGT can create and draw a framebuffer with @modifier o=
-n @fd.
-+ */
-+bool igt_fb_supported_modifier(int fd, uint64_t modifier)
-+{
-+	switch (fourcc_mod_get_vendor(modifier)) {
-+	case DRM_FORMAT_MOD_VENDOR_NONE:
-+		return modifier =3D=3D DRM_FORMAT_MOD_LINEAR;
-+	case DRM_FORMAT_MOD_VENDOR_INTEL:
-+		return is_intel_device(fd);
-+	case DRM_FORMAT_MOD_VENDOR_AMD:
-+		return is_amdgpu_device(fd) && igt_amd_can_tile(modifier);
-+	case DRM_FORMAT_MOD_VENDOR_NVIDIA:
-+		return is_nouveau_device(fd) && igt_nouveau_is_tiled(modifier);
-+	default:
-+		/* Broadcom too: vc4 tiled drawing in setup_linear_mapping() is broken *=
-/
-+		return false;
-+	}
-+}
+ 	uint64_t timeout_ns;
+@@ -224,8 +235,7 @@ igt_output_t *output;
+ int igt_main()
+ {
+ 	igt_fixture() {
+-		data.drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
+-		data.gen = intel_display_ver(intel_get_drm_devid(data.drm_fd));
++		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
+ 
+ 		data.testformat = DRM_FORMAT_XRGB8888;
+ 
+@@ -242,6 +252,7 @@ int igt_main()
+ 
+ 		for_each_crtc_with_valid_output(&data.display, crtc, output) {
+ 			uint64_t modifier[2];
++			char name[2][19];
+ 			igt_plane_t *plane;
+ 
+ 			igt_display_reset(&data.display);
+@@ -256,8 +267,14 @@ int igt_main()
+ 
+ 			for_each_modifier_with_format(&plane->format_mods,
+ 						      data.testformat, modifier[0]) {
++				if (!igt_fb_supported_modifier(data.drm_fd, modifier[0]))
++					continue;
 +
- /**
-  * igt_get_fb_tile_size:
-  * @fd: the DRM file descriptor
-diff --git a/lib/igt_fb.h b/lib/igt_fb.h
-index 4562164df..a9e7955ae 100644
---- a/lib/igt_fb.h
-+++ b/lib/igt_fb.h
-@@ -248,6 +248,7 @@ int igt_fill_cts_color_square_framebuffer(uint32_t *pix=
-map,
-=20
- int igt_fb_get_fnv1a_crc(struct igt_fb *fb, igt_crc_t *crc);
- const char *igt_fb_modifier_name(uint64_t modifier);
-+bool igt_fb_supported_modifier(int fd, uint64_t modifier);
-=20
- #endif /* __IGT_FB_H__ */
-=20
-diff --git a/lib/tests/igt_fb_modifiers.c b/lib/tests/igt_fb_modifiers.c
-new file mode 100644
-index 000000000..f35335a90
---- /dev/null
-+++ b/lib/tests/igt_fb_modifiers.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright =C2=A9 2026 Google LLC
-+ */
+ 				for_each_modifier_with_format(&plane->format_mods,
+ 							      data.testformat, modifier[1]) {
++					if (!igt_fb_supported_modifier(data.drm_fd, modifier[1]))
++						continue;
 +
-+#include "drmtest.h"
-+#include "igt_amd.h"
-+#include "igt_core.h"
-+#include "igt_fb.h"
-+
-+IGT_TEST_DESCRIPTION("Test the modifier helpers in lib/igt_fb");
-+
-+#define AFBC_16X16 DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x1=
-6)
-+#define AMD_MOD(ver, tile) (AMD_FMT_MOD | \
-+			    AMD_FMT_MOD_SET(TILE_VERSION, AMD_FMT_MOD_TILE_VER_##ver) | \
-+			    AMD_FMT_MOD_SET(TILE, AMD_FMT_MOD_TILE_GFX9_##tile))
-+#define AMD_64K_S AMD_MOD(GFX9, 64K_S)
-+
-+int igt_main()
-+{
-+	igt_describe("Check that only linear is supported without a driver");
-+	igt_subtest("supported-modifiers-no-driver") {
-+		igt_assert(igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_LINEAR));
-+		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_INVALID));
-+		igt_assert(!igt_fb_supported_modifier(-1, I915_FORMAT_MOD_X_TILED));
-+		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_BROADCOM_VC4_T_=
-TILED));
-+		igt_assert(!igt_fb_supported_modifier(-1, AFBC_16X16));
-+		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_QCOM_COMPRESSED=
-));
-+		igt_assert(!igt_fb_supported_modifier(-1, AMD_64K_S));
-+		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_NVIDIA_16BX2_BL=
-OCK(0)));
-+	}
-+
-+	igt_describe("Check which AMD modifiers IGT can tile in software");
-+	igt_subtest("amd-can-tile") {
-+		igt_assert(igt_amd_can_tile(AMD_64K_S));
-+		igt_assert(igt_amd_can_tile(AMD_MOD(GFX11, 64K_S)));
-+		igt_assert(!igt_amd_can_tile(AMD_64K_S & ~AMD_FMT_MOD_SET(TILE_VERSION, =
-0xff)));
-+		igt_assert(!igt_amd_can_tile(AMD_MOD(GFX12, 64K_S)));
-+		igt_assert(!igt_amd_can_tile(AMD_MOD(GFX9, 64K_D)));
-+		igt_assert(!igt_amd_can_tile(AMD_64K_S | AMD_FMT_MOD_SET(DCC, 1)));
-+		igt_assert(!igt_amd_can_tile(AMD_64K_S | AMD_FMT_MOD_SET(DCC_RETILE, 1))=
-);
-+		igt_assert(!igt_amd_can_tile(DRM_FORMAT_MOD_LINEAR));
-+		/* Same low 56 bits as AMD_64K_S, but not the AMD vendor. */
-+		igt_assert(!igt_amd_can_tile(fourcc_mod_code(NONE, AMD_64K_S)));
-+	}
-+}
-diff --git a/lib/tests/meson.build b/lib/tests/meson.build
-index 18967e592..43142740e 100644
---- a/lib/tests/meson.build
-+++ b/lib/tests/meson.build
-@@ -9,6 +9,7 @@ lib_tests =3D [
- 	'igt_edid',
- 	'igt_exit_handler',
- 	'igt_facts',
-+	'igt_fb_modifiers',
- 	'igt_fork',
- 	'igt_fork_helper',
- 	'igt_hook',
---=20
+ 					if (run_in_simulation &&
+ 					    (!is_basic_tiling_modifier(modifier[0]) ||
+ 					     !is_basic_tiling_modifier(modifier[1])))
+@@ -266,8 +283,10 @@ int igt_main()
+ 					igt_dynamic_f("pipe-%s-%s-%s-to-%s",
+ 						      igt_crtc_name(crtc),
+ 						      igt_output_name(output),
+-						      igt_fb_modifier_name(modifier[0]),
+-						      igt_fb_modifier_name(modifier[1]))
++						      modifier_str(modifier[0], name[0],
++								   sizeof(name[0])),
++						      modifier_str(modifier[1], name[1],
++								   sizeof(name[1])))
+ 						test_flip_tiling(&data,
+ 								 crtc,
+ 								 output,
+diff --git a/tests/meson.build b/tests/meson.build
+index f543e955e..603d2b8b1 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -39,6 +39,7 @@ test_progs = [
+ 	'kms_feature_discovery',
+ 	'kms_flip',
+ 	'kms_flip_event_leak',
++	'kms_flip_tiling',
+ 	'kms_force_connector_basic',
+ 	'kms_getfb',
+ 	'kms_hdmi_inject',
+@@ -262,7 +263,6 @@ intel_kms_progs = [
+ 	'kms_fbcon_fbt',
+ 	'kms_fence_pin_leak',
+ 	'kms_flip_scaled_crc',
+-	'kms_flip_tiling',
+ 	'kms_frontbuffer_tracking',
+ 	'kms_hdmi_audio_bw',
+ 	'kms_joiner',
+-- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
