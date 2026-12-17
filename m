@@ -2,59 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E26F606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:06:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C480D606A336
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TQVFys30
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UtvOoH2O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7A0B10E03F;
-	Thu, 17 Dec 2026 17:06:16 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A25410E03F
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:05:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7509810EA90;
+	Thu, 17 Dec 2026 17:33:14 +0000 (UTC)
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 51FB310EA90
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:31:59 +0000 (UTC)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-5363763b556so18248351cf.3
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 09:31:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797527105; x=1829063105;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=O8y+KQgWL4rboYIAEod2bsDwGobjob3DD8tWEvGnmJo=;
- b=TQVFys30N4YUPBSoG67h4LPk6CSU3a09+BfOBHN3NOaouQjF6V6EqINX
- c1BBrS3ny3VA/Z+IWkpPXCw5x84+AEFyd/cNJHbN6lAdiK3+LjvL2N2tF
- qfvj+HVG4HPeGTyIV46vBkYWedHfP1ymrBk0va7GTpf7DglQJKRZv4xVx
- /Krni7RX7D4nDlKwdc6bn7veMu4KpZ5NDcu5mHWmbUQ+6IjzVxjdS1CpO
- 3mLbqXvNqRmniz1Cb7sbuQwLqspIfXplFWuzHwLQaMObGiDXO6wMn21DI
- 219dQIjJ9qffiCrFppSaoYlgVML7PsGHWqFsd2/mdtjMjpStdK3RlI3zc w==;
-X-CSE-ConnectionGUID: MhcZum2oScCer1GtKzKY+A==
-X-CSE-MsgGUID: gUY+5VoHTgyhS8KX7AWwKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6664352"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6664352"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 09:05:04 -0800
-X-CSE-ConnectionGUID: A92Pkkj1SjW89EqasMBVQg==
-X-CSE-MsgGUID: KxwlEyq0RyikQcbYGePEyA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19378248"
-Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 09:05:03 -0800
-Date: Thu, 17 Dec 2026 18:04:45 +0100
-From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org, bbrotherton@google.com
+ d=google.com; s=20260707; t=1797528718; x=1798133518;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=RTBrp5ToybzqWWerKSPP2E7/pTDYuZmIXmXPD3Dbt/M=;
+ b=UtvOoH2OW54PsE14laU3GSx/xrZcmciLu/XMBj76m/A2/QtHgAko/7Ii4yL2qtEq9a
+ O0VP/AM9pezhorzklImDMMJq7L6TgtEyQu3xmtNDQbv3fn1Qdm5yBSsDMkG4pFcAcWn4
+ vJGzYi7+SHvHydpNMEBXg//n5jWK3PpoNyD19sTXoeBaaYVtbzLvyB731SMUSauSmAZB
+ RBnEj4uQ4+b1uzbhPef1RygtZYdZpUdBPzud/sKZB8nJeg0WqlJuVRQIW6ux86wuHy+o
+ XXFfcj4NQjwexgcOQpisCSwaY+p2585Vo5SUUDez+QA9lVhJX5iphM/14Es53jF46Htl
+ bTpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797528718; x=1798133518;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=RTBrp5ToybzqWWerKSPP2E7/pTDYuZmIXmXPD3Dbt/M=;
+ b=y49+srx4Dw34Mb2b3+hqsfvEWtDE63V1bRIhR7iFyB/s45PIoV5hlh4/GRrKmGKP3W
+ yjb7HyS1svC1LnC6GmCjnTPRUri96NG1tqYr+nJHveRmvpeA1QBUUjYv3rWZraHoMmqG
+ 15wYQsf93AMri0FlYm1QwLSFYDAn6KX6go6dsfrxR/rfK/+IYxVgRmDnkLJkWpy3ure6
+ 8z+yQp7XVTwBeEoy6N9+6l/JwX+wg1XF7NvObTrnVUhAalbx1+GmzEHH0qgA5MU7C89n
+ bRKMA8DMBqk3jpHt1jKt1vPEUy0bz4+dX/INzMkP+Q+RXrfZOThW4EGCjpSd+TSbIZXn
+ geUg==
+X-Gm-Message-State: AB4q+uHeuLAG9ka161q7UV5HAsNHUVMOk+bJWayUkmBb+WzFdhN4WKS+
+ 3UsoeswwT/08Bos3+wQw1+QleUqEEnh42Ze6xVcWDiV2lMk7BBsJW+AzX7I44sZcknVBMmQqxW1
+ fGrxSViSy6HGwh4gMDdCRFw==
+X-Received: from qtpl14.prod.google.com ([2002:ac8:724e:0:b0:536:18bc:b19c])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:622a:490:b0:560:3448:5359 with SMTP id
+ d75a77b69052e-560508ed557mr38636931cf.5.1797528717651; 
+ Thu, 17 Dec 2026 09:31:57 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:31:56 -0500
+In-Reply-To: <aldigffpa64xstxf36tbs7hdzsfu4en6jrratucuvnfxu7cxxo@s3kevxvt7vyo>
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
+References: <aldigffpa64xstxf36tbs7hdzsfu4en6jrratucuvnfxu7cxxo@s3kevxvt7vyo>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217173156.2191362-1-markyacoub@google.com>
 Subject: Re: [PATCH i-g-t 0/3] lib/igt_aux: Use pm_test=devices for suspend
  tests on Android
-Message-ID: <aldigffpa64xstxf36tbs7hdzsfu4en6jrratucuvnfxu7cxxo@s3kevxvt7vyo>
-Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org,
- bbrotherton@google.com
-References: <20261216161402.425614-1-markyacoub@google.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161402.425614-1-markyacoub@google.com>
+From: Mark Yacoub <markyacoub@google.com>
+To: kamil.konieczny@linux.intel.com
+Cc: igt-dev@lists.freedesktop.org, bbrotherton@google.com, 
+ Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,48 +73,18 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
-On 2026-12-16 at 11:13:59 -0500, Mark Yacoub wrote:
-> On Android, toybox rtcwake does not support the -n dry-run option used
-> by suspend_via_rtcwake(), so every subtest calling
-> igt_system_suspend_autoresume() with SUSPEND_TEST_NONE skips. Full
-> system suspend over ADB-over-USB/TCP can also drop or wedge the test
-> transport.
-> 
-> This series fixes Android suspend subtests cleanly without changing
-> non-Android Linux behavior:
-> - Patch 1 ensures /sys/power/pm_test is always restored on sysfs
->   suspend failure or abnormal exit so a failed or killed test does not
->   leave the device stuck in pm_test=devices.
-> - Patch 2 falls back from SUSPEND_TEST_NONE to SUSPEND_TEST_DEVICES on
->   Android when /sys/power/pm_test is readable and writable.
-> - Patch 3 skips the hardware-sleep duration check in
->   tests/amdgpu/amd_hotplug on Android since pm_test=devices stops at
->   the devices stage.
-> 
-> Mark Yacoub (3):
->   lib/igt_aux: Restore pm_test on suspend failure or exit
->   lib/igt_aux: Fall back to pm_test=devices on Android
->   tests/amdgpu/amd_hotplug: Skip last_hw_sleep check on Android
-> 
->  lib/igt_aux.c              | 56 ++++++++++++++++++++++++++++++--------
->  tests/amdgpu/amd_hotplug.c |  7 +++++
->  2 files changed, 52 insertions(+), 11 deletions(-)
+Hi Kamil,
 
-I see you send other solution, so can this series be dropped? 
+Yes, please drop this v1 series. It was superseded by v2:
+[PATCH i-g-t v2 0/3] lib/igt_aux: Improve rtcwake probing and pm_test handling
+https://patchwork.freedesktop.org/series/181871/
 
-
-Regards,
-Kamil
-
-> 
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+Thanks!
+Mark
