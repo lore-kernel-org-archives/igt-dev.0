@@ -2,58 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF552606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:29:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iMcyttlo
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8C6606A320
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:32:39 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7F30810E07D;
-	Thu, 17 Dec 2026 03:29:34 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4459C10E49D
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 03:22:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797477736; x=1829013736;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=TJuhV3cEZHABiDdSsMqKywNc+2m7iz+vnvFLy1WFgYw=;
- b=iMcyttlo9vUNzkY4epf9x1gX1M+Z41CAmVZHPPFtpyPNB5y4mytvknva
- LaAQX7lFZU3kf7zD8mh0Les67Fq4ag4XSu7mVMJrO8ai5V6DIWDYJnNkm
- n21I9I5zdrXaY2A87DAnT7kjxVnt0S/NKbYYmkVWtbvH/KGdJwjYzKYa/
- Ug1c29DhReZGIL36ttdyj8ODq5gQDlKzLV/1lGfH2beFXWwkXK1rpJZGz
- vPfhKuqGZ/7HqukMM2zx19HplPrdMKiY1oTDdA+XXMgSgb4aK4uxDqmSI
- 0n9qn0NFxJLigSJuPc28FGN4iap76vhWwt/cJJaadsMJBnSa82jSSMhnx w==;
-X-CSE-ConnectionGUID: iB9JfHq6R/SxEewdtiTemw==
-X-CSE-MsgGUID: X+zE4+FmQUWPJSOwvbn8Qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="162399"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="162399"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:13 -0800
-X-CSE-ConnectionGUID: 5T6H4bmgSnmc2KkurGlssg==
-X-CSE-MsgGUID: AxBeyo+mQ5uGdd+9sKOolw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17412103"
-Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:13 -0800
-From: Sobin Thomas <sobin.thomas@intel.com>
-To: igt-dev@lists.freedesktop.org,
-	kamil.konieczny@intel.com
-Cc: nishit.sharma@intel.com, priyanka.dandamudi@intel.com,
- matthew.brost@intel.com, Sobin Thomas <sobin.thomas@intel.com>
-Subject: [PATCH i-g-t v11 6/6] tests/intel: Add oversubscribe concurrent bind
- stress subtest
-Date: Thu, 17 Dec 2026 03:21:58 +0000
-Message-ID: <20261217032158.878943-7-sobin.thomas@intel.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217032158.878943-1-sobin.thomas@intel.com>
-References: <20261217032158.878943-1-sobin.thomas@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 65F2110E013;
+	Thu, 17 Dec 2026 03:32:39 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DC6EA10E02F;
+ Thu, 17 Dec 2026 03:31:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5769189842682368450=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Fexec=5Fsys?=
+ =?utf-8?q?tem=5Fallocator=3A_Fix_mem/file_leakage_in_backed?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Zbigniew_Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Thu, 17 Dec 2026 03:31:33 -0000
+Message-ID: <179747829389.16673.16351214551856939474@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216181712.1447858-2-zbigniew.kempczynski@intel.com>
+In-Reply-To: <20261216181712.1447858-2-zbigniew.kempczynski@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,814 +34,1275 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MPART_ALT_DIFF_COUNT,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add test for oversubscribing VRAM in multi process environment that
-creates VM, bind large BOs and submit workloads nearly simultaneously.
+--===============5769189842682368450==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Previous coverage lacked a scenario combining multi-process bind
-with VRAM oversubscription. This generates memory pressure with
-multi-process VM Bind activity and concurrent submission, exercising
-the bind pipeline under eviction pressure.
+== Series Details ==
 
-v7:
-- Added  skipped and late_skipped variable to track process at bind and
-  rendezvous path.
-- Replaced gem_close with cleanup_bo_resources.
+Series: tests/intel/xe_exec_system_allocator: Fix mem/file leakage in backed
+URL   : https://patchwork.freedesktop.org/series/181870/
+State : success
 
-v8:
-- Added check to get the Copy engine  (Nishit)
-- Modified the verification strategy to use bind
-  by write and read VMs (Nishit)
+== Summary ==
 
-v9:
-- Fortified the test adding the tags (Nishit)
-- Replace __xe_bo_create_caching with create_bo to
-  handle errno.
+CI Bug Log - changes from XEIGT_9248_BAT -> XEIGTPW_16343_BAT
+====================================================
 
-Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
-Reviewed-by: Nishit Sharma <nishit.sharma@intel.com>
----
- tests/intel/xe_bo_alloc.c | 678 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 673 insertions(+), 5 deletions(-)
+Summary
+-------
 
-diff --git a/tests/intel/xe_bo_alloc.c b/tests/intel/xe_bo_alloc.c
-index 5ea88895a..75ae4c90e 100644
---- a/tests/intel/xe_bo_alloc.c
-+++ b/tests/intel/xe_bo_alloc.c
-@@ -16,6 +16,8 @@
- #include <fcntl.h>
- #include <sys/mman.h>
- #include <pthread.h>
-+#include <time.h>
-+#include <unistd.h>
- 
- #include "igt.h"
- 
-@@ -33,6 +35,20 @@
- #define N_BOS_PER_BIND	10
- #define GB(x) (1024ULL * 1024ULL * 1024ULL * (x))
- #define THREAD_VA_STRIDE GB(1)
-+#define MIN_BUFS_PER_PROC 2
-+
-+#define USER_FENCE_VALUE 0xdeadbeefdeadbeefull
-+#define BO_STORE_VALUE(tag, child, idx) \
-+	(((uint32_t)(tag) << 24) | (((uint32_t)(child) & 0xff) << 16) | \
-+	 ((uint32_t)(idx) & 0xffff))
-+
-+#define TIMEOUT_NS (30ULL * 1000000000ULL)
-+#define MAX_SRAM_TEST_SIZE GB(32)
-+#define MAX_PROCS 20
-+
-+#define EXEC_BATCH_ADDR        0x300000ULL
-+#define EXEC_UFENCE_ADDR       0x400000ULL
-+#define STRESS_BIND_ADDR       0x40000000ULL
- 
- /**
-  * SUBTEST: all-sizes-once
-@@ -93,11 +109,55 @@
-  * each engine, one thread per engine, leaving the binding in place, with
-  * bind address unaligned to BO size.
-  * Test category: stress test
-+ *
-+ * SUBTEST: vm-oversubscribe-concurrent-bind
-+ * Description: Oversubscribe VRAM by concurrently binding arrays of deferred-backed
-+ * BOs from multiple processes, then validate successful binds with an exec
-+ * Test category: stress test
-  */
- 
- #define N_ALLOC_SIZES	256
- static uint64_t *alloc_sizes;
- 
-+struct gem_bo {
-+	uint32_t handle;
-+	uint64_t size;
-+	uint32_t *ptr;
-+	uint64_t addr;
-+};
-+
-+struct xe_oversubscribe_ctx {
-+	uint32_t vm_id;
-+	uint32_t exec_queue_id;
-+};
-+
-+struct mem_bind_sync {
-+	struct gem_bo *bufs;
-+	int n_bufs;
-+	uint64_t *binds_ufence;
-+};
-+
-+struct process_data {
-+	pthread_mutex_t mutex;
-+	pthread_cond_t cond;
-+	int ready;
-+	int skipped;
-+	int late_skipped;
-+	int fault_count;
-+	int child_completed;
-+	int bind_oom_vram;
-+	int bind_oom_sram;
-+	uint64_t vram_bind_bytes;
-+	bool go;
-+	bool abort;
-+};
-+
-+enum rendezvous_result {
-+	RENDEZVOUS_READY,
-+	RENDEZVOUS_LATE,
-+	RENDEZVOUS_ABORTED,
-+};
-+
- /*
-  * Data-driven subtest matrix.
-  *
-@@ -108,6 +168,7 @@ enum test_type {
- 	TYPE_RANDOM_SIZE,
- 	TYPE_ARRAY_BIND,
- 	TYPE_THREAD,
-+	TYPE_OVERSUBSCRIBE,
- };
- 
- struct test_case {
-@@ -123,6 +184,15 @@ struct bo_group {
- 	int n_bos;
- };
- 
-+struct oversubscribe_params {
-+	int n_proc;
-+	int n_vram_bufs;
-+	int n_sram_bufs;
-+	uint64_t vram_size;
-+	uint64_t sram_size;
-+	uint64_t total_vram_demand;
-+};
-+
- #define LEAK_BINDING		(0x1 << 0)
- #define LEAK_BO			(0x1 << 1)
- #define EVICT			(0x1 << 2)
-@@ -226,6 +296,599 @@ static void bo_alloc_reserve_va(struct bo_alloc *b, uint32_t flags, uint64_t va_
- 	igt_assert_eq_u64(b->gpu_va % align, 0);
- }
- 
-+static void init_pdata(struct process_data *pdata)
-+{
-+	pthread_mutexattr_t mattr;
-+	pthread_condattr_t cattr;
-+
-+	pthread_mutexattr_init(&mattr);
-+	igt_assert_eq(pthread_mutexattr_setpshared(&mattr, PTHREAD_PROCESS_SHARED), 0);
-+	igt_assert_eq(pthread_mutexattr_setrobust(&mattr, PTHREAD_MUTEX_ROBUST), 0);
-+	igt_assert_eq(pthread_mutex_init(&pdata->mutex, &mattr), 0);
-+	pthread_mutexattr_destroy(&mattr);
-+
-+	pthread_condattr_init(&cattr);
-+	igt_assert_eq(pthread_condattr_setpshared(&cattr, PTHREAD_PROCESS_SHARED), 0);
-+	igt_assert_eq(pthread_condattr_setclock(&cattr, CLOCK_MONOTONIC), 0);
-+	igt_assert_eq(pthread_cond_init(&pdata->cond, &cattr), 0);
-+	pthread_condattr_destroy(&cattr);
-+	pdata->ready = 0;
-+	pdata->skipped = 0;
-+	pdata->late_skipped = 0;
-+	pdata->child_completed = 0;
-+	pdata->fault_count = 0;
-+	pdata->bind_oom_vram = 0;
-+	pdata->bind_oom_sram = 0;
-+	pdata->vram_bind_bytes = 0;
-+	pdata->go = false;
-+	pdata->abort = false;
-+}
-+
-+/*
-+ * EOWNERDEAD means the previous owner died holding the robust mutex;
-+ * mark it consistent so this process can continue.
-+ */
-+static void pdata_lock(struct process_data *pdata)
-+{
-+	int ret = pthread_mutex_lock(&pdata->mutex);
-+
-+	if (ret == EOWNERDEAD)
-+		igt_assert_eq(pthread_mutex_consistent(&pdata->mutex), 0);
-+	else
-+		igt_assert_eq(ret, 0);
-+}
-+
-+static enum rendezvous_result process_ready_and_wait(struct process_data *pdata)
-+{
-+	struct timespec timeout;
-+	enum rendezvous_result result;
-+	int ret;
-+
-+	pdata_lock(pdata);
-+	if (pdata->abort) {
-+		pthread_mutex_unlock(&pdata->mutex);
-+		return RENDEZVOUS_ABORTED;
-+	}
-+	/* Admission closes when the parent releases the ready group. */
-+	if (pdata->go) {
-+		pdata->late_skipped++;
-+		pthread_mutex_unlock(&pdata->mutex);
-+		return RENDEZVOUS_LATE;
-+	}
-+	pdata->ready++;
-+	pthread_cond_broadcast(&pdata->cond);
-+	clock_gettime(CLOCK_MONOTONIC, &timeout);
-+	timeout.tv_sec += 2 * TIMEOUT_NS / NSEC_PER_SEC;
-+	/* Give the parent time to time out and release the rendezvous first. */
-+	while (!pdata->go && !pdata->abort) {
-+		ret = pthread_cond_timedwait(&pdata->cond, &pdata->mutex, &timeout);
-+		if (ret == EOWNERDEAD) {
-+			igt_assert_eq(pthread_mutex_consistent(&pdata->mutex), 0);
-+			continue;
-+		}
-+		if (ret == ETIMEDOUT) {
-+			pdata->abort = true;
-+			pthread_cond_broadcast(&pdata->cond);
-+			break;
-+		}
-+		igt_assert_eq(ret, 0);
-+	}
-+	result = pdata->abort ? RENDEZVOUS_ABORTED : RENDEZVOUS_READY;
-+	pthread_mutex_unlock(&pdata->mutex);
-+	return result;
-+}
-+
-+static void process_setup_failed(struct process_data *pdata, bool fault)
-+{
-+	pdata_lock(pdata);
-+	/* This will be incremented for all real error / OOM */
-+	pdata->skipped++;
-+	if (fault)
-+		pdata->fault_count++; /* Will be incremented for fault case */
-+	pthread_cond_broadcast(&pdata->cond);
-+	pthread_mutex_unlock(&pdata->mutex);
-+}
-+
-+static void release_ready_processes(struct process_data *pdata, int n_proc)
-+{
-+	struct timespec timeout;
-+	int ret;
-+
-+	pdata_lock(pdata);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &timeout);
-+	timeout.tv_sec += TIMEOUT_NS / NSEC_PER_SEC;
-+	/*
-+	 * Wait until all children have either reached VM Bind rendezvous
-+	 * Or, failed setup and exited the test path.
-+	 */
-+	while (!pdata->abort && (pdata->ready + pdata->skipped < n_proc)) {
-+		ret = pthread_cond_timedwait(&pdata->cond, &pdata->mutex, &timeout);
-+		if (ret == EOWNERDEAD) {
-+			igt_assert_eq(pthread_mutex_consistent(&pdata->mutex), 0);
-+			continue; /* re-check loop condition */
-+		} else if (ret == ETIMEDOUT) {
-+			igt_warn("Rendezvous timeout: Continuing with %d of %d children: (skipped=%d)\n",
-+				 pdata->ready, n_proc, pdata->skipped);
-+			break;
-+		}
-+		igt_assert_eq(ret, 0);
-+	}
-+
-+	/* Release every successful child into VM_Bind at same time */
-+	pdata->go = true;
-+	pthread_cond_broadcast(&pdata->cond);
-+	pthread_mutex_unlock(&pdata->mutex);
-+}
-+
-+static void create_exec_queue(int fd, struct xe_oversubscribe_ctx *ctx,
-+			      struct drm_xe_engine_class_instance *eci)
-+{
-+	ctx->exec_queue_id = xe_exec_queue_create(fd, ctx->vm_id, eci, 0);
-+}
-+
-+static uint64_t *
-+vm_bind_bo_batch(int fd, struct xe_oversubscribe_ctx *ctx, struct gem_bo *bos, int n_bufs,
-+		 int *out_err)
-+{
-+	uint64_t *ufence;
-+	struct drm_xe_sync bind_sync;
-+	struct drm_xe_vm_bind_op *binds;
-+	int i;
-+
-+	binds = calloc(n_bufs, sizeof(*binds));
-+	igt_assert(binds);
-+
-+	ufence = calloc(1, sizeof(*ufence));
-+	igt_assert(ufence);
-+	bind_sync = (struct drm_xe_sync) {
-+		.type = DRM_XE_SYNC_TYPE_USER_FENCE,
-+		.flags = DRM_XE_SYNC_FLAG_SIGNAL,
-+		.addr = to_user_pointer(ufence),
-+		.timeline_value = 1,
-+	};
-+
-+	for (i = 0; i < n_bufs; i++) {
-+		binds[i] = (struct drm_xe_vm_bind_op) {
-+			.obj = bos[i].handle,
-+			.range = bos[i].size,
-+			.addr = bos[i].addr,
-+			.op = DRM_XE_VM_BIND_OP_MAP,
-+		};
-+	}
-+	*out_err = __xe_vm_bind_array(fd, ctx->vm_id, 0, binds, n_bufs, &bind_sync, 1);
-+	free(binds);
-+	return ufence;
-+}
-+
-+/*
-+ * Returns true if the binds succeeded or there was nothing to bind,
-+ * false on ENOMEM/ENOBUFS/ENOSPC, expected for VRAM/SRAM under
-+ * oversubscription.
-+ */
-+static bool bind_bos(int fd, struct xe_oversubscribe_ctx *ctx,
-+		     struct mem_bind_sync *bind, const char *mem_type, int child)
-+{
-+	int err = 0;
-+
-+	if (!bind->n_bufs)
-+		return true;
-+
-+	bind->binds_ufence = vm_bind_bo_batch(fd, ctx, bind->bufs, bind->n_bufs, &err);
-+
-+	if (err == -ENOMEM || err == -ENOBUFS || err == -ENOSPC) {
-+		igt_info("Child %d: %s bind failed with expected OOM (%s), skipping exec\n",
-+			 child, mem_type, strerror(-err));
-+		return false;
-+	}
-+	/* Assert for any other error value */
-+	igt_assert_f(!err, "Child %d: unexpected %s bind error: %d (%s)\n", child, mem_type, err,
-+		     strerror(-err));
-+
-+	xe_wait_ufence(fd, bind->binds_ufence, 1, 0, TIMEOUT_NS);
-+	return true;
-+}
-+
-+static void cleanup_bo_resources(int fd, struct gem_bo *bo)
-+{
-+	if (bo->ptr) {
-+		igt_assert_eq(munmap(bo->ptr, bo->size), 0);
-+		bo->ptr = NULL;
-+	}
-+	if (bo->handle)
-+		gem_close(fd, bo->handle);
-+}
-+
-+static int emit_bo_stores(uint32_t *batch, int pos, struct gem_bo *bufs, int n_bufs,
-+			  uint8_t tag, int child, int base)
-+{
-+	for (int i = 0; i < n_bufs; i++) {
-+		batch[pos++] = MI_STORE_DWORD_IMM_GEN4;
-+		batch[pos++] = lower_32_bits(bufs[i].addr);
-+		batch[pos++] = upper_32_bits(bufs[i].addr);
-+		batch[pos++] = BO_STORE_VALUE(tag, child, base + i);
-+	}
-+	return pos;
-+}
-+
-+static void verify_bo_stores(int fd, struct gem_bo *bufs, int n_bufs, uint8_t tag, int child,
-+			     int base)
-+{
-+	for (int i = 0; i < n_bufs; i++) {
-+		uint32_t expected = BO_STORE_VALUE(tag, child, base + i);
-+		uint32_t *map = xe_bo_map(fd, bufs[i].handle, 4096);
-+		uint32_t got;
-+
-+		got = map[0];
-+		munmap(map, 4096);
-+		igt_assert_f(got == expected,
-+			     "child %d BO %d (addr 0x%" PRIx64 "): got 0x%08x, expected 0x%08x\n",
-+			     child, base + i, bufs[i].addr, got, expected);
-+	}
-+}
-+
-+/*
-+ * Non-asserting BO creation: returns 0 or -errno so the caller can treat
-+ * ENOMEM/ENOSPC under memory pressure as an expected setup skip.
-+ */
-+static int create_bo(int fd, uint32_t vm, struct gem_bo *bo, uint64_t size,
-+		     uint64_t addr, uint32_t placement, uint32_t create_flags,
-+		     bool map_now)
-+{
-+	bo->size = ALIGN(size, 4096);
-+	bo->handle = 0;
-+	bo->ptr = NULL;
-+	if (__xe_bo_create_caching(fd, vm, bo->size, placement, create_flags,
-+				   DRM_XE_GEM_CPU_CACHING_WC, &bo->handle))
-+		return -errno;
-+	bo->addr = addr;
-+	if (map_now)
-+		bo->ptr = xe_bo_map(fd, bo->handle, bo->size);
-+	return 0;
-+}
-+
-+static int create_test_bos(int fd, struct xe_oversubscribe_ctx *ctx,
-+			   struct mem_bind_sync *bind, uint32_t placement,
-+			   uint64_t *addr)
-+{
-+	const char *mem_type = (placement & vram_memory(fd, 0)) ? "VRAM" : "SRAM";
-+	uint32_t create_flags = (placement & vram_memory(fd, 0)) ?
-+				DRM_XE_GEM_CREATE_FLAG_DEFER_BACKING |
-+				DRM_XE_GEM_CREATE_FLAG_NEEDS_VISIBLE_VRAM : 0;
-+	int ret;
-+
-+	for (int i = 0; i < bind->n_bufs; i++) {
-+		struct gem_bo *bo = &bind->bufs[i];
-+
-+		ret = create_bo(fd, ctx->vm_id, bo, GB(1), *addr, placement,
-+				create_flags, false);
-+		if (ret) {
-+			bind->n_bufs = i;
-+			if (ret == -ENOMEM || ret == -ENOSPC) {
-+				/* Continue on OOM, expected when oversubscribing the VM */
-+				igt_info("%s allocation failed at buffer %d (OOM)\n", mem_type, i);
-+				break;
-+			}
-+			/* We are returning as this is a fail scenario */
-+			igt_warn("%s allocation failed at buffer %d: %s\n",
-+				 mem_type, i, strerror(-ret));
-+			return ret;
-+		}
-+		bo->ptr = NULL;
-+		bo->addr = *addr;
-+		*addr += bo->size;
-+		igt_debug("%s buffer %d created at 0x%016" PRIx64 "\n", mem_type, i, bo->addr);
-+	}
-+	return 0;
-+}
-+
-+static void cleanup_sram_vram_objs(int fd, struct mem_bind_sync *vram_bind,
-+				   struct mem_bind_sync *sram_bind)
-+{
-+	for (int i = 0; i < vram_bind->n_bufs; i++)
-+		cleanup_bo_resources(fd, &vram_bind->bufs[i]);
-+	for (int i = 0; i < sram_bind->n_bufs; i++)
-+		cleanup_bo_resources(fd, &sram_bind->bufs[i]);
-+	free(vram_bind->bufs);
-+	free(sram_bind->bufs);
-+	if (vram_bind->binds_ufence)
-+		free(vram_bind->binds_ufence);
-+	if (sram_bind->binds_ufence)
-+		free(sram_bind->binds_ufence);
-+}
-+
-+static bool calc_oversubscribe_params(int fd, struct oversubscribe_params *p)
-+{
-+	uint64_t target_vram, target_sram;
-+	uint64_t total_vram_bufs, total_sram_bufs, max_by_mem;
-+
-+	p->vram_size = xe_visible_available_vram_size(fd, 0);
-+	p->sram_size = (uint64_t)igt_get_avail_ram_mb() << 20;
-+	/*
-+	 * Dynamically cap VRAM oversubscription so the overflow into system
-+	 * RAM stays within 25% of available RAM. Combined with the system
-+	 * RAM allocation target of up to 50%, this budgets at most 75% of
-+	 * available RAM, leaving at least 25% headroom. On small-VRAM
-+	 * platforms the 2x target fits within the cap and behavior is
-+	 * unchanged; on large-VRAM platforms (e.g. PVC) this reduces OOM risk.
-+	 */
-+
-+	target_vram = min(p->vram_size * 2, p->vram_size + p->sram_size / 4);
-+	target_sram = min_t(uint64_t, p->sram_size * 50 / 100,
-+			    MAX_SRAM_TEST_SIZE);
-+	total_vram_bufs = target_vram / GB(1);
-+	total_sram_bufs = target_sram / GB(1);
-+	max_by_mem = min(total_vram_bufs / MIN_BUFS_PER_PROC,
-+			 total_sram_bufs / MIN_BUFS_PER_PROC);
-+
-+	p->n_proc = min_t(int, max_by_mem, MAX_PROCS);
-+	/* Ensure we have minimum of 2 process */
-+	if (p->n_proc < 2) {
-+		igt_info("At least 2 processes are required for oversubscription.\n");
-+		return false;
-+	}
-+	p->n_vram_bufs = max_t(int, MIN_BUFS_PER_PROC, total_vram_bufs / p->n_proc);
-+	p->n_sram_bufs = max_t(int, MIN_BUFS_PER_PROC, total_sram_bufs / p->n_proc);
-+	p->total_vram_demand = (uint64_t)p->n_proc * p->n_vram_bufs * GB(1);
-+	return true;
-+}
-+
-+/*
-+ * Create and bind the small BOs needed for the exec phase (batch, user
-+ * fence). Done before the rendezvous, so a transient ENOMEM here is
-+ * reported as a setup skip instead of killing the child after the
-+ * large binds, when memory pressure is highest.
-+ */
-+static int setup_exec_bos(int fd, uint32_t vm, int n_stores, struct gem_bo *batch_bo,
-+			  struct gem_bo *ufence_bo)
-+{
-+	struct gem_bo *bos[] = { batch_bo, ufence_bo };
-+	int ret;
-+
-+	ret = create_bo(fd, vm, batch_bo, n_stores * 4 * sizeof(uint32_t) + 4096,
-+			EXEC_BATCH_ADDR, system_memory(fd), 0, true);
-+	if (ret)
-+		return ret;
-+	ret = create_bo(fd, vm, ufence_bo, 4096, EXEC_UFENCE_ADDR,
-+			system_memory(fd), 0, true);
-+	if (ret)
-+		return ret;
-+
-+	memset(ufence_bo->ptr, 0, ufence_bo->size);
-+
-+	for (int i = 0; i < ARRAY_SIZE(bos); i++) {
-+		ret = __xe_vm_bind_lr_sync(fd, vm, bos[i]->handle, 0, bos[i]->addr,
-+					   bos[i]->size, 0);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static void test_vm_oversubscribe_concurrent_bind(int fd)
-+{
-+	struct oversubscribe_params p;
-+	struct process_data *pdata;
-+	struct drm_xe_engine_class_instance eci;
-+	struct drm_xe_engine *engine;
-+	int fault_count, child_completed, bind_oom_vram, bind_oom_sram, skipped, late_skipped;
-+	uint64_t vram_bind_bytes;
-+	uint8_t run_tag;
-+	bool abort_stat;
-+
-+	igt_require_f(xe_has_vram(fd), "Test needs VRAM (discrete GPU)\n");
-+	engine = xe_find_engine_by_class(fd, DRM_XE_ENGINE_CLASS_COPY);
-+	igt_require_f(engine, "No Copy engine available\n");
-+	eci = engine->instance;
-+	igt_require_f(calc_oversubscribe_params(fd, &p),
-+		      "Not enough VRAM/RAM for oversubscription test\n");
-+	igt_debug("VRAM size: %" PRIu64 "MB, System RAM available: %" PRIu64 "MB\n",
-+		  p.vram_size >> 20, p.sram_size >> 20);
-+
-+	igt_debug("n_proc = %d\n", p.n_proc);
-+	igt_debug("VRAM: %" PRIu64 "GB\n", p.vram_size >> 30);
-+	igt_debug("VRAM demand: %" PRIu64 "MB (%.2fx oversubscription)\n",
-+		  p.total_vram_demand >> 20, (double)p.total_vram_demand / p.vram_size);
-+	igt_debug("Processes=%d VRAM_bufs=%d SRAM_bufs=%d\n", p.n_proc,
-+		  p.n_vram_bufs, p.n_sram_bufs);
-+
-+	/* Nonzero top bit keeps markers distinct from zero-filled BOs. */
-+	run_tag = 0x80 | ((getpid() ^ time(NULL)) & 0x7f);
-+	igt_debug("BO marker run tag: 0x%02x\n", run_tag);
-+
-+	pdata = mmap(NULL, sizeof(*pdata), PROT_READ | PROT_WRITE,
-+		     MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	igt_assert(pdata != MAP_FAILED);
-+	init_pdata(pdata);
-+
-+	igt_fork(child, p.n_proc) {
-+		struct xe_oversubscribe_ctx ctx = {0};
-+		int ret, fd_c;
-+		int pos = 0;
-+		uint64_t addr = STRESS_BIND_ADDR;
-+		struct gem_bo batch_bo = {0};
-+		struct gem_bo *vram_bufs, *sram_bufs;
-+		struct mem_bind_sync vram_bind = {0};
-+		struct mem_bind_sync sram_bind = {0};
-+		struct drm_xe_sync batch_syncs[1];
-+		struct drm_xe_exec exec;
-+		struct gem_bo ufence_bo = {0};
-+
-+		vram_bufs = calloc(p.n_vram_bufs, sizeof(*vram_bufs));
-+		sram_bufs = calloc(p.n_sram_bufs, sizeof(*sram_bufs));
-+		igt_assert(vram_bufs && sram_bufs);
-+
-+		fd_c = drm_open_driver(DRIVER_XE);
-+
-+		ctx.vm_id = xe_vm_create(fd_c, DRM_XE_VM_CREATE_FLAG_LR_MODE, 0);
-+		create_exec_queue(fd_c, &ctx, &eci);
-+		vram_bind.bufs = vram_bufs;
-+		vram_bind.n_bufs = p.n_vram_bufs;
-+		sram_bind.bufs = sram_bufs;
-+		sram_bind.n_bufs = p.n_sram_bufs;
-+
-+		ret = create_test_bos(fd_c, &ctx, &vram_bind, vram_memory(fd_c, 0), &addr);
-+		if (ret) {
-+			igt_info("Child %d failed to create VRAM BOs\n", child);
-+			process_setup_failed(pdata, true);
-+			goto cleanup;
-+		}
-+
-+		ret = create_test_bos(fd_c, &ctx, &sram_bind, system_memory(fd_c), &addr);
-+		if (ret) {
-+			igt_info("Child %d failed to create SRAM BOs\n", child);
-+			process_setup_failed(pdata, true);
-+			goto cleanup;
-+		}
-+
-+		if (vram_bind.n_bufs < MIN_BUFS_PER_PROC ||
-+		    sram_bind.n_bufs < MIN_BUFS_PER_PROC) {
-+			/*
-+			 * Skipping test as we have not met condition of
-+			 * MIN_BUFS_PER_PROC. We will keep track in the
-+			 * pdata->skipped count.
-+			 */
-+			igt_info("Child %d skipping no BOs allocated; VRAM/SRAM unavailable\n",
-+				 child);
-+			process_setup_failed(pdata, false);
-+			goto cleanup;
-+		}
-+		ret = setup_exec_bos(fd_c, ctx.vm_id, vram_bind.n_bufs + sram_bind.n_bufs,
-+				     &batch_bo, &ufence_bo);
-+		if (ret) {
-+			bool oom = ret == -ENOMEM || ret == -ENOSPC;
-+
-+			if (oom)
-+				igt_info("Exec BO setup hit OOM (%s), skipping\n",
-+					 strerror(-ret));
-+			else
-+				igt_warn("Exec BO setup failed: %s\n", strerror(-ret));
-+			process_setup_failed(pdata, !oom);
-+			goto cleanup;
-+		}
-+
-+		/*
-+		 * All allocations are complete. Report Ready and wait until every
-+		 * child has either reached this point or reported a setup failure,
-+		 * or the parent times out and releases the ready group.
-+		 */
-+
-+		switch (process_ready_and_wait(pdata)) {
-+		case RENDEZVOUS_LATE:
-+			igt_info("Child %d missed rendezvous release, skipping bind + exec\n",
-+				 child);
-+			goto cleanup;
-+		case RENDEZVOUS_ABORTED:
-+			igt_info("Child %d, rendezvous aborted/timed out, skipping bind + exec\n",
-+				 child);
-+			process_setup_failed(pdata, true);
-+			goto cleanup;
-+		case RENDEZVOUS_READY:
-+			break;
-+		}
-+
-+		pdata_lock(pdata);
-+		pdata->vram_bind_bytes += (uint64_t)vram_bind.n_bufs * GB(1);
-+		pthread_mutex_unlock(&pdata->mutex);
-+
-+		/*
-+		 * SRAM mem is allocated at the bind time and competes with RAM, so
-+		 * OOM is expected for either bind.
-+		 */
-+		if (!bind_bos(fd_c, &ctx, &vram_bind, "VRAM", child)) {
-+			pdata_lock(pdata);
-+			pdata->bind_oom_vram++;
-+			pthread_mutex_unlock(&pdata->mutex);
-+			goto cleanup;
-+		}
-+		if (!bind_bos(fd_c, &ctx, &sram_bind, "SRAM", child)) {
-+			pdata_lock(pdata);
-+			pdata->bind_oom_sram++;
-+			pthread_mutex_unlock(&pdata->mutex);
-+			goto cleanup;
-+		}
-+
-+		igt_assert((vram_bind.n_bufs + sram_bind.n_bufs) * 4 + 1 <=
-+			   batch_bo.size / sizeof(uint32_t));
-+		pos = emit_bo_stores(batch_bo.ptr, 0, vram_bind.bufs, vram_bind.n_bufs, run_tag,
-+				     child, 0);
-+		pos = emit_bo_stores(batch_bo.ptr, pos, sram_bind.bufs, sram_bind.n_bufs, run_tag,
-+				     child, vram_bind.n_bufs);
-+		batch_bo.ptr[pos++] = MI_BATCH_BUFFER_END;
-+
-+		batch_syncs[0] = (struct drm_xe_sync){
-+			.type = DRM_XE_SYNC_TYPE_USER_FENCE,
-+			.flags = DRM_XE_SYNC_FLAG_SIGNAL,
-+			.addr = ufence_bo.addr,
-+			.timeline_value = USER_FENCE_VALUE,
-+		};
-+
-+		exec = (struct drm_xe_exec) {
-+			.exec_queue_id = ctx.exec_queue_id,
-+			.num_syncs = 1,
-+			.syncs = (uintptr_t)batch_syncs,
-+			.address = batch_bo.addr,
-+			.num_batch_buffer = 1,
-+		};
-+
-+		ret = igt_ioctl(fd_c, DRM_IOCTL_XE_EXEC, &exec);
-+		igt_assert_f(ret == 0, "xe_exec failed unexpectedly: %s (%d)\n",
-+			     strerror(errno), errno);
-+		xe_wait_ufence(fd_c, (uint64_t *)ufence_bo.ptr, USER_FENCE_VALUE, ctx.exec_queue_id,
-+			       TIMEOUT_NS);
-+		verify_bo_stores(fd_c, vram_bind.bufs, vram_bind.n_bufs, run_tag, child, 0);
-+		verify_bo_stores(fd_c, sram_bind.bufs, sram_bind.n_bufs, run_tag, child,
-+				 vram_bind.n_bufs);
-+		pdata_lock(pdata);
-+		pdata->child_completed++;
-+		pthread_mutex_unlock(&pdata->mutex);
-+cleanup:
-+		cleanup_bo_resources(fd_c, &ufence_bo);
-+		cleanup_bo_resources(fd_c, &batch_bo);
-+		cleanup_sram_vram_objs(fd_c, &vram_bind, &sram_bind);
-+		xe_exec_queue_destroy(fd_c, ctx.exec_queue_id);
-+		xe_vm_destroy(fd_c, ctx.vm_id);
-+		drm_close_driver(fd_c);
-+	}
-+
-+	release_ready_processes(pdata, p.n_proc);
-+	/* Wait for specified sec to kill the hanging child process */
-+	igt_waitchildren_timeout(5 * TIMEOUT_NS / NSEC_PER_SEC, "Oversubscription child failed");
-+	fault_count = pdata->fault_count;
-+	child_completed = pdata->child_completed;
-+	bind_oom_sram = pdata->bind_oom_sram;
-+	bind_oom_vram = pdata->bind_oom_vram;
-+	abort_stat = pdata->abort;
-+	skipped = pdata->skipped;
-+	late_skipped = pdata->late_skipped;
-+	vram_bind_bytes = pdata->vram_bind_bytes;
-+
-+	pthread_cond_destroy(&pdata->cond);
-+	pthread_mutex_destroy(&pdata->mutex);
-+	igt_assert_eq(munmap(pdata, sizeof(*pdata)), 0);
-+
-+	igt_info("Oversubscribe summary : %d processes\n", p.n_proc);
-+	igt_info("=> Faulted Process(unexpected error): %d\n", fault_count);
-+	igt_info("=> Skipped during setup (OOM cases) %d\n", skipped - fault_count);
-+	igt_info("=> Skipped during Rendezvous (late arrivals) %d\n", late_skipped);
-+	igt_info("=> Bind failed, VRAM OOM (ENOMEM/ENOSPC) %d\n", bind_oom_vram);
-+	igt_info("=> Bind failed, SRAM OOM (ENOMEM/ENOSPC) %d\n", bind_oom_sram);
-+	igt_info("=> VRAM bind demand: %" PRIu64 "MB of %" PRIu64 "MB available\n",
-+		 vram_bind_bytes >> 20, p.vram_size >> 20);
-+	igt_info("Successfully completed oversubscription process (exec + verify) %d\n",
-+		 child_completed);
-+
-+	igt_assert_f(!abort_stat, "Child rendezvous wait timed out\n");
-+	igt_assert_f(fault_count == 0, "%d children hit fault\n", fault_count);
-+	igt_require_f(vram_bind_bytes > p.vram_size,
-+		      "VRAM bind demand %" PRIu64 "MB did not exceed available %" PRIu64 "MB\n",
-+		      vram_bind_bytes >> 20, p.vram_size >> 20);
-+
-+	igt_assert_f(child_completed >= 2,
-+		     "Only %d/%d processes completed exec+verify (min 2 process needed)\n",
-+		     child_completed, p.n_proc);
-+}
-+
- static void alloc_sizes_init(void)
- {
- 	int i;
-@@ -333,8 +996,8 @@ static int test_bind_individual(int fd, uint32_t vm, struct bo_alloc *bos, int n
- 				   DRM_XE_VM_BIND_OP_MAP, 0, bind_sync, num_syncs, 0,
- 				   (uint8_t)-1, 0);
- 		if (ret == -ENOMEM || ret == -ENOSPC) {
--			igt_debug("VM Bind failed at BO[%d]: ret=%d errno=%d (%s)\n",
--				  i, ret, errno, strerror(-ret));
-+			igt_debug("VM Bind failed at BO[%d]: ret=%d (%s)\n",
-+				  i, ret, strerror(-ret));
- 			for (j = 0; j < i; j++)
- 				xe_vm_unbind_sync(fd, vm, 0, bos[j].gpu_va, bos[j].bo_size);
- 			syncobj_destroy(fd, sync.handle);
-@@ -398,7 +1061,7 @@ static int test_bind_array(int fd, uint32_t vm,
- 	ret = __xe_vm_bind_array(fd, vm, 0, bind_ops, n_bos, &sync, 1);
- 	if (ret) {
- 		if (ret == -ENOMEM || ret == -ENOSPC) {
--			igt_info("Out of memory while bind %d", ret);
-+			igt_info("Out of memory while bind %d %s\n", ret, strerror(-ret));
- 			goto out;
- 		}
- 
-@@ -559,7 +1222,7 @@ static void bo_release(int fd, struct bo_alloc *b)
-  */
- static struct bo_alloc *test_alloc_sizes(int fd, uint32_t vm, uint32_t exec_q,
- 					 uint16_t gt_id, uint64_t *sizes,
--					 int n_bos, uint32_t flags,  uint64_t va_base)
-+					 int n_bos, uint32_t flags, uint64_t va_base)
- {
- 	struct bo_alloc *bos;
- 	int i, ret;
-@@ -628,7 +1291,7 @@ static void validate_bo_leak(int fd, uint32_t vm, struct bo_alloc *bos,
- 	if (flags & EVICT) {
- 		ret = test_bind(fd, vm, bos, n_bos, flags);
- 		if (ret == -ENOMEM || ret == -ENOSPC) {
--			igt_info("Rebind of %d BOs failed: %d (%s), skipping\n",
-+			igt_info("OOM Rebind of %d BOs skipped: %d (%s), skipping\n",
- 				 n_bos, ret, strerror(-ret));
- 		} else {
- 			igt_assert_eq(ret, 0);
-@@ -910,6 +1573,7 @@ static const struct test_case test_matrix[] = {
- 	{ "threads-leak-binding-rand-sizes-50", 50, LEAK_BINDING, TYPE_THREAD, false },
- 	{ "threads-leak-binding-rand-sizes-50-unaligned", 50, LEAK_BINDING | UNALIGNED,
- 	   TYPE_THREAD, false },
-+	{ "vm-oversubscribe-concurrent-bind", 0, 0, TYPE_OVERSUBSCRIBE, false },
- };
- 
- int igt_main()
-@@ -929,6 +1593,10 @@ int igt_main()
- 			igt_subtest_f("%s", t->name)
- 				run_threaded_bo_alloc_test(fd, t->count, t->flags);
- 			break;
-+		case TYPE_OVERSUBSCRIBE:
-+			igt_subtest_f("%s", t->name)
-+				test_vm_oversubscribe_concurrent_bind(fd);
-+			break;
- 		case TYPE_ALL_SIZES:
- 		case TYPE_RANDOM_SIZE:
- 		case TYPE_ARRAY_BIND:
--- 
-2.55.0
+  **SUCCESS**
 
+  No regressions found.
+
+  
+
+Participating hosts (0 -> 15)
+------------------------------
+
+  Additional (15): bat-bmg-1 bat-lnl-2 bat-lnl-1 bat-ptl-2 bat-ptl-vm bat-ptl-1 bat-bmg-vm bat-atsm-2 bat-bmg-3 bat-wcl-1 bat-wcl-2 bat-bmg-2 bat-nvls-1 bat-nvls-2 bat-adlp-7 
+
+Known issues
+------------
+
+  Here are the changes found in XEIGTPW_16343_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@fbdev@eof:
+    - bat-ptl-1:          NOTRUN -> [SKIP][1] ([Intel XE#5773]) +4 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@fbdev@eof.html
+
+  * igt@fbdev@info:
+    - bat-atsm-2:         NOTRUN -> [SKIP][2] ([Intel XE#2134]) +4 other tests skip
+   [2]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@fbdev@info.html
+
+  * igt@fbdev@nullptr:
+    - bat-bmg-2:          NOTRUN -> [SKIP][3] ([Intel XE#2134]) +4 other tests skip
+   [3]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@fbdev@nullptr.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][4] ([Intel XE#2134]) +4 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@fbdev@nullptr.html
+
+  * igt@fbdev@write:
+    - bat-wcl-2:          NOTRUN -> [SKIP][5] ([Intel XE#7241]) +4 other tests skip
+   [5]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@fbdev@write.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][6] ([Intel XE#8742]) +4 other tests skip
+   [6]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@fbdev@write.html
+
+  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
+    - bat-ptl-1:          NOTRUN -> [SKIP][7] ([Intel XE#5765])
+   [7]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][8] ([Intel XE#1466])
+   [8]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][9] ([Intel XE#7245])
+   [9]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][10] ([Intel XE#2233])
+   [10]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][11] ([Intel XE#2233])
+   [11]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][12] ([Intel XE#8757])
+   [12]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][13] ([Intel XE#8757])
+   [13]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][14] ([Intel XE#1466] / [Intel XE#2235])
+   [14]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][15] ([Intel XE#5765])
+   [15]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][16] ([Intel XE#7245])
+   [16]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
+
+  * igt@kms_addfb_basic@invalid-set-prop-any:
+    - bat-atsm-2:         NOTRUN -> [SKIP][17] ([i915#6077]) +30 other tests skip
+   [17]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_addfb_basic@invalid-set-prop-any.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:
+    - bat-atsm-2:         NOTRUN -> [SKIP][18] ([Intel XE#1024] / [Intel XE#782] / [Intel XE#947]) +5 other tests skip
+   [18]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:
+    - bat-bmg-2:          NOTRUN -> [SKIP][19] ([Intel XE#2489] / [Intel XE#3419]) +13 other tests skip
+   [19]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html
+
+  * igt@kms_cursor_legacy@basic-flip-before-cursor-varying-size:
+    - bat-ptl-1:          NOTRUN -> [SKIP][20] ([Intel XE#5766]) +13 other tests skip
+   [20]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_cursor_legacy@basic-flip-before-cursor-varying-size.html
+
+  * igt@kms_dsc@dsc-basic:
+    - bat-lnl-1:          NOTRUN -> [SKIP][21] ([Intel XE#8265])
+   [21]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_dsc@dsc-basic.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][22] ([Intel XE#8759])
+   [22]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@kms_dsc@dsc-basic.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][23] ([Intel XE#8265])
+   [23]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@kms_dsc@dsc-basic.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][24] ([Intel XE#8265])
+   [24]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_dsc@dsc-basic.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][25] ([Intel XE#5907])
+   [25]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@kms_dsc@dsc-basic.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][26] ([Intel XE#1024] / [Intel XE#784] / [Intel XE#947])
+   [26]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_dsc@dsc-basic.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][27] ([Intel XE#8265])
+   [27]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_flip@basic-flip-vs-dpms:
+    - bat-lnl-2:          NOTRUN -> [SKIP][28] ([Intel XE#2235] / [Intel XE#2482]) +3 other tests skip
+   [28]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_flip@basic-flip-vs-dpms.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][29] ([Intel XE#8756] / [Intel XE#8783]) +3 other tests skip
+   [29]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_flip@basic-flip-vs-dpms.html
+
+  * igt@kms_flip@basic-flip-vs-modeset:
+    - bat-ptl-1:          NOTRUN -> [SKIP][30] ([Intel XE#5769]) +3 other tests skip
+   [30]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_flip@basic-flip-vs-modeset.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][31] ([Intel XE#7240]) +3 other tests skip
+   [31]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_flip@basic-flip-vs-modeset.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][32] ([Intel XE#2482]) +3 other tests skip
+   [32]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html
+
+  * igt@kms_force_connector_basic@force-connector-state:
+    - bat-lnl-1:          NOTRUN -> [SKIP][33] ([Intel XE#352]) +2 other tests skip
+   [33]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_force_connector_basic@force-connector-state.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][34] ([Intel XE#2235] / [Intel XE#352]) +2 other tests skip
+   [34]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_force_connector_basic@force-connector-state.html
+
+  * igt@kms_frontbuffer_tracking@basic:
+    - bat-ptl-1:          NOTRUN -> [SKIP][35] ([Intel XE#5781])
+   [35]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_frontbuffer_tracking@basic.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][36] ([Intel XE#7246])
+   [36]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_frontbuffer_tracking@basic.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][37] ([Intel XE#2434] / [Intel XE#2548] / [Intel XE#6314])
+   [37]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][38] ([Intel XE#8761] / [Intel XE#8773])
+   [38]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_frontbuffer_tracking@basic.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][39] ([Intel XE#2235] / [Intel XE#2548] / [Intel XE#7779])
+   [39]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_frontbuffer_tracking@basic.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][40] ([Intel XE#1024] / [Intel XE#783] / [Intel XE#947])
+   [40]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_frontbuffer_tracking@basic.html
+
+  * igt@kms_hdmi_inject@inject-audio:
+    - bat-atsm-2:         NOTRUN -> [SKIP][41] ([Intel XE#540]) +3 other tests skip
+   [41]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_hdmi_inject@inject-audio.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][42] ([Intel XE#1470] / [Intel XE#2853])
+   [42]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_hdmi_inject@inject-audio.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][43] ([Intel XE#1470] / [Intel XE#2235] / [Intel XE#2853])
+   [43]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_hdmi_inject@inject-audio.html
+
+  * igt@kms_pipe_crc_basic@compare-crc-sanitycheck-xr24:
+    - bat-lnl-2:          NOTRUN -> [SKIP][44] ([Intel XE#2235]) +13 other tests skip
+   [44]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-xr24.html
+
+  * igt@kms_pipe_crc_basic@hang-read-crc:
+    - bat-wcl-2:          NOTRUN -> [SKIP][45] ([Intel XE#7237]) +13 other tests skip
+   [45]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_pipe_crc_basic@hang-read-crc.html
+
+  * igt@kms_pipe_crc_basic@nonblocking-crc:
+    - bat-nvls-2:         NOTRUN -> [SKIP][46] ([Intel XE#8755]) +13 other tests skip
+   [46]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_pipe_crc_basic@nonblocking-crc.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][47] ([Intel XE#829] / [i915#1836]) +6 other tests skip
+   [47]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_pipe_crc_basic@nonblocking-crc.html
+
+  * igt@kms_prop_blob@basic:
+    - bat-atsm-2:         NOTRUN -> [SKIP][48] ([Intel XE#780])
+   [48]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_prop_blob@basic.html
+
+  * igt@kms_psr@psr-cursor-plane-move:
+    - bat-lnl-2:          NOTRUN -> [SKIP][49] ([Intel XE#2850] / [Intel XE#929]) +2 other tests skip
+   [49]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_psr@psr-cursor-plane-move.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][50] ([Intel XE#8758] / [Intel XE#8784]) +2 other tests skip
+   [50]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_psr@psr-cursor-plane-move.html
+
+  * igt@kms_psr@psr-primary-page-flip:
+    - bat-atsm-2:         NOTRUN -> [SKIP][51] ([Intel XE#1024] / [Intel XE#947]) +6 other tests skip
+   [51]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_psr@psr-primary-page-flip.html
+
+  * igt@kms_psr@psr-sprite-plane-onoff:
+    - bat-ptl-1:          NOTRUN -> [SKIP][52] ([Intel XE#1406] / [Intel XE#5778]) +2 other tests skip
+   [52]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_psr@psr-sprite-plane-onoff.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][53] ([Intel XE#2850]) +2 other tests skip
+   [53]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_psr@psr-sprite-plane-onoff.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][54] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [54]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][55] ([Intel XE#2234] / [Intel XE#2850]) +2 other tests skip
+   [55]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_psr@psr-sprite-plane-onoff.html
+
+  * igt@sriov_basic@enable-vfs-autoprobe-off:
+    - bat-lnl-1:          NOTRUN -> [SKIP][56] ([Intel XE#1091] / [Intel XE#2849]) +1 other test skip
+   [56]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@sriov_basic@enable-vfs-autoprobe-off.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][57] ([Intel XE#1091] / [Intel XE#2849]) +1 other test skip
+   [57]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@sriov_basic@enable-vfs-autoprobe-off.html
+
+  * igt@xe_ccs@block-copy-compressed:
+    - bat-adlp-7:         NOTRUN -> [SKIP][58] ([Intel XE#455] / [Intel XE#488] / [Intel XE#5607]) +1 other test skip
+   [58]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_ccs@block-copy-compressed.html
+
+  * igt@xe_compute_preempt@compute-preempt:
+    - bat-adlp-7:         NOTRUN -> [SKIP][59] ([Intel XE#6360]) +1 other test skip
+   [59]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_compute_preempt@compute-preempt.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][60] ([Intel XE#8380]) +1 other test skip
+   [60]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_compute_preempt@compute-preempt.html
+
+  * igt@xe_evict@evict-beng-small:
+    - bat-adlp-7:         NOTRUN -> [SKIP][61] ([Intel XE#261] / [Intel XE#5564] / [Intel XE#688]) +9 other tests skip
+   [61]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_evict@evict-beng-small.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][62] ([Intel XE#6540] / [Intel XE#688]) +11 other tests skip
+   [62]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_evict@evict-beng-small.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][63] ([Intel XE#8777]) +9 other tests skip
+   [63]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_evict@evict-beng-small.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][64] ([Intel XE#5764]) +11 other tests skip
+   [64]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_evict@evict-beng-small.html
+
+  * igt@xe_evict@evict-beng-small-cm:
+    - bat-ptl-1:          NOTRUN -> [SKIP][65] ([Intel XE#5764]) +11 other tests skip
+   [65]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_evict@evict-beng-small-cm.html
+    - bat-ptl-vm:         NOTRUN -> [SKIP][66] ([Intel XE#5764]) +11 other tests skip
+   [66]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_evict@evict-beng-small-cm.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][67] ([Intel XE#6540] / [Intel XE#688]) +11 other tests skip
+   [67]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_evict@evict-beng-small-cm.html
+
+  * igt@xe_evict@evict-beng-small-multi-vm:
+    - bat-nvls-1:         NOTRUN -> [SKIP][68] ([Intel XE#8777]) +9 other tests skip
+   [68]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_evict@evict-beng-small-multi-vm.html
+
+  * igt@xe_evict@evict-small-external-cm:
+    - bat-wcl-1:          NOTRUN -> [SKIP][69] ([Intel XE#7238]) +11 other tests skip
+   [69]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_evict@evict-small-external-cm.html
+
+  * igt@xe_evict@evict-small-multi-vm:
+    - bat-wcl-2:          NOTRUN -> [SKIP][70] ([Intel XE#7238]) +11 other tests skip
+   [70]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_evict@evict-small-multi-vm.html
+
+  * igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd:
+    - bat-nvls-1:         NOTRUN -> [SKIP][71] ([Intel XE#8744]) +1 other test skip
+   [71]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][72] ([Intel XE#5563] / [Intel XE#688]) +1 other test skip
+   [72]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][73] ([Intel XE#8744]) +1 other test skip
+   [73]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html
+
+  * igt@xe_exec_balancer@no-exec-parallel-basic:
+    - bat-lnl-1:          NOTRUN -> [SKIP][74] ([Intel XE#7482]) +17 other tests skip
+   [74]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_exec_balancer@no-exec-parallel-basic.html
+
+  * igt@xe_exec_balancer@no-exec-virtual-basic:
+    - bat-lnl-2:          NOTRUN -> [SKIP][75] ([Intel XE#7482]) +17 other tests skip
+   [75]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_exec_balancer@no-exec-virtual-basic.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][76] ([Intel XE#8741]) +17 other tests skip
+   [76]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_exec_balancer@no-exec-virtual-basic.html
+
+  * igt@xe_exec_balancer@twice-cm-virtual-userptr:
+    - bat-wcl-2:          NOTRUN -> [SKIP][77] ([Intel XE#7482]) +17 other tests skip
+   [77]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_exec_balancer@twice-cm-virtual-userptr.html
+
+  * igt@xe_exec_balancer@twice-parallel-basic:
+    - bat-ptl-vm:         NOTRUN -> [SKIP][78] ([Intel XE#7482]) +17 other tests skip
+   [78]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_exec_balancer@twice-parallel-basic.html
+
+  * igt@xe_exec_balancer@twice-parallel-userptr:
+    - bat-ptl-2:          NOTRUN -> [SKIP][79] ([Intel XE#7482]) +17 other tests skip
+   [79]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_exec_balancer@twice-parallel-userptr.html
+
+  * igt@xe_exec_balancer@twice-virtual-basic:
+    - bat-ptl-1:          NOTRUN -> [SKIP][80] ([Intel XE#7482]) +17 other tests skip
+   [80]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_exec_balancer@twice-virtual-basic.html
+
+  * igt@xe_exec_balancer@twice-virtual-rebind:
+    - bat-wcl-1:          NOTRUN -> [SKIP][81] ([Intel XE#7482]) +17 other tests skip
+   [81]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_exec_balancer@twice-virtual-rebind.html
+
+  * igt@xe_exec_balancer@twice-virtual-userptr-invalidate:
+    - bat-nvls-1:         NOTRUN -> [SKIP][82] ([Intel XE#8741]) +17 other tests skip
+   [82]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_exec_balancer@twice-virtual-userptr-invalidate.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][83] ([Intel XE#7482]) +17 other tests skip
+   [83]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_balancer@twice-virtual-userptr-invalidate.html
+
+  * igt@xe_exec_fault_mode@invalid-va:
+    - bat-atsm-2:         NOTRUN -> [SKIP][84] ([Intel XE#8381])
+   [84]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_fault_mode@invalid-va.html
+
+  * igt@xe_exec_fault_mode@twice-userptr-invalidate-imm:
+    - bat-atsm-2:         NOTRUN -> [SKIP][85] ([Intel XE#288]) +32 other tests skip
+   [85]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_fault_mode@twice-userptr-invalidate-imm.html
+
+  * igt@xe_exec_fault_mode@twice-userptr-invalidate-prefetch:
+    - bat-adlp-7:         NOTRUN -> [SKIP][86] ([Intel XE#288] / [Intel XE#5561]) +33 other tests skip
+   [86]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_fault_mode@twice-userptr-invalidate-prefetch.html
+
+  * igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence:
+    - bat-adlp-7:         NOTRUN -> [SKIP][87] ([Intel XE#8376]) +3 other tests skip
+   [87]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][88] ([Intel XE#8376]) +3 other tests skip
+   [88]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence.html
+
+  * igt@xe_exec_multi_queue@exec-sanity:
+    - bat-bmg-1:          NOTRUN -> [SKIP][89] ([Intel XE#8364]) +13 other tests skip
+   [89]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_exec_multi_queue@exec-sanity.html
+
+  * igt@xe_exec_multi_queue@many-queues-basic:
+    - bat-ptl-1:          NOTRUN -> [SKIP][90] ([Intel XE#8364]) +13 other tests skip
+   [90]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_exec_multi_queue@many-queues-basic.html
+
+  * igt@xe_exec_multi_queue@many-queues-basic-smem:
+    - bat-lnl-2:          NOTRUN -> [SKIP][91] ([Intel XE#8364]) +13 other tests skip
+   [91]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_exec_multi_queue@many-queues-basic-smem.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][92] ([Intel XE#8377]) +13 other tests skip
+   [92]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_exec_multi_queue@many-queues-basic-smem.html
+
+  * igt@xe_exec_multi_queue@many-queues-preempt-mode-close-fd:
+    - bat-ptl-vm:         NOTRUN -> [SKIP][93] ([Intel XE#8364]) +13 other tests skip
+   [93]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_exec_multi_queue@many-queues-preempt-mode-close-fd.html
+
+  * igt@xe_exec_multi_queue@many-queues-preempt-mode-userptr:
+    - bat-atsm-2:         NOTRUN -> [SKIP][94] ([Intel XE#8364]) +13 other tests skip
+   [94]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_multi_queue@many-queues-preempt-mode-userptr.html
+
+  * igt@xe_exec_multi_queue@many-queues-priority:
+    - bat-ptl-2:          NOTRUN -> [SKIP][95] ([Intel XE#8364]) +13 other tests skip
+   [95]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_exec_multi_queue@many-queues-priority.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][96] ([Intel XE#8364]) +13 other tests skip
+   [96]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_exec_multi_queue@many-queues-priority.html
+
+  * igt@xe_exec_multi_queue@priority:
+    - bat-lnl-1:          NOTRUN -> [SKIP][97] ([Intel XE#8364]) +13 other tests skip
+   [97]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_exec_multi_queue@priority.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][98] ([Intel XE#8364]) +13 other tests skip
+   [98]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_exec_multi_queue@priority.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][99] ([Intel XE#8364]) +13 other tests skip
+   [99]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_exec_multi_queue@priority.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][100] ([Intel XE#8377]) +13 other tests skip
+   [100]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_exec_multi_queue@priority.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][101] ([Intel XE#8364] / [Intel XE#8377]) +13 other tests skip
+   [101]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_multi_queue@priority.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][102] ([Intel XE#8364]) +13 other tests skip
+   [102]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_exec_multi_queue@priority.html
+
+  * igt@xe_exec_system_allocator@eu-fault-2m-range-device-host:
+    - bat-adlp-7:         NOTRUN -> [SKIP][103] ([Intel XE#4915]) +11 other tests skip
+   [103]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_system_allocator@eu-fault-2m-range-device-host.html
+
+  * igt@xe_exec_system_allocator@partial-munmap-cpu-fault:
+    - bat-atsm-2:         NOTRUN -> [SKIP][104] ([Intel XE#8379]) +11 other tests skip
+   [104]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_system_allocator@partial-munmap-cpu-fault.html
+
+  * igt@xe_huc_copy@huc_copy:
+    - bat-nvls-1:         NOTRUN -> [SKIP][105] ([Intel XE#8746])
+   [105]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_huc_copy@huc_copy.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][106] ([Intel XE#8746])
+   [106]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_huc_copy@huc_copy.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][107] ([Intel XE#255])
+   [107]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_huc_copy@huc_copy.html
+
+  * igt@xe_live_ktest@xe_bo:
+    - bat-ptl-1:          NOTRUN -> [SKIP][108] ([Intel XE#5775]) +2 other tests skip
+   [108]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_live_ktest@xe_bo.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][109] ([Intel XE#2229]) +2 other tests skip
+   [109]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_live_ktest@xe_bo.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][110] ([Intel XE#8792])
+   [110]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_bo.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][111] ([Intel XE#8792])
+   [111]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_bo.html
+
+  * igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:
+    - bat-ptl-vm:         NOTRUN -> [SKIP][112] ([Intel XE#5775]) +2 other tests skip
+   [112]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][113] ([Intel XE#7239]) +2 other tests skip
+   [113]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][114] ([Intel XE#8791] / [Intel XE#8792])
+   [114]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][115] ([Intel XE#2229] / [Intel XE#455]) +2 other tests skip
+   [115]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][116] ([Intel XE#2229]) +2 other tests skip
+   [116]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][117] ([Intel XE#8791] / [Intel XE#8792])
+   [117]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][118] ([Intel XE#5775]) +2 other tests skip
+   [118]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html
+
+  * igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:
+    - bat-bmg-2:          NOTRUN -> [SKIP][119] ([Intel XE#2229])
+   [119]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][120] ([Intel XE#2229])
+   [120]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][121] ([Intel XE#2229])
+   [121]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html
+
+  * igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit:
+    - bat-wcl-2:          NOTRUN -> [SKIP][122] ([Intel XE#9657])
+   [122]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][123] ([Intel XE#9657])
+   [123]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][124] ([Intel XE#9657])
+   [124]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][125] ([Intel XE#9657])
+   [125]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][126] ([Intel XE#9657])
+   [126]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][127] ([Intel XE#9657])
+   [127]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][128] ([Intel XE#9657])
+   [128]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-ptl-1:          NOTRUN -> [SKIP][129] ([Intel XE#9657])
+   [129]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-ptl-vm:         NOTRUN -> [SKIP][130] ([Intel XE#9657])
+   [130]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][131] ([Intel XE#9657])
+   [131]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html
+
+  * igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit:
+    - bat-atsm-2:         NOTRUN -> [SKIP][132] ([Intel XE#2229])
+   [132]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][133] ([Intel XE#7239]) +2 other tests skip
+   [133]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][134] ([Intel XE#8791])
+   [134]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][135] ([Intel XE#2229] / [Intel XE#5488])
+   [135]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][136] ([Intel XE#8791])
+   [136]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html
+
+  * igt@xe_mmap@vram:
+    - bat-ptl-1:          NOTRUN -> [SKIP][137] ([Intel XE#5776])
+   [137]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_mmap@vram.html
+    - bat-ptl-vm:         NOTRUN -> [SKIP][138] ([Intel XE#5776])
+   [138]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_mmap@vram.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][139] ([Intel XE#1416])
+   [139]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_mmap@vram.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][140] ([Intel XE#7243])
+   [140]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_mmap@vram.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][141] ([Intel XE#8747])
+   [141]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_mmap@vram.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][142] ([Intel XE#1008] / [Intel XE#5591])
+   [142]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_mmap@vram.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][143] ([Intel XE#8747])
+   [143]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_mmap@vram.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][144] ([Intel XE#1416])
+   [144]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_mmap@vram.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][145] ([Intel XE#5776])
+   [145]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_mmap@vram.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][146] ([Intel XE#7243])
+   [146]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_mmap@vram.html
+
+  * igt@xe_pat@pat-index-auto:
+    - bat-adlp-7:         NOTRUN -> [SKIP][147] ([Intel XE#8434])
+   [147]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-auto.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][148] ([Intel XE#8434])
+   [148]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-auto.html
+
+  * igt@xe_pat@pat-index-xe2:
+    - bat-atsm-2:         NOTRUN -> [SKIP][149] ([Intel XE#977])
+   [149]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xe2.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][150] ([Intel XE#977])
+   [150]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xe2.html
+
+  * igt@xe_pat@pat-index-xehpc:
+    - bat-ptl-vm:         NOTRUN -> [SKIP][151] ([Intel XE#5777] / [Intel XE#7590])
+   [151]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xehpc.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][152] ([Intel XE#1420] / [Intel XE#2838] / [Intel XE#7590])
+   [152]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xehpc.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][153] ([Intel XE#7247] / [Intel XE#7590])
+   [153]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][154] ([Intel XE#1420] / [Intel XE#7590])
+   [154]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][155] ([Intel XE#1420] / [Intel XE#7590])
+   [155]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xehpc.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][156] ([Intel XE#8748])
+   [156]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xehpc.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][157] ([Intel XE#2838] / [Intel XE#979])
+   [157]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xehpc.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][158] ([Intel XE#1420] / [Intel XE#2838] / [Intel XE#7590])
+   [158]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][159] ([Intel XE#1420] / [Intel XE#7590])
+   [159]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][160] ([Intel XE#8748])
+   [160]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][161] ([Intel XE#5777] / [Intel XE#7590])
+   [161]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][162] ([Intel XE#7247] / [Intel XE#7590])
+   [162]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xehpc.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][163] ([Intel XE#2838] / [Intel XE#979])
+   [163]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xehpc.html
+    - bat-ptl-1:          NOTRUN -> [SKIP][164] ([Intel XE#5777] / [Intel XE#7590])
+   [164]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xehpc.html
+
+  * igt@xe_pat@pat-index-xelp:
+    - bat-bmg-2:          NOTRUN -> [SKIP][165] ([Intel XE#2245] / [Intel XE#7590])
+   [165]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xelp.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][166] ([Intel XE#8743])
+   [166]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xelp.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][167] ([Intel XE#2245] / [Intel XE#7590])
+   [167]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][168] ([Intel XE#2245] / [Intel XE#7590])
+   [168]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xelp.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][169] ([Intel XE#7590] / [Intel XE#977])
+   [169]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xelp.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][170] ([Intel XE#8743])
+   [170]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xelp.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][171] ([Intel XE#5771] / [Intel XE#7590])
+   [171]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xelp.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][172] ([Intel XE#7242] / [Intel XE#7590])
+   [172]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xelp.html
+    - bat-ptl-1:          NOTRUN -> [SKIP][173] ([Intel XE#5771] / [Intel XE#7590])
+   [173]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xelp.html
+    - bat-ptl-vm:         NOTRUN -> [SKIP][174] ([Intel XE#5771] / [Intel XE#7590])
+   [174]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xelp.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][175] ([Intel XE#7242] / [Intel XE#7590])
+   [175]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xelp.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][176] ([Intel XE#7590] / [Intel XE#977])
+   [176]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xelp.html
+
+  * igt@xe_pat@pat-index-xelpg:
+    - bat-ptl-1:          NOTRUN -> [SKIP][177] ([Intel XE#5780] / [Intel XE#7590])
+   [177]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xelpg.html
+    - bat-ptl-vm:         NOTRUN -> [SKIP][178] ([Intel XE#5780] / [Intel XE#7590])
+   [178]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xelpg.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][179] ([Intel XE#7590] / [Intel XE#979])
+   [179]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xelpg.html
+    - bat-wcl-2:          NOTRUN -> [SKIP][180] ([Intel XE#7248] / [Intel XE#7590])
+   [180]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-bmg-2:          NOTRUN -> [SKIP][181] ([Intel XE#2236] / [Intel XE#7590])
+   [181]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-bmg-1:          NOTRUN -> [SKIP][182] ([Intel XE#2236] / [Intel XE#7590])
+   [182]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xelpg.html
+    - bat-nvls-1:         NOTRUN -> [SKIP][183] ([Intel XE#8745])
+   [183]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xelpg.html
+    - bat-adlp-7:         NOTRUN -> [SKIP][184] ([Intel XE#979])
+   [184]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xelpg.html
+    - bat-lnl-2:          NOTRUN -> [SKIP][185] ([Intel XE#2236] / [Intel XE#7590] / [Intel XE#979])
+   [185]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-bmg-vm:         NOTRUN -> [SKIP][186] ([Intel XE#2236] / [Intel XE#7590])
+   [186]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html
+    - bat-nvls-2:         NOTRUN -> [SKIP][187] ([Intel XE#8745])
+   [187]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-ptl-2:          NOTRUN -> [SKIP][188] ([Intel XE#5780] / [Intel XE#7590])
+   [188]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xelpg.html
+    - bat-wcl-1:          NOTRUN -> [SKIP][189] ([Intel XE#7248] / [Intel XE#7590])
+   [189]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xelpg.html
+    - bat-atsm-2:         NOTRUN -> [SKIP][190] ([Intel XE#979])
+   [190]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xelpg.html
+
+  * igt@xe_peer2peer@read@read-gpua-vram01-gpub-vram01-p2p:
+    - bat-bmg-3:          NOTRUN -> [SKIP][191] ([Intel XE#6566]) +3 other tests skip
+   [191]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-3/igt@xe_peer2peer@read@read-gpua-vram01-gpub-vram01-p2p.html
+
+  * igt@xe_sriov_flr@flr-vf1-clear:
+    - bat-lnl-2:          NOTRUN -> [SKIP][192] ([Intel XE#3342])
+   [192]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_sriov_flr@flr-vf1-clear.html
+    - bat-lnl-1:          NOTRUN -> [SKIP][193] ([Intel XE#3342])
+   [193]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_sriov_flr@flr-vf1-clear.html
+
+  
+  [Intel XE#1008]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1008
+  [Intel XE#1024]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1024
+  [Intel XE#1091]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1091
+  [Intel XE#1406]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406
+  [Intel XE#1416]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1416
+  [Intel XE#1420]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420
+  [Intel XE#1466]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1466
+  [Intel XE#1470]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/1470
+  [Intel XE#2134]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134
+  [Intel XE#2229]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229
+  [Intel XE#2233]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233
+  [Intel XE#2234]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234
+  [Intel XE#2235]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235
+  [Intel XE#2236]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236
+  [Intel XE#2245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245
+  [Intel XE#2434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434
+  [Intel XE#2482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482
+  [Intel XE#2489]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489
+  [Intel XE#2548]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548
+  [Intel XE#255]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/255
+  [Intel XE#261]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/261
+  [Intel XE#2838]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2838
+  [Intel XE#2849]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2849
+  [Intel XE#2850]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850
+  [Intel XE#2853]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/2853
+  [Intel XE#288]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/288
+  [Intel XE#3342]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3342
+  [Intel XE#3419]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419
+  [Intel XE#352]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/352
+  [Intel XE#455]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/455
+  [Intel XE#488]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/488
+  [Intel XE#4915]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/4915
+  [Intel XE#540]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/540
+  [Intel XE#5488]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5488
+  [Intel XE#5561]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5561
+  [Intel XE#5563]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5563
+  [Intel XE#5564]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5564
+  [Intel XE#5591]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5591
+  [Intel XE#5607]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5607
+  [Intel XE#5764]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764
+  [Intel XE#5765]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5765
+  [Intel XE#5766]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5766
+  [Intel XE#5769]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5769
+  [Intel XE#5771]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5771
+  [Intel XE#5773]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5773
+  [Intel XE#5775]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775
+  [Intel XE#5776]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5776
+  [Intel XE#5777]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5777
+  [Intel XE#5778]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5778
+  [Intel XE#5780]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5780
+  [Intel XE#5781]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5781
+  [Intel XE#5907]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/5907
+  [Intel XE#6314]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314
+  [Intel XE#6360]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6360
+  [Intel XE#6540]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540
+  [Intel XE#6566]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6566
+  [Intel XE#688]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/688
+  [Intel XE#7237]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7237
+  [Intel XE#7238]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7238
+  [Intel XE#7239]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7239
+  [Intel XE#7240]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7240
+  [Intel XE#7241]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7241
+  [Intel XE#7242]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7242
+  [Intel XE#7243]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7243
+  [Intel XE#7245]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7245
+  [Intel XE#7246]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7246
+  [Intel XE#7247]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7247
+  [Intel XE#7248]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7248
+  [Intel XE#7482]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482
+  [Intel XE#7590]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590
+  [Intel XE#7779]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/7779
+  [Intel XE#780]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/780
+  [Intel XE#782]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/782
+  [Intel XE#783]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/783
+  [Intel XE#784]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/784
+  [Intel XE#8265]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265
+  [Intel XE#829]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/829
+  [Intel XE#8364]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364
+  [Intel XE#8376]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8376
+  [Intel XE#8377]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8377
+  [Intel XE#8379]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8379
+  [Intel XE#8380]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8380
+  [Intel XE#8381]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8381
+  [Intel XE#8434]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8434
+  [Intel XE#8741]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8741
+  [Intel XE#8742]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8742
+  [Intel XE#8743]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8743
+  [Intel XE#8744]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8744
+  [Intel XE#8745]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8745
+  [Intel XE#8746]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8746
+  [Intel XE#8747]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8747
+  [Intel XE#8748]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8748
+  [Intel XE#8755]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8755
+  [Intel XE#8756]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8756
+  [Intel XE#8757]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8757
+  [Intel XE#8758]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8758
+  [Intel XE#8759]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8759
+  [Intel XE#8761]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8761
+  [Intel XE#8773]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8773
+  [Intel XE#8777]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8777
+  [Intel XE#8783]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8783
+  [Intel XE#8784]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8784
+  [Intel XE#8791]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8791
+  [Intel XE#8792]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/8792
+  [Intel XE#929]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/929
+  [Intel XE#947]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/947
+  [Intel XE#9657]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657
+  [Intel XE#977]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/977
+  [Intel XE#979]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/979
+  [i915#1836]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836
+  [i915#6077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9248 -> IGTPW_16343
+  * Linux: xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe -> xe-6397-800b8d4df8f4cdc8de3189daabe4cd8789a13b4e
+
+  IGTPW_16343: 16343
+  IGT_9248: 9248
+  xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe
+  xe-6397-800b8d4df8f4cdc8de3189daabe4cd8789a13b4e: 800b8d4df8f4cdc8de3189daabe4cd8789a13b4e
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/index.html
+
+--===============5769189842682368450==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/xe_exec_system_allocator: Fix mem/file leakage in backed</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181870/">https://patchwork.freedesktop.org/series/181870/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9248_BAT -&gt; XEIGTPW_16343_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (0 -&gt; 15)</h2>
+<p>Additional (15): bat-bmg-1 bat-lnl-2 bat-lnl-1 bat-ptl-2 bat-ptl-vm bat-ptl-1 bat-bmg-vm bat-atsm-2 bat-bmg-3 bat-wcl-1 bat-wcl-2 bat-bmg-2 bat-nvls-1 bat-nvls-2 bat-adlp-7 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in XEIGTPW_16343_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@fbdev@eof:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@fbdev@eof.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5773">Intel XE#5773</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@info:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@nullptr:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@fbdev@nullptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@fbdev@nullptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2134">Intel XE#2134</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@write:</p>
+<ul>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7241">Intel XE#7241</a>) +4 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@fbdev@write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8742">Intel XE#8742</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5765">Intel XE#5765</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1466">Intel XE#1466</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7245">Intel XE#7245</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2233">Intel XE#2233</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8757">Intel XE#8757</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8757">Intel XE#8757</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1466">Intel XE#1466</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5765">Intel XE#5765</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7245">Intel XE#7245</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@invalid-set-prop-any:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_addfb_basic@invalid-set-prop-any.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077">i915#6077</a>) +30 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1024">Intel XE#1024</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/782">Intel XE#782</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/947">Intel XE#947</a>) +5 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-legacy:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_cursor_legacy@basic-flip-after-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2489">Intel XE#2489</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3419">Intel XE#3419</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-before-cursor-varying-size:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_cursor_legacy@basic-flip-before-cursor-varying-size.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5766">Intel XE#5766</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8759">Intel XE#8759</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5907">Intel XE#5907</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1024">Intel XE#1024</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/784">Intel XE#784</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/947">Intel XE#947</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8265">Intel XE#8265</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-dpms:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_flip@basic-flip-vs-dpms.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_flip@basic-flip-vs-dpms.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8756">Intel XE#8756</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8783">Intel XE#8783</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-modeset:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5769">Intel XE#5769</a>) +3 other tests skip</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7240">Intel XE#7240</a>) +3 other tests skip</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_flip@basic-flip-vs-modeset.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2482">Intel XE#2482</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-connector-state:</p>
+<ul>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_force_connector_basic@force-connector-state.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/352">Intel XE#352</a>) +2 other tests skip</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_force_connector_basic@force-connector-state.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/352">Intel XE#352</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@basic:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5781">Intel XE#5781</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7246">Intel XE#7246</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2434">Intel XE#2434</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6314">Intel XE#6314</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8761">Intel XE#8761</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8773">Intel XE#8773</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2548">Intel XE#2548</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7779">Intel XE#7779</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1024">Intel XE#1024</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/783">Intel XE#783</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/947">Intel XE#947</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_hdmi_inject@inject-audio:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_hdmi_inject@inject-audio.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/540">Intel XE#540</a>) +3 other tests skip</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@kms_hdmi_inject@inject-audio.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1470">Intel XE#1470</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2853">Intel XE#2853</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_hdmi_inject@inject-audio.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1470">Intel XE#1470</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2853">Intel XE#2853</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@compare-crc-sanitycheck-xr24:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-xr24.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2235">Intel XE#2235</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@hang-read-crc:</p>
+<ul>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_pipe_crc_basic@hang-read-crc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7237">Intel XE#7237</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@nonblocking-crc:</p>
+<ul>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_pipe_crc_basic@nonblocking-crc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8755">Intel XE#8755</a>) +13 other tests skip</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_pipe_crc_basic@nonblocking-crc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/829">Intel XE#829</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836">i915#1836</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_prop_blob@basic:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_prop_blob@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/780">Intel XE#780</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-cursor-plane-move:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@kms_psr@psr-cursor-plane-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/929">Intel XE#929</a>) +2 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@kms_psr@psr-cursor-plane-move.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8758">Intel XE#8758</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8784">Intel XE#8784</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-page-flip:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@kms_psr@psr-primary-page-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1024">Intel XE#1024</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/947">Intel XE#947</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1406">Intel XE#1406</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5778">Intel XE#5778</a>) +2 other tests skip</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2234">Intel XE#2234</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2850">Intel XE#2850</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@sriov_basic@enable-vfs-autoprobe-off:</p>
+<ul>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@sriov_basic@enable-vfs-autoprobe-off.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1091">Intel XE#1091</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2849">Intel XE#2849</a>) +1 other test skip</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@sriov_basic@enable-vfs-autoprobe-off.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1091">Intel XE#1091</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2849">Intel XE#2849</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_ccs@block-copy-compressed:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_ccs@block-copy-compressed.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/455">Intel XE#455</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/488">Intel XE#488</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5607">Intel XE#5607</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_compute_preempt@compute-preempt:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_compute_preempt@compute-preempt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6360">Intel XE#6360</a>) +1 other test skip</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_compute_preempt@compute-preempt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8380">Intel XE#8380</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-beng-small:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_evict@evict-beng-small.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/261">Intel XE#261</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5564">Intel XE#5564</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>) +9 other tests skip</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_evict@evict-beng-small.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540">Intel XE#6540</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>) +11 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_evict@evict-beng-small.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8777">Intel XE#8777</a>) +9 other tests skip</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_evict@evict-beng-small.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764">Intel XE#5764</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-beng-small-cm:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_evict@evict-beng-small-cm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764">Intel XE#5764</a>) +11 other tests skip</li>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_evict@evict-beng-small-cm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5764">Intel XE#5764</a>) +11 other tests skip</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_evict@evict-beng-small-cm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6540">Intel XE#6540</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-beng-small-multi-vm:</p>
+<ul>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_evict@evict-beng-small-multi-vm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8777">Intel XE#8777</a>) +9 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-small-external-cm:</p>
+<ul>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_evict@evict-small-external-cm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7238">Intel XE#7238</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict@evict-small-multi-vm:</p>
+<ul>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_evict@evict-small-multi-vm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7238">Intel XE#7238</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd:</p>
+<ul>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8744">Intel XE#8744</a>) +1 other test skip</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5563">Intel XE#5563</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/688">Intel XE#688</a>) +1 other test skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_evict_ccs@evict-overcommit-parallel-nofree-samefd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8744">Intel XE#8744</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@no-exec-parallel-basic:</p>
+<ul>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_exec_balancer@no-exec-parallel-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@no-exec-virtual-basic:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_exec_balancer@no-exec-virtual-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_exec_balancer@no-exec-virtual-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8741">Intel XE#8741</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-cm-virtual-userptr:</p>
+<ul>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_exec_balancer@twice-cm-virtual-userptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-parallel-basic:</p>
+<ul>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_exec_balancer@twice-parallel-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-parallel-userptr:</p>
+<ul>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_exec_balancer@twice-parallel-userptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-virtual-basic:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_exec_balancer@twice-virtual-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-virtual-rebind:</p>
+<ul>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_exec_balancer@twice-virtual-rebind.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_balancer@twice-virtual-userptr-invalidate:</p>
+<ul>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_exec_balancer@twice-virtual-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8741">Intel XE#8741</a>) +17 other tests skip</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_balancer@twice-virtual-userptr-invalidate.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7482">Intel XE#7482</a>) +17 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@invalid-va:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_fault_mode@invalid-va.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8381">Intel XE#8381</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@twice-userptr-invalidate-imm:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_fault_mode@twice-userptr-invalidate-imm.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/288">Intel XE#288</a>) +32 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_fault_mode@twice-userptr-invalidate-prefetch:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_fault_mode@twice-userptr-invalidate-prefetch.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/288">Intel XE#288</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5561">Intel XE#5561</a>) +33 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8376">Intel XE#8376</a>) +3 other tests skip</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_mix_modes@exec-spinner-interrupted-dma-fence.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8376">Intel XE#8376</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@exec-sanity:</p>
+<ul>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_exec_multi_queue@exec-sanity.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-basic:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_exec_multi_queue@many-queues-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-basic-smem:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_exec_multi_queue@many-queues-basic-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_exec_multi_queue@many-queues-basic-smem.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8377">Intel XE#8377</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-preempt-mode-close-fd:</p>
+<ul>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_exec_multi_queue@many-queues-preempt-mode-close-fd.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-preempt-mode-userptr:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_multi_queue@many-queues-preempt-mode-userptr.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@many-queues-priority:</p>
+<ul>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_exec_multi_queue@many-queues-priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_exec_multi_queue@many-queues-priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_multi_queue@priority:</p>
+<ul>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8377">Intel XE#8377</a>) +13 other tests skip</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8377">Intel XE#8377</a>) +13 other tests skip</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_exec_multi_queue@priority.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8364">Intel XE#8364</a>) +13 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_system_allocator@eu-fault-2m-range-device-host:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_exec_system_allocator@eu-fault-2m-range-device-host.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/4915">Intel XE#4915</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_exec_system_allocator@partial-munmap-cpu-fault:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_exec_system_allocator@partial-munmap-cpu-fault.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8379">Intel XE#8379</a>) +11 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_huc_copy@huc_copy:</p>
+<ul>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_huc_copy@huc_copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8746">Intel XE#8746</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_huc_copy@huc_copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8746">Intel XE#8746</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_huc_copy@huc_copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/255">Intel XE#255</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_live_ktest@xe_bo.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775">Intel XE#5775</a>) +2 other tests skip</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_live_ktest@xe_bo.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>) +2 other tests skip</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_bo.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8792">Intel XE#8792</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_bo.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8792">Intel XE#8792</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit:</p>
+<ul>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775">Intel XE#5775</a>) +2 other tests skip</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7239">Intel XE#7239</a>) +2 other tests skip</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8791">Intel XE#8791</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8792">Intel XE#8792</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/455">Intel XE#455</a>) +2 other tests skip</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>) +2 other tests skip</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8791">Intel XE#8791</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8792">Intel XE#8792</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_live_ktest@xe_bo@xe_bo_evict_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5775">Intel XE#5775</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_live_ktest@xe_bo@xe_ccs_migrate_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit:</p>
+<ul>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_live_ktest@xe_migrate@xe_migrate_access_memory_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/9657">Intel XE#9657</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7239">Intel XE#7239</a>) +2 other tests skip</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8791">Intel XE#8791</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2229">Intel XE#2229</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5488">Intel XE#5488</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_live_ktest@xe_migrate@xe_validate_ccs_kunit.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8791">Intel XE#8791</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_mmap@vram:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5776">Intel XE#5776</a>)</li>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5776">Intel XE#5776</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1416">Intel XE#1416</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7243">Intel XE#7243</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8747">Intel XE#8747</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1008">Intel XE#1008</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5591">Intel XE#5591</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8747">Intel XE#8747</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1416">Intel XE#1416</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5776">Intel XE#5776</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_mmap@vram.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7243">Intel XE#7243</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-auto:</p>
+<ul>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-auto.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8434">Intel XE#8434</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-auto.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8434">Intel XE#8434</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xe2:</p>
+<ul>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xe2.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/977">Intel XE#977</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xe2.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/977">Intel XE#977</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xehpc:</p>
+<ul>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5777">Intel XE#5777</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2838">Intel XE#2838</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7247">Intel XE#7247</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8748">Intel XE#8748</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2838">Intel XE#2838</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2838">Intel XE#2838</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/1420">Intel XE#1420</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8748">Intel XE#8748</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5777">Intel XE#5777</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7247">Intel XE#7247</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2838">Intel XE#2838</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xehpc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5777">Intel XE#5777</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelp:</p>
+<ul>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8743">Intel XE#8743</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2245">Intel XE#2245</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/977">Intel XE#977</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8743">Intel XE#8743</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5771">Intel XE#5771</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7242">Intel XE#7242</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5771">Intel XE#5771</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5771">Intel XE#5771</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7242">Intel XE#7242</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xelp.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/977">Intel XE#977</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_pat@pat-index-xelpg:</p>
+<ul>
+<li>bat-ptl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-1/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5780">Intel XE#5780</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-ptl-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-vm/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5780">Intel XE#5780</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+<li>bat-wcl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7248">Intel XE#7248</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-bmg-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-1/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-nvls-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-1/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8745">Intel XE#8745</a>)</li>
+<li>bat-adlp-7:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-adlp-7/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+<li>bat-bmg-vm:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-vm/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/2236">Intel XE#2236</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-nvls-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-nvls-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/8745">Intel XE#8745</a>)</li>
+<li>bat-ptl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-ptl-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/5780">Intel XE#5780</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-wcl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-wcl-1/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7248">Intel XE#7248</a> / <a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/7590">Intel XE#7590</a>)</li>
+<li>bat-atsm-2:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-atsm-2/igt@xe_pat@pat-index-xelpg.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/979">Intel XE#979</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_peer2peer@read@read-gpua-vram01-gpub-vram01-p2p:</p>
+<ul>
+<li>bat-bmg-3:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-bmg-3/igt@xe_peer2peer@read@read-gpua-vram01-gpub-vram01-p2p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6566">Intel XE#6566</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@xe_sriov_flr@flr-vf1-clear:</p>
+<ul>
+<li>bat-lnl-2:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-2/igt@xe_sriov_flr@flr-vf1-clear.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3342">Intel XE#3342</a>)</li>
+<li>bat-lnl-1:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16343/bat-lnl-1/igt@xe_sriov_flr@flr-vf1-clear.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/3342">Intel XE#3342</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9248 -&gt; IGTPW_16343</li>
+<li>Linux: xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe -&gt; xe-6397-800b8d4df8f4cdc8de3189daabe4cd8789a13b4e</li>
+</ul>
+<p>IGTPW_16343: 16343<br />
+  IGT_9248: 9248<br />
+  xe-6391-28c99edb8b3f9605c3f094523b09a2b2c20dbcfe: 28c99edb8b3f9605c3f094523b09a2b2c20dbcfe<br />
+  xe-6397-800b8d4df8f4cdc8de3189daabe4cd8789a13b4e: 800b8d4df8f4cdc8de3189daabe4cd8789a13b4e</p>
+
+</body>
+</html>
+
+--===============5769189842682368450==--
