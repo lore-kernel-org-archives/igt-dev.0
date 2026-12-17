@@ -2,64 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7412606A329
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 12:33:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A152F606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 12:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=icrE7K78
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLRcm0uP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6C47710EFD7;
-	Thu, 17 Dec 2026 12:33:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED45510EFD7
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 12:32:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 520A6112CF1;
+	Thu, 17 Dec 2026 12:35:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91C2A112FE8
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 12:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797510740; x=1829046740;
+ t=1797510837; x=1829046837;
  h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=1ETbMSJ+E4XoEcEm/1XypXZDVllb0TGpiBbWqDqVrjM=;
- b=icrE7K78grShEjtgcm/SRsvD3A16PyrrUAGqjDAKGkegsT0yVciB7umw
- YQWsWxmGsKhX06rZUZDC3qT7Pzfq16yEJYiYdaj5fI0mQ/dXtKvd5VKJ2
- d2D0Ez0mHcijXokr98KTlZvWS3wqiReaQrLOKVfqL8zXsA4DWcIfmSU5L
- HwDqTmoZlZQdDTpT9GVqgYv9td2wgu+YhHOaK7mRWGCasPtZrwGqY2m6I
- V9/x7AHe7ahXv4Wzw16iY9ymY63X01yzp2xQXH1QUI6wIGPiFTLAw6wCT
- AOt6piKTn0PyTrBlt7eX7jRr8HHy7ksy5kLLA/Haw2835IukcOdkyj5pd g==;
-X-CSE-ConnectionGUID: z3QH4PPHR2W0c9TTIHVnoA==
-X-CSE-MsgGUID: YlBlHzWVSR+/3ffJVkQrQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6555418"
+ mime-version:in-reply-to;
+ bh=elkIYeIreODnhpbP0DSyNA8ZeaQtr3+laCGE9mvHnHI=;
+ b=fLRcm0uPsHwVa80rNzTkoHXkqzq6cT/5X2R8eQPR6/BkGV+KOw/ZmQGU
+ yGsG+XYj7/vK6zed2QZv3RjOdJ6ifEKl+GwCsl4OLEJdw6zN8GV2VP7fm
+ uRXKZBsQEgWZvUiJ8kPqcfisiYn7S91Yum27v0YibOwHejWdtwqRtJop0
+ NFZg1OBfYBCPFgLO6IA1KLnMVG3VRBraz/4jjv603ufi/7ujyIJK3MYHi
+ LYI9T2ONLzulJs2I30tjWghJbBoOfXh54/f/j7IlVrv4GnTleERyhtyrS
+ p0YltehYeWkA7lgJ4uZIMdhtYH6CSCPlLEaQcY2BWn+vVkwCtAH6rIRBu w==;
+X-CSE-ConnectionGUID: FRzYNhsqQLSCR76FD+J2Og==
+X-CSE-MsgGUID: vzZ78J9vTyS2yXGkt0ZcVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6640742"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6555418"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 04:32:20 -0800
-X-CSE-ConnectionGUID: kegjagTwReqS+4RAG7QpOg==
-X-CSE-MsgGUID: AdcOIwNVT76KuTlIfftQdQ==
+   d="scan'208";a="6640742"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 04:33:53 -0800
+X-CSE-ConnectionGUID: T+xjoJq3R3+VmB9jNH++ug==
+X-CSE-MsgGUID: Qoq4LmsLQxeZ8WChv/9VrA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17721695"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17777652"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 04:32:19 -0800
-Date: Thu, 17 Dec 2026 13:32:02 +0100
+ 17 Dec 2026 04:33:52 -0800
+Date: Thu, 17 Dec 2026 13:33:49 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-To: "Bernatowicz, Marcin" <marcin.bernatowicz@linux.intel.com>
-Cc: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>, 
- igt-dev@lists.freedesktop.org, jakub1.kolakowski@intel.com
-Subject: Re: [PATCH i-g-t] tests/intel/xe_exec_reset: Wait for async GT reset
- before exiting
-Message-ID: <uqkpzucr3mwgbcwxef6dlhvgwcm5xjkx2ajmybk7abivvv3g4q@sjr32eggkuii>
+To: igt-dev@lists.freedesktop.org
+Cc: Zongyao Bai <zongyao.bai@intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>
+Subject: Re: [PATCH] tests/intel/xe_exec_system_allocator: skip evict
+ subtests without VRAM
+Message-ID: <e4p3vvwzh5wlfz25tvug2zabiapxldxlvbdvevblcitzyxhg5l@qhzfo3w252z6>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
- "Bernatowicz, Marcin" <marcin.bernatowicz@linux.intel.com>,
- Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>, 
- igt-dev@lists.freedesktop.org, jakub1.kolakowski@intel.com
-References: <20261215162003.3822637-1-marcin.bernatowicz@linux.intel.com>
- <20261216103546.w5r7vfcqrbruaruw@intel.com>
- <48d3f31e-4d20-4fc8-9085-044657425744@linux.intel.com>
+ igt-dev@lists.freedesktop.org, Zongyao Bai <zongyao.bai@intel.com>, 
+ Matthew Brost <matthew.brost@intel.com>
+References: <20261215222630.3019482-1-zongyao.bai@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <48d3f31e-4d20-4fc8-9085-044657425744@linux.intel.com>
+In-Reply-To: <20261215222630.3019482-1-zongyao.bai@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,66 +74,57 @@ X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bernatowicz,,
-On 2026-12-16 at 12:28:42 +0100, Bernatowicz, Marcin wrote:
+Hi Zongyao,
+On 2026-12-15 at 14:26:30 -0800, Zongyao Bai wrote:
+> The evict-* and processes-evict-* subtests size their allocations from
+> the VRAM size to force eviction.  Without VRAM that size is zero, nothing
+> is allocated and the subtests pass without testing anything.
 > 
-> On 12/16/2026 11:35 AM, Piotr Piórkowski wrote:
-> > Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-15 17:20:03 +0100]:
-> > > The gt_reset() helper periodically queues asynchronous GT resets.
-> > > After its threads are joined, the final reset may still be queued or
-> > > running when the test exits, which may impact subsequent tests.
-> > > 
-> > > Issue a synchronous reset after joining the threads to wait for the GT
-> > > reset worker to finish. This may trigger an extra reset if none is
-> > > pending, but leaves none pending on test exit. Skip this for
-> > > RESET_SYNC_MODE, where resets are already synchronous, and
-> > > FAULT_INJECT_STRESS, which may wedge the device.
-> > > 
-> > > Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9975
-> > > Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-> > > Suggested-by: Piotr Piorkowski <piotr.piorkowski@intel.com>
-> > > Cc: Jakub Kolakowski <jakub1.kolakowski@intel.com>
-> > > Cc: Piotr Piorkowski <piotr.piorkowski@intel.com>
-> > Nit: Suggested-by usually goes before Signed-off-by.
-> Ok
+> Skip them when the device has no VRAM, as the other eviction tests do.
+> 
+> Signed-off-by: Zongyao Bai <zongyao.bai@intel.com>
 
-Applied with this and few other moves, thanks!
-
+Applied, thanks!
 
 Regards,
 Kamil
 
-> > 
-> > > ---
-> > >   tests/intel/xe_exec_reset.c | 3 +++
-> > >   1 file changed, 3 insertions(+)
-> > > 
-> > > diff --git a/tests/intel/xe_exec_reset.c b/tests/intel/xe_exec_reset.c
-> > > index 2dda4a907..923df21ca 100644
-> > > --- a/tests/intel/xe_exec_reset.c
-> > > +++ b/tests/intel/xe_exec_reset.c
-> > > @@ -1031,6 +1031,9 @@ gt_reset(int fd, int gt, int n_threads, int n_sec, unsigned int flags)
-> > >   	for (i = 0; i < n_threads; i++)
-> > >   		pthread_join(threads[i].thread, NULL);
-> > > +	if (!(flags & (FAULT_INJECT_STRESS | RESET_SYNC_MODE)))
-> > > +		xe_force_gt_reset_sync(fd, gt);
-> > > +
-> > This looks good. force_reset_sync doesn't queue a new reset if one is
-> > already in flight, and then waits for the reset worker, so the last
-> > async reset is always done before the test exits.
-> > 
-> > Optional: if the test fails before this point, the pending reset can
-> > still leak into the next test. Doing the sync reset from an exit handler
-> > would cover that too, but it's not needed for the CI failure this fixes.
-> Thanks! Kept it inline since it covers the CI failure. A handler would also
-> cover the failure path,
-> but it's a bit more work (statics, non-asserting reset, stopping the reset
-> thread first),
-> so happy to do it as a follow-up.
-> > 
-> > Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-> > >   	igt_info("number of resets %d, submissions %d, submit fails %d vm_recreate %d\n",
-> > >   		 num_reset, num_submit, num_submit_fail, num_vm_recreate);
-> > > -- 
-> > > 2.53.0
-> > > 
+
+> ---
+>  tests/intel/xe_exec_system_allocator.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tests/intel/xe_exec_system_allocator.c b/tests/intel/xe_exec_system_allocator.c
+> index 55e06aa2a..538c10fcf 100644
+> --- a/tests/intel/xe_exec_system_allocator.c
+> +++ b/tests/intel/xe_exec_system_allocator.c
+> @@ -2880,18 +2880,24 @@ int igt_main()
+>  				    CPU_FAULT_SAME_PAGE);
+>  
+>  	for (const struct section *s = esections; s->name; s++) {
+> -		igt_subtest_f("evict-%s", s->name)
+> +		igt_subtest_f("evict-%s", s->name) {
+> +			igt_require(xe_has_vram(fd));
+> +
+>  			xe_for_each_engine(fd, hwe) {
+>  				many_allocs(fd, hwe,
+>  					    xe_visible_vram_size(fd, hwe->gt_id),
+>  					    SZ_8M, SZ_1M, NULL, s->flags);
+>  				break;
+>  			}
+> +		}
+>  	}
+>  
+>  	for (const struct section *s = esections; s->name; s++) {
+> -		igt_subtest_f("processes-evict-%s", s->name)
+> +		igt_subtest_f("processes-evict-%s", s->name) {
+> +			igt_require(xe_has_vram(fd));
+> +
+>  			processes_evict(fd, SZ_8M, SZ_1M, s->flags);
+> +		}
+>  	}
+>  
+>  	for (const struct section *s = msections; s->name; s++) {
+> -- 
+> 2.43.0
+> 
