@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358B9606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 21:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA234606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 21:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hJxLrC0X
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f8bYjuTA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D41FA10F09C;
-	Thu, 17 Dec 2026 21:23:51 +0000 (UTC)
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com
- [209.85.160.175])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C166A10F09C
+	by gabe.freedesktop.org (Postfix) with ESMTP id 712641133DD;
+	Thu, 17 Dec 2026 21:24:54 +0000 (UTC)
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com
+ [209.85.160.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C9AE010F0B8
  for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 21:22:41 +0000 (UTC)
-Received: by mail-qt1-f175.google.com with SMTP id
- d75a77b69052e-5605ae666fcso66641cf.1
+Received: by mail-qt1-f169.google.com with SMTP id
+ d75a77b69052e-55df91cf1e0so120121cf.0
  for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 13:22:41 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; t=1797542561; cv=none;
  d=google.com; s=arc-20260327;
- b=pDJjqmwfGkfX5N2KpEmQ6vgssvBooQM7hDA9kM/HXMmgSBOEdDtN1lTGRUENNuJvrk
- 82lQxGXLXET4FGYsh7AswBKvCYUu4PfhhtrzUr5oS2KBS5PQjC4sP01r/+BGmFALNd/M
- OC0PSheogL06SYGyfkbNpqSVLEmCFeQTWkqNhl8ivgB2FI9Ajmc7W0DYU/UwSMAqzM5+
- vwXdhNbQjuYWP+MZ06zXgRr9M83hP7oKG43drK6In4bpL2Bt3suIBGM8SpkAOHgzfbZ8
- uXc2L5ivB8CTS2lm1MEoDWVINWnzDaP8CqGnbsUz/52/g7XEfWpo5OSiGxLWgcqj6/lr
- NrXQ==
+ b=FpBk7rW9AwJuJcBSQGCIl6K6kjz5A92BQZBSDvbNcazQTBLoT7JP7zDyBN9UnKrV6T
+ HxK3LUPeDMm7LMoJKBRH15MXIHz1yfDKheLObACysBgUAyFBnGOOHD/RdzErApr9oX7G
+ sSyFXgroeq2bRVe6B+LMjyFG61/1zTHi6qWzCPGBn1XRARyyLS2u/Ml1TzrQ2YEmw1Dj
+ dPNCEkiluGcps5nighQXQ5vKEIoEUT7fG+oPJjtZApqPNnp8hFGxC1ZVPsgUjwcX5xzY
+ Iol3NvlgigXEnlyPEDndBqo87rhUNVLck3P7WTsNNdjuf2dwFit8ZH3d1oUQM8cvuJvJ
+ B1rQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=r+bZp2fw5FY0VyuqLclZA1lE9H0eD/jxO93LYSUJIoE=;
+ bh=qOdGJVIKhLAf3kAl27PdgkUPmrPQlNB+KSK3V1aEQ+Y=;
  fh=GT2caCyQl2dgMORzzuRraWHbP4qDQ/nbT6815916rQU=;
- b=pEhf4Fb23+81GFOuqu27uxx7mk0eAsPWAm0WPOyjKS2taU9zbexbSF2ldTJB1a3DYf
- 7L23o13Kxov1Sf8JzOcBZrVMq8JKiHFPjULxaQD0zIE0USJrzb5LY+8P07acWuNGVZw1
- CFDztUDRgiCpxdoQ1i3IjV/r6hh1m7oOd6NnqWRq8JznEtfzFxryHdna5ytL5g75borN
- E2+UnTNPdUH5CKazdcEoOhFsoYm3B9/AQRoq150MrCBjJY5vZBOp/c96WHi0O6fOJhT3
- VCx6BraC8MJCuja56n8WNwiHmEyl4WFHrDngb/9X1RzmXJzsYgK+XXvKCVkbBl3M1ux0
- br2Q==; darn=lists.freedesktop.org
+ b=D7HtK+j6Iz5KZktWpiJJoAhIlDkWgUS1f0gEZKwjO++8pGl6iiVoOxCCsWAMcVSFEG
+ 8U2TXbVsV35f52okKvEq/nXEFybn5wmjfCK868yUfsj4y/PmKrlGnr4H89vYeeuQhE2j
+ zcoVXWNntvhbxoKIVRGk7PtgBsJKLRkogUPbj1SR/QJcMgh7Vk4Msgcc8rR5f1vgAQh8
+ UTPwYSinW6fJw/8tLysMbD/GLQPJaqDCVWHsGMT0jSYcEa8Xs6BxJuV+zF89ufERkvc5
+ 7qWKbGI591sUUt6pEsw1734wQtAaHg9o0aUEIz3MBpYqvvT/MrWBI/fkP0vqTjSUvJ9j
+ ldaQ==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=google.com; s=20260707; t=1797542561; x=1798147361;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=r+bZp2fw5FY0VyuqLclZA1lE9H0eD/jxO93LYSUJIoE=;
- b=hJxLrC0XnMSyxpRtakKx9lWAnWH/8Ozuk2EarWSR4IdhSGA8vq7nJ4vXeS+Ekeh9i2
- NGmKLs3Yu9gIFyQHVjKY60nY6rp9PDtHXcNVDtjp+kyI2Y5dOxYxyTzuhBfwG+SwLwRb
- 8M3+Yr1e/r4P+vx1JItAOASbPCEGZdzJisfZ8TlCBetNgHCXJqTTUtw3zG3+5V0n/Mu1
- odufkJvOR47pgu4JPFbUZ7clHo4ys6G6k97lxKM14D3TqciJUH7SezYAaDrIkHJM2Xmo
- qQiUTyojAJxpOeMIEiPBVV76tkJ5MtB4asQPWqkch4SVPhZLelKOnwArbrWyedT7XHhu
- Wx7w==
+ :content-type; bh=qOdGJVIKhLAf3kAl27PdgkUPmrPQlNB+KSK3V1aEQ+Y=;
+ b=f8bYjuTAjr1F1KLcK5fz/z6Pu2ZCxKOvGSChZm3KmCyL+MvjEwKqo95HkYvBHkr+ce
+ fhWcT3D5IfVzPjMtbg+CavtwdJR9lW4gCX5OqAbMdebjjgpGCB1OAC6ljoh7lNmxJjDg
+ fNtU/HNZryzQkOnLT0Cz2LYr/Clp0TMNwRDMwCqCOAqt3mElFznb1o3vcOEnClXYxAhx
+ lJuN5lj2GkRYwrkaOU5oC/M+xSVeugO7RIKAC+9AaAUEBc6xTxK8VbN9QcME8ceQXoji
+ Freus4tJryjmMU+O0dhILVWEWyHeCGJcPiK7NqARMAoQ/sVYN9TC96LpMoaf0ghIe2+I
+ /qyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797542561; x=1798147361;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=r+bZp2fw5FY0VyuqLclZA1lE9H0eD/jxO93LYSUJIoE=;
- b=Hdwavxl9rNexXDY2qpK4QyomVwOuklE3o+uwTBBjv9s117VgPh34H0dDujSsgyH8UE
- VLsp6jTVBkiGYkDR1S5Vk/ubvmZJqMtRjOf+piGy+QVeuBwoYAGKeeOLLd9ffkPEpepy
- FRr0hS2TdalTHj6LoGKyJu7d2Y1rCh+hwF/ii54hwTkWQlSFnT6Qhn5K9JsSXXAhRgNl
- 4Ms85FiDuw/jPGQ2Pwd5vwNtJUgP751yLgpGcSbg15mUTSpYwXF7zONquvkKnHPWMP5M
- ak3jEUwhzE4HW60+3mu968hYerW0kMyZ0P51hJoqW8NB719MT70Je34yONnq0qJYw52x
- u52g==
-X-Gm-Message-State: AB4q+uG/IYgHtKlz3fhXHe/XXdm4FS0KqR6rU/0+oppB7MNZz7i6wJxh
- POIU8CivUKuo+WbrAcLnltkD8gdJAxkuaK9fs/1jRYssGIpm1QNKIinKPJ0lGpZUSxmZWV4DdQM
- ib7OnSkJOYsRZ9eDzz8ePkduF0+XaHc9MaKZ+mdF+
-X-Gm-Gg: AZFdTZdROSZNwFsONZZtk6L7ev1RmSxxAyLs5qGHCexAoR7c7neB4zDSJtWdy6R8TpB
- k9QXonK2SZkDOEJGdzY3UrwTLFKheZQJmvY4T35PwKxwLWqhqtAXd5aEldiAbNQthhHbWRI8L98
- F8uUXmTaA7U4mEdyEo5zugNuSj1CU/jY2Yiagd2p/swY2XMMLbqBm7PJxuKrXtp6pdejqCC2Al5
- Xs8T4cZF7nachAOQw1L0FOYwiwyfH50xdwMIHm9WTBtiDSKMQabdi95IshhLpI1/CnYD9YhlQUX
- zZIfWrM3+61d7NJV7adI1YQUKLG+Xg/rPmfeQH8VrjylwNsxb00mZCiioqRYwsrDe3FQVWrVK/I
- fCX4valmT/jwYKGySFaGgPORluCrqRryn99NWI40vNUu7sTKDpwF469DCJwnH2yQtgMi2ccDj7n
- jQ72L/gXZ7cEfNkGFG2VixQtmsdMSnN6JZnx3nVjaqcQ==
-X-Received: by 2002:a05:622a:1f08:b0:560:3cdd:d10c with SMTP id
- d75a77b69052e-5605c334616mr2220661cf.13.1797542560358; Thu, 17 Dec 2026
+ bh=qOdGJVIKhLAf3kAl27PdgkUPmrPQlNB+KSK3V1aEQ+Y=;
+ b=c7o7/0BN5/n5LGcBd9Cd81yNhivbXdV8mVH5RJJC+kgBu7gYRIbSnZjGoFNN2CqaMU
+ S/bOkiyrHug2jqmfz76EXHVCwPMDs9bMWsng4fXt0ggbRoJV+SX4mJpNY/V06bqBlkAa
+ N1Iq5GUsoBPw/e/SZPgQ1MWhaUvK79VBDz/WdW0wldeFtP7ZM6qeVBzzq1OEoZ8tl55u
+ k+i77/TzmJ1PnFoqmq7hstkBmprxk3yE8MIsFYdRhGyBQWIm7/dZgqtW2hHQnSvkGa3z
+ eZd4NaH+Q4FpeVN/CUdePbSEfAe+1bE9EQoZh1l5MsxxXt7Qak37JMRChAdvDMyBis86
+ DoRg==
+X-Gm-Message-State: AB4q+uG/a2WlJLAEJ9pRVWTNqeqNvPlAmYKRxaGlB+EjoRPYdsdiw65Z
+ L1v7P3Bn5tWoJ6NUFAfJ3JMviKhQbWPJc3eZqGuv4eWz4g4Cyh294pYSV1gumB3DSC6Q0xglo3I
+ p0c5ZQb/6tHh15iQyN9BHNyxAMW+Tf27hYFUAbf7TR8ZMdIsygfsSmV2k
+X-Gm-Gg: AZFdTZcAqoRIGOdoihWmdw7tp6NgopFNmfgbIheXgQnhODNMruOcB+A2PuTP1IFhOWB
+ X6yOPjavck993pyAGzUJuERgprPr6kgMpspMEhg1cWL9gPEz7PVXJ0qg9ye7EYRYUdGYiBEwbKH
+ zqqbmFGlJQ1Kv4sfqJMfrK4PU49NF7EvarxKzc59Vjer0tK+QHpbygfH3N4xL3ZQ9EsU9wl2ITx
+ 20+gI9ErH4AIBM45kjsGZd4e2vf+4EXzru1uN/J9P4DyL62tmrYFZqS5VTKB2F9frCcV6cw+cs7
+ qHS4cRSlo7QQ4QXQqI33NakpSvl/aRJSFJMu9YStTa1AVPOm+SrNGj2NRbPKJ9jUVfiXN/xVGSV
+ GBBGJOn6DWlODZyV/NTcm/toDY5IRUtbEY72MnCcvx79qTCGTZ6Rx2bMIFsLbpR76qQhb0AjB2S
+ Jwt4/3/6z3fR868ZNpUISkK/4h4iNOuBbeY90hEPm2dg==
+X-Received: by 2002:a05:622a:6849:20b0:560:2907:1a80 with SMTP id
+ d75a77b69052e-5605ab85cc7mr3453331cf.8.1797542560260; Thu, 17 Dec 2026
  13:22:40 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
  HTTPREST; Thu, 17 Dec 2026 13:22:39 -0800
 Received: from 913411032810 named unknown by gmailapi.google.com with
  HTTPREST; Thu, 17 Dec 2026 12:13:14 -0800
-In-Reply-To: <20261217175110.2726334-2-markyacoub@google.com>
-References: <20261217175110.2726334-2-markyacoub@google.com>
+In-Reply-To: <20261217175110.2726334-3-markyacoub@google.com>
+References: <20261217175110.2726334-3-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Brett Brotherton <bbrotherton@google.com>
 Date: Thu, 17 Dec 2026 13:22:39 -0800
-X-Gm-Features: Aa3M54rE6Gop403hfOCYtFY3KGYsk9CAOkzyRxZuAdaGgyI-bEivhXf_S5HnYu4
-Message-ID: <CAF60Ptz-W-fBhJkS3popVrMggbeZWm93A=Wr23vax2a_gtOnLg@mail.gmail.com>
-Subject: Re: [PATCH i-g-t 1/4] lib/igt_fb: Add igt_fb_supported_modifier()
- helper
+X-Gm-Features: Aa3M54opsGqocKmYl6UqCszYTtyHGfYoA8N9IIL-Ll4avZuIayJ5u19EvxJ6Mjw
+Message-ID: <CAF60Ptzadqk_rAcHqMjcAdFqomRc3F8nVtqNVuaTrXMgMiLnrQ@mail.gmail.com>
+Subject: Re: [PATCH i-g-t 2/4] lib/igt_fb: Add ARM AFBC and Qualcomm modifier
+ names
 To: Mark Yacoub <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
@@ -111,37 +111,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 On Thu, Dec 17, 2026 at 9:50 AM Mark Yacoub <markyacoub@google.com> wrote:
 >
-> +bool igt_fb_supported_modifier(int fd, uint64_t modifier)
-> +{
-> +	switch (fourcc_mod_get_vendor(modifier)) {
-> +	case DRM_FORMAT_MOD_VENDOR_NONE:
-> +		return modifier == DRM_FORMAT_MOD_LINEAR;
-> +	case DRM_FORMAT_MOD_VENDOR_INTEL:
-> +		return is_intel_device(fd);
-> +	case DRM_FORMAT_MOD_VENDOR_AMD:
-> +		return is_amdgpu_device(fd) && igt_amd_can_tile(modifier);
-> +	case DRM_FORMAT_MOD_VENDOR_NVIDIA:
-> +		return is_nouveau_device(fd) && igt_nouveau_is_tiled(modifier);
 > +	default:
-> +		/* Broadcom too: vc4 tiled drawing in setup_linear_mapping() is broken */
-> +		return false;
-> +	}
-> +}
+> +		if (fourcc_mod_is_vendor(modifier, ARM) &&
+> +		    ((modifier >> 52) & 0xf) == DRM_FORMAT_MOD_ARM_TYPE_AFBC)
+> +			return "arm-afbc";
+>  		return "unknown";
 
-Checked this against igt_get_fb_tile_size(), create_bo_for_fb(), and
-setup_linear_mapping() (including the &linear->map bug in vc4 and the
-short-circuit when libdrm_nouveau is disabled). Returning true for all
-Intel vendor modifiers on Intel so unknown future modifiers still fail
-loudly in igt_create_fb() makes sense.
-
-> +	igt_assert(!igt_amd_can_tile(AMD_64K_S & ~AMD_FMT_MOD_SET(TILE_VERSION, 0xff)));
-
-nit: drm_fourcc.h already defines AMD_FMT_MOD_CLEAR(TILE_VERSION) if
-you want to use it here.
-
-Also worth noting for future callers (not an issue for kms_flip_tiling
-with XRGB8888): create_cairo_surface__convert() in lib/igt_fb.c still
-does not check igt_amd_is_tiled(), and igt_amd_fb_to_tiled() only
-copies 16/32 bpp formats.
+nit: Unlike the QCOM cases, all DRM_FORMAT_MOD_ARM_AFBC(...) flag
+combinations collapse to "arm-afbc". That is fine for IGT_MODIFIER_FMT
+logs (which also print the hex value) and harmless in kms_flip_tiling
+while AFBC is unsupported by lib/igt_fb, though if AFBC drawing
+support is added later, dynamic subtest names on planes exposing
+multiple AFBC variants would collide unless distinguished.
 
 Reviewed-by: Brett Brotherton <bbrotherton@google.com>
