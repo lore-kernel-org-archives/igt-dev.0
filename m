@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EF4606A323
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 22:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94664606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 22:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=GkZJdNUX
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qLD0gP9N
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8418811341C;
-	Thu, 17 Dec 2026 22:00:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48B0810F0C5;
+	Thu, 17 Dec 2026 22:01:57 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 937E310F0B4
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 21:57:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B98D710F09B
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 21:57:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797544666;
- bh=Jf+UjvmiMXJzNyfc32mkJN0gBOC9dxsSshbraFwW76I=;
+ s=mail; t=1797544667;
+ bh=wOqevz6QiWl3ebN0T0Ft1SfVjrDtANukcBJO6xeWI+M=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=GkZJdNUXfqr0MQSYJ3OHC3M4fegDuSF6m+445kjs2c1QlR+X26L4cFFs7kt7doWLX
- R+CN01G0maAcg/+G+x/+K/Vwe6RQxNGmCXXLtCq5sr/0PVzi8+3UsghwMiOT4oO/Hy
- cGosQQjiBayRD+ayeLRbgEcc87eOlPtTsVYibOn5gvwhWpxdpTKHf2UEkKjdrMKtUm
- u8p9k77Si+Qw+6oBkpJp5kAOhYarrFWfoCvlzu5406t5aKdFp/gE+Q+asL4UVvrv22
- cu33ZnVDWcx1hehKxeNKIqZCCufc0I+0KiJalG3EweaOilI4Ig/jj3lLZ01u65kzyk
- ss3C3VTCDxVIw==
+ b=qLD0gP9NrHesdjpNSBEV0+0GEhyju5lRAWb1v8VvthLxD/m4DuLMCmbrDeyIEoahy
+ NBw3OGNzNkTDtHguwrHSNfF6q81Xye1M2jMzY1/v5L+08Vm5oYJrhbKfF212kIZrdl
+ 4nD+y1yMNSL6IOlniA0eEidAmNlDy3tqXEpg05cME4njADhjhxJ3jNDBOtHlGxxvNr
+ ykYlx+JQneIhDndgV/0fXjSywY0DSrRjxQSw+asFSYgblN0FsH/qE5k/XlNn1npJm4
+ sG1Ds8j93ujbt3+S+jLQaqkVfO3twrqFc2WbggFQbyegi+HEmezsSZPBtg9vwUH5Xe
+ BRlsHShSqL1LQ==
 Received: from vileplume (unknown [100.64.0.123])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: simonz)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id DBE0517E0EA9;
- Thu, 17 Dec 2026 22:57:45 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 6EB5C17E1072;
+ Thu, 17 Dec 2026 22:57:47 +0100 (CET)
 From: simon.zeni@collabora.com
 To: igt-dev@lists.freedesktop.org
 Cc: Simon Zeni <simon.zeni@collabora.com>
-Subject: [PATCH i-g-t 3/7] tests/kms_writeback: remove unused fourcc_color
- argument from writeback_sequence function
-Date: Thu, 17 Dec 2026 16:54:31 -0500
-Message-ID: <20261217215722.171879-4-simon.zeni@collabora.com>
+Subject: [PATCH i-g-t 5/7] lib/igt_fb: use a temporary framebuffer for FNV1A
+ hash computing
+Date: Thu, 17 Dec 2026 16:54:33 -0500
+Message-ID: <20261217215722.171879-6-simon.zeni@collabora.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217215722.171879-1-simon.zeni@collabora.com>
 References: <20261217215722.171879-1-simon.zeni@collabora.com>
@@ -62,86 +62,99 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Simon Zeni <simon.zeni@collabora.com>
 
-With the previous commit moving away from hardcoded colours, the `fourcc_color` argument of the
-function is not used anymore. This patches reuses the DRM format from the output_fb argument in
-the only use left and cleans up the argument from the function.
+The function originally accepts framebuffers only in the DRM_FORMAT_XRGB8888 or
+DRM_FORMAT_XRGB2101010 format to compute the fnv1a hash of its content.
+
+This change introduces a temporary framebuffer to convert a provided framebuffer in another format
+into a DRM_FORMAT_XRGB8888 framebuffer before computing its hash.
 
 Signed-off-by: Simon Zeni <simon.zeni@collabora.com>
 ---
- tests/kms_writeback.c | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ lib/igt_fb.c | 45 ++++++++++++++++++++++++++++++---------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/tests/kms_writeback.c b/tests/kms_writeback.c
-index 3c686a82f..0bb17a0a2 100644
---- a/tests/kms_writeback.c
-+++ b/tests/kms_writeback.c
-@@ -306,7 +306,7 @@ static void get_and_wait_out_fence(igt_output_t *output)
+diff --git a/lib/igt_fb.c b/lib/igt_fb.c
+index 5242d4961..cb50b3a4d 100644
+--- a/lib/igt_fb.c
++++ b/lib/igt_fb.c
+@@ -5283,16 +5283,27 @@ int igt_fb_get_fnv1a_crc(struct igt_fb *fb, igt_crc_t *crc)
+ 	uint32_t hash;
+ 	void *map;
+ 	char *ptr;
+-	int x, y, cpp = igt_drm_format_to_bpp(fb->drm_format) / 8;
+-	uint32_t stride = fb->strides[0];
+-
+-	if (fb->num_planes != 1)
+-		return -EINVAL;
++	int x, y, cpp;
++	uint32_t stride;
++	igt_fb_t tmp_fb, *current;
++
++	if (fb->drm_format != DRM_FORMAT_XRGB8888 && fb->drm_format != DRM_FORMAT_XRGB2101010) {
++		unsigned int fb_id;
++		fb_id = igt_create_fb_with_bo_size(fb->fd, fb->width, fb->height,
++						   DRM_FORMAT_XRGB8888, DRM_FORMAT_MOD_LINEAR,
++						   fb->color_encoding, fb->color_range,
++						   &tmp_fb, 0, 0);
++		igt_require(fb_id > 0);
++
++		current = &tmp_fb;
++	} else {
++		current = fb;
++	}
  
- static void writeback_sequence(igt_output_t *output, igt_plane_t *plane,
- 			       igt_fb_t *in_fb, igt_fb_t *out_fbs[],
--			       int n_commits, uint32_t fourcc_color)
-+			       int n_commits)
- {
- 	int i = 0;
+-	if (fb->drm_format != DRM_FORMAT_XRGB8888 && fb->drm_format != DRM_FORMAT_XRGB2101010)
+-		return -EINVAL;
++	cpp = igt_drm_format_to_bpp(current->drm_format) / 8;
++	stride = current->strides[0];
  
-@@ -379,33 +379,32 @@ static void writeback_sequence(igt_output_t *output, igt_plane_t *plane,
- }
+-	ptr = igt_fb_map_buffer(fb->fd, fb);
++	ptr = igt_fb_map_buffer(current->fd, current);
+ 	igt_assert(ptr);
+ 	map = ptr;
  
- static void writeback_check_output(igt_output_t *output, igt_plane_t *plane,
--				   igt_fb_t *input_fb, igt_fb_t *output_fb,
--				   uint32_t fourcc_color)
-+				   igt_fb_t *input_fb, igt_fb_t *output_fb)
- {
- 	igt_fb_t *out_fbs[2] = { 0 };
- 	igt_fb_t second_out_fb;
- 	unsigned int fb_id;
- 
- 	/* One commit, with a writeback. */
--	writeback_sequence(output, plane, input_fb, &output_fb, 1, fourcc_color);
-+	writeback_sequence(output, plane, input_fb, &output_fb, 1);
- 
- 	/* Two commits, the second with no writeback */
- 	out_fbs[0] = output_fb;
--	writeback_sequence(output, plane, input_fb, out_fbs, 2, fourcc_color);
-+	writeback_sequence(output, plane, input_fb, out_fbs, 2);
- 
- 	/* Two commits, both with writeback */
- 	out_fbs[1] = output_fb;
--	writeback_sequence(output, plane, input_fb, out_fbs, 2, fourcc_color);
-+	writeback_sequence(output, plane, input_fb, out_fbs, 2);
- 
- 	fb_id = igt_create_fb(output_fb->fd, output_fb->width, output_fb->height,
--			      fourcc_color,
-+			      output_fb->drm_format,
- 			      igt_fb_mod_to_tiling(0),
- 			      &second_out_fb);
- 	igt_require(fb_id > 0);
- 
- 	/* Two commits, with different writeback buffers */
- 	out_fbs[1] = &second_out_fb;
--	writeback_sequence(output, plane, input_fb, out_fbs, 2, fourcc_color);
-+	writeback_sequence(output, plane, input_fb, out_fbs, 2);
- 
- 	igt_remove_fb(output_fb->fd, &second_out_fb);
- }
-@@ -685,7 +684,7 @@ int igt_main_args("b:c:f:dl", long_options, help_str, opt_handler, NULL)
- 				      &output_fb);
- 		igt_require(fb_id > 0);
- 
--		writeback_check_output(output, plane, &input_fb, &output_fb, DRM_FORMAT_XRGB8888);
-+		writeback_check_output(output, plane, &input_fb, &output_fb);
- 
- 		igt_remove_fb(display.drm_fd, &output_fb);
+@@ -5303,22 +5314,22 @@ int igt_fb_get_fnv1a_crc(struct igt_fb *fb, igt_crc_t *crc)
+ 	 */
+ 	line = malloc(stride);
+ 	if (!line) {
+-		munmap(map, fb->size);
++		munmap(map, current->size);
+ 		return -ENOMEM;
  	}
-@@ -702,7 +701,7 @@ int igt_main_args("b:c:f:dl", long_options, help_str, opt_handler, NULL)
- 				      &output_fb);
- 		igt_require(fb_id > 0);
  
--		writeback_check_output(output, plane, &input_fb_10bit, &output_fb, DRM_FORMAT_XRGB2101010);
-+		writeback_check_output(output, plane, &input_fb_10bit, &output_fb);
+ 	hash = FNV1a_OFFSET_BIAS;
  
- 		igt_remove_fb(display.drm_fd, &output_fb);
- 	}
+-	for (y = 0; y < fb->height; y++, ptr += stride) {
++	for (y = 0; y < current->height; y++, ptr += stride) {
+ 
+-		igt_memcpy_from_wc(line, ptr, fb->width * cpp);
++		igt_memcpy_from_wc(line, ptr, current->width * cpp);
+ 
+-		for (x = 0; x < fb->width; x++) {
++		for (x = 0; x < current->width; x++) {
+ 			uint32_t pixel = le32_to_cpu(line[x]);
+ 
+-			if (fb->drm_format == DRM_FORMAT_XRGB8888)
++			if (current->drm_format == DRM_FORMAT_XRGB8888)
+ 				pixel &= 0x00ffffff;
+-			else if (fb->drm_format == DRM_FORMAT_XRGB2101010)
++			else if (current->drm_format == DRM_FORMAT_XRGB2101010)
+ 				pixel &= 0x3fffffff;
+ 
+ 			hash ^= pixel;
+@@ -5330,7 +5341,11 @@ int igt_fb_get_fnv1a_crc(struct igt_fb *fb, igt_crc_t *crc)
+ 	crc->crc[0] = hash;
+ 
+ 	free(line);
+-	igt_fb_unmap_buffer(fb, map);
++	igt_fb_unmap_buffer(current, map);
++
++	if (current->fb_id == tmp_fb.fb_id)
++		igt_remove_fb(tmp_fb.fd, &tmp_fb);
++
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
