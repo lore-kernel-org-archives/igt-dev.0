@@ -2,58 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA91A606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990C7606A323
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lgvkU55p
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UfA+2CFD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E1471132B0;
-	Thu, 17 Dec 2026 17:58:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 297861132C9
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:48:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2C09F10E351;
+	Thu, 17 Dec 2026 17:59:45 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B71FD1132D3
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:51:17 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-93f2c0e6653so182021785a.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 09:51:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797529721; x=1829065721;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=gopRGiP3TsHk9Gi1ZQkjPsQp4YmmxVdisxqjqWfssws=;
- b=lgvkU55pl1AHVdMhRFj7D2D6h84YUHFvJ5j7rA2pteXCRPDvGeAnsk48
- M4gAc/av1Wpx805tuBqG+ejSw9eY0ecsG2+ZV1W+JE8wfnLXG9axdRn3K
- lVTeCz5WEYpuhVkHkAHQDAqTRcIcJQrSCuptTV/OVpz8Y3t4id/wmWg6R
- 0NOtR2zdf0WqJ5Dn0eg2X8f3MDCMRbtd1SItYTmlVIN6wJWzpP0oGt3LQ
- X9bWuCT2Rpdg3fmAnHrSeLKu6U8h8sEX2VEF/sHNSraecfZDYydOCNsiV
- NMwkURPyhXslVIn+Yh4IZc4RaDKobAqrIQyqEfmNP1lyZuUIX6XnaJp60 w==;
-X-CSE-ConnectionGUID: 7kH+iBq1SW+5cNTKLBGCWg==
-X-CSE-MsgGUID: L7jfYV36SE2klpbBTVr+QA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6572408"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6572408"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 09:48:37 -0800
-X-CSE-ConnectionGUID: IOjF0HWuQX2M22ddaKbL1w==
-X-CSE-MsgGUID: QUeJmqdDRP+eNJHt3+/kyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17864235"
-Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 09:48:37 -0800
-From: Sobin Thomas <sobin.thomas@intel.com>
-To: igt-dev@lists.freedesktop.org,
-	kamil.konieczny@intel.com
-Cc: nishit.sharma@intel.com, priyanka.dandamudi@intel.com,
- matthew.brost@intel.com, Sobin Thomas <sobin.thomas@intel.com>
-Subject: [PATCH i-g-t v13 5/6] tests/intel: Add threaded random-size
- allocation stress tests
-Date: Thu, 17 Dec 2026 17:48:23 +0000
-Message-ID: <20261217174824.893589-6-sobin.thomas@intel.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261217174824.893589-1-sobin.thomas@intel.com>
-References: <20261217174824.893589-1-sobin.thomas@intel.com>
+ d=google.com; s=20260707; t=1797529877; x=1798134677;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=WTtoQ5zp2CiZn51s5F9/GBTBmplSJGemxlK/a0Tn8Tg=;
+ b=UfA+2CFDk8gS2Vt6+Ye/0lJaen4KrQzRmxCIHxG/tDB4/Rd+BZpgmtaTnIKfNrm1hX
+ 8cCMD11EwJGgYIxPOk7WB8ArR4Oo+cm4plkuiVLSiLFLeZ8G3/dR+KVSz+1Oo1oAu2rK
+ Zvfv6wgljbBFX95d5NNb6EG3aok0Dw1dw7s+SaB+cNrfTAdI5N8mC4aZIcwcfp4C+LBv
+ EbrLjayE22y88s+lKGznOjEvoSQO3M0gCIpi4bddgQghFoJInEMvlINffcM0hYYq0o7Y
+ 2aLA8yEkPc8KJij4otLYeMvtCtch6i2Xe1MMlLG4TnwmCesdPPxQOYahz8Ad/eIHO+et
+ 1mYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797529877; x=1798134677;
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:references:mime-version:in-reply-to:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=WTtoQ5zp2CiZn51s5F9/GBTBmplSJGemxlK/a0Tn8Tg=;
+ b=05ga9RF8ZFGejxw7+oCBFQk0ow7dRkRyDLqdbiIMbEb4kHQelAx7CnqpNbb8W5pxiN
+ re5mZP/PprRYwM6Fxvt43MqTmnY3kBhrMgtHugPLjzO25DySZkuuRONq9ioI8WF9DJdx
+ 5uOix6BULw+P4slkYZBbO9vEYF68ROc85EWOQcc7is3QZSaLmcf+w8BpaZQKj41WgH9E
+ g6l4cxaHd0aI65dlplthQwyRsRqWC0OwXp8xoQ6eQyWT/DH3e74CXXiLTxQ9lEz0LuPq
+ fem+XAlrSzGneSu10P8/Wt1wtQQQsPpoeFnATiZnptWQLDYSvSPReCSnfPLzfYlsklBr
+ oE9A==
+X-Gm-Message-State: AB4q+uHMx5y7W4Qk4ctgH6FBMVYE9/bfpFHrljzjziGvbT1BfRWV4k2t
+ h9Gyo+Ogf72ifHV8cB0nsLPsERVBne+jO3fCojJtg5PzdXSWKNYLSqFdx5wwJf8dM49Zg3nC3+f
+ CwzsIab9w06gdR7qzmPeuz0Mu/FvoeeO8ZcdppqRGaOUcD2p4x/M+e4rnU2WteTcXw5ZvhTPFAt
+ BRTlq7m6WniU+86eX3yUx0jhWX/KuT7VOOMzI6JlxLESWpX+V3T2mxXnFJiYSEB8JzOcw=
+X-Received: from qvrc4.prod.google.com ([2002:a05:6214:44:b0:91e:9c72:99e3])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:5402:10b0:94d:6c7c:f9a4 with SMTP id
+ af79cd13be357-94f0f32819amr346576985a.8.1797529876450; 
+ Thu, 17 Dec 2026 09:51:16 -0800 (PST)
+Date: Thu, 17 Dec 2026 12:50:52 -0500
+In-Reply-To: <20261217175110.2726334-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261217175110.2726334-1-markyacoub@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217175110.2726334-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/4] lib/igt_fb: Add ARM AFBC and Qualcomm modifier names
+From: Mark Yacoub <markyacoub@google.com>
+To: igt-dev@lists.freedesktop.org
+Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,268 +75,103 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a new TYPE_THREAD test mode that creates a worker thread per
-available engine and performs random-sized BO allocations concurrently.
+igt_fb_modifier_name() currently returns "unknown" for ARM AFBC and
+Qualcomm modifiers, making logs and test output harder to read on ARM
+and Qualcomm platforms.
 
-Each thread creates its own VM and execution queue and exercises the
-existing allocation path with both aligned and unaligned bind addresses.
-Additional variants cover leaked bindings.
+Add names for QCOM compressed/tiled modifiers (COMPRESSED, TILED2,
+TILED3) and ARM AFBC modifiers, and extend the igt_fb_modifiers unit
+test to cover them.
 
-These tests provide additional stress coverage for concurrent BO
-allocation and VM bind activity across multiple engines.
-
-v6:
-- Use rand_r(seed) instead of rand(). (Priyanka)
-- Advance bind VA per transaction. (Priyanka)
-- Use engines[i] instead of engines [i%n_found]. (Priyanka)
-
-Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
-Reviewed-by: Priyanka Dandamudi <priyanka.dandamudi@intel.com>
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/intel/xe_bo_alloc.c | 167 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 164 insertions(+), 3 deletions(-)
+ lib/igt_fb.c                 |  9 +++++++++
+ lib/tests/igt_fb_modifiers.c | 26 ++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
 
-diff --git a/tests/intel/xe_bo_alloc.c b/tests/intel/xe_bo_alloc.c
-index 0d8e80205..5ea88895a 100644
---- a/tests/intel/xe_bo_alloc.c
-+++ b/tests/intel/xe_bo_alloc.c
-@@ -15,6 +15,7 @@
- #include <errno.h>
- #include <fcntl.h>
- #include <sys/mman.h>
-+#include <pthread.h>
- 
- #include "igt.h"
- 
-@@ -30,6 +31,8 @@
- #define SZ_4K_SHIFT	12
- #define MAX_ALLOCATIONS 50000
- #define N_BOS_PER_BIND	10
-+#define GB(x) (1024ULL * 1024ULL * 1024ULL * (x))
-+#define THREAD_VA_STRIDE GB(1)
- 
- /**
-  * SUBTEST: all-sizes-once
-@@ -69,6 +72,27 @@
-  * Description: Allocate and retain batches of 10 random-sized BOs, each bound
-  * as a single array of binds, until VRAM is overcommitted, then validate them.
-  * Test category: functionality test
-+ *
-+ * SUBTEST: threads-rand-sizes-50
-+ * Description: Create and bind 50 random-sized BOs from the size table on each
-+ * engine, one thread per engine.
-+ * Test category: stress test
-+ *
-+ * SUBTEST: threads-rand-sizes-50-unaligned
-+ * Description: Create and bind 50 random-sized BOs from the size table on each
-+ * engine, one thread per engine, with bind addresses unaligned to BO size.
-+ * Test category: stress test
-+ *
-+ * SUBTEST: threads-leak-binding-rand-sizes-50
-+ * Description: Create and bind 50 random-sized BOs from the size table on
-+ * each engine, one thread per engine, leaving the binding in place.
-+ * Test category: stress test
-+ *
-+ * SUBTEST: threads-leak-binding-rand-sizes-50-unaligned
-+ * Description: Create and bind 50 random-sized BOs from the size table on
-+ * each engine, one thread per engine, leaving the binding in place, with
-+ * bind address unaligned to BO size.
-+ * Test category: stress test
-  */
- 
- #define N_ALLOC_SIZES	256
-@@ -83,6 +107,7 @@ enum test_type {
- 	TYPE_ALL_SIZES,
- 	TYPE_RANDOM_SIZE,
- 	TYPE_ARRAY_BIND,
-+	TYPE_THREAD,
- };
- 
- struct test_case {
-@@ -129,6 +154,20 @@ struct batch_data {
- 	uint32_t data;
- };
- 
-+struct thread_data {
-+	uint64_t va_base;
-+	pthread_t thread;
-+	pthread_mutex_t *mutex;
-+	pthread_cond_t *cond;
-+	struct drm_xe_engine_class_instance *hwe;
-+	int fd;
-+	int count;
-+	uint32_t vm;
-+	uint32_t flags;
-+	unsigned int seed;
-+	bool *go;
-+};
-+
- /*
-  * Reserve a chunk of process address space to use as the VM bind address
-  * for a BO, and hand back a pointer inside it aligned either to bo_size
-@@ -684,6 +723,106 @@ static void all_sizes_once(int fd, struct drm_xe_engine_class_instance *hwe)
- 	xe_vm_destroy(fd, vm);
- }
- 
-+static void *bo_alloc_thread_fn(void *data)
-+{
-+	struct thread_data *t = data;
-+	uint32_t q;
-+	uint64_t va = t->va_base;
-+	int i;
-+
-+	pthread_mutex_lock(t->mutex);
-+	while (!*t->go)
-+		pthread_cond_wait(t->cond, t->mutex);
-+	pthread_mutex_unlock(t->mutex);
-+
-+	q = xe_exec_queue_create(t->fd, t->vm, t->hwe, 0);
-+
-+	for (i = 0; i < t->count; ++i) {
-+		uint64_t size = alloc_sizes[rand_r(&t->seed) % N_ALLOC_SIZES];
-+
-+		test_alloc_size(t->fd, t->vm, q, t->hwe->gt_id,
-+				size, t->flags, va);
-+		va += size;
-+	}
-+
-+	xe_exec_queue_destroy(t->fd, q);
-+
-+	return NULL;
-+}
-+
-+static void run_threaded_bo_alloc_test(int fd, int count, uint32_t flags)
-+{
-+	struct drm_xe_engine_class_instance *hwe;
-+	struct drm_xe_engine_class_instance **engines;
-+	struct thread_data *threads_data;
-+	pthread_mutex_t mutex;
-+	pthread_cond_t cond;
-+	bool begin_work = false;
-+	int n_found = 0, n_threads = 0, i, ret;
-+
-+	igt_assert(!(flags & LEAK_BO));
-+	xe_for_each_engine(fd, hwe)
-+		n_found++;
-+
-+	igt_assert(n_found > 0);
-+
-+	engines = calloc(n_found, sizeof(*engines));
-+	igt_assert(engines);
-+
-+	i = 0;
-+	xe_for_each_engine(fd, hwe)
-+		engines[i++] = hwe;
-+
-+	threads_data = calloc(n_found, sizeof(*threads_data));
-+	igt_assert(threads_data);
-+
-+	ret = pthread_mutex_init(&mutex, NULL);
-+	igt_assert_eq(ret, 0);
-+	ret = pthread_cond_init(&cond, NULL);
-+	igt_assert_eq(ret, 0);
-+
-+	for (i = 0; i < n_found; ++i) {
-+		threads_data[i].mutex = &mutex;
-+		threads_data[i].cond = &cond;
-+		threads_data[i].hwe = engines[i];
-+		threads_data[i].fd = fd;
-+		threads_data[i].count = count;
-+		threads_data[i].vm = xe_vm_create(fd, 0, 0);
-+		threads_data[i].flags = flags;
-+		threads_data[i].go = &begin_work;
-+		threads_data[i].seed = i + 1;
-+		threads_data[i].va_base = BO_BIND_BASE_ADDR + (uint64_t)i * THREAD_VA_STRIDE;
-+		ret = pthread_create(&threads_data[i].thread, NULL, bo_alloc_thread_fn,
-+				     &threads_data[i]);
-+		igt_assert_eq(ret, 0);
-+		n_threads++;
-+	}
-+	ret = pthread_mutex_lock(&mutex);
-+	igt_assert_eq(ret, 0);
-+	begin_work = true;
-+	ret = pthread_cond_broadcast(&cond);
-+	igt_assert_eq(ret, 0);
-+	ret = pthread_mutex_unlock(&mutex);
-+	igt_assert_eq(ret, 0);
-+
-+	for (i = 0; i < n_threads; ++i) {
-+		ret = pthread_join(threads_data[i].thread, NULL);
-+		igt_assert_eq(ret, 0);
-+	}
-+
-+	for (i = 0; i < n_found; ++i) {
-+		if (threads_data[i].vm)
-+			xe_vm_destroy(fd, threads_data[i].vm);
-+	}
-+
-+	ret = pthread_cond_destroy(&cond);
-+	igt_assert_eq(ret, 0);
-+	ret = pthread_mutex_destroy(&mutex);
-+	igt_assert_eq(ret, 0);
-+	free(threads_data);
-+	free(engines);
-+}
-+
- static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
- {
- 	struct drm_xe_engine_class_instance *hwe;
-@@ -747,7 +886,12 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
- /*
-  * Data-driven subtest matrix.
-  *
-- * Each entry becomes a subtest with one dynamic child per GT.
-+ * TYPE_ALL_SIZES / TYPE_RANDOM_SIZE / TYPE_ARRAY_BIND entries become a
-+ * subtest with one dynamic child per GT
-+ *
-+ * TYPE_THREAD entries are plain subtests: run_threaded_bo_alloc_test()
-+ * already spawn one thread per engine, so it covers every engine
-+ * by itself.
-  */
- 
- static const struct test_case test_matrix[] = {
-@@ -761,6 +905,11 @@ static const struct test_case test_matrix[] = {
- 	{ "array-binds-rand-sizes-10-unaligned", 10, ARRAY_BIND | LEAK_BO | UNALIGNED,
- 	   TYPE_ARRAY_BIND, false },
- 	{ "array-binds-rand-sizes-evict", -1, ARRAY_BIND | LEAK_BO | EVICT, TYPE_ARRAY_BIND, true },
-+	{ "threads-rand-sizes-50", 50, 0, TYPE_THREAD, false },
-+	{ "threads-rand-sizes-50-unaligned", 50, UNALIGNED, TYPE_THREAD, false },
-+	{ "threads-leak-binding-rand-sizes-50", 50, LEAK_BINDING, TYPE_THREAD, false },
-+	{ "threads-leak-binding-rand-sizes-50-unaligned", 50, LEAK_BINDING | UNALIGNED,
-+	   TYPE_THREAD, false },
- };
- 
- int igt_main()
-@@ -775,8 +924,20 @@ int igt_main()
- 	for (i = 0; i < ARRAY_SIZE(test_matrix); ++i) {
- 		const struct test_case *t = &test_matrix[i];
- 
--		igt_subtest_with_dynamic_f("%s", t->name)
--			run_gt_dynamic_subtests(fd, t);
-+		switch (t->type) {
-+		case TYPE_THREAD:
-+			igt_subtest_f("%s", t->name)
-+				run_threaded_bo_alloc_test(fd, t->count, t->flags);
-+			break;
-+		case TYPE_ALL_SIZES:
-+		case TYPE_RANDOM_SIZE:
-+		case TYPE_ARRAY_BIND:
-+			igt_subtest_with_dynamic_f("%s", t->name)
-+				run_gt_dynamic_subtests(fd, t);
-+			break;
-+		default:
-+			igt_assert_f(0, "Unhandled test type %d\n", t->type);
-+		}
+diff --git a/lib/igt_fb.c b/lib/igt_fb.c
+index 232f6f8d4..a95bc302a 100644
+--- a/lib/igt_fb.c
++++ b/lib/igt_fb.c
+@@ -5424,7 +5424,16 @@ const char *igt_fb_modifier_name(uint64_t modifier)
+ 	case I915_FORMAT_MOD_4_TILED_MTL_RC_CCS_CC:
+ 	case I915_FORMAT_MOD_4_TILED_DG2_RC_CCS_CC:
+ 		return "4-rc-ccs-cc";
++	case DRM_FORMAT_MOD_QCOM_COMPRESSED:
++		return "qcom-compressed";
++	case DRM_FORMAT_MOD_QCOM_TILED2:
++		return "qcom-tiled2";
++	case DRM_FORMAT_MOD_QCOM_TILED3:
++		return "qcom-tiled3";
+ 	default:
++		if (fourcc_mod_is_vendor(modifier, ARM) &&
++		    ((modifier >> 52) & 0xf) =3D=3D DRM_FORMAT_MOD_ARM_TYPE_AFBC)
++			return "arm-afbc";
+ 		return "unknown";
  	}
- 
- 	igt_fixture() {
--- 
-2.55.0
+ }
+diff --git a/lib/tests/igt_fb_modifiers.c b/lib/tests/igt_fb_modifiers.c
+index f35335a90..c7012f8a8 100644
+--- a/lib/tests/igt_fb_modifiers.c
++++ b/lib/tests/igt_fb_modifiers.c
+@@ -3,6 +3,9 @@
+  * Copyright =C2=A9 2026 Google LLC
+  */
+=20
++#include <inttypes.h>
++#include <string.h>
++
+ #include "drmtest.h"
+ #include "igt_amd.h"
+ #include "igt_core.h"
+@@ -11,13 +14,36 @@
+ IGT_TEST_DESCRIPTION("Test the modifier helpers in lib/igt_fb");
+=20
+ #define AFBC_16X16 DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x1=
+6)
++#define AFRC_16 DRM_FORMAT_MOD_ARM_AFRC(AFRC_FORMAT_MOD_CU_SIZE_P0(AFRC_FO=
+RMAT_MOD_CU_SIZE_16))
+ #define AMD_MOD(ver, tile) (AMD_FMT_MOD | \
+ 			    AMD_FMT_MOD_SET(TILE_VERSION, AMD_FMT_MOD_TILE_VER_##ver) | \
+ 			    AMD_FMT_MOD_SET(TILE, AMD_FMT_MOD_TILE_GFX9_##tile))
+ #define AMD_64K_S AMD_MOD(GFX9, 64K_S)
+=20
++static void assert_name(uint64_t modifier, const char *expected)
++{
++	const char *name =3D igt_fb_modifier_name(modifier);
++
++	igt_assert_f(!strcmp(name, expected), "0x%" PRIx64 ": got %s, expected %s=
+\n",
++		     modifier, name, expected);
++}
++
+ int igt_main()
+ {
++	igt_describe("Check names of ARM AFBC and Qualcomm modifiers");
++	igt_subtest("modifier-names") {
++		assert_name(DRM_FORMAT_MOD_LINEAR, "linear");
++		assert_name(DRM_FORMAT_MOD_QCOM_COMPRESSED, "qcom-compressed");
++		assert_name(DRM_FORMAT_MOD_QCOM_TILED2, "qcom-tiled2");
++		assert_name(DRM_FORMAT_MOD_QCOM_TILED3, "qcom-tiled3");
++		assert_name(AFBC_16X16, "arm-afbc");
++		assert_name(AFRC_16, "unknown");
++		assert_name(DRM_FORMAT_MOD_ARM_16X16_BLOCK_U_INTERLEAVED, "unknown");
++		assert_name(DRM_FORMAT_MOD_INVALID, "unknown");
++		/* Not ARM, but type bits 55:52 are 0 like AFBC. */
++		assert_name(DRM_FORMAT_MOD_BROADCOM_VC4_T_TILED, "unknown");
++	}
++
+ 	igt_describe("Check that only linear is supported without a driver");
+ 	igt_subtest("supported-modifiers-no-driver") {
+ 		igt_assert(igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_LINEAR));
+--=20
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
