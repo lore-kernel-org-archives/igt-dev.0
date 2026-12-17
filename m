@@ -2,52 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC44606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A05606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DF46NIHD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=arhjZwSv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7D0310ECBF;
-	Thu, 17 Dec 2026 03:23:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 678DD10E013;
+	Thu, 17 Dec 2026 03:24:22 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1198710E07D
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 03:22:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 76A8810E0E9
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 03:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797477726; x=1829013726;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=Ig7eooHJTpCpx/NOw6imnujZRQw8v5qgJCYsxpvRMLA=;
- b=DF46NIHDpHtnJ6YNzrfFJS8UTTIJEpoume7BaTQgoHoA8ORucHDxFekJ
- 2lDBbGSlDNRLCTiAkQZNOVJWZvPqAnTuG0VK7F5Qaa40Di60me0To3nqe
- 8SokJvgVEdIprZcIiLOO407OR7f/Aa5F0l6apgp43/PTrEjKpAZFlY/MT
- vejDcdgd2url96Z83UuynMmh7PGTGbE8yjK0nCsbUcVAT9LUHheenUjIV
- fCajkvZqbANp0tbEWtg03MFLxMQ4V9QMaCIpBiE/yv37D0bmPD5H3InTG
- L0HfFh57QUOSzdk9xKmuYcxvMdTwVo6RfIOzpmNpRDAAKsIiwKu2tdUs4 g==;
-X-CSE-ConnectionGUID: 929FtXxdRfWurEO2V1f/Fg==
-X-CSE-MsgGUID: ZJgNx4MKRTO3p3QMlHXmZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="162393"
+ t=1797477727; x=1829013727;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=bRSvwTjlgtXTnhlyY/p8QwgR3v5c6fsp1MjYifKSX+Y=;
+ b=arhjZwSv34s/DXCgy6ec/sRF//TEop3UtQe9OpdSJqd9MBmJS0LQVrMN
+ Y/xtQrR70TBaA+ffHdMhWbJlKyp/p+k69TmmAFv3jztTDPMMTqIpD9sk+
+ k3OZOtjmuAjj7zt1Mqb/VQJ6IWk2uPkxSq015IbVgoSv7UGwA3R088gzM
+ UXLjw0mvxl8wisQuCbbwb3ZXV0UFZXQC7EDIGklngYILLMac1dzGPZi1l
+ QcVt05z8z8Va0zhA0f7E3YQggOnF/1DzRojCavi9P/wr0L8EsVaHVr2rm
+ lY8eLF61h1K7dkbDnkOi7iH57fqKl2gQABCJ2N/IrYRn1LY3Mpz1ujctQ g==;
+X-CSE-ConnectionGUID: OA4bxJGSSVqfqDC921htgg==
+X-CSE-MsgGUID: 824VAGCtTW6dH7iadP2oMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="162394"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="162393"
+   d="scan'208";a="162394"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:05 -0800
-X-CSE-ConnectionGUID: EfrQkiNuRgKb+mPZ7QRwxA==
-X-CSE-MsgGUID: tDc7Z4ZVSnmsRoDLgiNF5A==
+ 16 Dec 2026 19:22:07 -0800
+X-CSE-ConnectionGUID: fV1u/vT+QEuLMbM9YLulyw==
+X-CSE-MsgGUID: qEdck0f1RTu5NF60dzIrhg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17412058"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17412062"
 Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:05 -0800
+ 16 Dec 2026 19:22:07 -0800
 From: Sobin Thomas <sobin.thomas@intel.com>
 To: igt-dev@lists.freedesktop.org,
 	kamil.konieczny@intel.com
 Cc: nishit.sharma@intel.com, priyanka.dandamudi@intel.com,
  matthew.brost@intel.com, Sobin Thomas <sobin.thomas@intel.com>
-Subject: [PATCH i-g-t v11 0/6] Add BO Allocation and VM Bind stress infra
-Date: Thu, 17 Dec 2026 03:21:52 +0000
-Message-ID: <20261217032158.878943-1-sobin.thomas@intel.com>
+Subject: [PATCH i-g-t v11 1/6] lib/xe: Add __xe_vm_bind_array() returning errno
+Date: Thu, 17 Dec 2026 03:21:53 +0000
+Message-ID: <20261217032158.878943-2-sobin.thomas@intel.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217032158.878943-1-sobin.thomas@intel.com>
+References: <20261217032158.878943-1-sobin.thomas@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -62,35 +64,111 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the base BO allocation infra for excercising Xe VM
-Bind/Unbind with varying BO Sizes and execution workloads
+xe_vm_bind_array() asserts that the VM_BIND ioctl succeeds. Add
+__xe_vm_bind_array() to return 0 or -errno, and keep xe_vm_bind_array()
+as an asserting wrapper for existing callers.
 
-This infra supports individual and array VM binds, random sized BO
-allocation , threaded execution across engines, unaligned VA access and
-leak/eviction scenarios
+v11: Added the documentation for added library function. (Kamil)
 
-Sobin Thomas (6):
-  lib/xe: Add __xe_vm_bind_array() returning errno
-  tests/intel: Add BO allocation stress coverage
-  tests/intel: Add random-size BO leak tests
-  tests/intel: Add array-of-binds random-size allocation tests
-  tests/intel: Add threaded random-size allocation stress tests
-  tests/intel: Add oversubscribe concurrent bind stress subtest
+Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
+Reviewed-by: Priyanka Dandamudi <priyanka.dandamudi@intel.com>
+---
+ lib/xe/xe_ioctl.c | 54 ++++++++++++++++++++++++++++++++++++++++++-----
+ lib/xe/xe_ioctl.h |  4 ++++
+ 2 files changed, 53 insertions(+), 5 deletions(-)
 
- lib/xe/xe_ioctl.c         |   54 +-
- lib/xe/xe_ioctl.h         |    4 +
- tests/intel/xe_bo_alloc.c | 1615 +++++++++++++++++++++++++++++++++++++
- tests/meson.build         |    1 +
- 4 files changed, 1669 insertions(+), 5 deletions(-)
- create mode 100644 tests/intel/xe_bo_alloc.c
-
+diff --git a/lib/xe/xe_ioctl.c b/lib/xe/xe_ioctl.c
+index c8ed99182..612740335 100644
+--- a/lib/xe/xe_ioctl.c
++++ b/lib/xe/xe_ioctl.c
+@@ -178,10 +178,27 @@ void xe_vm_unbind_all_async(int fd, uint32_t vm, uint32_t exec_queue,
+ 			    sync, num_syncs, 0, 0);
+ }
+ 
+-void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
+-		      struct drm_xe_vm_bind_op *bind_ops,
+-		      uint32_t num_bind, struct drm_xe_sync *sync,
+-		      uint32_t num_syncs)
++/**
++ * __xe_vm_bind_array
++ * @fd: xe device fd
++ * @vm: vm_id of the VM to bind
++ * @exec_queue: exec queue to use for bind, 0 for default
++ * @bind_ops: array of @num_bind bind ops
++ * @num_bind: number of entries in @bind_ops
++ * @sync: array of @num_sync sync objects, or NULL
++ * @num_sync: number of entries in @sync
++ *
++ * Calls DRM_IOCTL_XE_VM_BIND ioctl to perform bind
++ * using vector-of-binds interface. The calling function
++ * can check for expected failure such as -ENOMEM or -ENOSPC.
++ *
++ * Returns 0 for success or -error for failure
++ */
++
++int __xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
++		       struct drm_xe_vm_bind_op *bind_ops,
++		       uint32_t num_bind, struct drm_xe_sync *sync,
++		       uint32_t num_syncs)
+ {
+ 	struct drm_xe_vm_bind bind = {
+ 		.vm_id = vm,
+@@ -193,7 +210,34 @@ void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
+ 	};
+ 
+ 	igt_assert(num_bind > 1);
+-	igt_assert_eq(igt_ioctl(fd, DRM_IOCTL_XE_VM_BIND, &bind), 0);
++	if (igt_ioctl(fd, DRM_IOCTL_XE_VM_BIND, &bind))
++		return -errno;
++
++	return 0;
++}
++
++/**
++ * xe_vm_bind_array:
++ * @fd: xe device fd
++ * @vm: vm_id of the VM to bind into
++ * @exec_queue: exec queue id to use for bind
++ * @bind_ops: array of @num_bind bind operations
++ * @num_bind: number of entries in @bind_ops, must be greater than 1
++ * @sync: array of @num_sync sync objects, or null
++ * @num_syncs: number of entries in @sync
++ *
++ * Calls DRM_IOCTL_XE_VM_BIND ioctl to perform bind
++ * using vector-of-binds interface.
++ * Asserts that VM_BIND ioctl succeeds.
++ */
++
++void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
++		      struct drm_xe_vm_bind_op *bind_ops,
++		      uint32_t num_bind, struct drm_xe_sync *sync,
++		      uint32_t num_syncs)
++{
++	igt_assert_eq(__xe_vm_bind_array(fd, vm, exec_queue, bind_ops, num_bind, sync, num_syncs),
++		      0);
+ }
+ 
+ int  ___xe_vm_bind(int fd, uint32_t vm, uint32_t exec_queue, uint32_t bo,
+diff --git a/lib/xe/xe_ioctl.h b/lib/xe/xe_ioctl.h
+index bf40fb6bd..517733f24 100644
+--- a/lib/xe/xe_ioctl.h
++++ b/lib/xe/xe_ioctl.h
+@@ -126,4 +126,8 @@ int __xe_vm_bind_lr_sync(int fd, uint32_t vm, uint32_t bo, uint64_t offset,
+ 			 uint64_t addr, uint64_t size, uint32_t flags);
+ void xe_vm_unbind_lr_sync(int fd, uint32_t vm, uint64_t offset,
+ 			  uint64_t addr, uint64_t size);
++int __xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
++		       struct drm_xe_vm_bind_op *bind_ops,
++		       uint32_t num_bind, struct drm_xe_sync *sync,
++		       uint32_t num_syncs);
+ #endif /* XE_IOCTL_H */
 -- 
 2.55.0
 
