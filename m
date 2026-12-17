@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A05606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:24:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E718606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 03:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=arhjZwSv
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuOvKASU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 678DD10E013;
-	Thu, 17 Dec 2026 03:24:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 026FF10E013;
+	Thu, 17 Dec 2026 03:25:24 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 76A8810E0E9
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 03:22:07 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B1E010E8FD
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 03:22:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797477727; x=1829013727;
+ t=1797477731; x=1829013731;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=bRSvwTjlgtXTnhlyY/p8QwgR3v5c6fsp1MjYifKSX+Y=;
- b=arhjZwSv34s/DXCgy6ec/sRF//TEop3UtQe9OpdSJqd9MBmJS0LQVrMN
- Y/xtQrR70TBaA+ffHdMhWbJlKyp/p+k69TmmAFv3jztTDPMMTqIpD9sk+
- k3OZOtjmuAjj7zt1Mqb/VQJ6IWk2uPkxSq015IbVgoSv7UGwA3R088gzM
- UXLjw0mvxl8wisQuCbbwb3ZXV0UFZXQC7EDIGklngYILLMac1dzGPZi1l
- QcVt05z8z8Va0zhA0f7E3YQggOnF/1DzRojCavi9P/wr0L8EsVaHVr2rm
- lY8eLF61h1K7dkbDnkOi7iH57fqKl2gQABCJ2N/IrYRn1LY3Mpz1ujctQ g==;
-X-CSE-ConnectionGUID: OA4bxJGSSVqfqDC921htgg==
-X-CSE-MsgGUID: 824VAGCtTW6dH7iadP2oMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="162394"
+ bh=XoHQKPSAto2ZLddIkmld4llF3Z07/q/OfKxJzWzuefI=;
+ b=AuOvKASU7EHenRkBfIriG88S+XKz3roiJXlTXkUxAR5m70e7Bcv0rDoB
+ eIHu3yCNDHqgP6KOaceXdora1AmWhaHFOjT5+/YoFv45gXKJj17L3N47b
+ pfjQZGwlXTuzY54cL8jGHjtgL4/wqi/Trm7EmvhcRDGcUGQqHnBnUKj1J
+ nS8+YyjGcycTRYKIIZ/2ycXQLGzQr3OLzLYeGzwX7wk5uvLFqPQSYTfJe
+ r7E8XWspryMzqIYwNJRfZdw7Scb/QTgm6wXYqN1qSxMrwx1MYM+D6ivIh
+ H37d2HEkrNC4e0KHsH3S9ryb8+F3J+uJvcyjNDBDPxjmOlDBUdH4vKOEl Q==;
+X-CSE-ConnectionGUID: dT3SJxoJQt+xpqVr1t0T0w==
+X-CSE-MsgGUID: 4HoTWb9GTxuy8lt95Vu6sQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="162396"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="162394"
+   d="scan'208";a="162396"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:07 -0800
-X-CSE-ConnectionGUID: fV1u/vT+QEuLMbM9YLulyw==
-X-CSE-MsgGUID: qEdck0f1RTu5NF60dzIrhg==
+ 16 Dec 2026 19:22:09 -0800
+X-CSE-ConnectionGUID: u1mqjfc+QgGSH9SD2fj75w==
+X-CSE-MsgGUID: qCa9a0klQSe74m9+ax2reQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17412062"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17412070"
 Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 19:22:07 -0800
+ 16 Dec 2026 19:22:09 -0800
 From: Sobin Thomas <sobin.thomas@intel.com>
 To: igt-dev@lists.freedesktop.org,
 	kamil.konieczny@intel.com
 Cc: nishit.sharma@intel.com, priyanka.dandamudi@intel.com,
  matthew.brost@intel.com, Sobin Thomas <sobin.thomas@intel.com>
-Subject: [PATCH i-g-t v11 1/6] lib/xe: Add __xe_vm_bind_array() returning errno
-Date: Thu, 17 Dec 2026 03:21:53 +0000
-Message-ID: <20261217032158.878943-2-sobin.thomas@intel.com>
+Subject: [PATCH i-g-t v11 3/6] tests/intel: Add random-size BO leak tests
+Date: Thu, 17 Dec 2026 03:21:55 +0000
+Message-ID: <20261217032158.878943-4-sobin.thomas@intel.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217032158.878943-1-sobin.thomas@intel.com>
 References: <20261217032158.878943-1-sobin.thomas@intel.com>
@@ -71,104 +71,217 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-xe_vm_bind_array() asserts that the VM_BIND ioctl succeeds. Add
-__xe_vm_bind_array() to return 0 or -errno, and keep xe_vm_bind_array()
-as an asserting wrapper for existing callers.
+Add new RANDOM_SIZE subtests exercising randomly sized BO allocation
+This test excercises allocation, execution, validation and cleanup
+paths across a wider mix of BO size, helping to detect issues that
+may only appear with specific size combinations.
 
-v11: Added the documentation for added library function. (Kamil)
+Add the following subtests:
+- rand-sizes-10
+- rand-sizes-100
+- rand-sizes-100-unaligned
+- rand-sizes-evict
+- rand-sizes-leak-100
 
+v6:
+- Set LEAK_BO for rand-sizes-* so leak path is verified.(Priyanka)
+- Add rand-sizes-evict subtest which uses EVICT path ( Priyanka)
+- Drop unused pthread barrier parameter (Priyanka)
+v7:
+- Keep an explicit assertion for unhandled test types.
+
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
 Reviewed-by: Priyanka Dandamudi <priyanka.dandamudi@intel.com>
 ---
- lib/xe/xe_ioctl.c | 54 ++++++++++++++++++++++++++++++++++++++++++-----
- lib/xe/xe_ioctl.h |  4 ++++
- 2 files changed, 53 insertions(+), 5 deletions(-)
+ tests/intel/xe_bo_alloc.c | 120 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
 
-diff --git a/lib/xe/xe_ioctl.c b/lib/xe/xe_ioctl.c
-index c8ed99182..612740335 100644
---- a/lib/xe/xe_ioctl.c
-+++ b/lib/xe/xe_ioctl.c
-@@ -178,10 +178,27 @@ void xe_vm_unbind_all_async(int fd, uint32_t vm, uint32_t exec_queue,
- 			    sync, num_syncs, 0, 0);
+diff --git a/tests/intel/xe_bo_alloc.c b/tests/intel/xe_bo_alloc.c
+index 383a8a555..2d96177f5 100644
+--- a/tests/intel/xe_bo_alloc.c
++++ b/tests/intel/xe_bo_alloc.c
+@@ -27,11 +27,32 @@
+ #include "xe_drm.h"
+ #define BO_BIND_BASE_ADDR	0x1a0000ull
+ #define SZ_4K_SHIFT	12
++#define MAX_ALLOCATIONS 50000
+ 
+ /**
+  * SUBTEST: all-sizes-once
+  * Description: Test all BO allocations sizes in test table
+  * Test category: functionality test
++ *
++ * SUBTEST: rand-sizes-10
++ * Description: Test 10 random BO allocation sizes in test table
++ * Test category: functionality test
++ *
++ * SUBTEST: rand-sizes-100
++ * Description: Test 100 random BO allocation sizes in test table
++ * Test category: functionality test
++ *
++ * SUBTEST: rand-sizes-100-unaligned
++ * Description: Test 100 random BO allocation sizes, with bind address not aligned to BO size
++ * Test category: functionality test
++ *
++ * SUBTEST: rand-sizes-leak-100
++ * Description: Allocate and retain 100 randomly sized BOs, then validate their contents
++ * Test category: functionality test
++ *
++ * SUBTEST: rand-sizes-evict
++ * Description: Allocate and retain random-sized BOs until VRAM is overcommitted, then validate them
++ * Test category: functionality test
+  */
+ 
+ #define N_ALLOC_SIZES	256
+@@ -44,6 +65,7 @@ static uint64_t *alloc_sizes;
+  */
+ enum test_type {
+ 	TYPE_ALL_SIZES,
++	TYPE_RANDOM_SIZE,
+ };
+ 
+ struct test_case {
+@@ -54,8 +76,14 @@ struct test_case {
+ 	bool requires_evict_ram;
+ };
+ 
++struct bo_group {
++	struct bo_alloc *bos;
++	int n_bos;
++};
++
+ #define LEAK_BINDING		(0x1 << 0)
+ #define LEAK_BO			(0x1 << 1)
++#define EVICT			(0x1 << 2)
+ #define UNALIGNED		(0x1 << 3)
+ 
+ /*
+@@ -465,6 +493,85 @@ static struct bo_alloc *test_alloc_size(int fd, uint32_t vm, uint32_t q,
+ 	return NULL;
  }
  
--void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
--		      struct drm_xe_vm_bind_op *bind_ops,
--		      uint32_t num_bind, struct drm_xe_sync *sync,
--		      uint32_t num_syncs)
-+/**
-+ * __xe_vm_bind_array
-+ * @fd: xe device fd
-+ * @vm: vm_id of the VM to bind
-+ * @exec_queue: exec queue to use for bind, 0 for default
-+ * @bind_ops: array of @num_bind bind ops
-+ * @num_bind: number of entries in @bind_ops
-+ * @sync: array of @num_sync sync objects, or NULL
-+ * @num_sync: number of entries in @sync
-+ *
-+ * Calls DRM_IOCTL_XE_VM_BIND ioctl to perform bind
-+ * using vector-of-binds interface. The calling function
-+ * can check for expected failure such as -ENOMEM or -ENOSPC.
-+ *
-+ * Returns 0 for success or -error for failure
-+ */
++static void validate_bo_leak(int fd, uint32_t vm, struct bo_alloc *bos,
++			     int n_bos, uint32_t flags)
++{
++	int i;
 +
-+int __xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
-+		       struct drm_xe_vm_bind_op *bind_ops,
-+		       uint32_t num_bind, struct drm_xe_sync *sync,
-+		       uint32_t num_syncs)
- {
- 	struct drm_xe_vm_bind bind = {
- 		.vm_id = vm,
-@@ -193,7 +210,34 @@ void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
- 	};
- 
- 	igt_assert(num_bind > 1);
--	igt_assert_eq(igt_ioctl(fd, DRM_IOCTL_XE_VM_BIND, &bind), 0);
-+	if (igt_ioctl(fd, DRM_IOCTL_XE_VM_BIND, &bind))
-+		return -errno;
++	for (i = 0; i < n_bos; ++i)
++		check_exec_data(bos[i].map, bos[i].bo_size >> SZ_4K_SHIFT);
 +
-+	return 0;
++	/* Rebind to force migration back to VRAM, rechec */
++	if (flags & EVICT) {
++		igt_assert_eq(test_bind(fd, vm, bos, n_bos, flags), 0);
++
++		for (i = 0; i < n_bos; ++i)
++			check_exec_data(bos[i].map, bos[i].bo_size >> SZ_4K_SHIFT);
++
++		test_unbind(fd, vm, bos, n_bos);
++	}
++
++	for (i = 0; i < n_bos; ++i)
++		bo_release(fd, &bos[i]);
 +}
 +
-+/**
-+ * xe_vm_bind_array:
-+ * @fd: xe device fd
-+ * @vm: vm_id of the VM to bind into
-+ * @exec_queue: exec queue id to use for bind
-+ * @bind_ops: array of @num_bind bind operations
-+ * @num_bind: number of entries in @bind_ops, must be greater than 1
-+ * @sync: array of @num_sync sync objects, or null
-+ * @num_syncs: number of entries in @sync
-+ *
-+ * Calls DRM_IOCTL_XE_VM_BIND ioctl to perform bind
-+ * using vector-of-binds interface.
-+ * Asserts that VM_BIND ioctl succeeds.
-+ */
-+
-+void xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
-+		      struct drm_xe_vm_bind_op *bind_ops,
-+		      uint32_t num_bind, struct drm_xe_sync *sync,
-+		      uint32_t num_syncs)
++static void check_leak_multi_group(int fd, uint32_t vm, struct bo_group **groups,
++				   int count, uint32_t flags)
 +{
-+	igt_assert_eq(__xe_vm_bind_array(fd, vm, exec_queue, bind_ops, num_bind, sync, num_syncs),
-+		      0);
- }
++	int i;
++
++	for (i = 0; i < count; ++i) {
++		if (!groups[i])
++			continue;
++
++		validate_bo_leak(fd, vm, groups[i]->bos, groups[i]->n_bos, flags);
++		free(groups[i]->bos);
++		free(groups[i]);
++	}
++}
++
++static void alloc_rand_size_bos(int fd, struct drm_xe_engine_class_instance *hwe,
++				int count, uint64_t vram_target, uint32_t flags)
++{
++	struct bo_group **leaks = NULL;
++	uint32_t vm, q;
++	uint64_t vram_used = 0, bo_size;
++	int i, max_batches = (count == -1) ? MAX_ALLOCATIONS : count;
++
++	igt_assert(count > 0 || (flags & EVICT && flags & LEAK_BO));
++	leaks = malloc(sizeof(*leaks) * max_batches);
++	igt_assert(leaks);
++
++	vm = xe_vm_create(fd, 0, 0);
++	q = xe_exec_queue_create(fd, vm, hwe, 0);
++
++	for (i = 0; i < count || vram_used < vram_target; ++i) {
++		struct bo_alloc *bo;
++
++		bo_size = alloc_sizes[rand() % N_ALLOC_SIZES];
++
++		igt_assert(i < max_batches);
++		bo = test_alloc_sizes(fd, vm, q, hwe->gt_id, &bo_size, 1, flags, BO_BIND_BASE_ADDR);
++		if (bo) {
++			leaks[i] = malloc(sizeof(*leaks[i]));
++			igt_assert(leaks[i]);
++
++			leaks[i]->bos = bo;
++			leaks[i]->n_bos = 1;
++
++			vram_used += bo->bo_size;
++		} else {
++			leaks[i] = NULL;
++		}
++	}
++
++	check_leak_multi_group(fd, vm, leaks, i, flags);
++
++	xe_exec_queue_destroy(fd, q);
++	xe_vm_destroy(fd, vm);
++	free(leaks);
++}
++
+ static void all_sizes_once(int fd, struct drm_xe_engine_class_instance *hwe)
+ {
+ 	uint32_t vm, q;
+@@ -486,6 +593,7 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ 	uint16_t seen_gt[64];
+ 	int n_seen = 0, j;
+ 	bool dup;
++	uint64_t vram_target;
  
- int  ___xe_vm_bind(int fd, uint32_t vm, uint32_t exec_queue, uint32_t bo,
-diff --git a/lib/xe/xe_ioctl.h b/lib/xe/xe_ioctl.h
-index bf40fb6bd..517733f24 100644
---- a/lib/xe/xe_ioctl.h
-+++ b/lib/xe/xe_ioctl.h
-@@ -126,4 +126,8 @@ int __xe_vm_bind_lr_sync(int fd, uint32_t vm, uint32_t bo, uint64_t offset,
- 			 uint64_t addr, uint64_t size, uint32_t flags);
- void xe_vm_unbind_lr_sync(int fd, uint32_t vm, uint64_t offset,
- 			  uint64_t addr, uint64_t size);
-+int __xe_vm_bind_array(int fd, uint32_t vm, uint32_t exec_queue,
-+		       struct drm_xe_vm_bind_op *bind_ops,
-+		       uint32_t num_bind, struct drm_xe_sync *sync,
-+		       uint32_t num_syncs);
- #endif /* XE_IOCTL_H */
+ 	if (t->requires_evict_ram) {
+ 		igt_require(xe_has_vram(fd));
+@@ -516,11 +624,18 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ 		igt_assert(n_seen < ARRAY_SIZE(seen_gt));
+ 		seen_gt[n_seen++] = hwe->gt_id;
+ 
++		/* 1.5x visible VRAM of this GT so EVICT exceeds capacity by half */
++		vram_target = (t->flags & EVICT) ?
++				xe_visible_vram_size(fd, hwe->gt_id) * 3 / 2 : 0;
++
+ 		igt_dynamic_f("gt%u", hwe->gt_id) {
+ 			switch (t->type) {
+ 			case TYPE_ALL_SIZES:
+ 				all_sizes_once(fd, hwe);
+ 				break;
++			case TYPE_RANDOM_SIZE:
++				alloc_rand_size_bos(fd, hwe, t->count, vram_target, t->flags);
++				break;
+ 			default:
+ 				igt_assert_f(0, "Unhandled test type %d\n", t->type);
+ 			}
+@@ -536,6 +651,11 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ 
+ static const struct test_case test_matrix[] = {
+ 	{ "all-sizes-once", 0, 0, TYPE_ALL_SIZES, false },
++	{ "rand-sizes-10", 10, 0, TYPE_RANDOM_SIZE, false },
++	{ "rand-sizes-100", 100, 0, TYPE_RANDOM_SIZE, false },
++	{ "rand-sizes-100-unaligned", 100, UNALIGNED, TYPE_RANDOM_SIZE, false },
++	{ "rand-sizes-leak-100", 100, LEAK_BO, TYPE_RANDOM_SIZE, false },
++	{ "rand-sizes-evict", -1, LEAK_BO | EVICT, TYPE_RANDOM_SIZE, true },
+ };
+ 
+ int igt_main()
 -- 
 2.55.0
 
