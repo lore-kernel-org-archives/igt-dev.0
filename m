@@ -2,66 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DD9606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA91A606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 17:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K9b7qyvi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lgvkU55p
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AA553113265;
-	Thu, 17 Dec 2026 17:57:43 +0000 (UTC)
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B4EF51132D5
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:51:19 +0000 (UTC)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-94b075c37beso232474185a.1
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 09:51:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E1471132B0;
+	Thu, 17 Dec 2026 17:58:44 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 297861132C9
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 17:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797529879; x=1798134679;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=1+pQevOBCLEGkIQ0s8nwhiw58zOPTshZyOKfAnhT0xM=;
- b=K9b7qyvidjdtfXKLCXMbQlPOK0Mw/Qp0+vbwHCrttbmnDqJC0uYfyGuc9VAmoX+GvN
- 0Btfz3NwsO3wS5pOF1wFYMHM+ffLk/NObPAzwspJZRAN4rsUxgwtx+2VcvcZ7Fkq/hGW
- qO1bc87cPnw+D3IQOUBSetv62uHtX/2/pKMRZv998fFSu7zDj6XX888XirCkUYxYt7WP
- GYx+wa1vcqDeQiCKC4VlcOgEsNq3K5+hL1lQKwnp8F2xCZIYDpMuovbxMaHPikRNd4jn
- pNKI+Bf9hQzryODJ2560mJ24LRmC8nZgEhnCjohdWms6GSMtxj1xAYSLpJNQOdpDKD+/
- iapA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797529879; x=1798134679;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=1+pQevOBCLEGkIQ0s8nwhiw58zOPTshZyOKfAnhT0xM=;
- b=Sm0FZbE6C2/i7CGPCZM9x4rc0fgbiAJM38V0zKwY1Iq6o7Yh33F3UD3Cbip77DI8Rp
- bCwi68DV8nKkVA8+0KZLaUh9f5U+6DYy04q5N/Qgt/sgtL9/1KG+TVD4fjvwWqpJX5qC
- VAmQHlZQxiLNpi3Xq+aqAeD71lruMLZblO27iJWSuBFJpET+MGrXc06A+B3X6VPREIoq
- WZYgz44KYCe5f0YasbgLfVHdvi86NXDGjGyUfO8Ly+dnR88ww/iN9fajUjO2XtVW6lR+
- JdauOGDqKFxsgAjXr6wl5+CpD8U8bQDBigynVD1N1RtRGi15fa/+afSzj5ZZtk/pcBuU
- 8wgw==
-X-Gm-Message-State: AB4q+uGwz8xijwKRb6bLvOlVp1+qceup/0MQBMQWUnw/Hu76b4busmBF
- 2hQ80+V02Iac6ENeSlu/KbxDoKQrHuH8tbE5bzZHs+JfqXTgLyksBXembfTsJXl2QH0InNptjoT
- 3YMgRtHiBO6nyUoSfKKguIBE81cz/DsCjg7z8bCiFjRlYaizJKR5hrYFPrlIvrT3MVLnRIMiPzx
- bT/8dNeku4wl3sHeLFY/9qTPT9nZ1Uk0yKuZzCWzFCZB8ADVEzJUxrq3kK59EjG+JXcLI=
-X-Received: from qknqt19.prod.google.com ([2002:a05:620a:8a13:b0:94b:8f6:1555])
- (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:a902:b0:949:8b84:289c with SMTP id
- af79cd13be357-94f13d27079mr355209585a.81.1797529878481; 
- Thu, 17 Dec 2026 09:51:18 -0800 (PST)
-Date: Thu, 17 Dec 2026 12:50:54 -0500
-In-Reply-To: <20261217175110.2726334-1-markyacoub@google.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797529721; x=1829065721;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=gopRGiP3TsHk9Gi1ZQkjPsQp4YmmxVdisxqjqWfssws=;
+ b=lgvkU55pl1AHVdMhRFj7D2D6h84YUHFvJ5j7rA2pteXCRPDvGeAnsk48
+ M4gAc/av1Wpx805tuBqG+ejSw9eY0ecsG2+ZV1W+JE8wfnLXG9axdRn3K
+ lVTeCz5WEYpuhVkHkAHQDAqTRcIcJQrSCuptTV/OVpz8Y3t4id/wmWg6R
+ 0NOtR2zdf0WqJ5Dn0eg2X8f3MDCMRbtd1SItYTmlVIN6wJWzpP0oGt3LQ
+ X9bWuCT2Rpdg3fmAnHrSeLKu6U8h8sEX2VEF/sHNSraecfZDYydOCNsiV
+ NMwkURPyhXslVIn+Yh4IZc4RaDKobAqrIQyqEfmNP1lyZuUIX6XnaJp60 w==;
+X-CSE-ConnectionGUID: 7kH+iBq1SW+5cNTKLBGCWg==
+X-CSE-MsgGUID: L7jfYV36SE2klpbBTVr+QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6572408"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6572408"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 09:48:37 -0800
+X-CSE-ConnectionGUID: IOjF0HWuQX2M22ddaKbL1w==
+X-CSE-MsgGUID: QUeJmqdDRP+eNJHt3+/kyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17864235"
+Received: from dut6245dg2frd.fm.intel.com ([10.36.24.131])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 09:48:37 -0800
+From: Sobin Thomas <sobin.thomas@intel.com>
+To: igt-dev@lists.freedesktop.org,
+	kamil.konieczny@intel.com
+Cc: nishit.sharma@intel.com, priyanka.dandamudi@intel.com,
+ matthew.brost@intel.com, Sobin Thomas <sobin.thomas@intel.com>
+Subject: [PATCH i-g-t v13 5/6] tests/intel: Add threaded random-size
+ allocation stress tests
+Date: Thu, 17 Dec 2026 17:48:23 +0000
+Message-ID: <20261217174824.893589-6-sobin.thomas@intel.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217174824.893589-1-sobin.thomas@intel.com>
+References: <20261217174824.893589-1-sobin.thomas@intel.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261217175110.2726334-1-markyacoub@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217175110.2726334-5-markyacoub@google.com>
-Subject: [PATCH i-g-t 4/4] tests/kms_flip_tiling: Move to tests/ and allow
- non-Intel drivers
-From: Mark Yacoub <markyacoub@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,131 +65,268 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kms_flip_tiling only uses generic KMS UAPI and pipe CRC, and the
-data.gen field populated via intel_get_drm_devid() is never read.
+Add a new TYPE_THREAD test mode that creates a worker thread per
+available engine and performs random-sized BO allocations concurrently.
 
-Move kms_flip_tiling from tests/intel/ to tests/ (and test_progs in
-tests/meson.build), open the driver with DRIVER_ANY, remove the unused
-data.gen field, and skip plane modifiers that IGT cannot allocate or
-render via igt_fb_supported_modifier(). Name unnamed modifiers by their
-hex value in dynamic subtest names so they stay unique on drivers whose
-modifiers igt_fb_modifier_name() does not know.
+Each thread creates its own VM and execution queue and exercises the
+existing allocation path with both aligned and unaligned bind addresses.
+Additional variants cover leaked bindings.
 
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
+These tests provide additional stress coverage for concurrent BO
+allocation and VM bind activity across multiple engines.
+
+v6:
+- Use rand_r(seed) instead of rand(). (Priyanka)
+- Advance bind VA per transaction. (Priyanka)
+- Use engines[i] instead of engines [i%n_found]. (Priyanka)
+
+Signed-off-by: Sobin Thomas <sobin.thomas@intel.com>
+Reviewed-by: Priyanka Dandamudi <priyanka.dandamudi@intel.com>
 ---
- tests/{intel => }/kms_flip_tiling.c | 29 ++++++++++++++++++++++++-----
- tests/meson.build                   |  2 +-
- 2 files changed, 25 insertions(+), 6 deletions(-)
- rename tests/{intel => }/kms_flip_tiling.c (91%)
+ tests/intel/xe_bo_alloc.c | 167 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 164 insertions(+), 3 deletions(-)
 
-diff --git a/tests/intel/kms_flip_tiling.c b/tests/kms_flip_tiling.c
-similarity index 91%
-rename from tests/intel/kms_flip_tiling.c
-rename to tests/kms_flip_tiling.c
-index aac48e409..f71f9b070 100644
---- a/tests/intel/kms_flip_tiling.c
-+++ b/tests/kms_flip_tiling.c
-@@ -49,7 +49,6 @@ IGT_TEST_DESCRIPTION("Test page flips and tiling scenarios");
- typedef struct {
- 	int drm_fd;
- 	igt_display_t display;
--	int gen;
- 	uint32_t testformat;
- 	struct igt_fb fb[2];
- 	struct igt_fb old_fb[2];
-@@ -94,6 +93,18 @@ static bool is_basic_tiling_modifier(uint64_t mod)
- 	       mod == I915_FORMAT_MOD_X_TILED;
+diff --git a/tests/intel/xe_bo_alloc.c b/tests/intel/xe_bo_alloc.c
+index 0d8e80205..5ea88895a 100644
+--- a/tests/intel/xe_bo_alloc.c
++++ b/tests/intel/xe_bo_alloc.c
+@@ -15,6 +15,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <sys/mman.h>
++#include <pthread.h>
+ 
+ #include "igt.h"
+ 
+@@ -30,6 +31,8 @@
+ #define SZ_4K_SHIFT	12
+ #define MAX_ALLOCATIONS 50000
+ #define N_BOS_PER_BIND	10
++#define GB(x) (1024ULL * 1024ULL * 1024ULL * (x))
++#define THREAD_VA_STRIDE GB(1)
+ 
+ /**
+  * SUBTEST: all-sizes-once
+@@ -69,6 +72,27 @@
+  * Description: Allocate and retain batches of 10 random-sized BOs, each bound
+  * as a single array of binds, until VRAM is overcommitted, then validate them.
+  * Test category: functionality test
++ *
++ * SUBTEST: threads-rand-sizes-50
++ * Description: Create and bind 50 random-sized BOs from the size table on each
++ * engine, one thread per engine.
++ * Test category: stress test
++ *
++ * SUBTEST: threads-rand-sizes-50-unaligned
++ * Description: Create and bind 50 random-sized BOs from the size table on each
++ * engine, one thread per engine, with bind addresses unaligned to BO size.
++ * Test category: stress test
++ *
++ * SUBTEST: threads-leak-binding-rand-sizes-50
++ * Description: Create and bind 50 random-sized BOs from the size table on
++ * each engine, one thread per engine, leaving the binding in place.
++ * Test category: stress test
++ *
++ * SUBTEST: threads-leak-binding-rand-sizes-50-unaligned
++ * Description: Create and bind 50 random-sized BOs from the size table on
++ * each engine, one thread per engine, leaving the binding in place, with
++ * bind address unaligned to BO size.
++ * Test category: stress test
+  */
+ 
+ #define N_ALLOC_SIZES	256
+@@ -83,6 +107,7 @@ enum test_type {
+ 	TYPE_ALL_SIZES,
+ 	TYPE_RANDOM_SIZE,
+ 	TYPE_ARRAY_BIND,
++	TYPE_THREAD,
+ };
+ 
+ struct test_case {
+@@ -129,6 +154,20 @@ struct batch_data {
+ 	uint32_t data;
+ };
+ 
++struct thread_data {
++	uint64_t va_base;
++	pthread_t thread;
++	pthread_mutex_t *mutex;
++	pthread_cond_t *cond;
++	struct drm_xe_engine_class_instance *hwe;
++	int fd;
++	int count;
++	uint32_t vm;
++	uint32_t flags;
++	unsigned int seed;
++	bool *go;
++};
++
+ /*
+  * Reserve a chunk of process address space to use as the VM bind address
+  * for a BO, and hand back a pointer inside it aligned either to bo_size
+@@ -684,6 +723,106 @@ static void all_sizes_once(int fd, struct drm_xe_engine_class_instance *hwe)
+ 	xe_vm_destroy(fd, vm);
  }
  
-+/* Unnamed modifiers would all be "unknown" and collide in dynamic subtest names. */
-+static const char *modifier_str(uint64_t modifier, char *buf, size_t len)
++static void *bo_alloc_thread_fn(void *data)
 +{
-+	const char *name = igt_fb_modifier_name(modifier);
++	struct thread_data *t = data;
++	uint32_t q;
++	uint64_t va = t->va_base;
++	int i;
 +
-+	if (strcmp(name, "unknown"))
-+		return name;
++	pthread_mutex_lock(t->mutex);
++	while (!*t->go)
++		pthread_cond_wait(t->cond, t->mutex);
++	pthread_mutex_unlock(t->mutex);
 +
-+	snprintf(buf, len, "0x%" PRIx64, modifier);
-+	return buf;
++	q = xe_exec_queue_create(t->fd, t->vm, t->hwe, 0);
++
++	for (i = 0; i < t->count; ++i) {
++		uint64_t size = alloc_sizes[rand_r(&t->seed) % N_ALLOC_SIZES];
++
++		test_alloc_size(t->fd, t->vm, q, t->hwe->gt_id,
++				size, t->flags, va);
++		va += size;
++	}
++
++	xe_exec_queue_destroy(t->fd, q);
++
++	return NULL;
 +}
 +
- static uint64_t pageflip_timeout_us(drmModeModeInfo *mode)
++static void run_threaded_bo_alloc_test(int fd, int count, uint32_t flags)
++{
++	struct drm_xe_engine_class_instance *hwe;
++	struct drm_xe_engine_class_instance **engines;
++	struct thread_data *threads_data;
++	pthread_mutex_t mutex;
++	pthread_cond_t cond;
++	bool begin_work = false;
++	int n_found = 0, n_threads = 0, i, ret;
++
++	igt_assert(!(flags & LEAK_BO));
++	xe_for_each_engine(fd, hwe)
++		n_found++;
++
++	igt_assert(n_found > 0);
++
++	engines = calloc(n_found, sizeof(*engines));
++	igt_assert(engines);
++
++	i = 0;
++	xe_for_each_engine(fd, hwe)
++		engines[i++] = hwe;
++
++	threads_data = calloc(n_found, sizeof(*threads_data));
++	igt_assert(threads_data);
++
++	ret = pthread_mutex_init(&mutex, NULL);
++	igt_assert_eq(ret, 0);
++	ret = pthread_cond_init(&cond, NULL);
++	igt_assert_eq(ret, 0);
++
++	for (i = 0; i < n_found; ++i) {
++		threads_data[i].mutex = &mutex;
++		threads_data[i].cond = &cond;
++		threads_data[i].hwe = engines[i];
++		threads_data[i].fd = fd;
++		threads_data[i].count = count;
++		threads_data[i].vm = xe_vm_create(fd, 0, 0);
++		threads_data[i].flags = flags;
++		threads_data[i].go = &begin_work;
++		threads_data[i].seed = i + 1;
++		threads_data[i].va_base = BO_BIND_BASE_ADDR + (uint64_t)i * THREAD_VA_STRIDE;
++		ret = pthread_create(&threads_data[i].thread, NULL, bo_alloc_thread_fn,
++				     &threads_data[i]);
++		igt_assert_eq(ret, 0);
++		n_threads++;
++	}
++	ret = pthread_mutex_lock(&mutex);
++	igt_assert_eq(ret, 0);
++	begin_work = true;
++	ret = pthread_cond_broadcast(&cond);
++	igt_assert_eq(ret, 0);
++	ret = pthread_mutex_unlock(&mutex);
++	igt_assert_eq(ret, 0);
++
++	for (i = 0; i < n_threads; ++i) {
++		ret = pthread_join(threads_data[i].thread, NULL);
++		igt_assert_eq(ret, 0);
++	}
++
++	for (i = 0; i < n_found; ++i) {
++		if (threads_data[i].vm)
++			xe_vm_destroy(fd, threads_data[i].vm);
++	}
++
++	ret = pthread_cond_destroy(&cond);
++	igt_assert_eq(ret, 0);
++	ret = pthread_mutex_destroy(&mutex);
++	igt_assert_eq(ret, 0);
++	free(threads_data);
++	free(engines);
++}
++
+ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
  {
- 	uint64_t timeout_ns;
-@@ -224,8 +235,7 @@ igt_output_t *output;
+ 	struct drm_xe_engine_class_instance *hwe;
+@@ -747,7 +886,12 @@ static void run_gt_dynamic_subtests(int fd, const struct test_case *t)
+ /*
+  * Data-driven subtest matrix.
+  *
+- * Each entry becomes a subtest with one dynamic child per GT.
++ * TYPE_ALL_SIZES / TYPE_RANDOM_SIZE / TYPE_ARRAY_BIND entries become a
++ * subtest with one dynamic child per GT
++ *
++ * TYPE_THREAD entries are plain subtests: run_threaded_bo_alloc_test()
++ * already spawn one thread per engine, so it covers every engine
++ * by itself.
+  */
+ 
+ static const struct test_case test_matrix[] = {
+@@ -761,6 +905,11 @@ static const struct test_case test_matrix[] = {
+ 	{ "array-binds-rand-sizes-10-unaligned", 10, ARRAY_BIND | LEAK_BO | UNALIGNED,
+ 	   TYPE_ARRAY_BIND, false },
+ 	{ "array-binds-rand-sizes-evict", -1, ARRAY_BIND | LEAK_BO | EVICT, TYPE_ARRAY_BIND, true },
++	{ "threads-rand-sizes-50", 50, 0, TYPE_THREAD, false },
++	{ "threads-rand-sizes-50-unaligned", 50, UNALIGNED, TYPE_THREAD, false },
++	{ "threads-leak-binding-rand-sizes-50", 50, LEAK_BINDING, TYPE_THREAD, false },
++	{ "threads-leak-binding-rand-sizes-50-unaligned", 50, LEAK_BINDING | UNALIGNED,
++	   TYPE_THREAD, false },
+ };
+ 
  int igt_main()
- {
+@@ -775,8 +924,20 @@ int igt_main()
+ 	for (i = 0; i < ARRAY_SIZE(test_matrix); ++i) {
+ 		const struct test_case *t = &test_matrix[i];
+ 
+-		igt_subtest_with_dynamic_f("%s", t->name)
+-			run_gt_dynamic_subtests(fd, t);
++		switch (t->type) {
++		case TYPE_THREAD:
++			igt_subtest_f("%s", t->name)
++				run_threaded_bo_alloc_test(fd, t->count, t->flags);
++			break;
++		case TYPE_ALL_SIZES:
++		case TYPE_RANDOM_SIZE:
++		case TYPE_ARRAY_BIND:
++			igt_subtest_with_dynamic_f("%s", t->name)
++				run_gt_dynamic_subtests(fd, t);
++			break;
++		default:
++			igt_assert_f(0, "Unhandled test type %d\n", t->type);
++		}
+ 	}
+ 
  	igt_fixture() {
--		data.drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
--		data.gen = intel_display_ver(intel_get_drm_devid(data.drm_fd));
-+		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
- 
- 		data.testformat = DRM_FORMAT_XRGB8888;
- 
-@@ -242,6 +252,7 @@ int igt_main()
- 
- 		for_each_crtc_with_valid_output(&data.display, crtc, output) {
- 			uint64_t modifier[2];
-+			char name[2][19];
- 			igt_plane_t *plane;
- 
- 			igt_display_reset(&data.display);
-@@ -256,8 +267,14 @@ int igt_main()
- 
- 			for_each_modifier_with_format(&plane->format_mods,
- 						      data.testformat, modifier[0]) {
-+				if (!igt_fb_supported_modifier(data.drm_fd, modifier[0]))
-+					continue;
-+
- 				for_each_modifier_with_format(&plane->format_mods,
- 							      data.testformat, modifier[1]) {
-+					if (!igt_fb_supported_modifier(data.drm_fd, modifier[1]))
-+						continue;
-+
- 					if (run_in_simulation &&
- 					    (!is_basic_tiling_modifier(modifier[0]) ||
- 					     !is_basic_tiling_modifier(modifier[1])))
-@@ -266,8 +283,10 @@ int igt_main()
- 					igt_dynamic_f("pipe-%s-%s-%s-to-%s",
- 						      igt_crtc_name(crtc),
- 						      igt_output_name(output),
--						      igt_fb_modifier_name(modifier[0]),
--						      igt_fb_modifier_name(modifier[1]))
-+						      modifier_str(modifier[0], name[0],
-+								   sizeof(name[0])),
-+						      modifier_str(modifier[1], name[1],
-+								   sizeof(name[1])))
- 						test_flip_tiling(&data,
- 								 crtc,
- 								 output,
-diff --git a/tests/meson.build b/tests/meson.build
-index f543e955e..603d2b8b1 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -39,6 +39,7 @@ test_progs = [
- 	'kms_feature_discovery',
- 	'kms_flip',
- 	'kms_flip_event_leak',
-+	'kms_flip_tiling',
- 	'kms_force_connector_basic',
- 	'kms_getfb',
- 	'kms_hdmi_inject',
-@@ -262,7 +263,6 @@ intel_kms_progs = [
- 	'kms_fbcon_fbt',
- 	'kms_fence_pin_leak',
- 	'kms_flip_scaled_crc',
--	'kms_flip_tiling',
- 	'kms_frontbuffer_tracking',
- 	'kms_hdmi_audio_bw',
- 	'kms_joiner',
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.55.0
 
