@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E82606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 14:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E091606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 14:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eUvt/Drz
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i6o+PV4I
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 63EB810E501;
-	Thu, 17 Dec 2026 14:38:45 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 583C0112E05
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 14:35:27 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94cf0da7f56so182557885a.0
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 06:35:27 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E80410E501;
+	Thu, 17 Dec 2026 14:39:51 +0000 (UTC)
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com
+ [209.85.128.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5607C10EFFC
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 14:35:26 +0000 (UTC)
+Received: by mail-yw1-f198.google.com with SMTP id
+ 00721157ae682-836c416b236so12879167b3.0
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 06:35:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797518126; x=1798122926;
+ d=google.com; s=20260707; t=1797518125; x=1798122925;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=bRYvi3IO2OpKOUF8ZxPjzpIc/rWNMqmZNQAtR6MBQ2s=;
- b=eUvt/Drz9C87cV0PnlSZHs9rktZL80hcDt0GvEXaBrSsqGi29XX5FJvz5cDYQj/gfI
- GImbcipdYAESwCf5AWic216aDC/Ccbo0u25mpED2nIzjzIKx/eFNusG1ETGq1mc2kzIo
- tBLIJNrkqClb2PAzBUaFbYVCel0NAajx8VDTHkHlMm7JN1IHhg+xU5SHAnGEN85t0osx
- +ATKMGWoHbwCLvD4atLTQfIxE26rKVbaec1zJTvH8h4oxlu5wGk7vY/bP1tecwQNp9tv
- LDvj626SCxQodWtHDIxQE2o44JjmIVkFh+ygxhgnyjQ5NQZ9I2iIp+UNYpFDmzxGGG34
- OPXg==
+ :content-type; bh=UhFsCFkSEv3+j5xKKK9SzFCw6WMRhNWmkw3A4mwse0k=;
+ b=i6o+PV4Iv+ZWwBu1kmxgT9vlKUKFAfAAkJavLx+r/sblSuuNUVZrKJ8RyRyXwLZ+50
+ jro+7IALt8xOYDZUOQCS7YwBtjxhVv77qnW1fSToBk8zdUUpESbsR0B8zNbAL+3CVq6u
+ 0/DWIUYmoVS4i87bsyJ/jSSZlT5fZaGds+J/XmZgKrMTU+SmGDpV4sXI7eVsbSwEghR1
+ FEmJWDeMNmZDI2XnVufyuGPxk6FB7vok46lFjxeIIvi2rSSgs8Xiluzw70BYXNSFVLxl
+ DVj39vuyZNNZUN+411lMLYBVgi/c0LubkkBEFtTopG2Rq7Z5qIUfGuiJIYPiV1x+y9Ws
+ Fq4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797518126; x=1798122926;
+ d=1e100.net; s=20260707; t=1797518125; x=1798122925;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bRYvi3IO2OpKOUF8ZxPjzpIc/rWNMqmZNQAtR6MBQ2s=;
- b=mMKNmIGDm83N4c1PBnpf/1iG5V7bZqJ+0sbrLYWkd+pq55qgktqrf7CJuZ5uH7/gFZ
- liECNz83nJM0tp4X+JkaptGCTBGXLD4B8C1gaIu+OTfCOsHTixg9+FhyXFbSV8pL6fwP
- nJXUDiQzi8qrQOKMHL5MWwladotxeAHBd9jYpvspqRA09qeDt/vFnNZdfPIK+0TDBwLm
- xrGtMWTolTU5yiU9gfxXZH5Vf499iyckm53sUw9yAilqTqFtmgc90NEVQMO3xmYFuTEB
- wN2RyJrVenTRwmcePH8Z34RHsiSLbTlHeT+mXMp/TmEjHciv3UZ1zCtx5VlhYq9PldWd
- pwoQ==
-X-Gm-Message-State: AB4q+uGoKFvJ+rslcWnnCXUYVz1wY1GnU5KoEDp2hRPHGRtT/e0PtyYb
- cCWsxhMDLYnWZsRX6h6mhnl0NlcrhzK6mQU1HzAmfi+MMMRRYBbE4BjMHD2nqFPlssa5oZbhEjm
- XjUjEzc0Ps+B9hbkK+1Uw0eOhEbfh7ToMEj0i8Puw6UYzeaQBul5111d+N7bwjA/BKCkauGbQDF
- GGUKmM0IDvr8am/L0+iDhB1Pr8wQC/mRrp0LXXCAChSYu2OVPhenVrTymP/CLA69zyFZ0=
-X-Received: from qkiu20.prod.google.com ([2002:a05:620a:c54:b0:94b:844:d31a])
+ bh=UhFsCFkSEv3+j5xKKK9SzFCw6WMRhNWmkw3A4mwse0k=;
+ b=SXM+PDGjyNdAZdY/b/Y9TTdr8lbizwS/VAailPxdcWMbgAWP3T7qXDGbciZiX2b0MB
+ tvkNTCwpYQbT8TeHs19q1ucs2k7z/+lR66T4HBDkT6/tU7aiuRbg5o/BAHXXxJwJsK8y
+ tjS/ioO88qNsWmQCQKGRgjsIr8rO7k7RC46ktQY39gZxfHySQt6v4Z9QRtupVZtaUNUF
+ CxULDLXDBF1MpLk/Hw9/9XDrHu4+Y7cMRt4dhyeydJVrWOPYf4188JFNe4lhzRMr4830
+ uVaojpc/ewQJcvPBW7cbAUDT8uxTs5pz9RNGNhaKCzWPTuEypj3646Of8JApiQKPnm/c
+ +CEQ==
+X-Gm-Message-State: AB4q+uElCI94iR6A53wHtYutg+pcsxlDiAPBQNAzuE1WqzIqetHuNKkZ
+ 7Wz3iUiZllek3hsLsDrCooqZdKEcgwSRMZU7nQDHwg2l5WjOYUe91J6VWF4gv3NwkN+ySOrCwFE
+ b4o5BCcRPUMLZTVXVKtCghAEGgVluE4wns37kreVG4Gvj0VPVWCGTlSIDw2vjpCP8g5EkbnxLaC
+ O6sS95WdLg/EHQ2XzKFfNg4OUsoREqUBvvoBbgSAz9kb1XkY5MQMKSWDLpbivrSTPX42g=
+X-Received: from yxlg19.prod.google.com ([2002:a53:b1d3:0:b0:676:8341:3a38])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:4895:b0:94e:49e3:9f1d with SMTP id
- af79cd13be357-94f12aa8d80mr338969785a.62.1797518125796; 
- Thu, 17 Dec 2026 06:35:25 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:35:21 -0500
+ 2002:a05:690e:4848:b0:680:9546:ac7 with SMTP id
+ 956f58d0204a3-680bd5acc4amr427774d50.40.1797518124769; 
+ Thu, 17 Dec 2026 06:35:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:35:20 -0500
 In-Reply-To: <20261217143523.2607764-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261217143523.2607764-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217143523.2607764-3-markyacoub@google.com>
-Subject: [PATCH i-g-t 2/3] tests/kms_vrr: Don't request a flip event on setup
- commits
+Message-ID: <20261217143523.2607764-2-markyacoub@google.com>
+Subject: [PATCH i-g-t 1/3] tests/kms_vrr: Pass PCI device ID to
+ intel_display_ver()
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>
@@ -81,50 +81,36 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both test_seamless_rr_basic() (DRRS path) and
-test_seamless_virtual_rr_basic() pass DRM_MODE_PAGE_FLIP_EVENT on their
-initial HIGH_RR_MODE setup commit without reading the resulting event.
-Because prepare_test() already ran igt_display_commit2() and cleared
-display->first_commit, that event stays queued in data->drm_fd.
+config_constraint() passes data->drm_fd directly to intel_display_ver()
+instead of looking up the PCI device ID with intel_get_drm_devid().
+Because a file descriptor does not match any Intel PCI ID,
+intel_display_ver() returns -1u (>= 20), so config_constraint() rejects
+every output for the seamless VRR and DRRS subtests on every platform,
+including pre-LNL Intel devices.
 
-When flip_and_measure() starts, its first get_kernel_event_ns() reads
-the stale setup event instead of waiting for its own flip, shifting
-every flip measurement by one frame, leaving an unread event at subtest
-exit, and making do_flip() spin on -EBUSY.
+Guard the check with is_intel_device() and pass
+intel_get_drm_devid(data->drm_fd) to intel_display_ver().
 
-Drop DRM_MODE_PAGE_FLIP_EVENT from both setup commits and use
-igt_display_commit_atomic().
-
+Fixes: 734ee5297842 ("tests/kms_vrr: Skip DRRS-related tests on LNL and newer platforms")
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/kms_vrr.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ tests/kms_vrr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/tests/kms_vrr.c b/tests/kms_vrr.c
-index eb5eb302d..913e1abde 100644
+index 5c8b95d1f..eb5eb302d 100644
 --- a/tests/kms_vrr.c
 +++ b/tests/kms_vrr.c
-@@ -1028,7 +1028,7 @@ test_seamless_rr_basic(data_t *data, igt_crtc_t *crtc, igt_output_t *output,
- 		 * so switch to High clock mode as test preparation
- 		 */
- 		igt_output_override_mode(output, &data->switch_modes[HIGH_RR_MODE]);
--		igt_assert(igt_display_try_commit_atomic(&data->display, DRM_MODE_PAGE_FLIP_EVENT, NULL) == 0);
-+		igt_display_commit_atomic(&data->display, 0, NULL);
+@@ -1358,7 +1358,8 @@ static bool config_constraint(data_t *data, igt_output_t *output, uint32_t flags
  	}
  
- 	rate[0] = vtest_ns.max;
-@@ -1097,10 +1097,7 @@ test_seamless_virtual_rr_basic(data_t *data, igt_crtc_t *crtc,
- 	 * switch to highest refresh rate mode.
- 	 */
- 	igt_output_override_mode(output, &data->switch_modes[HIGH_RR_MODE]);
--	igt_assert(igt_display_try_commit_atomic(&data->display,
--						 DRM_MODE_PAGE_FLIP_EVENT |
--						 DRM_MODE_ATOMIC_ALLOW_MODESET,
--						 NULL) == 0);
-+	igt_display_commit_atomic(&data->display, DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
- 
- 	result = flip_and_measure(data, output, rate, 1, TEST_DURATION_NS);
- 	igt_assert_f(result > 75,
+ 	if ((flags & (TEST_SEAMLESS_VRR | TEST_SEAMLESS_DRRS)) &&
+-	    (intel_display_ver(data->drm_fd) >= 20)) {
++	    is_intel_device(data->drm_fd) &&
++	    intel_display_ver(intel_get_drm_devid(data->drm_fd)) >= 20) {
+ 		igt_info("DRRS is not supported on LNL and newer platforms\n");
+ 		return false;
+ 	}
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
