@@ -2,92 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CD6606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 16:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AE6606A329
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 16:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MhNfccM3
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cGbZnAdh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA78E10EE1E;
-	Thu, 17 Dec 2026 16:48:08 +0000 (UTC)
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com
- [209.85.160.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF597113234
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 16:46:03 +0000 (UTC)
-Received: by mail-qt1-f181.google.com with SMTP id
- d75a77b69052e-55df91cf1e0so26591cf.0
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 08:46:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797525963; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 83C4510EA1C;
+	Thu, 17 Dec 2026 16:49:10 +0000 (UTC)
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com
+ [209.85.160.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E322511322B
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 16:46:00 +0000 (UTC)
+Received: by mail-qt1-f174.google.com with SMTP id
+ d75a77b69052e-560369c1dbbso25951cf.1
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 08:46:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797525960; cv=none;
  d=google.com; s=arc-20260327;
- b=Wh5L1TW0E0b5rrYg/tazjG2bzevlGNWtI/t7mirkR8LXD2iCr8BHAOQdQq0kX4EUs7
- u0yhl3AytJv2SjYZZJo0u3zsgB8OBuETPpZgD5veuRz0xuVpbBcymbxiXUsVUSJkv2yV
- d+F4sU+zTv++JGLjgM6OOzP7nejyZpgelqdBAqGnHO+EpDz3QeFDb1UnUtHG94DQLY5l
- fV+Sg2GIN5PFcZ5y2/SeqvOoCOU/24mMK+r02P5LhTwMna4N16WwxWOeL8r7PA1Ie0d0
- scDP739YZpVHmwt1+Uc3p0qSrhSQyJi8C+lXZfSD8j48dbqQAmhuWOlIlABVWiBezxki
- kulA==
+ b=hhHZ7cJHrYALN9NXeN9C04vRvRoCRce73RL0UKIWstSHTClqZt7HCV7aO1HEtgd4FW
+ h1ivXDhCk+fnIHzhZ18K6UWKWAfR7f1P82zcrF2z1JcPN7mV6Ew0YNS+C4oVLsNbyYp3
+ 7y9GUDHRvmhH6RcpFrR8n7jQdVhTuwQe6uy4EhnPMEVLQP/aerKjf4cvpTn5DxtIHKz4
+ AQqyv9mnxvUL+7gTFmfOuBAO07uCbuJzj0orea06xPX7586Jm9H5Ot6RkOof6EPgy3vd
+ AelMhx+4zduj3xIY87fSDRfJmnnvth+mcbhwIdcbcf9mB/vmOJVPYiMu6Rxn1/32uVwo
+ go9A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=cc:to:subject:message-id:date:from:mime-version:references
  :in-reply-to:dkim-signature;
- bh=f3YuD+pBsFUA4VYYurJT7f2U+9SDlyAF7EhAmkJQ9dE=;
+ bh=vY2hRVjYh2sIy8SK9F6DN09Z8W2dJeocdI3idkzjnOk=;
  fh=GT2caCyQl2dgMORzzuRraWHbP4qDQ/nbT6815916rQU=;
- b=OsDg6E5MDY+/xNE9bl31Xf6OINubwXmFvmzLJtAWqdtQgoNsQT2Dm7d7ZAzUd+wlI+
- leL6hPYw9RxJYLb76uLyKBIZwTxCNlrmi2mY2WMFttfi9U0gFuLgd2VIsvz/febAv+lO
- TWhOY8oXlSvN2MNFvYH9wAAzGZkJDKJ4FdsY9sOAoUWZcwCBQDHIhE/RnCHe5ylXh7uJ
- cKzPS7T3Fj+0Qbtt2wGjgh/pS9nLNqaZZZSoRxC7AQmyanoTxssPrkYghsaUAUZYzmhV
- dwjyu91c512ijES8qYDl2eAuVNF+faIJhtvOIINXY55jSZZkc+nJU/Jxb8AkWa8yOt5Q
- JZdg==; darn=lists.freedesktop.org
+ b=l1PqwLfmbvgBAB1TIgPhv1WhK+xQaUz1tVipIrWo7BFjFkRDNNU+W7tDOeBMkYVpMF
+ 3EdG/9QUPioMfJoiA4d+8/XdG6NzOtF91shXArmQEY33sszmfdAtrvgoCasYN9NvZpr9
+ zAaCiIc4V1NOBqtkuMOwOQ1mpahUUf+tDxjm+esLU21tnG3ZTh1m5xgGsRMQjtWwW2/M
+ 0/NgpunYu3FFAYUvwDqm/I0+8UW//IzNJRP6IERo3BcEv0WT90YSaMuwez0MrFh2z/im
+ m9YB8KFvfikH6H90MzqakdWhP87KQEX+ldABmUySWHt3iTX/XqhV0EfQ4U901mf+ZkbC
+ XKfA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797525963; x=1798130763;
+ d=google.com; s=20260707; t=1797525960; x=1798130760;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=f3YuD+pBsFUA4VYYurJT7f2U+9SDlyAF7EhAmkJQ9dE=;
- b=MhNfccM3FmCfMACB0Re4wXOf+R3zddqaBg2pNuyWwEv2xa6+fxxlus+xgI18RtE5tp
- aWcJqPoCGNGJWMrJGUDYe4BFjx1yEhYUwBSZ7L/6QbYBmoe/3fRrvz2BaZ3kgBMXywEA
- ZTUBYJpYPHUObS37yigzeZ6Utyxg5dwciN/uwmFPm9tlxokZB44d8pJHVjiv+TYSddma
- x7kFQ1PoktRoTJW8wWXb/9pSyJbugxu820st3ASmlzCzWyxHM1gLCbyU8Pd1fRQgHm7J
- L9TsfXAzkYXUwb/n+y99Yi1BK2Q8bbztwIf9yxWTdOUDwtlEVSLw6AlEstDNqUFwtoAs
- 6i5Q==
+ :content-type; bh=vY2hRVjYh2sIy8SK9F6DN09Z8W2dJeocdI3idkzjnOk=;
+ b=cGbZnAdhnh+aUJKoGa3jO2dBM6xGKxJ883D+zxZhFgv2gpalG7sui3ZzLA/hrx6FjC
+ UAzJSH2TRy6hQP9WQ6jplX09cfkbYYTieepeMf++gmmB7gabrjenR0YzgypiapA9nZIy
+ gQ9CfcV3OXIgx4n4kJ3BnmvzO3RKfZ1OnTZu3lARIwH0WRyJZ/o0zPPW1YgJNcO5BFmO
+ dfzSBG45z0itp4t1gcewOBqveYzMkfA2boY5/DwxPuNP+8FtQ/YOgOmgU7334aa25fbc
+ Gsu0RVsQtuhFwR1nB2by6IU4/X7/b3W/Xz/oqIIu3rEx75oX1sgqcu90mfrxSEGYRAoV
+ J5AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797525963; x=1798130763;
+ d=1e100.net; s=20260707; t=1797525960; x=1798130760;
  h=content-type:cc:to:subject:message-id:date:from:mime-version
  :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=f3YuD+pBsFUA4VYYurJT7f2U+9SDlyAF7EhAmkJQ9dE=;
- b=gKX5PnfC2d80HZk3y7zT/qnQXleM6HOQgQFeFCnORh3pZx2Nkk9oRv6Ky3Mlsvm+Id
- +YQk6HeXmPFQYGUrq61JrBMVuduJyZCOkX+S9+qF6d48eyaiP6JkLrmYN30Y8FRSiUHx
- CIOHSkLfJ29LlaTE7BpHPban9Mwu2axpAQ7clQxDorS0YyayyG2PRgxxhg3Kawk2XWD/
- sqUAFvMnHcoXmbxCzFmnLHxZHD6xECWXL8ZahnXbKql/FVggwX24e208CAPU0GP2JqkR
- C0a0WQJlnLtJLNymx/YC802vlBpNlys1AFh9MZvVGnpAAElB50r8Mc90rhqnGufF2665
- EmVQ==
-X-Gm-Message-State: AB4q+uEJEF4p9NgwaPOdCtO1MA0BVp8bcLDh33Y36tqXwtgVzC1Qs02P
- icm+pvBKcvTtx3a/hEFJqANHmWXWkOSLn6DNASKXMgQjdrOOtffdvPy8XwvhFTwNse6c2mea3/Y
- oSz4QBOk+FAYpPy6WuvNZtThOV80J0oGc9JQPhc+Wix50BfTBSoczJ2zm
-X-Gm-Gg: AZFdTZde1QkgRb/aOlMHEwsdoiLwqpCen/9oileBl+5PCUrZG+jwyrMM9Iyo3CvSMMH
- VbU0X74RSiMSrQ2ATDoKiURudPNTHioOOlcG0wp73+24niZ3jWSglI3QBR5/+OCwg1fji78Fuks
- yuNJPQQp6qE3giamoAEHNG+KoRE1sMvjM6YpQfr7QVrufB5BMyzqUYIXCXhegeGLu0Ja0HYvWVN
- rp5HnhkZ3J0wBgSM6uOYppi1bagSQq2x5CQbqusDkpfI6VSJsFlz/k1KDHIS4X29QiUW3rmYLty
- FD6xq1VEyZ9n9eQ0tlE7I7Yy+pw2D/Sg2zK+V4nt3jq0b5iOJINKMqs+bp2wQHdRq8RImMJLoyl
- 5Ynmnn8Ce+oehJIXKh6yZJeOHzw/kKB0AdhPwepDXYHL2cST7mXJyEDubiHepf7IdZKJAX/C6i/
- QX+DdNmcvtk28dV4Z+CMC9C/FOgR7oPmoBNtv4cABuMw==
-X-Received: by 2002:a05:622a:1f8e:b0:560:2025:bfaa with SMTP id
- d75a77b69052e-5605a92a2bemr756881cf.0.1797525961964; Thu, 17 Dec 2026
- 08:46:01 -0800 (PST)
+ bh=vY2hRVjYh2sIy8SK9F6DN09Z8W2dJeocdI3idkzjnOk=;
+ b=rJHSoqrf9o0yMT1HtV8ftTaXZLK689iMLdKDE/lIbToYPPwhxCz4BdWPnqxeT4dUEt
+ cO07AEMgKTvxy0tU6/Govy8taICWx03//XcwsWDT2JXuE6hOdUlJMtQ85jnUZYFBIT0K
+ gwpxjV+ebqvsmcQPdH9HLHyHkqTaRZwLVFKzP/TRgwss6lbbyLp4fvJh/8bN+vAXGuFw
+ 8tImnzrSEMg0FyqN8yUo+MTv+VgHYD2yc8pqaFZsZQXAyCorq37c4QeSVDW8jsGuR3CQ
+ VsOSceB3avNE6bG2Xp+izoI0UBVP3hzxx+UUAk0YAWXxEGJO+jfjtB1chVNPEx5aX51+
+ RknQ==
+X-Gm-Message-State: AB4q+uFJH2upqr1fkOU8I4gwGwn/7E4+dssUGngRYoxYjBZkQ0HkKWvt
+ /l3gy02QHduWWm5Kiy9wEiZSrTtf1S8irmkTFwv7QhLBPe8PCz4kRyvB8/qgXrTtoic+xBD6xIf
+ s+ETcPAqa9IxrTfBEjcXoOUnyJTy9nXxgcjpkO2ir
+X-Gm-Gg: AZFdTZcfnNlFtAu3DlbYro7ycgeEghplkK3b/mT3bA8cpRvLFVq5oO0ahWkul583fdv
+ rriShRDJD5QSQ4RwVXfOwaFDplT0/sN1QFZ+pHKTMIWitGnRymdbXQm5PkLfmVwfR3XAYBi9JSO
+ JKLh7HwpQgSvwIBh+MZG18Fdz7H/zCxEoXLuV8zKAugdg8zDE0fv81yv1MevT1B0/RLMc3ZrI6W
+ qVBqQfiCfus568RXs1Lok8Xk0C+Mo+tsd0Po7+iQQl8yxoiHvbFr6ifCTMtl7+qJbhrREl81rrJ
+ GNVz76i2YnMvPfNepWkzTuz6xhBW61DAlv2ngau5xreYxHYJge3EARk9PtEMnd3ufQvhbNeUYDa
+ 08rDgiulE12yYqH/A5XkOlqP/AKJDYyzQ5PtNq1460G2lkukYzVcVGq4zeHbkff6s/Nxp0IQX2/
+ 8m8Lzt6hhZkoTK9Mf+4FxicD7JZeQ2JQOp/acT8zEzxw==
+X-Received: by 2002:a05:622a:418c:b0:55f:fae9:3b69 with SMTP id
+ d75a77b69052e-5605a92dffcmr789481cf.12.1797525959423; Thu, 17 Dec 2026
+ 08:45:59 -0800 (PST)
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 08:45:59 -0800
+ HTTPREST; Thu, 17 Dec 2026 08:45:58 -0800
 Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 07:20:00 -0800
-In-Reply-To: <20261217143523.2607764-2-markyacoub@google.com>
-References: <20261217143523.2607764-2-markyacoub@google.com>
+ HTTPREST; Thu, 17 Dec 2026 05:36:48 -0800
+In-Reply-To: <20261216203436.1998960-4-markyacoub@google.com>
+References: <20261216203436.1998960-4-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Brett Brotherton <bbrotherton@google.com>
-Date: Thu, 17 Dec 2026 08:45:59 -0800
-X-Gm-Features: Aa3M54pWCV8NEgi3BMnfydhlsZvCFD37TpTyHbhdnX7fuwZoQW8BGSvdrLf7j1s
-Message-ID: <CAF60PtxAxff2ywSOPpbtRveBx_eBj_V27+-rz4EJcYvqQOL-Vw@mail.gmail.com>
-Subject: Re: [PATCH i-g-t 1/3] tests/kms_vrr: Pass PCI device ID to
- intel_display_ver()
+Date: Thu, 17 Dec 2026 08:45:58 -0800
+X-Gm-Features: Aa3M54pibCpRLw3uMYTG1ICnecBdstY_MPvlRQFlHdEkfc5X0RVV46opS1GibwE
+Message-ID: <CAF60PtxjwCUEtVq6xkLZWcEG+6SDPTVo7F_HprN4CJhbaicvEQ@mail.gmail.com>
+Subject: Re: [PATCH i-g-t 3/3] tests/kms_color_pipeline: Move to common tests
+ and open DRIVER_ANY
 To: Mark Yacoub <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
@@ -109,16 +109,15 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 6:35 AM Mark Yacoub <markyacoub@google.com> wrote:
+On Tue, Dec 16, 2026 at 12:34 PM Mark Yacoub <markyacoub@google.com> wrote:
 >
->  	if ((flags & (TEST_SEAMLESS_VRR | TEST_SEAMLESS_DRRS)) &&
-> -	    (intel_display_ver(data->drm_fd) >= 20)) {
-> +	    is_intel_device(data->drm_fd) &&
-> +	    intel_display_ver(intel_get_drm_devid(data->drm_fd)) >= 20) {
+>  	igt_fixture() {
+> -		data.drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
+> +		data.drm_fd = drm_open_driver_master(DRIVER_ANY);
 
-Good catch. Guarding with `is_intel_device()` also avoids the assert
-inside `intel_get_drm_devid()` on non-Intel drivers. Checked the rest
-of `tests/kms_vrr.c` and no other callers pass `drm_fd` to
-`intel_display_ver()`.
+nit: `Driver requirement: i915, xe` in the top-of-file `TEST` comment
+block could be updated or dropped now that the test runs on
+`DRIVER_ANY`, though keeping it matches `tests/kms_color.c` and
+`tests/chamelium/kms_chamelium_color_pipeline.c`.
 
 Reviewed-by: Brett Brotherton <bbrotherton@google.com>
