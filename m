@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F93F606A31D
-	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 22:04:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F659606A31D
+	for <igt-dev@archiver.kernel.org>; Thu, 17 Dec 2026 22:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JzLTXxX4
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DUo3GmHz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E48C510F0C9;
-	Thu, 17 Dec 2026 22:03:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DB9AD10F0E3;
+	Thu, 17 Dec 2026 22:05:02 +0000 (UTC)
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [148.251.105.195])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0BA7110F09B
- for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 21:57:46 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5CDAE10F0BD
+ for <igt-dev@lists.freedesktop.org>; Thu, 17 Dec 2026 21:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1797544664;
- bh=8u6Pp3vgXSzSzeVfNBM9C47fQpWfXrcRn55wyq+eXYM=;
+ s=mail; t=1797544667;
+ bh=DpYUz5RLZIyLvMljq25i1QM792xTmJ6YCHXKTyreAZI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=JzLTXxX4XPp4QpcmW457THvcDJuXVZpMxwZaAXp2iL2B+ixgMNskTdo8qQoL3ZZs4
- wNBN8L+knK1Y3NQqG+qxIuvu8Qg8DPCdQ0EM79JXX9YG8FCYMsxBnoYeVT44+iFE1G
- dgORw64GDwTSmt74W3KhRUXZTlUHTB3+LTNo72tHkdfI+X6OoBIGxH+1t7kYReFPVH
- mzWtVURHR/NDICgTw/nj3wW38Eb5fwCOUJuIimDZG5B8kVjdTvXCSW0NNP7FbiGpT0
- tHXmsgPFr/w+1yFCN+mlcuOJ/J3LpcsVhvdERsOtsnqYVA+qJ21D8wvqvSm78UZj6A
- K5X+vccoSa60g==
+ b=DUo3GmHzprjWcZpOoLZMYHhqy+4amJ9JuDKdqlNAoXxXSTcsQ4zFVvOOlW/Ly69Ma
+ BMRbmGAD/5ieh3pSGPIv58LIKu6Gu+eXOTyRsh910d1N7zyJABMadU498mb7eBcDT3
+ 5wL7Z7ut0bKvNxwUd0UF8+yLYUE/BorWdTlVZDqnx2nYEq4kG1UYkosvwJEPxBCKlu
+ /EDug7TZjdK+vZPvh45dm7ob8/nffGJy4ue4zcNuuX/+gYibD6WJt/LmysH7xqUZUV
+ e4hzSpygb7pzpzLnRRfOhhODVU4ZlXyi7QtzOdkF1G1S2EbpRaZ3AdB0+ERSWuyY3z
+ +PtTM60itNSvQ==
 Received: from vileplume (unknown [100.64.0.123])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: simonz)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 526D517E079B;
- Thu, 17 Dec 2026 22:57:44 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id A567117E1003;
+ Thu, 17 Dec 2026 22:57:46 +0100 (CET)
 From: simon.zeni@collabora.com
 To: igt-dev@lists.freedesktop.org
 Cc: Simon Zeni <simon.zeni@collabora.com>
-Subject: [PATCH i-g-t 1/7] tests/kms_writeback: add missing valid characters
- in writeback-pixel-formats subtest
-Date: Thu, 17 Dec 2026 16:54:29 -0500
-Message-ID: <20261217215722.171879-2-simon.zeni@collabora.com>
+Subject: [PATCH i-g-t 4/7] lib/igt_kms: add support for writeback color
+ encoding and range on DRM connector
+Date: Thu, 17 Dec 2026 16:54:32 -0500
+Message-ID: <20261217215722.171879-5-simon.zeni@collabora.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217215722.171879-1-simon.zeni@collabora.com>
 References: <20261217215722.171879-1-simon.zeni@collabora.com>
@@ -62,26 +62,70 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Simon Zeni <simon.zeni@collabora.com>
 
-The letters 'E' and 'P' were missing, for DRM_FORMAT_Y8 ("GREY") and the DRM_FORMAT_P* family.
+Both the WRITEBACK_COLOR_ENCODING and WRITEBACK_COLOR_RANGE properties on the DRM
+connector are used when the writeback framebuffer has a YUV format.
 
 Signed-off-by: Simon Zeni <simon.zeni@collabora.com>
 ---
- tests/kms_writeback.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/igt_kms.c | 13 ++++++++++++-
+ lib/igt_kms.h |  2 ++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/tests/kms_writeback.c b/tests/kms_writeback.c
-index 7c30e8ee3..0717caf48 100644
---- a/tests/kms_writeback.c
-+++ b/tests/kms_writeback.c
-@@ -607,7 +607,7 @@ int igt_main_args("b:c:f:dl", long_options, help_str, opt_handler, NULL)
- 		igt_skip_on(data.dump_check || data.list_modes);
- 		formats_blob = igt_get_writeback_formats_blob(output);
- 		igt_assert_f(formats_blob, "No writeback pixel formats\n");
--		valid_chars = "01234568 ABCGNRUVXY";
-+		valid_chars = "01234568 ABCEGNPRUVXY";
+diff --git a/lib/igt_kms.c b/lib/igt_kms.c
+index 9c4c9b8ff..e5f42947e 100644
+--- a/lib/igt_kms.c
++++ b/lib/igt_kms.c
+@@ -758,6 +758,8 @@ const char * const igt_connector_prop_names[IGT_NUM_CONNECTOR_PROPS] = {
+ 	[IGT_CONNECTOR_WRITEBACK_PIXEL_FORMATS] = "WRITEBACK_PIXEL_FORMATS",
+ 	[IGT_CONNECTOR_WRITEBACK_FB_ID] = "WRITEBACK_FB_ID",
+ 	[IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR] = "WRITEBACK_OUT_FENCE_PTR",
++	[IGT_CONNECTOR_WRITEBACK_COLOR_ENCODING] = "WRITEBACK_COLOR_ENCODING",
++	[IGT_CONNECTOR_WRITEBACK_COLOR_RANGE] = "WRITEBACK_COLOR_RANGE",
+ 	[IGT_CONNECTOR_DITHERING_MODE] = "dithering mode",
+ };
  
- 		/*
- 		 * We don't have a comprehensive list of formats, so just check
+@@ -4976,8 +4978,12 @@ display_commit_changed(igt_display_t *display, enum igt_commit_style s)
+ 
+ 			output->values[IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR] = 0;
+ 			output->values[IGT_CONNECTOR_WRITEBACK_FB_ID] = 0;
++			output->values[IGT_CONNECTOR_WRITEBACK_COLOR_ENCODING] = 0;
++			output->values[IGT_CONNECTOR_WRITEBACK_COLOR_RANGE] = 0;
+ 			igt_output_clear_prop_changed(output, IGT_CONNECTOR_WRITEBACK_FB_ID);
+ 			igt_output_clear_prop_changed(output, IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR);
++			igt_output_clear_prop_changed(output, IGT_CONNECTOR_WRITEBACK_COLOR_ENCODING);
++			igt_output_clear_prop_changed(output, IGT_CONNECTOR_WRITEBACK_COLOR_RANGE);
+ 		}
+ 	}
+ 
+@@ -5891,9 +5897,14 @@ void igt_output_set_writeback_fb(igt_output_t *output, struct igt_fb *fb)
+ 
+ 	igt_output_set_prop_value(output, IGT_CONNECTOR_WRITEBACK_FB_ID, fb ? fb->fb_id : 0);
+ 	/* only request a writeback out fence if the framebuffer is valid */
+-	if (fb)
++	if (fb) {
+ 		igt_output_set_prop_value(output, IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
+ 					  (ptrdiff_t)&output->writeback_out_fence_fd);
++		igt_output_set_prop_value(output, IGT_CONNECTOR_WRITEBACK_COLOR_ENCODING,
++					  fb->color_encoding);
++		igt_output_set_prop_value(output, IGT_CONNECTOR_WRITEBACK_COLOR_RANGE,
++					  fb->color_range);
++	}
+ }
+ 
+ static int __igt_vblank_wait(int drm_fd, int crtc_index, int count,
+diff --git a/lib/igt_kms.h b/lib/igt_kms.h
+index 29a4e96fc..605dc5074 100644
+--- a/lib/igt_kms.h
++++ b/lib/igt_kms.h
+@@ -202,6 +202,8 @@ enum igt_atomic_connector_properties {
+        IGT_CONNECTOR_WRITEBACK_PIXEL_FORMATS,
+        IGT_CONNECTOR_WRITEBACK_FB_ID,
+        IGT_CONNECTOR_WRITEBACK_OUT_FENCE_PTR,
++       IGT_CONNECTOR_WRITEBACK_COLOR_ENCODING,
++       IGT_CONNECTOR_WRITEBACK_COLOR_RANGE,
+        IGT_CONNECTOR_DITHERING_MODE,
+        IGT_NUM_CONNECTOR_PROPS
+ };
 -- 
 2.53.0
 
