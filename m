@@ -2,28 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C862F606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864F3606A682
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:28:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fM//1VNc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C0B510E735;
-	Fri, 18 Dec 2026 16:12:32 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B6AF910E701;
- Fri, 18 Dec 2026 16:11:24 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============1567337064654426775=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3119110E751;
+	Fri, 18 Dec 2026 16:28:19 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3B569113878
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:27:05 +0000 (UTC)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-947a607ec40so224112285a.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:27:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797611224; x=1798216024;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YAuQTSsxW/215UD2wNfRGM2qPdEdLVhSEiP5zEcAVhk=;
+ b=fM//1VNcMoNcHyhRqYjB71ptEsjSWgXwO7OU4TQYeBLUvzQ+CnKi6aQKKVHK7retpz
+ 6/WRgXfQw2FJfu+oMk4rIYOo3ajeOw1cn/NiTGd10HIEuk6k7UbYrYHCbaZDwVH8svEd
+ A9cpsZg0aKlYWSWdsa+wySV+L0Kz4r+8Nk7v+kFU5PXkQrg5Zy7+dhY6xtSdxm4xkH8v
+ Wk30EoMdGqT4JUImHuKok2h1CBcjXM5kruTUsH1PmnlGz2z5xh7NnpnquWDhptyrev1s
+ tXIF3uF9CK/7Fl3CmvsGn73fxPWrlvGhGvIKqdjq+Erx7h5VHBXSPcWGMZ9HkSs0k1qB
+ fKPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797611224; x=1798216024;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YAuQTSsxW/215UD2wNfRGM2qPdEdLVhSEiP5zEcAVhk=;
+ b=x47HdQaAwrkDdI0VCCrySxFib12a5mA0UVtjUnyFM1aXVdraPho+0TCwt6ffPj8/tW
+ YfcXAtcbgvOVwl1LksAgOGF5+GETB8i3MxleLCK8/jLG9qqkynf4Fu4F7+ImovpjLfJR
+ GYP2vRn50BgEAfl0S5zi4rpkp1EiFQyXEqmEjacpu9abnaZtXC5W77Oh+cmdVwL8rjTx
+ 9sfNx0Vko8W+DpF9FXYihND+R00Z8rENY+dlWGyOEAOziVl8X6TwDmhdzcabEHZ62J5/
+ wICXDYMLEZBk18RyKwQzxwiPK+r4GWjNhvfnBAAEWYvUPElBtQkXmduF6JvZwMlAvPPa
+ C3Sg==
+X-Gm-Message-State: AB4q+uE2Wy61+JMWMbNO2Y4qaYZx8AHlznCLK1vQHNo+h/csY1VvUhr/
+ /r5Lff7xDuHS3SwUVfJoQ0WhMLzas68msXZOHYKHpsH1ddfO+Go9QT9a01JMA8G+FXpVCwOjjCi
+ BiGmeCz6qJLsFBwtU/lIG1g==
+X-Received: from qkak6-n2.prod.google.com
+ ([2002:a05:620a:a0c6:20b0:94e:c78c:f792])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:4116:b0:94c:b888:fdb7 with SMTP id
+ af79cd13be357-94f124d799fmr1192404485a.61.1797611223787; 
+ Fri, 18 Dec 2026 08:27:03 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:27:01 -0500
+In-Reply-To: <j2kxt76haoyjxmwnxo7qlq3wwb6wwnezai5lwbfpq4apa275v6@tpx5dkzoimsg>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel/kms=5Fjoiner?=
- =?utf-8?q?=3A_Initialize_pipe_used_in_dynamic_subtest_name?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jeevan B" <jeevan.b@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 18 Dec 2026 16:11:24 -0000
-Message-ID: <179761028474.31024.1143272991208621349@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261218053133.1186794-1-jeevan.b@intel.com>
-In-Reply-To: <20261218053133.1186794-1-jeevan.b@intel.com>
+Mime-Version: 1.0
+References: <j2kxt76haoyjxmwnxo7qlq3wwb6wwnezai5lwbfpq4apa275v6@tpx5dkzoimsg>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218162701.979811-1-markyacoub@google.com>
+Subject: Re: [PATCH i-g-t 1/4] lib/igt_fb: Add igt_fb_supported_modifier()
+ helper
+From: Mark Yacoub <markyacoub@google.com>
+To: kamil.konieczny@linux.intel.com
+Cc: igt-dev@lists.freedesktop.org, bbrotherton@google.com, 
+ Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,152 +73,15 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============1567337064654426775==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thanks Kamil. Sending v2 as a standalone series with the AMD and Intel
+lib/igt_fb maintainer Cc: trailers added.
 
-== Series Details ==
-
-Series: tests/intel/kms_joiner: Initialize pipe used in dynamic subtest name
-URL   : https://patchwork.freedesktop.org/series/182107/
-State : success
-
-== Summary ==
-
-CI Bug Log - changes from IGT_9251 -> IGTPW_16358
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16358 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live@perf:
-    - bat-arlh-3:         [PASS][1] -> [INCOMPLETE][2] ([i915#16547]) +1 other test incomplete
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-arlh-3/igt@i915_selftest@live@perf.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/bat-arlh-3/igt@i915_selftest@live@perf.html
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][3] -> [DMESG-WARN][4] ([i915#13400])
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-rpls-4/igt@vgem_basic@unload.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#16547]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9251 -> IGTPW_16358
-  * Linux: CI_DRM_19776 -> CI_DRM_19778
-
-  CI-20190529: 20190529
-  CI_DRM_19776: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e @ git://anongit.freedesktop.org/gfx-ci/linux
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16358: 16358
-  IGT_9251: 9251
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/index.html
-
---===============1567337064654426775==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/intel/kms_joiner: Initialize pipe used in dynamic subtest name</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182107/">https://patchwork.freedesktop.org/series/182107/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9251 -&gt; IGTPW_16358</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16358 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live@perf:</p>
-<ul>
-<li>bat-arlh-3:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-arlh-3/igt@i915_selftest@live@perf.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/bat-arlh-3/igt@i915_selftest@live@perf.html">INCOMPLETE</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547">i915#16547</a>) +1 other test incomplete</li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16358/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9251 -&gt; IGTPW_16358</li>
-<li>Linux: CI_DRM_19776 -&gt; CI_DRM_19778</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19776: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16358: 16358<br />
-  IGT_9251: 9251</p>
-
-</body>
-</html>
-
---===============1567337064654426775==--
+Mark
