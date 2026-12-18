@@ -2,74 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5EAD606A337
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:34:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GC0L4VlN
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DCA606A683
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:35:37 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E83B10E24D;
-	Fri, 18 Dec 2026 16:34:34 +0000 (UTC)
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 10DAE11387C
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:27:27 +0000 (UTC)
-Received: by mail-qt1-f198.google.com with SMTP id
- d75a77b69052e-5602c9d9e1aso32070161cf.2
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:27:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797611246; x=1798216046;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=9wQ8BC4H4Cvebe5pp9fxvExtrVba9xij0PMEOn5WgbU=;
- b=GC0L4VlNfWsI41oY7UX9RpPINe8wNdZ9XjcYbqkD+QhntS/AdkbUJuwmxLnEudTOt2
- m8IDSHo2+lvCjSKoVFVs9kMQ/G79uiJ9vW/9osioHS5xIPJ9xDQTG8n5CjzLh7Y37OZy
- rR4IohzmcpVEAdST0G20/DjXVwb0HLEDHTT/l7bM/1f8E9NfHGOS2JjC7EdppKGqiMWL
- DauEHE/VbAP/N5XD7QwZH/VTVecESVNmKtqwZkH9H34L6eBXM2OxMqIzQ/vvjH3KOWOr
- SN2maz37voVtQ2i9Bm8ODmt/zySS8YbREqkhtlG9bfpro9BzJyv5AvFZJkpBzxK67z6E
- iwPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797611246; x=1798216046;
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=9wQ8BC4H4Cvebe5pp9fxvExtrVba9xij0PMEOn5WgbU=;
- b=wp6/U+zO3a2e83dmQrZIA9qohPU9f4RHLUa0m6GhlvStW2iX4Cw7nBeytdivWVDXCh
- DXGtYG/s9A2pIB+o+VaXrw1tdoItOhqqFUEKL5pIndcfnaONIVtYvNo8QJPSTmnQ/VcC
- UOF2KDL7UGrz1ZFDy1x/gRtdCBy+sH37/gs8xZCavdY4WfLxyKAWX2DzTi2abgHZNywU
- lld4PXfF0zTZKsYq2XkjDLe6lVJVhtac/zZ33BugUf8lUgjmgXJe4YeEWh2Zc+8GoLrL
- Ikb6hlAVqj9N2hvNc4cXDsVw2OYsZoyPqMmo//zxB536khrCgpc1Rl//p4c+iMhZKNT8
- OamA==
-X-Gm-Message-State: AB4q+uGY0xbiicyI3R4T05MrhAeHSUVe1V4Ic7wvzvjXITL66ADf7gcm
- RAgbD/2SfyN3UuouxkJF433tz1cCON9LQN1D0sTH+NLMaOkQ0Em6XCxvZvcBuwCfjM7LQdQar1K
- KjGjsxx154IAIvBVud8/H5xYcVMSCGZTnccvkE0dh38K0DmsuAQMozMU231ftXpntUX1qw9kH2l
- OAfjy02fqjb0cDn+RCFfC7Fc6Jw1oBZhWRYLxSl3BIy6OKy00aHeymc8BjPHL1v38ycsY=
-X-Received: from qvog16.prod.google.com ([2002:a0c:f850:0:b0:921:da39:9ec5])
- (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5d04:0:b0:560:307b:6e2b with SMTP id
- d75a77b69052e-56050b201bdmr91518481cf.70.1797611245639; 
- Fri, 18 Dec 2026 08:27:25 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:27:05 -0500
-In-Reply-To: <20261218162705.981179-1-markyacoub@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5047A113887;
+	Fri, 18 Dec 2026 16:35:37 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8FB4C10E751;
+ Fri, 18 Dec 2026 16:27:54 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============9021931411896874285=="
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261218162705.981179-1-markyacoub@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218162705.981179-5-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 4/4] tests/kms_flip_tiling: Move to tests/ and allow
- non-Intel drivers
-From: Mark Yacoub <markyacoub@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, kamil.konieczny@linux.intel.com, 
- Mark Yacoub <markyacoub@google.com>, Jeevan B <jeevan.b@intel.com>, 
- Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
- Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>,
- Swati Sharma <swati2.sharma@intel.com>, 
- "=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?=" <ville.syrjala@linux.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/amdgpu=3A_add_amd=5Fd?=
+ =?utf-8?q?m=5Fcommit=5Forder_test?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Alan Liu" <haoping.liu@amd.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Fri, 18 Dec 2026 16:27:54 -0000
+Message-ID: <179761127458.31296.401254534907429262@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261218005954.4724-1-haoping.liu@amd.com>
+In-Reply-To: <20261218005954.4724-1-haoping.liu@amd.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -80,142 +34,137 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kms_flip_tiling only uses generic KMS UAPI and pipe CRC, and the
-data.gen field populated via intel_get_drm_devid() is never read.
+--===============9021931411896874285==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Move kms_flip_tiling from tests/intel/ to tests/ (and test_progs in
-tests/meson.build), open the driver with DRIVER_ANY, remove the unused
-data.gen field, and skip plane modifiers that IGT cannot allocate or
-render via igt_fb_supported_modifier(). Name unnamed modifiers by their
-hex value in dynamic subtest names so they stay unique on drivers whose
-modifiers igt_fb_modifier_name() does not know.
+== Series Details ==
 
-v2: Add scoped maintainer Cc: trailers and Brett's Reviewed-by.
+Series: tests/amdgpu: add amd_dm_commit_order test
+URL   : https://patchwork.freedesktop.org/series/182115/
+State : success
 
-Cc: Jeevan B <jeevan.b@intel.com>
-Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
-Cc: Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>
-Cc: Swati Sharma <swati2.sharma@intel.com>
-Cc: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
-Reviewed-by: Brett Brotherton <bbrotherton@google.com>
----
- tests/{intel =3D> }/kms_flip_tiling.c | 29 ++++++++++++++++++++++++-----
- tests/meson.build                   |  2 +-
- 2 files changed, 25 insertions(+), 6 deletions(-)
- rename tests/{intel =3D> }/kms_flip_tiling.c (91%)
+== Summary ==
 
-diff --git a/tests/intel/kms_flip_tiling.c b/tests/kms_flip_tiling.c
-similarity index 91%
-rename from tests/intel/kms_flip_tiling.c
-rename to tests/kms_flip_tiling.c
-index aac48e409..f71f9b070 100644
---- a/tests/intel/kms_flip_tiling.c
-+++ b/tests/kms_flip_tiling.c
-@@ -49,7 +49,6 @@ IGT_TEST_DESCRIPTION("Test page flips and tiling scenario=
-s");
- typedef struct {
- 	int drm_fd;
- 	igt_display_t display;
--	int gen;
- 	uint32_t testformat;
- 	struct igt_fb fb[2];
- 	struct igt_fb old_fb[2];
-@@ -94,6 +93,18 @@ static bool is_basic_tiling_modifier(uint64_t mod)
- 	       mod =3D=3D I915_FORMAT_MOD_X_TILED;
- }
-=20
-+/* Unnamed modifiers would all be "unknown" and collide in dynamic subtest=
- names. */
-+static const char *modifier_str(uint64_t modifier, char *buf, size_t len)
-+{
-+	const char *name =3D igt_fb_modifier_name(modifier);
-+
-+	if (strcmp(name, "unknown"))
-+		return name;
-+
-+	snprintf(buf, len, "0x%" PRIx64, modifier);
-+	return buf;
-+}
-+
- static uint64_t pageflip_timeout_us(drmModeModeInfo *mode)
- {
- 	uint64_t timeout_ns;
-@@ -224,8 +235,7 @@ igt_output_t *output;
- int igt_main()
- {
- 	igt_fixture() {
--		data.drm_fd =3D drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
--		data.gen =3D intel_display_ver(intel_get_drm_devid(data.drm_fd));
-+		data.drm_fd =3D drm_open_driver_master(DRIVER_ANY);
-=20
- 		data.testformat =3D DRM_FORMAT_XRGB8888;
-=20
-@@ -242,6 +252,7 @@ int igt_main()
-=20
- 		for_each_crtc_with_valid_output(&data.display, crtc, output) {
- 			uint64_t modifier[2];
-+			char name[2][19];
- 			igt_plane_t *plane;
-=20
- 			igt_display_reset(&data.display);
-@@ -256,8 +267,14 @@ int igt_main()
-=20
- 			for_each_modifier_with_format(&plane->format_mods,
- 						      data.testformat, modifier[0]) {
-+				if (!igt_fb_supported_modifier(data.drm_fd, modifier[0]))
-+					continue;
-+
- 				for_each_modifier_with_format(&plane->format_mods,
- 							      data.testformat, modifier[1]) {
-+					if (!igt_fb_supported_modifier(data.drm_fd, modifier[1]))
-+						continue;
-+
- 					if (run_in_simulation &&
- 					    (!is_basic_tiling_modifier(modifier[0]) ||
- 					     !is_basic_tiling_modifier(modifier[1])))
-@@ -266,8 +283,10 @@ int igt_main()
- 					igt_dynamic_f("pipe-%s-%s-%s-to-%s",
- 						      igt_crtc_name(crtc),
- 						      igt_output_name(output),
--						      igt_fb_modifier_name(modifier[0]),
--						      igt_fb_modifier_name(modifier[1]))
-+						      modifier_str(modifier[0], name[0],
-+								   sizeof(name[0])),
-+						      modifier_str(modifier[1], name[1],
-+								   sizeof(name[1])))
- 						test_flip_tiling(&data,
- 								 crtc,
- 								 output,
-diff --git a/tests/meson.build b/tests/meson.build
-index c809863bd..130e0b360 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -39,6 +39,7 @@ test_progs =3D [
- 	'kms_feature_discovery',
- 	'kms_flip',
- 	'kms_flip_event_leak',
-+	'kms_flip_tiling',
- 	'kms_force_connector_basic',
- 	'kms_getfb',
- 	'kms_hdmi_inject',
-@@ -262,7 +263,6 @@ intel_kms_progs =3D [
- 	'kms_fbcon_fbt',
- 	'kms_fence_pin_leak',
- 	'kms_flip_scaled_crc',
--	'kms_flip_tiling',
- 	'kms_frontbuffer_tracking',
- 	'kms_hdmi_audio_bw',
- 	'kms_joiner',
---=20
-2.98.0.rc1.299.g237ac43ce3-goog
+CI Bug Log - changes from XEIGT_9251_BAT -> XEIGTPW_16359_BAT
+====================================================
 
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (15 -> 15)
+------------------------------
+
+  No changes in participating hosts
+
+New tests
+---------
+
+  New tests have been introduced between XEIGT_9251_BAT and XEIGTPW_16359_BAT:
+
+### New IGT tests (1) ###
+
+  * igt@sriov_basic@enable-vfs-autoprobe-on:
+    - Statuses : 10 pass(s) 2 skip(s)
+    - Exec time: [0.0, 2.42] s
+
+  
+
+
+Changes
+-------
+
+  No changes found
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9251 -> IGTPW_16359
+  * Linux: xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e -> xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8
+
+  IGTPW_16359: 16359
+  IGT_9251: 9251
+  xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e
+  xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16359/index.html
+
+--===============9021931411896874285==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/amdgpu: add amd_dm_commit_order test</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182115/">https://patchwork.freedesktop.org/series/182115/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16359/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16359/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9251_BAT -&gt; XEIGTPW_16359_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
+<h2>New tests</h2>
+<p>New tests have been introduced between XEIGT_9251_BAT and XEIGTPW_16359_BAT:</p>
+<h3>New IGT tests (1)</h3>
+<ul>
+<li>igt@sriov_basic@enable-vfs-autoprobe-on:<ul>
+<li>Statuses : 10 pass(s) 2 skip(s)</li>
+<li>Exec time: [0.0, 2.42] s</li>
+</ul>
+</li>
+</ul>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9251 -&gt; IGTPW_16359</li>
+<li>Linux: xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e -&gt; xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8</li>
+</ul>
+<p>IGTPW_16359: 16359<br />
+  IGT_9251: 9251<br />
+  xe-6407-3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e<br />
+  xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8</p>
+
+</body>
+</html>
+
+--===============9021931411896874285==--
