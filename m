@@ -2,48 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66106606A685
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1657D606A334
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:14:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o6N7bSUt
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iz52cIa1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17D52113952;
-	Fri, 18 Dec 2026 18:13:45 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D02E113949
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:11:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BC78911395C;
+	Fri, 18 Dec 2026 18:14:47 +0000 (UTC)
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9DC5113962
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:11:59 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 082A21A1B37;
- Fri, 18 Dec 2026 18:11:27 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 9A9BE4E41A25;
+ Fri, 18 Dec 2026 18:11:58 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id CAD216044E;
- Fri, 18 Dec 2026 18:11:26 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 69EDA6044E;
+ Fri, 18 Dec 2026 18:11:58 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id E0D6E103C1AF3; Fri, 18 Dec 2026 19:11:20 +0100 (CET)
+ with ESMTPSA id 69D6C103C11E9; Fri, 18 Dec 2026 19:11:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797617482; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797617513; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:content-language:in-reply-to:references;
- bh=GNosD4kmNZMLorLIllt6QPOA1pQakrt90vGcb+bgxeQ=;
- b=o6N7bSUtN00soQe1E0sLyS+4Aph/bsi6VJmQryjIFYTPJc8srj/4hN0+z3sl0472jJMTwi
- kGYSNn2xHDUNnr+lm1yRI8z0qavAvNm4vrAr32FqaVMoo67E6zsJyVKz1mRFk1qjJ39Uq/
- +oFCETG/+I9ZEAZxnK9BwJCRbkH6MSGgHh0hhK4pZ6yKxBESpzNqOxEsxCpeiGiy6+XDVW
- p21tnbZPBPM3Jtnfp32PMdvzlywPSk6LStNHp9FwI96Jq8hl4lt+HjW7Hbh8jKBo4pEE2V
- EodX4jZXeBi1Kpx2YkhJMFFUnDGZC/uqLNvNNejFrDtbjSvrDW2+zsgwPSPdPQ==
-Message-ID: <a0b49d25-0fbe-4512-9e42-f8414cfecebd@bootlin.com>
-Date: Fri, 18 Dec 2026 19:11:19 +0100
+ bh=0nqudVY7Cc3CEdebl1jZ7o8SurMcJsPj5rPOV1UgDQc=;
+ b=iz52cIa1fYTdnU0bYH/AUYd4bseVrK/acw6VV2zhH7MiAGzd75mCIhLKoyPrzk58MednWo
+ jhl8/2hWIDDCaCbXCS9CPNV3ayvZUyEu5VOPmP+TnJ+WMwb403haB2hCCNw0Cstu9mO6DO
+ MwHS3Tm8LmVVmK1oY+Sn33pKS4Bt26IWU52H8U15FzVWsnWz4TUKaGZufOYZe5rPQlyYPX
+ ZcehhBbgaOhBiKA5mQK2DT+m3mE6X3MC9dyZ7tbHL+0cmd5+kGtiZEgleKvWvECqttdkxs
+ eQlZF9LQPAURaXK9zibHY97JLz9ZJMLfmYIKZTYvGITlzvi/klMqXYUhzGKT7A==
+Message-ID: <095c69a1-e1e7-4842-af4f-29c47bf130db@bootlin.com>
+Date: Fri, 18 Dec 2026 19:11:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH i-g-t 2/2] tests/unigraf: Wait after HPD deassert in
- unigraf-connect-mst
+Subject: Re: [PATCH i-g-t 1/2] tests/unigraf: Reject short or truncated EDIDs
+ in unigraf-connect-edid
 To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Kory Maincent <kory.maincent@bootlin.com>,
  Kamil Konieczny <kamil.konieczny@linux.intel.com>
 References: <20261218180826.3379252-1-markyacoub@google.com>
- <20261218180826.3379252-3-markyacoub@google.com>
+ <20261218180826.3379252-2-markyacoub@google.com>
 From: Louis Chauvet <louis.chauvet@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <20261218180826.3379252-3-markyacoub@google.com>
+In-Reply-To: <20261218180826.3379252-2-markyacoub@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -69,22 +69,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 Le 18/12/2026 à 19:08, Mark Yacoub a écrit :
-> unigraf-connect-mst starts with HPD asserted, either from the reset on
-> first open in unigraf_require_device() or left asserted by
-> unigraf-connect-edid. It then calls unigraf_hpd_deassert() and
-> immediately snapshots connected connectors into already_connected
-> without waiting for the DUT to process the disconnect.
+> In unigraf-connect-edid, the EDID comparison uses
+> min(edid_blob->length, unigraf_edid_len) as the byte count for memcmp().
+> If either side is 0 bytes, memcmp() compares nothing and the test passes
+> vacuously. A truncated EDID of 1 to 8 bytes would match any display on
+> the shared VESA EDID header alone, and a multi-block EDID truncated to
+> 128 bytes would skip comparing extension blocks.
 > 
-> If the Unigraf connector is still reported as connected during that
-> snapshot, it gets recorded in already_connected and excluded from the
-> connector diff on subsequent reconnect iterations, causing the subtest
-> to fail.
-> 
-> Sleep for igt_default_display_detect_timeout() after
-> unigraf_hpd_deassert() before snapshotting already_connected, matching
-> the wait already used in unigraf-connect-edid and inside the MST loop.
-> Skip the redundant deassert and sleep on iteration i = 0 since HPD was
-> just deasserted.
+> Assert that unigraf_edid_len is at least EDID_BLOCK_SIZE (128 bytes)
+> and at least edid_get_size(unigraf_edid) (from block 0's extension
+> count), then require edid_blob->length >= edid_len and compare the full
+> EDID across both sides.
 > 
 > Fixes: c66d08db9177 ("tests/unigraf: Add basic unigraf tests")
 > Cc: Louis Chauvet <louis.chauvet@bootlin.com>
@@ -95,36 +90,51 @@ Le 18/12/2026 à 19:08, Mark Yacoub a écrit :
 Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
 
 > ---
->   tests/unigraf/unigraf_connectivity.c | 11 ++++++++---
->   1 file changed, 8 insertions(+), 3 deletions(-)
+>   tests/unigraf/unigraf_connectivity.c | 12 ++++++++++--
+>   1 file changed, 10 insertions(+), 2 deletions(-)
 > 
 > diff --git a/tests/unigraf/unigraf_connectivity.c b/tests/unigraf/unigraf_connectivity.c
-> index 85ec7864d..e247af6b0 100644
+> index 8ae9a2593..85ec7864d 100644
 > --- a/tests/unigraf/unigraf_connectivity.c
 > +++ b/tests/unigraf/unigraf_connectivity.c
-> @@ -109,6 +109,8 @@ int igt_main()
->   		max_count = unigraf_get_mst_stream_max_count();
+> @@ -14,6 +14,7 @@
+>   #include "drmtest.h"
+>   #include "igt_aux.h"
+>   #include "igt_core.h"
+> +#include "igt_edid.h"
+>   #include "igt_kms.h"
+>   #include "unigraf/unigraf.h"
 >   
->   		unigraf_hpd_deassert();
-> +		/* Let the DUT see the disconnect before listing connected connectors */
-> +		sleep(igt_default_display_detect_timeout());
+> @@ -48,6 +49,7 @@ int igt_main()
+>   		igt_output_t *output;
+>   		uint32_t unigraf_edid_len;
+>   		void *unigraf_edid;
+> +		size_t edid_len;
+>   		bool found = false;
 >   
->   		already_connected_count = igt_get_connected_connectors(drm_fd, &already_connected);
+>   		/*
+> @@ -64,6 +66,12 @@ int igt_main()
+>   		sleep(igt_default_display_detect_timeout());
 >   
-> @@ -116,9 +118,12 @@ int igt_main()
+>   		unigraf_edid = unigraf_read_edid(0, &unigraf_edid_len);
+> +		igt_assert_f(unigraf_edid_len >= EDID_BLOCK_SIZE,
+> +			     "Unigraf returned a short EDID (%u bytes)\n", unigraf_edid_len);
+> +		edid_len = edid_get_size(unigraf_edid);
+> +		igt_assert_f(unigraf_edid_len >= edid_len,
+> +			     "Unigraf returned a truncated EDID (%u of %zu bytes)\n",
+> +			     unigraf_edid_len, edid_len);
 >   
->   		/* i = 0 is SST so we need to process max_count + 1 streams */
->   		for (int i = 0; i <= max_count; i++) {
-> -			unigraf_hpd_deassert();
-> -			/* Let the hardware detect the new state  */
-> -			sleep(igt_default_display_detect_timeout());
-> +			/* HPD is already deasserted for i = 0 */
-> +			if (i) {
-> +				unigraf_hpd_deassert();
-> +				/* Let the hardware detect the new state  */
-> +				sleep(igt_default_display_detect_timeout());
-> +			}
+>   		for_each_connected_output(&display, output) {
+>   			if (output->config.connector->connector_type !=
+> @@ -77,8 +85,8 @@ int igt_main()
+>   			if (!edid_blob)
+>   				continue;
 >   
->   			unigraf_set_mst_stream_count(max(i, 1));
->   			if (!i)
+> -			if (!memcmp(unigraf_edid, edid_blob->data,
+> -				    min(edid_blob->length, unigraf_edid_len)))
+> +			if (edid_blob->length >= edid_len &&
+> +			    !memcmp(unigraf_edid, edid_blob->data, edid_len))
+>   				found = true;
+>   
+>   			drmModeFreePropertyBlob(edid_blob);
 
