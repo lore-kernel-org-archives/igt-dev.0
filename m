@@ -2,69 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F4F606A333
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66106606A685
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:13:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S6xgqGzH
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o6N7bSUt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 830FD10F234;
-	Fri, 18 Dec 2026 18:12:38 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 581F910EB43
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:08:34 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-947a607ec40so233847585a.3
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 10:08:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797617313; x=1798222113;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=6FIoinKGJZX7SHg4JxV4I0Mpvft4mlQtOGnomlMwvbs=;
- b=S6xgqGzHjmYnHnt4IMkRgglj1frv/P0Z1wgr1uCO+HSiD+ySELjWq4CbvyBI78DpRu
- uRBfDv/2JeLcdBpWeof1SN+JGX1qWFYGYgJSsesMxHGr2A4EqYdGI5N5MORPwRlVWPJW
- XmAPXZiFkq0YX6sJK+EE1injNNdY+tanoPEJk32mSKI6t0PMz1BWmgZ8ou1II0ZlxZlM
- FzcF1dVtFVxe23dE4sqBchuEDxfl5UvLOjDFm2ZGLipbTn+ErlMpFwhmK4dKBIUe7gvi
- eRrfsZYM/N3z7jZygWJXnx5ysGvPtCF7Vjo9nc45waNVL0UU69kWWtvLch3axM6Yep7h
- bXJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797617313; x=1798222113;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=6FIoinKGJZX7SHg4JxV4I0Mpvft4mlQtOGnomlMwvbs=;
- b=Bz79bplj6PuYx50CWpv8PWrz8BrerZzkoMtj5/vqyMpF88vh5P1DrON7oP7af004Ty
- 3xYvEcYatlGo5bSN7c4nLUP0tmtwTralFU5n26J0y/Gt1lqXZH4ruX5lu6jnQgY4K/c1
- EhosGzBMxFscTFIITcvbywn98G/Tr3WVrJVdctx64vD2B5fgjSnAyufewZJayqxKYrZy
- M4BtuGFdGqjJgf8WFkxAGCzXaZCUB1g/5lfW1L4wXR/PPC6tPBmnlJy3tb54xzFIxyzo
- +v4WNi/t/jZx1lpLP0rh+b2hkjl+gr5XSs+Uz1zIIdamiP1/bM6KMD2KshNkAclw/Hcl
- EJtw==
-X-Gm-Message-State: AB4q+uH4qAww6yuXub8yWkSt9z6U2jTiAPRyFeqjUlEPw9aqu6JMi99E
- 1AsUWlV3UYPXdihpyW45ZUKQe9n8SLrEBSe3P1yvj+UCYCFawtMfuqYz6dm7k0U5BQryMoXtL+h
- +UI9zP5YKeas5vuMXFx02v9aEKs/zs/AVB0cpFbPXujiXLn6gt96wXHcCXRP3kBKVHvMhfu9eO0
- NofqUbj3PC4ImqPcRQAi23cBg8TJsj6DxRVc29HcDA7BvaZ2TnTLchMVvYki3V27b5fSA=
-X-Received: from qkca19-n1.prod.google.com
- ([2002:a05:620a:a793:10b0:949:57ec:b59])
- (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:f02:b0:94d:91ed:eefc with SMTP id
- af79cd13be357-94f11c0b203mr1235125185a.42.1797617312900; 
- Fri, 18 Dec 2026 10:08:32 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:08:25 -0500
-In-Reply-To: <20261218180826.3379252-1-markyacoub@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17D52113952;
+	Fri, 18 Dec 2026 18:13:45 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D02E113949
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:11:28 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 082A21A1B37;
+ Fri, 18 Dec 2026 18:11:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id CAD216044E;
+ Fri, 18 Dec 2026 18:11:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id E0D6E103C1AF3; Fri, 18 Dec 2026 19:11:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797617482; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=GNosD4kmNZMLorLIllt6QPOA1pQakrt90vGcb+bgxeQ=;
+ b=o6N7bSUtN00soQe1E0sLyS+4Aph/bsi6VJmQryjIFYTPJc8srj/4hN0+z3sl0472jJMTwi
+ kGYSNn2xHDUNnr+lm1yRI8z0qavAvNm4vrAr32FqaVMoo67E6zsJyVKz1mRFk1qjJ39Uq/
+ +oFCETG/+I9ZEAZxnK9BwJCRbkH6MSGgHh0hhK4pZ6yKxBESpzNqOxEsxCpeiGiy6+XDVW
+ p21tnbZPBPM3Jtnfp32PMdvzlywPSk6LStNHp9FwI96Jq8hl4lt+HjW7Hbh8jKBo4pEE2V
+ EodX4jZXeBi1Kpx2YkhJMFFUnDGZC/uqLNvNNejFrDtbjSvrDW2+zsgwPSPdPQ==
+Message-ID: <a0b49d25-0fbe-4512-9e42-f8414cfecebd@bootlin.com>
+Date: Fri, 18 Dec 2026 19:11:19 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261218180826.3379252-1-markyacoub@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218180826.3379252-2-markyacoub@google.com>
-Subject: [PATCH i-g-t 1/2] tests/unigraf: Reject short or truncated EDIDs in
- unigraf-connect-edid
-From: Mark Yacoub <markyacoub@google.com>
-To: igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, louis.chauvet@bootlin.com, 
- Mark Yacoub <markyacoub@google.com>, Kory Maincent <kory.maincent@bootlin.com>,
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH i-g-t 2/2] tests/unigraf: Wait after HPD deassert in
+ unigraf-connect-mst
+To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
+Cc: bbrotherton@google.com, Kory Maincent <kory.maincent@bootlin.com>,
  Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Content-Type: text/plain; charset="UTF-8"
+References: <20261218180826.3379252-1-markyacoub@google.com>
+ <20261218180826.3379252-3-markyacoub@google.com>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261218180826.3379252-3-markyacoub@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,79 +58,73 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In unigraf-connect-edid, the EDID comparison uses
-min(edid_blob->length, unigraf_edid_len) as the byte count for memcmp().
-If either side is 0 bytes, memcmp() compares nothing and the test passes
-vacuously. A truncated EDID of 1 to 8 bytes would match any display on
-the shared VESA EDID header alone, and a multi-block EDID truncated to
-128 bytes would skip comparing extension blocks.
 
-Assert that unigraf_edid_len is at least EDID_BLOCK_SIZE (128 bytes)
-and at least edid_get_size(unigraf_edid) (from block 0's extension
-count), then require edid_blob->length >= edid_len and compare the full
-EDID across both sides.
 
-Fixes: c66d08db9177 ("tests/unigraf: Add basic unigraf tests")
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Cc: Kory Maincent <kory.maincent@bootlin.com>
-Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
-Signed-off-by: Mark Yacoub <markyacoub@google.com>
----
- tests/unigraf/unigraf_connectivity.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Le 18/12/2026 à 19:08, Mark Yacoub a écrit :
+> unigraf-connect-mst starts with HPD asserted, either from the reset on
+> first open in unigraf_require_device() or left asserted by
+> unigraf-connect-edid. It then calls unigraf_hpd_deassert() and
+> immediately snapshots connected connectors into already_connected
+> without waiting for the DUT to process the disconnect.
+> 
+> If the Unigraf connector is still reported as connected during that
+> snapshot, it gets recorded in already_connected and excluded from the
+> connector diff on subsequent reconnect iterations, causing the subtest
+> to fail.
+> 
+> Sleep for igt_default_display_detect_timeout() after
+> unigraf_hpd_deassert() before snapshotting already_connected, matching
+> the wait already used in unigraf-connect-edid and inside the MST loop.
+> Skip the redundant deassert and sleep on iteration i = 0 since HPD was
+> just deasserted.
+> 
+> Fixes: c66d08db9177 ("tests/unigraf: Add basic unigraf tests")
+> Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+> Cc: Kory Maincent <kory.maincent@bootlin.com>
+> Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+> Signed-off-by: Mark Yacoub <markyacoub@google.com>
 
-diff --git a/tests/unigraf/unigraf_connectivity.c b/tests/unigraf/unigraf_connectivity.c
-index 8ae9a2593..85ec7864d 100644
---- a/tests/unigraf/unigraf_connectivity.c
-+++ b/tests/unigraf/unigraf_connectivity.c
-@@ -14,6 +14,7 @@
- #include "drmtest.h"
- #include "igt_aux.h"
- #include "igt_core.h"
-+#include "igt_edid.h"
- #include "igt_kms.h"
- #include "unigraf/unigraf.h"
- 
-@@ -48,6 +49,7 @@ int igt_main()
- 		igt_output_t *output;
- 		uint32_t unigraf_edid_len;
- 		void *unigraf_edid;
-+		size_t edid_len;
- 		bool found = false;
- 
- 		/*
-@@ -64,6 +66,12 @@ int igt_main()
- 		sleep(igt_default_display_detect_timeout());
- 
- 		unigraf_edid = unigraf_read_edid(0, &unigraf_edid_len);
-+		igt_assert_f(unigraf_edid_len >= EDID_BLOCK_SIZE,
-+			     "Unigraf returned a short EDID (%u bytes)\n", unigraf_edid_len);
-+		edid_len = edid_get_size(unigraf_edid);
-+		igt_assert_f(unigraf_edid_len >= edid_len,
-+			     "Unigraf returned a truncated EDID (%u of %zu bytes)\n",
-+			     unigraf_edid_len, edid_len);
- 
- 		for_each_connected_output(&display, output) {
- 			if (output->config.connector->connector_type !=
-@@ -77,8 +85,8 @@ int igt_main()
- 			if (!edid_blob)
- 				continue;
- 
--			if (!memcmp(unigraf_edid, edid_blob->data,
--				    min(edid_blob->length, unigraf_edid_len)))
-+			if (edid_blob->length >= edid_len &&
-+			    !memcmp(unigraf_edid, edid_blob->data, edid_len))
- 				found = true;
- 
- 			drmModeFreePropertyBlob(edid_blob);
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+
+> ---
+>   tests/unigraf/unigraf_connectivity.c | 11 ++++++++---
+>   1 file changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/tests/unigraf/unigraf_connectivity.c b/tests/unigraf/unigraf_connectivity.c
+> index 85ec7864d..e247af6b0 100644
+> --- a/tests/unigraf/unigraf_connectivity.c
+> +++ b/tests/unigraf/unigraf_connectivity.c
+> @@ -109,6 +109,8 @@ int igt_main()
+>   		max_count = unigraf_get_mst_stream_max_count();
+>   
+>   		unigraf_hpd_deassert();
+> +		/* Let the DUT see the disconnect before listing connected connectors */
+> +		sleep(igt_default_display_detect_timeout());
+>   
+>   		already_connected_count = igt_get_connected_connectors(drm_fd, &already_connected);
+>   
+> @@ -116,9 +118,12 @@ int igt_main()
+>   
+>   		/* i = 0 is SST so we need to process max_count + 1 streams */
+>   		for (int i = 0; i <= max_count; i++) {
+> -			unigraf_hpd_deassert();
+> -			/* Let the hardware detect the new state  */
+> -			sleep(igt_default_display_detect_timeout());
+> +			/* HPD is already deasserted for i = 0 */
+> +			if (i) {
+> +				unigraf_hpd_deassert();
+> +				/* Let the hardware detect the new state  */
+> +				sleep(igt_default_display_detect_timeout());
+> +			}
+>   
+>   			unigraf_set_mst_stream_count(max(i, 1));
+>   			if (!i)
 
