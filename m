@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D764606A6A0
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA60606A698
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cvugGAj4
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UhCeCTS9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4D8781138C1;
-	Fri, 18 Dec 2026 16:46:42 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BC9531138BD
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:43:34 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93f32050e72so626734885a.1
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6D60610E753;
+	Fri, 18 Dec 2026 16:47:47 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E179B1138DA
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:43:25 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-948d83322f6so376201585a.1
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797612214; x=1798217014;
+ d=google.com; s=20260707; t=1797612205; x=1798217005;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=0ODyhaYlHPiiSC21P7Y0K9nK21tNLcyDfdwR5NR8E84=;
- b=cvugGAj4Ied/t54Yp5pabGpR2spf06fW1y1V8uO1R0OLejca8n3oJE2gVYx6Tyq+s3
- u6Sbryy6T1pFHY3JPit/5ABcypDdkv1nH9eVJ1OhsCYVqYJkWWRVlZhw1uincwtYUVHU
- V+EOohi+DalXEQ/o+Mddb+QtQ//I8RN90gTDxDgHVfrgmhSjoEvM8ghry8mCsziZI1G9
- 6p5i4HGT4ow8rS+tkAwvNlZfmVFlb/JBRvxhag/V5le2z8oHx8LwF4BxB4KbVs7hsx7S
- GW4kZyNJPwAKfjIqNloMAAgKbTNlIwrVMGDsXx47vRKPhdshPsKQZ3SJMwmS2zXW/IDo
- IgZg==
+ :content-type; bh=WnUFCT3pvn62PdnmbpPCgXlFNbmTSRuFgnfz5wI9hY8=;
+ b=UhCeCTS9corjA+JdPxfNq6Qdztvm9UAXON3eN3zb2NgvQSUuVF2bJHtBXN/qIN1y7c
+ x2SdBjYiigG0Xd8ne8xQMEu98OuwiMNmgh6Vv6Sh0oVxSDb0Mjv4dgVko8vHXMT1fuCp
+ pySCnC6dpb32VQdJydEGIw6L64X7c5aDdWG77HsguvR4kYfA4Hbwh9KgGUlohq5je+N7
+ n4fuSikpw5g6hJ5+jFSSjCEK2537FlITgxbKvKJ7do3lPfxkCFEejPb5/1n9lAkggs/D
+ zSPOQCW3LSBdDSkUsMx4p+M/742Bsh/QoqiGGAljLmxMTv6HW9JZ/F9wZ68co3V7G6vw
+ lIWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797612214; x=1798217014;
+ d=1e100.net; s=20260707; t=1797612205; x=1798217005;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0ODyhaYlHPiiSC21P7Y0K9nK21tNLcyDfdwR5NR8E84=;
- b=FVgJ4aWox6WoVhR+l97P47jzVRL2KIJeb+hfNjCgNC648vFSl7yToPjW/Oc5GuX8a6
- +Xa6Xkh1q6w1kPh/weqKqKjnWRfeFZ6kTDq2leA2q4KG+xzgTd+EniRv7xMvadYt2H/3
- eodUGO7cQPJjFV8WIUW5iBdMhzBVZPEN+Czjpf7bcLi226wJ3MuCoA7U84tOE0lwkndo
- 8MSyV+R/9t5nPvZOr7WD8zOa5jniK7QJbah7n93eSnfsbkkQ48eo3M2zjhe8BtC3LF13
- zWnR3J15j2w3Pts7497lR1oVlOb9KcKRVXzDJD51719oJR/Aa+CZjjqQOB42oWXseq0s
- A9wQ==
-X-Gm-Message-State: AB4q+uE0W/LB/C8in0GEBnXqYmposcj/Yl1RA++LXAc6iFd5gC8d0kW1
- cpyBZgEOBNMuV5qcAPYKgzCEDxXpM8Uq9OvunTbAEE45XAn0ET603w2+3U8pcyBnA8OYOa65DZO
- QRir3uhRLPeswz/b7MvzQ5He+Zu6m0Y1VGWZ8E9Agr/+cCH0OowvciasWuDttaUTcl6TY5gzQhz
- SuejcKY7UjJQgIl0L4KnQEQc3SxRpDe0M1uDgALtE7U5A8wTWmAflQdmJZ2/n5Wgedx9E=
-X-Received: from qkms8.prod.google.com ([2002:a05:620a:308:b0:94c:a6cd:f7c4])
+ bh=WnUFCT3pvn62PdnmbpPCgXlFNbmTSRuFgnfz5wI9hY8=;
+ b=gPIv7M9bGtRno4Tfp0iWa0bpEpb+MWkbaKPc595fZlG/RPvq4h0Edl00/ht02BH01B
+ 3FOP4cs5EB74jalstJyBkPCQohoycZ0+vXNECQZeO3wHXbmiR8++7VYatlze8I99ePgH
+ b5avYTahxCHGJm/ZEH9IWy8AJTtroWANvjB/lPfuHdfnrsqVYNx23WuHZNH7VmT8yta9
+ 2y8LXRLaaL0eTMF2zw195l1kHElaPgJNPqqL6BetY/ya0ZIAwiE7gXzkQ1HJYTOwmWoJ
+ vDamJUyuddcoo7ER0/CN4KMEdUCsANLXWs6zYmfqS1gZ88YHAAgZQM19hY47Xccv9XsX
+ HPkg==
+X-Gm-Message-State: AB4q+uGZLjYmALK1qL8jr1n6IEg1rG4/s7G0H+ib8lVF5A0G79X/alqo
+ epjWKm5WzdzOJBa+/GIQv3jurPzA8MmD7dfs/rIucXWlBiVh69ycg772Ai9K6cv8QTZvAuaESf+
+ vmi5H0zYacj3DS1euwuSGEQHUvTxSdpqKTZqwNIHV8wouwLY8x86S2jF+7ceSM9TXZm/DKTwOEW
+ QURpqP+oD7hPLOy8ye2H+tH24vzPJA7mU0paqQwdjOxb+OvjEW6kxV8/ye7sRjpUkT1J0=
+X-Received: from qkca19-n1.prod.google.com
+ ([2002:a05:620a:a793:10b0:94a:91f:7324])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:298f:b0:94d:9170:ab5 with SMTP id
- af79cd13be357-94f138434e8mr1184308885a.64.1797612213345; 
- Fri, 18 Dec 2026 08:43:33 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:43:23 -0500
+ 2002:a05:620a:8c8f:b0:94b:4841:66bd with SMTP id
+ af79cd13be357-94f11d04e68mr770079785a.19.1797612204606; 
+ Fri, 18 Dec 2026 08:43:24 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:43:19 -0500
 In-Reply-To: <20261218164323.1371258-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218164323.1371258-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218164323.1371258-6-markyacoub@google.com>
-Subject: [PATCH i-g-t 5/5] tests/kms_mst: Run the MST suspend test on
- non-Intel drivers
+Message-ID: <20261218164323.1371258-2-markyacoub@google.com>
+Subject: [PATCH i-g-t 1/5] lib/igt_kms: Keep fitting modes on -E2BIG and
+ -ENAVAIL
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, 
- Kunal Joshi <kunal1.joshi@intel.com>, Suraj Kandpal <suraj.kandpal@intel.com>, 
- Jani Nikula <jani.nikula@intel.com>, Swati Sharma <swati2.sharma@intel.com>
+ Karthik B S <karthik.b.s@intel.com>, Swati Sharma <swati2.sharma@intel.com>, 
+ Jani Nikula <jani.nikula@intel.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -83,108 +84,43 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-select_non_joiner_modes() reaches intel_get_drm_devid() and aborts via
-igt_assert() on non-Intel devices. Guard Intel joiner mode selection and
-master pipe setup behind is_intel_device(), and require atomic
-modesetting in the fixture since the test commits with COMMIT_ATOMIC.
+Qualcomm msm DPU returns -E2BIG from atomic_check when a mode exceeds
+bandwidth, core clock, linewidth, or layer-mixer limits, and -ENAVAIL
+when simultaneous wide modes exhaust hardware blocks in
+dpu_rm_reserve(). Because __override_all_active_output_modes_to_fit_bw()
+only retries on -ENOSPC and -EINVAL, it stops on the first -E2BIG or
+-ENAVAIL without trying lower modes.
 
-With non-Intel pipe assignment and guarded Intel joiner helpers in
-place, move kms_mst.c from tests/intel/ to tests/ and open DRIVER_ANY
-so all atomic KMS drivers with DP MST and pipe CRC support can run
-mst-suspend-read-crc.
+Treat -E2BIG and -ENAVAIL like -ENOSPC and -EINVAL in the mode-fitting
+loop so igt_fit_modes_in_bw() continues stepping down to lower modes.
 
-Cc: Kunal Joshi <kunal1.joshi@intel.com>
-Cc: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: Jani Nikula <jani.nikula@intel.com>
+Cc: Karthik B S <karthik.b.s@intel.com>
 Cc: Swati Sharma <swati2.sharma@intel.com>
+Cc: Jani Nikula <jani.nikula@intel.com>
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/{intel => }/kms_mst.c | 16 ++++++++++------
- tests/meson.build           |  2 +-
- 2 files changed, 11 insertions(+), 7 deletions(-)
- rename tests/{intel => }/kms_mst.c (96%)
+ lib/igt_kms.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/tests/intel/kms_mst.c b/tests/kms_mst.c
-similarity index 96%
-rename from tests/intel/kms_mst.c
-rename to tests/kms_mst.c
-index ea56726a3..8f484337f 100644
---- a/tests/intel/kms_mst.c
-+++ b/tests/kms_mst.c
-@@ -13,8 +13,8 @@
+diff --git a/lib/igt_kms.c b/lib/igt_kms.c
+index 6c843d823..30ef9f9ff 100644
+--- a/lib/igt_kms.c
++++ b/lib/igt_kms.c
+@@ -5604,7 +5604,13 @@ bool __override_all_active_output_modes_to_fit_bw(igt_display_t *display,
  
- #include "igt.h"
- #include "igt_sysfs.h"
--#include "kms_mst_helper.h"
--#include "kms_joiner_helper.h"
-+#include "intel/kms_mst_helper.h"
-+#include "intel/kms_joiner_helper.h"
- #include <limits.h>
- 
- /**
-@@ -257,7 +257,8 @@ run_mst_subset_and_verify(igt_display_t *display,
- 							  SUBSET_NO_CRTC;
+ 		if (!ret)
+ 			return true;
+-		else if (ret != -ENOSPC && ret != -EINVAL)
++#ifdef ENAVAIL
++		/* msm DPU: no free HW blocks; ENAVAIL is Linux-only */
++		if (ret == -ENAVAIL)
++			continue;
++#endif
++		/* msm DPU: -E2BIG for clock/bw/width */
++		if (ret != -ENOSPC && ret != -EINVAL && ret != -E2BIG)
+ 			return false;
  	}
  
--	if (!select_non_joiner_modes(drm_fd, active_outputs, num_active))
-+	if (is_intel_device(drm_fd) &&
-+	    !select_non_joiner_modes(drm_fd, active_outputs, num_active))
- 		return SUBSET_NO_FIT;
- 
- 	if (!fit_modes_with_primary_fb(display, active_outputs, num_active)) {
-@@ -356,7 +357,7 @@ static void mst_suspend_read_crc(igt_display_t *display)
- 	struct mst_root_info roots[IGT_MAX_PIPES];
- 	igt_output_t *active_outputs[MAX_MST_OUTPUT];
- 	uint32_t valid_pipes_mask = 0;
--	uint32_t master_pipes_mask;
-+	uint32_t master_pipes_mask = 0;
- 	int n_crtcs = igt_display_n_crtcs(display);
- 	int num_roots, num_active, i;
- 	igt_crtc_t *crtc;
-@@ -364,7 +365,9 @@ static void mst_suspend_read_crc(igt_display_t *display)
- 	for_each_crtc(display, crtc)
- 		valid_pipes_mask |= BIT(crtc->hardware_pipe);
- 
--	igt_set_all_master_pipes_for_platform(display, &master_pipes_mask);
-+	if (is_intel_device(display->drm_fd))
-+		igt_set_all_master_pipes_for_platform(display,
-+						      &master_pipes_mask);
- 
- 	num_roots = discover_mst_roots(display, roots);
- 	igt_require_f(num_roots > 0, "No MST roots found\n");
-@@ -424,10 +427,11 @@ int igt_main()
- 	int drm_fd;
- 
- 	igt_fixture() {
--		drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
-+		drm_fd = drm_open_driver_master(DRIVER_ANY);
- 		kmstest_set_vt_graphics_mode();
- 		igt_require_pipe_crc(drm_fd);
- 		igt_display_require(&display, drm_fd);
-+		igt_require(display.is_atomic);
- 		igt_display_require_output(&display);
- 	}
- 
-diff --git a/tests/meson.build b/tests/meson.build
-index 8cfb7ed2b..36da16186 100644
---- a/tests/meson.build
-+++ b/tests/meson.build
-@@ -46,6 +46,7 @@ test_progs = [
- 	'kms_hdr',
- 	'kms_invalid_mode',
- 	'kms_lease',
-+	'kms_mst',
- 	'kms_multipipe_modeset',
- 	'kms_panel_fitting',
- 	'kms_pipe_crc_basic',
-@@ -269,7 +270,6 @@ intel_kms_progs = [
- 	'kms_joiner',
- 	'kms_legacy_colorkey',
- 	'kms_mmap_write_crc',
--	'kms_mst',
- 	'kms_pipe_b_c_ivb',
- 	'kms_pipe_stress',
- 	'kms_pm_dc',
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
