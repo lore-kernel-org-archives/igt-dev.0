@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B807606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 19:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B0A606A69D
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 19:20:47 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3C75811387E;
-	Fri, 18 Dec 2026 19:09:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A791113A2B;
+	Fri, 18 Dec 2026 19:20:47 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A43C10F234;
- Fri, 18 Dec 2026 19:08:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6600A113A25;
+ Fri, 18 Dec 2026 19:19:41 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============0454049163622176632=="
+ boundary="===============3622749066200449192=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel/kms=5Fpsr=3A_?=
- =?utf-8?q?Add_PSR1_with_joiner_tests?=
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_Enable_kms=5Fflip=5Ftiling_?=
+ =?utf-8?q?on_non-Intel_drivers_=28rev2=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jeevan B" <jeevan.b@intel.com>
+To: "Mark Yacoub" <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 18 Dec 2026 19:08:24 -0000
-Message-ID: <179762090403.32643.9021682207267590346@4e37c511c3a2>
+Date: Fri, 18 Dec 2026 19:19:41 -0000
+Message-ID: <179762158141.33147.2082367804934798695@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261218093627.1247521-1-jeevan.b@intel.com>
-In-Reply-To: <20261218093627.1247521-1-jeevan.b@intel.com>
+References: <20261218162705.981179-1-markyacoub@google.com>
+In-Reply-To: <20261218162705.981179-1-markyacoub@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -36,26 +36,26 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0454049163622176632==
+--===============3622749066200449192==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: tests/intel/kms_psr: Add PSR1 with joiner tests
-URL   : https://patchwork.freedesktop.org/series/182149/
+Series: Enable kms_flip_tiling on non-Intel drivers (rev2)
+URL   : https://patchwork.freedesktop.org/series/182062/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from IGT_9252 -> IGTPW_16361
+CI Bug Log - changes from XEIGT_9252_BAT -> XEIGTPW_16363_BAT
 ====================================================
 
 Summary
@@ -65,12 +65,12 @@ Summary
 
   No regressions found.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16361/index.html
+  
 
-Participating hosts (40 -> 39)
+Participating hosts (15 -> 15)
 ------------------------------
 
-  Missing    (1): bat-dg2-13 
+  No changes in participating hosts
 
 
 Changes
@@ -82,19 +82,17 @@ Changes
 Build changes
 -------------
 
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9252 -> IGTPW_16361
+  * IGT: IGT_9252 -> IGTPW_16363
 
-  CI-20190529: 20190529
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16361: 16361
+  IGTPW_16363: 16363
   IGT_9252: 9252
+  xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16361/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16363/index.html
 
---===============0454049163622176632==
+--===============3622749066200449192==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -114,35 +112,32 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>tests/intel/kms_psr: Add PSR1 with joiner tests</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182149/">https://patchwork.freedesktop.org/series/182149/</a></td></tr>
+<tr><td><b>Series:</b></td><td>Enable kms_flip_tiling on non-Intel drivers (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182062/">https://patchwork.freedesktop.org/series/182062/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16361/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16361/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16363/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16363/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from IGT_9252 -&gt; IGTPW_16361</h1>
+    <h1>CI Bug Log - changes from XEIGT_9252_BAT -&gt; XEIGTPW_16363_BAT</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16361/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
 <h2>Changes</h2>
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9252 -&gt; IGTPW_16361</li>
+<li>IGT: IGT_9252 -&gt; IGTPW_16363</li>
 </ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16361: 16361<br />
-  IGT_9252: 9252</p>
+<p>IGTPW_16363: 16363<br />
+  IGT_9252: 9252<br />
+  xe-6409-cb2f7cec5e776a3cfa233bf356d359cd9f798ea8: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8</p>
 
 </body>
 </html>
 
---===============0454049163622176632==--
+--===============3622749066200449192==--
