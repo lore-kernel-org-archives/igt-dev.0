@@ -2,73 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A5606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 14:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1462F606A332
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 14:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lNdPXVnr
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eDiGXFuP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A3A310E716;
-	Fri, 18 Dec 2026 14:24:55 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1CAD610E716
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 14:23:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B2EAE113723;
+	Fri, 18 Dec 2026 14:29:31 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AF0AF113723
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 14:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797603824; x=1829139824;
+ t=1797604103; x=1829140103;
  h=date:from:to:cc:subject:message-id:references:
  mime-version:content-transfer-encoding:in-reply-to;
- bh=0/HAVTId6fx4RLfoRyio1Rsk0uHGxPVT4NEoQV8CPao=;
- b=lNdPXVnr36nE/94FdufOLKPYutoVBi/1zaASoKZfLURtNRroubFWM5rW
- sAQEoJ6ooHBpdQbpiNFJgPPaKtTGtvYNHOWNFuwKYwLoVQ7AigXs3yFur
- JkkOFI0/+xHzS6716nOiOq0ZycrztW6clEz/qt7ch+vrVbeIwoodiHfJS
- jm1AGHE9JHGO1jodQOWz71px+i+hlhNJGV5ioBkaXLLA/wA7PvPjHyCiA
- zRpU1SC9qnX8nF6Zv3WU5ZvX2ma5FoGBzL68lVntJfuXxd9uj+YYZG/+1
- /xA4xxeBvXDWQOFxM+jmtW0tEv2+R0KtL6pRZQ8TXjkuvyUdU0hp0NqZR w==;
-X-CSE-ConnectionGUID: u5nhbVtnTdavepPBY5ZEug==
-X-CSE-MsgGUID: 0MZMGREBRqWvMizmDKmjcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6768241"
+ bh=UsdUN9ejx/1L14KSnY/oDbuZzlHB9NbZrV0B+15IzB0=;
+ b=eDiGXFuPEfkhnaqlSnPu8Hv6foI83VnhYZOGbpT045bSOearsuhCZHR+
+ HkB6YyCWf2TWWP5p0RlnrzJv6YOdIRj3CzCGI3QOl2c4IrvZCrMpuH0VX
+ Jhd6X3OWv4gyzAZEGW1tU6gIjHSV/Vh43NsNb+EeoBPKxjUUl2hxJIRUa
+ UONPq7/ux6RMi0tjRdoiMK0PoYRlPn3MVGHBE2xrj88r01t0wUWTOqCdQ
+ t3tNbteQDRaQrt/qXAjbx/sYgReWFeZSdjuSukuPK85q2VuFBC+cwGidE
+ lTaa70pCuH2LsGTK07I7Lf97l0klu69xunLTiLCB/r9kU2ufQh298eQ7n Q==;
+X-CSE-ConnectionGUID: jGFdH26tQai6HDxvKwkFdg==
+X-CSE-MsgGUID: aABtXan0SiW6KE7k7Eqptg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6643717"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6768241"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 06:23:42 -0800
-X-CSE-ConnectionGUID: lEzr7/Q9SCWZT6rk8/f+Fw==
-X-CSE-MsgGUID: iocMF6mbReivfiZJNuypDQ==
+   d="scan'208";a="6643717"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 06:28:22 -0800
+X-CSE-ConnectionGUID: PRANrTjRTWGhWqvtG241NA==
+X-CSE-MsgGUID: Y5WOZmmWRp2HtT3X+gvVEw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18069693"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17913188"
 Received: from kamilkon-desk.igk.intel.com (HELO localhost) ([10.211.136.201])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 06:23:40 -0800
-Date: Fri, 18 Dec 2026 15:23:37 +0100
+ 18 Dec 2026 06:28:20 -0800
+Date: Fri, 18 Dec 2026 15:28:17 +0100
 From: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 To: Mark Yacoub <markyacoub@google.com>
-Cc: igt-dev@lists.freedesktop.org, bbrotherton@google.com, 
- Ray Wu <ray.wu@amd.com>, Alex Hung <alex.hung@amd.com>, 
- Harry Wentland <harry.wentland@amd.com>,
+Cc: igt-dev@lists.freedesktop.org, bbrotherton@google.comi, 
+ Jeevan B <jeevan.b@intel.com>,
  Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
  Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>,
- Karthik B S <karthik.b.s@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>
-Subject: Re: [PATCH i-g-t 1/4] lib/igt_fb: Add igt_fb_supported_modifier()
- helper
-Message-ID: <j2kxt76haoyjxmwnxo7qlq3wwb6wwnezai5lwbfpq4apa275v6@tpx5dkzoimsg>
+ Swati Sharma <swati2.sharma@intel.com>, 
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Subject: Re: [PATCH i-g-t 3/4] tests/intel/kms_flip_tiling: Fix old_fb
+ lifetime and lost-event hang
+Message-ID: <tkxesxdviomclvy3yrcqm6cwchcytinhx3xznghicarttj5czz@b5diqeatrpnj>
 Mail-Followup-To: Kamil Konieczny <kamil.konieczny@linux.intel.com>, 
  Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org,
- bbrotherton@google.com, 
- Ray Wu <ray.wu@amd.com>, Alex Hung <alex.hung@amd.com>, 
- Harry Wentland <harry.wentland@amd.com>,
+ bbrotherton@google.comi, Jeevan B <jeevan.b@intel.com>,
  Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
  Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>,
- Karthik B S <karthik.b.s@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>
+ Swati Sharma <swati2.sharma@intel.com>, 
+ Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
 References: <20261217175110.2726334-1-markyacoub@google.com>
- <20261217175110.2726334-2-markyacoub@google.com>
+ <20261217175110.2726334-4-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217175110.2726334-2-markyacoub@google.com>
+In-Reply-To: <20261217175110.2726334-4-markyacoub@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,204 +85,101 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Mark,
-On 2026-12-17 at 12:50:51 -0500, Mark Yacoub wrote:
-> Drivers can advertise modifiers in IN_FORMATS (such as ARM AFBC or
-> Qualcomm UBWC) that lib/igt_fb cannot allocate or tile in software.
-> Passing such a modifier to igt_create_fb() hits igt_assert(false) in
-> igt_get_fb_tile_size().
+On 2026-12-17 at 12:50:53 -0500, Mark Yacoub wrote:
+> If a dynamic subtest skips or fails before reaching the end of
+> test_flip_tiling(), data->old_fb[] is left behind and later overwritten,
+> leaking FBs. Also, handle_lost_event() ignores the select() return value
+> and blocks forever in drmHandleEvent() if no pageflip event arrives.
 > 
-> Add igt_fb_supported_modifier() (with a pure igt_amd_can_tile() helper
-> in lib/igt_amd) so tests iterating over plane modifiers can check
-> whether IGT can create and draw a framebuffer for a modifier before
-> trying, along with unit tests in lib/tests.
+> Remove old_fb[] right after the first try_commit() replaces it on
+> screen, preserve active old_fb[] (and drop uncommitted fb[]) when a
+> prior iteration exited before committing, remove old_fb[] in
+> test_cleanup(), and only call drmHandleEvent() when select() returns 1.
 > 
+> Signed-off-by: Mark Yacoub <markyacoub@google.com>
+> ---
+>  tests/intel/kms_flip_tiling.c | 25 ++++++++++++++++++-------
+>  1 file changed, 18 insertions(+), 7 deletions(-)
 
-Please add here few AMD devs, found by git log -- file
-+cc
-Cc: Ray Wu <ray.wu@amd.com>
-Cc: Alex Hung <alex.hung@amd.com>
-Cc: Harry Wentland <harry.wentland@amd.com>
-
-
-Also, as you touch lib/igt_fb, +cc Intel KMS devs
-
-Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
-Cc: Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>
-Cc: Karthik B S <karthik.b.s@intel.com>
-Cc: Swati Sharma <swati2.sharma@intel.com>
-
-You can instead add them in cover letter.
+Please add few Intel devs on cc, here
+Jeevan B <jeevan.b@intel.com>
+Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
+Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>
+Swati Sharma <swati2.sharma@intel.com>
+Ville Syrjälä <ville.syrjala@linux.intel.com>
 
 
 
 Regards,
 Kamil
 
-> Signed-off-by: Mark Yacoub <markyacoub@google.com>
-> ---
->  lib/igt_amd.c                | 11 +++++++++
->  lib/igt_amd.h                |  1 +
->  lib/igt_fb.c                 | 33 ++++++++++++++++++++++++++
->  lib/igt_fb.h                 |  1 +
->  lib/tests/igt_fb_modifiers.c | 46 ++++++++++++++++++++++++++++++++++++
->  lib/tests/meson.build        |  1 +
->  6 files changed, 93 insertions(+)
->  create mode 100644 lib/tests/igt_fb_modifiers.c
 > 
-> diff --git a/lib/igt_amd.c b/lib/igt_amd.c
-> index ba1cfabcf..4ec85d3c2 100644
-> --- a/lib/igt_amd.c
-> +++ b/lib/igt_amd.c
-> @@ -242,6 +242,17 @@ void igt_amd_fb_convert_plane_to_tiled(struct igt_fb *dst, void *dst_buf,
->  	}
+> diff --git a/tests/intel/kms_flip_tiling.c b/tests/intel/kms_flip_tiling.c
+> index ff79e1458..aac48e409 100644
+> --- a/tests/intel/kms_flip_tiling.c
+> +++ b/tests/intel/kms_flip_tiling.c
+> @@ -115,7 +115,17 @@ test_flip_tiling(data_t *data, igt_crtc_t *crtc, igt_output_t *output,
+>  	igt_crc_t reference_crc, crc;
+>  	int fb_id, ret;
+>  
+> -	memcpy(&data->old_fb, &data->fb, sizeof(data->fb));
+> +	if (data->old_fb[0].fb_id || data->old_fb[1].fb_id) {
+> +		/*
+> +		 * An earlier iteration exited before committing fb[], so old_fb[]
+> +		 * may still be on screen: keep it and drop the uncommitted fb[].
+> +		 */
+> +		igt_remove_fb(data->drm_fd, &data->fb[0]);
+> +		igt_remove_fb(data->drm_fd, &data->fb[1]);
+> +	} else {
+> +		memcpy(&data->old_fb, &data->fb, sizeof(data->fb));
+> +	}
+> +	memset(&data->fb, 0, sizeof(data->fb));
+>  
+>  	mode = igt_output_get_mode(output);
+>  
+> @@ -139,6 +149,9 @@ test_flip_tiling(data_t *data, igt_crtc_t *crtc, igt_output_t *output,
+>  	igt_require_f(try_commit(&data->display) == 0,
+>  		      "commit failed with " IGT_MODIFIER_FMT "\n",
+>  		      IGT_MODIFIER_ARGS(modifier[1]));
+> +	/* fb[1] replaced old_fb[] on screen. */
+> +	igt_remove_fb(data->drm_fd, &data->old_fb[0]);
+> +	igt_remove_fb(data->drm_fd, &data->old_fb[1]);
+>  	crtc_crc_new(data, crtc);
+>  	igt_pipe_crc_get_current(data->drm_fd, data->pipe_crc, &reference_crc);
+>  
+> @@ -164,9 +177,6 @@ test_flip_tiling(data_t *data, igt_crtc_t *crtc, igt_output_t *output,
+>  	/* Get a crc and compare with the reference. */
+>  	igt_pipe_crc_get_current(data->drm_fd, data->pipe_crc, &crc);
+>  	igt_assert_crc_equal(&reference_crc, &crc);
+> -
+> -	igt_remove_fb(data->drm_fd, &data->old_fb[0]);
+> -	igt_remove_fb(data->drm_fd, &data->old_fb[1]);
 >  }
 >  
-> +/* igt_amd_fb_convert_plane_to_tiled() only does GFX9-GFX11 64K_S, no DCC planes. */
-> +bool igt_amd_can_tile(uint64_t modifier)
-> +{
-> +	return IS_AMD_FMT_MOD(modifier) &&
-> +	       AMD_FMT_MOD_GET(TILE_VERSION, modifier) >= AMD_FMT_MOD_TILE_VER_GFX9 &&
-> +	       AMD_FMT_MOD_GET(TILE_VERSION, modifier) < AMD_FMT_MOD_TILE_VER_GFX12 &&
-> +	       AMD_FMT_MOD_GET(TILE, modifier) == AMD_FMT_MOD_TILE_GFX9_64K_S &&
-> +	       !AMD_FMT_MOD_GET(DCC, modifier) &&
-> +	       !AMD_FMT_MOD_GET(DCC_RETILE, modifier);
-> +}
-> +
->  bool igt_amd_is_tiled(uint64_t modifier)
->  {
->  	if (IS_AMD_FMT_MOD(modifier) && AMD_FMT_MOD_GET(TILE, modifier))
-> diff --git a/lib/igt_amd.h b/lib/igt_amd.h
-> index 27a06f6f3..cb783e630 100644
-> --- a/lib/igt_amd.h
-> +++ b/lib/igt_amd.h
-> @@ -186,6 +186,7 @@ void igt_amd_fb_to_tiled(struct igt_fb *dst, void *dst_buf, struct igt_fb *src,
->  				       void *src_buf, unsigned int plane);
->  void igt_amd_fb_convert_plane_to_tiled(struct igt_fb *dst, void *dst_buf,
->  				       struct igt_fb *src, void *src_buf);
-> +bool igt_amd_can_tile(uint64_t modifier);
->  bool igt_amd_is_tiled(uint64_t modifier);
+>  static void test_cleanup(data_t *data, igt_output_t *output)
+> @@ -181,6 +191,8 @@ static void test_cleanup(data_t *data, igt_output_t *output)
 >  
->  /* IGT DSC helper functions */
-> diff --git a/lib/igt_fb.c b/lib/igt_fb.c
-> index e993d7d71..232f6f8d4 100644
-> --- a/lib/igt_fb.c
-> +++ b/lib/igt_fb.c
-> @@ -446,6 +446,39 @@ static bool is_yuv_semiplanar_plane(const struct igt_fb *fb, int color_plane)
->  	       color_plane == 1;
+>  	igt_remove_fb(data->drm_fd, &data->fb[0]);
+>  	igt_remove_fb(data->drm_fd, &data->fb[1]);
+> +	igt_remove_fb(data->drm_fd, &data->old_fb[0]);
+> +	igt_remove_fb(data->drm_fd, &data->old_fb[1]);
 >  }
 >  
-> +/**
-> + * igt_fb_supported_modifier:
-> + * @fd: the DRM file descriptor
-> + * @modifier: tiling layout of the framebuffer (as framebuffer modifier)
-> + *
-> + * Checks whether a framebuffer with @modifier can be created by igt_create_fb()
-> + * and drawn to by igt_get_cairo_ctx() on @fd: linear, or a tiling IGT
-> + * implements for the driver behind @fd (Intel on i915/xe, AMD GFX9-GFX11 64K_S
-> + * without DCC on amdgpu, NVIDIA block linear on nouveau). Other modifiers, such
-> + * as Broadcom, ARM AFBC or Qualcomm UBWC, are not supported. If @fd is not a
-> + * DRM device IGT recognizes, only DRM_FORMAT_MOD_LINEAR is supported. Every
-> + * Intel modifier is reported as supported on Intel, so that one IGT does not
-> + * know yet fails loudly in igt_create_fb() instead of being skipped.
-> + *
-> + * Returns: true if IGT can create and draw a framebuffer with @modifier on @fd.
-> + */
-> +bool igt_fb_supported_modifier(int fd, uint64_t modifier)
-> +{
-> +	switch (fourcc_mod_get_vendor(modifier)) {
-> +	case DRM_FORMAT_MOD_VENDOR_NONE:
-> +		return modifier == DRM_FORMAT_MOD_LINEAR;
-> +	case DRM_FORMAT_MOD_VENDOR_INTEL:
-> +		return is_intel_device(fd);
-> +	case DRM_FORMAT_MOD_VENDOR_AMD:
-> +		return is_amdgpu_device(fd) && igt_amd_can_tile(modifier);
-> +	case DRM_FORMAT_MOD_VENDOR_NVIDIA:
-> +		return is_nouveau_device(fd) && igt_nouveau_is_tiled(modifier);
-> +	default:
-> +		/* Broadcom too: vc4 tiled drawing in setup_linear_mapping() is broken */
-> +		return false;
-> +	}
-> +}
-> +
->  /**
->   * igt_get_fb_tile_size:
->   * @fd: the DRM file descriptor
-> diff --git a/lib/igt_fb.h b/lib/igt_fb.h
-> index 4562164df..a9e7955ae 100644
-> --- a/lib/igt_fb.h
-> +++ b/lib/igt_fb.h
-> @@ -248,6 +248,7 @@ int igt_fill_cts_color_square_framebuffer(uint32_t *pixmap,
+>  static void handle_lost_event(data_t *data) {
+> @@ -200,11 +212,10 @@ static void handle_lost_event(data_t *data) {
+>  	// TODO: if still failed may need to reset/restart everything to
+>  	// avoid consecutive tests failing.
 >  
->  int igt_fb_get_fnv1a_crc(struct igt_fb *fb, igt_crc_t *crc);
->  const char *igt_fb_modifier_name(uint64_t modifier);
-> +bool igt_fb_supported_modifier(int fd, uint64_t modifier);
+> -	igt_assert(drmHandleEvent(data->drm_fd, &evctx) == 0);
+> +	if (ret == 1)
+> +		igt_assert(drmHandleEvent(data->drm_fd, &evctx) == 0);
 >  
->  #endif /* __IGT_FB_H__ */
+>  	data->flipevent_in_queue = false;
+> -	igt_remove_fb(data->drm_fd, &data->old_fb[0]);
+> -	igt_remove_fb(data->drm_fd, &data->old_fb[1]);
+>  }
 >  
-> diff --git a/lib/tests/igt_fb_modifiers.c b/lib/tests/igt_fb_modifiers.c
-> new file mode 100644
-> index 000000000..f35335a90
-> --- /dev/null
-> +++ b/lib/tests/igt_fb_modifiers.c
-> @@ -0,0 +1,46 @@
-> +// SPDX-License-Identifier: MIT
-> +/*
-> + * Copyright © 2026 Google LLC
-> + */
-> +
-> +#include "drmtest.h"
-> +#include "igt_amd.h"
-> +#include "igt_core.h"
-> +#include "igt_fb.h"
-> +
-> +IGT_TEST_DESCRIPTION("Test the modifier helpers in lib/igt_fb");
-> +
-> +#define AFBC_16X16 DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x16)
-> +#define AMD_MOD(ver, tile) (AMD_FMT_MOD | \
-> +			    AMD_FMT_MOD_SET(TILE_VERSION, AMD_FMT_MOD_TILE_VER_##ver) | \
-> +			    AMD_FMT_MOD_SET(TILE, AMD_FMT_MOD_TILE_GFX9_##tile))
-> +#define AMD_64K_S AMD_MOD(GFX9, 64K_S)
-> +
-> +int igt_main()
-> +{
-> +	igt_describe("Check that only linear is supported without a driver");
-> +	igt_subtest("supported-modifiers-no-driver") {
-> +		igt_assert(igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_LINEAR));
-> +		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_INVALID));
-> +		igt_assert(!igt_fb_supported_modifier(-1, I915_FORMAT_MOD_X_TILED));
-> +		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_BROADCOM_VC4_T_TILED));
-> +		igt_assert(!igt_fb_supported_modifier(-1, AFBC_16X16));
-> +		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_QCOM_COMPRESSED));
-> +		igt_assert(!igt_fb_supported_modifier(-1, AMD_64K_S));
-> +		igt_assert(!igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_NVIDIA_16BX2_BLOCK(0)));
-> +	}
-> +
-> +	igt_describe("Check which AMD modifiers IGT can tile in software");
-> +	igt_subtest("amd-can-tile") {
-> +		igt_assert(igt_amd_can_tile(AMD_64K_S));
-> +		igt_assert(igt_amd_can_tile(AMD_MOD(GFX11, 64K_S)));
-> +		igt_assert(!igt_amd_can_tile(AMD_64K_S & ~AMD_FMT_MOD_SET(TILE_VERSION, 0xff)));
-> +		igt_assert(!igt_amd_can_tile(AMD_MOD(GFX12, 64K_S)));
-> +		igt_assert(!igt_amd_can_tile(AMD_MOD(GFX9, 64K_D)));
-> +		igt_assert(!igt_amd_can_tile(AMD_64K_S | AMD_FMT_MOD_SET(DCC, 1)));
-> +		igt_assert(!igt_amd_can_tile(AMD_64K_S | AMD_FMT_MOD_SET(DCC_RETILE, 1)));
-> +		igt_assert(!igt_amd_can_tile(DRM_FORMAT_MOD_LINEAR));
-> +		/* Same low 56 bits as AMD_64K_S, but not the AMD vendor. */
-> +		igt_assert(!igt_amd_can_tile(fourcc_mod_code(NONE, AMD_64K_S)));
-> +	}
-> +}
-> diff --git a/lib/tests/meson.build b/lib/tests/meson.build
-> index 18967e592..43142740e 100644
-> --- a/lib/tests/meson.build
-> +++ b/lib/tests/meson.build
-> @@ -9,6 +9,7 @@ lib_tests = [
->  	'igt_edid',
->  	'igt_exit_handler',
->  	'igt_facts',
-> +	'igt_fb_modifiers',
->  	'igt_fork',
->  	'igt_fork_helper',
->  	'igt_hook',
+>  static data_t data = {};
 > -- 
 > 2.98.0.rc1.278.g4ba0cf19fe-goog
 > 
