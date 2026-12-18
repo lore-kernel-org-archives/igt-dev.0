@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AFF606A698
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 02:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F065B606A31D
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 02:29:23 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0299B10E694;
-	Fri, 18 Dec 2026 02:05:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 885F010E3A0;
+	Fri, 18 Dec 2026 02:29:23 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F2FE10E694;
- Fri, 18 Dec 2026 02:04:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 152B710E3A0;
+ Fri, 18 Dec 2026 02:28:17 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============3167847238853155923=="
+ boundary="===============7495612255803427521=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_benchmarks/kms=5Fthroughp?=
- =?utf-8?q?ut=3A_Add_KMS_atomic_flip_throughput_benchmark?=
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/kms=5Fflip=5Fscaled?=
+ =?utf-8?q?=5Fcrc=3A_Enable_linear_subtests_on_non-Intel?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Mark Yacoub" <markyacoub@google.com>
 Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 18 Dec 2026 02:04:27 -0000
-Message-ID: <179755946738.25774.4007473739673722077@4e37c511c3a2>
+Date: Fri, 18 Dec 2026 02:28:17 -0000
+Message-ID: <179756089707.25916.8532904029150710362@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261217165116.1236297-1-markyacoub@google.com>
-In-Reply-To: <20261217165116.1236297-1-markyacoub@google.com>
+References: <20261217165618.1354888-1-markyacoub@google.com>
+In-Reply-To: <20261217165618.1354888-1-markyacoub@google.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -36,26 +36,26 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3167847238853155923==
+--===============7495612255803427521==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: benchmarks/kms_throughput: Add KMS atomic flip throughput benchmark
-URL   : https://patchwork.freedesktop.org/series/182055/
+Series: tests/kms_flip_scaled_crc: Enable linear subtests on non-Intel
+URL   : https://patchwork.freedesktop.org/series/182056/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from IGT_9250 -> IGTPW_16350
+CI Bug Log - changes from XEIGT_9250_BAT -> XEIGTPW_16351_BAT
 ====================================================
 
 Summary
@@ -65,12 +65,12 @@ Summary
 
   No regressions found.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16350/index.html
+  
 
-Participating hosts (40 -> 39)
+Participating hosts (15 -> 15)
 ------------------------------
 
-  Missing    (1): bat-dg2-13 
+  No changes in participating hosts
 
 
 Changes
@@ -82,21 +82,19 @@ Changes
 Build changes
 -------------
 
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9250 -> IGTPW_16350
-  * Linux: CI_DRM_19773 -> CI_DRM_19775
+  * IGT: IGT_9250 -> IGTPW_16351
+  * Linux: xe-6404-e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1 -> xe-6406-6287dad1a7ed7ff315c342472431cc382219cbde
 
-  CI-20190529: 20190529
-  CI_DRM_19773: e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1 @ git://anongit.freedesktop.org/gfx-ci/linux
-  CI_DRM_19775: 6287dad1a7ed7ff315c342472431cc382219cbde @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16350: 16350
+  IGTPW_16351: 16351
   IGT_9250: 9250
+  xe-6404-e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1: e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1
+  xe-6406-6287dad1a7ed7ff315c342472431cc382219cbde: 6287dad1a7ed7ff315c342472431cc382219cbde
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16350/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16351/index.html
 
---===============3167847238853155923==
+--===============7495612255803427521==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -116,37 +114,34 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>benchmarks/kms_throughput: Add KMS atomic flip throughput benchmark</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182055/">https://patchwork.freedesktop.org/series/182055/</a></td></tr>
+<tr><td><b>Series:</b></td><td>tests/kms_flip_scaled_crc: Enable linear subtests on non-Intel</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182056/">https://patchwork.freedesktop.org/series/182056/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16350/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16350/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16351/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16351/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from IGT_9250 -&gt; IGTPW_16350</h1>
+    <h1>CI Bug Log - changes from XEIGT_9250_BAT -&gt; XEIGTPW_16351_BAT</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16350/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
+<h2>Participating hosts (15 -&gt; 15)</h2>
+<p>No changes in participating hosts</p>
 <h2>Changes</h2>
 <p>No changes found</p>
 <h2>Build changes</h2>
 <ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9250 -&gt; IGTPW_16350</li>
-<li>Linux: CI_DRM_19773 -&gt; CI_DRM_19775</li>
+<li>IGT: IGT_9250 -&gt; IGTPW_16351</li>
+<li>Linux: xe-6404-e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1 -&gt; xe-6406-6287dad1a7ed7ff315c342472431cc382219cbde</li>
 </ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19773: e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  CI_DRM_19775: 6287dad1a7ed7ff315c342472431cc382219cbde @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16350: 16350<br />
-  IGT_9250: 9250</p>
+<p>IGTPW_16351: 16351<br />
+  IGT_9250: 9250<br />
+  xe-6404-e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1: e4cd7d8ea6f5b421039ece7b6939a1e46ee354c1<br />
+  xe-6406-6287dad1a7ed7ff315c342472431cc382219cbde: 6287dad1a7ed7ff315c342472431cc382219cbde</p>
 
 </body>
 </html>
 
---===============3167847238853155923==--
+--===============7495612255803427521==--
