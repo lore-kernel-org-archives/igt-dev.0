@@ -2,28 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C8E606A686
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570E5606A331
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 17:18:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K7NMPQla
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD6C51138D4;
-	Fri, 18 Dec 2026 16:50:56 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 702A41138BB;
- Fri, 18 Dec 2026 16:44:43 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============0152686496549382183=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0EB2D10E4C9;
+	Fri, 18 Dec 2026 17:17:55 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F4921138FE
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 17:16:41 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-947a607ec40so229028185a.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 09:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797614200; x=1798219000;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=GfJ0vAEyhCXLj7OMg/+Fz9gDOk7TLuXMwEek28ktkX0=;
+ b=K7NMPQlawqpQfWC9QQ4Ias5PUxMGTAKxdJl4lwVIUnlm/RrWz2VeicXw2KzmUQ+AyR
+ nclUDcWn1yJiiePWFi7NYTGcCkIo1Glr4CAHicFi+cWOdJXPBibbil4aqV4c1H9A1lpI
+ FVTnabgq/tUJQbt+CBd7WWV7oy/PapFxtzBbQFIawZOyLjeX1ahbA/d2ND801+i2XW8J
+ SWf9Vc3unb04n6kGV5Xhpw7fh00Lr+yqIsePCFxTHrl25Sv2bAtSRbGVbUtTG4rCM5mz
+ CM0p7Dy/JpJiAFYhU1dKDbxVujfeFxYQPQZMaJv1UcP0qM5ChiZDEQk+9Dvk0GFNI0c+
+ IhPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797614200; x=1798219000;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=GfJ0vAEyhCXLj7OMg/+Fz9gDOk7TLuXMwEek28ktkX0=;
+ b=kZEatLIgckOe6w3/XfA6Jy5ST6dA07vRTsWtSTTo0dSWhOQwKSZaaKG/tVUUxoDOmj
+ CKW1hYBukICGnGms6USdnarzhFF/5mVdU2KeH4tlhcJOjEvEe6e2r0eAtY9Kr9rMMflS
+ jFJdPmlDZbf6mrTtlmH6F4Tj8AXOo/AQhern7EGP3qWKVycbNWNtB3gJXancaun/XpyN
+ owQJc0lW8AZppnSXe3Bee4GecukiDn0v1y38GETllcrIudR4d3vU16JRj2Wqf2eF/Qkt
+ UQNxVflgo983CkQxdT7/Qx/PjmEavkdppwclw3reTvQwvkARORXRIc6XjLQWkICZ6EPj
+ CoNg==
+X-Gm-Message-State: AB4q+uFtUqotRQJRvZGxIjXVJvobqjqT/2fFUJbXt9kJj8/Sm+ehXwi1
+ jpsIBatJCt3BhiUj6Jl0byrC6aizTyfII55ZMbCFzqrPFg/P+BKZnCU0cjDjE8hl0d5fTIjP1wz
+ it6FXrw6Yp6jvULQGFMGwBDyuIAKPmE/5VTjCy4jvSJov/MR5jBDPSpFEyULKitjxaM/Oq2VP6z
+ Jt6jdyqw4kQIZlGXq1n53+qSXSfOTx9t/nE5xRGWRRnnH+/EXkj76C+sIyMiRAy882weE=
+X-Received: from qkiu16.prod.google.com ([2002:a05:620a:c50:b0:93f:1d10:d404])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:2ad8:b0:94d:b3e2:e312 with SMTP id
+ af79cd13be357-94f123e2c8amr942164085a.60.1797614199602; 
+ Fri, 18 Dec 2026 09:16:39 -0800 (PST)
+Date: Fri, 18 Dec 2026 12:16:38 -0500
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/amdgpu=3A_add_amd?=
- =?utf-8?q?=5Fdm=5Fcommit=5Forder_test?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Alan Liu" <haoping.liu@amd.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Fri, 18 Dec 2026 16:44:43 -0000
-Message-ID: <179761228345.31288.5576817516404610101@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261218005954.4724-1-haoping.liu@amd.com>
-In-Reply-To: <20261218005954.4724-1-haoping.liu@amd.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218171638.2208460-1-markyacoub@google.com>
+Subject: [PATCH i-g-t] lib/unigraf: Initialize unigraf_stream_count in
+ unigraf_open_device()
+From: Mark Yacoub <markyacoub@google.com>
+To: igt-dev@lists.freedesktop.org
+Cc: bbrotherton@google.com, louis.chauvet@bootlin.com, 
+ kory.maincent@bootlin.com, luca.ceresoli@bootlin.com, 
+ Mark Yacoub <markyacoub@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,153 +72,47 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0152686496549382183==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+unigraf_open_device() only assigns unigraf_stream_count when an .igtrc
+file is loaded, then checks it unconditionally to choose between
+unigraf_set_sst() and unigraf_set_mst_stream_count(). On hosts without
+an .igtrc file, this reads uninitialized stack memory and can pass
+garbage to unigraf_set_mst_stream_count() instead of defaulting to SST.
 
-== Series Details ==
+Initialize unigraf_stream_count to 0 so hosts without .igtrc default to
+SST, matching the missing-key fallback.
 
-Series: tests/amdgpu: add amd_dm_commit_order test
-URL   : https://patchwork.freedesktop.org/series/182115/
-State : success
+Fixes: 59c6c3d3d78a ("lib/igt_pipe_crc: Add unigraf crc calculation")
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Brett Brotherton <bbrotherton@google.com>
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+---
+ lib/vendor/unigraf/unigraf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-== Summary ==
+diff --git a/lib/vendor/unigraf/unigraf.c b/lib/vendor/unigraf/unigraf.c
+index 30ee3c72b..cd88ee2d0 100644
+--- a/lib/vendor/unigraf/unigraf.c
++++ b/lib/vendor/unigraf/unigraf.c
+@@ -373,7 +373,7 @@ bool unigraf_open_device(int drm_fd)
+ 	int chosen_device = 0;
+ 	int chosen_role;
+ 	int chosen_input;
+-	int unigraf_stream_count;
++	int unigraf_stream_count = 0;
+ 
+ 	assert(igt_can_fail());
+ 
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
-CI Bug Log - changes from IGT_9251 -> IGTPW_16359
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16359 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@core_hotunplug@unbind-rebind:
-    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-rpls-4/igt@core_hotunplug@unbind-rebind.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/bat-rpls-4/igt@core_hotunplug@unbind-rebind.html
-
-  * igt@i915_selftest@live:
-    - fi-bsw-nick:        [PASS][3] -> [ABORT][4] ([i915#17881] / [i915#18069]) +1 other test abort
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/fi-bsw-nick/igt@i915_selftest@live.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/fi-bsw-nick/igt@i915_selftest@live.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
-  [i915#18069]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9251 -> IGTPW_16359
-  * Linux: CI_DRM_19776 -> CI_DRM_19778
-
-  CI-20190529: 20190529
-  CI_DRM_19776: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e @ git://anongit.freedesktop.org/gfx-ci/linux
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16359: 16359
-  IGT_9251: 9251
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/index.html
-
---===============0152686496549382183==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/amdgpu: add amd_dm_commit_order test</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182115/">https://patchwork.freedesktop.org/series/182115/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9251 -&gt; IGTPW_16359</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16359 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@core_hotunplug@unbind-rebind:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/bat-rpls-4/igt@core_hotunplug@unbind-rebind.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/bat-rpls-4/igt@core_hotunplug@unbind-rebind.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@i915_selftest@live:</p>
-<ul>
-<li>fi-bsw-nick:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9251/fi-bsw-nick/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16359/fi-bsw-nick/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) +1 other test abort</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9251 -&gt; IGTPW_16359</li>
-<li>Linux: CI_DRM_19776 -&gt; CI_DRM_19778</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19776: 3b9aec84e18bfe9b1749ba9e9e3aa390c486fe5e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16359: 16359<br />
-  IGT_9251: 9251</p>
-
-</body>
-</html>
-
---===============0152686496549382183==--
