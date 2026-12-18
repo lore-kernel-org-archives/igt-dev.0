@@ -2,64 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100D3606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6B9606A333
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 21:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eiUwuxYK
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jKVtVA3Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6D9610E626;
-	Fri, 18 Dec 2026 21:04:21 +0000 (UTC)
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 858BC10E626
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 21:02:11 +0000 (UTC)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55d53d0bd3dso22823921cf.1
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 13:02:11 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 541D510E626;
+	Fri, 18 Dec 2026 21:05:23 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3513410E7E5
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 21:02:12 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-94960131b4eso504521685a.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 13:02:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797627730; x=1798232530;
+ d=google.com; s=20260707; t=1797627731; x=1798232531;
  darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=13v4/EnSG2ngLZZPCELGrt+CLhWIJii6qIVoqA+AQIc=;
- b=eiUwuxYKLFXR3me3G/irS3epUtrUyQHr7W+AD0Y+JNGuZj30rq8dI45bQHIjWsc30r
- WNl+snulMCTos2GfvCiT+0H6YDOZtp7yhrXmMr+l3x5MjoG4ZyasAxfRwA1kHgif4yWH
- T1NFtv4FUPjEVUJlzYhrd6bm2fxL2TBfNggdMCxWcoMJx5VM/Z2fSNznlwJOSqgcKCll
- l110vzZTRStFFhAi+e4cDbgz7bOdJ5XwBeYqlMW2fZ1sjlFwfbB1TpfFsZ/j8dfvnBco
- 9HdfemJgsTx3LtGb1m3HKVSJ1sbO5bFYAW4qluVndrcoe9KgjiX/hXfxKrZOHk3LK5Nj
- /eWA==
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=cqxsskUAdReGgU2JzpOU/SaF1oWZzJ30+4fuoHFAIac=;
+ b=jKVtVA3ZGBfFhPSFoN+/TBbAAfrz98DwEJJBIzDTcfZlm6U875Gz1m+QmCiJyt+6oL
+ hLQACP5/al9AKdqq805MtSMHhls8YCfSddHaeX4kpHG3tF1jSq8fCYRdyV09ZKAjjYP/
+ RBLScrSQp62JN/re0TGKDKZgEGz8o4W7hVhbrlxUFbyoVgkZSsdU83ZFpy1I0+aVBXz7
+ ZIpkrmlpTQZSOwZDlJNel6UmJKKkgReFiiiR3lSHkaMplr8Voo39eUrSiNeV4hlCdiQH
+ 6ttxykkZ6gPRUVLK61gVIOUhiIAiOEVZQOgLhgn7xNkUkwac7lmYH3bp9w+pzjAbD5Hs
+ pZMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797627730; x=1798232530;
- h=content-transfer-encoding:content-type:cc:to:from:subject
- :message-id:references:mime-version:in-reply-to:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=13v4/EnSG2ngLZZPCELGrt+CLhWIJii6qIVoqA+AQIc=;
- b=iaKpZhmh3cfVCWADeRl1z4VJh0P3s56gy9Th50JVB4KiALWrT9ut1uVT1fm+dbuL3E
- 6pZDYiRDwlzTx+Li2iZhaROEQzsQ9dlui+TSm838Bj3W5/lRae2brvbDfOSZcsNNf4e6
- 6fk1BR0RDS9KGrNPSLUaovvZfv3jAiA8DcMFeUIoLuRhSTXbOQl5IAYA1ZY2z1Allzjg
- CqwTbtq8f8Kr+uXwQN7Kpmjt1caENSEkX21LtkbNGzRHuy9HlZf9zTi0hrdSkeia4f4u
- kpz4nv9uiW4eGPYWdWSS+B8wrB9AvMSVuHGPnKmunFgvp76k8HdAXIniJ02QI8eZ4Xcq
- DWCQ==
-X-Gm-Message-State: AB4q+uF6PTjIOH608ELvf2XhxXPYW2h8IRDZBXBQTDhv/KTJLBSOEv+c
- Io2aTzwNxDJf5sa7BOMnWypYbubBMF2+OOmhe/tM5SbmJ8sFXpPhLR+32qChEEbGwwut2w2gu3w
- oQH8YKCJzupfeNgiiLNSpZnO+hNWTTc8YeXxBn18nq5nextVJUnVIhw7IJ+n0WeRexmGMuc9rkY
- ggMfGOr77tDaRpg//d+YSlIl7hCNnY8cnAJ/YmQwpVPF2Rs3q3wNyBAUXO3bKdg+nnVWs=
-X-Received: from qvqm2.prod.google.com ([2002:ad4:5042:0:b0:921:da05:965e])
+ d=1e100.net; s=20260707; t=1797627731; x=1798232531;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cqxsskUAdReGgU2JzpOU/SaF1oWZzJ30+4fuoHFAIac=;
+ b=MO3Z0DM4RblbX0RNr4prEu4Q4Xe2ohACcugvnxI2JU2PfrZp6xSxR7vMqpD6maVSbl
+ hvSI6Nl3MrNpG4Tc9J5pW5QV0rQJlMO7oka3T42895ib0xs3ZfAORom3un/HV1I9d4i2
+ wTDKoSWNmk5612G7vWmi4WbNbweB513CZFPwFZA8PAQ0fP7/j0yTkORZngoXm7T9AlZA
+ 3u9/W10MJxegZpGjeUaPr2fXTj5ZuNErYRF+Hax2rH+Mg3X8ZELEk2mhjYRA/Qfz0kXY
+ Kb6mGRNE4xdNkCGgcJ6FYrh2/PZ518vhNJwiU5EIho6eyFQGjtAgJt0GxXObLiaThYOs
+ 5HaQ==
+X-Gm-Message-State: AB4q+uHpp0J6aygBFBf4Xa9mH1+2fSHLcudRRg75WHUtIgyBJVfXRUH0
+ GD60qC1HOd22gjaR3w7hgoLOFCb9EOqTGuYPA6MwMjdvla7r4bDzcu3hpMVWt3vSnZK28k1/hXS
+ DSM3n5w0N4MjHUdkB6eTB83NN3qw8RydAmX5GLwPeIURBSvplZodtdmGwf15nZR46VJJPaZWH9U
+ 7e2X1OJXOoSijEI5fFqvJ3CkIV8ccmaSR10y9+PWZlOEHQpky//OUcGXl2jO7JEhM7JAM=
+X-Received: from qkh52.prod.google.com ([2002:a05:620a:9574:b0:93f:18ba:bf7a])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:1b22:b0:55c:22b:6b2 with SMTP id
- d75a77b69052e-5606698dcfcmr20354851cf.7.1797627730008; 
+ 2002:a05:620a:a495:b0:949:7acd:3c37 with SMTP id
+ af79cd13be357-94f13462773mr984637485a.66.1797627730798; 
  Fri, 18 Dec 2026 13:02:10 -0800 (PST)
-Date: Fri, 18 Dec 2026 16:01:46 -0500
+Date: Fri, 18 Dec 2026 16:01:47 -0500
 In-Reply-To: <20261218210207.1287859-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218210207.1287859-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218210207.1287859-2-markyacoub@google.com>
-Subject: [PATCH i-g-t 1/4] tests/intel/kms_pipe_stress: Fix CRTC pairing,
- modeset, and cleanup
+Message-ID: <20261218210207.1287859-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/4] tests/intel/kms_pipe_stress: Fix worker lifecycle
+ and thread safety
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, 
@@ -67,7 +65,6 @@ Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>,
  Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
  Swati Sharma <swati2.sharma@intel.com>, Sowmiya S <sowmiya.s@intel.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,24 +84,19 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use igt_assign_crtcs_for_outputs() and crtc->crtc_index instead of raw
-drmModeGetResources() sequential pipe indexing so connector filters,
-possible_crtcs masks, and CRTC counts are respected. Store each CRTC's
-highest mode by value so igt_output_set_crtc() refreshing connector
-config cannot invalidate the mode pointer.
+Use atomic_bool stop flags initialized before pthread_create() to close
+the CPU worker stop race, block SIGALRM around pthread_create() so IGT
+CRC timeouts always target the main thread, scale CPU stress buffers
+against total RAM and 32-bit VA limits, and free all allocated buffers
+on partial startup failures.
 
-Validate mode and planes together in crtc_stress() instead of committing
-a plane-less active CRTC, start unrotated primary planes at full mode
-size for drivers that disallow positioned primary planes, skip failed
-pipes cleanly on subsequent iterations, and assert that at least one
-pipe is stressed and CRC-checked so modeset failures do not silently
-pass.
-
-Clamp non-cursor plane counts to MAX_PLANES before creating
-framebuffers, only allocate an ARGB8888 cursor framebuffer when the CRTC
-cursor plane supports it, reset display state before removing
-framebuffers, clear freed pipe_crc pointers, and close drm_fd in the
-exit fixture.
+Run Intel GPGPU stress workers via igt_fork() (started before CPU
+pthreads) with per-process drm_reopen_driver(), per-worker PRNG seeds,
+and an exit handler to reap workers on fatal signals instead of pthreads
+sharing intel_allocator and gpu_fill_lock, so mid-subtest assertions
+cleanly reap GPU workers before exit_subtest() reinitializes allocator
+state. Remove unused gpu_thread_pause_ack and make finish_test()
+idempotent from the exit fixture.
 
 Cc: Jani Nikula <jani.nikula@intel.com>
 Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
@@ -112,607 +104,494 @@ Cc: Swati Sharma <swati2.sharma@intel.com>
 Cc: Sowmiya S <sowmiya.s@intel.com>
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/intel/kms_pipe_stress.c | 338 +++++++++++++++-------------------
- 1 file changed, 145 insertions(+), 193 deletions(-)
+ tests/intel/kms_pipe_stress.c | 300 ++++++++++++++++------------------
+ 1 file changed, 143 insertions(+), 157 deletions(-)
 
 diff --git a/tests/intel/kms_pipe_stress.c b/tests/intel/kms_pipe_stress.c
-index cc222dbc1..fbf9761a4 100644
+index fbf9761a4..57961f7f9 100644
 --- a/tests/intel/kms_pipe_stress.c
 +++ b/tests/intel/kms_pipe_stress.c
-@@ -149,7 +149,8 @@ struct data {
+@@ -10,13 +10,14 @@
+ #include "sw_sync.h"
+ #include <errno.h>
+ #include <pthread.h>
++#include <signal.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/mman.h>
+ #include <time.h>
+ #include <poll.h>
+-#include <pthread.h>
+-#include <semaphore.h>
+ #include "i915/gem.h"
+ #include "xe/xe_query.h"
+ /**
+@@ -116,31 +117,6 @@ struct thread_context {
+ 	void *buf2;
+ };
+ 
+-struct rect {
+-	int x;
+-	int y;
+-	int w;
+-	int h;
+-};
+-
+-struct gpu_context {
+-	struct data *data;
+-	int pipe;
+-	int color;
+-	int num_rectangles;
+-	struct intel_buf *buf;
+-	struct igt_fb *fb_ptr;
+-	struct rect blt_rect;
+-	struct intel_batchbuffer *batch;
+-};
+-
+-enum {
+-	RUNNING,
+-	STOPPED,
+-	PAUSED,
+-	LAST_STATE = PAUSED
+-} thread_state;
+-
+ struct data {
+ 	int drm_fd;
+ 	igt_display_t display;
+@@ -148,27 +124,24 @@ struct data {
+ 	uint32_t format;
  	uint64_t modifier;
  	uint32_t devid;
- 	struct buf_ops *bops;
--	drmModeModeInfo *last_mode[IGT_MAX_PIPES];
-+	bool has_mode[IGT_MAX_PIPES];
-+	bool mode_applied[IGT_MAX_PIPES];
+-	struct buf_ops *bops;
+ 	bool has_mode[IGT_MAX_PIPES];
+ 	bool mode_applied[IGT_MAX_PIPES];
  	struct igt_fb fb[IGT_MAX_PIPES * MAX_PLANES];
  	struct igt_fb cursor_fb[IGT_MAX_PIPES];
  	pthread_t cpu_thread[MAX_CORES];
-@@ -160,9 +161,8 @@ struct data {
+-	pthread_t gpu_thread[IGT_MAX_PIPES];
+-	bool cpu_thread_stop[MAX_CORES];
+-	int gpu_thread_state[IGT_MAX_PIPES];
+-	sem_t gpu_thread_pause_ack[IGT_MAX_PIPES];
++	atomic_bool cpu_thread_stop[MAX_CORES];
++	int cpu_threads_running;
++	size_t cpu_buf_size;
++	atomic_bool *gpu_stop;
++	bool gpu_workers_started;
  	struct thread_context cpu_context[MAX_CORES];
- 	struct gpu_context gpu_context[IGT_MAX_PIPES];
- 	pthread_mutex_t gpu_fill_lock;
--	drmModeModeInfo *highest_mode[IGT_MAX_PIPES];
--	drmModeConnectorPtr *connectors;
--	drmModeRes *mode_resources;
-+	drmModeModeInfo highest_mode[IGT_MAX_PIPES];
-+	igt_output_t *assigned_output[IGT_MAX_PIPES];
+-	struct gpu_context gpu_context[IGT_MAX_PIPES];
+-	pthread_mutex_t gpu_fill_lock;
+ 	drmModeModeInfo highest_mode[IGT_MAX_PIPES];
+ 	igt_output_t *assigned_output[IGT_MAX_PIPES];
  	int number_of_cores;
  	igt_pipe_crc_t *pipe_crc[IGT_MAX_PIPES];
  };
-@@ -256,9 +256,9 @@ static void *gpu_load(void *ptr)
- 	int pixels =3D 0;
- 	uint32_t region;
-=20
--	mode =3D data->highest_mode[pipe];
--	if (!mode)
-+	if (!data->has_mode[pipe])
- 		return NULL;
-+	mode =3D &data->highest_mode[pipe];
-=20
- 	frame_width =3D mode->hdisplay;
- 	frame_height =3D mode->vdisplay;
-@@ -270,8 +270,7 @@ static void *gpu_load(void *ptr)
- 	else
- 		region =3D vram_if_possible(data->drm_fd, 0);
-=20
--	context->buf =3D create_buf(data, data->highest_mode[pipe]->hdisplay,
--				  data->highest_mode[pipe]->vdisplay, region);
-+	context->buf =3D create_buf(data, mode->hdisplay, mode->vdisplay, region)=
-;
-=20
- 	while (data->gpu_thread_state[pipe] !=3D STOPPED) {
-=20
-@@ -315,28 +314,6 @@ static void *gpu_load(void *ptr)
- 	return NULL;
- }
-=20
--static int commit_mode(struct data *data, igt_output_t *output,
--		       igt_crtc_t *crtc, drmModeModeInfo *mode)
--{
--	int ret;
+ 
+-static void stop_gpu_threads(struct data *data);
+-static void start_gpu_threads(struct data *data);
++static void finish_test(struct data *data);
+ 
+ struct base_crc {
+ 	bool set;
+@@ -186,14 +159,12 @@ static void *cpu_load(void *d)
+ 	buf1 = context->buf1;
+ 	buf2 = context->buf2;
+ 
+-	data->cpu_thread_stop[context->id] = false;
 -
--	igt_output_override_mode(output, mode);
--	igt_output_set_crtc(output, crtc);
--
--	ret =3D igt_display_try_commit_atomic(&data->display,
--					    DRM_MODE_ATOMIC_TEST_ONLY |
--					    DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
--	if (ret) {
--		igt_warn("Could not commit mode: \n");
--		kmstest_dump_mode(mode);
--		return ret;
--	}
--
--	igt_display_commit2(&data->display, COMMIT_ATOMIC);
--
--	return 0;
--}
--
- static void cursor_plane_set_fb(igt_plane_t *plane, struct igt_fb *fb,
- 				int width, int height)
- {
-@@ -382,12 +359,13 @@ static int try_plane_scaling(struct data *data, igt_p=
-lane_t *plane,
- static void cleanup_plane_fbs(struct data *data, igt_crtc_t *crtc, int sta=
-rt,
- 			      int end)
- {
-+	int idx =3D crtc->crtc_index;
- 	int i =3D start;
-=20
- 	while (i < end) {
- 		igt_remove_fb(data->display.drm_fd,
--			      &data->fb[crtc->hardware_pipe * MAX_PLANES + i]);
--		data->fb[crtc->hardware_pipe * MAX_PLANES + i].fb_id =3D 0;
-+			      &data->fb[idx * MAX_PLANES + i]);
-+		data->fb[idx * MAX_PLANES + i].fb_id =3D 0;
- 		i++;
+ 	igt_info("CPU thread cpu id %d start\n", context->id);
+ 
+ 	/* Just to make CPU busy... */
+-	while (!data->cpu_thread_stop[context->id]) {
+-		memcpy(buf1, buf2, BUF_SIZE);
+-		memcpy(buf2, buf1, BUF_SIZE);
++	while (!atomic_load(&data->cpu_thread_stop[context->id])) {
++		memcpy(buf1, buf2, data->cpu_buf_size);
++		memcpy(buf2, buf1, data->cpu_buf_size);
  	}
+ 
+ 	igt_info("CPU thread cpu id %d stop\n", context->id);
+@@ -202,7 +173,7 @@ static void *cpu_load(void *d)
  }
-@@ -396,34 +374,25 @@ static int crtc_stress(struct data *data, igt_output_=
-t *output,
- 		       igt_crtc_t *crtc, drmModeModeInfo *mode)
+ 
+ static struct intel_buf *
+-create_buf(struct data *data, int width, int height, uint32_t region)
++create_buf(struct buf_ops *bops, int width, int height, uint32_t region)
  {
- 	igt_plane_t *plane;
-+	int idx =3D crtc->crtc_index;
- 	int i =3D 0;
- 	int ret;
--	bool new_mode =3D false;
- 	uint64_t cursor_width, cursor_height;
-=20
-+	if (data->mode_applied[idx])
-+		return 0;
-+
-+	if (data->num_planes[idx] <=3D 0)
-+		return -EINVAL;
-+
- 	do_or_die(drmGetCap(data->drm_fd, DRM_CAP_CURSOR_WIDTH, &cursor_width));
- 	do_or_die(drmGetCap(data->drm_fd, DRM_CAP_CURSOR_HEIGHT, &cursor_height))=
-;
-=20
- 	if (!mode)
- 		mode =3D igt_output_get_mode(output);
-=20
--	if (data->last_mode[crtc->hardware_pipe] !=3D mode) {
--		ret =3D commit_mode(data, output,
--				  crtc, mode);
--
--		if (ret)
--			return ret;
--
--		data->last_mode[crtc->hardware_pipe] =3D mode;
--		new_mode =3D true;
--	}
--
--	/*
--	 * Looks like we can't have planes on that pipe at all
--	 * or mode hasn't changed
--	 */
--	if (!data->num_planes[crtc->hardware_pipe] || !new_mode)
--		return 0;
-+	igt_output_override_mode(output, mode);
-+	igt_output_set_crtc(output, crtc);
-=20
- 	/* Set up overlay/primary planes up to the configured limit. */
- 	for_each_plane_on_crtc(crtc, plane) {
-@@ -432,18 +401,24 @@ static int crtc_stress(struct data *data, igt_output_=
-t *output,
- 		if (plane->type =3D=3D DRM_PLANE_TYPE_CURSOR)
- 			continue;
-=20
--		plane_width =3D (mode->hdisplay * 3) / 4;
--		plane_height =3D (mode->vdisplay * 3) / 4;
-+		if (plane->type =3D=3D DRM_PLANE_TYPE_PRIMARY &&
-+		    !plane_needs_rotation(data->drm_fd, data->modifier, plane)) {
-+			plane_width =3D mode->hdisplay;
-+			plane_height =3D mode->vdisplay;
-+		} else {
-+			plane_width =3D (mode->hdisplay * 3) / 4;
-+			plane_height =3D (mode->vdisplay * 3) / 4;
-+		}
-=20
- 		/*
- 		 * Set the source crop to match the initial destination
- 		 * size (no upscaling).  Keeping source =3D=3D destination
- 		 * prevents the downscale ratio from exceeding the
--		 * hardware limit (~3=C3=97) when the destination is halved
-+		 * hardware limit (~3x) when the destination is halved
- 		 * in the reduction loop below.
- 		 */
- 		universal_plane_set_fb(plane,
--				       &data->fb[crtc->hardware_pipe * MAX_PLANES + i],
-+				       &data->fb[idx * MAX_PLANES + i],
- 				       plane_width, plane_height);
-=20
- 		ret =3D try_plane_scaling(data, plane, plane_width, plane_height);
-@@ -456,7 +431,7 @@ static int crtc_stress(struct data *data, igt_output_t =
-*output,
- 			plane_height /=3D 2;
-=20
- 			/* Keep source crop in sync with the reduced destination. */
--			igt_fb_set_size(&data->fb[crtc->hardware_pipe * MAX_PLANES + i],
-+			igt_fb_set_size(&data->fb[idx * MAX_PLANES + i],
- 					plane, plane_width, plane_height);
-=20
- 			ret =3D try_plane_scaling(data, plane, plane_width, plane_height);
-@@ -465,11 +440,9 @@ static int crtc_stress(struct data *data, igt_output_t=
- *output,
- 				 plane->index, plane_width, plane_height);
- 		}
- 		if (ret) {
--			igt_info("Plane %d pipe %d try commit failed, exiting\n", i,
--				 crtc->hardware_pipe);
--			data->num_planes[crtc->hardware_pipe] =3D i;
--			igt_info("Max num planes for pipe %d set to %d\n",
--				 crtc->hardware_pipe, i);
-+			igt_info("Plane %d crtc %d try commit failed, exiting\n", i, idx);
-+			data->num_planes[idx] =3D i;
-+			igt_info("Max num planes for crtc %d set to %d\n", idx, i);
- 			/*
- 			 * We have now determined max amount of full sized planes, we will just
- 			 * keep it in mind and be smarter next time. Also lets remove unneeded =
-fbs.
-@@ -477,12 +450,24 @@ static int crtc_stress(struct data *data, igt_output_=
-t *output,
- 			 */
- 			igt_plane_set_fb(plane, NULL);
- 			cleanup_plane_fbs(data, crtc, i, MAX_PLANES);
-+			break;
- 		}
-=20
--		if (++i >=3D data->num_planes[crtc->hardware_pipe])
-+		if (++i >=3D data->num_planes[idx])
- 			break;
- 	}
-=20
-+	if (i =3D=3D 0) {
-+		igt_warn("Could not commit mode with any plane:\n");
-+		kmstest_dump_mode(mode);
-+		igt_output_set_crtc(output, NULL);
-+		igt_output_override_mode(output, NULL);
-+		data->assigned_output[idx] =3D NULL;
-+		return -EINVAL;
-+	}
-+
-+	data->mode_applied[idx] =3D true;
-+
- 	/*
- 	 * Always attempt to enable the cursor plane.  First validate it with
- 	 * a TEST_ONLY commit: some format/modifier combinations (e.g.
-@@ -491,9 +476,10 @@ static int crtc_stress(struct data *data, igt_output_t=
- *output,
- 	 * the final actual commit with only overlay planes can succeed.
+ 	struct intel_buf *buf;
+ 
+@@ -213,105 +184,75 @@ create_buf(struct data *data, int width, int height, uint32_t region)
+ 	 * Legacy code uses 32 bpp after buffer creation.
+ 	 * Let's do the same due to keep shader intact.
  	 */
- 	for_each_plane_on_crtc(crtc, plane) {
--		if (plane->type =3D=3D DRM_PLANE_TYPE_CURSOR) {
-+		if (plane->type =3D=3D DRM_PLANE_TYPE_CURSOR &&
-+		    data->cursor_fb[idx].fb_id) {
- 			cursor_plane_set_fb(plane,
--					    &data->cursor_fb[crtc->hardware_pipe],
-+					    &data->cursor_fb[idx],
- 					    cursor_width, cursor_height);
- 			if (igt_display_try_commit_atomic(&data->display,
- 							  DRM_MODE_ATOMIC_TEST_ONLY |
-@@ -538,93 +524,38 @@ static drmModeModeInfo *find_highest_mode(drmModeConn=
-ector *connector)
- 	return highest_mode;
+-	intel_buf_init_in_region(data->bops, buf,
+-				 width/4, height, 32, 0,
++	intel_buf_init_in_region(bops, buf,
++				 width / 4, height, 32, 0,
+ 				 I915_TILING_NONE, 0, region);
+ 
+ 	return buf;
  }
-=20
--typedef drmModeConnector *drmModeConnectorPtr;
--
--static void fill_connector_to_pipe_array(struct data *data,
--					 drmModeRes *mode_resources,
--					 drmModeConnectorPtr *connectors)
--{
--	int pipe =3D 0;
--	int i;
--
--	memset(connectors, 0, sizeof(drmModeConnectorPtr) *
--	       mode_resources->count_connectors);
--
--	igt_info("Got %d connectors\n", mode_resources->count_connectors);
--
--	for (i =3D 0; i < mode_resources->count_connectors; i++) {
--		drmModeConnector *connector;
--
--		connector =3D drmModeGetConnector(data->drm_fd,
--						mode_resources->connectors[i]);
--
--		if (!connector) {
--			igt_warn("could not get connector %i: %s\n",
--				 mode_resources->connectors[i], strerror(errno));
--			continue;
--		}
--
--		if (connector->connection =3D=3D DRM_MODE_CONNECTED) {
--			igt_info("Connector %d connected to pipe %d\n", i, pipe);
--			connectors[pipe] =3D (drmModeConnectorPtr)connector;
--			++pipe;
--			if (pipe =3D=3D IGT_MAX_PIPES)
--				break;
--		} else {
--			igt_info("Connector %d connection status %d\n",
--				 i, connector->connection);
--			drmModeFreeConnector(connector);
--		}
--	}
--}
--
--static void release_connectors(drmModeConnectorPtr *connectors)
--{
--	int i;
--
--	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		if (connectors[i])
--			drmModeFreeConnector(connectors[i]);
--	}
--	free(connectors);
--}
--
- static void stress_pipes(struct data *data, struct timespec *start,
- 			 struct timespec *end)
+ 
+-static void fill_gpu(struct gpu_context *context,
+-		     unsigned int x, unsigned int y,
+-		     unsigned int width, unsigned int height,
+-		     uint8_t color)
++static uint32_t rand_max(uint32_t *state, uint32_t max)
  {
- 	igt_display_t *display =3D &data->display;
--	int pipe =3D 0;
-+	igt_crtc_t *crtc;
-+	int stressed_pipes =3D 0;
- 	int ret =3D 0;
--	igt_output_t *output;
- 	igt_crc_t crc, crc2;
-=20
--	for_each_connected_output(&data->display, output) {
--		igt_crtc_t *crtc;
-+	for_each_crtc(display, crtc) {
-+		int idx =3D crtc->crtc_index;
-+		igt_output_t *output =3D data->assigned_output[idx];
-=20
--		if (!data->highest_mode[pipe])
-+		if (!output || !data->has_mode[idx])
- 			continue;
-=20
--		crtc =3D igt_crtc_for_pipe(display, pipe);
--		igt_assert_f(crtc, "There is no pipe %s\n", kmstest_pipe_name(pipe));
+-	struct data *data = context->data;
+-	igt_fillfunc_t fill_fn = NULL;
 -
--		igt_assert_f(crtc->n_planes < MAX_PLANES,
--			     "Currently we don't support more than %d planes!",
--			     MAX_PLANES);
+-	pthread_mutex_lock(&data->gpu_fill_lock);
 -
- 		ret =3D crtc_stress(data, output, crtc,
--				  data->highest_mode[pipe]);
-+				  &data->highest_mode[idx]);
- 		if (ret)
--			break;
-+			continue;
-=20
--		igt_pipe_crc_start(data->pipe_crc[pipe]);
--		igt_pipe_crc_get_current(data->display.drm_fd, data->pipe_crc[pipe], &cr=
-c);
-+		igt_pipe_crc_start(data->pipe_crc[idx]);
-+		igt_pipe_crc_get_current(data->display.drm_fd, data->pipe_crc[idx], &crc=
-);
- 		igt_crtc_get_vblank(crtc, DRM_VBLANK_NEXTONMISS);
--		igt_pipe_crc_get_current(data->display.drm_fd, data->pipe_crc[pipe], &cr=
-c2);
--		igt_pipe_crc_stop(data->pipe_crc[pipe]);
-+		igt_pipe_crc_get_current(data->display.drm_fd, data->pipe_crc[idx], &crc=
-2);
-+		igt_pipe_crc_stop(data->pipe_crc[idx]);
- 		igt_assert_crc_equal(&crc, &crc2);
-=20
--		++pipe;
-+		++stressed_pipes;
- 	}
-+
-+	igt_assert_f(stressed_pipes > 0, "No pipe could be stressed and CRC check=
-ed\n");
+-	fill_fn = igt_get_gpgpu_fillfunc(data->devid);
+-
+-	igt_assert(fill_fn);
+-	igt_assert(context->buf);
+-
+-	fill_fn(data->drm_fd, context->buf, x, y, width, height, color);
+-
+-	pthread_mutex_unlock(&data->gpu_fill_lock);
++	return max ? hars_petruska_f54_1_random(state) % max : 0;
  }
-=20
- #define MIN_DURATION_SEC 5.0
-@@ -656,7 +587,7 @@ static void start_gpu_threads(struct data *data)
- 	pthread_mutex_init(&data->gpu_fill_lock, NULL);
-=20
- 	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		if (!data->highest_mode[i])
-+		if (!data->has_mode[i])
- 			continue;
- 		data->gpu_context[i].data =3D data;
- 		data->gpu_context[i].pipe =3D i;
-@@ -682,7 +613,7 @@ static void stop_gpu_threads(struct data *data)
- 	int i;
-=20
- 	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		if (!data->highest_mode[i])
-+		if (!data->has_mode[i])
- 			continue;
- 		igt_info("Stopping GPU thread %d\n", i);
- 		data->gpu_thread_state[i] =3D STOPPED;
-@@ -721,19 +652,35 @@ static void stop_cpu_threads(struct data *data)
+ 
+-static void *gpu_load(void *ptr)
++static void run_gpu_worker(struct data *data, int pipe)
+ {
+-	struct gpu_context *context = (struct gpu_context *)ptr;
+-	struct data *data = context->data;
+-	int pipe = context->pipe;
+-	int rect_divisor;
+-	int rect_width;
+-	int rect_height;
+-	int frame_width;
+-	int frame_height;
+-	drmModeModeInfo *mode;
+-	int frame = 0;
+-	int rect = 0, total_rects = 0;
+-	int pixels = 0;
++	int drm_fd;
++	struct buf_ops *bops;
++	struct intel_buf *buf;
++	igt_fillfunc_t fill_fn;
++	drmModeModeInfo *mode = &data->highest_mode[pipe];
++	int frame_width = mode->hdisplay;
++	int frame_height = mode->vdisplay;
++	uint32_t seed = pipe + 1;
++	uint8_t color = 0;
++	int frame = 0, total_rects = 0;
++	uint64_t pixels = 0;
+ 	uint32_t region;
+ 
+-	if (!data->has_mode[pipe])
+-		return NULL;
+-	mode = &data->highest_mode[pipe];
+-
+-	frame_width = mode->hdisplay;
+-	frame_height = mode->vdisplay;
++	intel_allocator_init();
++	drm_fd = drm_reopen_driver(data->drm_fd);
++	bops = buf_ops_create(drm_fd);
++	fill_fn = igt_get_gpgpu_fillfunc(data->devid);
++	igt_assert(fill_fn);
+ 
+-	igt_info("GPU thread pipe %d start\n", pipe);
++	igt_info("GPU worker pipe %d start\n", pipe);
+ 
+-	if (is_i915_device(data->drm_fd))
++	if (is_i915_device(drm_fd))
+ 		region = INTEL_MEMORY_REGION_ID(I915_SYSTEM_MEMORY, 0);
+ 	else
+-		region = vram_if_possible(data->drm_fd, 0);
++		region = vram_if_possible(drm_fd, 0);
+ 
+-	context->buf = create_buf(data, mode->hdisplay, mode->vdisplay, region);
++	buf = create_buf(bops, frame_width, frame_height, region);
+ 
+-	while (data->gpu_thread_state[pipe] != STOPPED) {
++	while (!atomic_load(data->gpu_stop)) {
++		int rect;
+ 
+-		rect = 0;
+-		while (rect < context->num_rectangles) {
+-			/* divide at least by 2 and up to 8 */
+-			int x_rand, y_rand;
+-
+-			rect_divisor = 1 << (hars_petruska_f54_1_random_unsafe_max(3) + 1);
+-
+-			rect_width = frame_width / rect_divisor;
+-			rect_height = frame_height / rect_divisor;
+-
+-			x_rand = hars_petruska_f54_1_random_unsafe_max(frame_width - rect_width);
+-			y_rand = hars_petruska_f54_1_random_unsafe_max(frame_height/2 - rect_height);
+-
+-			context->blt_rect.x = x_rand;
+-			context->blt_rect.y = y_rand;
++		for (rect = 0; rect < N_BLITS_PER_FRAME; rect++) {
++			int rect_divisor = 1 << (rand_max(&seed, 3) + 1);
++			int rect_width = frame_width / rect_divisor;
++			int rect_height = frame_height / rect_divisor;
++			int x_rand = rand_max(&seed, frame_width - rect_width);
++			int y_rand = rand_max(&seed, frame_height / 2 - rect_height);
+ 
+ 			/* Fill randomly sized and positioned rectangles */
+-			fill_gpu(context, context->blt_rect.x, context->blt_rect.y,
+-				 context->blt_rect.x + rect_width,
+-				 context->blt_rect.y + rect_height,
+-				 context->color);
+-
+-			context->color += 4;
+-
+-			++rect;
+-
+-			pixels += rect_width * rect_height;
++			fill_fn(drm_fd, buf, x_rand, y_rand,
++				x_rand + rect_width, y_rand + rect_height, color);
++			color += 4;
++			pixels += (uint64_t)rect_width * rect_height;
+ 		}
+ 		++frame;
+ 		total_rects += rect;
  	}
+ 
+-	intel_buf_close(data->bops, context->buf);
++	intel_buf_close(bops, buf);
++	free(buf);
++	buf_ops_destroy(bops);
++	drm_close_driver(drm_fd);
+ 
+-	igt_info("GPU thread pipe %d stop. Frames rendered: %d Rectangles: %d Pixels filled: %d\n",
++	igt_info("GPU worker pipe %d stop. Frames: %d Rects: %d Pixels: %" PRIu64 "\n",
+ 		 pipe, frame, total_rects, pixels);
+-
+-	return NULL;
  }
-=20
-+static bool crtc_supports_argb_cursor(igt_crtc_t *crtc)
+ 
+ static void cursor_plane_set_fb(igt_plane_t *plane, struct igt_fb *fb,
+@@ -578,65 +519,103 @@ static void stress(struct data *data)
+ 	} while ((need_continue || iterations < MIN_ITERATIONS));
+ }
+ 
++static void gpu_workers_exit_handler(int sig)
 +{
-+	igt_plane_t *plane;
-+
-+	for_each_plane_on_crtc(crtc, plane) {
-+		if (plane->type =3D=3D DRM_PLANE_TYPE_CURSOR)
-+			return igt_plane_has_format_mod(plane, DRM_FORMAT_ARGB8888,
-+							DRM_FORMAT_MOD_LINEAR);
-+	}
-+
-+	return false;
++	igt_kill_children(SIGKILL);
 +}
 +
- static void create_framebuffers(struct data *data)
+ static void start_gpu_threads(struct data *data)
  {
--	int i, j;
-+	igt_crtc_t *crtc;
-+	int j;
- 	uint64_t cursor_width, cursor_height;
-=20
- 	do_or_die(drmGetCap(data->drm_fd, DRM_CAP_CURSOR_WIDTH, &cursor_width));
- 	do_or_die(drmGetCap(data->drm_fd, DRM_CAP_CURSOR_HEIGHT, &cursor_height))=
-;
-=20
--	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		if (!data->highest_mode[i])
-+	for_each_crtc(&data->display, crtc) {
-+		int i =3D crtc->crtc_index;
++	void *map;
+ 	int i;
+ 
+-	data->bops = buf_ops_create(data->drm_fd);
+-
+-	pthread_mutex_init(&data->gpu_fill_lock, NULL);
++	map = mmap(NULL, sizeof(*data->gpu_stop),
++		   PROT_READ | PROT_WRITE,
++		   MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	igt_assert(map != MAP_FAILED);
++	data->gpu_stop = map;
++	atomic_store(data->gpu_stop, false);
+ 
+ 	for (i = 0; i < IGT_MAX_PIPES; i++) {
+ 		if (!data->has_mode[i])
+ 			continue;
+-		data->gpu_context[i].data = data;
+-		data->gpu_context[i].pipe = i;
+-		data->gpu_context[i].fb_ptr = NULL;
+-		data->gpu_context[i].blt_rect.x = 0;
+-		data->gpu_context[i].blt_rect.y = 0;
+-		data->gpu_context[i].blt_rect.w = 0;
+-		data->gpu_context[i].blt_rect.h = 0;
+-		data->gpu_context[i].num_rectangles = N_BLITS_PER_FRAME;
+-		data->gpu_thread_state[i] = RUNNING;
+-		data->gpu_context[i].buf = NULL;
+-		igt_info("Starting GPU thread %d\n", i);
+-
+-		pthread_create(&data->gpu_thread[i], NULL, gpu_load,
+-			       (void *)&data->gpu_context[i]);
+-
+-		igt_info("GPU thread %d started\n", i);
 +
-+		if (!data->has_mode[i])
- 			continue;
-=20
--		if (!data->cursor_fb[i].fb_id) {
-+		if (!data->cursor_fb[i].fb_id && crtc_supports_argb_cursor(crtc)) {
- 			igt_create_color_fb(data->drm_fd,
- 					    cursor_width, cursor_height,
- 					    DRM_FORMAT_ARGB8888,
-@@ -745,11 +692,12 @@ static void create_framebuffers(struct data *data)
- 		for (j =3D 0; j < data->num_planes[i]; j++) {
- 			if (!data->fb[i * MAX_PLANES + j].fb_id) {
- 				igt_create_color_pattern_fb(data->drm_fd,
--							    data->highest_mode[i]->hdisplay,
--							    data->highest_mode[i]->vdisplay,
-+							    data->highest_mode[i].hdisplay,
-+							    data->highest_mode[i].vdisplay,
- 							    data->format,
- 							    data->modifier,
--							    0.0, 1.0, 0.0, &data->fb[i * MAX_PLANES + j]);
-+							    0.0, 1.0, 0.0,
-+							    &data->fb[i * MAX_PLANES + j]);
- 			}
- 		}
++		igt_info("Starting GPU worker %d\n", i);
++		data->gpu_workers_started = true;
++		igt_fork(child, 1)
++			run_gpu_worker(data, i);
++		igt_install_exit_handler(gpu_workers_exit_handler);
  	}
-@@ -757,22 +705,28 @@ static void create_framebuffers(struct data *data)
-=20
- static void destroy_framebuffers(struct data *data)
+ }
+ 
+ static void stop_gpu_threads(struct data *data)
  {
--	igt_display_t *display =3D &data->display;
-+	bool has_fbs =3D false;
- 	int i, j;
-=20
- 	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		igt_crtc_t *crtc;
--
--		if (!data->highest_mode[i])
+-	int i;
++	if (data->gpu_stop)
++		atomic_store(data->gpu_stop, true);
+ 
+-	for (i = 0; i < IGT_MAX_PIPES; i++) {
+-		if (!data->has_mode[i])
 -			continue;
-+		if (data->cursor_fb[i].fb_id)
-+			has_fbs =3D true;
-+		for (j =3D 0; j < MAX_PLANES; j++) {
-+			if (data->fb[i * MAX_PLANES + j].fb_id)
-+				has_fbs =3D true;
-+		}
+-		igt_info("Stopping GPU thread %d\n", i);
+-		data->gpu_thread_state[i] = STOPPED;
+-		pthread_join(data->gpu_thread[i], NULL);
+-		igt_info("Stopped GPU thread %d\n", i);
+-		data->gpu_context[i].fb_ptr = NULL;\
+-		data->gpu_context[i].buf = NULL;
++	if (data->gpu_workers_started) {
++		igt_waitchildren();
++		data->gpu_workers_started = false;
+ 	}
+ 
+-	buf_ops_destroy(data->bops);
++	if (data->gpu_stop) {
++		munmap(data->gpu_stop, sizeof(*data->gpu_stop));
++		data->gpu_stop = NULL;
 +	}
-=20
--		crtc =3D igt_crtc_for_pipe(display, i);
--		igt_assert_f(crtc, "There is no pipe %s\n", kmstest_pipe_name(i));
-+	if (has_fbs) {
-+		igt_display_reset(&data->display);
-+		igt_display_try_commit2(&data->display, COMMIT_ATOMIC);
++}
++
++static size_t compute_cpu_buf_size(int n_cores)
++{
++	const uint64_t min_buf = 1024ULL * 1024ULL;
++	uint64_t total_limit = igt_get_total_ram_mb() * 512ULL * 1024ULL;
++	uint64_t per_buf;
++
++	if (n_cores <= 0)
++		return BUF_SIZE;
++
++	if (!total_limit)
++		return (size_t)min_buf;
++
++	if (sizeof(void *) == 4) {
++		uint64_t va_limit = 512ULL * 1024ULL * 1024ULL;
++
++		if (total_limit > va_limit)
++			total_limit = va_limit;
 +	}
-=20
-+	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
- 		for (j =3D 0; j < MAX_PLANES; j++) {
- 			if (data->fb[i * MAX_PLANES + j].fb_id) {
--				igt_plane_set_fb(&crtc->planes[j], NULL);
--				igt_remove_fb(data->display.drm_fd, &data->fb[i * MAX_PLANES + j]);
-+				igt_remove_fb(data->display.drm_fd,
-+					      &data->fb[i * MAX_PLANES + j]);
- 				data->fb[i * MAX_PLANES + j].fb_id =3D 0;
- 			}
- 		}
-@@ -786,8 +740,9 @@ static void destroy_framebuffers(struct data *data)
- static void prepare_test(struct data *data)
++
++	per_buf = total_limit / (2ULL * n_cores);
++	if (per_buf > BUF_SIZE)
++		per_buf = BUF_SIZE;
++	if (per_buf < min_buf)
++		per_buf = min_buf;
++
++	return (size_t)per_buf;
+ }
+ 
+ static void start_cpu_threads(struct data *data)
  {
- 	igt_display_t *display =3D &data->display;
--	int i, j;
--	int num_connectors;
-+	igt_output_t *outputs[IGT_MAX_PIPES];
-+	igt_crtc_t *crtcs[IGT_MAX_PIPES];
-+	int i, j, n_pairs;
- 	int num_cpus =3D (int) sysconf(_SC_NPROCESSORS_ONLN);
-=20
- 	data->number_of_cores =3D min(num_cpus, MAX_CORES);
-@@ -797,56 +752,50 @@ static void prepare_test(struct data *data)
- 			data->fb[i * MAX_PLANES + j].fb_id =3D 0;
- 		data->cursor_fb[i].fb_id =3D 0;
- 		data->num_planes[i] =3D -1;
--		data->last_mode[i] =3D NULL;
-+		data->has_mode[i] =3D false;
-+		data->mode_applied[i] =3D false;
-+		data->assigned_output[i] =3D NULL;
-+		data->pipe_crc[i] =3D NULL;
- 		sem_init(&data->gpu_thread_pause_ack[i], 0, 0);
++	sigset_t set, oldset;
+ 	int i;
+ 
++	sigemptyset(&set);
++	sigaddset(&set, SIGALRM);
++
+ 	for (i = 0; i < data->number_of_cores; i++) {
+-		data->cpu_context[i].buf1 = malloc(BUF_SIZE);
+-		data->cpu_context[i].buf2 = malloc(BUF_SIZE);
++		int ret;
++
++		data->cpu_context[i].buf1 = malloc(data->cpu_buf_size);
++		data->cpu_context[i].buf2 = malloc(data->cpu_buf_size);
++		igt_assert(data->cpu_context[i].buf1 && data->cpu_context[i].buf2);
+ 		data->cpu_context[i].id = i;
+ 		data->cpu_context[i].data = data;
+-		pthread_create(&data->cpu_thread[i], NULL, cpu_load,
+-			       (void *)&data->cpu_context[i]);
++		atomic_store(&data->cpu_thread_stop[i], false);
++
++		pthread_sigmask(SIG_BLOCK, &set, &oldset);
++		ret = pthread_create(&data->cpu_thread[i], NULL, cpu_load,
++				     (void *)&data->cpu_context[i]);
++		pthread_sigmask(SIG_SETMASK, &oldset, NULL);
++		igt_assert_eq(ret, 0);
++		data->cpu_threads_running = i + 1;
  	}
-=20
--	start_cpu_threads(data);
--	data->mode_resources =3D drmModeGetResources(data->drm_fd);
--	if (!data->mode_resources) {
--		igt_warn("drmModeGetResources failed: %s\n", strerror(errno));
--		return;
--	}
--
--	num_connectors =3D data->mode_resources->count_connectors;
--	num_connectors =3D max(num_connectors, IGT_MAX_PIPES);
--	memset(data->highest_mode, 0, sizeof(drmModeModeInfo *) * IGT_MAX_PIPES);
--	data->connectors =3D
--		(drmModeConnectorPtr *)calloc(sizeof(drmModeConnectorPtr) * num_connecto=
-rs, 1);
--	fill_connector_to_pipe_array(data, data->mode_resources, data->connectors=
-);
-+	n_pairs =3D igt_assign_crtcs_for_outputs(display, outputs, crtcs,
-+					       IGT_MAX_PIPES);
-+	igt_require_f(n_pairs > 0, "No valid CRTC/output pairs found\n");
-=20
--	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
--		drmModeConnector *connector =3D (drmModeConnector *)data->connectors[i];
--		igt_crtc_t *crtc;
-+	for (i =3D 0; i < n_pairs; i++) {
-+		igt_output_t *output =3D outputs[i];
-+		igt_crtc_t *crtc =3D crtcs[i];
-+		int idx =3D crtc->crtc_index;
-+		drmModeConnector *connector =3D output->config.connector;
-+		drmModeModeInfo *best;
-+		int non_cursor_planes;
-=20
--		if (!connector)
-+		if (!connector || !connector->count_modes)
- 			continue;
-=20
--		if (!data->highest_mode[i]) {
--			if (connector->count_modes)
--				data->highest_mode[i] =3D find_highest_mode(connector);
--		}
--		igt_assert(data->highest_mode[i]);
--
--		crtc =3D igt_crtc_for_pipe(display, i);
--		if (!crtc)
-+		best =3D find_highest_mode(connector);
-+		if (!best)
- 			continue;
-=20
--		if (data->highest_mode[i]) {
--			igt_info("Using mode: \n");
--			kmstest_dump_mode(data->highest_mode[i]);
--			data->pipe_crc[i] =3D igt_crtc_crc_new(crtc, IGT_PIPE_CRC_SOURCE_AUTO);
--		} else
--			data->pipe_crc[i] =3D NULL;
-+		data->highest_mode[idx] =3D *best;
-+		data->has_mode[idx] =3D true;
-+		data->assigned_output[idx] =3D output;
-+		igt_info("Using mode on %s (pipe %s):\n",
-+			 igt_output_name(output), igt_crtc_name(crtc));
-+		kmstest_dump_mode(&data->highest_mode[idx]);
-=20
--		if (data->num_planes[i] =3D=3D -1)
--			data->num_planes[i] =3D crtc->n_planes;
-+		data->pipe_crc[idx] =3D igt_crtc_crc_new(crtc, IGT_PIPE_CRC_SOURCE_AUTO)=
-;
-+		non_cursor_planes =3D crtc->n_planes -
-+			igt_crtc_count_plane_type(crtc, DRM_PLANE_TYPE_CURSOR);
-+		data->num_planes[idx] =3D min(non_cursor_planes, MAX_PLANES);
-=20
--		igt_info("Max number of planes is %d for pipe %d\n",
--			 data->num_planes[i], i);
-+		igt_info("Max number of planes is %d for crtc %d\n",
-+			 data->num_planes[idx], idx);
+ }
+ 
+@@ -644,11 +623,17 @@ static void stop_cpu_threads(struct data *data)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < data->number_of_cores; i++) {
+-		data->cpu_thread_stop[i] = true;
++	for (i = 0; i < data->cpu_threads_running; i++) {
++		atomic_store(&data->cpu_thread_stop[i], true);
+ 		pthread_join(data->cpu_thread[i], NULL);
++	}
++	data->cpu_threads_running = 0;
++
++	for (i = 0; i < MAX_CORES; i++) {
+ 		free(data->cpu_context[i].buf1);
+ 		free(data->cpu_context[i].buf2);
++		data->cpu_context[i].buf1 = NULL;
++		data->cpu_context[i].buf2 = NULL;
  	}
-=20
+ }
+ 
+@@ -745,6 +730,7 @@ static void prepare_test(struct data *data)
+ 	int i, j, n_pairs;
+ 	int num_cpus = (int) sysconf(_SC_NPROCESSORS_ONLN);
+ 
++	finish_test(data);
+ 	data->number_of_cores = min(num_cpus, MAX_CORES);
+ 
+ 	for (i = 0; i < IGT_MAX_PIPES; i++) {
+@@ -756,7 +742,6 @@ static void prepare_test(struct data *data)
+ 		data->mode_applied[i] = false;
+ 		data->assigned_output[i] = NULL;
+ 		data->pipe_crc[i] = NULL;
+-		sem_init(&data->gpu_thread_pause_ack[i], 0, 0);
+ 	}
+ 
+ 	n_pairs = igt_assign_crtcs_for_outputs(display, outputs, crtcs,
+@@ -795,18 +780,21 @@ static void prepare_test(struct data *data)
+ 	}
+ 
  	create_framebuffers(data);
-+	start_cpu_threads(data);
-=20
+-	start_cpu_threads(data);
++	data->cpu_buf_size = compute_cpu_buf_size(data->number_of_cores);
+ 
++	/* Fork GPU workers before spawning CPU pthreads. */
  	if (intel_gen(intel_get_drm_devid(data->drm_fd)) > 9)
  		start_gpu_threads(data);
-@@ -866,14 +815,16 @@ static void finish_test(struct data *data)
-=20
- 	for (i =3D 0; i < IGT_MAX_PIPES; i++) {
- 		data->num_planes[i] =3D -1;
--		data->last_mode[i] =3D NULL;
--		if (data->pipe_crc[i])
-+		data->has_mode[i] =3D false;
-+		data->mode_applied[i] =3D false;
-+		data->assigned_output[i] =3D NULL;
-+		if (data->pipe_crc[i]) {
- 			igt_pipe_crc_free(data->pipe_crc[i]);
-+			data->pipe_crc[i] =3D NULL;
-+		}
- 	}
-=20
- 	stop_cpu_threads(data);
--	release_connectors(data->connectors);
--	drmModeFreeResources(data->mode_resources);
++
++	start_cpu_threads(data);
  }
-=20
- struct data data =3D {
-@@ -925,5 +876,6 @@ int igt_main() {
-=20
+ 
+ static void finish_test(struct data *data)
+ {
+ 	int i;
+ 
+-	if (intel_gen(intel_get_drm_devid(data->drm_fd)) > 9)
+-		stop_gpu_threads(data);
++	stop_cpu_threads(data);
++	stop_gpu_threads(data);
+ 
+ 	/*
+ 	 * As we change tiling/format we need a new FB
+@@ -823,15 +811,12 @@ static void finish_test(struct data *data)
+ 			data->pipe_crc[i] = NULL;
+ 		}
+ 	}
+-
+-	stop_cpu_threads(data);
+ }
+ 
+ struct data data = {
+ 	.format = DRM_FORMAT_XRGB8888,
+ 	.modifier = DRM_FORMAT_MOD_LINEAR,
+ 	.devid = 0,
+-	.bops = NULL
+ };
+ 
+ 
+@@ -875,6 +860,7 @@ int igt_main() {
+ 	}
+ 
  	igt_fixture() {
++		finish_test(&data);
  		igt_display_fini(&data.display);
-+		drm_close_driver(data.drm_fd);
+ 		drm_close_driver(data.drm_fd);
  	}
- }
---=20
+-- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
