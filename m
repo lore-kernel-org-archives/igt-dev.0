@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714FB606A692
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D764606A6A0
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kIFme/P7
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cvugGAj4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 266181138BD;
-	Fri, 18 Dec 2026 16:45:41 +0000 (UTC)
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
- [209.85.222.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D951D1138BB
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:43:31 +0000 (UTC)
-Received: by mail-qk1-f197.google.com with SMTP id
- af79cd13be357-94b03c45677so438931185a.0
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D8781138C1;
+	Fri, 18 Dec 2026 16:46:42 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC9531138BD
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:43:34 +0000 (UTC)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-93f32050e72so626734885a.1
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:43:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797612211; x=1798217011;
+ d=google.com; s=20260707; t=1797612214; x=1798217014;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=9L/eVb2rpTpCQe2RseVJQ3af8ooNeUGXDFkIpcDbKNE=;
- b=kIFme/P7HT73FWYOhL9ZHTlv4Sota/yzknX+cIdbngatUkMGqGuNoCYi2Sti6upH6C
- 3YbQQhrdzVV55JThEKDGVJaNsoxcdyNxLuNX/7ogKByQ3vSNqpiDF8o3CC7OtML/Nj40
- rMhmDDALZyRP1QMOREEqu/fv6mJLAzzRVyPO8fK1Eyggz7vadLML56/zJIn6G01LymgZ
- S4NQNKSdNw9cOfJY/bLK6vQpkn0cTfiLo4LdzRdbbFy833lMGXrpqgVC9fHc8BKzr6hs
- ZACiMPRXzxzPsPsKUBuoTVDJasbZUMb503mIbToRBTjNvOxzvNhXMnW5Uwv2EzZVgUH8
- F9qw==
+ :content-type; bh=0ODyhaYlHPiiSC21P7Y0K9nK21tNLcyDfdwR5NR8E84=;
+ b=cvugGAj4Ied/t54Yp5pabGpR2spf06fW1y1V8uO1R0OLejca8n3oJE2gVYx6Tyq+s3
+ u6Sbryy6T1pFHY3JPit/5ABcypDdkv1nH9eVJ1OhsCYVqYJkWWRVlZhw1uincwtYUVHU
+ V+EOohi+DalXEQ/o+Mddb+QtQ//I8RN90gTDxDgHVfrgmhSjoEvM8ghry8mCsziZI1G9
+ 6p5i4HGT4ow8rS+tkAwvNlZfmVFlb/JBRvxhag/V5le2z8oHx8LwF4BxB4KbVs7hsx7S
+ GW4kZyNJPwAKfjIqNloMAAgKbTNlIwrVMGDsXx47vRKPhdshPsKQZ3SJMwmS2zXW/IDo
+ IgZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797612211; x=1798217011;
+ d=1e100.net; s=20260707; t=1797612214; x=1798217014;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9L/eVb2rpTpCQe2RseVJQ3af8ooNeUGXDFkIpcDbKNE=;
- b=GYHAoKb14nOE/P0ZCafoknArAgagfPNCAMOxvufHQLeukB5VGoaLPvK2gsGz9bUJCO
- IhabdMM5b7CXoK/ARyXKl1lAvSxd3xGcoAloc/YpPRGzfhqub1lNKPlzMysfBoPS86Ks
- y+WHTEjYEjDEXP/lDUFCUzbYTcqS2tZSRU0cqAG/Qd+E32o/vKjJvpD5MYT9f+OFkjGV
- v2GIDvivQIFNUU8acUoGiP3SdsEkW0ICRX8Fd/PVRsYngtNczBps9aPRymMRkJCj13gT
- RARN8Zzft2j7HEEtrt/54fWYVtOoac7Tiktgx8zShtpyEpNFuqVHKpocbREFLAKkCYOe
- uCtg==
-X-Gm-Message-State: AB4q+uEWFJJaflH1kg6GPfv1EnejwdHg/teeZs2zTgOPFtYkhXgQX89f
- iwy2aFTIeVzBwRP8EqhfWD3xBvGdqec9NF0ugJKnVYVb/YmGVqJL2GF1GLySaZEWv0wY7FsWMV7
- ka1ebFEQylAttGje468pjzhhXPJXiUP6zBFb8NK7+q5h0Rl3Px1zb1+b9WPmFFaRbNRojPlnR+J
- YpEOGPy3fyRhN4KIqcBDwS1TLJVf6kDycxHdOE2wDVOYDhl3FrK3a2lkNLegUMfXrz8MQ=
-X-Received: from qknry33.prod.google.com
- ([2002:a05:620a:9161:b0:94e:1868:b281])
+ bh=0ODyhaYlHPiiSC21P7Y0K9nK21tNLcyDfdwR5NR8E84=;
+ b=FVgJ4aWox6WoVhR+l97P47jzVRL2KIJeb+hfNjCgNC648vFSl7yToPjW/Oc5GuX8a6
+ +Xa6Xkh1q6w1kPh/weqKqKjnWRfeFZ6kTDq2leA2q4KG+xzgTd+EniRv7xMvadYt2H/3
+ eodUGO7cQPJjFV8WIUW5iBdMhzBVZPEN+Czjpf7bcLi226wJ3MuCoA7U84tOE0lwkndo
+ 8MSyV+R/9t5nPvZOr7WD8zOa5jniK7QJbah7n93eSnfsbkkQ48eo3M2zjhe8BtC3LF13
+ zWnR3J15j2w3Pts7497lR1oVlOb9KcKRVXzDJD51719oJR/Aa+CZjjqQOB42oWXseq0s
+ A9wQ==
+X-Gm-Message-State: AB4q+uE0W/LB/C8in0GEBnXqYmposcj/Yl1RA++LXAc6iFd5gC8d0kW1
+ cpyBZgEOBNMuV5qcAPYKgzCEDxXpM8Uq9OvunTbAEE45XAn0ET603w2+3U8pcyBnA8OYOa65DZO
+ QRir3uhRLPeswz/b7MvzQ5He+Zu6m0Y1VGWZ8E9Agr/+cCH0OowvciasWuDttaUTcl6TY5gzQhz
+ SuejcKY7UjJQgIl0L4KnQEQc3SxRpDe0M1uDgALtE7U5A8wTWmAflQdmJZ2/n5Wgedx9E=
+X-Received: from qkms8.prod.google.com ([2002:a05:620a:308:b0:94c:a6cd:f7c4])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:40c6:b0:94a:7cd6:a0cf with SMTP id
- af79cd13be357-94f1346392bmr1132332485a.81.1797612210589; 
- Fri, 18 Dec 2026 08:43:30 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:43:22 -0500
+ 2002:a05:620a:298f:b0:94d:9170:ab5 with SMTP id
+ af79cd13be357-94f138434e8mr1184308885a.64.1797612213345; 
+ Fri, 18 Dec 2026 08:43:33 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:43:23 -0500
 In-Reply-To: <20261218164323.1371258-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218164323.1371258-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218164323.1371258-5-markyacoub@google.com>
-Subject: [PATCH i-g-t 4/5] tests/intel/kms_mst: Skip MST subsets that cannot
- be set up
+Message-ID: <20261218164323.1371258-6-markyacoub@google.com>
+Subject: [PATCH i-g-t 5/5] tests/kms_mst: Run the MST suspend test on
+ non-Intel drivers
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, 
@@ -84,17 +83,15 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mst_suspend_read_crc() runs every non-empty output subset inside a
-single dynamic subtest. Previously, an igt_require() failure on the
-widest subset (for example on a SoC with fewer DP-capable CRTCs than
-MST sinks) aborted the dynamic subtest as SKIP even after smaller
-subsets passed.
+select_non_joiner_modes() reaches intel_get_drm_devid() and aborts via
+igt_assert() on non-Intel devices. Guard Intel joiner mode selection and
+master pipe setup behind is_intel_device(), and require atomic
+modesetting in the fixture since the test commits with COMMIT_ATOMIC.
 
-Refresh all display outputs before each subset so destroyed connectors
-do not poison atomic commits, and skip visibly if an active MST sink
-disconnects across suspend. Skip individual subsets that cannot be set
-up, while still requiring at least one multi-stream subset to run
-whenever enough CRTCs exist for multi-stream.
+With non-Intel pipe assignment and guarded Intel joiner helpers in
+place, move kms_mst.c from tests/intel/ to tests/ and open DRIVER_ANY
+so all atomic KMS drivers with DP MST and pipe CRC support can run
+mst-suspend-read-crc.
 
 Cc: Kunal Joshi <kunal1.joshi@intel.com>
 Cc: Suraj Kandpal <suraj.kandpal@intel.com>
@@ -102,192 +99,92 @@ Cc: Jani Nikula <jani.nikula@intel.com>
 Cc: Swati Sharma <swati2.sharma@intel.com>
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 ---
- tests/intel/kms_mst.c | 120 +++++++++++++++++++++++++++++++-----------
- 1 file changed, 88 insertions(+), 32 deletions(-)
+ tests/{intel => }/kms_mst.c | 16 ++++++++++------
+ tests/meson.build           |  2 +-
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+ rename tests/{intel => }/kms_mst.c (96%)
 
-diff --git a/tests/intel/kms_mst.c b/tests/intel/kms_mst.c
-index fcbbe1238..ea56726a3 100644
+diff --git a/tests/intel/kms_mst.c b/tests/kms_mst.c
+similarity index 96%
+rename from tests/intel/kms_mst.c
+rename to tests/kms_mst.c
+index ea56726a3..8f484337f 100644
 --- a/tests/intel/kms_mst.c
-+++ b/tests/intel/kms_mst.c
-@@ -108,7 +108,7 @@ static void log_crc_for_outputs(igt_output_t **outputs, int num_outputs,
++++ b/tests/kms_mst.c
+@@ -13,8 +13,8 @@
+ 
+ #include "igt.h"
+ #include "igt_sysfs.h"
+-#include "kms_mst_helper.h"
+-#include "kms_joiner_helper.h"
++#include "intel/kms_mst_helper.h"
++#include "intel/kms_joiner_helper.h"
+ #include <limits.h>
+ 
+ /**
+@@ -257,7 +257,8 @@ run_mst_subset_and_verify(igt_display_t *display,
+ 							  SUBSET_NO_CRTC;
  	}
- }
  
--static void select_non_joiner_modes(int drm_fd, igt_output_t **outputs,
-+static bool select_non_joiner_modes(int drm_fd, igt_output_t **outputs,
- 				    int num_outputs)
- {
- 	int max_dotclock = igt_get_max_dotclock(drm_fd);
-@@ -121,14 +121,18 @@ static void select_non_joiner_modes(int drm_fd, igt_output_t **outputs,
- 		igt_output_t *output = outputs[i];
- 		drmModeModeInfo non_joiner_mode;
+-	if (!select_non_joiner_modes(drm_fd, active_outputs, num_active))
++	if (is_intel_device(drm_fd) &&
++	    !select_non_joiner_modes(drm_fd, active_outputs, num_active))
+ 		return SUBSET_NO_FIT;
  
--		igt_require_f(intel_max_hdisplay_non_joiner_mode_found(drm_fd,
--									       output->config.connector,
--									       max_dotclock,
--									       &non_joiner_mode),
--			      "No non-joiner mode found for %s\n",
--			      output->name);
-+		if (!intel_max_hdisplay_non_joiner_mode_found(drm_fd,
-+							      output->config.connector,
-+							      max_dotclock,
-+							      &non_joiner_mode)) {
-+			igt_info("No non-joiner mode found for %s\n",
-+				 output->name);
-+			return false;
-+		}
- 		igt_output_override_mode(output, &non_joiner_mode);
+ 	if (!fit_modes_with_primary_fb(display, active_outputs, num_active)) {
+@@ -356,7 +357,7 @@ static void mst_suspend_read_crc(igt_display_t *display)
+ 	struct mst_root_info roots[IGT_MAX_PIPES];
+ 	igt_output_t *active_outputs[MAX_MST_OUTPUT];
+ 	uint32_t valid_pipes_mask = 0;
+-	uint32_t master_pipes_mask;
++	uint32_t master_pipes_mask = 0;
+ 	int n_crtcs = igt_display_n_crtcs(display);
+ 	int num_roots, num_active, i;
+ 	igt_crtc_t *crtc;
+@@ -364,7 +365,9 @@ static void mst_suspend_read_crc(igt_display_t *display)
+ 	for_each_crtc(display, crtc)
+ 		valid_pipes_mask |= BIT(crtc->hardware_pipe);
+ 
+-	igt_set_all_master_pipes_for_platform(display, &master_pipes_mask);
++	if (is_intel_device(display->drm_fd))
++		igt_set_all_master_pipes_for_platform(display,
++						      &master_pipes_mask);
+ 
+ 	num_roots = discover_mst_roots(display, roots);
+ 	igt_require_f(num_roots > 0, "No MST roots found\n");
+@@ -424,10 +427,11 @@ int igt_main()
+ 	int drm_fd;
+ 
+ 	igt_fixture() {
+-		drm_fd = drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
++		drm_fd = drm_open_driver_master(DRIVER_ANY);
+ 		kmstest_set_vt_graphics_mode();
+ 		igt_require_pipe_crc(drm_fd);
+ 		igt_display_require(&display, drm_fd);
++		igt_require(display.is_atomic);
+ 		igt_display_require_output(&display);
  	}
-+
-+	return true;
- }
  
- static void create_fbs_for_outputs(int drm_fd, igt_output_t **outputs,
-@@ -195,12 +199,29 @@ static bool fit_modes_with_primary_fb(igt_display_t *display,
- 	return fitted;
- }
- 
--static void run_mst_subset_and_verify(igt_display_t *display,
--				      igt_output_t **active_outputs,
--				      int num_active,
--				      int n_crtcs,
--				      uint32_t master_pipes_mask,
--				      uint32_t valid_pipes_mask)
-+enum subset_result {
-+	SUBSET_NO_CRTC,	/* not enough CRTCs can drive these outputs */
-+	SUBSET_NO_FIT,	/* enough CRTCs, but no assignment or mode combination fits */
-+	SUBSET_RAN,
-+};
-+
-+static void require_outputs_connected(igt_output_t **outputs, int num_outputs)
-+{
-+	int i;
-+
-+	for (i = 0; i < num_outputs; i++)
-+		igt_require_f(igt_output_is_connected(outputs[i]),
-+			      "MST output %s disconnected (topology changed?)\n",
-+			      outputs[i]->name);
-+}
-+
-+static enum subset_result
-+run_mst_subset_and_verify(igt_display_t *display,
-+			  igt_output_t **active_outputs,
-+			  int num_active,
-+			  int n_crtcs,
-+			  uint32_t master_pipes_mask,
-+			  uint32_t valid_pipes_mask)
- {
- 	igt_crc_t pre_crcs[MAX_MST_OUTPUT];
- 	igt_crc_t post_crcs[MAX_MST_OUTPUT];
-@@ -208,23 +229,42 @@ static void run_mst_subset_and_verify(igt_display_t *display,
- 	uint32_t used_pipes_mask = 0;
- 	enum igt_suspend_test stest = SUSPEND_TEST_NONE;
- 	int drm_fd = display->drm_fd;
-+	igt_output_t *output;
- 	int i;
- 
--	igt_require_f(num_active <= n_crtcs,
--		      "Not enough crtcs for MST subset\n");
--
--	igt_require(igt_assign_pipes_for_outputs(drm_fd,
--						 active_outputs,
--						 num_active,
--						 n_crtcs,
--						 &used_pipes_mask,
--						 master_pipes_mask,
--						 valid_pipes_mask));
-+	/*
-+	 * MST connectors can go away, e.g. across the previous suspend. Refresh
-+	 * all outputs so a destroyed connector is not left in the next commit.
-+	 */
-+	for_each_output(display, output)
-+		igt_output_refresh(output);
-+	require_outputs_connected(active_outputs, num_active);
-+
-+	if (num_active > n_crtcs ||
-+	    !igt_assign_pipes_for_outputs(drm_fd, active_outputs, num_active,
-+					  n_crtcs, &used_pipes_mask,
-+					  master_pipes_mask,
-+					  valid_pipes_mask)) {
-+		unsigned int crtcs = 0;
-+
-+		require_outputs_connected(active_outputs, num_active);
-+		for (i = 0; i < num_active; i++)
-+			crtcs |= active_outputs[i]->config.valid_crtc_index_mask;
-+
-+		igt_info("MST subset of %d outputs: no valid CRTC assignment, skipping\n",
-+			 num_active);
-+		return igt_hweight(crtcs) >= num_active ? SUBSET_NO_FIT :
-+							  SUBSET_NO_CRTC;
-+	}
- 
--	select_non_joiner_modes(drm_fd, active_outputs, num_active);
-+	if (!select_non_joiner_modes(drm_fd, active_outputs, num_active))
-+		return SUBSET_NO_FIT;
- 
--	igt_require_f(fit_modes_with_primary_fb(display, active_outputs, num_active),
--		      "Unable to fit modes in bw\n");
-+	if (!fit_modes_with_primary_fb(display, active_outputs, num_active)) {
-+		igt_info("MST subset of %d outputs: unable to fit modes in bw, skipping\n",
-+			 num_active);
-+		return SUBSET_NO_FIT;
-+	}
- 
- 	create_fbs_for_outputs(drm_fd, active_outputs, num_active, fbs);
- 
-@@ -261,6 +301,8 @@ static void run_mst_subset_and_verify(igt_display_t *display,
- 		igt_plane_set_fb(primary, NULL);
- 		igt_remove_fb(drm_fd, &fbs[i]);
- 	}
-+
-+	return SUBSET_RAN;
- }
- 
- static int discover_mst_roots(igt_display_t *display,
-@@ -329,9 +371,12 @@ static void mst_suspend_read_crc(igt_display_t *display)
- 
- 	for (i = 0; i < num_roots; i++) {
- 		igt_dynamic_f("mst-root-%d", roots[i].root_id) {
-+			bool ran_any = false, ran_multi = false;
-+			bool multi_unfit = false;
- 			int mask;
- 
- 			for (mask = 1; mask < (1 << roots[i].num_mst); mask++) {
-+				enum subset_result res;
- 				int bit, idx = 0;
- 
- 				for (bit = 0; bit < roots[i].num_mst; bit++) {
-@@ -351,13 +396,24 @@ static void mst_suspend_read_crc(igt_display_t *display)
- 
- 				igt_display_reset(display);
- 
--				run_mst_subset_and_verify(display,
--							  active_outputs,
--							  num_active,
--							  n_crtcs,
--							  master_pipes_mask,
--							  valid_pipes_mask);
-+				res = run_mst_subset_and_verify(display,
-+								active_outputs,
-+								num_active,
-+								n_crtcs,
-+								master_pipes_mask,
-+								valid_pipes_mask);
-+				if (res == SUBSET_RAN) {
-+					ran_any = true;
-+					ran_multi |= num_active > 1;
-+				} else if (res == SUBSET_NO_FIT && num_active > 1) {
-+					multi_unfit = true;
-+				}
- 			}
-+			igt_require_f(ran_any,
-+				      "No MST output subset could be set up\n");
-+			/* Don't pass on single streams alone when multi-stream had CRTCs. */
-+			igt_require_f(ran_multi || !multi_unfit,
-+				      "No multi-stream MST subset could be set up\n");
- 		}
- 	}
- }
+diff --git a/tests/meson.build b/tests/meson.build
+index 8cfb7ed2b..36da16186 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -46,6 +46,7 @@ test_progs = [
+ 	'kms_hdr',
+ 	'kms_invalid_mode',
+ 	'kms_lease',
++	'kms_mst',
+ 	'kms_multipipe_modeset',
+ 	'kms_panel_fitting',
+ 	'kms_pipe_crc_basic',
+@@ -269,7 +270,6 @@ intel_kms_progs = [
+ 	'kms_joiner',
+ 	'kms_legacy_colorkey',
+ 	'kms_mmap_write_crc',
+-	'kms_mst',
+ 	'kms_pipe_b_c_ivb',
+ 	'kms_pipe_stress',
+ 	'kms_pm_dc',
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
