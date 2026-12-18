@@ -2,72 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0B7606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5EAD606A337
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 16:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SPF9r/bZ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GC0L4VlN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70BAD10E12B;
-	Fri, 18 Dec 2026 16:33:31 +0000 (UTC)
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 70066113872
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:27:17 +0000 (UTC)
-Received: by mail-qt1-f200.google.com with SMTP id
- d75a77b69052e-55d7544d113so48216701cf.1
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:27:17 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8E83B10E24D;
+	Fri, 18 Dec 2026 16:34:34 +0000 (UTC)
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
+ [209.85.160.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10DAE11387C
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 16:27:27 +0000 (UTC)
+Received: by mail-qt1-f198.google.com with SMTP id
+ d75a77b69052e-5602c9d9e1aso32070161cf.2
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 08:27:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797611236; x=1798216036;
+ d=google.com; s=20260707; t=1797611246; x=1798216046;
  darn=lists.freedesktop.org; 
  h=content-transfer-encoding:content-type:cc:to:from:subject
  :message-id:references:mime-version:in-reply-to:date:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=r59nyTqNmxj6nCtNmGcKsSLoSxIqDZkpM5e+TAl5TnQ=;
- b=SPF9r/bZxocXOdGl/OrJ5DUNF64qbhQY8F/Gpydq2TqrFQpSJGadBst19+RMi5RpNH
- UGFwew2FnUD4lr+5Y6bKoi3MtEx2k0Fac+OrKBK4FpbqHZWIC1DvLBEEYudthfRbu+lY
- WWpog+UHEy5iJZe4HZVs7O46LirkVA4M/bYtuBcVWL/nsomBbbEe5ZGDeGY5DEhVPbIO
- ps4Vto1WzR1WgNIXWgbWio/EB1DuUazcbfjmt75wJKU2y5NwXq/GTFUS7P/1SHfEQPVW
- 7BaERe4yBBGlKXqVjpFIKD6UiELcSE0lEh7iq+XF5EQ+7JPOrXTnDDuzANkXq+wa7rPM
- E1XA==
+ bh=9wQ8BC4H4Cvebe5pp9fxvExtrVba9xij0PMEOn5WgbU=;
+ b=GC0L4VlNfWsI41oY7UX9RpPINe8wNdZ9XjcYbqkD+QhntS/AdkbUJuwmxLnEudTOt2
+ m8IDSHo2+lvCjSKoVFVs9kMQ/G79uiJ9vW/9osioHS5xIPJ9xDQTG8n5CjzLh7Y37OZy
+ rR4IohzmcpVEAdST0G20/DjXVwb0HLEDHTT/l7bM/1f8E9NfHGOS2JjC7EdppKGqiMWL
+ DauEHE/VbAP/N5XD7QwZH/VTVecESVNmKtqwZkH9H34L6eBXM2OxMqIzQ/vvjH3KOWOr
+ SN2maz37voVtQ2i9Bm8ODmt/zySS8YbREqkhtlG9bfpro9BzJyv5AvFZJkpBzxK67z6E
+ iwPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797611236; x=1798216036;
+ d=1e100.net; s=20260707; t=1797611246; x=1798216046;
  h=content-transfer-encoding:content-type:cc:to:from:subject
  :message-id:references:mime-version:in-reply-to:date
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=r59nyTqNmxj6nCtNmGcKsSLoSxIqDZkpM5e+TAl5TnQ=;
- b=JIJmGF70hq9IBdcARLYaBNohMZmOyfcqd7DV1zHoyQb9Mu+J+mslfKOHWXU9OPaWW+
- RpAnYQnnmu2fK7Jo2uiY68dAhvCQJhxedYCAStGKUO8Q3Ow2ANlI0GCIZigCnASjgtzS
- Bq+GWLMvVTTKfTpoRKbmFgba9qGbQIGxOC8mTf46aV71BWnu2E3JuO2TT175L6xBGK/q
- YXkYRi9Ir0WIIrYMgT8bvmFQ1+akRC0BRsdHscG50sAIuU/qBC4Sn18wAeqETBOJGnSV
- JfMdwh5guApncf0sMgltY11mon2sGX4/Cf/p75TrkgEIC7BUiGpos0n1PbPTtBuvUDfw
- AJTA==
-X-Gm-Message-State: AB4q+uGG+c6F+IS72ps92qw8CdDlI2r/B9vtTCa7C5M5l3SG0RgPV8Ep
- XsG6egAd7ZR0bHE6F2wiHTdYpvE8jv/MOmFMgQ/+vjdSsY9+JJYv3CpqUzLe2SZTuJFhgMwd2zn
- e/LJoI4lObODMIo6YQGF51H8EfxHh3CPKh9bJEhNpuzUnAUDats0JIhj5Si64mghooY7RIRZ9AJ
- 9Vfit8N1dbuvqTBbI45Rr2bqGZmaaN2rRLRgu+FTix5kk5k9G6ac5vBSFc8eXwkGuR8xs=
-X-Received: from qtca28.prod.google.com ([2002:a05:622a:e7dc:b0:536:18bc:b19c])
+ bh=9wQ8BC4H4Cvebe5pp9fxvExtrVba9xij0PMEOn5WgbU=;
+ b=wp6/U+zO3a2e83dmQrZIA9qohPU9f4RHLUa0m6GhlvStW2iX4Cw7nBeytdivWVDXCh
+ DXGtYG/s9A2pIB+o+VaXrw1tdoItOhqqFUEKL5pIndcfnaONIVtYvNo8QJPSTmnQ/VcC
+ UOF2KDL7UGrz1ZFDy1x/gRtdCBy+sH37/gs8xZCavdY4WfLxyKAWX2DzTi2abgHZNywU
+ lld4PXfF0zTZKsYq2XkjDLe6lVJVhtac/zZ33BugUf8lUgjmgXJe4YeEWh2Zc+8GoLrL
+ Ikb6hlAVqj9N2hvNc4cXDsVw2OYsZoyPqMmo//zxB536khrCgpc1Rl//p4c+iMhZKNT8
+ OamA==
+X-Gm-Message-State: AB4q+uGY0xbiicyI3R4T05MrhAeHSUVe1V4Ic7wvzvjXITL66ADf7gcm
+ RAgbD/2SfyN3UuouxkJF433tz1cCON9LQN1D0sTH+NLMaOkQ0Em6XCxvZvcBuwCfjM7LQdQar1K
+ KjGjsxx154IAIvBVud8/H5xYcVMSCGZTnccvkE0dh38K0DmsuAQMozMU231ftXpntUX1qw9kH2l
+ OAfjy02fqjb0cDn+RCFfC7Fc6Jw1oBZhWRYLxSl3BIy6OKy00aHeymc8BjPHL1v38ycsY=
+X-Received: from qvog16.prod.google.com ([2002:a0c:f850:0:b0:921:da39:9ec5])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622a:120a:b0:55e:af3a:ff59 with SMTP id
- d75a77b69052e-56050a2a7e7mr105724281cf.39.1797611236022; 
- Fri, 18 Dec 2026 08:27:16 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:27:03 -0500
+ 2002:ac8:5d04:0:b0:560:307b:6e2b with SMTP id
+ d75a77b69052e-56050b201bdmr91518481cf.70.1797611245639; 
+ Fri, 18 Dec 2026 08:27:25 -0800 (PST)
+Date: Fri, 18 Dec 2026 11:27:05 -0500
 In-Reply-To: <20261218162705.981179-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218162705.981179-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218162705.981179-3-markyacoub@google.com>
-Subject: [PATCH i-g-t v2 2/4] lib/igt_fb: Add ARM AFBC and Qualcomm modifier
- names
+Message-ID: <20261218162705.981179-5-markyacoub@google.com>
+Subject: [PATCH i-g-t v2 4/4] tests/kms_flip_tiling: Move to tests/ and allow
+ non-Intel drivers
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, kamil.konieczny@linux.intel.com, 
- Mark Yacoub <markyacoub@google.com>,
+ Mark Yacoub <markyacoub@google.com>, Jeevan B <jeevan.b@intel.com>, 
  Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>, 
  Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>,
- Karthik B S <karthik.b.s@intel.com>, 
- Swati Sharma <swati2.sharma@intel.com>
+ Swati Sharma <swati2.sharma@intel.com>, 
+ "=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?=" <ville.syrjala@linux.intel.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: igt-dev@lists.freedesktop.org
@@ -89,102 +89,133 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-igt_fb_modifier_name() currently returns "unknown" for ARM AFBC and
-Qualcomm modifiers, making logs and test output harder to read on ARM
-and Qualcomm platforms.
+kms_flip_tiling only uses generic KMS UAPI and pipe CRC, and the
+data.gen field populated via intel_get_drm_devid() is never read.
 
-Add names for QCOM compressed/tiled modifiers (COMPRESSED, TILED2,
-TILED3) and ARM AFBC modifiers, and extend the igt_fb_modifiers unit
-test to cover them.
+Move kms_flip_tiling from tests/intel/ to tests/ (and test_progs in
+tests/meson.build), open the driver with DRIVER_ANY, remove the unused
+data.gen field, and skip plane modifiers that IGT cannot allocate or
+render via igt_fb_supported_modifier(). Name unnamed modifiers by their
+hex value in dynamic subtest names so they stay unique on drivers whose
+modifiers igt_fb_modifier_name() does not know.
 
 v2: Add scoped maintainer Cc: trailers and Brett's Reviewed-by.
 
+Cc: Jeevan B <jeevan.b@intel.com>
 Cc: Juha-Pekka Heikkila <juhapekka.heikkila@gmail.com>
 Cc: Juha-Pekka Heikkila <juha-pekka.heikkila@intel.com>
-Cc: Karthik B S <karthik.b.s@intel.com>
 Cc: Swati Sharma <swati2.sharma@intel.com>
+Cc: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 Reviewed-by: Brett Brotherton <bbrotherton@google.com>
 ---
- lib/igt_fb.c                 |  9 +++++++++
- lib/tests/igt_fb_modifiers.c | 26 ++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+)
+ tests/{intel =3D> }/kms_flip_tiling.c | 29 ++++++++++++++++++++++++-----
+ tests/meson.build                   |  2 +-
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+ rename tests/{intel =3D> }/kms_flip_tiling.c (91%)
 
-diff --git a/lib/igt_fb.c b/lib/igt_fb.c
-index 232f6f8d4..a95bc302a 100644
---- a/lib/igt_fb.c
-+++ b/lib/igt_fb.c
-@@ -5424,7 +5424,16 @@ const char *igt_fb_modifier_name(uint64_t modifier)
- 	case I915_FORMAT_MOD_4_TILED_MTL_RC_CCS_CC:
- 	case I915_FORMAT_MOD_4_TILED_DG2_RC_CCS_CC:
- 		return "4-rc-ccs-cc";
-+	case DRM_FORMAT_MOD_QCOM_COMPRESSED:
-+		return "qcom-compressed";
-+	case DRM_FORMAT_MOD_QCOM_TILED2:
-+		return "qcom-tiled2";
-+	case DRM_FORMAT_MOD_QCOM_TILED3:
-+		return "qcom-tiled3";
- 	default:
-+		if (fourcc_mod_is_vendor(modifier, ARM) &&
-+		    ((modifier >> 52) & 0xf) =3D=3D DRM_FORMAT_MOD_ARM_TYPE_AFBC)
-+			return "arm-afbc";
- 		return "unknown";
- 	}
+diff --git a/tests/intel/kms_flip_tiling.c b/tests/kms_flip_tiling.c
+similarity index 91%
+rename from tests/intel/kms_flip_tiling.c
+rename to tests/kms_flip_tiling.c
+index aac48e409..f71f9b070 100644
+--- a/tests/intel/kms_flip_tiling.c
++++ b/tests/kms_flip_tiling.c
+@@ -49,7 +49,6 @@ IGT_TEST_DESCRIPTION("Test page flips and tiling scenario=
+s");
+ typedef struct {
+ 	int drm_fd;
+ 	igt_display_t display;
+-	int gen;
+ 	uint32_t testformat;
+ 	struct igt_fb fb[2];
+ 	struct igt_fb old_fb[2];
+@@ -94,6 +93,18 @@ static bool is_basic_tiling_modifier(uint64_t mod)
+ 	       mod =3D=3D I915_FORMAT_MOD_X_TILED;
  }
-diff --git a/lib/tests/igt_fb_modifiers.c b/lib/tests/igt_fb_modifiers.c
-index f35335a90..c7012f8a8 100644
---- a/lib/tests/igt_fb_modifiers.c
-+++ b/lib/tests/igt_fb_modifiers.c
-@@ -3,6 +3,9 @@
-  * Copyright =C2=A9 2026 Google LLC
-  */
 =20
-+#include <inttypes.h>
-+#include <string.h>
-+
- #include "drmtest.h"
- #include "igt_amd.h"
- #include "igt_core.h"
-@@ -11,13 +14,36 @@
- IGT_TEST_DESCRIPTION("Test the modifier helpers in lib/igt_fb");
-=20
- #define AFBC_16X16 DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x1=
-6)
-+#define AFRC_16 DRM_FORMAT_MOD_ARM_AFRC(AFRC_FORMAT_MOD_CU_SIZE_P0(AFRC_FO=
-RMAT_MOD_CU_SIZE_16))
- #define AMD_MOD(ver, tile) (AMD_FMT_MOD | \
- 			    AMD_FMT_MOD_SET(TILE_VERSION, AMD_FMT_MOD_TILE_VER_##ver) | \
- 			    AMD_FMT_MOD_SET(TILE, AMD_FMT_MOD_TILE_GFX9_##tile))
- #define AMD_64K_S AMD_MOD(GFX9, 64K_S)
-=20
-+static void assert_name(uint64_t modifier, const char *expected)
++/* Unnamed modifiers would all be "unknown" and collide in dynamic subtest=
+ names. */
++static const char *modifier_str(uint64_t modifier, char *buf, size_t len)
 +{
 +	const char *name =3D igt_fb_modifier_name(modifier);
 +
-+	igt_assert_f(!strcmp(name, expected), "0x%" PRIx64 ": got %s, expected %s=
-\n",
-+		     modifier, name, expected);
++	if (strcmp(name, "unknown"))
++		return name;
++
++	snprintf(buf, len, "0x%" PRIx64, modifier);
++	return buf;
 +}
 +
+ static uint64_t pageflip_timeout_us(drmModeModeInfo *mode)
+ {
+ 	uint64_t timeout_ns;
+@@ -224,8 +235,7 @@ igt_output_t *output;
  int igt_main()
  {
-+	igt_describe("Check names of ARM AFBC and Qualcomm modifiers");
-+	igt_subtest("modifier-names") {
-+		assert_name(DRM_FORMAT_MOD_LINEAR, "linear");
-+		assert_name(DRM_FORMAT_MOD_QCOM_COMPRESSED, "qcom-compressed");
-+		assert_name(DRM_FORMAT_MOD_QCOM_TILED2, "qcom-tiled2");
-+		assert_name(DRM_FORMAT_MOD_QCOM_TILED3, "qcom-tiled3");
-+		assert_name(AFBC_16X16, "arm-afbc");
-+		assert_name(AFRC_16, "unknown");
-+		assert_name(DRM_FORMAT_MOD_ARM_16X16_BLOCK_U_INTERLEAVED, "unknown");
-+		assert_name(DRM_FORMAT_MOD_INVALID, "unknown");
-+		/* Not ARM, but type bits 55:52 are 0 like AFBC. */
-+		assert_name(DRM_FORMAT_MOD_BROADCOM_VC4_T_TILED, "unknown");
-+	}
+ 	igt_fixture() {
+-		data.drm_fd =3D drm_open_driver_master(DRIVER_INTEL | DRIVER_XE);
+-		data.gen =3D intel_display_ver(intel_get_drm_devid(data.drm_fd));
++		data.drm_fd =3D drm_open_driver_master(DRIVER_ANY);
+=20
+ 		data.testformat =3D DRM_FORMAT_XRGB8888;
+=20
+@@ -242,6 +252,7 @@ int igt_main()
+=20
+ 		for_each_crtc_with_valid_output(&data.display, crtc, output) {
+ 			uint64_t modifier[2];
++			char name[2][19];
+ 			igt_plane_t *plane;
+=20
+ 			igt_display_reset(&data.display);
+@@ -256,8 +267,14 @@ int igt_main()
+=20
+ 			for_each_modifier_with_format(&plane->format_mods,
+ 						      data.testformat, modifier[0]) {
++				if (!igt_fb_supported_modifier(data.drm_fd, modifier[0]))
++					continue;
 +
- 	igt_describe("Check that only linear is supported without a driver");
- 	igt_subtest("supported-modifiers-no-driver") {
- 		igt_assert(igt_fb_supported_modifier(-1, DRM_FORMAT_MOD_LINEAR));
+ 				for_each_modifier_with_format(&plane->format_mods,
+ 							      data.testformat, modifier[1]) {
++					if (!igt_fb_supported_modifier(data.drm_fd, modifier[1]))
++						continue;
++
+ 					if (run_in_simulation &&
+ 					    (!is_basic_tiling_modifier(modifier[0]) ||
+ 					     !is_basic_tiling_modifier(modifier[1])))
+@@ -266,8 +283,10 @@ int igt_main()
+ 					igt_dynamic_f("pipe-%s-%s-%s-to-%s",
+ 						      igt_crtc_name(crtc),
+ 						      igt_output_name(output),
+-						      igt_fb_modifier_name(modifier[0]),
+-						      igt_fb_modifier_name(modifier[1]))
++						      modifier_str(modifier[0], name[0],
++								   sizeof(name[0])),
++						      modifier_str(modifier[1], name[1],
++								   sizeof(name[1])))
+ 						test_flip_tiling(&data,
+ 								 crtc,
+ 								 output,
+diff --git a/tests/meson.build b/tests/meson.build
+index c809863bd..130e0b360 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -39,6 +39,7 @@ test_progs =3D [
+ 	'kms_feature_discovery',
+ 	'kms_flip',
+ 	'kms_flip_event_leak',
++	'kms_flip_tiling',
+ 	'kms_force_connector_basic',
+ 	'kms_getfb',
+ 	'kms_hdmi_inject',
+@@ -262,7 +263,6 @@ intel_kms_progs =3D [
+ 	'kms_fbcon_fbt',
+ 	'kms_fence_pin_leak',
+ 	'kms_flip_scaled_crc',
+-	'kms_flip_tiling',
+ 	'kms_frontbuffer_tracking',
+ 	'kms_hdmi_audio_bw',
+ 	'kms_joiner',
 --=20
 2.98.0.rc1.299.g237ac43ce3-goog
 
