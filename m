@@ -2,60 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89877606A332
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BBF606A336
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jLSylrFF
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O0adDPgq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3F1C210F22B;
-	Fri, 18 Dec 2026 18:21:36 +0000 (UTC)
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A57810E798
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:20:27 +0000 (UTC)
-Received: by mail-qv1-f71.google.com with SMTP id
- 6a1803df08f44-91b937ecbb4so37320516d6.2
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 10:20:27 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE84F10E07F;
+	Fri, 18 Dec 2026 18:22:38 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B992A113965
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:20:29 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-947a607ec40so234833885a.3
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 10:20:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797618026; x=1798222826;
+ d=google.com; s=20260707; t=1797618029; x=1798222829;
  darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=1q3xzzyVsQYZuayjuNO91zJvJpUqvU/32nwaeEBcOKI=;
- b=jLSylrFFT5mRkrgK8AF4Nzx1vwBQBRVeXEVPolWEWoREea90BmkJPyc5xosoas2Ygd
- yAZixiEDtfKP73b9h3uYjsdw1tH/sFAc0keRaT/oqd98fIojyIQ+QAnARGyr1okyib3U
- kC+KQFkTwoS1h4s3NIMDLZSjFGYTydx4tJP5nUMbxQ9rMK8ij2edy8i0hIu5ZiXUqEoF
- LwFTQQN8IYAX+qncH8xMbTAO7bimoqd6QRy8EoOtoBqIjUvBMRiKD+FwD8QW54uqCGNX
- gBaiwttcJ69i6AT1KGnZQLJNKymwyFyARY71eUNHSTRvMHhPLerBUrmuVavMa8oQw7DQ
- Mu+g==
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=/Dq8gBzuvg1NilfzRopH8QzHg8QYjPFIiko88sVDeJQ=;
+ b=O0adDPgqJbjgVbvA5jrAQMzLNdhFH2Bk7oGwiktmtgsOg5KcDwjUQMfy6NlVy1gRlE
+ D06nnJ2xFnU9tef8d6tdMMFoCe1+yWLCDyOGi5KDtlrhQSv0mxRYhZzxnZAeZNGU/v4A
+ YofprA2ZYlL0E3e2oWA6zgXopW1H+5znYOKs9wrC+LAoxBFNOZDt1lmqfNFQnGQBJs7D
+ JMLElCxwskRJjJWO7MVBG2g8aU6ZmDBFElMsk12DN9NuVSCOh44GrwfqSMIH19uagbQl
+ PREvixU7Exg0/auCjY7tNxrSAez8gD78qa2yCqCxMhxFD/cMcmtYqtdKVhOL2CWdKl/W
+ YGgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797618026; x=1798222826;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1q3xzzyVsQYZuayjuNO91zJvJpUqvU/32nwaeEBcOKI=;
- b=ItBSedLWC0A8j9uquFytyuHcFuZsBUGCEsc3vkXkPYD5n7IiddkbkuFI7kKdiIF9iq
- F2MXq/RpJ9rhXlGGnfMQhSH0kIJDYJLMXDSdjdoDtPP1n342cMZQgMAGKhjRMoHmkZVY
- RNnMc76k23EVRdeO3DeO8nuT46QGN13CLBpsH43Ag/ndiwkFOkb7T9PCfK2LxLJCmPHL
- 7ETRgZi9lO4ixhZSY/jX1RKD9VcVDvUvdvzRgJiwwXx4W/linBMr4a81xOQBKDJSM1wz
- kCIB5exuwZ6MNBya6p+jZoG3k3buZwVJGjLcM6VDn4/iMNRrKJaNukWRA0XSuwhyWR6k
- EY4g==
-X-Gm-Message-State: AB4q+uG3dU6NicHozHfPh72608EkGymE7WRTdelo0PlSuo5zpjuylfmY
- uY0+oJl9AluTHNS+ryg1MPn+w93UROGk8Mb8CFRi8OP4j431hry0QJRbUkxxguK0VY3ap6dqwwZ
- TNfGWyB5sJbdGUiRBXqsQNxe2eFw4+848e7ydaAJUn/LYMzYEZo6HT+b4O+ZOkF7g5pc6KIbYxd
- gVch9kDHdUUCmYKiREKCJr/rlWE65xHdQz25xbJZAaSKdHPUvHKUhgPAiVFTQ0afODPP4=
-X-Received: from qvbea5.prod.google.com ([2002:ad4:58a5:0:b0:924:5b9e:3912])
+ d=1e100.net; s=20260707; t=1797618029; x=1798222829;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/Dq8gBzuvg1NilfzRopH8QzHg8QYjPFIiko88sVDeJQ=;
+ b=m6PBsGDSZHaF2jA6ETAeCN2j7++gKlrwY6T8xLUtmYl9Ii86Gd8el95KZBRzIeg0sL
+ MV/vBgm5I71lSW1cn9vBgvVrGTMEDqAlrlI6jXRuuNVNWWIpeTgZzIf+aLaSmVBC88r5
+ BdoFs0VngSrhGPeITs1XMJOOv6KFyJzUp79FFH+1Mu+DyaFdfKzi2asFgFdQwPEQIBIS
+ EzBVERL6jFl0kZsAAwiX4wo9sKrAFsTzqqaH/DFKJT6+0lrEV6HzRMD1T2Qx1qlwRHDQ
+ +WhBOnPfOV3g1zeLMBSI21xp5FW31rrFYUG73cdooWyJn9iJNFSwMVIwHjsCgZDRECGw
+ cZDA==
+X-Gm-Message-State: AB4q+uHShKMf5BHvS6PWjPSYL54TAdMxVYuQ4RMYzHL4prHB8yyQx03E
+ cCUP/z0qRU+tfCAXWr8fsg24au04jLdKL7fuY+P7Sx63N2d+R+txepCqIs9lQNgg8js7fmnP/m1
+ 9bTNSwbp3Vvu319TV/HKrLIacJfHaik7KABCOhGbCWLSbe9q2nEhvWNJzUX7JYbXVWJ+u5fvDwH
+ C/4h9REncmNw95FgC6VrzyamH5NroyCPvg+GDH6NtTtPxIV13QjmvzSEfvCJSXyV6iTWA=
+X-Received: from qkkp3.prod.google.com ([2002:a05:620a:1123:b0:94f:1336:bd95])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6214:d0f:b0:924:389:9e6d with SMTP id
- 6a1803df08f44-92460018542mr57675966d6.0.1797618025552; 
- Fri, 18 Dec 2026 10:20:25 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:20:21 -0500
+ 2002:a05:620a:658e:b0:94a:b1f1:15c4 with SMTP id
+ af79cd13be357-94f11e04ca6mr882101185a.47.1797618028390; 
+ Fri, 18 Dec 2026 10:20:28 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:20:23 -0500
+In-Reply-To: <20261218182024.3622464-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
+References: <20261218182024.3622464-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218182024.3622464-1-markyacoub@google.com>
-Subject: [PATCH i-g-t 0/3] tests/unigraf/unigraf_lt: Fix mode lifetime, init
- order, and output enable
+Message-ID: <20261218182024.3622464-3-markyacoub@google.com>
+Subject: [PATCH i-g-t 2/3] tests/unigraf/unigraf_lt: Require Unigraf device
+ before display init
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, louis.chauvet@bootlin.com, 
@@ -73,37 +75,47 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series fixes three issues in tests/unigraf/unigraf_lt.c:
+Right now the fixture calls igt_display_require() before
+unigraf_require_device(), relying on igt_display_require() to open the
+Unigraf device as a side effect when HAVE_UNIGRAF is defined. In
+out-of-tree builds that do not define HAVE_UNIGRAF, connectors get
+probed before the Unigraf device attaches.
 
-1. Copy the probed drmModeModeInfo by value in
-   init_output_and_display_pattern() before igt_output_set_crtc() frees
-   the connector, fixing a heap use-after-free.
-2. Call unigraf_require_device() before igt_display_require() in the
-   fixture so connectors are always probed after the Unigraf device
-   attaches, matching unigraf_connectivity.c and avoiding reliance on
-   HAVE_UNIGRAF.
-3. Enable the output before the first long-HPD pulse in
-   unigraf-dp-link-rate (checking output and max_supported_rate > 0
-   inside the dynamic subtest and skipping unsupported rates before
-   touching hardware), and enable the output before reading the initial
-   link parameters in unigraf-dp-link-suspend-resume.
+Call unigraf_require_device() before igt_display_require() to match
+unigraf_connectivity.c, skip early when no Unigraf device is present,
+and avoid depending on the HAVE_UNIGRAF side effect.
 
-Mark Yacoub (3):
-  tests/unigraf/unigraf_lt: Copy probed mode before igt_output_set_crtc
-  tests/unigraf/unigraf_lt: Require Unigraf device before display init
-  tests/unigraf/unigraf_lt: Enable output before querying DP link state
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
+---
+ tests/unigraf/unigraf_lt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- tests/unigraf/unigraf_lt.c | 65 ++++++++++++++++++++++----------------
- 1 file changed, 37 insertions(+), 28 deletions(-)
-
+diff --git a/tests/unigraf/unigraf_lt.c b/tests/unigraf/unigraf_lt.c
+index c9530f179..b3d7a2af1 100644
+--- a/tests/unigraf/unigraf_lt.c
++++ b/tests/unigraf/unigraf_lt.c
+@@ -115,8 +115,9 @@ int igt_main()
+ 		igt_require_f(is_intel_device(drm_fd),
+ 			      "This test relies on Intel-specific debugfs endpoints (e.g., i915_dp_force_link_rate, i915_dp_force_lane_count) for link training verification. Other drivers should implement equivalent generic IGT hooks.\n");
+ 
+-		igt_display_require(&display, drm_fd);
++		/* Open the Unigraf first, as igt_display_require() does with HAVE_UNIGRAF. */
+ 		unigraf_require_device(drm_fd);
++		igt_display_require(&display, drm_fd);
+ 
+ 		connector = unigraf_get_connector(drm_fd);
+ 	}
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
