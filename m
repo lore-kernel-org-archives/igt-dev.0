@@ -2,63 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58E5606A32D
-	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C544606A32D
+	for <igt-dev@archiver.kernel.org>; Fri, 18 Dec 2026 18:24:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I1RqfmhI
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BkyYGHRW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 69E9F113965;
-	Fri, 18 Dec 2026 18:23:40 +0000 (UTC)
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
- [209.85.222.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCB3C11396A
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:20:30 +0000 (UTC)
-Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-9308eafb465so612592885a.2
- for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 10:20:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 08032113965;
+	Fri, 18 Dec 2026 18:24:43 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0A8CB10F22B
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 18:20:29 +0000 (UTC)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-9308eafb465so612583685a.2
+ for <igt-dev@lists.freedesktop.org>; Fri, 18 Dec 2026 10:20:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797618030; x=1798222830;
+ d=google.com; s=20260707; t=1797618028; x=1798222828;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=dCqJPAkwgDPYznw7almrK6wTTciMasB0nIbDRb9Nz4Y=;
- b=I1RqfmhIR8k+dX/WCVaSEbi8mbKqj+SPFsSE0QNivXZ3MX2svYko6tkMGyfQwYwttV
- hoBXxHIwDhanvIL/8vMYYLE2RjlsdHNMN5eV6GCgGmsx1cuqE/U00quH/BIx77/G5qJX
- rnyb+5m2f8tFH+rnN6B3CzmEi70GYj0lV3kYkrNm26Y7PJPwwcMESVfCnUHSRnHYIXOQ
- RxWyndZ2t8NE6lMbxk3h5mhRMPtRYZkdv4gEXS4rYGnMUc1oY6jGpTlKljSXxNbDZ/kU
- zrBWdjQMeRxPAZ1J/wJXkQvXXpzy/hncdrkyG8mLZweKcY5IqzkM5CeAYyWedgV65TeE
- MY8Q==
+ :content-type; bh=c2nmJrigqjqVv65fGGNNjxf7eAqdY2iBb8Onpxg2Uqk=;
+ b=BkyYGHRWXrWOwJKPuuxVL1awEX2i7UMsbUH8mnQ2OI5LEMLGovU1BcHGc6YGmhS8kZ
+ d7TwfpXbT+DxGhRMDEyYMSdQD4ZunB+TDlxjmov1nmA7E9N+hdE+y75WIxPm41l2PQlB
+ CsQF3uoIvishbmtImPN5lv73tx68TUxy0kHwmtkYfTpH1yl54aGCIO94RKzVhFtv9O3U
+ VI0Y7QB2bAc8fensiX3KH9hYgvUtKeAHbBoKRS4rWFGsraI0w3UqB1Cw0m0R9m1qBt51
+ RBdXp//+PzrM/qm8FVZXcHsEy2m+SD3SUrnez20u4jwkXNWQjFvctZdYW+NFHwjV3rKV
+ iNDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797618030; x=1798222830;
+ d=1e100.net; s=20260707; t=1797618028; x=1798222828;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dCqJPAkwgDPYznw7almrK6wTTciMasB0nIbDRb9Nz4Y=;
- b=mge7sjJlc3fePhWaSV1bIeEBRhq/kZMFRpQu5x8CmucFZlMbVZLvF0vDq8afffO4g3
- JrU/59azDuU7ZeMHP/xEDCNCsNqAR9S5k8nxgfpVFRR8zIq6vXIC6Cd1RHXUbiaBTOTh
- iRWhXGrV22a6tYXItZKl08M9LakUAaN2QC3xOo/i1HPdgAjevt0VjOtjhAW1ToN+H5aF
- RcVDvqB8w3kQ5LPZtpXaBc9LET/dIOu1mOnuXSuuTTkpmp8BQxYFEOWNkAHfXJYzvcBN
- cdxKYZNVmzQhlFKCA8Rmw7RHkcwUnEFulnarzTzSIqTWUFigp2GHGo/7FMJ52a9KEcyr
- maWw==
-X-Gm-Message-State: AB4q+uG+MhloIgQOliGr5M4NlFe0cS9reDViNMWojN9DrTFAxJ4xi3D4
- zu1/zaHedhmzzwaJLrQrP1fqa2YZ/tw2MTwvp9UweBWs7BTGJF7piygb+AX7Is4tNUvE3bdN28Q
- tml5kLR+2ZkVfOkZfR7eebD2/g/cnw2gt7g4dwFf16NH9bVKycVo9n6SanrbCayXhc4N8sWZURe
- Rtyn7vcQDwAxqklKm/q3wqboF09tk3fhUtkcdytpMxVCqZcZnBLJIUwruxCRGN3054CjU=
-X-Received: from qkcbr17-n1.prod.google.com
- ([2002:a05:620a:90d1:10b0:94c:9193:91e9])
+ bh=c2nmJrigqjqVv65fGGNNjxf7eAqdY2iBb8Onpxg2Uqk=;
+ b=wpGkYBF8Oke2Mt0KSPeLknT8PuPHvXEVXfMeZOICwbCgORWAnB/cWKoXKQcuyf128Z
+ xMhxfFp+Mo2Rfejd/c903AInwxuLcg6kuOJw/ZVaeMe+ItOe7XW4dPAoPOLTUrFzmBY5
+ 0ZQVgeWzgo4S5psrHay6lHT9xE6Xp1OvTQvuaugEAp8mqdOdbYRSMtD1rsaxf/IeiYBl
+ 30A7j3/mmDqtp+LIwWrTTHh8GQdAT7/Arp28x05YBgtpQw9axWMQqiHKB98Pe1QPPQoi
+ z423XBAPp1/ug6JtfagwDsofaK6xUBGGfezTPi5juzt7+ylh/f8ZtGP+8tE5bye1yEIr
+ +IWA==
+X-Gm-Message-State: AB4q+uFlPTdLIaI8axv6KUb2ttoCHjsPtAV/iPnXGGWgd72U6J11DTXv
+ xtlDPI+0NeRZaQEeLXiKt15RoxBbIeSBt8IcXoFq/h8V01qsCVsMYxy12nJeFrb13EdOVFX6J5u
+ Q1c8mpkerCqgxQZ0vx3wQ5hgdKvWQ38+rn6zu0LBYlcWRRoCAlI+11rH2AbRYMWmXJVCgySE0LJ
+ Itp2oWHWdXu5a0FgAWs1zeu6bhe/HZPGuO3dkqBU0acmWHwVkLkAtgk7B42tLCkpG1QLk=
+X-Received: from qkk8.prod.google.com ([2002:a05:620a:9608:b0:94d:1874:f1a9])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:31a0:b0:94f:b367:d5d2 with SMTP id
- af79cd13be357-94fb367d971mr1007555085a.53.1797618029305; 
- Fri, 18 Dec 2026 10:20:29 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:20:24 -0500
+ 2002:a05:620a:a805:b0:93f:2ab9:7294 with SMTP id
+ af79cd13be357-94f11ff6d5dmr882045985a.29.1797618027425; 
+ Fri, 18 Dec 2026 10:20:27 -0800 (PST)
+Date: Fri, 18 Dec 2026 13:20:22 -0500
 In-Reply-To: <20261218182024.3622464-1-markyacoub@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261218182024.3622464-1-markyacoub@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261218182024.3622464-4-markyacoub@google.com>
-Subject: [PATCH i-g-t 3/3] tests/unigraf/unigraf_lt: Enable output before
- querying DP link state
+Message-ID: <20261218182024.3622464-2-markyacoub@google.com>
+Subject: [PATCH i-g-t 1/3] tests/unigraf/unigraf_lt: Copy probed mode before
+ igt_output_set_crtc
 From: Mark Yacoub <markyacoub@google.com>
 To: igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, louis.chauvet@bootlin.com, 
@@ -84,79 +83,106 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-unigraf-dp-link-rate never enables an output before its first dynamic
-subtest pulses HPD, so when it runs alone the long-HPD link-parameter
-reset happens with the display inactive. Inside the dynamic subtests,
-check the output and query max_supported_rate once (asserting a positive
-rate before storing it), skip unsupported rates before touching
-hardware, then reset the Unigraf device and enable the output once
-before the first HPD pulse. Mark max_supported_rate and output_enabled
-volatile because igt_dynamic_f() uses setjmp/longjmp.
+init_output_and_display_pattern() keeps a pointer into conn->modes[0]
+after replacing output->config.connector. Calling igt_output_set_crtc()
+immediately afterward refreshes the output and frees that connector,
+leaving the mode pointer dangling for the framebuffer, plane, and
+override-mode calls that follow.
 
-Similarly, enable the output in unigraf-dp-link-suspend-resume before
-reading the initial link rate and lane count so the values reflect an
-active link.
+Copy the first mode by value into a local struct and free conn in the
+loop instead of mutating output->config.connector, which
+igt_output_set_crtc() replaces anyway.
 
 Signed-off-by: Mark Yacoub <markyacoub@google.com>
 Cc: Louis Chauvet <louis.chauvet@bootlin.com>
 Cc: Kory Maincent <kory.maincent@bootlin.com>
 Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 ---
- tests/unigraf/unigraf_lt.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ tests/unigraf/unigraf_lt.c | 36 ++++++++++++++----------------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
 diff --git a/tests/unigraf/unigraf_lt.c b/tests/unigraf/unigraf_lt.c
-index b3d7a2af1..96997830b 100644
+index e46f4262e..c9530f179 100644
 --- a/tests/unigraf/unigraf_lt.c
 +++ b/tests/unigraf/unigraf_lt.c
-@@ -181,19 +181,34 @@ int igt_main()
- 			       UNIGRAF_RATE_5_4_GHZ,
- 			       UNIGRAF_RATE_8_10_GHZ};
- 		int current_rate;
--		int max_supported_rate = 0;
+@@ -38,7 +38,7 @@ static void init_output_and_display_pattern(igt_display_t *display, igt_output_t
+ 	igt_crtc_t *crtc;
+ 	struct igt_fb fb;
+ 	igt_plane_t *primary;
+-	drmModeModeInfo *mode = NULL;
++	drmModeModeInfo mode = {};
+ 	int fb_id;
+ 	int retries = 10;
+ 
+@@ -51,36 +51,28 @@ static void init_output_and_display_pattern(igt_display_t *display, igt_output_t
+ 		/* Force an active hardware probe instead of a cached one */
+ 		drmModeConnector *conn = drmModeGetConnector(display->drm_fd, output->id);
+ 
+-		if (conn && conn->count_modes > 0) {
+-			/* Found dynamically probed modes! Update the output config */
+-			drmModeFreeConnector(output->config.connector);
+-			output->config.connector = conn;
 -
--		output = igt_output_from_connector(&display, connector);
--		if (output)
--			max_supported_rate = igt_dp_get_max_supported_rate(drm_fd, output);
-+		/* volatile: updated inside igt_dynamic_f(), which can longjmp out */
-+		volatile int max_supported_rate = 0;
-+		volatile bool output_enabled = false;
+-			/* DO NOT call igt_output_refresh here! It would free our probed
+-			 * connector and replace it with drmModeGetConnectorCurrent. */
+-			mode = &conn->modes[0];
+-			if (mode && mode->hdisplay > 0)
+-				break;
+-		} else if (conn) {
+-			drmModeFreeConnector(conn);
+-		}
++		if (conn && conn->count_modes > 0)
++			mode = conn->modes[0];
++		drmModeFreeConnector(conn);
++		if (mode.hdisplay > 0)
++			break;
  
- 		for (i = 0; i < ARRAY_SIZE(rates); i++) {
- 			igt_dynamic_f("unigraf-dp-link-rate-%d", rates[i]) {
-+				output = igt_output_from_connector(&display, connector);
-+				igt_assert(output);
-+				if (!max_supported_rate) {
-+					int rate = igt_dp_get_max_supported_rate(drm_fd, output);
-+
-+					igt_assert_lt(0, rate);
-+					max_supported_rate = rate;
-+				}
- 				igt_require_f(max_supported_rate >= unigraf_rate_to_kbs(rates[i]),
- 					      "Host port physically caps below test rate bounds (Host: %d, Test: %d)\n",
- 					      max_supported_rate, unigraf_rate_to_kbs(rates[i]));
+ 		igt_info("Waiting for connector modes to repopulate after HPD pulse... (%d)\n",
+ 			 retries);
+ 		sleep(1);
+ 	}
  
- 				unigraf_reset();
-+				if (!output_enabled) {
-+					/*
-+					 * Enable the output before the first HPD pulse so the
-+					 * driver stays active for long-HPD link-param resets.
-+					 */
-+					init_output_and_display_pattern(&display, output);
-+					output_enabled = true;
-+				}
-+
- 				unigraf_set_max_link_rate(rates[i]);
- 				unigraf_hpd_pulse(1000000);
- 				igt_display_require_output(&display);
-@@ -220,6 +235,7 @@ int igt_main()
- 		igt_display_require_output(&display);
- 		output = igt_output_from_connector(&display, connector);
- 		igt_assert(output);
-+		init_output_and_display_pattern(&display, output);
+-	igt_assert(mode);
++	igt_assert(mode.hdisplay > 0);
  
- 		/* Get initial link parameters */
- 		current_rate = igt_dp_get_current_link_rate(drm_fd, output);
+ 	igt_output_set_crtc(output, 0);
+ 	crtc = igt_get_crtc_for_output(display, output);
+ 	igt_output_set_crtc(output, crtc);
+ 
+-	igt_info("Final Mode: %dx%d\n", mode->hdisplay, mode->vdisplay);
++	igt_info("Final Mode: %dx%d\n", mode.hdisplay, mode.vdisplay);
+ 
+ 	/* Create a framebuffer with a solid color pattern */
+-	fb_id = igt_create_color_pattern_fb(display->drm_fd, mode->hdisplay,
+-					    mode->vdisplay, DRM_FORMAT_XRGB8888,
++	fb_id = igt_create_color_pattern_fb(display->drm_fd, mode.hdisplay,
++					    mode.vdisplay, DRM_FORMAT_XRGB8888,
+ 					    DRM_FORMAT_MOD_LINEAR, 0, 0, 0, &fb);
+ 	igt_assert(fb_id > 0);
+ 
+@@ -88,9 +80,9 @@ static void init_output_and_display_pattern(igt_display_t *display, igt_output_t
+ 
+ 	igt_assert(primary);
+ 
+-	igt_plane_set_size(primary, mode->hdisplay, mode->vdisplay);
++	igt_plane_set_size(primary, mode.hdisplay, mode.vdisplay);
+ 	igt_plane_set_fb(primary, &fb);
+-	igt_output_override_mode(output, mode);
++	igt_output_override_mode(output, &mode);
+ 
+ 	igt_display_commit2(display, COMMIT_ATOMIC);
+ 
+@@ -101,8 +93,8 @@ static void init_output_and_display_pattern(igt_display_t *display, igt_output_t
+ 	igt_plane_set_prop_value(primary, IGT_PLANE_FB_ID, fb.fb_id);
+ 	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_X, 0);
+ 	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_Y, 0);
+-	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_W, mode->hdisplay);
+-	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_H, mode->vdisplay);
++	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_W, mode.hdisplay);
++	igt_plane_set_prop_value(primary, IGT_PLANE_CRTC_H, mode.vdisplay);
+ 
+ 	/* Commit the changes atomically */
+ 	igt_display_commit_atomic(display, DRM_MODE_ATOMIC_ALLOW_MODESET, NULL);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
