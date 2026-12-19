@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A40606A32F
-	for <igt-dev@archiver.kernel.org>; Sat, 19 Dec 2026 13:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006FE606A32F
+	for <igt-dev@archiver.kernel.org>; Sat, 19 Dec 2026 13:56:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PRIwwTBp
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qk71oMc9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF4FA10E79D;
-	Sat, 19 Dec 2026 13:54:59 +0000 (UTC)
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 76F1D10E797
- for <igt-dev@lists.freedesktop.org>; Sat, 19 Dec 2026 13:52:48 +0000 (UTC)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-5603f5a58ddso42119401cf.1
- for <igt-dev@lists.freedesktop.org>; Sat, 19 Dec 2026 05:52:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AA9A210E797;
+	Sat, 19 Dec 2026 13:56:02 +0000 (UTC)
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 74E2910E774
+ for <igt-dev@lists.freedesktop.org>; Sat, 19 Dec 2026 13:52:47 +0000 (UTC)
+Received: by mail-qk1-f198.google.com with SMTP id
+ af79cd13be357-9308eafb465so806805985a.2
+ for <igt-dev@lists.freedesktop.org>; Sat, 19 Dec 2026 05:52:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797688367; x=1798293167;
+ d=google.com; s=20260707; t=1797688366; x=1798293166;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=sb/CvjjHXMUfy0VSqT0cw6pspqwJJ1mK/iZrmlHUFTE=;
- b=PRIwwTBpf+R2tcvZ7oVVl6KzhYszKO4C3nOtj3QRFiwGL16830NUW0H+j1jgh8eqYQ
- uES4r3peMIodEMGDBACbD9SOOupCf99whCnGzfsLXQe/lsr0ll+M0H/uWStsXK8DhOaj
- 8ah38OZC/0BtGial0ZNiPgd2l5K4uVGsg3POt2m7IrABBWsxj+dEE/mwh+FPI3hjzDyD
- Tna6ARvOqsFsmIt6UNMXwGGM4H9VoTeie3083Ei44BPuacaXTNm8hlQM43hS7BPMGPH1
- 3qbyfL7N5wefUJr1z6N0G3IveHUDrMMwKJaiqkRv58i3Qc5vrd/kACFkiCfm/exqFdFG
- gnRQ==
+ :content-type; bh=SNgoUhX49TAT4POH6+0lun8dhCyYeoZin72Q1/x9AtI=;
+ b=Qk71oMc9A2bX/IQFcw0RJktLk3Y+HWrYhY3G0lMgr1qRoTOm9t4mRlEPzA/R2zPgAS
+ Q0iOKIcBnRklFBVG5qKGfQyMJ4vLnpE3nAUexDhtIHyw7nFk84sg7OvSTjJoBM6DepHP
+ TJRABNikGDx6IMZqNBymNyN4NVLPIvqr9ICsKPjgQSlYo9sGmsSd4C3myoz2wtxPFJpq
+ Ef0jGyOczXcMvKqWFyrnSeP9ycjruZtXRzq1EDTXONtfNkXb59yLLlXGNn1BUaXG/5Kn
+ ESjqqRFz+PN3avqw8nzBHx0x7XxzdWAWJHQQaplDnQoKhoah2OQ7n/mTRhXRjW8ocajs
+ uJjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797688367; x=1798293167;
+ d=1e100.net; s=20260707; t=1797688366; x=1798293166;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=sb/CvjjHXMUfy0VSqT0cw6pspqwJJ1mK/iZrmlHUFTE=;
- b=fcrxV27qrFZJ9uN6BBlXsJFxkU6I7IWV4MPl+7GlBmw198n1Y/Yfuavxu38iHkblc0
- rjMKcF+zXeTm5WVMMFYeXh9L7Gok/qOOhvq0tXhvfYSp3ZSSPYuMD//EHLeWsy7bRshI
- dVm1tuKFxFU7kk7A1v5dewnTUKYFBGBkZKDJpBhRp/Um57uER7url7/i2nuJdT40sYSn
- /GahNnHMwjNDUeg8SJt2ncDgdZiOTYLLT5ACP5wjNJQUf9GDAxL5L7PQuOSQgfoOG+U1
- vTgaDiKwsNSjZaLnMrsHXru1MBLd2k5fE9cwG+q8o/to/BO6loBsaKZqRO5S/G4/Lnvy
- yZiA==
+ bh=SNgoUhX49TAT4POH6+0lun8dhCyYeoZin72Q1/x9AtI=;
+ b=2aywuK8BoyKihVbnoe39S5omxMdPuML0AcXWouHi/c/RDlrMu4aYFPRIF8EwGv1fmZ
+ cOBWKAQzCG/bhlfk4rCXrePZzw15Jq2UOVyh3nuX3BnOxufcvI4LuHvTc2WHNRhNk2LE
+ ZMvvUeK9XosGVHwHLpw6dUTRRADqDPIU7dk6GD5HuxZbfXy7p2A35xpJmkLf/JX7bbU6
+ KOjmQ2jTGK/y0xAR86/mztVBwEyt5cIyR/hN6hjT3/Y1Fj4ofkR36bI84yDI8tFKEur8
+ jwWaOFmWMXLV7+d7J+cVPtFv4a1EmK410jOt1JhlGNtixRej7ngIJQwu/5ipqlovqnvM
+ EAwQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFLOf0YEaREQ1laiWzPau7G7lYGZ+j0Br9qq6RQRYtme4tIiUsgN5dJJjMyTn1fKmwoYmmKEhMD@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEhn9rcXafkrLsNVFUeLVqeJRtY5FcqYZJFKOD0YYeRgG3gtwmM
- SQfhkICsftkQ/79xXmqNJVMITHZiEYFWGoUT4r/PxkkMaJEb1uj8w9v14m719V88kAOJORb6Bub
- lda+mo5JYV7qrECHaQ3KP5Q==
-X-Received: from qtcoz5-n2.prod.google.com
- ([2002:a05:622a:e3c5:20b0:55a:2bce:723])
+ AL+hErFBvZFmV66BtXPhQgUudQBFPimwCMeJG8KZFE0CSphqEUm0VW2U3G3Mwff/RoQ2LAr8VPv5kHwp@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHgAbJk/vFEKd4vlqL+3O0hvyWLtRUusBjwXeFvi4j+vlYeyrOo
+ OeFbgxA0x5tXg0Vvq+BX0zCRM89Pc29Q8Xf7MHlXWmgl/KUq+8ZtGEbpDAjR9/LWNbUbu5xTte1
+ GwZYGLbSst7wwU4iBFssWbA==
+X-Received: from qkbbp8.prod.google.com ([2002:a05:620a:4588:b0:94d:a7f3:c56c])
  (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
- 2002:ac8:5dd1:0:b0:54f:783a:f8d2 with SMTP id
- d75a77b69052e-5606a72c190mr31558001cf.62.1797688367041; 
- Sat, 19 Dec 2026 05:52:47 -0800 (PST)
-Date: Sat, 19 Dec 2026 08:52:46 -0500
-In-Reply-To: <20260731-b4-unigraf-hdcp-v1-3-495df88ebbbd@google.com>
+ 2002:a05:620a:aa02:b0:949:710e:2ccc with SMTP id
+ af79cd13be357-9520c32452emr151345885a.77.1797688366263; 
+ Sat, 19 Dec 2026 05:52:46 -0800 (PST)
+Date: Sat, 19 Dec 2026 08:52:44 -0500
+In-Reply-To: <20260731-b4-unigraf-hdcp-v1-2-495df88ebbbd@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20260731-b4-unigraf-hdcp-v1-0-495df88ebbbd@google.com>
- <20260731-b4-unigraf-hdcp-v1-3-495df88ebbbd@google.com>
+ <20260731-b4-unigraf-hdcp-v1-2-495df88ebbbd@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261219135246.1626057-1-markyacoub@google.com>
-Subject: Re: [PATCH i-g-t 3/4] tests/kms_content_protection: Enable HDCP for
- unigraf if available
+Message-ID: <20261219135244.1625351-1-markyacoub@google.com>
+Subject: Re: [PATCH i-g-t 2/4] lib/unigraf: Add HDCP management
 From: Mark Yacoub <markyacoub@google.com>
 To: louis.chauvet@bootlin.com, igt-dev@lists.freedesktop.org
-Cc: Mark Yacoub <markyacoub@google.com>, thomas.petazzoni@bootlin.com
+Cc: Mark Yacoub <markyacoub@google.com>, thomas.petazzoni@bootlin.com, 
+ fomys <fomys@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,44 +85,46 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Louis,
 
-On Fri, Jul 31, 2026 at 08:21:56PM +0200, Louis Chauvet wrote:
-> +#ifdef HAVE_UNIGRAF
-> +#include "unigraf/unigraf.h"
-> +#endif
->  /**
->   * SUBTEST: lic-type-0
+On Fri, Jul 31, 2026 at 08:21:55PM +0200, Louis Chauvet wrote:
+> @@ -549,9 +549,10 @@ void unigraf_reset(void)
+>  	unigraf_set_mst_stream_count(1);
+>  	unigraf_set_sst();
+>  	unigraf_load_default_edid();
+> -	unigraf_hpd_assert();
+>  	unigraf_set_max_lane_count(4);
+>  	unigraf_set_max_link_rate(UNIGRAF_RATE_8_10_GHZ);
+> +	unigraf_enable_hdcp();
+> +	unigraf_hpd_assert();
+>  }
 
-Nit: add a blank line between `#endif` and `/**`.
+Aside from the `From:` / `Signed-off-by:` mismatch you already caught,
+enabling HDCP inside `unigraf_reset()` looks risky for other Unigraf users.
 
-> @@ -769,6 +772,11 @@ test_content_protection(enum igt_commit_style commit_style, int content_type)
->  	int hdcp_panel_count;
->  	int i;
->  
-> +#ifdef HAVE_UNIGRAF
-> +	if (content_type == HDCP_CONTENT_TYPE_1 && unigraf_open_device(data.drm_fd))
-> +		unigraf_enable_hdcp();
-> +#endif
+`unigraf_reset()` runs during `unigraf_open_device()` (via
+`igt_display_require()`) and in `unigraf_lt`, so every Unigraf test would now
+load HDCP production keys by default. As your doc comment notes below, loading
+production keys disables recording features on the UCD (and on UCD-500 masks
+captured frames to solid blue), which breaks capture and potentially Unigraf
+CRC reads for non-HDCP tests.
+
+Could we keep `unigraf_reset()` with HDCP disabled (or call
+`unigraf_disable_hdcp()` there) and opt into HDCP only in
+`kms_content_protection`?
+
+> +void unigraf_enable_hdcp(void)
+> +{
+> +	unigraf_write_u32(TSI_HDCP_2X_COMMAND_W, H2_SINK_LOAD_PROD_KEYS);
+> +	unigraf_write_u32(TSI_HDCP_2X_COMMAND_W, H2_SINK_SET_CAPABLE);
+> +}
 > +
+> +/**
+> + * unigraf_disable_hdcp - Disable HDCP support
+> + */
+> +void unigraf_disable_hdcp(void)
+> +{
+> +	unigraf_write_u32(TSI_HDCP_2X_COMMAND_W, H2_SINK_CLEAR_CAPABLE);
+> +}
 
-With patch 2 enabling HDCP inside `unigraf_reset()`, `igt_display_require()`
-already opened the device and enabled HDCP before this runs, so
-`unigraf_open_device()` here returns early and `unigraf_enable_hdcp()` just
-reloads keys.
-
-If we move HDCP opt-in out of `unigraf_reset()` into `kms_content_protection`
-(see reply on patch 2), this hook becomes the real entry point, and a few gaps
-show up:
-
-- Checking `content_type == HDCP_CONTENT_TYPE_1` leaves all Type-0 subtests
-  (`atomic`, `legacy`, `lic-type-0`, etc.) and `dp-mst-*` subtests skipping on
-  Unigraf. (We confirmed `atomic` skips on our UCD-500 rig.) Should we enable
-  HDCP for both Type-0 and Type-1, and cover MST too? Note also that
-  `output_hdcp_capable()` checks `sink_hdcp_capable()` ("HDCP1.4") for Type-0,
-  while `unigraf_enable_hdcp()` currently only configures HDCP 2.x.
-- Calling `unigraf_open_device()` inside `test_content_protection()` happens
-  after `igt_display_require()` and `create_fbs()` already ran in the global
-  fixture, so `data.display` won't probe a newly attached Unigraf output.
-
-Opening Unigraf optionally (without failing if absent) and enabling HDCP in
-`igt_fixture()` right before `igt_display_require()`, then disabling it in the
-cleanup fixture, would cover both SST Type-0/Type-1 and MST cleanly.
+In `unigraf_disable_hdcp()`, could you also send `H2_SINK_UNLOAD_KEYS`
+(already defined in `TSI_types.h`) after `H2_SINK_CLEAR_CAPABLE`? Otherwise
+disabling HDCP leaves production keys loaded and recording stays disabled.
