@@ -2,58 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB59606A31A
-	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 09:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B84E9606A332
+	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 09:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AU0TKP4e
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A5KH01zn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3E5510F47F;
-	Mon, 21 Dec 2026 09:23:21 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 213E410F489
- for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 09:22:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7047510E8B8;
+	Mon, 21 Dec 2026 09:27:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01EEA10F49B
+ for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 09:25:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797844934; x=1829380934;
+ t=1797845151; x=1829381151;
  h=from:to:cc:subject:in-reply-to:references:date:
  message-id:mime-version;
- bh=c0/D5t2DA2Tmlij6K8N6V3QWSQ6Sg5I0t382pEwKmPk=;
- b=AU0TKP4eWT6kXZaBx14fU/O+UhUTRt1k6u2tEAWS+Qx+HmKkagnYXk6Q
- uZSiq6duWomQ6h3lGydUGUMOBOodDcsdm7S8f6voLbxq2BgrQKY8HK//9
- 6QTTQydbX0tfbllzPYZlO3rrfsXdqw9yKIwI7B20V22Fc6+eTzGOSTdQA
- mqNxwDHBZi9CY32kPRaT8BhbrlS2WfJbmagmcYEj8TjqwBFIlMPgWtUjb
- mPzYUDhTf1Mo3/aMmo+9JSer/QilxLHLUWLp5Mi5zP+wE07EbUkCj8HQM
- +rLN7akWwCv6KIsKbruZUKHw9niuK/wWk/zEdimeOZO3Hi4/J+0iwAazT Q==;
-X-CSE-ConnectionGUID: dCCBdjb5RWuPZEnqy4btrA==
-X-CSE-MsgGUID: lDQhjdJkQiGfAajPHhYedw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6948407"
+ bh=HvJCmB+p8EPg5Juhvtqx4tLEIv+yqC34Far11gewR5M=;
+ b=A5KH01znt0eRwUzOCoakqmkmNEHbrNjIuVEwZHSNszp6X8zyMH/Vmehd
+ kc2QjJxkaGtwOOtTD9iLTMuSszmeevtmqB49HblfYrm5UZcenre7kLAFn
+ fxAHE/9KJxwtuXQMdBQhxlupwWgLxefNowLnJ0Orgppjbnfgq09+Gvca6
+ DhnjZkgXVShDkBOv6Zsyts6GunGRdqNXbZyfrWTIsfCVTlqzStX9qseg8
+ OLlj9qiUuX4VZfiZlTRAo2aNMJ8YddBhPLnOPsbb0FF+DdchhiTv6yA3G
+ KdenqWdqtlLtUPZRSMcIBJKrmpWNmRu87HiW55AF50GWtepSl2sM9L732 g==;
+X-CSE-ConnectionGUID: C1di5HwmRpOKF9tkWE5Nng==
+X-CSE-MsgGUID: geVJ4lotTNqXmGgVk6Px4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6787800"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6948407"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:22:14 -0800
-X-CSE-ConnectionGUID: yv+Bx6e0QLKrZFUs13PTbw==
-X-CSE-MsgGUID: dZeF+DuLRQeep1bbfvJEsw==
+   d="scan'208";a="6787800"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:25:51 -0800
+X-CSE-ConnectionGUID: 08DkNpQQTF+al0fGzbLyMw==
+X-CSE-MsgGUID: 7gnudnWbR4ebaUXTUqaChg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18775716"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18933457"
 Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
  ([10.245.245.119])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:22:12 -0800
+ 21 Dec 2026 01:25:48 -0800
 From: Jani Nikula <jani.nikula@intel.com>
-To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, Kunal Joshi
- <kunal1.joshi@intel.com>, Karthik B S <karthik.b.s@intel.com>, Swati
- Sharma <swati2.sharma@intel.com>
+To: Brett Brotherton <bbrotherton@google.com>, Mark Yacoub
+ <markyacoub@google.com>
+Cc: igt-dev@lists.freedesktop.org, Kunal Joshi <kunal1.joshi@intel.com>,
+ Karthik B S <karthik.b.s@intel.com>, Swati Sharma
+ <swati2.sharma@intel.com>, Kamil Konieczny
+ <kamil.konieczny@linux.intel.com>, Juha-Pekka Heikkila
+ <juhapekka.heikkila@gmail.com>
 Subject: Re: [PATCH i-g-t 2/5] tests/intel/kms_joiner_helper: Support
  non-Intel pipe assignment
-In-Reply-To: <20261218164323.1371258-3-markyacoub@google.com>
+In-Reply-To: <CAF60PtytX-8mfAnhxXfxUVx5p4Qit5ujY3=i-Q1D-XXNs0iVzw@mail.gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261218164323.1371258-1-markyacoub@google.com>
- <20261218164323.1371258-3-markyacoub@google.com>
-Date: Mon, 21 Dec 2026 11:22:09 +0200
-Message-ID: <8df6bb95a7eaf2752e4001d2f37c227dd1007100@intel.com>
+References: <20261218164323.1371258-3-markyacoub@google.com>
+ <CAF60PtytX-8mfAnhxXfxUVx5p4Qit5ujY3=i-Q1D-XXNs0iVzw@mail.gmail.com>
+Date: Mon, 21 Dec 2026 11:25:46 +0200
+Message-ID: <4bd9a6b7ec2192309360161851dd961b36f8f5f9@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -68,232 +71,57 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026, Mark Yacoub <markyacoub@google.com> wrote:
-> igt_assign_pipes_for_outputs() calls get_required_pipes(), which
-> returns -1 on non-Intel devices and makes pipe assignment fail
-> unconditionally on non-Intel drivers. Non-Intel platforms do not use
-> Intel pipe joiner, so each output needs one pipe.
+On Fri, 18 Dec 2026, Brett Brotherton <bbrotherton@google.com> wrote:
+> On Fri, Dec 18, 2026 at 8:43 AM Mark Yacoub <markyacoub@google.com> wrote:
+>>
+>> +		idx = num_outputs - 1;
+>> +		for (start = 0; start < n_pipes; start++) {
+>> +			if (owner[start] < 0)
+>> +				continue;
+>> +
+>> +			out = outputs[owner[start]];
+>> +			igt_info("Assigning pipe %s to output %s\n",
+>> +				 kmstest_pipe_name(start), out->name);
+>> +			igt_output_set_crtc(out, igt_crtc_for_pipe(out->display, start));
+>> +			if (!igt_output_is_connected(out))
+>> +				goto fail;
+>> +			*used_pipes_mask |= BIT(start);
+>> +		}
+>> +		return true;
 >
-> Add bipartite single-pipe matching on non-Intel devices so outputs are
-> assigned to distinct CRTCs that each connector can drive, check
-> igt_crtc_connector_valid() on the Intel path as well, fail cleanly if
-> an output disconnects during CRTC binding, and unwind partial CRTC
-> assignments and pipe masks on failure.
+> Checked this against lib/igt_kms.c: igt_assign_crtcs_for_outputs()
+> walks all connected outputs and cannot assign a caller-specified
+> subset or honor used_pipes_mask/valid_pipes_mask, so a local subset
+> matcher here makes sense. The fail: unwind also safely clears
+> pending_crtc, CRTC_MODE_ID, CRTC_ACTIVE, and used_pipes_mask even when
+> an MST output disconnects during igt_output_set_crtc().
 >
-> Cc: Kunal Joshi <kunal1.joshi@intel.com>
-> Cc: Karthik B S <karthik.b.s@intel.com>
-> Cc: Swati Sharma <swati2.sharma@intel.com>
-> Cc: Jani Nikula <jani.nikula@intel.com>
-> Signed-off-by: Mark Yacoub <markyacoub@google.com>
-> ---
->  tests/intel/kms_joiner_helper.c | 101 ++++++++++++++++++++++++++++----
->  1 file changed, 91 insertions(+), 10 deletions(-)
+> nit: On the non-Intel fail path, setting idx = num_outputs - 1 causes
+> fail: to call igt_output_set_crtc(outputs[i], NULL) even for outputs
+> in outputs[] that were not bound yet (which triggers an extra
+> igt_output_refresh() on them). Harmless after igt_display_reset() in
+> kms_mst, though unwinding only the already-bound slots would avoid
+> touching unbound outputs.
 >
-> diff --git a/tests/intel/kms_joiner_helper.c b/tests/intel/kms_joiner_helper.c
-> index 361680304..9e081df04 100644
-> --- a/tests/intel/kms_joiner_helper.c
-> +++ b/tests/intel/kms_joiner_helper.c
-> @@ -17,9 +17,6 @@ static int get_required_pipes(int drm_fd, igt_output_t *output)
->  	int max_dotclock;
->  	drmModeModeInfo mode;
->  
-> -	if (!is_intel_device(drm_fd))
-> -		return -1;
-> -
->  	max_dotclock = igt_get_max_dotclock(drm_fd);
->  
->  	is_ultra = ultrajoiner_mode_found(drm_fd,
-> @@ -49,18 +46,25 @@ static int get_required_pipes(int drm_fd, igt_output_t *output)
->  static int find_consecutive_pipes(int n_pipes,
->  				  uint32_t available_pipes_mask,
->  				  uint32_t master_pipes_mask,
-> +				  igt_output_t *output,
->  				  int count)
->  {
->  	int i = 0, pipe_idx = 0;
->  	bool can_use;
->  
->  	for (int start = 0; start < n_pipes; start++) {
-> +		igt_crtc_t *crtc;
-> +
->  		if (((start + count) - 1) >= n_pipes)
->  			break;
->  
->  		if ((count > 1) && (!(BIT(start) & master_pipes_mask)))
->  			continue;
->  
-> +		crtc = igt_crtc_for_pipe(output->display, start);
-> +		if (!crtc || !igt_crtc_connector_valid(crtc, output))
-> +			continue;
-> +
->  		can_use = true;
->  		for (i = 0; i < count; i++) {
->  			pipe_idx = start + i;
-> @@ -75,6 +79,33 @@ static int find_consecutive_pipes(int n_pipes,
->  	return -1;
->  }
->  
-> +/*
-> + * Augmenting-path step of a 1:1 output-to-pipe matching: find a free valid
-> + * pipe for outputs[idx], moving earlier outputs to other pipes if needed.
-> + * owner[pipe] holds the index of the output using that pipe, or -1.
-> + */
-> +static bool match_output_to_pipe(igt_output_t **outputs, int idx, int n_pipes,
-> +				 uint32_t available_pipes_mask, int *owner,
-> +				 uint32_t *visited)
-> +{
-> +	for (int pipe = 0; pipe < n_pipes; pipe++) {
-> +		igt_crtc_t *crtc = igt_crtc_for_pipe(outputs[idx]->display, pipe);
-> +
-> +		if (!(BIT(pipe) & available_pipes_mask) || (*visited & BIT(pipe)) ||
-> +		    !crtc || !igt_crtc_connector_valid(crtc, outputs[idx]))
-> +			continue;
-> +
-> +		*visited |= BIT(pipe);
-> +		if (owner[pipe] < 0 ||
-> +		    match_output_to_pipe(outputs, owner[pipe], n_pipes,
-> +					 available_pipes_mask, owner, visited)) {
-> +			owner[pipe] = idx;
-> +			return true;
-> +		}
-> +	}
-> +	return false;
-> +}
-> +
->  static enum hardware_pipe get_next_master_pipe(uint32_t pipe_mask)
->  {
->  	int i;
-> @@ -123,10 +154,12 @@ void igt_set_all_master_pipes_for_platform(igt_display_t *display, uint32_t *mas
->   * @valid_pipes_mask: bitmask of valid (non-fused) pipes
->   *
->   * Assign pipes to outputs based on the number of required pipes.
-> - * This function will assign 1, 2, or 4 consecutive pipes to each output.
-> + * On Intel this assigns 1, 2, or 4 consecutive pipes to each output; on other
-> + * drivers it assigns one pipe per output that the connector can drive.
->   * It will also mark the used pipes in the bitmask.
->   *
-> - * Returns: true if all outputs can be assigned successfully; false otherwise.
-> + * Returns: true if all outputs can be assigned successfully; false otherwise,
-> + * leaving @used_pipes_mask unchanged.
->   */
->  bool igt_assign_pipes_for_outputs(int drm_fd,
->  				  igt_output_t **outputs,
-> @@ -138,25 +171,63 @@ bool igt_assign_pipes_for_outputs(int drm_fd,
->  {
->  	int i = 0, idx  = 0, needed = 0, start = 0;
->  	uint32_t available_pipes_mask = 0;
-> +	uint32_t orig_used_pipes_mask = *used_pipes_mask;
->  	enum hardware_pipe mp = PIPE_NONE;
->  	igt_output_t *out;
->  
-> +	/* No joiner: one pipe per output, matched so asymmetric CRTC masks fit. */
-> +	if (!is_intel_device(drm_fd)) {
-> +		int owner[IGT_MAX_PIPES];
-> +
-> +		_Static_assert(IGT_MAX_PIPES <= 32,
-> +			       "visited mask requires IGT_MAX_PIPES <= 32");
-> +		igt_assert_lte(n_pipes, IGT_MAX_PIPES);
-> +		available_pipes_mask = (~(*used_pipes_mask)) & valid_pipes_mask;
-> +		for (i = 0; i < IGT_MAX_PIPES; i++)
-> +			owner[i] = -1;
-> +
-> +		for (idx = 0; idx < num_outputs; idx++) {
-> +			uint32_t visited = 0;
-> +
-> +			if (!match_output_to_pipe(outputs, idx, n_pipes,
-> +						  available_pipes_mask, owner,
-> +						  &visited)) {
-> +				igt_debug("Cannot allocate a pipe for output %s\n",
-> +					  outputs[idx]->name);
-> +				return false;
-> +			}
-> +		}
-> +
-> +		idx = num_outputs - 1;
-> +		for (start = 0; start < n_pipes; start++) {
-> +			if (owner[start] < 0)
-> +				continue;
-> +
-> +			out = outputs[owner[start]];
-> +			igt_info("Assigning pipe %s to output %s\n",
-> +				 kmstest_pipe_name(start), out->name);
-> +			igt_output_set_crtc(out, igt_crtc_for_pipe(out->display, start));
-> +			if (!igt_output_is_connected(out))
-> +				goto fail;
-> +			*used_pipes_mask |= BIT(start);
-> +		}
-> +		return true;
-> +	}
-> +
+> Reviewed-by: Brett Brotherton <bbrotherton@google.com>
 
-Oh, and the whole idea of a completely separate path for non-Intel is
-just plain wrong IMO. The test should be written in a way that
-non-joining is a valid case for all of it. Especially because there are
-Intel platforms that do not support joining.
+Any review is much appreciated, but did any of what I mentioned in my
+comments cross your mind? Or is this just LLM based review that doesn't
+take into account any higher level design or direction?
 
-This test is inside tests/intel/ subdir, why would it be run on
-non-Intel devices to begin with?
+Cc Kamil and Juha-Pekka, is it time to start writing repo specific
+AGENTS.md and skills for IGT?
 
 BR,
 Jani.
 
->  	for (idx = 0; idx < num_outputs; idx++) {
->  		igt_crtc_t *crtc;
->  
->  		out = outputs[idx];
->  		needed = get_required_pipes(drm_fd, out);
-> -		if (needed < 0)
-> -			return false;
->  
->  		available_pipes_mask = (~(*used_pipes_mask)) & valid_pipes_mask;
->  		start = find_consecutive_pipes(n_pipes, available_pipes_mask,
-> -				master_pipes_mask, needed);
-> +					       master_pipes_mask, out, needed);
->  
->  		if (start < 0) {
->  			igt_debug("Cannot allocate %d consecutive pipes for output %s\n",
->  					needed, out->name);
-> -			return false;
-> +			goto fail;
->  		}
->  
->  		igt_info("Assigning %d pipes [start=%s..%s] to output %s\n",
-> @@ -172,17 +243,27 @@ bool igt_assign_pipes_for_outputs(int drm_fd,
->  			if (mp == PIPE_NONE) {
->  				igt_debug("Failed to confirm master pipe for %s\n",
->  						out->name);
-> -				return false;
-> +				goto fail;
->  			}
->  			igt_debug("Using pipe %s as master.\n", igt_crtc_name(crtc));
->  		}
->  
->  		igt_output_set_crtc(out, crtc);
-> +		/* set_crtc re-reads the connector; an MST output may be gone */
-> +		if (!igt_output_is_connected(out))
-> +			goto fail;
->  
->  		for (i = 0; i < needed; i++)
->  			*used_pipes_mask |= BIT(start + i);
->  	}
->  	return true;
-> +
-> +fail:
-> +	/* Leave no output bound to a CRTC when the whole set cannot be assigned. */
-> +	for (i = 0; i <= idx; i++)
-> +		igt_output_set_crtc(outputs[i], NULL);
-> +	*used_pipes_mask = orig_used_pipes_mask;
-> +	return false;
->  }
->  
->  /**
 
 -- 
 Jani Nikula, Intel
