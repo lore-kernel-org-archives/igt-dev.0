@@ -2,63 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEEA0606A31A
-	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 09:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8193606A33E
+	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:56:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aDqk4xTW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyTz/xPJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D0B710E8C5;
-	Mon, 21 Dec 2026 09:48:11 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EAFA410E8C5
- for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 09:46:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 89D1210E16D;
+	Mon, 21 Dec 2026 12:56:44 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 35EE410E900
+ for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 12:55:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797846420; x=1829382420;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=5EgJZYWgu8HTzYoT8ONL7NEMfYXE6kQsObg4kEi0HpY=;
- b=aDqk4xTWxMMU+A4nl7mvHoM1OLSXrVGepsqLGlhuLdsChFRHvqChBnzT
- fSx1L1X8SuZ828POlHuDZJHv0+3rWWWZde1H/q9bAVyunrdNLpkJcTd/m
- y62PesBJz/jOZKs8TWcWuqC720PqTJxh4u2T+GsGLZM+9MSxzwdYmd04C
- 04Lif1F74QTMelTHNBbHJ1o5C/r2HXrASzrIoVcEJdouHNUVjK3bMgl7Q
- iLlNwLd/zIt6ZrboqM7D1lLWVO46EygHGY6MUrReIDSBSAbfmmjoOxxqT
- 8dDvCyS6r49c5fk9w5+Q/nReOzcqDnj/LpchOhpsHEkE91a462NIIcUTH g==;
-X-CSE-ConnectionGUID: c/rN4c8LRJCn39rdhPa2Ww==
-X-CSE-MsgGUID: foDHBsTqRrOaxziE338Gxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6892419"
+ t=1797857729; x=1829393729;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=6kkEQGbM2qmH1p6rvEqRWr61wr8VRYqcW71A2oNG8O4=;
+ b=QyTz/xPJ+Bu++CLr7cmqqYF7HN9xhqh5pgS1RVvVH9Dp1AzdxOPTlp4H
+ tdH5+d2VdIgQdP9/tXGU/cxbMrlbfUqG6zkJP2rrCzNrqNmKxlNXVgjxy
+ nr6Cwb61pvfIgenHvsqZAIpjOqgvgEm3csPhngOZAk90IfbOVccmM58N8
+ PkoimCu5/TyOLz5ZciOhHQ/yQO0Bm5kDSql0FRQPeOpEO/Bj6Ci/CgDes
+ WnVaPHkvNoYayfKcFyhTbHvnDV9wHvIcfxawEdoJzFktKkdnN8jJ5w9Fm
+ BHdf5ez8nBN4iBV9xsP62DTsIjFlL7X7vHNWL7sXF90A0TSgxq+tQd2Zf w==;
+X-CSE-ConnectionGUID: ku11iLqMQnWDcBZmz5LYtw==
+X-CSE-MsgGUID: Ipkj0SteTE+qwsJ9KqZQEw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6947221"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6892419"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:47:00 -0800
-X-CSE-ConnectionGUID: 7mkSjUssRFGpgN8DRRT1hQ==
-X-CSE-MsgGUID: LHyR7mEGT2STf7uQnlauuQ==
+   d="scan'208";a="6947221"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 04:55:28 -0800
+X-CSE-ConnectionGUID: obycDzg6TIWJoseRMw8YtQ==
+X-CSE-MsgGUID: XZ4+ESg2T82LBa5sbrt2rA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18942039"
-Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
- ([10.245.245.119])
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18510224"
+Received: from art-dev-395.igk.intel.com ([10.211.135.233])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:46:57 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
-Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, Kamil
- Konieczny <kamil.konieczny@linux.intel.com>, Juha-Pekka Heikkila
- <juhapekka.heikkila@gmail.com>, Bhanuprakash Modem
- <bhanuprakash.modem@gmail.com>, Karthik B S <karthik.b.s@intel.com>, Swati
- Sharma <swati2.sharma@intel.com>
-Subject: Re: [PATCH i-g-t 0/5] tests/kms_mst: Enable mst-suspend-read-crc on
- non-Intel drivers
-In-Reply-To: <20261220074417.3056022-1-markyacoub@google.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261218164323.1371258-1-markyacoub@google.com>
- <20261220074417.3056022-1-markyacoub@google.com>
-Date: Mon, 21 Dec 2026 11:46:54 +0200
-Message-ID: <6d8fc0c8918191957b10d4baf726602e11b2b3bc@intel.com>
+ 21 Dec 2026 04:55:26 -0800
+From: Jan Maslak <jan.maslak@intel.com>
+To: igt-dev@lists.freedesktop.org
+Cc: zbigniew.kempczynski@intel.com,
+	Jan Maslak <jan.maslak@intel.com>
+Subject: [PATCH i-g-t 0/7] lib/intel/genxml: Verify instruction lengths at
+ emit time
+Date: Mon, 21 Dec 2026 13:55:06 +0100
+Message-ID: <20261221125514.3986729-1-jan.maslak@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,56 +62,59 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026, Mark Yacoub <markyacoub@google.com> wrote:
-> Thanks for the review, Brett!
->
-> Both Xe.CI and i915.CI BAT + Full completed with no regressions from
-> this series (kms_mst@mst-suspend-read-crc remains SKIP on non-MST CI
-> hosts under its new path tests/kms_mst.c). Pushed all 5 patches to
-> master:
+When IGT emits a command from the wrong generation (for example, a
+10-dword Gen12.5 3DSTATE_DEPTH_BUFFER on Xe2, which expects 8 dwords),
+the mistake can lead to silent GPU hangs or simulator crashes.
 
-What?! WHAT?!?!?!
+This series adds lightweight runtime instruction-length verification
+generated directly from the genxml XML definitions, along with the
+rendercopy, packer, and decoder fixes uncovered along the way:
 
-Patches posted on a Friday before holiday season, after European/Indian
-working hours, reviewed by someone who so far has authored 0 commits in
-upstream IGT, and pushed on following Sunday.
+- Patches 1-2 fix existing rendercopy packet-length and null depth/stencil
+  programming issues on Gen12 and Gen12.5.
+- Patches 3-4 fix a generated packer overrun on commands whose 64-bit
+  field starts at the last dword, and fix decoder length masks,
+  truncation bounds, and strict per-gen dispatch.
+- Patches 5-6 generate a compact per-generation length table, verify
+  fixed-length commands in igt_genxml_emit(), and add a scoped
+  igt_genxml_emit_var() helper for variable-length commands.
+- Patch 7 adds CPU-only genxml unit tests under lib/tests/igt_genxml.c.
 
-Did it not occur to you that maybe you should wait for Intel developers
-to review code touching Intel specific tests before pushing? Or even
-give them a sliver of regular working hours chance of review?
+Jan Maslak (7):
+  lib/rendercopy: Fix stencil buffer and WM_HZ_OP packet lengths
+  lib/rendercopy: Set SURFTYPE_NULL and D32_FLOAT on null depth buffer
+  lib/intel/genxml: Prevent pack overrun past declared command length
+  lib/intel/genxml: Fix decoder length handling and per-gen dispatch
+  lib/intel/genxml: Add runtime instruction length verifier
+  lib/intel/genxml: Verify instruction length on emit
+  lib/tests: Add unit tests for genxml length verification
 
-The patches have a lot of people Cc'd, giving the false impression that
-their input was solicited and considered.
-
-I had a brief glance, and I didn't think the patches were ready. They
-make maintaining at least the tests/intel/ code harder. They add
-technical debt.
-
-I think they should be reverted and returned to the drawing board.
-
-Cc a bunch of maintainers.
-
-
-BR,
-Jani.
-
-
->
->   934bf53dfd29 lib/igt_kms: Keep fitting modes on -E2BIG and -ENAVAIL
->   04137ee121e2 tests/intel/kms_joiner_helper: Support non-Intel pipe assignment
->   530da566c733 tests/intel/kms_mst: Fit modes with primary planes attached
->   3de2bbeeda9e tests/intel/kms_mst: Skip MST subsets that cannot be set up
->   5f58939ec89e tests/kms_mst: Run the MST suspend test on non-Intel drivers
->
-> Thanks,
-> Mark
+ lib/intel/genxml/gen_decode_header.py |  71 +++--
+ lib/intel/genxml/gen_pack_header.py   |  38 ++-
+ lib/intel/genxml/gen_verify_table.py  | 193 ++++++++++++
+ lib/intel/genxml/igt_genxml.h         | 111 ++++++-
+ lib/intel/genxml/igt_genxml_decode.h  |  76 ++---
+ lib/intel/genxml/igt_genxml_defs.h    |  14 +-
+ lib/intel/genxml/igt_genxml_verify.c  | 167 ++++++++++
+ lib/intel/genxml/igt_genxml_verify.h  |  69 +++++
+ lib/intel/genxml/util.py              |  16 +
+ lib/meson.build                       |  38 ++-
+ lib/rendercopy_gen9.c                 | 157 +++++-----
+ lib/tests/igt_genxml.c                | 419 ++++++++++++++++++++++++++
+ lib/tests/meson.build                 |   7 +-
+ 13 files changed, 1205 insertions(+), 171 deletions(-)
+ create mode 100644 lib/intel/genxml/gen_verify_table.py
+ create mode 100644 lib/intel/genxml/igt_genxml_verify.c
+ create mode 100644 lib/intel/genxml/igt_genxml_verify.h
+ create mode 100644 lib/tests/igt_genxml.c
 
 -- 
-Jani Nikula, Intel
+2.43.0
+
