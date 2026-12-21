@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E36606A31A
-	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 09:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB59606A31A
+	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 09:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VxQh5U0r
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AU0TKP4e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 115D210E6B2;
-	Mon, 21 Dec 2026 09:19:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D064B10F450
- for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 09:17:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3E5510F47F;
+	Mon, 21 Dec 2026 09:23:21 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 213E410F489
+ for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 09:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797844673; x=1829380673;
+ t=1797844934; x=1829380934;
  h=from:to:cc:subject:in-reply-to:references:date:
  message-id:mime-version;
- bh=AGhhW+aBsNDqaXYvGt9JlMoxTWNabK093apJ09vJJGU=;
- b=VxQh5U0r23QY2i0qePjdekn330UZil5X/Ma+uOLULNbkshmnjEPyZtgr
- cm/SbbWVTasd4TdcmeKOQJPPQpBga3QqyGQzJ6Ocn2BcA+Hrlez+WqqE9
- kKqViOn4IAAUCn3eAJk6wMCJ82RhI3d7yyaSKvboZR/HUBuuLeJXH/U8u
- hF97IikG0Exs8VGeJJmDCCd8j0acXxjMQURYncuEjMsJzbLFcgi3a/yFY
- Nt7VzuB1CFleko+OcoygIzv77t0dANRNWQSJxThmO70T+7C6ZZHvvurGB
- x56PRCfRKrmGbYWqX+e5lN1nX8H1A7Rmk1JKnYKYnJQ2Cl0DvE4fdXc/b A==;
-X-CSE-ConnectionGUID: cPY2PljyQl+AygvnnfmZyA==
-X-CSE-MsgGUID: YaeNz/wgRKC+Alas07G2mQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="7058010"
+ bh=c0/D5t2DA2Tmlij6K8N6V3QWSQ6Sg5I0t382pEwKmPk=;
+ b=AU0TKP4eWT6kXZaBx14fU/O+UhUTRt1k6u2tEAWS+Qx+HmKkagnYXk6Q
+ uZSiq6duWomQ6h3lGydUGUMOBOodDcsdm7S8f6voLbxq2BgrQKY8HK//9
+ 6QTTQydbX0tfbllzPYZlO3rrfsXdqw9yKIwI7B20V22Fc6+eTzGOSTdQA
+ mqNxwDHBZi9CY32kPRaT8BhbrlS2WfJbmagmcYEj8TjqwBFIlMPgWtUjb
+ mPzYUDhTf1Mo3/aMmo+9JSer/QilxLHLUWLp5Mi5zP+wE07EbUkCj8HQM
+ +rLN7akWwCv6KIsKbruZUKHw9niuK/wWk/zEdimeOZO3Hi4/J+0iwAazT Q==;
+X-CSE-ConnectionGUID: dCCBdjb5RWuPZEnqy4btrA==
+X-CSE-MsgGUID: lDQhjdJkQiGfAajPHhYedw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6948407"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="7058010"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:17:52 -0800
-X-CSE-ConnectionGUID: 9veKdierTvyYrtfBDvHd7w==
-X-CSE-MsgGUID: /u+d1vvQTdGYn6MoWqCjPg==
+   d="scan'208";a="6948407"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 21 Dec 2026 01:22:14 -0800
+X-CSE-ConnectionGUID: yv+Bx6e0QLKrZFUs13PTbw==
+X-CSE-MsgGUID: dZeF+DuLRQeep1bbfvJEsw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="19193734"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18775716"
 Received: from slindbla-desk.ger.corp.intel.com (HELO localhost)
  ([10.245.245.119])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 01:17:50 -0800
+ 21 Dec 2026 01:22:12 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: Mark Yacoub <markyacoub@google.com>, igt-dev@lists.freedesktop.org
 Cc: bbrotherton@google.com, Mark Yacoub <markyacoub@google.com>, Kunal Joshi
@@ -52,8 +52,8 @@ Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 References: <20261218164323.1371258-1-markyacoub@google.com>
  <20261218164323.1371258-3-markyacoub@google.com>
-Date: Mon, 21 Dec 2026 11:17:48 +0200
-Message-ID: <5843cbf0880d80644384e66f23b12d7564d5f36d@intel.com>
+Date: Mon, 21 Dec 2026 11:22:09 +0200
+Message-ID: <8df6bb95a7eaf2752e4001d2f37c227dd1007100@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -151,22 +151,6 @@ On Fri, 18 Dec 2026, Mark Yacoub <markyacoub@google.com> wrote:
 > +{
 > +	for (int pipe = 0; pipe < n_pipes; pipe++) {
 > +		igt_crtc_t *crtc = igt_crtc_for_pipe(outputs[idx]->display, pipe);
-
-Please do *not* use loops on pipes if it can be avoided.
-
-What's wrong with for_each_crtc() here? It'll skip the non-existent
-pipes for you for free.
-
-A lot of coffee, sweat and tears was put into making IGT (mostly)
-independent of "pipes", and I'd hate to see it slip it back. A pipe is
-largely an Intel hardware implementation detail. A joiner test does need
-to deal with them, yes, but it should be as isolated as possible.
-
-
-BR,
-Jani.
-
-
 > +
 > +		if (!(BIT(pipe) & available_pipes_mask) || (*visited & BIT(pipe)) ||
 > +		    !crtc || !igt_crtc_connector_valid(crtc, outputs[idx]))
@@ -248,6 +232,18 @@ Jani.
 > +		return true;
 > +	}
 > +
+
+Oh, and the whole idea of a completely separate path for non-Intel is
+just plain wrong IMO. The test should be written in a way that
+non-joining is a valid case for all of it. Especially because there are
+Intel platforms that do not support joining.
+
+This test is inside tests/intel/ subdir, why would it be run on
+non-Intel devices to begin with?
+
+BR,
+Jani.
+
 >  	for (idx = 0; idx < num_outputs; idx++) {
 >  		igt_crtc_t *crtc;
 >  
