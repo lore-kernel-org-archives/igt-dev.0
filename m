@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A7D606A333
-	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:57:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3447E606A31A
+	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 12:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MMvy62/Y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IQ9oJETE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A8CB10E900;
-	Mon, 21 Dec 2026 12:57:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D0C0210E14A;
+	Mon, 21 Dec 2026 12:58:53 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA45010E92F
- for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 12:55:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2287910E95A
+ for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 12:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797857730; x=1829393730;
+ t=1797857732; x=1829393732;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=WXeQEMapr+ui3ZyT/snQF+i7offTDSa1fwT80/VPer8=;
- b=MMvy62/YydDzEBZpu5E/khyMzr9sLDd+CBp/QyZMtnZVdpXTdsZ06/Gw
- lzwGg60gajVOt4xhNJMomYkdbGyKaY4QORGuDYN/DQxVZzBguQPbTONon
- DIZuG72Os48ThA77koesAPf1gBtlt85CBeYIIM3VrSbJj6l5h49mw0nB/
- 8QtNx2sHAtyAYoVe08pd+J4nGkFzkwiiyGbOl9eB+zH4c6ddWp36z6dFP
- fNyhvrk2SpQW0VH9pv2Q0Y0frqiCT399wkToR+atYPyv5zj5wMICWFq/s
- //6KU7ch0l+gI2NPTzL3NWMf0mG19nBuT91436u+HzbmSYm5BGRYLEHSH Q==;
-X-CSE-ConnectionGUID: NLipPzQkT2aObsG9C6DLIQ==
-X-CSE-MsgGUID: IHJSrxZ2SPidf0LOFIM3xA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6947230"
+ bh=QkxmTkJPz4yip0w20r1swwXXmK/UO2G4cAG/5LYcXtU=;
+ b=IQ9oJETE0LviyUEGackHtF04wp/wd6U8V0uaCDMKBfDcrWjvzKqQoCOj
+ SDjNtDPqe2i81SRKhuqX4CB6qcUWzlMDaFS8swNvTmbqSf0hJFv4/mgzn
+ VedwedBKHj+X0vl4AkCAS54y15QnfzDRVqZwUlsq4rB83J5MN8p0EL1nE
+ FArNbrHhxfv5/VdcxPn2Odnwx+ouUdjBujXxvlLCYO5VlyIXbrC8q0AMT
+ ALUaEBOpx4MbSnBtgptHlFhpmi1jigIyLwxNmK0CE68IiU1rrVJu9QQwV
+ UBFzzsgVjpHlGJtPjUdVid5SRA/osvdPyE0XyFAH8ZaS0WbZKSioNwT+q g==;
+X-CSE-ConnectionGUID: gx5r9aTsR5ycD6kqMcj2bg==
+X-CSE-MsgGUID: +9qJ/X7bTyqs6bxq7/Lbhw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6947242"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6947230"
+   d="scan'208";a="6947242"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 04:55:29 -0800
-X-CSE-ConnectionGUID: pAHQiYUqSpWn3OW+U1WEXQ==
-X-CSE-MsgGUID: kwedjh8dR5WEMNu5CWjBog==
+ 21 Dec 2026 04:55:30 -0800
+X-CSE-ConnectionGUID: thpFrX0VTJqxbFCDVJq28w==
+X-CSE-MsgGUID: VDfLn4dDQ+CgEkuMoTDbFA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18510231"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18510238"
 Received: from art-dev-395.igk.intel.com ([10.211.135.233])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 04:55:28 -0800
+ 21 Dec 2026 04:55:29 -0800
 From: Jan Maslak <jan.maslak@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: zbigniew.kempczynski@intel.com,
 	Jan Maslak <jan.maslak@intel.com>
-Subject: [PATCH i-g-t 1/7] lib/rendercopy: Fix stencil buffer and WM_HZ_OP
- packet lengths
-Date: Mon, 21 Dec 2026 13:55:07 +0100
-Message-ID: <20261221125514.3986729-2-jan.maslak@intel.com>
+Subject: [PATCH i-g-t 2/7] lib/rendercopy: Set SURFTYPE_NULL and D32_FLOAT on
+ null depth buffer
+Date: Mon, 21 Dec 2026 13:55:08 +0100
+Message-ID: <20261221125514.3986729-3-jan.maslak@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221125514.3986729-1-jan.maslak@intel.com>
 References: <20261221125514.3986729-1-jan.maslak@intel.com>
@@ -71,101 +71,50 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gen12+ expects an 8-dword 3DSTATE_STENCIL_BUFFER with SURFTYPE_NULL when
-unused, and Gen12.5 expects a 6-dword 3DSTATE_WM_HZ_OP. Select those
-packets instead of the 5-dword Gen9 ones, use ibb->devid consistently,
-and assert that commands do not overwrite the state area.
+gen9_emit_depth() leaves SurfaceType and SurfaceFormat at 0, which are
+reserved values, and used the Gen9 layout on Gen12 even though Gen12
+moved SurfaceFormat from bits 20:18 to bits 26:24.
+
+Use GFX12_3DSTATE_DEPTH_BUFFER on Gen12 (below IP 12.50) and program
+SURFTYPE_NULL and D32_FLOAT (matching Mesa) when no depth buffer is
+bound.
 
 Signed-off-by: Jan Maslak <jan.maslak@intel.com>
 ---
- lib/rendercopy_gen9.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ lib/rendercopy_gen9.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/lib/rendercopy_gen9.c b/lib/rendercopy_gen9.c
-index d3f793fcc3..51d28588f7 100644
+index 51d28588f7..7e97d532a8 100644
 --- a/lib/rendercopy_gen9.c
 +++ b/lib/rendercopy_gen9.c
-@@ -933,8 +933,10 @@ gen9_emit_ds(struct intel_bb *ibb) {
+@@ -1047,14 +1047,26 @@ gen9_emit_depth(struct intel_bb *ibb)
  
- static void
- gen8_emit_wm_hz_op(struct intel_bb *ibb) {
--	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
-+	if (intel_gen(ibb->devid) >= 20) {
- 		igt_genxml_emit(ibb, GFX20_3DSTATE_WM_HZ_OP, hz) { }
-+	} else if (intel_graphics_ver(ibb->devid) >= IP_VER(12, 50)) {
-+		igt_genxml_emit(ibb, GFX125_3DSTATE_WM_HZ_OP, hz) { }
- 	} else {
- 		igt_genxml_emit(ibb, GFX9_3DSTATE_WM_HZ_OP, hz) { }
- 	}
-@@ -996,7 +998,7 @@ gen8_emit_ps(struct intel_bb *ibb, uint32_t kernel, bool fast_clear) {
- 		cps.MOCS = intel_get_wb_mocs(ibb->fd);
- 	}
- 
--	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
-+	if (intel_gen(ibb->devid) >= 20) {
- 		igt_genxml_emit(ibb, GFX20_3DSTATE_PS, ps) {
- 			ps.KernelStartPointer0 = kernel;
- 			ps.Kernel0Enable = true;
-@@ -1024,7 +1026,7 @@ gen8_emit_ps(struct intel_bb *ibb, uint32_t kernel, bool fast_clear) {
- 		blend.HasWriteableRT = true;
- 	}
- 
--	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
-+	if (intel_gen(ibb->devid) >= 20) {
- 		igt_genxml_emit(ibb, GFX20_3DSTATE_PS_EXTRA, extra) {
- 			extra.PixelShaderValid = true;
- 		}
-@@ -1047,7 +1049,7 @@ gen9_emit_depth(struct intel_bb *ibb)
+ 	if (intel_gen(ibb->devid) >= 20) {
  		igt_genxml_emit(ibb, GFX20_3DSTATE_DEPTH_BUFFER, db) {
++			db.SurfaceType = GFX20_SURFTYPE_NULL;
++			db.SurfaceFormat = GFX20_D32_FLOAT;
  			db.MOCS = mocs;
  		}
--	} else if (HAS_4TILE(ibb->devid)) {
-+	} else if (intel_graphics_ver(ibb->devid) >= IP_VER(12, 50)) {
+ 	} else if (intel_graphics_ver(ibb->devid) >= IP_VER(12, 50)) {
  		igt_genxml_emit(ibb, GFX125_3DSTATE_DEPTH_BUFFER, db) {
++			db.SurfaceType = GFX125_SURFTYPE_NULL;
++			db.SurfaceFormat = GFX125_D32_FLOAT;
++			db.MOCS = mocs;
++		}
++	} else if (intel_gen(ibb->devid) >= 12) {
++		igt_genxml_emit(ibb, GFX12_3DSTATE_DEPTH_BUFFER, db) {
++			db.SurfaceType = GFX12_SURFTYPE_NULL;
++			db.SurfaceFormat = GFX12_D32_FLOAT;
  			db.MOCS = mocs;
  		}
-@@ -1061,14 +1063,21 @@ gen9_emit_depth(struct intel_bb *ibb)
- 		hdb.MOCS = mocs;
+ 	} else {
+ 		igt_genxml_emit(ibb, GFX9_3DSTATE_DEPTH_BUFFER, db) {
++			db.SurfaceType = GFX9_SURFTYPE_NULL;
++			db.SurfaceFormat = GFX9_D32_FLOAT;
+ 			db.MOCS = mocs;
+ 		}
  	}
- 
--	igt_genxml_emit(ibb, GFX9_3DSTATE_STENCIL_BUFFER, sb) {
--		sb.MOCS = mocs;
-+	if (intel_gen(ibb->devid) >= 12) {
-+		igt_genxml_emit(ibb, GFX12_3DSTATE_STENCIL_BUFFER, sb) {
-+			sb.SurfaceType = GFX12_SURFTYPE_NULL;
-+			sb.MOCS = mocs;
-+		}
-+	} else {
-+		igt_genxml_emit(ibb, GFX9_3DSTATE_STENCIL_BUFFER, sb) {
-+			sb.MOCS = mocs;
-+		}
- 	}
- }
- 
- static void
- gen7_emit_clear(struct intel_bb *ibb) {
--	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20)
-+	if (intel_gen(ibb->devid) >= 20)
- 		return;
- 
- 	igt_genxml_emit(ibb, GFX9_3DSTATE_CLEAR_PARAMS, cp) {
-@@ -1079,7 +1088,7 @@ gen7_emit_clear(struct intel_bb *ibb) {
- static void
- gen6_emit_drawing_rectangle(struct intel_bb *ibb, const struct intel_buf *dst)
- {
--	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
-+	if (intel_gen(ibb->devid) >= 20) {
- 		igt_genxml_emit(ibb, GFX20_3DSTATE_DRAWING_RECTANGLE_FAST, dr) {
- 			dr.ClippedDrawingRectangleXMax = intel_buf_width(dst) - 1;
- 			dr.ClippedDrawingRectangleYMax = intel_buf_height(dst) - 1;
-@@ -1338,6 +1347,7 @@ void _gen9_render_op(struct intel_bb *ibb,
- 		gen12_emit_pxp_state(ibb, false, pxp_scratch_offset);
- 
- 	intel_bb_emit_bbe(ibb);
-+	igt_assert_lte(intel_bb_offset(ibb), (uint32_t)BATCH_STATE_SPLIT);
- 	intel_bb_exec(ibb, intel_bb_offset(ibb),
- 		      I915_EXEC_RENDER | I915_EXEC_NO_RELOC, false);
- 	dump_batch(ibb);
 -- 
 2.43.0
 
