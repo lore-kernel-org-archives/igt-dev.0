@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB927606A31A
-	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 13:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A6E606A31A
+	for <igt-dev@archiver.kernel.org>; Mon, 21 Dec 2026 13:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HoaSJHzr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f6e9c9MR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9DE8F10E117;
-	Mon, 21 Dec 2026 13:02:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 48D0610F5EE;
+	Mon, 21 Dec 2026 13:03:18 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7AB310E900
- for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 12:55:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 784D510E95A
+ for <igt-dev@lists.freedesktop.org>; Mon, 21 Dec 2026 12:55:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797857735; x=1829393735;
+ t=1797857739; x=1829393739;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=d3kDvrfwS5STFEI3lCiGDwf43Qwxebdwt8MCbYYq/wg=;
- b=HoaSJHzr4aozTs+5dulaVb2+T9oLi3h5a3iAIkXkqEGxbhNblN/8Bn7y
- mAaJz8EVWUcPhw/IkMKyiljgzsFvp7AacJ7ZMk0OjGJO7ki+pNeBaKatc
- o/uDWMS3a1Ho6aHq9VEOTCahHAqA79rAlIABD99XgugcQg8CQYqtfL2Tl
- qprW/0n0Th45f12dRQYfpbbPipJ6lBkEHEIex14qcwnpRQ0ID5De88n88
- hYgkmUaFVdcNQripdXnmlj1qxmHs+/3TQ91/JxdQZEhmtU36eK5IFw+sw
- cCmY1w0FE+EWS0heDQyMfdMyShrUWm0h8x6F5cCTohGKf1Pkhu22nuwAu A==;
-X-CSE-ConnectionGUID: I+ADE2OHS4mRVSncir5E+A==
-X-CSE-MsgGUID: 5PW3MYs+S6SbqKIPGeDqaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6947252"
+ bh=XYy4HSsaPZD+2gaTOc1P56vMW2ZJ7lCbJDiLlONtIXI=;
+ b=f6e9c9MRLVy/73ymiG/vdMogN6W06x9vKRcjQI/yXB8L63oBVumDEJZr
+ TOVExUqAPmXwxkWQ+cEIqEEE8OXhw5RVAPz2uZ1qbQC8KOxL+SAxVfGt+
+ U0VmEEACiMndLySl4MGRbPTxLaMsU8rnyZxbPLnL23tvW/hCIR3EhMq3C
+ ip9eRFHtC010a/fF0bUtrgoVJmsnJpSXcseq7SFIoETwC79fPJexc7pzg
+ 2/jucITpYqgUbx97e7Tikye3A0Uf9VuGg5c9U7VsYmP06/Q5Yd3im1p44
+ TrqrTKRX2DqJEO/3R1aT28WvQWe9mUyQPcDwDJrvXDdYxu9+X34Qvl6hk A==;
+X-CSE-ConnectionGUID: VhPwn7i2QXurIfKk7prnsg==
+X-CSE-MsgGUID: IPJDPls/SsiSLAhnrlu7kQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6947255"
 X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6947252"
+   d="scan'208";a="6947255"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 04:55:33 -0800
-X-CSE-ConnectionGUID: 1z5W2EByR0mapwwoTzQWrg==
-X-CSE-MsgGUID: Qa78aphBQ3+vRxnp1PPc+A==
+ 21 Dec 2026 04:55:35 -0800
+X-CSE-ConnectionGUID: KjntzG8CQry9AFilQnhcuw==
+X-CSE-MsgGUID: 7a839hy5TgmDcSIj0iOg1g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18510260"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; d="scan'208";a="18510288"
 Received: from art-dev-395.igk.intel.com ([10.211.135.233])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 04:55:31 -0800
+ 21 Dec 2026 04:55:34 -0800
 From: Jan Maslak <jan.maslak@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: zbigniew.kempczynski@intel.com,
 	Jan Maslak <jan.maslak@intel.com>
-Subject: [PATCH i-g-t 4/7] lib/intel/genxml: Fix decoder length handling and
- per-gen dispatch
-Date: Mon, 21 Dec 2026 13:55:10 +0100
-Message-ID: <20261221125514.3986729-5-jan.maslak@intel.com>
+Subject: [PATCH i-g-t 6/7] lib/intel/genxml: Verify instruction length on emit
+Date: Mon, 21 Dec 2026 13:55:12 +0100
+Message-ID: <20261221125514.3986729-7-jan.maslak@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221125514.3986729-1-jan.maslak@intel.com>
 References: <20261221125514.3986729-1-jan.maslak@intel.com>
@@ -71,299 +70,308 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix several batch-decode issues:
-- Use each instruction's real DW0 length mask instead of 0xff.
-- Clamp trailing and 64-bit reads to the remaining batch length.
-- Decode 32-bit address fields without reading the next dword.
-- Stop falling back to older gen tables on modelled platforms so
-  wrong-gen packets are not silently mis-decoded (keep Gen9 fallback
-  for Gen10, which has no XML).
+Check batch headroom before packing and verify emitted command lengths
+against ibb->devid in igt_genxml_emit(). Add igt_genxml_emit_unchecked()
+for tests that intentionally emit malformed commands.
+
+Variable-length commands cannot be checked until their inline payload is
+appended. Add a scoped igt_genxml_emit_var() block (paired with
+igt_genxml_emit_state()) that reserves the header on entry, then packs
+and verifies the total emitted dword count on block exit, and switch
+rendercopy_gen9.c vertex setup to use it.
 
 Signed-off-by: Jan Maslak <jan.maslak@intel.com>
 ---
- lib/intel/genxml/gen_decode_header.py | 71 ++++++++++++++++---------
- lib/intel/genxml/igt_genxml_decode.h  | 76 ++++++++++-----------------
- lib/intel/genxml/util.py              | 13 +++++
- 3 files changed, 88 insertions(+), 72 deletions(-)
+ lib/intel/genxml/igt_genxml.h | 111 +++++++++++++++++++++++++++----
+ lib/rendercopy_gen9.c         | 119 +++++++++++++++-------------------
+ 2 files changed, 151 insertions(+), 79 deletions(-)
 
-diff --git a/lib/intel/genxml/gen_decode_header.py b/lib/intel/genxml/gen_decode_header.py
-index 93f2e21681..415edaa8a9 100644
---- a/lib/intel/genxml/gen_decode_header.py
-+++ b/lib/intel/genxml/gen_decode_header.py
-@@ -16,7 +16,7 @@ Usage:
- import argparse
- import intel_genxml
- import sys
--from util import safe_name
-+from util import get_length_field, is_length_field, safe_name
- 
- license = """/* SPDX-License-Identifier: MIT */
- /*
-@@ -52,7 +52,10 @@ def compute_opcode_key(instruction):
-     """
-     key = 0
-     mask = 0
--    variable_length = get_length(instruction) is None
-+    variable_length = get_length(instruction) is None or any(
-+        c.tag == 'group' and int(c.attrib.get('count', '1')) == 0
-+        for c in instruction
-+    )
-     for field in instruction:
-         if field.tag != 'field':
-             continue
-@@ -61,7 +64,7 @@ def compute_opcode_key(instruction):
-         default = field.attrib.get('default')
-         if default is None:
-             continue
--        if variable_length and field.attrib.get('name') == 'DWord Length':
-+        if variable_length and is_length_field(field):
-             continue
-         start_bit, end_bit, field_mask_val = field_mask(field.attrib['bits'])
-         key |= (int(default, 0) & field_mask_val) << start_bit
-@@ -209,9 +212,11 @@ class DecodeGenerator:
-         opcode_key, opcode_mask = compute_opcode_key(instruction)
-         length = get_length(instruction)
-         bias = get_length_bias(instruction)
-+        length_field = get_length_field(instruction)
-         fields_by_dw, variable_groups = self.collect_fields(instruction)
-         self.instructions.append((prefixed, opcode_key, opcode_mask, length,
--                                  bias, fields_by_dw, variable_groups))
-+                                  bias, length_field, fields_by_dw,
-+                                  variable_groups))
- 
-     def emit_header(self):
-         guard = 'GFX%s_%s_DECODE_H' % (self.gen, self.platform.upper())
-@@ -227,13 +232,22 @@ class DecodeGenerator:
-         guard = 'GFX%s_%s_DECODE_H' % (self.gen, self.platform.upper())
-         print('#endif /* %s */' % guard)
- 
--    def emit_decode_function(self, prefixed, opcode_key, opcode_mask, length, bias,
--                             fields_by_dw, variable_groups):
-+    def emit_decode_function(self, prefixed, opcode_key, opcode_mask, length,
-+                             bias, length_field, fields_by_dw,
-+                             variable_groups):
-         print('static inline unsigned')
-         print('%s_decode(FILE *fp, uint32_t base, const uint32_t *dw, unsigned remaining)' % prefixed)
-         print('{')
- 
--        if length is not None:
-+        if length is not None and not variable_groups:
-+            print('   unsigned len = %s;' % length)
-+        elif length_field is not None:
-+            lshift, lmask = length_field
-+            if lshift:
-+                print('   unsigned len = ((dw[0] >> %d) & 0x%x) + %d;' % (lshift, lmask, bias))
-+            else:
-+                print('   unsigned len = (dw[0] & 0x%x) + %d;' % (lmask, bias))
-+        elif length is not None:
-             print('   unsigned len = %s;' % length)
-         else:
-             print('   unsigned len = (dw[0] & 0xff) + %d;' % bias)
-@@ -291,7 +305,7 @@ class DecodeGenerator:
-             total = None
- 
-         if total is not None and total > max_dw + 1:
--            print('   for (unsigned i = %d; i < %d; i++)' % (max_dw + 1, total))
-+            print('   for (unsigned i = %d; i < len; i++)' % (max_dw + 1,))
-             print('      fprintf(fp, "[0x%04x] 0x%08x\\n", base + i * 4, dw[i]);')
-         elif total is None:
-             print('   for (unsigned i = %d; i < len; i++)' % (max_dw + 1,))
-@@ -341,15 +355,20 @@ class DecodeGenerator:
-             elif ftype == 'address':
-                 # Mask off the low reserved bits using the actual field
-                 # start position from the XML, not a hardcoded 12.
-+                if end < 32:
-+                    raw_expr = '(uint64_t)dw[%d]' % dw_idx
-+                else:
-+                    hi_expr = '(%d < len ? (uint64_t)dw[%d] : 0ULL)' % (dw_idx + 1, dw_idx + 1)
-+                    raw_expr = '((uint64_t)dw[%d] | (%s << 32))' % (dw_idx, hi_expr)
-                 if start > 0:
-                     addr_mask = (1 << start) - 1
-                     print('   fprintf(fp, "%s.%s = 0x%%lx", '
--                          '(unsigned long)(((uint64_t)dw[%d] | ((uint64_t)dw[%d] << 32)) & ~0x%xUL));' %
--                          (sep, name, dw_idx, dw_idx + 1, addr_mask))
-+                          '(unsigned long)(%s & ~0x%xUL));' %
-+                          (sep, name, raw_expr, addr_mask))
-                 else:
-                     print('   fprintf(fp, "%s.%s = 0x%%lx", '
--                          '(unsigned long)((uint64_t)dw[%d] | ((uint64_t)dw[%d] << 32)));' %
--                          (sep, name, dw_idx, dw_idx + 1))
-+                          '(unsigned long)%s);' %
-+                          (sep, name, raw_expr))
-             elif ftype == 'float':
-                 print('   { union { uint32_t u; float f; } _fv = { .u = dw[%d] };' % dw_idx)
-                 print('     fprintf(fp, "%s.%s = %%f", _fv.f); }' % (sep, name))
-@@ -357,9 +376,10 @@ class DecodeGenerator:
-                 # Enum or field with named values - show symbolic name + raw number
-                 self._emit_enum_decode(extract, values, sep, name)
-             elif width > 32:
-+                hi_expr = '(%d < len ? (uint64_t)dw[%d] : 0ULL)' % (dw_idx + 1, dw_idx + 1)
-                 print('   fprintf(fp, "%s.%s = 0x%%lx", '
--                      '(unsigned long)((uint64_t)(dw[%d] >> %d) | ((uint64_t)dw[%d] << %d)));' %
--                      (sep, name, dw_idx, start, dw_idx + 1, 32 - start))
-+                      '(unsigned long)((uint64_t)(dw[%d] >> %d) | (%s << %d)));' %
-+                      (sep, name, dw_idx, start, hi_expr, 32 - start))
-             else:
-                 print('   fprintf(fp, "%s.%s = %%u", %s);' %
-                       (sep, name, extract))
-@@ -403,27 +423,30 @@ class DecodeGenerator:
-                     print('         fprintf(fp, "%s.%s = %%s", %s ? "true" : "false");' %
-                           (sep, name, extract))
-                 elif ftype == 'address':
-+                    if end < 32:
-+                        raw_expr = '(uint64_t)dw[elem_dw + %d]' % rel_dw
-+                    else:
-+                        hi_expr = '(elem_dw + %d < len ? (uint64_t)dw[elem_dw + %d] : 0ULL)' % (rel_dw + 1, rel_dw + 1)
-+                        raw_expr = '((uint64_t)dw[elem_dw + %d] | (%s << 32))' % (rel_dw, hi_expr)
-                     if start > 0:
-                         addr_mask = (1 << start) - 1
-                         print('         fprintf(fp, "%s.%s = 0x%%lx", '
--                              '(unsigned long)(((uint64_t)dw[elem_dw + %d] | '
--                              '((uint64_t)dw[elem_dw + %d] << 32)) & ~0x%xUL));' %
--                              (sep, name, rel_dw, rel_dw + 1, addr_mask))
-+                              '(unsigned long)(%s & ~0x%xUL));' %
-+                              (sep, name, raw_expr, addr_mask))
-                     else:
-                         print('         fprintf(fp, "%s.%s = 0x%%lx", '
--                              '(unsigned long)((uint64_t)dw[elem_dw + %d] | '
--                              '((uint64_t)dw[elem_dw + %d] << 32)));' %
--                              (sep, name, rel_dw, rel_dw + 1))
-+                              '(unsigned long)%s);' %
-+                              (sep, name, raw_expr))
-                 elif ftype == 'float':
-                     print('         { union { uint32_t u; float f; } _fv = { .u = dw[elem_dw + %d] };' % rel_dw)
-                     print('           fprintf(fp, "%s.%s = %%f", _fv.f); }' % (sep, name))
-                 elif values:
-                     self._emit_enum_decode(extract, values, sep, name, indent='         ')
-                 elif width > 32:
-+                    hi_expr = '(elem_dw + %d < len ? (uint64_t)dw[elem_dw + %d] : 0ULL)' % (rel_dw + 1, rel_dw + 1)
-                     print('         fprintf(fp, "%s.%s = 0x%%lx", '
--                          '(unsigned long)((uint64_t)(dw[elem_dw + %d] >> %d) | '
--                          '((uint64_t)dw[elem_dw + %d] << %d)));' %
--                          (sep, name, rel_dw, start, rel_dw + 1, 32 - start))
-+                          '(unsigned long)((uint64_t)(dw[elem_dw + %d] >> %d) | (%s << %d)));' %
-+                          (sep, name, rel_dw, start, hi_expr, 32 - start))
-                 else:
-                     print('         fprintf(fp, "%s.%s = %%u", %s);' %
-                           (sep, name, extract))
-@@ -455,7 +478,7 @@ class DecodeGenerator:
-         # are tried first (e.g. 3DPRIMITIVE_EXTENDED before 3DPRIMITIVE).
-         entries = []
-         seen = set()
--        for prefixed, opcode_key, opcode_mask, length, bias, fields_by_dw, variable_groups in self.instructions:
-+        for prefixed, opcode_key, opcode_mask, length, bias, length_field, fields_by_dw, variable_groups in self.instructions:
-             if opcode_key == 0 or (opcode_key, opcode_mask) in seen:
-                 continue
-             seen.add((opcode_key, opcode_mask))
-diff --git a/lib/intel/genxml/igt_genxml_decode.h b/lib/intel/genxml/igt_genxml_decode.h
-index f56f6635d0..a002b91d37 100644
---- a/lib/intel/genxml/igt_genxml_decode.h
-+++ b/lib/intel/genxml/igt_genxml_decode.h
-@@ -34,55 +34,35 @@ static inline unsigned
- igt_genxml_decode_command(FILE *fp, uint32_t devid, uint32_t offset,
- 			  const uint32_t *dw, unsigned remaining)
- {
--	unsigned gen = intel_gen(devid);
--	unsigned len = 0;
--
--#define TRY_DECODE(fn) \
--	do { \
--		if (!len) \
--			len = fn(fp, offset, dw, remaining); \
--	} while (0)
--
--	if (gen >= 35) {
--		TRY_DECODE(gfx35_decode_command);
--		TRY_DECODE(gfx30_decode_command);
--		TRY_DECODE(gfx20_decode_command);
--		TRY_DECODE(gfx125_decode_command);
--		TRY_DECODE(gfx12_decode_command);
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else if (gen >= 30) {
--		TRY_DECODE(gfx30_decode_command);
--		TRY_DECODE(gfx20_decode_command);
--		TRY_DECODE(gfx125_decode_command);
--		TRY_DECODE(gfx12_decode_command);
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else if (gen >= 20) {
--		TRY_DECODE(gfx20_decode_command);
--		TRY_DECODE(gfx125_decode_command);
--		TRY_DECODE(gfx12_decode_command);
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else if (HAS_4TILE(devid) || gen > 12) {
--		TRY_DECODE(gfx125_decode_command);
--		TRY_DECODE(gfx12_decode_command);
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else if (gen >= 12) {
--		TRY_DECODE(gfx12_decode_command);
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else if (gen >= 11) {
--		TRY_DECODE(gfx11_decode_command);
--		TRY_DECODE(gfx9_decode_command);
--	} else {
--		TRY_DECODE(gfx9_decode_command);
-+	unsigned ver = intel_graphics_ver(devid);
-+	unsigned major = ver >> 8;
-+	unsigned minor = ver & 0xff;
+diff --git a/lib/intel/genxml/igt_genxml.h b/lib/intel/genxml/igt_genxml.h
+index c72d870848..209747d9c9 100644
+--- a/lib/intel/genxml/igt_genxml.h
++++ b/lib/intel/genxml/igt_genxml.h
+@@ -19,30 +19,119 @@
+ #include "intel_batchbuffer.h"
+ #include "intel_bufops.h"
+ #include "igt_genxml_defs.h"
++#include "igt_genxml_verify.h"
 +
-+	/*
-+	 * Decode strictly against the target generation's table without
-+	 * falling back to older generations so wrong-gen packets (such as a
-+	 * 10-dword GFX125 depth buffer on Xe2) are not silently masked.
-+	 */
-+	switch (major) {
-+	case 35:
-+		return gfx35_decode_command(fp, offset, dw, remaining);
-+	case 30:
-+		return gfx30_decode_command(fp, offset, dw, remaining);
-+	case 20:
-+		return gfx20_decode_command(fp, offset, dw, remaining);
-+	case 12:
-+		if (minor >= 50)
-+			return gfx125_decode_command(fp, offset, dw, remaining);
-+		return gfx12_decode_command(fp, offset, dw, remaining);
-+	case 11:
-+		return gfx11_decode_command(fp, offset, dw, remaining);
-+	case 10:
-+		/* No Gen10 XML; keep best-effort Gen9 decoding for CNL. */
-+	case 9:
-+		return gfx9_decode_command(fp, offset, dw, remaining);
-+	default:
-+		return 0;
++static inline void *
++igt_genxml_reserve_bytes(struct intel_bb *ibb, uint32_t bytes)
++{
++	uint32_t offset = intel_bb_offset(ibb);
++
++	igt_assert_lte_u32(offset, ibb->usable_size);
++	igt_assert_lte_u32(bytes, ibb->usable_size - offset);
++	intel_bb_ptr_add(ibb, bytes);
++
++	return (uint8_t *)ibb->batch + offset;
++}
++
++static inline uint32_t
++igt_genxml_dwords_since(const struct intel_bb *ibb, const void *start_ptr)
++{
++	const uint8_t *base = (const uint8_t *)ibb->batch;
++	const uint8_t *start_p = (const uint8_t *)start_ptr;
++	const uint8_t *end_p = (const uint8_t *)ibb->ptr;
++	uint32_t start, end;
++
++	igt_assert(start_p >= base && end_p >= base);
++	start = (uint32_t)(start_p - base);
++	end = (uint32_t)(end_p - base);
++
++	igt_assert_eq_u32(start & 3u, 0u);
++	igt_assert_eq_u32(end & 3u, 0u);
++	igt_assert_lt_u32(start, end);
++	igt_assert_lte_u32(end, ibb->usable_size);
++
++	return (end - start) / sizeof(uint32_t);
++}
++
++#define __igt_genxml_emit_base(ibb, cmd, bytes, check_expr, name, ...)     \
++	for (struct cmd name = { __VA_ARGS__ },                            \
++	     *_dst = (struct cmd *)intel_bb_ptr(ibb);                      \
++	     __builtin_expect(_dst != NULL, 1);                            \
++	     ({                                                            \
++		     _dst = (struct cmd *)igt_genxml_reserve_bytes((ibb),  \
++								   (bytes)); \
++		     cmd##_pack((ibb), (void *)_dst, &name);               \
++		     check_expr;                                           \
++		     _dst = NULL;                                          \
++	     }))
+ 
+ /*
+  * igt_genxml_emit - emit a fixed-length GPU command into the batch.
+  *
++ * Checks batch headroom before packing, advances the pointer by
++ * cmd##_length dwords, and verifies the command against ibb->devid.
++ */
++#define igt_genxml_emit(ibb, cmd, name)                                    \
++	__igt_genxml_emit_base(ibb, cmd, cmd##_length * sizeof(uint32_t),  \
++			       igt_genxml_check_emit((ibb)->devid,         \
++						     cmd##_cmd_id, #cmd,   \
++						     cmd##_length_mask,    \
++						     cmd##_length_bias,    \
++						     cmd##_length,         \
++						     *(const uint32_t *)_dst, \
++						     __FILE__, __LINE__),  \
++			       name, cmd##_header)
++
++/*
++ * igt_genxml_emit_unchecked - emit a fixed-length GPU command without
++ * target-generation length verification (for intentional negative tests).
++ */
++#define igt_genxml_emit_unchecked(ibb, cmd, name)                          \
++	__igt_genxml_emit_base(ibb, cmd, cmd##_length * sizeof(uint32_t),  \
++			       (void)0, name, cmd##_header)
++
++/*
++ * igt_genxml_emit_var - emit a variable-length GPU command and its inline
++ * payload as a single scoped block.
++ *
+  * Usage:
+- *   igt_genxml_emit(ibb, GFX9_3DSTATE_CLIP, clip) {
+- *       clip.MaximumVPIndex = 0;
++ *   igt_genxml_emit_var(ibb, GFX9_3DSTATE_VERTEX_ELEMENTS, ves) {
++ *       ves.DWordLength = 3 * GFX9_VERTEX_ELEMENT_STATE_length - 1;
++ *       igt_genxml_emit_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve0) { ... }
+  *       ...
+  *   }
+  *
+- * The struct is zero-initialised with the default header fields, packed
+- * into the batch at the current pointer, and the pointer is advanced by
+- * cmd##_length dwords.
++ * Reserves cmd##_header_length dwords on entry so payload states appended
++ * inside the block follow immediately after the header. On block exit, packs
++ * the header into the reserved space and verifies that the actual emitted
++ * dword count matches DW0 and ibb->devid's length/stride rules.
++ *
++ * As with igt_genxml_emit(), do not exit the block early via break/return/goto.
+  */
+-#define igt_genxml_emit(ibb, cmd, name)                                    \
++#define igt_genxml_emit_var(ibb, cmd, name)                                \
+ 	for (struct cmd name = { cmd##_header },                           \
+-	     *_dst = (struct cmd *)intel_bb_ptr(ibb);                      \
+-	     __builtin_expect(_dst != NULL, 1);                            \
++	     *_var_dst = (struct cmd *)igt_genxml_reserve_bytes(           \
++		     (ibb), cmd##_header_length * sizeof(uint32_t));       \
++	     __builtin_expect(_var_dst != NULL, 1);                        \
+ 	     ({                                                            \
+-		     cmd##_pack((ibb), (void *)_dst, &name);               \
+-		     intel_bb_ptr_add((ibb), cmd##_length * 4);            \
+-		     _dst = NULL;                                          \
++		     uint32_t _var_dw = igt_genxml_dwords_since((ibb),     \
++								_var_dst); \
++		     cmd##_pack((ibb), (void *)_var_dst, &name);           \
++		     igt_genxml_check_emit((ibb)->devid, cmd##_cmd_id,     \
++					   #cmd, cmd##_length_mask,        \
++					   cmd##_length_bias, _var_dw,     \
++					   *(const uint32_t *)_var_dst,    \
++					   __FILE__, __LINE__);            \
++		     _var_dst = NULL;                                      \
+ 	     }))
+ 
++/*
++ * igt_genxml_emit_state - append a zero-initialised inline state entry.
++ */
++#define igt_genxml_emit_state(ibb, cmd, name)                              \
++	__igt_genxml_emit_base(ibb, cmd, cmd##_length * sizeof(uint32_t),  \
++			       (void)0, name, 0)
++
+ /*
+  * igt_genxml_pack_state - pack a state object at an arbitrary location.
+  *
+diff --git a/lib/rendercopy_gen9.c b/lib/rendercopy_gen9.c
+index 7e97d532a8..25402f8c15 100644
+--- a/lib/rendercopy_gen9.c
++++ b/lib/rendercopy_gen9.c
+@@ -582,62 +582,51 @@ gen7_fill_vertex_buffer_data(struct intel_bb *ibb,
+  */
+ static void
+ gen6_emit_vertex_elements(struct intel_bb *ibb) {
+-	void *ve_ptr;
+-
+ 	/*
+ 	 * The VUE layout
+ 	 *    dword 0-3: pad (0, 0, 0. 0)
+ 	 *    dword 4-7: position (x, y, 0, 1.0),
+ 	 *    dword 8-11: texture coordinate 0 (u0, v0, 0, 1.0)
+ 	 */
+-	{
+-		struct GFX9_3DSTATE_VERTEX_ELEMENTS ves = { GFX9_3DSTATE_VERTEX_ELEMENTS_header };
++	igt_genxml_emit_var(ibb, GFX9_3DSTATE_VERTEX_ELEMENTS, ves) {
+ 		ves.DWordLength = 3 * GFX9_VERTEX_ELEMENT_STATE_length - 1;
+-		GFX9_3DSTATE_VERTEX_ELEMENTS_pack(ibb, intel_bb_ptr(ibb), &ves);
+-		intel_bb_ptr_add(ibb, 4);
+-	}
+ 
+-	/* Element state 0. These are 4 dwords of 0 required for the VUE format. */
+-	ve_ptr = intel_bb_ptr(ibb);
+-	igt_genxml_pack_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve_ptr, ve0) {
+-		ve0.VertexBufferIndex = 0;
+-		ve0.Valid = true;
+-		ve0.SourceElementFormat = SURFACEFORMAT_R32G32B32A32_FLOAT;
+-		ve0.SourceElementOffset = 0;
+-		ve0.Component0Control = GFX9_VFCOMP_STORE_0;
+-		ve0.Component1Control = GFX9_VFCOMP_STORE_0;
+-		ve0.Component2Control = GFX9_VFCOMP_STORE_0;
+-		ve0.Component3Control = GFX9_VFCOMP_STORE_0;
+-	}
+-	intel_bb_ptr_add(ibb, GFX9_VERTEX_ELEMENT_STATE_length * 4);
+-
+-	/* Element state 1 - destination vertices (16-bit signed/scaled). */
+-	ve_ptr = intel_bb_ptr(ibb);
+-	igt_genxml_pack_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve_ptr, ve1) {
+-		ve1.VertexBufferIndex = 0;
+-		ve1.Valid = true;
+-		ve1.SourceElementFormat = SURFACEFORMAT_R16G16_SSCALED;
+-		ve1.SourceElementOffset = 0;
+-		ve1.Component0Control = GFX9_VFCOMP_STORE_SRC;
+-		ve1.Component1Control = GFX9_VFCOMP_STORE_SRC;
+-		ve1.Component2Control = GFX9_VFCOMP_STORE_0;
+-		ve1.Component3Control = GFX9_VFCOMP_STORE_1_FP;
+-	}
+-	intel_bb_ptr_add(ibb, GFX9_VERTEX_ELEMENT_STATE_length * 4);
+-
+-	/* Element state 2 - texture coordinates (normalized floats). */
+-	ve_ptr = intel_bb_ptr(ibb);
+-	igt_genxml_pack_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve_ptr, ve2) {
+-		ve2.VertexBufferIndex = 0;
+-		ve2.Valid = true;
+-		ve2.SourceElementFormat = SURFACEFORMAT_R32G32_FLOAT;
+-		ve2.SourceElementOffset = 4;
+-		ve2.Component0Control = GFX9_VFCOMP_STORE_SRC;
+-		ve2.Component1Control = GFX9_VFCOMP_STORE_SRC;
+-		ve2.Component2Control = GFX9_VFCOMP_STORE_0;
+-		ve2.Component3Control = GFX9_VFCOMP_STORE_1_FP;
++		/* Element state 0. These are 4 dwords of 0 required for the VUE format. */
++		igt_genxml_emit_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve0) {
++			ve0.VertexBufferIndex = 0;
++			ve0.Valid = true;
++			ve0.SourceElementFormat = SURFACEFORMAT_R32G32B32A32_FLOAT;
++			ve0.SourceElementOffset = 0;
++			ve0.Component0Control = GFX9_VFCOMP_STORE_0;
++			ve0.Component1Control = GFX9_VFCOMP_STORE_0;
++			ve0.Component2Control = GFX9_VFCOMP_STORE_0;
++			ve0.Component3Control = GFX9_VFCOMP_STORE_0;
++		}
++
++		/* Element state 1 - destination vertices (16-bit signed/scaled). */
++		igt_genxml_emit_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve1) {
++			ve1.VertexBufferIndex = 0;
++			ve1.Valid = true;
++			ve1.SourceElementFormat = SURFACEFORMAT_R16G16_SSCALED;
++			ve1.SourceElementOffset = 0;
++			ve1.Component0Control = GFX9_VFCOMP_STORE_SRC;
++			ve1.Component1Control = GFX9_VFCOMP_STORE_SRC;
++			ve1.Component2Control = GFX9_VFCOMP_STORE_0;
++			ve1.Component3Control = GFX9_VFCOMP_STORE_1_FP;
++		}
++
++		/* Element state 2 - texture coordinates (normalized floats). */
++		igt_genxml_emit_state(ibb, GFX9_VERTEX_ELEMENT_STATE, ve2) {
++			ve2.VertexBufferIndex = 0;
++			ve2.Valid = true;
++			ve2.SourceElementFormat = SURFACEFORMAT_R32G32_FLOAT;
++			ve2.SourceElementOffset = 4;
++			ve2.Component0Control = GFX9_VFCOMP_STORE_SRC;
++			ve2.Component1Control = GFX9_VFCOMP_STORE_SRC;
++			ve2.Component2Control = GFX9_VFCOMP_STORE_0;
++			ve2.Component3Control = GFX9_VFCOMP_STORE_1_FP;
++		}
  	}
--
--#undef TRY_DECODE
--
--	return len;
+-	intel_bb_ptr_add(ibb, GFX9_VERTEX_ELEMENT_STATE_length * 4);
  }
  
  /*
-diff --git a/lib/intel/genxml/util.py b/lib/intel/genxml/util.py
-index 99d4602468..d7d84a6749 100644
---- a/lib/intel/genxml/util.py
-+++ b/lib/intel/genxml/util.py
-@@ -17,3 +17,16 @@ def safe_name(name):
-     if not name[0].isalpha():
-         name = '_' + name
-     return name
-+
-+def is_length_field(field):
-+    return (field.tag == 'field' and
-+            int(field.attrib.get('dword', '-1')) == 0 and
-+            field.attrib.get('name') in ('DWord Length', 'Length'))
-+
-+def get_length_field(instruction):
-+    """Return (start_bit, mask) for the DW0 length field, or None if absent."""
-+    for field in instruction:
-+        if is_length_field(field):
-+            end_bit, start_bit = map(int, field.attrib['bits'].split(':'))
-+            return start_bit, (1 << (end_bit - start_bit + 1)) - 1
-+    return None
+@@ -648,32 +637,26 @@ gen6_emit_vertex_elements(struct intel_bb *ibb) {
+  */
+ static void gen7_emit_vertex_buffer(struct intel_bb *ibb, uint32_t offset)
+ {
+-	struct GFX9_3DSTATE_VERTEX_BUFFERS vbs = { GFX9_3DSTATE_VERTEX_BUFFERS_header };
+-	void *vb_ptr;
+-
+ 	/*
+ 	 * Variable-length: 1 header dword + VERTEX_BUFFER_STATE element.
+ 	 * Default DWordLength=3 is correct for 1 element (1 + 4 - 2 = 3).
+ 	 */
+-	GFX9_3DSTATE_VERTEX_BUFFERS_pack(ibb, intel_bb_ptr(ibb), &vbs);
+-	intel_bb_ptr_add(ibb, 4);
+-
+-	vb_ptr = intel_bb_ptr(ibb);
+-	igt_genxml_pack_state(ibb, GFX9_VERTEX_BUFFER_STATE, vb_ptr, vb) {
+-		vb.VertexBufferIndex = 0;
+-		vb.AddressModifyEnable = true;
+-		vb.MOCS = intel_get_wb_mocs(ibb->fd);
+-		vb.BufferPitch = VERTEX_SIZE;
+-		vb.BufferStartingAddress = (struct igt_address){
+-			.offset = ibb->batch_offset + offset,
+-			.handle = ibb->handle,
+-			.read_domains = I915_GEM_DOMAIN_VERTEX,
+-			.write_domain = 0,
+-			.presumed_offset = ibb->batch_offset,
+-		};
+-		vb.BufferSize = 3 * VERTEX_SIZE;
++	igt_genxml_emit_var(ibb, GFX9_3DSTATE_VERTEX_BUFFERS, vbs) {
++		igt_genxml_emit_state(ibb, GFX9_VERTEX_BUFFER_STATE, vb) {
++			vb.VertexBufferIndex = 0;
++			vb.AddressModifyEnable = true;
++			vb.MOCS = intel_get_wb_mocs(ibb->fd);
++			vb.BufferPitch = VERTEX_SIZE;
++			vb.BufferStartingAddress = (struct igt_address){
++				.offset = ibb->batch_offset + offset,
++				.handle = ibb->handle,
++				.read_domains = I915_GEM_DOMAIN_VERTEX,
++				.write_domain = 0,
++				.presumed_offset = ibb->batch_offset,
++			};
++			vb.BufferSize = 3 * VERTEX_SIZE;
++		}
+ 	}
+-	intel_bb_ptr_add(ibb, GFX9_VERTEX_BUFFER_STATE_length * 4);
+ }
+ 
+ static uint32_t
 -- 
 2.43.0
 
