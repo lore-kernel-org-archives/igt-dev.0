@@ -2,53 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A699606A699
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 11:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CE3606A69C
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 11:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bgzBPiAa
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ym/GuKA7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 301A310E530;
-	Tue, 22 Dec 2026 11:39:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA4EC10EB2B;
+	Tue, 22 Dec 2026 11:40:03 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B52F10E46A
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 11:37:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9058F10E454
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 11:37:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797939468; x=1829475468;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=RB52a5Y6C60ePUuo7SORAzEBGihEQ+F3ogoTTqDEgPo=;
- b=bgzBPiAalfXNHVBRX4GE0PDZrqhM+Kq/pG7W/1edeDcFlnNbvpBxC+Ke
- hiUoagVgBSwsIJsL1p3BGnOPGFp1xSymROwo+on9SWVJG1Q2s6qh2wgX6
- /UA2EdZAqlFONk0MwB7IrKsfDrJ1tdTYD7D5xb6IS9OQ/4w68CPnL1I3e
- mpUVxsdhPoP2aSydVagOrizVdCT6KEZeWnSfCmOLFfK9x2jPo5T1a7jVG
- TyY89COKdlRmZf8jDlE/gxWknXOJimvuoNm1zOtTFnygUjFDtIWE4Lhze
- TJD3RyD8BbIjQBElOGye4D7dVSfkS7nK/johYSfdUPbT+DWnlA0rbwiLb Q==;
-X-CSE-ConnectionGUID: FcBMjK8qSwCyyfUN+mjwcA==
-X-CSE-MsgGUID: AJPo9LZfSHOnkDRojxwqcQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981067"
+ t=1797939471; x=1829475471;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=mOzhnPTSwcNE/FANbNr50/9yyVvDFyA2v3jFIBcIYmg=;
+ b=Ym/GuKA73kz/jb9t/aeTbjodgPhHdktee9Xgkxu+FEqPy/F03Q69jeqv
+ f7rYsa8DtxyU+kgXQpoTmMcNjx5ZX7IGnaVi5s1+jKrKdAoB++jA8g3oj
+ FJtc4h/yk1V2YMKAWz30+m3Jz8T21B/Kntij58KwWADi8K+hsbMuUu2m4
+ g5WeSde6psgvL9CM047fWVbqs7GFvIT15ESBsmQu7KCBod2dLupHSwLrw
+ h0swc0M1tE70Y7Rl9bfv00G8kr8thb1kauJBp6iEK3JdG3nkhFmNCEp3w
+ ZHaUNqfIOxasY7y4mPg62OgOdjf3sJ5EQORnB888VOSwDXxxDX6O7jhL9 w==;
+X-CSE-ConnectionGUID: YH3Td8N7TaK4KGWArUvaUA==
+X-CSE-MsgGUID: x5yV0XEVSXGFj61nLsfusA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981070"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6981067"
+   d="scan'208";a="6981070"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 03:37:48 -0800
-X-CSE-ConnectionGUID: 68EwYgJJTGiFIvkIeCq8nA==
-X-CSE-MsgGUID: MvpALCuEQyyKM+R3GnQmBg==
+ 22 Dec 2026 03:37:50 -0800
+X-CSE-ConnectionGUID: XHPrmqbgTTmc876SIl8DHg==
+X-CSE-MsgGUID: xJPLReZUSfKHcmnP3CozvA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19569646"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19569658"
 Received: from linux-panther-lake-client-platform.iind.intel.com (HELO
  jeevan-X299-AORUS-Gaming-3-Pro.iind.intel.com) ([10.190.238.87])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 03:37:46 -0800
+ 22 Dec 2026 03:37:49 -0800
 From: Jeevan B <jeevan.b@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, karthik.b.s@intel.com,
  Jeevan B <jeevan.b@intel.com>
-Subject: [PATCH i-g-t v4 0/3] tests/intel/kms_psr: Add PSR1,
- PSR2 and PR with joiner tests
-Date: Tue, 22 Dec 2026 17:07:03 +0530
-Message-ID: <20261222113706.2029187-1-jeevan.b@intel.com>
+Subject: [PATCH i-g-t v4 1/3] tests/intel/kms_psr: Generalize fbc subtest
+ prefix to feature
+Date: Tue, 22 Dec 2026 17:07:04 +0530
+Message-ID: <20261222113706.2029187-2-jeevan.b@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222113706.2029187-1-jeevan.b@intel.com>
+References: <20261222113706.2029187-1-jeevan.b@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -71,43 +73,166 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Display version 35+ supports PSR1 with pipe joiner (Bspec 68934), and
-the kernel now allows it with commit 421e8265e054 ("drm/i915/psr: Allow
-PSR1 with joiner on display ver 35+"). PSR2 and PR with joiner are
-allowed on all display versions. This series adds kms_psr coverage for
-all three.
-
-Patch 1 renames the fbc subtest prefix to a generic feature prefix so
-existing subtests can be reused for other features. Patch 2 uses it to
-add joiner-* and force-joiner-* variants of the PSR1, PSR2 and PR
-subtests, using a native big joiner mode or force joiner on outputs
-without one. Patch 3 adds force joiner toggle subtests for PSR1, PSR2
-and PR to the main loop, and a negative test for pipes other than A
-and B, as the PSR1 port must be on pipe A or B.
-
-v2:
-- Reuse the existing kms_psr subtests through a feature prefix instead
-  of adding separate joiner subtests, so joiner gets the full coverage
-  (basic, no-drrs, dpms, suspend, primary/sprite/cursor operations)
-
-v3:
-- Run the joiner variants for PSR2 as well (Jouni)
-- Move the toggle test into the main loop as force-joiner-psr-toggle
-  and force-joiner-psr2-toggle (Jouni)
-
-v4:
-- Run the joiner and toggle variants for PR as well (Jouni)
+Replace the fbc-only subtest prefix loop with a generic feature loop so
+that other features can reuse the existing PSR subtests. No functional
+change.
 
 Signed-off-by: Jeevan B <jeevan.b@intel.com>
+Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
+---
+ tests/intel/kms_psr.c | 50 ++++++++++++++++++++++++++-----------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-Jeevan B (3):
-  tests/intel/kms_psr: Generalize fbc subtest prefix to feature
-  tests/intel/kms_psr: Add joiner and force joiner variants
-  tests/intel/kms_psr: Add force joiner toggle and invalid pipe tests
-
- tests/intel/kms_psr.c | 480 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 461 insertions(+), 19 deletions(-)
-
+diff --git a/tests/intel/kms_psr.c b/tests/intel/kms_psr.c
+index 2456553e2..794a39421 100644
+--- a/tests/intel/kms_psr.c
++++ b/tests/intel/kms_psr.c
+@@ -302,13 +302,18 @@ static const char *op_str(enum operations op)
+ 	return name[op];
+ }
+ 
++enum feature {
++	FEATURE_NONE,
++	FEATURE_FBC,
++};
++
+ typedef struct {
+ 	int drm_fd;
+ 	int debugfs_fd;
+ 	enum operations op;
+ 	int test_plane_id;
+ 	enum psr_mode op_psr_mode;
+-	enum fbc_mode op_fbc_mode;
++	enum feature feature;
+ 	uint32_t devid;
+ 	uint32_t crtc_id;
+ 	igt_display_t display;
+@@ -724,11 +729,10 @@ static void test_setup(data_t *data)
+ 	igt_require_f(data->output,
+ 		      "No available output found\n");
+ 
+-
+-	igt_skip_on_f(IS_BATTLEMAGE(data->devid) && data->op_fbc_mode == FBC_ENABLED,
++	igt_skip_on_f(IS_BATTLEMAGE(data->devid) && data->feature == FEATURE_FBC,
+ 		      "FBC isn't supported on BMG\n");
+ 
+-	if (data->op_fbc_mode == FBC_ENABLED)
++	if (data->feature == FEATURE_FBC)
+ 		igt_require_f(data->fbc_flag,
+ 			      "Can't test FBC with PSR\n");
+ 
+@@ -751,7 +755,7 @@ static void test_setup(data_t *data)
+ 		psr_enable_if_enabled(data);
+ 		setup_test_plane(data, data->test_plane_id);
+ 		if (psr_wait_entry_if_enabled(data)) {
+-			if (data->fbc_flag == true && data->op_fbc_mode == FBC_ENABLED)
++			if (data->fbc_flag && data->feature == FEATURE_FBC)
+ 				igt_assert_f(intel_fbc_wait_until_enabled(crtc),
+ 					     "FBC still disabled\n");
+ 			psr_entered = true;
+@@ -799,12 +803,12 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 		"psr2-",
+ 		"pr-"
+ 	};
+-	const char *append_fbc_subtest[2] = {
++	const char *append_feature_subtest[] = {
+ 		"",
+-		"fbc-"
++		"fbc-",
+ 	};
+ 	int modes[] = {PSR_MODE_1, PSR_MODE_2, PR_MODE};
+-	int fbc_status[] = {FBC_DISABLED, FBC_ENABLED};
++	enum feature features[] = {FEATURE_NONE, FEATURE_FBC};
+ 	igt_output_t *output;
+ 	bool fbc_chipset_support = false;
+ 
+@@ -825,9 +829,9 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 		}
+ 	}
+ 
+-	for (y = 0; y < ARRAY_SIZE(fbc_status); y++) {
+-		data.op_fbc_mode = fbc_status[y];
++	for (y = 0; y < ARRAY_SIZE(features); y++) {
+ 		for (z = 0; z < ARRAY_SIZE(modes); z++) {
++			data.feature = features[y];
+ 			data.op_psr_mode = modes[z];
+ 			data.fbc_flag = fbc_chipset_support &&
+ 					intel_fbc_supported_for_psr_mode(&data.display,
+@@ -835,7 +839,7 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 
+ 			igt_describe("Basic check for psr if it is detecting changes made "
+ 				     "in planes");
+-			igt_subtest_with_dynamic_f("%s%sbasic", append_fbc_subtest[y],
++			igt_subtest_with_dynamic_f("%s%sbasic", append_feature_subtest[y],
+ 						   append_subtest_name[z]) {
+ 				for_each_connected_output(&data.display, output) {
+ 					if (!psr_sink_support(data.drm_fd, data.debugfs_fd,
+@@ -852,7 +856,7 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 			}
+ 
+ 			igt_describe("Check if psr is detecting changes when drrs is disabled");
+-			igt_subtest_with_dynamic_f("%s%sno-drrs", append_fbc_subtest[y],
++			igt_subtest_with_dynamic_f("%s%sno-drrs", append_feature_subtest[y],
+ 						   append_subtest_name[z]) {
+ 				for_each_connected_output(&data.display, output) {
+ 					if (!psr_sink_support(data.drm_fd, data.debugfs_fd,
+@@ -873,8 +877,10 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 				igt_describe("Check if psr is detecting page-flipping,memory "
+ 					     "mapping and rendering operations performed on "
+ 					     "primary planes");
+-				igt_subtest_with_dynamic_f("%s%sprimary-%s", append_fbc_subtest[y],
+-						      append_subtest_name[z], op_str(op)) {
++				igt_subtest_with_dynamic_f("%s%sprimary-%s",
++							   append_feature_subtest[y],
++							   append_subtest_name[z],
++							   op_str(op)) {
+ 					igt_skip_on(is_xe_device(data.drm_fd) &&
+ 						    (op == MMAP_CPU || op == MMAP_GTT));
+ 					for_each_connected_output(&data.display, output) {
+@@ -897,8 +903,10 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 			for (op = MMAP_GTT; op <= PLANE_ONOFF; op++) {
+ 				igt_describe("Check if psr is detecting memory mapping,rendering "
+ 						"and plane operations performed on sprite planes");
+-				igt_subtest_with_dynamic_f("%s%ssprite-%s", append_fbc_subtest[y],
+-							   append_subtest_name[z], op_str(op)) {
++				igt_subtest_with_dynamic_f("%s%ssprite-%s",
++							   append_feature_subtest[y],
++							   append_subtest_name[z],
++							   op_str(op)) {
+ 					igt_skip_on(is_xe_device(data.drm_fd) &&
+ 						    (op == MMAP_CPU || op == MMAP_GTT));
+ 					for_each_connected_output(&data.display, output) {
+@@ -919,8 +927,10 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 
+ 				igt_describe("Check if psr is detecting memory mapping, rendering "
+ 						"and plane operations performed on cursor planes");
+-				igt_subtest_with_dynamic_f("%s%scursor-%s", append_fbc_subtest[y],
+-					      append_subtest_name[z], op_str(op)) {
++				igt_subtest_with_dynamic_f("%s%scursor-%s",
++							   append_feature_subtest[y],
++							   append_subtest_name[z],
++							   op_str(op)) {
+ 					igt_skip_on(is_xe_device(data.drm_fd) &&
+ 						    (op == MMAP_CPU || op == MMAP_GTT ||
+ 						     op == BLT || op == RENDER));
+@@ -943,7 +953,7 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 
+ 			igt_describe("Check if psr is detecting changes when rendering operation "
+ 				     "is performed with dpms enabled or disabled");
+-			igt_subtest_with_dynamic_f("%s%sdpms", append_fbc_subtest[y],
++			igt_subtest_with_dynamic_f("%s%sdpms", append_feature_subtest[y],
+ 						   append_subtest_name[z]) {
+ 				for_each_connected_output(&data.display, output) {
+ 					if (!psr_sink_support(data.drm_fd, data.debugfs_fd,
+@@ -965,7 +975,7 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 
+ 			igt_describe("Check if psr is detecting changes when plane operation is "
+ 				     "performed with suspend resume cycles");
+-			igt_subtest_with_dynamic_f("%s%ssuspend", append_fbc_subtest[y],
++			igt_subtest_with_dynamic_f("%s%ssuspend", append_feature_subtest[y],
+ 						   append_subtest_name[z]) {
+ 				int output_count = 0;
+ 
 -- 
 2.43.0
 
