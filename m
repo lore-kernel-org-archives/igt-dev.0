@@ -2,51 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D83606A336
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 05:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CDC606A31A
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 05:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XOITNSb/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PAqotx6B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B5FC10E2DF;
-	Tue, 22 Dec 2026 05:39:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29EB010E96A;
+	Tue, 22 Dec 2026 05:40:51 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5923610E2DF
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 05:38:35 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB13E10E6C8
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 05:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797917915; x=1829453915;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=BTPeHZ5Ydmz7LxkV+taOBeN36t2gwO9Kld6RQA3rig8=;
- b=XOITNSb/dgYt8p1iXHOiRJeOgV8STy0ikQ2+fyCj4wDrhGhWR/I2rHOw
- ZrpYTdmO3wHtHdm0ySvpEwsgGwhIeathYlCKWBlW/gbNCczWroRyj/CUI
- 9D/Jtxy8JdgLuz/J4jdrHINICuXuzn2lnK60l95s6yFmIC/v8siNIue2n
- 6fShIKLLM2efVm7THfwRJpKUZH7DkEmSVejfq3D515fS7qqnORDNE7pKS
- P+/jdOvS2QW7jmuLi8DJvz1+xNJ/rWIa8FMKxTLMQyF66aj9viGfACuWG
- stCHeX7mJ3iROXmVnakEco5Wna351JylmP/FlovECEYVkJe141eBm3CyP w==;
-X-CSE-ConnectionGUID: M+Ow6chyTXKSP7UzjpcW3g==
-X-CSE-MsgGUID: Cs6iyKLXQFOGcuHfaZpkvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917154"
+ t=1797917918; x=1829453918;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=jAfo2gWAkEK9TFpOKwLAME531z4y2GAvDDrtdJ2H6E8=;
+ b=PAqotx6B8WQ8M0k32A5q0WwET9Q5qClnsGxZnJ+AtZis+oAtwqGZTIh+
+ cZPtRkC7iruLlmTHL9bHUlw3SeqXauNBf76LZIK2rhwkU/TikSBPcoBQC
+ i8UqA00uTUBRZ0GwRCygdKPEfh3QxVZOYls0BvxSnmFO3YuGM/udvNysU
+ Hp+HILZ44yX9zk29frKjMNpe44/KEcPksG9ZgOJ4q80QrO6FNc0XoWz7+
+ 2kqglmnXy9NUHZMbsMR3M7Q++EHWmjXKdg6TuXBPQDfbwM/KRtoxDdvDc
+ mf53CaDmU+u9Re1ULnHRkVbPT41IPRVqagCqTd/j1SMf/nl8AnHeBIJnK Q==;
+X-CSE-ConnectionGUID: 3kx3g8EYSSqmQwj1UdFHsw==
+X-CSE-MsgGUID: w9/VygKiRrmDKuXkGi2qSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917158"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6917154"
+   d="scan'208";a="6917158"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 21:38:35 -0800
-X-CSE-ConnectionGUID: 0eVhemG5SQiJWTdbHvUDIA==
-X-CSE-MsgGUID: JmtnBStZQ/eZz5Ia0rfD/A==
+ 21 Dec 2026 21:38:37 -0800
+X-CSE-ConnectionGUID: dyrm8raRQM6denTKBGCQ0A==
+X-CSE-MsgGUID: gmNIYkrSSFSSY9hFdPh3IQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="16720597"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="16720601"
 Received: from linux-panther-lake-client-platform.iind.intel.com (HELO
  jeevan-X299-AORUS-Gaming-3-Pro.iind.intel.com) ([10.190.238.87])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 21:38:33 -0800
+ 21 Dec 2026 21:38:35 -0800
 From: Jeevan B <jeevan.b@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: jani.nikula@intel.com, karthik.b.s@intel.com, Jeevan B <jeevan.b@intel.com>
-Subject: [PATCH 0/7] Add intel_display module support
-Date: Tue, 22 Dec 2026 11:07:40 +0530
-Message-ID: <20261222053751.1970193-1-jeevan.b@intel.com>
+Subject: [PATCH 1/7] lib/igt_sysfs: Don't bind fbcon without a framebuffer
+Date: Tue, 22 Dec 2026 11:07:41 +0530
+Message-ID: <20261222053751.1970193-2-jeevan.b@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222053751.1970193-1-jeevan.b@intel.com>
+References: <20261222053751.1970193-1-jeevan.b@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,39 +70,82 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Intel display support is moving out of i915 and xe into a separate
-intel_display kernel module that both drivers depend on [1]. The display
-module parameters (disable_display, enable_fbc, enable_psr, ...) then
-belong to intel_display. A driver only warns about an unknown option, so
-tests passing e.g. disable_display=1 to i915 or xe silently run with
-display enabled. This series makes IGT handle that.
+bind_fbcon(true) is called after every Intel driver load and from the
+common exit handler. When no framebuffer device is registered, e.g.
+after loading i915 or xe with disable_display=1, there is nothing for
+fbcon to bind to, yet the vtconsole bind is still accepted by the
+kernel: fbcon_init() warns about the missing framebuffer and returns
+early, and the following redraw dereferences a NULL fb_info in
+fbcon_cursor(). The test process is killed in the write() and the
+console state is left broken, so the driver can't be unloaded anymore.
 
-[1] https://patchwork.freedesktop.org/series/180420/
+Seen with kms_display_module@reload-no-display on xe. The existing
+xe_module_load@reload-no-display (probe_display=0),
+i915_module_load@reload-no-display and i915_pm_rpm take the same path.
+
+Only bind fbcon when a framebuffer device exists. The kernel should
+reject such a bind as well, but IGT has no reason to request it.
 
 Signed-off-by: Jeevan B <jeevan.b@intel.com>
+---
+ lib/igt_sysfs.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-Jeevan B (7):
-  lib/igt_sysfs: Don't bind fbcon without a framebuffer
-  lib/igt_params: Fall back to intel_display module parameters
-  lib/igt_kmod: Handle Intel display as a separate kernel module
-  lib/igt_kmod: Pass display options of Intel kselftests to
-    intel_display
-  tests/intel/kms_display_module: Add tests for the intel_display module
-  tests/intel/i915_module_load: Add intel_display module subtests
-  tests/intel/xe_module_load: Add intel_display module subtests
-
- lib/igt_kmod.c                   | 457 ++++++++++++++++++++++-
- lib/igt_kmod.h                   |  12 +
- lib/igt_params.c                 |  83 ++++-
- lib/igt_params.h                 |   1 +
- lib/igt_sysfs.c                  |  28 ++
- tests/intel/i915_module_load.c   | 114 ++++++
- tests/intel/kms_display_module.c | 613 +++++++++++++++++++++++++++++++
- tests/intel/xe_module_load.c     | 106 ++++++
- tests/meson.build                |   1 +
- 9 files changed, 1399 insertions(+), 16 deletions(-)
- create mode 100644 tests/intel/kms_display_module.c
-
+diff --git a/lib/igt_sysfs.c b/lib/igt_sysfs.c
+index 601e898ec..909ee3013 100644
+--- a/lib/igt_sysfs.c
++++ b/lib/igt_sysfs.c
+@@ -22,6 +22,7 @@
+  *
+  */
+ 
++#include <ctype.h>
+ #include <inttypes.h>
+ #include <sys/stat.h>
+ #ifdef __linux__
+@@ -1190,15 +1191,42 @@ static void bind_con(const char *name, bool enable)
+ 	closedir(dir);
+ }
+ 
++/* Is any framebuffer device (/sys/class/graphics/fbN) registered? */
++static bool fb_registered(void)
++{
++	struct dirent *de;
++	bool found = false;
++	DIR *dir;
++
++	dir = opendir("/sys/class/graphics");
++	if (!dir)
++		return false;
++
++	while (!found && (de = readdir(dir)))
++		found = !strncmp(de->d_name, "fb", 2) &&
++			isdigit((unsigned char)de->d_name[2]);
++	closedir(dir);
++
++	return found;
++}
++
+ /**
+  * bind_fbcon:
+  * @enable: boolean value
+  *
+  * This functions enables/disables the text console running on top of the
+  * framebuffer device.
++ *
++ * Enabling is skipped when no framebuffer device is registered, e.g. after
++ * loading a driver with display disabled: there is nothing for the console
++ * to show on, and binding fbcon then makes some kernels warn in fbcon_init()
++ * and crash in fbcon_cursor().
+  */
+ void bind_fbcon(bool enable)
+ {
++	if (enable && !fb_registered())
++		return;
++
+ 	/*
+ 	 * The vtcon bind interface seems somewhat broken. Possibly
+ 	 * depending on the order the console drivers have been
 -- 
 2.43.0
 
