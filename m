@@ -2,163 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5550606A31A
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 08:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEF4606A31A
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 08:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E2hMGkuc
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NyGAzrJy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5573D10EFA8;
-	Tue, 22 Dec 2026 08:34:07 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2D2B10EA12
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 08:32:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D049810E47A;
+	Tue, 22 Dec 2026 08:37:29 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA8B810F810
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 08:36:19 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9525571f5ccso120158385a.3
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 00:36:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797928375; x=1829464375;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-id:content-transfer-encoding: mime-version;
- bh=XcgQrqlpp/NNOv2PXXMcHIN//mwzWM+Qol34yI26x3s=;
- b=E2hMGkuc3f2W3LRnyAgeeQrG6whuS0tr73wDrtdbPAFttVhObJ9LMyna
- 2hF6HS4EgcfKmC4OIrTNl3wFHl/c1q2WNESI7hKV7tbVJdv+aaOEYo/kV
- P3KkSsi/Xsnx/yWjTCIvnTHjwH5z97l7kgeikoWzu3sWegQ7t/nxT3M28
- BR30yMou7m+L0MDjU1fhcXJNjpbFOpUJJYU8mXrOJ5ZbOHhCPnSxdIULu
- dNCBq/z+SQ9NKnrKapYnYYlqw/AjRW8MaBCSsxhEWBj93DQaTMgGZJDMo
- OZJu+M78DcR3a1P/gtfQi13zUW+M7hW+zFg/bd7sO1+f/9A1q07XMSJKB w==;
-X-CSE-ConnectionGUID: ApUm/pzuRcWwPf2SFmcgWA==
-X-CSE-MsgGUID: 1+DVT3DUSx6TOUQ54bjreg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7039985"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7039985"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 00:32:37 -0800
-X-CSE-ConnectionGUID: ivbIXvm8SceJ81sawFsmAQ==
-X-CSE-MsgGUID: A32bIWwpTlmrQt1ztTzSBg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="10565854"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 00:32:33 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 00:32:25 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 00:32:25 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.29) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 00:32:11 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rr1+DmzHHqyIiHpaqQcdRqOS1TJYFw0SXC2tXRKBiEanQ6Yw4hDGLL5I8aAY1ZRoZrn7VRA846yfTQiR8/yOBAtZOcpHt5hQNM7m+iHJPGjfjsld7P6a4X3WQRXr8NqtxrdO9Jbdi3Jok7I3KayO/cBrbC8Hq7Y+FSfwuijOlaDHP7nlKjsbsuAwocF0X4tSvTvBBqqsQgezVpnAbeWK5hgkWENC4Mqiv6wIfNYPJAikQ5FEKwzk+zn/WT8ZNZzXxqZYacEytniLiA44OALPFiYB8ufyR2iYqLnhAAeFQ0yrISdZhYWld5jp+kV7zRhG/+NU/5eGKxJEwZ1BRwTeng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XcgQrqlpp/NNOv2PXXMcHIN//mwzWM+Qol34yI26x3s=;
- b=GlmUEggyxLCQZWMFXgs37OaBfvflUzmqOYWioWjieC1KEt4Qi6I5CmdASmOflMIqyqM6kJ5XDahzv5hMgrYMX+MN319ZYmQOKW6FWdc+7Y8aSyxTUmFymlyG7Syx+aYOVlFDUyFy20WpPaP8w6JvOpXixR3jgzU7k3aOJgrZg6Fp+VGZQHnRj0QF6PN0cEtVU+VAGxRZvl3KbS4HDZfG84+mFM6VbcWUyPAurqarftx/goJrT0USL2SRNeBdPgrS0YMLMMUtWk5HnlwEeXDh4eLN+RHOsknJthtcSSYGBOEDr5TdUGSzY/miQKA2q7ZOGQ4nDV7/MIIfu4bxTzCS8w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DM4PR11MB6019.namprd11.prod.outlook.com (2603:10b6:8:60::5) by
- LV0PR11MB639351.namprd11.prod.outlook.com (2603:10b6:408:3e0::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 08:32:04 +0000
-Received: from DM4PR11MB6019.namprd11.prod.outlook.com
- ([fe80::9086:5e0b:ad24:762]) by DM4PR11MB6019.namprd11.prod.outlook.com
- ([fe80::9086:5e0b:ad24:762%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 08:32:04 +0000
-From: "Hogander, Jouni" <jouni.hogander@intel.com>
-To: "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>, "B,
- Jeevan" <jeevan.b@intel.com>
-CC: "B S, Karthik" <karthik.b.s@intel.com>
-Subject: Re: [PATCH i-g-t v2 2/3] tests/intel/kms_psr: Add PSR1 joiner and
- force joiner variants
-Thread-Topic: [PATCH i-g-t v2 2/3] tests/intel/kms_psr: Add PSR1 joiner and
- force joiner variants
-Thread-Index: AQHdkVjF5TuuKIRm9E+HG99D2ONGzrdouyQA
-Date: Tue, 22 Dec 2026 08:32:04 +0000
-Message-ID: <cde1f4f8a1caeda08625259a045c6b1afcf327eb.camel@intel.com>
-References: <20261221143616.1579260-1-jeevan.b@intel.com>
- <20261221143616.1579260-3-jeevan.b@intel.com>
-In-Reply-To: <20261221143616.1579260-3-jeevan.b@intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM4PR11MB6019:EE_|LV0PR11MB639351:EE_
-x-ms-office365-filtering-correlation-id: be135cef-0892-409a-a985-08df60060eb9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|38070700021|261102123227099003|261009223027099003|261022115727099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|56012099006|11063799006|5023799004|4143699003|3023799007;
-x-microsoft-antispam-message-info: 9HVRsk1CRqprDcTvbV5Is3l8ww39PAcJaIQwXBz7SJsbJ8qWdYQs/1OQdhZZHWC+CQilTA8OEdky+AfxPGnXUDUONwhFSgHwm8KROOcnq8p/XDsujjzbFHq1bHRIVvyzIs6TuLun53eMm1qtIm6EZ32O7FcSYRiKUDJIisTAuBevsGbBjFgel+iK15dxzjs5jhUHA5uA8icUOtau5w5Ev9RI9OlEcfU2BwkQJ0OlBctgn4cEtbgWcqRVLE08gsjHeWQp69DdLxDWzuvNb6sacWtbXr3fU/CKcPWwjLvtfuiDga2uaw2f2+1MQmkZe6tzSPf+TgfarCbbkJt2LDEjoZMEEHdYFzVy361HuniDza4dLsQuC2nnasrilCUVAfLChzUcAXbJv0WX+qBJBg2WWh+3BOE/sDb9p1Lh2QxNHfkqvxrZ4RV5xmRmxGP/KasphZe2fOoBht2yk8aYDV9Y32Z3NmMKXbh/tJZGDE7nmS/shDc6FiYUxYx8UjBBPzbA09evx1jrAM9XqKv6UEwQj7NguGrrVHq+Xz/hGfSYU3gH1928RXSMYHWD2i8wSudgXAmGjFhL/9ETSJ6KWMJw8zSBfa8z+TtQOfxvWDckrqkjmU7JpxM2cXiiL/8NQtD1jXOfwv/ECdk6DB3G0NAJD2dncyBt24aNhL+ZXOSS6zMqbWHCrHBVyd7hJja2XvK2Skv6+lbI0O/8tkXdiRdwUDdC9XMfSugiq0IFuWSFUxk=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM4PR11MB6019.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(38070700021)(261102123227099003)(261009223027099003)(261022115727099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?SFNOYVhkQmw0QVhLSVBWSWxnR0NXZ3NBenhweUx2ZEQ5RnhGUlIwMFpiN3p4?=
- =?utf-8?B?T1NrZG5kSURLWHUxZ2thRmtkdi9XUURvT0xRTVU3b0hkR212SEZFalhIMWhR?=
- =?utf-8?B?ZUEzQkhnTmIvM3hUdDdURXRZcStJOU52dGIwWFVIRHNhV0k3MzVuTHYxcGlG?=
- =?utf-8?B?QTlWdXcxaTZ4bnhLcjlwVW5HblRBNzkxLzlXR2dxbGtXaDB5bEFnQjFxUFdB?=
- =?utf-8?B?RlNWRVJiVlpEWlN4Y1pzV3BDNG42Rk1WUTBLbFFQMVhuaUtpS1VaM3d3TkNj?=
- =?utf-8?B?WE5VbkhVVEZvemNDdUFiblRsT0lOUEcvalNmUUlpbW9CUy9PSzdDcTFsendh?=
- =?utf-8?B?SFhxWDM3Q1JtSkxBWHJPSnJ2M2d2N1libEs0a2MzRGs3cE4xcGlZOUR4WFY3?=
- =?utf-8?B?MC9iZlI5ZDRQVkU4UitLY3RvWitzZ2U1TE5wb2tFbC9ETEVTNW83d0x2STc3?=
- =?utf-8?B?UXV0dnZmQ3FWZEI2SEtCa2xCSFBMa2lzK3d3dmFiUHpvS09wQmwrWGJYT1Jr?=
- =?utf-8?B?VFd0d1Erd1Y0UWoxbWx5TlFJa1dpZXZLekdFcnNuQkFNd1FMeFBncFVtZ0ZK?=
- =?utf-8?B?SVhyRDBsYmo5cWRXMzR2dllaeU03dkdqcWx1Zmw4djVaVHdRejZOZkMxL2Rn?=
- =?utf-8?B?ZDZFeHM2bTVSd200c2IzbE9mcGM5bWhoVzVUMjNMQVdLaHBIWDdIdGJPb1E1?=
- =?utf-8?B?bk9IM0RwSldDSWNVeVQxT1BBYUNqYnF3aTBwUk5hM3JZdGUxWXRpcHVneFpw?=
- =?utf-8?B?d1FlOEV6MTVwNXdocmpQdkt1TGtRZ1NlVXNOM2hnV3lXM0hURk5ZSmFta2hE?=
- =?utf-8?B?MEZLelF0TEExVzA0bDkvNStHa3d0MHdQbUcxZmRZbnVpcldOM0ZpdXdMSVhQ?=
- =?utf-8?B?aFBvWk5CWHN1bWtVSGpSV0IxVUZhZ1ZKWXJZd3ZvQ1BnRHcrVDdidHV3ek1P?=
- =?utf-8?B?Q3p4WTZ2ZkRtaGMwUzJCZk9zYmtxZURWczBvT3hMTDdMdGFXampBQmk3a1hU?=
- =?utf-8?B?WmE0QkZWcmpldHRrQnZGNzloS0JLcEliMWpyampNKy83Z2tsemlEWUt3RDQ1?=
- =?utf-8?B?MCttdUk3NEpvZ1UrUDJiM3VCL2x5ZTlOR3k5UUJWVUFKSk9vaEd1dlJoWmRa?=
- =?utf-8?B?aVZkRUdmQnB0bHY5TTBLSTBmT0tVWGNJWnB3NitYYlZocjIxUkNWalROZGJn?=
- =?utf-8?B?Qy9ScGdpUnpRdkdLbEIzd1ZsMVJ5d24wZFd4N2poTWJ6TE5Rc3dsSmVoSGps?=
- =?utf-8?B?SUZGNFBzUVdXR0p0SVJWeFVIMEEyNXJlbWRyQytoMXZ1N3A5Qm5vdld2UFdu?=
- =?utf-8?B?Wk45VTZYTmdHWDNOelVvT0IzejVINTZxbmROTzN5OVE1cFhkakdhY1AyZjY2?=
- =?utf-8?B?dHRsSVNCMlVPSWUrVUQ4ei80MWFyZTl5bTNDMWpJdUdlVWNacitMVE5na290?=
- =?utf-8?B?NG55WFpqZ1I2OHZPVUJ5V2trSUhHalUyL2dZYmVxTkNHZEtpbnJsWWVqTEh2?=
- =?utf-8?B?aHZNQnlXMVBPZXBzOTdYUlJaLzhyQ0UxMVRyWW13dlR6dkJ1a0RJV0hxTGhL?=
- =?utf-8?B?bFFuRkRiK0s4VHdBQW4waWJmTjdpalFkenJES0JaZHcza2V3VVAwL0tFTktX?=
- =?utf-8?B?M3pUbkZ5TDBnRkdWeGphVVdZMjZJcG1zVU1WT2IvZGE1Vi83Z3NtNld3bStz?=
- =?utf-8?B?Y3NZU1R4MjRnaHdsdVVnS2E0a2RSWDFqcEtad1VHZ3YrZlgwdGJBSVdHbkxF?=
- =?utf-8?B?VTB6a3pEUXVwbEV3eEdDYmw5TWExaXV6N25zS3l4Z0lxbWdZaW1MSjY4RURq?=
- =?utf-8?B?YUFBN01NZGJTKzZDNFU4UlFQWHhzK0FJU1lCTjFISUo1M1FDT253eTFSRlR6?=
- =?utf-8?B?ZEx2cmsvVzFVUDEwR3JuWHdJV3pDU21lTXJhTDk1NU8reTd2cWkxRnl6QmxK?=
- =?utf-8?B?WHR0endhcEI4NDZYYmZGcTBmZDQvL29PdDZ6eWFlRUtWZGJWdUY3SFpXSlhI?=
- =?utf-8?B?WFYzdmFKVzVld1VQajcxOWtaWmJlZUQ1cGZPM1FJdDBRejRZVlE2cGNIT2FI?=
- =?utf-8?B?Y3NtMkt4clhNc3JjMkFFQnhLTDRRZmUvTGhxazF4Z0FVK24vbU1ZSDdnMmxo?=
- =?utf-8?B?LzZiditHSFNKMFNSKzRCd2pXOEx3ZEtCaTFQWXFGMVd4VURySFNpb3JBM1Ny?=
- =?utf-8?B?VDR1c2lXdWpKb2h2KysvQ0Z2YVZyaWVYQ2NZVXZNMFVCMElROUJNblpjTGlh?=
- =?utf-8?B?R3Y5R0E2T0M3N0k4RzVJZTBNeExveHY5UTZOOU1aVXBNN2ZHKy9nUWI2b1Vt?=
- =?utf-8?B?OTZ6K3FYMUhLMWRsa3d3S2h1ZysrZUdnSGFHVjE3c3JpN1lTUFBYcE9OUjlI?=
- =?utf-8?Q?gc3FWZyGXlTKPJug=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <BA0B7F2B2A09C544AD06DA0BC051D969@namprd11.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ d=google.com; s=20260707; t=1797928579; x=1798533379;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:mime-version:date:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=CBoOFkF9teMtM+tH9WzRNo1dGbr+TVHivqHQq+4nNp4=;
+ b=NyGAzrJyDKUA6dlDYmLKN6BitP58H7S7crURzr6H9k/5k/3y/6NOlRu7woDDEkpQx1
+ Uw1l8tWDAE3Hojx9VZ+t6GW+X/u1hj/a8stZ8r7H6Ij00Wq7nVng/TkzOL4apjNzSNYa
+ zv7XWA5Q8SiGBPdADd68+pJB6n8Yj07VPdK8ar1Pnsesl2jgvEtfGjk8A76/DsfRvgP1
+ 4xSjzacT0Ikn19pEO/PQ+EGRtiu9MDN+RTZC00zwMFRf8EB0/oC5C75Z4qKBHZIOQAew
+ 0dKFVAZHKhimlR17PSf2uxBZDqI7my6aXf/mLyGNyauH2m4F1TXBPF03ylNS9lQas178
+ EFyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797928579; x=1798533379;
+ h=content-transfer-encoding:content-type:cc:to:from:subject
+ :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CBoOFkF9teMtM+tH9WzRNo1dGbr+TVHivqHQq+4nNp4=;
+ b=EFtmA+xt+A6h6Hs4AelMSgKrkWgOWJou1bekfWfRcRGkwUCraGn72bzudsYKOvTn/D
+ AOY7VHlDO2XqV9Pllmead7n7uCkH8j3biZ5ZlNlPNnhAQnbZ4tYSPgGSU/R5HAxHY6/v
+ V8o943PQ3uQQ7Ip0RGQXaU/aL+aJkVKGxQ0sGST1aiLBaZoxzweKFNUcDA3Sl3SpOpO0
+ dmF8IsHQ4dQduEAB+A+VOYBraAD8ceUpz/R4lKY0l+q1DW/2vEK+heUW06Aj8Gq4n2PO
+ mSKt7SpjKXK0oSa/dKgfgnlVYeekrquDCQMDGa59hlGrEzfVDsYN2AO5eV3imbfCYhva
+ s1bg==
+X-Gm-Message-State: AB4q+uGW3uVxQT2sfluerudgtVUkCdhocyH2egmQXyLd2geufBpsDNR8
+ rb36L07sTchXO+Qi9z0q/Nn+QE0Z+q5uBa+6PTNBiLUGEBPVLFRyD7iC3Kq6DEDJMHLeDKnSvbG
+ oe7vK2jn2Z2m39GWmpzxIdGzuG5z6Y6K9imyMcifz9IUU04pLRKIxPY4LU8TvF99HCOasp/VI1K
+ +bLQCOX6HzY7ikGyIdJNBbExVaS3DCG5fOdIstzr/5rJsUQv1+OrN0CZgxGdhGqNMczX4=
+X-Received: from qkpm19.prod.google.com ([2002:a05:620a:2913:b0:94c:9738:ee1a])
+ (user=markyacoub job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:44c7:b0:951:ff81:1d8e with SMTP id
+ af79cd13be357-95627a356ddmr191739585a.2.1797928578616; 
+ Tue, 22 Dec 2026 00:36:18 -0800 (PST)
+Date: Tue, 22 Dec 2026 03:36:17 -0500
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: ME8AZLw3UVFA7twfFh+N26K77F7DYD1iJDFXBe6qHfsnu0APL9wXGaj+mz6Pd3GurY3dm+YbkNX7ZrlQu4j70/ZaCVIZPeOfoHZG+2d6HTb3oA/R7Qr0KxuIOigbYjD93+5hwAuHXCNvh1M/qpZc56II86NunaMSk1V+f7U32+mPS670gI6hsWoG9UwlbXz7kJCDspA/c8uZOXSXzkRYueiiE0L7wODAxZbrSgBDPPAATsELb+XgmEdob0VpJYo2O4t7AmpxYYCzXZMGF4FHJ5MQ3nsSsfsrZ91zt/yMXq16HlLXEoEIpRqPBX4dB6D8bRqsdxw62SykjGniy5t30A==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6019.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be135cef-0892-409a-a985-08df60060eb9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 08:32:04.1969 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: aL8eSnxDdh4Gzd8DENZbk3EnwWXrfZrnlvUJcqq8dAyXK7OrRS3foAH6+53quoHukOfAnbcsyof+GuWwnXk8JRErFmMajZC3jGjrxBVS9vM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR11MB639351
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222083617.1418575-1-markyacoub@google.com>
+Subject: [PATCH i-g-t v3] tests/kms_vrr: Allow seamless VRR and fastset
+ subtests on all drivers
+From: Mark Yacoub <markyacoub@google.com>
+To: igt-dev@lists.freedesktop.org
+Cc: ramanaidu.naladala@intel.com, jeevan.b@intel.com, 
+ ville.syrjala@linux.intel.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -170,178 +74,331 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-27.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCAyMDI2LTEyLTIxIGF0IDIwOjA2ICswNTMwLCBKZWV2YW4gQiB3cm90ZToNCj4gRGlz
-cGxheSB2ZXJzaW9uIDM1KyBzdXBwb3J0cyBQU1IxIHdpdGggcGlwZSBqb2luZXIgb24gcGlwZXMg
-QStCIGFuZA0KPiBCK0MuIEFkZCBqb2luZXIgYW5kIGZvcmNlLWpvaW5lciBmZWF0dXJlcyB0byB0
-aGUgZXhpc3RpbmcgUFNSMQ0KPiBzdWJ0ZXN0cywNCj4gdXNpbmcgYSBuYXRpdmUgYmlnIGpvaW5l
-ciBtb2RlIG9yIGZvcmNpbmcgYmlnIGpvaW5lciBvbiB0aGUgcHJlZmVycmVkDQo+IG1vZGUsIGFu
-ZCB2ZXJpZnkgam9pbmVyIGlzIGVuYWJsZWQgYmVmb3JlIHJ1bm5pbmcgdGhlIHRlc3QuDQo+IA0K
-PiBTaWduZWQtb2ZmLWJ5OiBKZWV2YW4gQiA8amVldmFuLmJAaW50ZWwuY29tPg0KPiAtLS0NCj4g
-wqB0ZXN0cy9pbnRlbC9rbXNfcHNyLmMgfCAxOTANCj4gKysrKysrKysrKysrKysrKysrKysrKysr
-KysrKysrKysrKysrKysrKystDQo+IMKgMSBmaWxlIGNoYW5nZWQsIDE4OSBpbnNlcnRpb25zKCsp
-LCAxIGRlbGV0aW9uKC0pDQo+IA0KPiBkaWZmIC0tZ2l0IGEvdGVzdHMvaW50ZWwva21zX3Bzci5j
-IGIvdGVzdHMvaW50ZWwva21zX3Bzci5jDQo+IGluZGV4IDkzNmQyNjdlZi4uOGZlYTE1MmUyIDEw
-MDY0NA0KPiAtLS0gYS90ZXN0cy9pbnRlbC9rbXNfcHNyLmMNCj4gKysrIGIvdGVzdHMvaW50ZWwv
-a21zX3Bzci5jDQo+IEBAIC0yNzUsNiArMjc1LDk1IEBADQo+IMKgICogQHBsYW5lLW1vdmU6wqDC
-oMKgwqDCoMKgwqDCoCBNb3ZlIHBsYW5lIHBvc2l0aW9uDQo+IMKgICovDQo+IMKgDQo+ICsvKioN
-Cj4gKyAqIFNVQlRFU1Q6ICVzLXBzci1iYXNpYw0KPiArICogRGVzY3JpcHRpb246IEJhc2ljIGNo
-ZWNrIGZvciBwc3IxIHdpdGggJWFyZ1sxXSBpZiBpdCBpcyBkZXRlY3RpbmcNCj4gY2hhbmdlcw0K
-PiArICrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBtYWRlIGluIHBsYW5lcw0KPiArICoNCj4g
-KyAqIFNVQlRFU1Q6ICVzLXBzci1kcG1zDQo+ICsgKiBEZXNjcmlwdGlvbjogQ2hlY2sgaWYgcHNy
-MSB3aXRoICVhcmdbMV0gaXMgZGV0ZWN0aW5nIGNoYW5nZXMgd2hlbg0KPiByZW5kZXJpbmcNCj4g
-KyAqwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgb3BlcmF0aW9uIGlzIHBlcmZvcm1lZCB3aXRo
-IGRwbXMgZW5hYmxlZCBvciBkaXNhYmxlZA0KPiArICoNCj4gKyAqIFNVQlRFU1Q6ICVzLXBzci1u
-by1kcnJzDQo+ICsgKiBEZXNjcmlwdGlvbjogQ2hlY2sgaWYgcHNyMSB3aXRoICVhcmdbMV0gaXMg
-ZGV0ZWN0aW5nIGNoYW5nZXMgd2hlbg0KPiBkcnJzIGlzDQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgIGRpc2FibGVkDQo+ICsgKg0KPiArICogU1VCVEVTVDogJXMtcHNyLXN1c3BlbmQN
-Cj4gKyAqIERlc2NyaXB0aW9uOiBDaGVjayBpZiBwc3IxIHdpdGggJWFyZ1sxXSBpcyBkZXRlY3Rp
-bmcgY2hhbmdlcyB3aGVuDQo+IHBsYW5lDQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-IG9wZXJhdGlvbiBpcyBwZXJmb3JtZWQgd2l0aCBzdXNwZW5kIHJlc3VtZSBjeWNsZXMNCj4gKyAq
-DQo+ICsgKiBTVUJURVNUOiAlcy1wc3ItcHJpbWFyeS1wYWdlLWZsaXANCj4gKyAqIERlc2NyaXB0
-aW9uOiBDaGVjayBpZiBwc3IxIHdpdGggJWFyZ1sxXSBpcyBkZXRlY3RpbmcgcGFnZS0NCj4gZmxp
-cHBpbmcNCj4gKyAqwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgb3BlcmF0aW9uIHBlcmZvcm1l
-ZCBvbiBwcmltYXJ5IHBsYW5lDQo+ICsgKg0KPiArICogYXJnWzFdOg0KPiArICoNCj4gKyAqIEBq
-b2luZXI6wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGJpZyBqb2luZXINCj4gKyAqIEBmb3JjZS1q
-b2luZXI6wqDCoMKgwqDCoMKgIGZvcmNlIGJpZyBqb2luZXINCj4gKyAqLw0KPiArDQo+ICsvKioN
-Cj4gKyAqIFNVQlRFU1Q6ICVzLXBzci0lcy0lcw0KPiArICogRGVzY3JpcHRpb246IENoZWNrIGlm
-IHBzcjEgd2l0aCAlYXJnWzFdIGlzIGRldGVjdGluZyBtZW1vcnkNCj4gbWFwcGluZyAlYXJnWzNd
-DQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIG9wZXJhdGlvbnMgcGVyZm9ybWVkIG9u
-ICVhcmdbMl0gcGxhbmVzDQo+ICsgKiBEcml2ZXIgcmVxdWlyZW1lbnQ6IGk5MTUNCj4gKyAqDQo+
-ICsgKiBhcmdbMV06DQo+ICsgKg0KPiArICogQGpvaW5lcjrCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqAgYmlnIGpvaW5lcg0KPiArICogQGZvcmNlLWpvaW5lcjrCoMKgwqDCoMKgwqAgZm9yY2UgYmln
-IGpvaW5lcg0KPiArICoNCj4gKyAqIGFyZ1syXToNCj4gKyAqDQo+ICsgKiBAY3Vyc29yOsKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoCBDdXJzb3IgcGxhbmUNCj4gKyAqIEBwcmltYXJ5OsKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqAgUHJpbWFyeSBwbGFuZQ0KPiArICogQHNwcml0ZTrCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqAgU3ByaXRlIHBsYW5lDQo+ICsgKg0KPiArICogYXJnWzNdOg0KPiArICoNCj4g
-KyAqIEBtbWFwLWNwdTrCoMKgwqDCoMKgwqDCoMKgwqDCoCBNTUFQIENQVQ0KPiArICogQG1tYXAt
-Z3R0OsKgwqDCoMKgwqDCoMKgwqDCoMKgIE1NQVAgR1RUDQo+ICsgKi8NCj4gKw0KPiArLyoqDQo+
-ICsgKiBTVUJURVNUOiAlcy1wc3ItcHJpbWFyeS0lcw0KPiArICogRGVzY3JpcHRpb246IENoZWNr
-IGlmIHBzcjEgd2l0aCAlYXJnWzFdIGlzIGRldGVjdGluZyByZW5kZXJpbmcNCj4gb3BlcmF0aW9u
-cw0KPiArICrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAlYXJnWzJdIHdoZW4gcGVyZm9ybWVk
-IG9uIHByaW1hcnkgcGxhbmUNCj4gKyAqDQo+ICsgKiBhcmdbMV06DQo+ICsgKg0KPiArICogQGpv
-aW5lcjrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgYmlnIGpvaW5lcg0KPiArICogQGZvcmNlLWpv
-aW5lcjrCoMKgwqDCoMKgwqAgZm9yY2UgYmlnIGpvaW5lcg0KPiArICoNCj4gKyAqIGFyZ1syXToN
-Cj4gKyAqDQo+ICsgKiBAYmx0OsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBCbGl0dGVy
-DQo+ICsgKiBAcmVuZGVyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBSZW5kZXINCj4gKyAqLw0K
-PiArDQo+ICsvKioNCj4gKyAqIFNVQlRFU1Q6ICVzLXBzci0lcy0lcw0KPiArICogRGVzY3JpcHRp
-b246IENoZWNrIGlmIHBzcjEgd2l0aCAlYXJnWzFdIGlzIGRldGVjdGluZyByZW5kZXJpbmcNCj4g
-YW5kIHBsYW5lDQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIG9wZXJhdGlvbnMgJWFy
-Z1szXSBwZXJmb3JtZWQgb24gJWFyZ1syXSBwbGFuZXMNCj4gKyAqDQo+ICsgKiBhcmdbMV06DQo+
-ICsgKg0KPiArICogQGpvaW5lcjrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgYmlnIGpvaW5lcg0K
-PiArICogQGZvcmNlLWpvaW5lcjrCoMKgwqDCoMKgwqAgZm9yY2UgYmlnIGpvaW5lcg0KPiArICoN
-Cj4gKyAqIGFyZ1syXToNCj4gKyAqDQo+ICsgKiBAY3Vyc29yOsKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoCBDdXJzb3IgcGxhbmUNCj4gKyAqIEBzcHJpdGU6wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-IFNwcml0ZSBwbGFuZQ0KPiArICoNCj4gKyAqIGFyZ1szXToNCj4gKyAqDQo+ICsgKiBAYmx0OsKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBCbGl0dGVyDQo+ICsgKiBAcmVuZGVyOsKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoCBSZW5kZXINCj4gKyAqIEBwbGFuZS1vbm9mZjrCoMKgwqDCoMKg
-wqDCoCBQbGFuZSBPbiBvZmYNCj4gKyAqIEBwbGFuZS1tb3ZlOsKgwqDCoMKgwqDCoMKgwqAgTW92
-ZSBwbGFuZSBwb3NpdGlvbg0KPiArICovDQo+ICsNCj4gwqAjZGVmaW5lIFNVU1BFTkRfT1VUUFVU
-X0xJTUlUIDINCj4gwqANCj4gwqBlbnVtIG9wZXJhdGlvbnMgew0KPiBAQCAtMzA1LDggKzM5NCwx
-NSBAQCBzdGF0aWMgY29uc3QgY2hhciAqb3Bfc3RyKGVudW0gb3BlcmF0aW9ucyBvcCkNCj4gwqBl
-bnVtIGZlYXR1cmUgew0KPiDCoAlGRUFUVVJFX05PTkUsDQo+IMKgCUZFQVRVUkVfRkJDLA0KPiAr
-CUZFQVRVUkVfSk9JTkVSLA0KPiArCUZFQVRVUkVfRk9SQ0VfSk9JTkVSLA0KPiDCoH07DQo+IMKg
-DQo+ICtzdGF0aWMgYm9vbCBmZWF0dXJlX2lzX2pvaW5lcihlbnVtIGZlYXR1cmUgZmVhdHVyZSkN
-Cj4gK3sNCj4gKwlyZXR1cm4gZmVhdHVyZSA9PSBGRUFUVVJFX0pPSU5FUiB8fCBmZWF0dXJlID09
-DQo+IEZFQVRVUkVfRk9SQ0VfSk9JTkVSOw0KPiArfQ0KPiArDQo+IMKgdHlwZWRlZiBzdHJ1Y3Qg
-ew0KPiDCoAlpbnQgZHJtX2ZkOw0KPiDCoAlpbnQgZGVidWdmc19mZDsNCj4gQEAgLTMyMyw2ICs0
-MTksNyBAQCB0eXBlZGVmIHN0cnVjdCB7DQo+IMKgCWludCBtb2Rfc2l6ZTsNCj4gwqAJaW50IG1v
-ZF9zdHJpZGU7DQo+IMKgCWRybU1vZGVNb2RlSW5mbyAqbW9kZTsNCj4gKwlkcm1Nb2RlTW9kZUlu
-Zm8gam9pbmVyX21vZGU7DQo+IMKgCWlndF9vdXRwdXRfdCAqb3V0cHV0Ow0KPiDCoAlib29sIGZi
-Y19mbGFnOw0KPiDCoAlib29sIGFsbF9vdXRwdXRzOw0KPiBAQCAtNjM4LDYgKzczNSwxMSBAQCBz
-dGF0aWMgdm9pZCB0ZXN0X2NsZWFudXAoZGF0YV90ICpkYXRhKQ0KPiDCoAlpZ3RfcmVtb3ZlX2Zi
-KGRhdGEtPmRybV9mZCwgJmRhdGEtPmZiX2dyZWVuKTsNCj4gwqAJaWd0X3JlbW92ZV9mYihkYXRh
-LT5kcm1fZmQsICZkYXRhLT5mYl93aGl0ZSk7DQo+IMKgCXBzcl9kaXNhYmxlKGRhdGEtPmRybV9m
-ZCwgZGF0YS0+ZGVidWdmc19mZCwgZGF0YS0+b3V0cHV0KTsNCj4gKw0KPiArCWlmIChkYXRhLT5m
-ZWF0dXJlID09IEZFQVRVUkVfRk9SQ0VfSk9JTkVSKQ0KPiArCQlrbXN0ZXN0X2ZvcmNlX2Nvbm5l
-Y3Rvcl9qb2luZXIoZGF0YS0+ZHJtX2ZkLA0KPiArCQkJCQnCoMKgwqDCoMKgwqAgZGF0YS0+b3V0
-cHV0LQ0KPiA+Y29uZmlnLmNvbm5lY3RvciwNCj4gKwkJCQkJwqDCoMKgwqDCoMKgDQo+IEpPSU5F
-RF9QSVBFU19ERUZBVUxUKTsNCj4gwqB9DQo+IMKgDQo+IMKgc3RhdGljIHZvaWQgc2V0dXBfdGVz
-dF9wbGFuZShkYXRhX3QgKmRhdGEsIGludCB0ZXN0X3BsYW5lKQ0KPiBAQCAtNzIwLDYgKzgyMiw3
-MCBAQCBzdGF0aWMgaWd0X2NydGNfdCAqDQo+IGdldF9waXBlX2Zvcl9vdXRwdXQoaWd0X2Rpc3Bs
-YXlfdCAqZGlzcGxheSwNCj4gwqAJCcKgwqDCoMKgIGlndF9vdXRwdXRfbmFtZShvdXRwdXQpKTsN
-Cj4gwqB9DQo+IMKgDQo+ICtzdGF0aWMgYm9vbCBqb2luZXJfcGlwZV92YWxpZChkYXRhX3QgKmRh
-dGEsIGlndF9jcnRjX3QgKmNydGMpDQo+ICt7DQo+ICsJcmV0dXJuIGNydGMtPmhhcmR3YXJlX3Bp
-cGUgPD0gUElQRV9CICYmDQo+ICsJwqDCoMKgwqDCoMKgIGlndF9jcnRjX2Zvcl9waXBlKCZkYXRh
-LT5kaXNwbGF5LCBjcnRjLT5oYXJkd2FyZV9waXBlDQo+ICsgMSk7DQo+ICt9DQo+ICsNCj4gK3N0
-YXRpYyB2b2lkIGpvaW5lcl9tb2RlX3NldHVwKGRhdGFfdCAqZGF0YSkNCj4gK3sNCj4gKwlkcm1N
-b2RlQ29ubmVjdG9yICpjb25uZWN0b3IgPSBkYXRhLT5vdXRwdXQtDQo+ID5jb25maWcuY29ubmVj
-dG9yOw0KPiArCWludCBtYXhfZG90Y2xvY2sgPSBpZ3RfZ2V0X21heF9kb3RjbG9jayhkYXRhLT5k
-cm1fZmQpOw0KPiArDQo+ICsJaWYgKGRhdGEtPmZlYXR1cmUgPT0gRkVBVFVSRV9KT0lORVIpIHsN
-Cj4gKwkJaWd0X3JlcXVpcmVfZihiaWdqb2luZXJfbW9kZV9mb3VuZChkYXRhLT5kcm1fZmQsDQo+
-IGNvbm5lY3RvciwNCj4gKwkJCQkJCcKgwqAgbWF4X2RvdGNsb2NrLA0KPiArCQkJCQkJwqDCoCAm
-ZGF0YS0NCj4gPmpvaW5lcl9tb2RlKSwNCj4gKwkJCcKgwqDCoMKgwqAgIk5vIGJpZyBqb2luZXIg
-bW9kZSBmb3VuZCBvbiAlc1xuIiwNCj4gKwkJCcKgwqDCoMKgwqAgZGF0YS0+b3V0cHV0LT5uYW1l
-KTsNCj4gKwkJaWd0X291dHB1dF9vdmVycmlkZV9tb2RlKGRhdGEtPm91dHB1dCwgJmRhdGEtDQo+
-ID5qb2luZXJfbW9kZSk7DQo+ICsJCWRhdGEtPm1vZGUgPSAmZGF0YS0+am9pbmVyX21vZGU7DQo+
-ICsJCXJldHVybjsNCj4gKwl9DQo+ICsNCj4gKwlpZ3RfcmVxdWlyZV9mKGlndF9oYXNfZm9yY2Vf
-am9pbmVyX2RlYnVnZnMoZGF0YS0+ZHJtX2ZkLA0KPiArCQkJCQkJwqDCoCBkYXRhLT5vdXRwdXQt
-DQo+ID5uYW1lKSwNCj4gKwkJwqDCoMKgwqDCoCAiRm9yY2Ugam9pbmVyIG5vdCBzdXBwb3J0ZWQg
-b24gJXNcbiIsIGRhdGEtDQo+ID5vdXRwdXQtPm5hbWUpOw0KPiArDQo+ICsJZGF0YS0+bW9kZSA9
-IGlndF9vdXRwdXRfZ2V0X21vZGUoZGF0YS0+b3V0cHV0KTsNCj4gKwlpZ3RfcmVxdWlyZV9mKCFp
-Z3RfYmlnam9pbmVyX3Bvc3NpYmxlKGRhdGEtPmRybV9mZCwgZGF0YS0NCj4gPm1vZGUsDQo+ICsJ
-CQkJCcKgwqDCoMKgwqAgbWF4X2RvdGNsb2NrKSwNCj4gKwkJwqDCoMKgwqDCoCAiUHJlZmVycmVk
-IG1vZGUgb24gJXMgYWxyZWFkeSBuZWVkcyBqb2luZXJcbiIsDQo+ICsJCcKgwqDCoMKgwqAgZGF0
-YS0+b3V0cHV0LT5uYW1lKTsNCj4gKw0KPiArCWlndF9hc3NlcnRfZihrbXN0ZXN0X2ZvcmNlX2Nv
-bm5lY3Rvcl9qb2luZXIoZGF0YS0+ZHJtX2ZkLA0KPiBjb25uZWN0b3IsDQo+ICsJCQkJCQnCoMKg
-wqANCj4gSk9JTkVEX1BJUEVTX0JJR19KT0lORVIpLA0KPiArCQnCoMKgwqDCoCAiRmFpbGVkIHRv
-IGZvcmNlIGpvaW5lciBvbiAlc1xuIiwgZGF0YS0+b3V0cHV0LQ0KPiA+bmFtZSk7DQo+ICsJaWd0
-X2Fzc2VydF9mKGlndF9jaGVja19mb3JjZV9qb2luZXJfc3RhdHVzKGRhdGEtPmRybV9mZCwNCj4g
-KwkJCQkJCcKgwqAgZGF0YS0+b3V0cHV0LQ0KPiA+bmFtZSksDQo+ICsJCcKgwqDCoMKgICJGb3Jj
-ZSBqb2luZXIgbm90IGVuYWJsZWQgb24gJXNcbiIsIGRhdGEtDQo+ID5vdXRwdXQtPm5hbWUpOw0K
-PiArfQ0KPiArDQo+ICtzdGF0aWMgdm9pZCBhc3NlcnRfam9pbmVyKGRhdGFfdCAqZGF0YSwgaWd0
-X2NydGNfdCAqY3J0YywgYm9vbA0KPiBqb2luZXIpDQo+ICt7DQo+ICsJaWd0X2Fzc2VydF9mKGln
-dF9pc19qb2luZXJfZW5hYmxlZF9mb3JfcGlwZShkYXRhLT5kcm1fZmQsDQo+ICsJCQkJCQnCoMKg
-wqAgY3J0Yy0NCj4gPmhhcmR3YXJlX3BpcGUpID09IGpvaW5lciwNCj4gKwkJwqDCoMKgwqAgIkpv
-aW5lciAlcyBvbiBwaXBlICVzXG4iLCBqb2luZXIgPyAibm90DQo+IGVuYWJsZWQiIDogImVuYWJs
-ZWQiLA0KPiArCQnCoMKgwqDCoCBpZ3RfY3J0Y19uYW1lKGNydGMpKTsNCj4gK30NCj4gKw0KPiAr
-c3RhdGljIHZvaWQgam9pbmVyX3Rlc3Rfc2V0dXAoZGF0YV90ICpkYXRhLCBpZ3RfY3J0Y190ICpj
-cnRjKQ0KPiArew0KPiArCWlndF9yZXF1aXJlX2YoaW50ZWxfZGlzcGxheV92ZXIoZGF0YS0+ZGV2
-aWQpID49IDM1LA0KPiArCQnCoMKgwqDCoMKgICJQU1IxIHdpdGggam9pbmVyIHJlcXVpcmVzIGRp
-c3BsYXkgdmVyc2lvbg0KPiAzNStcbiIpOw0KPiArDQo+ICsJcHNyX2VuYWJsZV9pZl9lbmFibGVk
-KGRhdGEpOw0KPiArDQo+ICsJaWd0X291dHB1dF9zZXRfY3J0YyhkYXRhLT5vdXRwdXQsIGNydGMp
-Ow0KPiArCWpvaW5lcl9tb2RlX3NldHVwKGRhdGEpOw0KPiArCWlndF9yZXF1aXJlKGludGVsX3Bp
-cGVfb3V0cHV0X2NvbWJvX3ZhbGlkKCZkYXRhLT5kaXNwbGF5KSk7DQo+ICsNCj4gKwlkYXRhLT5j
-cnRjX2lkID0gY3J0Yy0+Y3J0Y19pZDsNCj4gKwlzZXR1cF90ZXN0X3BsYW5lKGRhdGEsIGRhdGEt
-PnRlc3RfcGxhbmVfaWQpOw0KPiArCWFzc2VydF9qb2luZXIoZGF0YSwgY3J0YywgdHJ1ZSk7DQo+
-ICt9DQo+ICsNCj4gwqBzdGF0aWMgdm9pZCB0ZXN0X3NldHVwKGRhdGFfdCAqZGF0YSkNCj4gwqB7
-DQo+IMKgCWlndF9jcnRjX3QgKmNydGM7DQo+IEBAIC03MjksNiArODk1LDIyIEBAIHN0YXRpYyB2
-b2lkIHRlc3Rfc2V0dXAoZGF0YV90ICpkYXRhKQ0KPiDCoAlpZ3RfcmVxdWlyZV9mKGRhdGEtPm91
-dHB1dCwNCj4gwqAJCcKgwqDCoMKgwqAgIk5vIGF2YWlsYWJsZSBvdXRwdXQgZm91bmRcbiIpOw0K
-PiDCoA0KPiArCWlmIChmZWF0dXJlX2lzX2pvaW5lcihkYXRhLT5mZWF0dXJlKSkgew0KPiArCQlp
-Z3RfY3J0Y190ICpqb2luZXJfY3J0YyA9IE5VTEw7DQo+ICsNCj4gKwkJZm9yX2VhY2hfY3J0Yygm
-ZGF0YS0+ZGlzcGxheSwgY3J0Yykgew0KPiArCQkJaWYgKGpvaW5lcl9waXBlX3ZhbGlkKGRhdGEs
-IGNydGMpKSB7DQo+ICsJCQkJam9pbmVyX2NydGMgPSBjcnRjOw0KPiArCQkJCWJyZWFrOw0KPiAr
-CQkJfQ0KPiArCQl9DQo+ICsJCWlndF9yZXF1aXJlX2Yoam9pbmVyX2NydGMsICJObyB2YWxpZCBw
-aXBlIGZvciBQU1IxDQo+IHdpdGggam9pbmVyXG4iKTsNCj4gKw0KPiArCQlqb2luZXJfdGVzdF9z
-ZXR1cChkYXRhLCBqb2luZXJfY3J0Yyk7DQo+ICsJCWlndF9hc3NlcnQocHNyX3dhaXRfZW50cnlf
-aWZfZW5hYmxlZChkYXRhKSk7DQo+ICsJCXJldHVybjsNCj4gKwl9DQo+ICsNCj4gwqAJaWd0X3Nr
-aXBfb25fZihJU19CQVRUTEVNQUdFKGRhdGEtPmRldmlkKSAmJiBkYXRhLT5mZWF0dXJlID09DQo+
-IEZFQVRVUkVfRkJDLA0KPiDCoAkJwqDCoMKgwqDCoCAiRkJDIGlzbid0IHN1cHBvcnRlZCBvbiBC
-TUdcbiIpOw0KPiDCoA0KPiBAQCAtODA2LDkgKzk4OCwxMiBAQCBpbnQgaWd0X21haW5fYXJncygi
-byIsIE5VTEwsIGhlbHBfc3RyLA0KPiBvcHRfaGFuZGxlciwgJmRhdGEpDQo+IMKgCWNvbnN0IGNo
-YXIgKmFwcGVuZF9mZWF0dXJlX3N1YnRlc3RbXSA9IHsNCj4gwqAJCSIiLA0KPiDCoAkJImZiYy0i
-LA0KPiArCQkiam9pbmVyLSIsDQo+ICsJCSJmb3JjZS1qb2luZXItIiwNCj4gwqAJfTsNCj4gwqAJ
-aW50IG1vZGVzW10gPSB7UFNSX01PREVfMSwgUFNSX01PREVfMiwgUFJfTU9ERX07DQo+IC0JZW51
-bSBmZWF0dXJlIGZlYXR1cmVzW10gPSB7RkVBVFVSRV9OT05FLCBGRUFUVVJFX0ZCQ307DQo+ICsJ
-ZW51bSBmZWF0dXJlIGZlYXR1cmVzW10gPSB7RkVBVFVSRV9OT05FLCBGRUFUVVJFX0ZCQywNCj4g
-RkVBVFVSRV9KT0lORVIsDQo+ICsJCQkJwqDCoCBGRUFUVVJFX0ZPUkNFX0pPSU5FUn07DQo+IMKg
-CWlndF9vdXRwdXRfdCAqb3V0cHV0Ow0KPiDCoAlib29sIGZiY19jaGlwc2V0X3N1cHBvcnQgPSBm
-YWxzZTsNCj4gwqANCj4gQEAgLTgzMSw2ICsxMDE2LDkgQEAgaW50IGlndF9tYWluX2FyZ3MoIm8i
-LCBOVUxMLCBoZWxwX3N0ciwNCj4gb3B0X2hhbmRsZXIsICZkYXRhKQ0KPiDCoA0KPiDCoAlmb3Ig
-KHkgPSAwOyB5IDwgQVJSQVlfU0laRShmZWF0dXJlcyk7IHkrKykgew0KPiDCoAkJZm9yICh6ID0g
-MDsgeiA8IEFSUkFZX1NJWkUobW9kZXMpOyB6KyspIHsNCj4gKwkJCWlmIChmZWF0dXJlX2lzX2pv
-aW5lcihmZWF0dXJlc1t5XSkgJiYNCj4gbW9kZXNbel0gIT0gUFNSX01PREVfMSkNCg0KSSBub3Rp
-Y2VkIFBTUl9NT0RFXzEgaGVyZSBvbmx5IHdoaWxlIHJldmlld2luZyBsYXN0IHBhdGNoIGluIHRo
-aXMgc2V0Lg0KSXMgdGhlcmUgc29tZSBzcGVjaWZpYyByZWFzb24gdG8gbGltaXQgdGhpcyB0byBQ
-U1IxIG9ubHk/IEkgdGhpbmsgd2UNCmNvdWxkIHJ1biB0aGVzZSBqb2luZXIgdGVzdHMgYWxzbyBm
-b3IgUFNSMiBhcyB3ZWxsPw0KDQpCUiwNCkpvdW5pIEjDtmdhbmRlcg0KDQo+ICsJCQkJY29udGlu
-dWU7DQo+ICsNCj4gwqAJCQlkYXRhLmZlYXR1cmUgPSBmZWF0dXJlc1t5XTsNCj4gwqAJCQlkYXRh
-Lm9wX3Bzcl9tb2RlID0gbW9kZXNbel07DQo+IMKgCQkJZGF0YS5mYmNfZmxhZyA9IGZiY19jaGlw
-c2V0X3N1cHBvcnQgJiYNCg==
+seamless-rr-switch-vrr, flip-basic-fastset, and
+seamless-rr-switch-virtual-{top-down,bottom-up} use only generic KMS:
+vrr_capable, VRR_ENABLED, the connector vrr_range debugfs, and VRR
+toggles or refresh-rate switches committed without ALLOW_MODESET. The
+seamless RR and virtual RR subtests still require an eDP panel.
+
+Only Intel guarantees that those changes need no modeset. Add
+commit_without_modeset() so non-Intel drivers skip when TEST_ONLY
+returns -EINVAL and TEST_ONLY | ALLOW_MODESET succeeds, while Intel
+still fails on fastset regressions.
+
+Also widen the clock, refresh-rate, and vtotal math in
+virtual_rr_vrr_range_mode() to 64 bits, reject virtual_vtotal values
+that exceed UINT16_MAX or push vsync_start below vdisplay on all
+drivers, skip synthetic virtual rates rejected by non-Intel drivers even
+with ALLOW_MODESET, and skip the virtual RR subtests if no rate in the
+VRR range yields a valid virtual mode. Skipping an empty virtual RR
+sweep applies to all drivers including Intel (where a sweep with every
+rate filtered out previously passed without testing a switch).
+
+Move these four subtests out of the igt_require_intel() subtest group
+while keeping Intel-specific seamless-rr-switch-drrs, lobf, and
+lobf-dc3co gated, and move the Driver requirement doc tag from the
+top-level TEST header to the Intel-only subtests.
+
+v2:
+- Also check vrefresh !=3D HIGH_RR_MODE.vrefresh before marking a virtual
+  mode switch as tested (Brett).
+- Wrap the two moved igt_describe() lines under 100 columns (Brett).
+- Drop the v1 setup-commit flip-event patch that regressed
+  seamless-rr-switch-virtual-top-down on Xe.CI.FULL.
+
+v3:
+- Drop merged patch 1/2 (44c328201fab).
+- Pull the TEST_ONLY | ALLOW_MODESET ioctl out of igt_skip_on_f() in
+  commit_without_modeset() (Jeevan).
+- Clarify the two failure paths in test_seamless_virtual_rr_basic()
+  with an inline comment (Jeevan).
+- Note in the commit message that empty virtual RR sweeps now skip on
+  Intel too (Jeevan).
+- Move Driver requirement: i915, xe from the TEST header to the
+  Intel-only subtests (Jeevan).
+
+Cc: Naladala Ramanaidu <ramanaidu.naladala@intel.com>
+Cc: Jeevan B <jeevan.b@intel.com>
+Cc: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+Signed-off-by: Mark Yacoub <markyacoub@google.com>
+Reviewed-by: Brett Brotherton <bbrotherton@google.com>
+---
+ tests/kms_vrr.c | 126 ++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 91 insertions(+), 35 deletions(-)
+
+diff --git a/tests/kms_vrr.c b/tests/kms_vrr.c
+index eb5eb302d..ba0c8c2c9 100644
+--- a/tests/kms_vrr.c
++++ b/tests/kms_vrr.c
+@@ -24,7 +24,6 @@
+  * TEST: kms vrr
+  * Category: Display
+  * Description: Test to validate diffent features of VRR
+- * Driver requirement: i915, xe
+  * Mega feature: Adaptive Sync
+  */
+=20
+@@ -62,6 +61,7 @@
+  *
+  * SUBTEST: seamless-rr-switch-drrs
+  * Description: Test to switch RR seamlessly without modeset.
++ * Driver requirement: i915, xe
+  * Mega feature: General Display Features
+  *
+  * SUBTEST: seamless-rr-switch-virtual-top-down
+@@ -75,6 +75,7 @@
+  * SUBTEST: lobf
+  * Description: Test to validate link-off between active frames in non-psr
+  *              operation
++ * Driver requirement: i915, xe
+  *
+  * SUBTEST: max-min
+  * Description: Oscillates between highest and lowest refresh each frame f=
+or
+@@ -85,14 +86,17 @@
+  *
+  * SUBTEST: lobf-dc3co
+  * Description: Test DC3CO entry during LOBF.
++ * Driver requirement: i915, xe
+  *
+  * SUBTEST: cmrr-desktop-mode
+  * Description: Test to set a desktop mode CMRR target refresh rate and ve=
+rify
+  *              it is correctly applied.
++ * Driver requirement: i915, xe
+  *
+  * SUBTEST: cmrr-video-mode
+  * Description: Test to set standard video timing refresh rates via CMRR
+  *              and verify each target rate is correctly applied.
++ * Driver requirement: i915, xe
+  */
+=20
+ #define NSECS_PER_SEC (1000000000ull)
+@@ -305,14 +309,18 @@ low_rr_mode_with_same_res(igt_output_t *output, unsig=
+ned int vrr_min)
+ }
+=20
+ static bool
+-virtual_rr_vrr_range_mode(data_t *data, drmModeModeInfo *mode, float virtu=
+al_refresh_rate)
++virtual_rr_vrr_range_mode(data_t *data, drmModeModeInfo *mode, double virt=
+ual_refresh_rate)
+ {
+-	uint64_t clock_hz =3D mode->clock * 1000;
+-	uint32_t virtual_vtotal;
++	uint64_t clock_hz =3D (uint64_t)mode->clock * 1000;
++	uint64_t virtual_vtotal;
+=20
+ 	virtual_vtotal =3D clock_hz / (mode->htotal * virtual_refresh_rate);
+-	if (is_intel_device(data->drm_fd) && virtual_vtotal > 8192) {
+-		igt_info("VTotal (%u) exceeds 8192 at %.2f Hz, skipping\n",
++	/* drmModeModeInfo timings are 16 bits wide. */
++	if (virtual_vtotal > UINT16_MAX ||
++	    (is_intel_device(data->drm_fd) && virtual_vtotal > 8192) ||
++	    /* vsync_start must stay at or after vdisplay. */
++	    virtual_vtotal < mode->vdisplay + mode->vtotal - mode->vsync_start) {
++		igt_info("VTotal (%" PRIu64 ") out of range at %.2f Hz, skipping\n",
+ 			 virtual_vtotal, virtual_refresh_rate);
+ 		return false;
+ 	}
+@@ -420,6 +428,27 @@ static bool vrr_capable(igt_output_t *output)
+ 	return igt_output_get_prop(output, IGT_CONNECTOR_VRR_CAPABLE);
+ }
+=20
++/*
++ * Commits the pending state without a modeset. Only Intel guarantees that
++ * VRR and refresh rate changes need no modeset, so other drivers skip if =
+the
++ * kernel asks for one.
++ */
++static void commit_without_modeset(data_t *data)
++{
++	int ret =3D igt_display_try_commit_atomic(&data->display,
++						DRM_MODE_ATOMIC_TEST_ONLY, NULL);
++
++	if (ret =3D=3D -EINVAL && !is_intel_device(data->drm_fd)) {
++		if (!igt_display_try_commit_atomic(&data->display,
++						   DRM_MODE_ATOMIC_TEST_ONLY |
++						   DRM_MODE_ATOMIC_ALLOW_MODESET,
++						   NULL))
++			igt_skip("Driver needs a modeset for this change.\n");
++	}
++	igt_assert_eq(ret, 0);
++	igt_display_commit_atomic(&data->display, 0, NULL);
++}
++
+ /* Toggles variable refresh rate on the pipe. */
+ static void set_vrr_on_crtc(data_t *data, igt_crtc_t *crtc,
+ 			    bool need_modeset, bool enabled)
+@@ -428,9 +457,12 @@ static void set_vrr_on_crtc(data_t *data, igt_crtc_t *=
+crtc,
+ 				    IGT_CRTC_VRR_ENABLED,
+ 				    enabled);
+=20
+-	igt_assert(igt_display_try_commit_atomic(&data->display,
+-						 need_modeset ? DRM_MODE_ATOMIC_ALLOW_MODESET : 0,
+-						 NULL) =3D=3D 0);
++	if (!need_modeset) {
++		commit_without_modeset(data);
++		return;
++	}
++
++	igt_display_commit_atomic(&data->display, DRM_MODE_ATOMIC_ALLOW_MODESET, =
+NULL);
+ }
+=20
+ static void paint_bar(cairo_t *cr, unsigned int x, unsigned int y,
+@@ -1041,7 +1073,7 @@ test_seamless_rr_basic(data_t *data, igt_crtc_t *crtc=
+, igt_output_t *output,
+ 	igt_info("Switch to LOW_RR Mode (VRR: %s): ", vrr ? "ON" : "OFF");
+ 	kmstest_dump_mode(&data->switch_modes[LOW_RR_MODE]);
+ 	igt_output_override_mode(output, &data->switch_modes[LOW_RR_MODE]);
+-	igt_assert(igt_display_try_commit_atomic(&data->display, 0, NULL) =3D=3D =
+0);
++	commit_without_modeset(data);
+=20
+ 	rate[0] =3D vtest_ns.min;
+ 	result =3D flip_and_measure(data, output, rate, 1, data->duration_ns);
+@@ -1053,7 +1085,7 @@ test_seamless_rr_basic(data_t *data, igt_crtc_t *crtc=
+, igt_output_t *output,
+ 	igt_info("Switch back to HIGH_RR Mode (VRR: %s): ", vrr ? "ON" : "OFF");
+ 	kmstest_dump_mode(&data->switch_modes[HIGH_RR_MODE]);
+ 	igt_output_override_mode(output, &data->switch_modes[HIGH_RR_MODE]);
+-	igt_assert(igt_display_try_commit_atomic(&data->display, 0, NULL) =3D=3D =
+0);
++	commit_without_modeset(data);
+=20
+ 	rate[0] =3D vtest_ns.rate_ns;
+ 	result =3D flip_and_measure(data, output, rate, 1, data->duration_ns);
+@@ -1071,7 +1103,7 @@ test_seamless_virtual_rr_basic(data_t *data, igt_crtc=
+_t *crtc,
+ 	int vrefresh;
+ 	uint64_t rate[] =3D {0};
+ 	int start, end, step;
+-	bool same_clock, done =3D false;
++	bool same_clock, done =3D false, tested =3D false;
+ 	drmModeModeInfo virtual_mode;
+=20
+ 	igt_skip_on_f(!virtual_rr_supported(data, output, &same_clock),
+@@ -1136,15 +1168,39 @@ test_seamless_virtual_rr_basic(data_t *data, igt_cr=
+tc_t *crtc,
+=20
+ 		igt_output_override_mode(output, &virtual_mode);
+=20
+-		igt_assert(igt_display_try_commit_atomic(&data->display, DRM_MODE_ATOMIC=
+_TEST_ONLY, NULL) =3D=3D 0);
+-		igt_assert(igt_display_try_commit_atomic(&data->display, 0, NULL) =3D=3D=
+ 0);
++		/*
++		 * Skip individual rates that the driver rejects outright, while
++		 * commit_without_modeset() below skips the subtest if a modeset
++		 * is required.
++		 */
++		if (!is_intel_device(data->drm_fd)) {
++			int ret =3D igt_display_try_commit_atomic(&data->display,
++								DRM_MODE_ATOMIC_TEST_ONLY |
++								DRM_MODE_ATOMIC_ALLOW_MODESET,
++								NULL);
++
++			if (ret =3D=3D -EINVAL) {
++				igt_info("Driver rejects the %d Hz mode, skipping\n", vrefresh);
++				continue;
++			}
++			igt_assert_eq(ret, 0);
++		}
++
++		commit_without_modeset(data);
+=20
+ 		rate[0] =3D igt_kms_frame_time_from_vrefresh(vrefresh);
+ 		result =3D flip_and_measure(data, output, rate, 1, TEST_DURATION_NS);
+ 		igt_assert_f(result > 75,
+ 			     "Refresh rate (%d Hz) %"PRIu64"ns: Target threshold not reached, r=
+esult was %u%%\n",
+ 			     vrefresh, rate[0], result);
++		/* Same vrefresh or vtotal as the start mode means no switch happened. *=
+/
++		if (vrefresh !=3D data->switch_modes[HIGH_RR_MODE].vrefresh &&
++		    virtual_mode.vtotal !=3D data->switch_modes[HIGH_RR_MODE].vtotal)
++			tested =3D true;
+ 	}
++
++	igt_skip_on_f(!tested, "%s: No valid virtual mode in the VRR range.\n",
++		      igt_output_name(output));
+ }
+=20
+ /**
+@@ -1481,35 +1537,35 @@ int igt_main_args("drs:", long_opts, help_str, opt_=
+handler, &data)
+ 	igt_subtest_with_dynamic("max-min")
+ 		run_vrr_test(&data, test_basic, TEST_MAXMIN);
+=20
++	igt_describe("Test to switch RR seamlessly without modeset.");
++	igt_subtest_with_dynamic("seamless-rr-switch-vrr")
++		run_vrr_test(&data, test_seamless_rr_basic, TEST_SEAMLESS_VRR);
++
++	igt_describe("Tests that VRR is enabled without modeset and that the diff=
+erence "
++		     "between flip timestamps converges to the requested rate");
++	igt_subtest_with_dynamic("flip-basic-fastset")
++		run_vrr_test(&data, test_basic, TEST_FASTSET);
++
++	igt_describe("Switch to every virtual mode in the VRR range, from the hig=
+hest to the "
++		     "lowest refresh rate, without modeset.");
++	igt_subtest_with_dynamic("seamless-rr-switch-virtual-top-down")
++		run_vrr_test(&data, test_seamless_virtual_rr_basic,
++			     TEST_SEAMLESS_VIRTUAL_RR_TOP_DOWN);
++
++	igt_describe("Switch to every virtual mode in the VRR range, from the low=
+est to the "
++		     "highest refresh rate, without modeset.");
++	igt_subtest_with_dynamic("seamless-rr-switch-virtual-bottom-up")
++		run_vrr_test(&data, test_seamless_virtual_rr_basic,
++			     TEST_SEAMLESS_VIRTUAL_RR_BOTTOM_UP);
++
+ 	igt_subtest_group() {
+ 		igt_fixture()
+ 			igt_require_intel(data.drm_fd);
+=20
+-		igt_describe("Test to switch RR seamlessly without modeset.");
+-		igt_subtest_with_dynamic("seamless-rr-switch-vrr")
+-			run_vrr_test(&data, test_seamless_rr_basic, TEST_SEAMLESS_VRR);
+-
+ 		igt_describe("Test to switch RR seamlessly without modeset.");
+ 		igt_subtest_with_dynamic("seamless-rr-switch-drrs")
+ 			run_vrr_test(&data, test_seamless_rr_basic, TEST_SEAMLESS_DRRS);
+=20
+-		igt_describe("Tests that VRR is enabled without modeset and that the dif=
+ference "
+-			     "between flip timestamps converges to the requested rate");
+-		igt_subtest_with_dynamic("flip-basic-fastset")
+-			run_vrr_test(&data, test_basic, TEST_FASTSET);
+-
+-		igt_describe("Switch to every virtual mode in the VRR range, from the hi=
+ghest to the lowest "
+-			     "refresh rate, without modeset.");
+-		igt_subtest_with_dynamic("seamless-rr-switch-virtual-top-down")
+-			run_vrr_test(&data, test_seamless_virtual_rr_basic,
+-				     TEST_SEAMLESS_VIRTUAL_RR_TOP_DOWN);
+-
+-		igt_describe("Switch to every virtual mode in the VRR range, from the lo=
+west to the highest "
+-			     "refresh rate, without modeset.");
+-		igt_subtest_with_dynamic("seamless-rr-switch-virtual-bottom-up")
+-			run_vrr_test(&data, test_seamless_virtual_rr_basic,
+-				     TEST_SEAMLESS_VIRTUAL_RR_BOTTOM_UP);
+-
+ 		igt_describe("Test to validate the link-off between active frames in "
+ 			     "non-PSR operation.");
+ 		igt_subtest_with_dynamic("lobf") {
+--=20
+2.98.0.rc2.307.g244b56dba8-goog
+
