@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F496606A69A
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 11:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAC3606A33C
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 11:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZY0yIZs8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MfDFkTdE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C1FE710EB2B;
-	Tue, 22 Dec 2026 11:41:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DDFC10E530;
+	Tue, 22 Dec 2026 11:42:10 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0DBAF10E460
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 11:37:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A645F10E4AB
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 11:37:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797939473; x=1829475473;
+ t=1797939476; x=1829475476;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=OxKpoDIAr/YOxoULM23iThHIFyIFfzXSjbKUcd6yLpA=;
- b=ZY0yIZs8ZrHIF09UjRWy9EKElvibfu5OY5M8EU6G1RR6cX0AI4vBByeD
- l7qeihWJURvsPL5gk8ck6Ngx8/kx33aB5ZkXyZ0zbOQ2BuM2ISbDdlzRz
- 2Qo6RZuT1ohwVOG9C0XAErboXw5oYJJakvAzcG4Tl6JB1rO/sBynTUF8l
- M6Cckc9V6Em7EIwzrILThXOfaLX7XzAOQ4janREsdNqDfjY2NHU7fboua
- z2BUPXTLmWEwGr3d4eMlxhLaPouH/qXE9WDl/4n7wZV6HB7sYFNZFp/eQ
- WNZlw8Tdf4kXuDDfk3GY5JZ63VkVvcW862owZeKanTd9Jj1SNZFLkSqh8 w==;
-X-CSE-ConnectionGUID: b3ZBwMb4QkOKMg7seojCOA==
-X-CSE-MsgGUID: A8MUhfqnSlqcNuzCwdDSrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981071"
+ bh=IXBz3OwTkFGEiWDDbydK+mlEeH8yev4CII36cvM1D74=;
+ b=MfDFkTdErGodYJO9CWDVTFTMv6Yehd30i3gwGmR7QYi56Xumze6Y2ayd
+ SUntwUKzmQJxvP6Kc7do4zxECNdCfEkhf3NqxH3smJYovp9ppdqWwAkUG
+ 3b8aRXMirphPFZMygHis2m8Vm6jklbDEIVgYGwcLI5wcjgqMcA06fjEu1
+ B+rs1TFegrllQEbo5xmWM9eW5hj3IzH2x7LqSThNwebCLYVz46SwoLChi
+ wAzeNlAyIYNJJRJQCImD0zAV2dspI7I1RhDEn3915VAEaWzz4W6burLzG
+ XlHkibMawQDdNYY5uy9IJ8FThvLDSXbBPTYZt011FAwXBQeCEOfiXrN+q Q==;
+X-CSE-ConnectionGUID: CVU6Dl30S0GX5EKJV6xsbg==
+X-CSE-MsgGUID: 2vfuteWuT7Shf/8p6AiXQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981076"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6981071"
+   d="scan'208";a="6981076"
 Received: from fmviesa006.fm.intel.com ([10.60.135.146])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 03:37:53 -0800
-X-CSE-ConnectionGUID: RelmyiyURg+DROJOsKVxhA==
-X-CSE-MsgGUID: 3DRD4kXVQxK4fIzIB+fDXg==
+ 22 Dec 2026 03:37:56 -0800
+X-CSE-ConnectionGUID: 08vPFqj+QGiuRwOdwzDvlA==
+X-CSE-MsgGUID: NTDbh6OxSeqCUtqo500UuQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19569668"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19569682"
 Received: from linux-panther-lake-client-platform.iind.intel.com (HELO
  jeevan-X299-AORUS-Gaming-3-Pro.iind.intel.com) ([10.190.238.87])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 03:37:51 -0800
+ 22 Dec 2026 03:37:54 -0800
 From: Jeevan B <jeevan.b@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, karthik.b.s@intel.com,
  Jeevan B <jeevan.b@intel.com>
-Subject: [PATCH i-g-t v4 2/3] tests/intel/kms_psr: Add joiner and force joiner
- variants
-Date: Tue, 22 Dec 2026 17:07:05 +0530
-Message-ID: <20261222113706.2029187-3-jeevan.b@intel.com>
+Subject: [PATCH i-g-t v4 3/3] tests/intel/kms_psr: Add force joiner toggle and
+ invalid pipe tests
+Date: Tue, 22 Dec 2026 17:07:06 +0530
+Message-ID: <20261222113706.2029187-4-jeevan.b@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222113706.2029187-1-jeevan.b@intel.com>
 References: <20261222113706.2029187-1-jeevan.b@intel.com>
@@ -72,384 +72,207 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add joiner and force-joiner features to the existing PSR1, PSR2 and
-PR subtests, using a native big joiner mode or forcing big joiner on
-the preferred mode, and verify joiner is enabled before running the
-test.
+Add force-joiner-<mode>-toggle subtests to the main loop to verify PSR
+re-entry when switching force joiner off and on, for PSR1, PSR2 and
+PR.
 
-PSR2 and PR are supported with joiner on all display versions, while
-PSR1 with joiner needs display version 35+.
+Add psr-force-joiner-invalid-pipe to verify PSR1 stays disabled with
+joiner on pipes other than A and B, as the PSR1 port must be on pipe A
+or B.
 
-v3: Run the joiner variants for PSR2 as well (Jouni)
-v4: Run the joiner variants for PR as well (Jouni)
+v3: Move the toggle test into the main loop (Jouni)
+v4: Run the toggle test for PR as well (Jouni)
 
 Signed-off-by: Jeevan B <jeevan.b@intel.com>
 ---
- tests/intel/kms_psr.c | 305 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 304 insertions(+), 1 deletion(-)
+ tests/intel/kms_psr.c | 129 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
 
 diff --git a/tests/intel/kms_psr.c b/tests/intel/kms_psr.c
-index 794a39421..f9f4f2352 100644
+index f9f4f2352..f7d00c1fe 100644
 --- a/tests/intel/kms_psr.c
 +++ b/tests/intel/kms_psr.c
-@@ -275,6 +275,212 @@
+@@ -481,6 +481,30 @@
   * @plane-move:         Move plane position
   */
  
 +/**
-+ * SUBTEST: %s-%s-basic
-+ * Description: Basic check for %arg[2] with %arg[1] if it is detecting
-+ *              changes made in planes
-+ *
-+ * SUBTEST: %s-%s-dpms
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when
-+ *              rendering operation is performed with dpms enabled or disabled
-+ *
-+ * SUBTEST: %s-%s-no-drrs
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when drrs
-+ *              is disabled
-+ *
-+ * SUBTEST: %s-%s-suspend
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when plane
-+ *              operation is performed with suspend resume cycles
-+ *
-+ * SUBTEST: %s-%s-primary-page-flip
-+ * Description: Check if %arg[2] with %arg[1] is detecting page-flipping
-+ *              operation performed on primary plane
++ * SUBTEST: force-joiner-%s-toggle
++ * Description: Check if %arg[1] is re-entered when toggling force big joiner
++ *              off and on
 + *
 + * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
 + *
 + * @psr:                psr1
 + * @psr2:               psr2
 + */
 +
 +/**
-+ * SUBTEST: %s-%s-%s-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting memory mapping
-+ *              %arg[4] operations performed on %arg[3] planes
-+ * Driver requirement: i915
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @primary:            Primary plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[4]:
-+ *
-+ * @mmap-cpu:           MMAP CPU
-+ * @mmap-gtt:           MMAP GTT
++ * SUBTEST: force-joiner-pr-toggle
++ * Description: Check if pr is re-entered when toggling force big joiner
++ *              off and on
++ * Mega feature: Panel Replay
 + */
 +
 +/**
-+ * SUBTEST: %s-%s-primary-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting rendering
-+ *              operations %arg[3] when performed on primary plane
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ */
-+
-+/**
-+ * SUBTEST: %s-%s-%s-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting rendering and plane
-+ *              operations %arg[4] performed on %arg[3] planes
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[4]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ * @plane-onoff:        Plane On off
-+ * @plane-move:         Move plane position
-+ */
-+
-+/**
-+ * SUBTEST: %s-pr-basic
-+ * Description: Basic check for pr with %arg[1] if it is detecting changes
-+ *              made in planes
-+ * Mega feature: Panel Replay
-+ *
-+ * SUBTEST: %s-pr-dpms
-+ * Description: Check if pr with %arg[1] is detecting changes when rendering
-+ *              operation is performed with dpms enabled or disabled
-+ * Mega feature: Panel Replay
-+ *
-+ * SUBTEST: %s-pr-no-drrs
-+ * Description: Check if pr with %arg[1] is detecting changes when drrs is
-+ *              disabled
-+ * Mega feature: Panel Replay
-+ *
-+ * SUBTEST: %s-pr-suspend
-+ * Description: Check if pr with %arg[1] is detecting changes when plane
-+ *              operation is performed with suspend resume cycles
-+ * Mega feature: Panel Replay
-+ *
-+ * SUBTEST: %s-pr-primary-page-flip
-+ * Description: Check if pr with %arg[1] is detecting page-flipping
-+ *              operation performed on primary plane
-+ * Mega feature: Panel Replay
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ */
-+
-+/**
-+ * SUBTEST: %s-pr-%s-%s
-+ * Description: Check if pr with %arg[1] is detecting memory mapping %arg[3]
-+ *              operations performed on %arg[2] planes
-+ * Driver requirement: i915
-+ * Mega feature: Panel Replay
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @primary:            Primary plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[3]:
-+ *
-+ * @mmap-cpu:           MMAP CPU
-+ * @mmap-gtt:           MMAP GTT
-+ */
-+
-+/**
-+ * SUBTEST: %s-pr-primary-%s
-+ * Description: Check if pr with %arg[1] is detecting rendering operations
-+ *              %arg[2] when performed on primary plane
-+ * Mega feature: Panel Replay
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ */
-+
-+/**
-+ * SUBTEST: %s-pr-%s-%s
-+ * Description: Check if pr with %arg[1] is detecting rendering and plane
-+ *              operations %arg[3] performed on %arg[2] planes
-+ * Mega feature: Panel Replay
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[3]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ * @plane-onoff:        Plane On off
-+ * @plane-move:         Move plane position
++ * SUBTEST: psr-force-joiner-invalid-pipe
++ * Description: Check that psr1 is not enabled with force big joiner on
++ *              pipes other than A and B
 + */
 +
  #define SUSPEND_OUTPUT_LIMIT 2
  
  enum operations {
-@@ -305,8 +511,15 @@ static const char *op_str(enum operations op)
- enum feature {
- 	FEATURE_NONE,
- 	FEATURE_FBC,
-+	FEATURE_JOINER,
-+	FEATURE_FORCE_JOINER,
- };
- 
-+static bool feature_is_joiner(enum feature feature)
-+{
-+	return feature == FEATURE_JOINER || feature == FEATURE_FORCE_JOINER;
-+}
-+
- typedef struct {
- 	int drm_fd;
- 	int debugfs_fd;
-@@ -323,6 +536,7 @@ typedef struct {
- 	int mod_size;
- 	int mod_stride;
- 	drmModeModeInfo *mode;
-+	drmModeModeInfo joiner_mode;
+@@ -540,6 +564,8 @@ typedef struct {
  	igt_output_t *output;
  	bool fbc_flag;
  	bool all_outputs;
-@@ -638,6 +852,11 @@ static void test_cleanup(data_t *data)
- 	igt_remove_fb(data->drm_fd, &data->fb_green);
- 	igt_remove_fb(data->drm_fd, &data->fb_white);
- 	psr_disable(data->drm_fd, data->debugfs_fd, data->output);
-+
-+	if (data->feature == FEATURE_FORCE_JOINER)
-+		kmstest_force_connector_joiner(data->drm_fd,
-+					       data->output->config.connector,
-+					       JOINED_PIPES_DEFAULT);
++	bool joiner_toggle;
++	igt_crtc_t *joiner_crtc;
+ } data_t;
+ 
+ static void create_cursor_fb(data_t *data)
+@@ -754,6 +780,8 @@ static void fb_dirty_fb_ioctl(data_t *data, struct igt_fb *fb)
+ 	igt_assert(ret == 0 || ret == -ENOSYS);
  }
  
- static void setup_test_plane(data_t *data, int test_plane)
-@@ -720,6 +939,71 @@ static igt_crtc_t * get_pipe_for_output(igt_display_t *display,
- 		     igt_output_name(output));
++static void joiner_toggle_off_on(data_t *data);
++
+ static void run_test(data_t *data)
+ {
+ 	uint32_t handle = data->fb_white.gem_handle;
+@@ -761,6 +789,9 @@ static void run_test(data_t *data)
+ 	void *ptr;
+ 	const char *expected = "";
+ 
++	if (data->joiner_toggle)
++		joiner_toggle_off_on(data);
++
+ 	/* Confirm that screen became Green */
+ 	manual("screen GREEN");
+ 
+@@ -1000,6 +1031,7 @@ static void joiner_test_setup(data_t *data, igt_crtc_t *crtc)
+ 	igt_require(intel_pipe_output_combo_valid(&data->display));
+ 
+ 	data->crtc_id = crtc->crtc_id;
++	data->joiner_crtc = crtc;
+ 	setup_test_plane(data, data->test_plane_id);
+ 	assert_joiner(data, crtc, true);
+ }
+@@ -1074,6 +1106,72 @@ static void dpms_off_on(data_t *data)
+ 				   DRM_MODE_DPMS_ON);
  }
  
-+static bool joiner_pipe_valid(data_t *data, igt_crtc_t *crtc)
++static void joiner_toggle(data_t *data, igt_crtc_t *crtc, bool enable)
 +{
-+	return crtc->hardware_pipe <= PIPE_B &&
-+	       igt_crtc_for_pipe(&data->display, crtc->hardware_pipe + 1);
-+}
++	igt_plane_t *primary = igt_output_get_plane_type(data->output,
++							 DRM_PLANE_TYPE_PRIMARY);
 +
-+static void joiner_mode_setup(data_t *data)
-+{
-+	drmModeConnector *connector = data->output->config.connector;
-+	int max_dotclock = igt_get_max_dotclock(data->drm_fd);
++	igt_plane_set_fb(primary, NULL);
++	igt_output_set_crtc(data->output, NULL);
++	igt_display_commit2(&data->display, COMMIT_ATOMIC);
 +
-+	if (data->feature == FEATURE_JOINER) {
-+		igt_require_f(bigjoiner_mode_found(data->drm_fd, connector,
-+						   max_dotclock,
-+						   &data->joiner_mode),
-+			      "No big joiner mode found on %s\n",
-+			      data->output->name);
-+		igt_output_override_mode(data->output, &data->joiner_mode);
-+		data->mode = &data->joiner_mode;
-+		return;
-+	}
-+
-+	igt_require_f(igt_has_force_joiner_debugfs(data->drm_fd,
-+						   data->output->name),
-+		      "Force joiner not supported on %s\n", data->output->name);
-+
-+	data->mode = igt_output_get_mode(data->output);
-+	igt_require_f(!igt_bigjoiner_possible(data->drm_fd, data->mode,
-+					      max_dotclock),
-+		      "Preferred mode on %s already needs joiner\n",
-+		      data->output->name);
-+
-+	igt_assert_f(kmstest_force_connector_joiner(data->drm_fd, connector,
-+						    JOINED_PIPES_BIG_JOINER),
-+		     "Failed to force joiner on %s\n", data->output->name);
-+	igt_assert_f(igt_check_force_joiner_status(data->drm_fd,
-+						   data->output->name),
-+		     "Force joiner not enabled on %s\n", data->output->name);
-+}
-+
-+static void assert_joiner(data_t *data, igt_crtc_t *crtc, bool joiner)
-+{
-+	igt_assert_f(igt_is_joiner_enabled_for_pipe(data->drm_fd,
-+						    crtc->hardware_pipe) == joiner,
-+		     "Joiner %s on pipe %s\n", joiner ? "not enabled" : "enabled",
-+		     igt_crtc_name(crtc));
-+}
-+
-+static void joiner_test_setup(data_t *data, igt_crtc_t *crtc)
-+{
-+	igt_require_f(data->op_psr_mode != PSR_MODE_1 ||
-+		      intel_display_ver(data->devid) >= 35,
-+		      "PSR1 with joiner requires display version 35+\n");
-+
-+	psr_enable_if_enabled(data);
++	igt_assert(kmstest_force_connector_joiner(data->drm_fd,
++						  data->output->config.connector,
++						  enable ? JOINED_PIPES_BIG_JOINER :
++						  JOINED_PIPES_DEFAULT));
 +
 +	igt_output_set_crtc(data->output, crtc);
-+	joiner_mode_setup(data);
-+	igt_require(intel_pipe_output_combo_valid(&data->display));
++	igt_plane_set_fb(primary, &data->fb_green);
++	igt_display_commit2(&data->display, COMMIT_ATOMIC);
++}
 +
-+	data->crtc_id = crtc->crtc_id;
-+	setup_test_plane(data, data->test_plane_id);
++static void joiner_toggle_off_on(data_t *data)
++{
++	igt_crtc_t *crtc = data->joiner_crtc;
++
++	joiner_toggle(data, crtc, false);
++	assert_joiner(data, crtc, false);
++	igt_assert(psr_wait_entry_if_enabled(data));
++
++	joiner_toggle(data, crtc, true);
 +	assert_joiner(data, crtc, true);
 +}
 +
- static void test_setup(data_t *data)
- {
- 	igt_crtc_t *crtc;
-@@ -729,6 +1013,22 @@ static void test_setup(data_t *data)
- 	igt_require_f(data->output,
- 		      "No available output found\n");
- 
-+	if (feature_is_joiner(data->feature)) {
-+		igt_crtc_t *joiner_crtc = NULL;
++static void test_psr_force_joiner_invalid_pipe(data_t *data)
++{
++	igt_output_t *output;
++	igt_crtc_t *crtc;
++
++	data->op_psr_mode = PSR_MODE_1;
++	data->feature = FEATURE_FORCE_JOINER;
++	data->op = PAGE_FLIP;
++	data->test_plane_id = DRM_PLANE_TYPE_PRIMARY;
++
++	for_each_connected_output(&data->display, output) {
++		if (!psr_sink_support(data->drm_fd, data->debugfs_fd,
++				      PSR_MODE_1, output))
++			continue;
 +
 +		for_each_crtc(&data->display, crtc) {
-+			if (joiner_pipe_valid(data, crtc)) {
-+				joiner_crtc = crtc;
-+				break;
++			if (!igt_crtc_for_pipe(&data->display,
++					       crtc->hardware_pipe + 1) ||
++			    joiner_pipe_valid(data, crtc))
++				continue;
++
++			igt_display_reset(&data->display);
++			data->output = output;
++			igt_dynamic_f("pipe-%s-%s", igt_crtc_name(crtc),
++				      output->name) {
++				joiner_test_setup(data, crtc);
++				igt_assert_f(!psr_wait_entry_if_enabled(data),
++					     "PSR1 entered on pipe %s\n",
++					     igt_crtc_name(crtc));
++				test_cleanup(data);
 +			}
 +		}
-+		igt_require_f(joiner_crtc, "No valid pipe for PSR with joiner\n");
-+
-+		joiner_test_setup(data, joiner_crtc);
-+		igt_assert(psr_wait_entry_if_enabled(data));
-+		return;
 +	}
++}
 +
- 	igt_skip_on_f(IS_BATTLEMAGE(data->devid) && data->feature == FEATURE_FBC,
- 		      "FBC isn't supported on BMG\n");
+ static int opt_handler(int opt, int opt_index, void *opt_data)
+ {
+ 	data_t *data = opt_data;
+@@ -1303,9 +1401,40 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
+ 					}
+ 				}
+ 			}
++
++			if (data.feature != FEATURE_FORCE_JOINER)
++				continue;
++
++			igt_describe("Check if psr is re-entered when toggling force big "
++				     "joiner off and on");
++			igt_subtest_with_dynamic_f("%s%stoggle", append_feature_subtest[y],
++						   append_subtest_name[z]) {
++				igt_require(data.display.is_atomic);
++				for_each_connected_output(&data.display, output) {
++					if (!psr_sink_support(data.drm_fd, data.debugfs_fd,
++							      data.op_psr_mode, output))
++						continue;
++					igt_display_reset(&data.display);
++					data.output = output;
++					igt_dynamic_f("%s", data.output->name) {
++						data.op = PAGE_FLIP;
++						data.test_plane_id = DRM_PLANE_TYPE_PRIMARY;
++						data.joiner_toggle = true;
++						test_setup(&data);
++						run_test(&data);
++						test_cleanup(&data);
++					}
++				}
++			}
++			data.joiner_toggle = false;
+ 		}
+ 	}
  
-@@ -806,9 +1106,12 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
- 	const char *append_feature_subtest[] = {
- 		"",
- 		"fbc-",
-+		"joiner-",
-+		"force-joiner-",
- 	};
- 	int modes[] = {PSR_MODE_1, PSR_MODE_2, PR_MODE};
--	enum feature features[] = {FEATURE_NONE, FEATURE_FBC};
-+	enum feature features[] = {FEATURE_NONE, FEATURE_FBC, FEATURE_JOINER,
-+				   FEATURE_FORCE_JOINER};
- 	igt_output_t *output;
- 	bool fbc_chipset_support = false;
++	igt_describe("Check that psr1 is not enabled with force big joiner on "
++		     "pipes other than A and B");
++	igt_subtest_with_dynamic("psr-force-joiner-invalid-pipe")
++		test_psr_force_joiner_invalid_pipe(&data);
++
+ 	igt_fixture() {
  
+ 		close(data.debugfs_fd);
 -- 
 2.43.0
 
