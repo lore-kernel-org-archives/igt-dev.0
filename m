@@ -2,58 +2,163 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193A3606A696
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 09:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38ED606A31A
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 10:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KIaFYwPK
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OVPHWGa1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C09FA10EB96;
-	Tue, 22 Dec 2026 09:59:13 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 58E9F10EB04
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 09:54:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A491510E129;
+	Tue, 22 Dec 2026 10:12:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2BF5E10EB96
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 10:11:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797933300; x=1829469300;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=dKSFIEnlx7IpHp0H22lRWhmWCG55uAsi5jCvZxxd5mM=;
- b=KIaFYwPKX22oHOrfqJBHMFciD+Zye3vuOyIQJMQK1niseImPDt+cn2jG
- MgKLe6zqWOlgU8Q4ktYc6HgxEowOT9k+Vx1G8QZ0zTt3EcE29JlmbD+zC
- 5r4OhYTBiheBtoaZHQJKAir9T897BgPpk/jrjuyK9hMY/xEBZJulh77r7
- fXTCRABoqToE+Tm9cVH3HX+7MstZrvMkj7cTmKRG7JixqT5B0f1wuHYmF
- bXlxHn2InB5g0nsFkJRH2Enai6b2pMAGYfyTiNXECsjmQahS/0Y1iFcQ9
- Xce5Z58ZEetxW0RLOFT8wHnvCYzjQwR+EeX2AxDUKfWMaNNerB3E4tPjI A==;
-X-CSE-ConnectionGUID: VcG6gacrTNKqm2eIbebrJg==
-X-CSE-MsgGUID: T9zIyJ1KQ9+eOvICZxC4Cg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7038441"
+ t=1797934309; x=1829470309;
+ h=from:to:cc:subject:date:message-id:references:
+ in-reply-to:content-id:content-transfer-encoding: mime-version;
+ bh=BtIaTweoeAEI6gKHf1HaKr9qiR3TadMcj0VhM7YU4Io=;
+ b=OVPHWGa1WLti+foMScWgaHNle3z6TzRTBl2oaMu+92PCCFL6oEi72ISj
+ 2rTXbGvvfjfM7MpKNXJaohyYEuqrXulRB5qcDgeaqvkUUwBMO75txwiMp
+ u5uoWY1dau2xKdCr6LgyjK2/8FJos+o4/pDghr0isMIywMMI6OVHT0xR6
+ tOCIfIOQDWUIEHGBGlO0GMwFt+O7KESkc0pDIiqcexsXzJ5fOOif0RE9h
+ rx22KIoF/gxsybIRES7zWAzogxqFlC41DsRGJi8vF324NKPH3hQd8N5Ap
+ OJFgD9BLFZctOC6VB1FDTVckOqmBfZAK1az3bC9VHuwimBZjZByDubROK w==;
+X-CSE-ConnectionGUID: 83sviRocSxS+sa9oM6zfcA==
+X-CSE-MsgGUID: JHdrXidMS0Sq+2m0zbv0oA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7045230"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7038441"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 01:54:59 -0800
-X-CSE-ConnectionGUID: b0p0tgRdQIK71PFv4bbibA==
-X-CSE-MsgGUID: xVn7yvNFSOa8RlrGErFvgA==
+   d="scan'208";a="7045230"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 02:11:48 -0800
+X-CSE-ConnectionGUID: QwENsb+JS/+uIzTDK+YBnQ==
+X-CSE-MsgGUID: QHBGG65kQUeU44T+RndhSQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19550515"
-Received: from linux-panther-lake-client-platform.iind.intel.com (HELO
- jeevan-X299-AORUS-Gaming-3-Pro.iind.intel.com) ([10.190.238.87])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 01:54:58 -0800
-From: Jeevan B <jeevan.b@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: jouni.hogander@intel.com, karthik.b.s@intel.com,
- Jeevan B <jeevan.b@intel.com>
-Subject: [PATCH i-g-t v3 2/3] tests/intel/kms_psr: Add joiner and force joiner
- variants
-Date: Tue, 22 Dec 2026 15:24:12 +0530
-Message-ID: <20261222095413.2011074-3-jeevan.b@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222095413.2011074-1-jeevan.b@intel.com>
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="19097878"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 02:11:49 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 02:11:47 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 02:11:47 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.0) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 22 Dec 2026 02:11:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qo38t0qFUYacpvSFLyS6KGPA4CccLzf9EasOuKOwp+F8DQc8LMsaPy4Utzk7TYYVy5hNV+y0ggF6Ak1KfyiXedAjl+dHajhmsr1O4eZjWSrCChA+B82Rga7+s2ZtbiuUvoDECuUWmOnWSSWr+4XbcnUf2tyfGo5u/Dbh5+wqbEEwKn0WAGL/cruGkeUj6S4ZEBcnSqEvcrgo52ywEZLjVmInAMdDkmgdqtdF0Hc2CVhKvGcRdMJCsyTZJKMZQ1RvoVE/wrsYN65xEYx8GCM0lPDcLDlW5alUm+YAYd3VxNi/Y+1OvR5y2AnaimoKWj7Ck/pBj6mfWu4bOUDM+Kpc0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BtIaTweoeAEI6gKHf1HaKr9qiR3TadMcj0VhM7YU4Io=;
+ b=USO4SIDso1v7wf6aS/y+8TuPgyavtLPN1A/EGtvXQeucpS2qQOMrY2cNiqcR5LYZWp/Rv3THvd7kuKllpdtbImy1kOYZC247FzUi3I4SHugb1atnhsqeIJ+iKqHiUDPNrIelUqPJQJsAZqK+aXBCoHc90D1SPQ8jxIomEBLjiW+w5liq9dtDx+ay5eAPxx+gSeZRlNuHYbu6BCgcVO5jaM6azBxHRYAq/I6B3ydS8Krh3uEYfg/xHfcqjnBFP7v4IAao1mVUbaSARt6hvLmjQmppADmvUyshka4gyG2jhd0o23LMTdIdCmj/Sdb8RUhxDG9GLGNzef4poDY46oJENA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DM4PR11MB6019.namprd11.prod.outlook.com (2603:10b6:8:60::5) by
+ DM6PR11MB591225.namprd11.prod.outlook.com (2603:10b6:5:83::27) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13; Tue, 22 Dec 2026 10:11:38 +0000
+Received: from DM4PR11MB6019.namprd11.prod.outlook.com
+ ([fe80::9086:5e0b:ad24:762]) by DM4PR11MB6019.namprd11.prod.outlook.com
+ ([fe80::9086:5e0b:ad24:762%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 10:11:38 +0000
+From: "Hogander, Jouni" <jouni.hogander@intel.com>
+To: "igt-dev@lists.freedesktop.org" <igt-dev@lists.freedesktop.org>, "B,
+ Jeevan" <jeevan.b@intel.com>
+CC: "B S, Karthik" <karthik.b.s@intel.com>
+Subject: Re: [PATCH i-g-t v3 2/3] tests/intel/kms_psr: Add joiner and force
+ joiner variants
+Thread-Topic: [PATCH i-g-t v3 2/3] tests/intel/kms_psr: Add joiner and force
+ joiner variants
+Thread-Index: AQHdkfqIS/cS9f9pfUG6mioLFcph2rdo1bIA
+Date: Tue, 22 Dec 2026 10:11:38 +0000
+Message-ID: <385c415922ff09204883b605721d8eaee98e3f7e.camel@intel.com>
 References: <20261222095413.2011074-1-jeevan.b@intel.com>
+ <20261222095413.2011074-3-jeevan.b@intel.com>
+In-Reply-To: <20261222095413.2011074-3-jeevan.b@intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR11MB6019:EE_|DM6PR11MB591225:EE_
+x-ms-office365-filtering-correlation-id: 1130683f-9a7f-4d21-301f-08df6013f7bc
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|1800799024|10067099003|3023799007|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261022105027099003|261022115727099003|261009223027099003|261021121427099003|261102123227099003|56012099006|5023799004|38070700021|4143699003|11063799006|22082099003|18002099003;
+x-microsoft-antispam-message-info: qwzUbPZgItFiwiH6FHsGYIA8yXTyyTt/s8YVS6kgL3GVtIerUiTOCOfblZa0so8rntWOogDiSc/SEP7ZXqW3kyosOqaWOhZ0EirhDaU4EO5YxNSx0Rr1EhkO+jrPqflp2EXs4n2fgAsfm7FOVPfDyuBAF1ZoCIZnraVFTugj8YFFlFOpGzT45KPrl0p9P60ggpDcO3YCtM3faEAcr8vuDykKbTFw76rv9+hwFNyDS+5tH6mT6VYF6lQHFySog6BhpiK8ECdC9GtjUEAS1+k8TQ9yLaMePLYXkHANNA46Fndxlxn4nZMo1M9SpKlWFyiqLSfYe26L2bHHInNF7KqKfSD8rX3CVf7H5oeBoT2kIFyUFO9QOB2KSkptE+FPwpfm3L5flNnERt05L0WSBGzeHdM1Ni2TLw5h/VE37BBA9FolXjZOtcHe7twV8OdccvzLttxXDBwUhJ12dBypqI0KIhhPdzcDqtivkSmetXpQJoygEMA28mAw0egukFJlReVNZn++3mkfUsAu3CMivv3LLrFliDxFi7r/nvqETffPMzhkoMpAHMfw/jqp3uRW56eVfKScV0qXbyHtvPQIefNiwqMWdsExamvpgXI86cZiW64RoDocLNnfuXBAfdfjZ8TkH3tGtcIun14zcb8rzBL5/n++XO/l5fh+YT44rml8ni303Mnaj0dTM1a8gAU5N/bPKvwxvUxBrBZjkRn9e84e1ylMFmvhFjvmyxpu2WRqu4M=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR11MB6019.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(10067099003)(3023799007)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022105027099003)(261022115727099003)(261009223027099003)(261021121427099003)(261102123227099003)(56012099006)(5023799004)(38070700021)(4143699003)(11063799006)(22082099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?NTk3TElOL3Vkai9MN3YyT1FvMWdQQklSMlVrQU9xallWVHZYaEExaThOMWpl?=
+ =?utf-8?B?QW9haUdRV3JSRVl4andPTGtHdjlhcTZvUGU5QXZJYVRJdXRWOHpBTVg5Z01K?=
+ =?utf-8?B?NE1LSWJPUnkzZERvQk1xRDJUUWY0UzVaekxvcUxleGhhYktMWWk0S0Z5cGsx?=
+ =?utf-8?B?K1dFQjlXSkExQ1E0dm9rdTNtRzhYNjF6K0llemZJWmc0VENNM0RiU3I5dW5k?=
+ =?utf-8?B?VFhKbnc1TlNuaTFZWTZ5OSt1bS9GdTNaQ0ludlVIOGJvaW9yL0FLSXdWYm9r?=
+ =?utf-8?B?K0Y1a3BUWi81M3M5VHpWUGREZFhlNTJoQVBsanpUd2JpZmhTVU41L3FOOTdl?=
+ =?utf-8?B?NVJIZDFGOFEwRFBSczRsUnhtWmhPQkU2VEl1VXUrNDZRZlZvbG9qMFVXU2Ry?=
+ =?utf-8?B?U0hoVWx2S2ZBK3A0RnNsb0lxL1YyVkwzdm85SDNXbGdRazd4dFZMYU5GMW9V?=
+ =?utf-8?B?RFdITXBpRHVyT2s3UmFGRm1DaFlVSjBmY3NlZ29KQzc0Vktpek9tSjJwT0Ji?=
+ =?utf-8?B?ZHNEWUMwaUlBOGhCV2NkSzJjY1FBMyt5TE5XQmJYelRtRzNMaFgzZzdZSGpT?=
+ =?utf-8?B?UVg1QlR6MWFSTjlCZTk2OUVYVGZKTmxicVFqeWhQcjFHUDdhR0gxU3ZiZXNp?=
+ =?utf-8?B?b2VjRnFEaEFmbUZQU0t4VGptZmhIR0NuOVcycFU4NG5WTXBDNlE2TzhpRjhr?=
+ =?utf-8?B?OHFIcUd4ZldyYlN6M2R5d0s5eEVISkc0UUN4VDlBRFdhbENFSGtyRndtdVBY?=
+ =?utf-8?B?dHpwZFJ0SExXT2M3M3lVM1JXYi82dUlQb0JVTitpYnplU0syeTh3WEN2bFJZ?=
+ =?utf-8?B?UW03MGg4Q2lCelNlMndvSG5RRXhWVUFiOUczeUNEOS9OdVpwSkgyRjVtOFNn?=
+ =?utf-8?B?T0lISUxCcHhyaEY2N1VVOHBPSmlJZE9WbGw1eS9ueHRYUGFqc1FmSm9sRUVR?=
+ =?utf-8?B?UURrSENWajhqK29udk5CRWtXa0xOY2JVWlpiQjZRL2dmUXVteVdWSUJ2a1dR?=
+ =?utf-8?B?YWpVZE5rc1d2Mm41RmVZUDJ5U3NCOVdZbGRTc2hHMUVRUi9PeWV2ak9ZSlA3?=
+ =?utf-8?B?eEkrY24yRFdQUlNNdWkzaGp4ZGtFc1M4SlpZRTZxVFMyajVWSXZLRkJia05N?=
+ =?utf-8?B?YU9HeGFhZi9KNVArc2h3Tk9TUnRhVWtZUWhGd1VXdllNZHZ2OGE3aDg0UXk0?=
+ =?utf-8?B?ekQ4TU50SGJNYVRLdVc4SEw3dWVKaW9jMlkya3dOVU9DZkI0cDN4Q09QQkFv?=
+ =?utf-8?B?WU1mSWdGY3NRcWhMMUNqZzRkQWNkSEcyRkxOQmdYNk96NDQ5YVBuL0NMSk0v?=
+ =?utf-8?B?c0J5Zyt6RjVWRlVqZWVRRGlQb1hFNDFtaVRwbVBGSzAxbXlTMXppa29xMTll?=
+ =?utf-8?B?Y3JvWGxUSXhLVWE1WnBtR0pMWVlBMkpuQ0RwM1JEWWRsZTkrYVRlbERJZm0x?=
+ =?utf-8?B?SmIrQmdBcThTUHplTFN2bnpMT2d3ZU5vRTI1RHBqNExlRXZ0T2Y0RTdQamRk?=
+ =?utf-8?B?a25mZUlYWW92Wnl0T21KR01YbkJqY3RZSCtYdENGdmlubzZ2MVk1eENLUVZy?=
+ =?utf-8?B?NFNab1M0N0ovV3JhVFNwdTd5ZzE1Um45UmFQZDVlRk5kTUl2Q2Uwc0pkakpW?=
+ =?utf-8?B?ZTF5MFdwSWdZMTFVMWh4STU3ZE9yRk1lQ0MybjVmTC9sUzMyNThHNUR6MlRa?=
+ =?utf-8?B?bDR3b0xzVlZvMk9MbFJsWCtPNzdLRzNZNFpYLzYvc21KYWxzNXp4ZzRIVml4?=
+ =?utf-8?B?cGp0cCtWRVo3MzQwRWpPUmNQQzJjOTZBelpUaG9lTnZmalpGU0NxdjQ5em5k?=
+ =?utf-8?B?YzJoMWM4RlVkMzZDanR3dFdGclVEK2MxSGJNejJybXhVby9UNnNkVnVQSlJN?=
+ =?utf-8?B?RmtWSHkrTjZaT1VnNkpGMlpPbTVkTkR3bllsenZnVk1IdDY5Zld4bTJ0dzg0?=
+ =?utf-8?B?TzFUZ0o0VUt5cUdjbkxXMHh0RnlUL2NzYi92eUFJVzl5ZnZEV005K0ZZM3Uw?=
+ =?utf-8?B?Qk9zRGpWdytoQU9VdzdtdElnWW5IYnZDYnVZaER2UEVRN2daMmhSb1FmcmxI?=
+ =?utf-8?B?NENZdThQQ3VyUkZqdE8zMmhvYnBXNTN6bkNQb09Kc3Q0ZXB2WWJncG0yblY2?=
+ =?utf-8?B?WTVaaEpBam9JNlJyYnIwZUdiZTVSb0IxQ2U2dTF2TkJ3aGRMWVhJejZ2YmVE?=
+ =?utf-8?B?aWpNVHNTMUdFU2VFaFd2WlB1aDBSVEVHVml5K0FWWk9xU09XcmVHc1RmalRk?=
+ =?utf-8?B?RldUKzhYVEloRjFjT2MrY3ZOSjl2YUh4MDZHWm12KzMzcjZzSlYzNDhpS0pk?=
+ =?utf-8?B?WVRiaXJGdUNkUDVMckw5K3NSV0daUm9jQk1nc3gvMS9ienBPTHlqVUI4ck5R?=
+ =?utf-8?Q?k58EFO+RBvBXLFok=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <FE060DBD98D5E546B31ED0D442B89972@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: SOTIKmtlSAMp8EWCcvr5bb/X4bC8ElpYVxm5aSSNAvMfHsNUqp2d3nfHE58BMHoXqtPiTsWhs5eYsN+27GgIZrOEhswArwed7iaIpFhx4Bxuh04ROZpHTBELajDKxneRlEA2HpurEPUv5O0C/k0HFE8rCQJ13dC+aTrFUMH7tlc9hrCjy5snqNmXTIj2efUlhLZfbMZaWUSa99hn1PDdXzItrQ5FD14zqrYylJ6TR964tw5QBVHmUcLHCMd6WB1ZeVHlS19Rp2XBg/1CLRFZjXuwgWbl5sRmyConqW9r9U2324mgNULm0CMN0WcIKmH5UItOov/HedQfxNHrZ911cg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6019.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1130683f-9a7f-4d21-301f-08df6013f7bc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 10:11:38.6642 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 4ny3TWAUcV0uaLu+UKAjN2Yknb46pJhLu//NDTXD8Htyjd+64+Zvc0uOJrhCta2dVVxEmNxKG3bpHo07Aajtb7VnFSJB9lN0aflcqNukWw8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR11MB591225
+X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,302 +170,187 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add joiner and force-joiner features to the existing PSR1 and PSR2
-subtests, using a native big joiner mode or forcing big joiner on the
-preferred mode, and verify joiner is enabled before running the test.
-
-PSR2 is supported with joiner on all display versions, while PSR1 with
-joiner needs display version 35+.
-
-v3: Run the joiner variants for PSR2 as well (Jouni)
-
-Signed-off-by: Jeevan B <jeevan.b@intel.com>
----
- tests/intel/kms_psr.c | 211 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 210 insertions(+), 1 deletion(-)
-
-diff --git a/tests/intel/kms_psr.c b/tests/intel/kms_psr.c
-index 794a39421..bfeeacfba 100644
---- a/tests/intel/kms_psr.c
-+++ b/tests/intel/kms_psr.c
-@@ -275,6 +275,115 @@
-  * @plane-move:         Move plane position
-  */
- 
-+/**
-+ * SUBTEST: %s-%s-basic
-+ * Description: Basic check for %arg[2] with %arg[1] if it is detecting
-+ *              changes made in planes
-+ *
-+ * SUBTEST: %s-%s-dpms
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when
-+ *              rendering operation is performed with dpms enabled or disabled
-+ *
-+ * SUBTEST: %s-%s-no-drrs
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when drrs
-+ *              is disabled
-+ *
-+ * SUBTEST: %s-%s-suspend
-+ * Description: Check if %arg[2] with %arg[1] is detecting changes when plane
-+ *              operation is performed with suspend resume cycles
-+ *
-+ * SUBTEST: %s-%s-primary-page-flip
-+ * Description: Check if %arg[2] with %arg[1] is detecting page-flipping
-+ *              operation performed on primary plane
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ */
-+
-+/**
-+ * SUBTEST: %s-%s-%s-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting memory mapping
-+ *              %arg[4] operations performed on %arg[3] planes
-+ * Driver requirement: i915
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @primary:            Primary plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[4]:
-+ *
-+ * @mmap-cpu:           MMAP CPU
-+ * @mmap-gtt:           MMAP GTT
-+ */
-+
-+/**
-+ * SUBTEST: %s-%s-primary-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting rendering
-+ *              operations %arg[3] when performed on primary plane
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ */
-+
-+/**
-+ * SUBTEST: %s-%s-%s-%s
-+ * Description: Check if %arg[2] with %arg[1] is detecting rendering and plane
-+ *              operations %arg[4] performed on %arg[3] planes
-+ *
-+ * arg[1]:
-+ *
-+ * @joiner:             big joiner
-+ * @force-joiner:       force big joiner
-+ *
-+ * arg[2]:
-+ *
-+ * @psr:                psr1
-+ * @psr2:               psr2
-+ *
-+ * arg[3]:
-+ *
-+ * @cursor:             Cursor plane
-+ * @sprite:             Sprite plane
-+ *
-+ * arg[4]:
-+ *
-+ * @blt:                Blitter
-+ * @render:             Render
-+ * @plane-onoff:        Plane On off
-+ * @plane-move:         Move plane position
-+ */
-+
- #define SUSPEND_OUTPUT_LIMIT 2
- 
- enum operations {
-@@ -305,8 +414,15 @@ static const char *op_str(enum operations op)
- enum feature {
- 	FEATURE_NONE,
- 	FEATURE_FBC,
-+	FEATURE_JOINER,
-+	FEATURE_FORCE_JOINER,
- };
- 
-+static bool feature_is_joiner(enum feature feature)
-+{
-+	return feature == FEATURE_JOINER || feature == FEATURE_FORCE_JOINER;
-+}
-+
- typedef struct {
- 	int drm_fd;
- 	int debugfs_fd;
-@@ -323,6 +439,7 @@ typedef struct {
- 	int mod_size;
- 	int mod_stride;
- 	drmModeModeInfo *mode;
-+	drmModeModeInfo joiner_mode;
- 	igt_output_t *output;
- 	bool fbc_flag;
- 	bool all_outputs;
-@@ -638,6 +755,11 @@ static void test_cleanup(data_t *data)
- 	igt_remove_fb(data->drm_fd, &data->fb_green);
- 	igt_remove_fb(data->drm_fd, &data->fb_white);
- 	psr_disable(data->drm_fd, data->debugfs_fd, data->output);
-+
-+	if (data->feature == FEATURE_FORCE_JOINER)
-+		kmstest_force_connector_joiner(data->drm_fd,
-+					       data->output->config.connector,
-+					       JOINED_PIPES_DEFAULT);
- }
- 
- static void setup_test_plane(data_t *data, int test_plane)
-@@ -720,6 +842,71 @@ static igt_crtc_t * get_pipe_for_output(igt_display_t *display,
- 		     igt_output_name(output));
- }
- 
-+static bool joiner_pipe_valid(data_t *data, igt_crtc_t *crtc)
-+{
-+	return crtc->hardware_pipe <= PIPE_B &&
-+	       igt_crtc_for_pipe(&data->display, crtc->hardware_pipe + 1);
-+}
-+
-+static void joiner_mode_setup(data_t *data)
-+{
-+	drmModeConnector *connector = data->output->config.connector;
-+	int max_dotclock = igt_get_max_dotclock(data->drm_fd);
-+
-+	if (data->feature == FEATURE_JOINER) {
-+		igt_require_f(bigjoiner_mode_found(data->drm_fd, connector,
-+						   max_dotclock,
-+						   &data->joiner_mode),
-+			      "No big joiner mode found on %s\n",
-+			      data->output->name);
-+		igt_output_override_mode(data->output, &data->joiner_mode);
-+		data->mode = &data->joiner_mode;
-+		return;
-+	}
-+
-+	igt_require_f(igt_has_force_joiner_debugfs(data->drm_fd,
-+						   data->output->name),
-+		      "Force joiner not supported on %s\n", data->output->name);
-+
-+	data->mode = igt_output_get_mode(data->output);
-+	igt_require_f(!igt_bigjoiner_possible(data->drm_fd, data->mode,
-+					      max_dotclock),
-+		      "Preferred mode on %s already needs joiner\n",
-+		      data->output->name);
-+
-+	igt_assert_f(kmstest_force_connector_joiner(data->drm_fd, connector,
-+						    JOINED_PIPES_BIG_JOINER),
-+		     "Failed to force joiner on %s\n", data->output->name);
-+	igt_assert_f(igt_check_force_joiner_status(data->drm_fd,
-+						   data->output->name),
-+		     "Force joiner not enabled on %s\n", data->output->name);
-+}
-+
-+static void assert_joiner(data_t *data, igt_crtc_t *crtc, bool joiner)
-+{
-+	igt_assert_f(igt_is_joiner_enabled_for_pipe(data->drm_fd,
-+						    crtc->hardware_pipe) == joiner,
-+		     "Joiner %s on pipe %s\n", joiner ? "not enabled" : "enabled",
-+		     igt_crtc_name(crtc));
-+}
-+
-+static void joiner_test_setup(data_t *data, igt_crtc_t *crtc)
-+{
-+	igt_require_f(data->op_psr_mode != PSR_MODE_1 ||
-+		      intel_display_ver(data->devid) >= 35,
-+		      "PSR1 with joiner requires display version 35+\n");
-+
-+	psr_enable_if_enabled(data);
-+
-+	igt_output_set_crtc(data->output, crtc);
-+	joiner_mode_setup(data);
-+	igt_require(intel_pipe_output_combo_valid(&data->display));
-+
-+	data->crtc_id = crtc->crtc_id;
-+	setup_test_plane(data, data->test_plane_id);
-+	assert_joiner(data, crtc, true);
-+}
-+
- static void test_setup(data_t *data)
- {
- 	igt_crtc_t *crtc;
-@@ -729,6 +916,22 @@ static void test_setup(data_t *data)
- 	igt_require_f(data->output,
- 		      "No available output found\n");
- 
-+	if (feature_is_joiner(data->feature)) {
-+		igt_crtc_t *joiner_crtc = NULL;
-+
-+		for_each_crtc(&data->display, crtc) {
-+			if (joiner_pipe_valid(data, crtc)) {
-+				joiner_crtc = crtc;
-+				break;
-+			}
-+		}
-+		igt_require_f(joiner_crtc, "No valid pipe for PSR with joiner\n");
-+
-+		joiner_test_setup(data, joiner_crtc);
-+		igt_assert(psr_wait_entry_if_enabled(data));
-+		return;
-+	}
-+
- 	igt_skip_on_f(IS_BATTLEMAGE(data->devid) && data->feature == FEATURE_FBC,
- 		      "FBC isn't supported on BMG\n");
- 
-@@ -806,9 +1009,12 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
- 	const char *append_feature_subtest[] = {
- 		"",
- 		"fbc-",
-+		"joiner-",
-+		"force-joiner-",
- 	};
- 	int modes[] = {PSR_MODE_1, PSR_MODE_2, PR_MODE};
--	enum feature features[] = {FEATURE_NONE, FEATURE_FBC};
-+	enum feature features[] = {FEATURE_NONE, FEATURE_FBC, FEATURE_JOINER,
-+				   FEATURE_FORCE_JOINER};
- 	igt_output_t *output;
- 	bool fbc_chipset_support = false;
- 
-@@ -831,6 +1037,9 @@ int igt_main_args("o", NULL, help_str, opt_handler, &data)
- 
- 	for (y = 0; y < ARRAY_SIZE(features); y++) {
- 		for (z = 0; z < ARRAY_SIZE(modes); z++) {
-+			if (feature_is_joiner(features[y]) && modes[z] == PR_MODE)
-+				continue;
-+
- 			data.feature = features[y];
- 			data.op_psr_mode = modes[z];
- 			data.fbc_flag = fbc_chipset_support &&
--- 
-2.43.0
-
+T24gVHVlLCAyMDI2LTEyLTIyIGF0IDE1OjI0ICswNTMwLCBKZWV2YW4gQiB3cm90ZToNCj4gQWRk
+IGpvaW5lciBhbmQgZm9yY2Utam9pbmVyIGZlYXR1cmVzIHRvIHRoZSBleGlzdGluZyBQU1IxIGFu
+ZCBQU1IyDQo+IHN1YnRlc3RzLCB1c2luZyBhIG5hdGl2ZSBiaWcgam9pbmVyIG1vZGUgb3IgZm9y
+Y2luZyBiaWcgam9pbmVyIG9uIHRoZQ0KPiBwcmVmZXJyZWQgbW9kZSwgYW5kIHZlcmlmeSBqb2lu
+ZXIgaXMgZW5hYmxlZCBiZWZvcmUgcnVubmluZyB0aGUgdGVzdC4NCj4gDQo+IFBTUjIgaXMgc3Vw
+cG9ydGVkIHdpdGggam9pbmVyIG9uIGFsbCBkaXNwbGF5IHZlcnNpb25zLCB3aGlsZSBQU1IxDQo+
+IHdpdGgNCj4gam9pbmVyIG5lZWRzIGRpc3BsYXkgdmVyc2lvbiAzNSsuDQo+IA0KPiB2MzogUnVu
+IHRoZSBqb2luZXIgdmFyaWFudHMgZm9yIFBTUjIgYXMgd2VsbCAoSm91bmkpDQo+IA0KPiBTaWdu
+ZWQtb2ZmLWJ5OiBKZWV2YW4gQiA8amVldmFuLmJAaW50ZWwuY29tPg0KPiAtLS0NCj4gwqB0ZXN0
+cy9pbnRlbC9rbXNfcHNyLmMgfCAyMTENCj4gKysrKysrKysrKysrKysrKysrKysrKysrKysrKysr
+KysrKysrKysrKystDQo+IMKgMSBmaWxlIGNoYW5nZWQsIDIxMCBpbnNlcnRpb25zKCspLCAxIGRl
+bGV0aW9uKC0pDQo+IA0KPiBkaWZmIC0tZ2l0IGEvdGVzdHMvaW50ZWwva21zX3Bzci5jIGIvdGVz
+dHMvaW50ZWwva21zX3Bzci5jDQo+IGluZGV4IDc5NGEzOTQyMS4uYmZlZWFjZmJhIDEwMDY0NA0K
+PiAtLS0gYS90ZXN0cy9pbnRlbC9rbXNfcHNyLmMNCj4gKysrIGIvdGVzdHMvaW50ZWwva21zX3Bz
+ci5jDQo+IEBAIC0yNzUsNiArMjc1LDExNSBAQA0KPiDCoCAqIEBwbGFuZS1tb3ZlOsKgwqDCoMKg
+wqDCoMKgwqAgTW92ZSBwbGFuZSBwb3NpdGlvbg0KPiDCoCAqLw0KPiDCoA0KPiArLyoqDQo+ICsg
+KiBTVUJURVNUOiAlcy0lcy1iYXNpYw0KPiArICogRGVzY3JpcHRpb246IEJhc2ljIGNoZWNrIGZv
+ciAlYXJnWzJdIHdpdGggJWFyZ1sxXSBpZiBpdCBpcw0KPiBkZXRlY3RpbmcNCj4gKyAqwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqAgY2hhbmdlcyBtYWRlIGluIHBsYW5lcw0KPiArICoNCj4gKyAq
+IFNVQlRFU1Q6ICVzLSVzLWRwbXMNCj4gKyAqIERlc2NyaXB0aW9uOiBDaGVjayBpZiAlYXJnWzJd
+IHdpdGggJWFyZ1sxXSBpcyBkZXRlY3RpbmcgY2hhbmdlcw0KPiB3aGVuDQo+ICsgKsKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgIHJlbmRlcmluZyBvcGVyYXRpb24gaXMgcGVyZm9ybWVkIHdpdGgg
+ZHBtcyBlbmFibGVkDQo+IG9yIGRpc2FibGVkDQo+ICsgKg0KPiArICogU1VCVEVTVDogJXMtJXMt
+bm8tZHJycw0KPiArICogRGVzY3JpcHRpb246IENoZWNrIGlmICVhcmdbMl0gd2l0aCAlYXJnWzFd
+IGlzIGRldGVjdGluZyBjaGFuZ2VzDQo+IHdoZW4gZHJycw0KPiArICrCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoCBpcyBkaXNhYmxlZA0KPiArICoNCj4gKyAqIFNVQlRFU1Q6ICVzLSVzLXN1c3Bl
+bmQNCj4gKyAqIERlc2NyaXB0aW9uOiBDaGVjayBpZiAlYXJnWzJdIHdpdGggJWFyZ1sxXSBpcyBk
+ZXRlY3RpbmcgY2hhbmdlcw0KPiB3aGVuIHBsYW5lDQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgIG9wZXJhdGlvbiBpcyBwZXJmb3JtZWQgd2l0aCBzdXNwZW5kIHJlc3VtZSBjeWNsZXMN
+Cj4gKyAqDQo+ICsgKiBTVUJURVNUOiAlcy0lcy1wcmltYXJ5LXBhZ2UtZmxpcA0KPiArICogRGVz
+Y3JpcHRpb246IENoZWNrIGlmICVhcmdbMl0gd2l0aCAlYXJnWzFdIGlzIGRldGVjdGluZyBwYWdl
+LQ0KPiBmbGlwcGluZw0KPiArICrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBvcGVyYXRpb24g
+cGVyZm9ybWVkIG9uIHByaW1hcnkgcGxhbmUNCj4gKyAqDQo+ICsgKiBhcmdbMV06DQo+ICsgKg0K
+PiArICogQGpvaW5lcjrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgYmlnIGpvaW5lcg0KPiArICog
+QGZvcmNlLWpvaW5lcjrCoMKgwqDCoMKgwqAgZm9yY2UgYmlnIGpvaW5lcg0KPiArICoNCj4gKyAq
+IGFyZ1syXToNCj4gKyAqDQo+ICsgKiBAcHNyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oCBwc3IxDQo+ICsgKiBAcHNyMjrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHBzcjINCj4g
+KyAqLw0KPiArDQo+ICsvKioNCj4gKyAqIFNVQlRFU1Q6ICVzLSVzLSVzLSVzDQo+ICsgKiBEZXNj
+cmlwdGlvbjogQ2hlY2sgaWYgJWFyZ1syXSB3aXRoICVhcmdbMV0gaXMgZGV0ZWN0aW5nIG1lbW9y
+eQ0KPiBtYXBwaW5nDQo+ICsgKsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgICVhcmdbNF0gb3Bl
+cmF0aW9ucyBwZXJmb3JtZWQgb24gJWFyZ1szXSBwbGFuZXMNCj4gKyAqIERyaXZlciByZXF1aXJl
+bWVudDogaTkxNQ0KPiArICoNCj4gKyAqIGFyZ1sxXToNCj4gKyAqDQo+ICsgKiBAam9pbmVyOsKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBiaWcgam9pbmVyDQo+ICsgKiBAZm9yY2Utam9pbmVyOsKg
+wqDCoMKgwqDCoCBmb3JjZSBiaWcgam9pbmVyDQo+ICsgKg0KPiArICogYXJnWzJdOg0KPiArICoN
+Cj4gKyAqIEBwc3I6wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHBzcjENCj4gKyAqIEBw
+c3IyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgcHNyMg0KPiArICoNCj4gKyAqIGFyZ1sz
+XToNCj4gKyAqDQo+ICsgKiBAY3Vyc29yOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBDdXJzb3Ig
+cGxhbmUNCj4gKyAqIEBwcmltYXJ5OsKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgUHJpbWFyeSBwbGFu
+ZQ0KPiArICogQHNwcml0ZTrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgU3ByaXRlIHBsYW5lDQo+
+ICsgKg0KPiArICogYXJnWzRdOg0KPiArICoNCj4gKyAqIEBtbWFwLWNwdTrCoMKgwqDCoMKgwqDC
+oMKgwqDCoCBNTUFQIENQVQ0KPiArICogQG1tYXAtZ3R0OsKgwqDCoMKgwqDCoMKgwqDCoMKgIE1N
+QVAgR1RUDQo+ICsgKi8NCj4gKw0KPiArLyoqDQo+ICsgKiBTVUJURVNUOiAlcy0lcy1wcmltYXJ5
+LSVzDQo+ICsgKiBEZXNjcmlwdGlvbjogQ2hlY2sgaWYgJWFyZ1syXSB3aXRoICVhcmdbMV0gaXMg
+ZGV0ZWN0aW5nIHJlbmRlcmluZw0KPiArICrCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBvcGVy
+YXRpb25zICVhcmdbM10gd2hlbiBwZXJmb3JtZWQgb24gcHJpbWFyeSBwbGFuZQ0KPiArICoNCj4g
+KyAqIGFyZ1sxXToNCj4gKyAqDQo+ICsgKiBAam9pbmVyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oCBiaWcgam9pbmVyDQo+ICsgKiBAZm9yY2Utam9pbmVyOsKgwqDCoMKgwqDCoCBmb3JjZSBiaWcg
+am9pbmVyDQo+ICsgKg0KPiArICogYXJnWzJdOg0KPiArICoNCj4gKyAqIEBwc3I6wqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgIHBzcjENCj4gKyAqIEBwc3IyOsKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqAgcHNyMg0KPiArICoNCj4gKyAqIGFyZ1szXToNCj4gKyAqDQo+ICsgKiBAYmx0
+OsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBCbGl0dGVyDQo+ICsgKiBAcmVuZGVyOsKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBSZW5kZXINCj4gKyAqLw0KPiArDQo+ICsvKioNCj4gKyAq
+IFNVQlRFU1Q6ICVzLSVzLSVzLSVzDQo+ICsgKiBEZXNjcmlwdGlvbjogQ2hlY2sgaWYgJWFyZ1sy
+XSB3aXRoICVhcmdbMV0gaXMgZGV0ZWN0aW5nIHJlbmRlcmluZw0KPiBhbmQgcGxhbmUNCj4gKyAq
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgb3BlcmF0aW9ucyAlYXJnWzRdIHBlcmZvcm1lZCBv
+biAlYXJnWzNdIHBsYW5lcw0KPiArICoNCj4gKyAqIGFyZ1sxXToNCj4gKyAqDQo+ICsgKiBAam9p
+bmVyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBiaWcgam9pbmVyDQo+ICsgKiBAZm9yY2Utam9p
+bmVyOsKgwqDCoMKgwqDCoCBmb3JjZSBiaWcgam9pbmVyDQo+ICsgKg0KPiArICogYXJnWzJdOg0K
+PiArICoNCj4gKyAqIEBwc3I6wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIHBzcjENCj4g
+KyAqIEBwc3IyOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAgcHNyMg0KPiArICoNCj4gKyAq
+IGFyZ1szXToNCj4gKyAqDQo+ICsgKiBAY3Vyc29yOsKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBD
+dXJzb3IgcGxhbmUNCj4gKyAqIEBzcHJpdGU6wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIFNwcml0
+ZSBwbGFuZQ0KPiArICoNCj4gKyAqIGFyZ1s0XToNCj4gKyAqDQo+ICsgKiBAYmx0OsKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCBCbGl0dGVyDQo+ICsgKiBAcmVuZGVyOsKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoCBSZW5kZXINCj4gKyAqIEBwbGFuZS1vbm9mZjrCoMKgwqDCoMKgwqDCoCBQ
+bGFuZSBPbiBvZmYNCj4gKyAqIEBwbGFuZS1tb3ZlOsKgwqDCoMKgwqDCoMKgwqAgTW92ZSBwbGFu
+ZSBwb3NpdGlvbg0KPiArICovDQo+ICsNCj4gwqAjZGVmaW5lIFNVU1BFTkRfT1VUUFVUX0xJTUlU
+IDINCj4gwqANCj4gwqBlbnVtIG9wZXJhdGlvbnMgew0KPiBAQCAtMzA1LDggKzQxNCwxNSBAQCBz
+dGF0aWMgY29uc3QgY2hhciAqb3Bfc3RyKGVudW0gb3BlcmF0aW9ucyBvcCkNCj4gwqBlbnVtIGZl
+YXR1cmUgew0KPiDCoAlGRUFUVVJFX05PTkUsDQo+IMKgCUZFQVRVUkVfRkJDLA0KPiArCUZFQVRV
+UkVfSk9JTkVSLA0KPiArCUZFQVRVUkVfRk9SQ0VfSk9JTkVSLA0KPiDCoH07DQo+IMKgDQo+ICtz
+dGF0aWMgYm9vbCBmZWF0dXJlX2lzX2pvaW5lcihlbnVtIGZlYXR1cmUgZmVhdHVyZSkNCj4gK3sN
+Cj4gKwlyZXR1cm4gZmVhdHVyZSA9PSBGRUFUVVJFX0pPSU5FUiB8fCBmZWF0dXJlID09DQo+IEZF
+QVRVUkVfRk9SQ0VfSk9JTkVSOw0KPiArfQ0KPiArDQo+IMKgdHlwZWRlZiBzdHJ1Y3Qgew0KPiDC
+oAlpbnQgZHJtX2ZkOw0KPiDCoAlpbnQgZGVidWdmc19mZDsNCj4gQEAgLTMyMyw2ICs0MzksNyBA
+QCB0eXBlZGVmIHN0cnVjdCB7DQo+IMKgCWludCBtb2Rfc2l6ZTsNCj4gwqAJaW50IG1vZF9zdHJp
+ZGU7DQo+IMKgCWRybU1vZGVNb2RlSW5mbyAqbW9kZTsNCj4gKwlkcm1Nb2RlTW9kZUluZm8gam9p
+bmVyX21vZGU7DQo+IMKgCWlndF9vdXRwdXRfdCAqb3V0cHV0Ow0KPiDCoAlib29sIGZiY19mbGFn
+Ow0KPiDCoAlib29sIGFsbF9vdXRwdXRzOw0KPiBAQCAtNjM4LDYgKzc1NSwxMSBAQCBzdGF0aWMg
+dm9pZCB0ZXN0X2NsZWFudXAoZGF0YV90ICpkYXRhKQ0KPiDCoAlpZ3RfcmVtb3ZlX2ZiKGRhdGEt
+PmRybV9mZCwgJmRhdGEtPmZiX2dyZWVuKTsNCj4gwqAJaWd0X3JlbW92ZV9mYihkYXRhLT5kcm1f
+ZmQsICZkYXRhLT5mYl93aGl0ZSk7DQo+IMKgCXBzcl9kaXNhYmxlKGRhdGEtPmRybV9mZCwgZGF0
+YS0+ZGVidWdmc19mZCwgZGF0YS0+b3V0cHV0KTsNCj4gKw0KPiArCWlmIChkYXRhLT5mZWF0dXJl
+ID09IEZFQVRVUkVfRk9SQ0VfSk9JTkVSKQ0KPiArCQlrbXN0ZXN0X2ZvcmNlX2Nvbm5lY3Rvcl9q
+b2luZXIoZGF0YS0+ZHJtX2ZkLA0KPiArCQkJCQnCoMKgwqDCoMKgwqAgZGF0YS0+b3V0cHV0LQ0K
+PiA+Y29uZmlnLmNvbm5lY3RvciwNCj4gKwkJCQkJwqDCoMKgwqDCoMKgDQo+IEpPSU5FRF9QSVBF
+U19ERUZBVUxUKTsNCj4gwqB9DQo+IMKgDQo+IMKgc3RhdGljIHZvaWQgc2V0dXBfdGVzdF9wbGFu
+ZShkYXRhX3QgKmRhdGEsIGludCB0ZXN0X3BsYW5lKQ0KPiBAQCAtNzIwLDYgKzg0Miw3MSBAQCBz
+dGF0aWMgaWd0X2NydGNfdCAqDQo+IGdldF9waXBlX2Zvcl9vdXRwdXQoaWd0X2Rpc3BsYXlfdCAq
+ZGlzcGxheSwNCj4gwqAJCcKgwqDCoMKgIGlndF9vdXRwdXRfbmFtZShvdXRwdXQpKTsNCj4gwqB9
+DQo+IMKgDQo+ICtzdGF0aWMgYm9vbCBqb2luZXJfcGlwZV92YWxpZChkYXRhX3QgKmRhdGEsIGln
+dF9jcnRjX3QgKmNydGMpDQo+ICt7DQo+ICsJcmV0dXJuIGNydGMtPmhhcmR3YXJlX3BpcGUgPD0g
+UElQRV9CICYmDQo+ICsJwqDCoMKgwqDCoMKgIGlndF9jcnRjX2Zvcl9waXBlKCZkYXRhLT5kaXNw
+bGF5LCBjcnRjLT5oYXJkd2FyZV9waXBlDQo+ICsgMSk7DQo+ICt9DQo+ICsNCj4gK3N0YXRpYyB2
+b2lkIGpvaW5lcl9tb2RlX3NldHVwKGRhdGFfdCAqZGF0YSkNCj4gK3sNCj4gKwlkcm1Nb2RlQ29u
+bmVjdG9yICpjb25uZWN0b3IgPSBkYXRhLT5vdXRwdXQtDQo+ID5jb25maWcuY29ubmVjdG9yOw0K
+PiArCWludCBtYXhfZG90Y2xvY2sgPSBpZ3RfZ2V0X21heF9kb3RjbG9jayhkYXRhLT5kcm1fZmQp
+Ow0KPiArDQo+ICsJaWYgKGRhdGEtPmZlYXR1cmUgPT0gRkVBVFVSRV9KT0lORVIpIHsNCj4gKwkJ
+aWd0X3JlcXVpcmVfZihiaWdqb2luZXJfbW9kZV9mb3VuZChkYXRhLT5kcm1fZmQsDQo+IGNvbm5l
+Y3RvciwNCj4gKwkJCQkJCcKgwqAgbWF4X2RvdGNsb2NrLA0KPiArCQkJCQkJwqDCoCAmZGF0YS0N
+Cj4gPmpvaW5lcl9tb2RlKSwNCj4gKwkJCcKgwqDCoMKgwqAgIk5vIGJpZyBqb2luZXIgbW9kZSBm
+b3VuZCBvbiAlc1xuIiwNCj4gKwkJCcKgwqDCoMKgwqAgZGF0YS0+b3V0cHV0LT5uYW1lKTsNCj4g
+KwkJaWd0X291dHB1dF9vdmVycmlkZV9tb2RlKGRhdGEtPm91dHB1dCwgJmRhdGEtDQo+ID5qb2lu
+ZXJfbW9kZSk7DQo+ICsJCWRhdGEtPm1vZGUgPSAmZGF0YS0+am9pbmVyX21vZGU7DQo+ICsJCXJl
+dHVybjsNCj4gKwl9DQo+ICsNCj4gKwlpZ3RfcmVxdWlyZV9mKGlndF9oYXNfZm9yY2Vfam9pbmVy
+X2RlYnVnZnMoZGF0YS0+ZHJtX2ZkLA0KPiArCQkJCQkJwqDCoCBkYXRhLT5vdXRwdXQtDQo+ID5u
+YW1lKSwNCj4gKwkJwqDCoMKgwqDCoCAiRm9yY2Ugam9pbmVyIG5vdCBzdXBwb3J0ZWQgb24gJXNc
+biIsIGRhdGEtDQo+ID5vdXRwdXQtPm5hbWUpOw0KPiArDQo+ICsJZGF0YS0+bW9kZSA9IGlndF9v
+dXRwdXRfZ2V0X21vZGUoZGF0YS0+b3V0cHV0KTsNCj4gKwlpZ3RfcmVxdWlyZV9mKCFpZ3RfYmln
+am9pbmVyX3Bvc3NpYmxlKGRhdGEtPmRybV9mZCwgZGF0YS0NCj4gPm1vZGUsDQo+ICsJCQkJCcKg
+wqDCoMKgwqAgbWF4X2RvdGNsb2NrKSwNCj4gKwkJwqDCoMKgwqDCoCAiUHJlZmVycmVkIG1vZGUg
+b24gJXMgYWxyZWFkeSBuZWVkcyBqb2luZXJcbiIsDQo+ICsJCcKgwqDCoMKgwqAgZGF0YS0+b3V0
+cHV0LT5uYW1lKTsNCj4gKw0KPiArCWlndF9hc3NlcnRfZihrbXN0ZXN0X2ZvcmNlX2Nvbm5lY3Rv
+cl9qb2luZXIoZGF0YS0+ZHJtX2ZkLA0KPiBjb25uZWN0b3IsDQo+ICsJCQkJCQnCoMKgwqANCj4g
+Sk9JTkVEX1BJUEVTX0JJR19KT0lORVIpLA0KPiArCQnCoMKgwqDCoCAiRmFpbGVkIHRvIGZvcmNl
+IGpvaW5lciBvbiAlc1xuIiwgZGF0YS0+b3V0cHV0LQ0KPiA+bmFtZSk7DQo+ICsJaWd0X2Fzc2Vy
+dF9mKGlndF9jaGVja19mb3JjZV9qb2luZXJfc3RhdHVzKGRhdGEtPmRybV9mZCwNCj4gKwkJCQkJ
+CcKgwqAgZGF0YS0+b3V0cHV0LQ0KPiA+bmFtZSksDQo+ICsJCcKgwqDCoMKgICJGb3JjZSBqb2lu
+ZXIgbm90IGVuYWJsZWQgb24gJXNcbiIsIGRhdGEtDQo+ID5vdXRwdXQtPm5hbWUpOw0KPiArfQ0K
+PiArDQo+ICtzdGF0aWMgdm9pZCBhc3NlcnRfam9pbmVyKGRhdGFfdCAqZGF0YSwgaWd0X2NydGNf
+dCAqY3J0YywgYm9vbA0KPiBqb2luZXIpDQo+ICt7DQo+ICsJaWd0X2Fzc2VydF9mKGlndF9pc19q
+b2luZXJfZW5hYmxlZF9mb3JfcGlwZShkYXRhLT5kcm1fZmQsDQo+ICsJCQkJCQnCoMKgwqAgY3J0
+Yy0NCj4gPmhhcmR3YXJlX3BpcGUpID09IGpvaW5lciwNCj4gKwkJwqDCoMKgwqAgIkpvaW5lciAl
+cyBvbiBwaXBlICVzXG4iLCBqb2luZXIgPyAibm90DQo+IGVuYWJsZWQiIDogImVuYWJsZWQiLA0K
+PiArCQnCoMKgwqDCoCBpZ3RfY3J0Y19uYW1lKGNydGMpKTsNCj4gK30NCj4gKw0KPiArc3RhdGlj
+IHZvaWQgam9pbmVyX3Rlc3Rfc2V0dXAoZGF0YV90ICpkYXRhLCBpZ3RfY3J0Y190ICpjcnRjKQ0K
+PiArew0KPiArCWlndF9yZXF1aXJlX2YoZGF0YS0+b3BfcHNyX21vZGUgIT0gUFNSX01PREVfMSB8
+fA0KPiArCQnCoMKgwqDCoMKgIGludGVsX2Rpc3BsYXlfdmVyKGRhdGEtPmRldmlkKSA+PSAzNSwN
+Cj4gKwkJwqDCoMKgwqDCoCAiUFNSMSB3aXRoIGpvaW5lciByZXF1aXJlcyBkaXNwbGF5IHZlcnNp
+b24NCj4gMzUrXG4iKTsNCj4gKw0KPiArCXBzcl9lbmFibGVfaWZfZW5hYmxlZChkYXRhKTsNCj4g
+Kw0KPiArCWlndF9vdXRwdXRfc2V0X2NydGMoZGF0YS0+b3V0cHV0LCBjcnRjKTsNCj4gKwlqb2lu
+ZXJfbW9kZV9zZXR1cChkYXRhKTsNCj4gKwlpZ3RfcmVxdWlyZShpbnRlbF9waXBlX291dHB1dF9j
+b21ib192YWxpZCgmZGF0YS0+ZGlzcGxheSkpOw0KPiArDQo+ICsJZGF0YS0+Y3J0Y19pZCA9IGNy
+dGMtPmNydGNfaWQ7DQo+ICsJc2V0dXBfdGVzdF9wbGFuZShkYXRhLCBkYXRhLT50ZXN0X3BsYW5l
+X2lkKTsNCj4gKwlhc3NlcnRfam9pbmVyKGRhdGEsIGNydGMsIHRydWUpOw0KPiArfQ0KPiArDQo+
+IMKgc3RhdGljIHZvaWQgdGVzdF9zZXR1cChkYXRhX3QgKmRhdGEpDQo+IMKgew0KPiDCoAlpZ3Rf
+Y3J0Y190ICpjcnRjOw0KPiBAQCAtNzI5LDYgKzkxNiwyMiBAQCBzdGF0aWMgdm9pZCB0ZXN0X3Nl
+dHVwKGRhdGFfdCAqZGF0YSkNCj4gwqAJaWd0X3JlcXVpcmVfZihkYXRhLT5vdXRwdXQsDQo+IMKg
+CQnCoMKgwqDCoMKgICJObyBhdmFpbGFibGUgb3V0cHV0IGZvdW5kXG4iKTsNCj4gwqANCj4gKwlp
+ZiAoZmVhdHVyZV9pc19qb2luZXIoZGF0YS0+ZmVhdHVyZSkpIHsNCj4gKwkJaWd0X2NydGNfdCAq
+am9pbmVyX2NydGMgPSBOVUxMOw0KPiArDQo+ICsJCWZvcl9lYWNoX2NydGMoJmRhdGEtPmRpc3Bs
+YXksIGNydGMpIHsNCj4gKwkJCWlmIChqb2luZXJfcGlwZV92YWxpZChkYXRhLCBjcnRjKSkgew0K
+PiArCQkJCWpvaW5lcl9jcnRjID0gY3J0YzsNCj4gKwkJCQlicmVhazsNCj4gKwkJCX0NCj4gKwkJ
+fQ0KPiArCQlpZ3RfcmVxdWlyZV9mKGpvaW5lcl9jcnRjLCAiTm8gdmFsaWQgcGlwZSBmb3IgUFNS
+DQo+IHdpdGggam9pbmVyXG4iKTsNCj4gKw0KPiArCQlqb2luZXJfdGVzdF9zZXR1cChkYXRhLCBq
+b2luZXJfY3J0Yyk7DQo+ICsJCWlndF9hc3NlcnQocHNyX3dhaXRfZW50cnlfaWZfZW5hYmxlZChk
+YXRhKSk7DQo+ICsJCXJldHVybjsNCj4gKwl9DQo+ICsNCj4gwqAJaWd0X3NraXBfb25fZihJU19C
+QVRUTEVNQUdFKGRhdGEtPmRldmlkKSAmJiBkYXRhLT5mZWF0dXJlID09DQo+IEZFQVRVUkVfRkJD
+LA0KPiDCoAkJwqDCoMKgwqDCoCAiRkJDIGlzbid0IHN1cHBvcnRlZCBvbiBCTUdcbiIpOw0KPiDC
+oA0KPiBAQCAtODA2LDkgKzEwMDksMTIgQEAgaW50IGlndF9tYWluX2FyZ3MoIm8iLCBOVUxMLCBo
+ZWxwX3N0ciwNCj4gb3B0X2hhbmRsZXIsICZkYXRhKQ0KPiDCoAljb25zdCBjaGFyICphcHBlbmRf
+ZmVhdHVyZV9zdWJ0ZXN0W10gPSB7DQo+IMKgCQkiIiwNCj4gwqAJCSJmYmMtIiwNCj4gKwkJImpv
+aW5lci0iLA0KPiArCQkiZm9yY2Utam9pbmVyLSIsDQo+IMKgCX07DQo+IMKgCWludCBtb2Rlc1td
+ID0ge1BTUl9NT0RFXzEsIFBTUl9NT0RFXzIsIFBSX01PREV9Ow0KPiAtCWVudW0gZmVhdHVyZSBm
+ZWF0dXJlc1tdID0ge0ZFQVRVUkVfTk9ORSwgRkVBVFVSRV9GQkN9Ow0KPiArCWVudW0gZmVhdHVy
+ZSBmZWF0dXJlc1tdID0ge0ZFQVRVUkVfTk9ORSwgRkVBVFVSRV9GQkMsDQo+IEZFQVRVUkVfSk9J
+TkVSLA0KPiArCQkJCcKgwqAgRkVBVFVSRV9GT1JDRV9KT0lORVJ9Ow0KPiDCoAlpZ3Rfb3V0cHV0
+X3QgKm91dHB1dDsNCj4gwqAJYm9vbCBmYmNfY2hpcHNldF9zdXBwb3J0ID0gZmFsc2U7DQo+IMKg
+DQo+IEBAIC04MzEsNiArMTAzNyw5IEBAIGludCBpZ3RfbWFpbl9hcmdzKCJvIiwgTlVMTCwgaGVs
+cF9zdHIsDQo+IG9wdF9oYW5kbGVyLCAmZGF0YSkNCj4gwqANCj4gwqAJZm9yICh5ID0gMDsgeSA8
+IEFSUkFZX1NJWkUoZmVhdHVyZXMpOyB5KyspIHsNCj4gwqAJCWZvciAoeiA9IDA7IHogPCBBUlJB
+WV9TSVpFKG1vZGVzKTsgeisrKSB7DQo+ICsJCQlpZiAoZmVhdHVyZV9pc19qb2luZXIoZmVhdHVy
+ZXNbeV0pICYmDQo+IG1vZGVzW3pdID09IFBSX01PREUpDQo+ICsJCQkJY29udGludWU7DQo+ICsN
+Cg0KSSB0aGluayB5b3UgY2FuIGFsbG93IFBSX01PREUgYXMgd2VsbC4NCg0KQlIsDQpKb3VuaSBI
+w7ZnYW5kZXINCg0KPiDCoAkJCWRhdGEuZmVhdHVyZSA9IGZlYXR1cmVzW3ldOw0KPiDCoAkJCWRh
+dGEub3BfcHNyX21vZGUgPSBtb2Rlc1t6XTsNCj4gwqAJCQlkYXRhLmZiY19mbGFnID0gZmJjX2No
+aXBzZXRfc3VwcG9ydCAmJg0K
