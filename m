@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD99606A31A
-	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 05:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE1D606A333
+	for <igt-dev@archiver.kernel.org>; Tue, 22 Dec 2026 05:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RcwI2ECY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bh+TuHZi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9252810E9B8;
-	Tue, 22 Dec 2026 05:45:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AFA4010EA0A;
+	Tue, 22 Dec 2026 05:46:09 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96C2710E96A
- for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 05:38:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8731510E6C8
+ for <igt-dev@lists.freedesktop.org>; Tue, 22 Dec 2026 05:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797917928; x=1829453928;
+ t=1797917930; x=1829453930;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Qc6Y29xSn++tqfnAVMf4DboCFjstag3LlzplP8nhN+4=;
- b=RcwI2ECYLG9eTBvgeZ+OY5B8nRt5rRSAGU1J4UdjgsFRbBm5yKTKNmPO
- 2jCga++DpRzNj+S1eNBs0c2Z1Y+cXD5QyB6I9aKyDKgDbTpjrq/p7Xxn8
- 0yCN1BdM9FSftDyuWkxQAVDSdUJfr6yGJSbQPrLtEYhum7f3EHCWjsfAZ
- S1XKLzVaD4rlazuuJ0028uqly8eIOO7gf5NznHMeBK0S8XFBMM+UGSLYS
- ivBQGYflGW04Rx+KJi7ekUM51hsxEwyvB5zjVOImTsyjRZ/KK62SekE1H
- g2m257RpoljSyhFxQ7ZHmqpP5X/eYH26fiOwSHL9wQh51t5Mo8tldLnb3 Q==;
-X-CSE-ConnectionGUID: MzDxDX8TRVakOIpgh2D8dQ==
-X-CSE-MsgGUID: LBDFx7/iQwaF51glRY7PCg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917179"
+ bh=OgeWFvI+nGJ8IaQxEspATc1WpmjX5YqA6GQq0GrigjM=;
+ b=Bh+TuHZiKOIteWW8UqsMJM1u+uYhpQpdYgGx1gJyHvfLvq42QvgDHtLE
+ 7/4ujsYPq7p1eYAnIHlBqVMkj7LSFb6J8wLs0TBFk81H5nFRUy0FkFR10
+ OBhfUvKztJ+v7zwgRr6dPp7g5xOQpnMsgSzEuRJmmXBB3AyVlB96cpvX0
+ bfU9XjAi4maPMjmuMWPMu9DgQPu5iaV68/nLaES9c9R+yRrrIETCGxH/1
+ ci3Plfcl6Fm4vY8hxCxIoYEfail6YsfiPUjAZfl8pyrhu4hLR2kvoF7DK
+ 67xFFGoci8kK7vP7IZLXac7ioBz2i3XM8urh4K6IICITcFcPJBRRQUbcr Q==;
+X-CSE-ConnectionGUID: rzoHccdrSe+25oINK2al1w==
+X-CSE-MsgGUID: lPtUUnd4Tai/RshxWQaq2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6917182"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6917179"
+   d="scan'208";a="6917182"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 21:38:48 -0800
-X-CSE-ConnectionGUID: lEIzt4rVQ8qQrf/vXFL4Jw==
-X-CSE-MsgGUID: QVf7wSg2RPO3cVgwE4xeaQ==
+ 21 Dec 2026 21:38:50 -0800
+X-CSE-ConnectionGUID: XF/7/MOpSVuAuhUzjgxaZg==
+X-CSE-MsgGUID: +E0PsonHTSG7vfvJhLzDZg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="16720625"
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="16720632"
 Received: from linux-panther-lake-client-platform.iind.intel.com (HELO
  jeevan-X299-AORUS-Gaming-3-Pro.iind.intel.com) ([10.190.238.87])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 21:38:47 -0800
+ 21 Dec 2026 21:38:49 -0800
 From: Jeevan B <jeevan.b@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: jani.nikula@intel.com, karthik.b.s@intel.com, Jeevan B <jeevan.b@intel.com>
-Subject: [PATCH 6/7] tests/intel/i915_module_load: Add intel_display module
+Subject: [PATCH 7/7] tests/intel/xe_module_load: Add intel_display module
  subtests
-Date: Tue, 22 Dec 2026 11:07:46 +0530
-Message-ID: <20261222053751.1970193-7-jeevan.b@intel.com>
+Date: Tue, 22 Dec 2026 11:07:47 +0530
+Message-ID: <20261222053751.1970193-8-jeevan.b@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222053751.1970193-1-jeevan.b@intel.com>
 References: <20261222053751.1970193-1-jeevan.b@intel.com>
@@ -72,166 +72,149 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Treat a leftover intel_display as an unwanted driver for the "load"
-subtest and add subtests for the module orderings with the dedicated
-display module; they skip when the module does not exist:
-
-- load-i915-then-display: loading i915 pulls intel_display in.
-- unload-display-with-i915: intel_display loads alone and unused, is
-  held once i915 is loaded and cannot be removed then; after i915 is
-  removed it stays loaded and unused and can be removed last.
-- unload-i915-also-unloads-display: one i915 unload removes both.
-- reload-display-only: reload intel_display alone, then i915 on top.
+subtest and add the same intel_display ordering subtests as for i915
+(load-xe-then-display, unload-display-with-xe,
+unload-xe-also-unloads-display, reload-display-only). They skip when the
+module does not exist.
 
 Signed-off-by: Jeevan B <jeevan.b@intel.com>
 ---
- tests/intel/i915_module_load.c | 114 +++++++++++++++++++++++++++++++++
- 1 file changed, 114 insertions(+)
+ tests/intel/xe_module_load.c | 106 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 106 insertions(+)
 
-diff --git a/tests/intel/i915_module_load.c b/tests/intel/i915_module_load.c
-index 68e238646..09fa61626 100644
---- a/tests/intel/i915_module_load.c
-+++ b/tests/intel/i915_module_load.c
-@@ -48,6 +48,26 @@
-  * Description: Verify that i915 driver can be successfully loaded with disabled display.
-  * Feature: core, sriov-core
-  *
-+ * SUBTEST: load-i915-then-display
-+ * Description: Load the i915 driver and check that the intel_display module it
-+ *		depends on is loaded as well.
-+ * Feature: core
-+ *
-+ * SUBTEST: unload-display-with-i915
-+ * Description: Check that intel_display cannot be removed while i915 holds it,
-+ *		then unload both and load i915 again.
-+ * Feature: core
-+ *
-+ * SUBTEST: unload-i915-also-unloads-display
-+ * Description: Check that unloading i915 also removes the intel_display module
-+ *		once nothing else holds it.
-+ * Feature: core
-+ *
-+ * SUBTEST: reload-display-only
-+ * Description: Unload and reload the intel_display module and then bring i915
-+ *		back up on top of it.
-+ * Feature: core
-+ *
-  * SUBTEST: resize-bar
-  * Description: Check whether lmem bar size can be resized to only supported sizes.
-  */
-@@ -600,12 +620,30 @@ static void test_fault_injection(void)
- 	igt_i915_driver_load(NULL);
- }
+diff --git a/tests/intel/xe_module_load.c b/tests/intel/xe_module_load.c
+index 0c75c4ebc..266d3fd03 100644
+--- a/tests/intel/xe_module_load.c
++++ b/tests/intel/xe_module_load.c
+@@ -94,9 +94,23 @@ static void load_and_check_xe(const char *opts)
+ static const char * const unwanted_drivers[] = {
+ 	"xe",
+ 	"i915",
++	"intel_display",
+ 	NULL
+ };
  
 +/* Start from a clean slate and skip if there is no dedicated display module */
 +static void display_module_setup(void)
 +{
-+	int ret;
-+
 +	/* Skip on kernels without the module before touching the driver */
 +	igt_require_f(igt_intel_display_is_module(),
 +		      "Display is not provided by the %s module\n",
 +		      IGT_INTEL_DISPLAY_MODULE);
 +
-+	ret = igt_i915_driver_unload();
-+	igt_require_f(!ret && !igt_kmod_is_loaded("i915"),
-+		      "Could not unload i915 (%d)\n", ret);
++	igt_require_f(!igt_xe_driver_unload(), "Could not unload xe\n");
 +
 +	igt_intel_display_prepare_alone();
 +}
 +
+ /**
+  * SUBTEST: force-load
+  * Description: Load the Xe driver passing ``force_probe=*`` parameter
+@@ -115,6 +129,22 @@ static const char * const unwanted_drivers[] = {
+  *
+  * SUBTEST: many-reload
+  * Description: Reload the Xe driver many times
++ *
++ * SUBTEST: load-xe-then-display
++ * Description: Load the Xe driver and check that the intel_display module it
++ *		depends on is loaded as well.
++ *
++ * SUBTEST: unload-display-with-xe
++ * Description: Check that intel_display cannot be removed while Xe holds it,
++ *		then unload both and load Xe again.
++ *
++ * SUBTEST: unload-xe-also-unloads-display
++ * Description: Check that unloading Xe also removes the intel_display module
++ *		once nothing else holds it.
++ *
++ * SUBTEST: reload-display-only
++ * Description: Unload and reload the intel_display module and then bring Xe
++ *		back up on top of it.
+  */
  int igt_main()
  {
- 	igt_describe("Check if i915 and friends are not yet loaded, then load them.");
- 	igt_subtest("load") {
- 		const char * unwanted_drivers[] = {
- 			"i915",
-+			"intel_display",
- 			"intel-gtt",
- 			NULL
- 		};
-@@ -636,6 +674,82 @@ int igt_main()
- 		igt_i915_driver_unload();
+@@ -165,5 +195,81 @@ int igt_main()
+ 		/* only default modparams, can leave module loaded */
  	}
  
-+	igt_describe("Load i915 and check that intel_display is pulled in as a dependency.");
-+	igt_subtest("load-i915-then-display") {
++	igt_describe("Load xe and check that intel_display is pulled in as a dependency.");
++	igt_subtest("load-xe-then-display") {
 +		display_module_setup();
 +		igt_assert_eq(igt_intel_display_unload(), 0);
-+		igt_assert_intel_driver_and_display_unloaded("i915");
++		igt_assert_intel_driver_and_display_unloaded("xe");
 +
-+		load_and_check_i915();
++		load_and_check_xe(NULL);
 +		igt_assert(igt_kmod_is_loaded("intel_display"));
 +	}
 +
-+	igt_describe("Check intel_display is held by i915, then unload both and reload i915.");
-+	igt_subtest("unload-display-with-i915") {
++	igt_describe("Check intel_display is held by xe, then unload both and reload xe.");
++	igt_subtest("unload-display-with-xe") {
 +		int ret;
 +
 +		/* modprobe intel_display: loads alone, nothing uses it yet */
 +		display_module_setup();
 +		igt_assert(igt_kmod_is_loaded("intel_display"));
-+		igt_assert_f(!igt_kmod_is_loaded("i915"), "i915 loaded with display only\n");
++		igt_assert_f(!igt_kmod_is_loaded("xe"), "xe loaded with display only\n");
 +		igt_assert_f(!igt_intel_display_has_holders(),
-+			     "intel_display held before i915 was loaded\n");
++			     "intel_display held before xe was loaded\n");
 +
-+		/* modprobe i915: display is now used by it */
-+		load_and_check_i915();
-+		igt_assert(igt_kmod_is_loaded("i915"));
++		/* modprobe xe: display is now used by it */
++		load_and_check_xe(NULL);
++		igt_assert(igt_kmod_is_loaded("xe"));
 +		igt_assert_f(igt_intel_display_has_holders(),
-+			     "intel_display not held by i915\n");
++			     "intel_display not held by xe\n");
 +
 +		/*
-+		 * rmmod intel_display: refused, i915 calls into display. The
++		 * rmmod intel_display: refused, xe calls into display. The
 +		 * kernel reports -EWOULDBLOCK while other modules depend on the
 +		 * target (libkmod removes non-blocking), -EBUSY otherwise.
 +		 */
 +		ret = igt_intel_display_try_unload();
 +		igt_assert_f(ret == -EWOULDBLOCK || ret == -EBUSY,
-+			     "intel_display removed or unexpected error while i915 holds it: %d\n",
++			     "intel_display removed or unexpected error while xe holds it: %d\n",
 +			     ret);
-+		igt_assert(igt_kmod_is_loaded("i915"));
++		igt_assert(igt_kmod_is_loaded("xe"));
 +		igt_assert(igt_kmod_is_loaded("intel_display"));
 +
-+		/* rmmod i915: goes first, intel_display stays behind, unused */
-+		igt_assert_eq(igt_intel_driver_unload_keep_display("i915"), 0);
-+		igt_assert_f(!igt_kmod_is_loaded("i915"), "i915 still loaded\n");
++		/* rmmod xe: goes first, intel_display stays behind, unused */
++		igt_assert_eq(igt_intel_driver_unload_keep_display("xe"), 0);
++		igt_assert_f(!igt_kmod_is_loaded("xe"), "xe still loaded\n");
 +		igt_assert_f(igt_kmod_is_loaded("intel_display"),
-+			     "intel_display disappeared with i915\n");
++			     "intel_display disappeared with xe\n");
 +		igt_assert_f(!igt_intel_display_has_holders(),
-+			     "intel_display still held after i915 was removed\n");
++			     "intel_display still held after xe was removed\n");
 +
 +		/* rmmod intel_display: now it works */
 +		igt_assert_eq(igt_intel_display_unload(), 0);
-+		igt_assert_intel_driver_and_display_unloaded("i915");
++		igt_assert_intel_driver_and_display_unloaded("xe");
 +
-+		load_and_check_i915();
++		load_and_check_xe(NULL);
 +	}
 +
-+	igt_describe("Check that unloading i915 also removes the intel_display it no longer uses.");
-+	igt_subtest("unload-i915-also-unloads-display") {
++	igt_describe("Check that unloading xe also removes the intel_display it no longer uses.");
++	igt_subtest("unload-xe-also-unloads-display") {
 +		display_module_setup();
-+		load_and_check_i915();
++		load_and_check_xe(NULL);
 +		igt_assert(igt_kmod_is_loaded("intel_display"));
 +
-+		igt_assert_eq(igt_i915_driver_unload(), 0);
-+		igt_assert_intel_driver_and_display_unloaded("i915");
++		igt_assert_eq(igt_xe_driver_unload(), 0);
++		igt_assert_intel_driver_and_display_unloaded("xe");
 +
-+		load_and_check_i915();
++		load_and_check_xe(NULL);
 +	}
 +
-+	igt_describe("Reload only the display module, then reload i915 on top of it.");
++	igt_describe("Reload only the display module, then reload xe on top of it.");
 +	igt_subtest("reload-display-only") {
 +		display_module_setup();
 +		igt_assert_eq(igt_intel_display_unload(), 0);
-+		igt_assert_intel_driver_and_display_unloaded("i915");
++		igt_assert_intel_driver_and_display_unloaded("xe");
 +
 +		igt_assert_eq(igt_intel_display_load(NULL), 0);
-+		load_and_check_i915();
++		load_and_check_xe(NULL);
 +	}
 +
- 	igt_describe("Test i915 fault injection");
- 	igt_subtest_with_dynamic_f("fault-injection")
- 		test_fault_injection();
+ 	/* Subtests should unload the module themselves if they use modparams */
+ }
 -- 
 2.43.0
 
