@@ -2,62 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A326A606A31A
-	for <igt-dev@archiver.kernel.org>; Wed, 23 Dec 2026 13:09:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dSOCNKC9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0485D606A31A
+	for <igt-dev@archiver.kernel.org>; Wed, 23 Dec 2026 13:10:19 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5471610E564;
-	Wed, 23 Dec 2026 13:09:14 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9688C10FBA4;
- Wed, 23 Dec 2026 13:06:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798031161; x=1829567161;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=LFQYLlqs3zPwHx58FdhLyLbOP8Jmw3mtBea7RK67jdw=;
- b=dSOCNKC9qD9HQg+jLLo/WQMYQ9iYFGS6aYZl6/h8+XBKXw9zHXKczS9r
- zkJ8FFurgbqlyw7nXvg6xS8Ka7QtIhuB7+y4aDvK1lN29CbyeRQLISJid
- 9CNILiuA9wNBqniNiapscj2risKzGdE0Whs8V1YR01dOJBGh1wrJiffPA
- 7yiBWpSNaoHCjN5IgubQZHNLyhpiUyFdL+Eu7qKZup+j4I47mazy3b7Fu
- OqhJTAUWJT3iF9nCRSW58Aa8FkzBLzBPPF4JFeaZ/GlxxbfiHMS3uEM+S
- fGaJUtlkDUccGUdLDUi2g4eK7ApW1DTrGFOER+hQmJo3o3NJjnwU++OtO A==;
-X-CSE-ConnectionGUID: WHhSsDHaS+uAK+ubJqzd/g==
-X-CSE-MsgGUID: BJDiUGGLSB2dVavjR5FQHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7119830"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7119830"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 05:04:42 -0800
-X-CSE-ConnectionGUID: x1/0/gdoRoizHLkYS8VDjQ==
-X-CSE-MsgGUID: arb2mNxXQF2Rr+goee4u3w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="19616931"
-Received: from jkrzyszt-mobl2.ger.corp.intel.com (HELO
- jkrzyszt-mobl2.intranet) ([10.245.246.107])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 05:04:40 -0800
-From: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: intel-gfx-trybot@lists.freedesktop.org,
- Kamil Konieczny <kamil.konieczny@linux.intel.com>,
- Chris Wilson <chris.p.wilson@intel.com>,
- Andi Shyti <andi.shyti@linux.intel.com>,
- Krzysztof Karas <krzysztof.karas@intel.com>,
- Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
- Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Subject: [PATCH i-g-t 1/4] tests/intel/gem_eio: Fail on failed sysfs operations
-Date: Wed, 23 Dec 2026 14:02:36 +0100
-Message-ID: <20261223130345.3462749-7-janusz.krzysztofik@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261223130345.3462749-6-janusz.krzysztofik@linux.intel.com>
-References: <20261223130345.3462749-6-janusz.krzysztofik@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF3F610E523;
+	Wed, 23 Dec 2026 13:10:18 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFD7310E230;
+ Wed, 23 Dec 2026 13:07:00 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6181016009523941859=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_Xe=2ECI=2EBAT=3A_success_for_tests/intel/xe=5Fras=3A_Int?=
+ =?utf-8?q?roduce_error_threshold_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Raag Jadav" <raag.jadav@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 13:07:00 -0000
+Message-ID: <179803122091.54604.5356078883084610812@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223113638.2720122-1-raag.jadav@intel.com>
+In-Reply-To: <20261223113638.2720122-1-raag.jadav@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,56 +34,132 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Stress subtests now ignore failure codes returned from sysfs write
-operations as if not only positive but also negative return values were
-OK.  Those ignored failures may affect intended scenarios of those
-subtests and let them fail in a non-obvious, hard to explain way.  This
-issue was identified while working on [1], where related CI reports
-contained the following debug message emitted on stderr, apparently from
-a hang handler thread:
+--===============6181016009523941859==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-[108.074376] (gem_eio:4656) [thread:4672] igt_sysfs-DEBUG: Condition fd < 0 occurred in function igt_sysfs_vprintf, file ../lib/igt_sysfs.c:724
+== Series Details ==
 
-Since intention of igt_assert() around igt_sysfs_printf was probably to
-fail on incomplete write, succeed only if expected number of characters
-have been written, fail otherwise.
+Series: tests/intel/xe_ras: Introduce error threshold (rev3)
+URL   : https://patchwork.freedesktop.org/series/172120/
+State : success
 
-[1] https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/8898
+== Summary ==
 
-Signed-off-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Cc: Chris Wilson <chris.p.wilson@intel.com>
----
- tests/intel/gem_eio.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+CI Bug Log - changes from XEIGT_9261_BAT -> XEIGTPW_16386_BAT
+====================================================
 
-diff --git a/tests/intel/gem_eio.c b/tests/intel/gem_eio.c
-index 729aaf7ccd..3c34e6e4af 100644
---- a/tests/intel/gem_eio.c
-+++ b/tests/intel/gem_eio.c
-@@ -341,12 +341,12 @@ static void hang_handler(union sigval arg)
- 	igt_assert_eq(timer_delete(ctx->timer), 0);
- 
- 	/* flush any excess work before we start timing our reset */
--	igt_assert(igt_sysfs_printf(ctx->debugfs, "i915_drop_caches",
--				    "%d", DROP_RCU));
-+	igt_assert_eq(igt_sysfs_printf(ctx->debugfs, "i915_drop_caches",
-+				       "%d", DROP_RCU), 3);
- 	free(ctx);
- 
- 	igt_nsec_elapsed(ts);
--	igt_assert(igt_sysfs_printf(dir, "i915_wedged", "%llu", -1ull));
-+	igt_assert_eq(igt_sysfs_printf(dir, "i915_wedged", "%llu", -1ull), 20);
- 	/* -> wake up gem_sync() in check_wait() */
- 
- 	sched_yield();
--- 
-2.55.0
+Summary
+-------
 
+  **SUCCESS**
+
+  No regressions found.
+
+  
+
+Participating hosts (14 -> 15)
+------------------------------
+
+  Additional (1): bat-bmg-3 
+
+Known issues
+------------
+
+  Here are the changes found in XEIGTPW_16386_BAT that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@xe_peer2peer@read@read-gpua-vram01-gpub-system-p2p:
+    - bat-bmg-3:          NOTRUN -> [SKIP][1] ([Intel XE#6566]) +3 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16386/bat-bmg-3/igt@xe_peer2peer@read@read-gpua-vram01-gpub-system-p2p.html
+
+  
+  [Intel XE#6566]: https://gitlab.freedesktop.org/drm/xe/kernel/issues/6566
+
+
+Build changes
+-------------
+
+  * IGT: IGT_9261 -> IGTPW_16386
+  * Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -> xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68
+
+  IGTPW_16386: 16386
+  IGT_9261: 9261
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a
+  xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68: 0b89fc9f83f8fadce1bf8f4211239ef280d39a68
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16386/index.html
+
+--===============6181016009523941859==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>tests/intel/xe_ras: Introduce error threshold (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/172120/">https://patchwork.freedesktop.org/series/172120/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16386/index.html">https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16386/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from XEIGT_9261_BAT -&gt; XEIGTPW_16386_BAT</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<h2>Participating hosts (14 -&gt; 15)</h2>
+<p>Additional (1): bat-bmg-3 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in XEIGTPW_16386_BAT that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@xe_peer2peer@read@read-gpua-vram01-gpub-system-p2p:<ul>
+<li>bat-bmg-3:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16386/bat-bmg-3/igt@xe_peer2peer@read@read-gpua-vram01-gpub-system-p2p.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/xe/kernel/issues/6566">Intel XE#6566</a>) +3 other tests skip</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>IGT: IGT_9261 -&gt; IGTPW_16386</li>
+<li>Linux: xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a -&gt; xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68</li>
+</ul>
+<p>IGTPW_16386: 16386<br />
+  IGT_9261: 9261<br />
+  xe-6440-e01fa3523da0eecd03ae028b0ad9f5114de8580a: e01fa3523da0eecd03ae028b0ad9f5114de8580a<br />
+  xe-6443-0b89fc9f83f8fadce1bf8f4211239ef280d39a68: 0b89fc9f83f8fadce1bf8f4211239ef280d39a68</p>
+
+</body>
+</html>
+
+--===============6181016009523941859==--
