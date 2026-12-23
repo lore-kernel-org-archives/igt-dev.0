@@ -2,28 +2,65 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A91606A31A
-	for <igt-dev@archiver.kernel.org>; Wed, 23 Dec 2026 01:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6918A606A31A
+	for <igt-dev@archiver.kernel.org>; Wed, 23 Dec 2026 03:10:55 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SRR+FjZe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 38FF710E095;
-	Wed, 23 Dec 2026 01:31:04 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A79910E095;
- Wed, 23 Dec 2026 01:29:57 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============2125966034367978335=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1713810E5D0;
+	Wed, 23 Dec 2026 03:10:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3EF3E10E5D0;
+ Wed, 23 Dec 2026 03:09:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797995377; x=1829531377;
+ h=message-id:date:mime-version:subject:to:references:from:
+ in-reply-to:content-transfer-encoding;
+ bh=x41PfE1iNcCQ5QkmJljkRAQo4B4GlYxAc/vPiYsHqQM=;
+ b=SRR+FjZeehEY+5vIRespD3XiBQz1NyJ1SNKXIUDLrCWHB/8G0O7+/MBC
+ tbV8FJmApsuo7xGmruUjS2zl1TN0vo7ucOEBui00qL3ID/zqoLTva5HOF
+ cS7+lh1KxzwqoWkSRvur62fiHXHcHENTQl/cgTbTXiiWYP9JdR7ERESzR
+ iPUHJ/0J1kezeZJd0PsU+5Mkxkhq5U2Z7pcRZHjiuwm8LOg/w3EJ6Jbki
+ hex8S7R0j41XDIm0fj+nGTuycZjZZciNRzimYL/jkCSwSVsCzfMLMQJng
+ 5R5Sg5Ke+QCSXFkX0iDEM1wFgArhue//Cgl2v7th1/4y2a1v8QYOOYwz2 w==;
+X-CSE-ConnectionGUID: BnA97nyOQTe3fjS8amF8/Q==
+X-CSE-MsgGUID: wXfhZE2JQhGCJAQuQ+AZXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7011647"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7011647"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:09:36 -0800
+X-CSE-ConnectionGUID: TLZXp5KSSsW3oNfAROp15A==
+X-CSE-MsgGUID: 6jH+T35CRfGH6GUVVBtGLw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="15846030"
+Received: from linux.intel.com ([10.54.29.200])
+ by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 19:09:36 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+ by linux.intel.com (Postfix) with ESMTP id 5884420B8CEE;
+ Tue, 22 Dec 2026 19:09:34 -0800 (PST)
+Message-ID: <db0caa80-5985-4c15-b4a4-029b380584ea@linux.intel.com>
+Date: Wed, 23 Dec 2026 11:09:33 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/intel/kms=5Fpsr=3A_?=
- =?utf-8?q?Add_PSR1=2C_PSR2_and_PR_with_joiner_tests?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jeevan B" <jeevan.b@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 23 Dec 2026 01:29:57 -0000
-Message-ID: <179798939747.52213.12955723613000964865@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222113706.2029187-1-jeevan.b@intel.com>
-In-Reply-To: <20261222113706.2029187-1-jeevan.b@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH i-g-t] tests/intel/xe_madvise: Add tests for partial
+ unbind of a DONTNEED VMA
+To: Kamil Konieczny <kamil.konieczny@linux.intel.com>,
+ igt-dev@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Matthew Brost <matthew.brost@intel.com>,
+ Arvind Yadav <arvind.yadav@intel.com>,
+ Nishit Sharma <nishit.sharma@intel.com>
+References: <20261218063317.109394-1-baoli.zhang@linux.intel.com>
+ <st7wsfeanaojmyy2aisyw3gdksfbuxhplvpwindksggx4wsfo5@ontybpc6ek7d>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <st7wsfeanaojmyy2aisyw3gdksfbuxhplvpwindksggx4wsfo5@ontybpc6ek7d>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,357 +71,274 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2125966034367978335==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
 
-== Series Details ==
+On 12/22/2026 11:56 PM, Kamil Konieczny wrote:
+> Hi Baoli,
+> On 2026-12-18 at 14:33:17 +0800, Baoli Zhang wrote:
+>> When part of a DONTNEED VMA is unbound, the kernel binds the parts left
+>> on both sides of the hole again, without validating the BO. If the
+>> shrinker has moved the BO out of TT before that, the BO has no sg table
+>> and xe_pt_stage_bind() hits a WARNING and a NULL pointer dereference.
+>> The kernel fix is "drm/xe: Fix NULL sg table dereference when binding a
+>> DONTNEED VMA".
+>>
+>> Add subtests for this. Each one partially unbinds a DONTNEED BO, marks
+>> the remaining parts WILLNEED again and checks that GPU writes to them
+>> land at the right offsets in the BO:
+>>
+>> - rebind: the BO is not shrunk, so its pages must stay mapped.
+>> - shrunk: the shrinker moves the BO out of TT first. This needs swap,
+>>    the subtests skip without it.
+>> - shrunk-mixed: the BO is also bound at a second address that stays
+>>    WILLNEED, so only the VMA is DONTNEED, not the BO.
+>> - rebind-scratch, shrunk-scratch: the same on a scratch VM.
+>>
+>> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> Before merge, please look into fails:
+>
+> * {igt@xe_madvise@partial-unbind-dontneed-shrunk-mixed} (NEW):
+> - shard-ptl:          NOTRUN -> [ABORT][4] +2 other tests abort
+> [4]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16360/shard-ptl-2/igt@xe_madvise@partial-unbind-dontneed-shrunk-mixed.html
+> - shard-lnl:          NOTRUN -> [ABORT][5] +2 other tests abort
+> [5]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16360/shard-lnl-2/igt@xe_madvise@partial-unbind-dontneed-shrunk-mixed.html
+> - shard-bmg:          NOTRUN -> [ABORT][6] +1 other test abort
+> [6]: https://intel-gfx-ci.01.org/tree/intel-xe/IGTPW_16360/shard-bmg-6/igt@xe_madvise@partial-unbind-dontneed-shrunk-mixed.html
+>
+>
+>
+> Regards,
+> Kamil
 
-Series: tests/intel/kms_psr: Add PSR1, PSR2 and PR with joiner tests
-URL   : https://patchwork.freedesktop.org/series/182451/
-State : success
+Hi Kamil, these fails are expected.  I mean this  new test case 
+reproduced the issue that I am fixing.
 
-== Summary ==
+I am  going to send the kernel fix patch (v3)  later.
 
-CI Bug Log - changes from IGT_9261 -> IGTPW_16383
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/index.html
-
-Participating hosts (38 -> 39)
-------------------------------
-
-  Additional (2): fi-ivb-3770 bat-adls-6 
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16383 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@gem_huc_copy@huc-copy:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][1] ([i915#17468])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_huc_copy@huc-copy.html
-
-  * igt@gem_lmem_swapping@basic:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][2] ([i915#11671]) +3 other tests skip
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_lmem_swapping@basic.html
-
-  * igt@gem_lmem_swapping@parallel-random-engines:
-    - bat-adls-6:         NOTRUN -> [SKIP][3] ([i915#4613]) +3 other tests skip
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html
-
-  * igt@gem_softpin@allocator-basic-reserve:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][4] ([i915#17471]) +2 other tests skip
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_softpin@allocator-basic-reserve.html
-
-  * igt@gem_tiled_pread_basic@basic:
-    - bat-adls-6:         NOTRUN -> [SKIP][5] ([i915#15656])
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@gem_tiled_pread_basic@basic.html
-
-  * igt@intel_hwmon@hwmon-read:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][6] ([i915#11680]) +1 other test skip
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@intel_hwmon@hwmon-read.html
-    - bat-adls-6:         NOTRUN -> [SKIP][7] ([i915#7707]) +1 other test skip
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@intel_hwmon@hwmon-read.html
-
-  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][8] ([i915#17469])
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
-
-  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
-    - bat-adls-6:         NOTRUN -> [SKIP][9] ([i915#4103]) +1 other test skip
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
-
-  * igt@kms_dsc@dsc-basic:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][10] ([i915#17458])
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_dsc@dsc-basic.html
-    - bat-adls-6:         NOTRUN -> [SKIP][11] ([i915#16361])
-   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_dsc@dsc-basic.html
-
-  * igt@kms_force_connector_basic@force-load-detect:
-    - bat-adls-6:         NOTRUN -> [SKIP][12] ([i915#17452])
-   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html
-
-  * igt@kms_hdmi_inject@inject-audio:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][13] ([i915#17472])
-   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_hdmi_inject@inject-audio.html
-
-  * igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][14] ([i915#17460] / [i915#17461]) +1 other test skip
-   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12.html
-
-  * igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12@pipe-b-vga-1:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][15] ([i915#17461]) +1 other test skip
-   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12@pipe-b-vga-1.html
-
-  * igt@kms_pm_backlight@basic-brightness:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][16] ([i915#17462])
-   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pm_backlight@basic-brightness.html
-    - bat-adls-6:         NOTRUN -> [SKIP][17] ([i915#5354])
-   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html
-
-  * igt@kms_pm_rpm@basic-rte:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][18] ([i915#17473]) +2 other tests skip
-   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pm_rpm@basic-rte.html
-    - bat-rpls-4:         [PASS][19] -> [DMESG-WARN][20] ([i915#13400]) +1 other test dmesg-warn
-   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9261/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html
-   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html
-
-  * igt@kms_psr@psr-primary-mmap-gtt:
-    - bat-adls-6:         NOTRUN -> [SKIP][21] ([i915#1072] / [i915#9732]) +3 other tests skip
-   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html
-
-  * igt@kms_psr@psr-sprite-plane-onoff:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][22] ([i915#9732]) +3 other tests skip
-   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_psr@psr-sprite-plane-onoff.html
-
-  * igt@kms_setmode@basic-clone-single-crtc:
-    - fi-ivb-3770:        NOTRUN -> [SKIP][23] ([i915#17463])
-   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_setmode@basic-clone-single-crtc.html
-    - bat-adls-6:         NOTRUN -> [SKIP][24] ([i915#3555])
-   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html
-
-  * igt@prime_vgem@basic-fence-read:
-    - bat-adls-6:         NOTRUN -> [SKIP][25] ([i915#17448] / [i915#3291]) +2 other tests skip
-   [25]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@prime_vgem@basic-fence-read.html
-
-  
-  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
-  [i915#11671]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671
-  [i915#11680]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
-  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
-  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
-  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
-  [i915#17458]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17458
-  [i915#17460]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17460
-  [i915#17461]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17461
-  [i915#17462]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17462
-  [i915#17463]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17463
-  [i915#17468]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17468
-  [i915#17469]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17469
-  [i915#17471]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17471
-  [i915#17472]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17472
-  [i915#17473]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17473
-  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
-  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
-  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
-  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
-  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
-  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
-  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9261 -> IGTPW_16383
-
-  CI-20190529: 20190529
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16383: 16383
-  IGT_9261: 9261
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/index.html
-
---===============2125966034367978335==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/intel/kms_psr: Add PSR1, PSR2 and PR with joiner tests</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182451/">https://patchwork.freedesktop.org/series/182451/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9261 -&gt; IGTPW_16383</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/index.html</p>
-<h2>Participating hosts (38 -&gt; 39)</h2>
-<p>Additional (2): fi-ivb-3770 bat-adls-6 <br />
-  Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16383 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@gem_huc_copy@huc-copy:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_huc_copy@huc-copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17468">i915#17468</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_lmem_swapping@basic:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_lmem_swapping@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671">i915#11671</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_softpin@allocator-basic-reserve:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@gem_softpin@allocator-basic-reserve.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17471">i915#17471</a>) +2 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_tiled_pread_basic@basic:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@intel_hwmon@hwmon-read:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680">i915#11680</a>) +1 other test skip</li>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17469">i915#17469</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_dsc@dsc-basic:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17458">i915#17458</a>)</li>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_force_connector_basic@force-load-detect:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_hdmi_inject@inject-audio:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_hdmi_inject@inject-audio.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17472">i915#17472</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17460">i915#17460</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17461">i915#17461</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12@pipe-b-vga-1:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pipe_crc_basic@compare-crc-sanitycheck-nv12@pipe-b-vga-1.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17461">i915#17461</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_backlight@basic-brightness:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17462">i915#17462</a>)</li>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_rpm@basic-rte:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_pm_rpm@basic-rte.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17473">i915#17473</a>) +2 other tests skip</li>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9261/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) +1 other test dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-primary-mmap-gtt:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_setmode@basic-clone-single-crtc:</p>
-<ul>
-<li>fi-ivb-3770:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/fi-ivb-3770/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17463">i915#17463</a>)</li>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@prime_vgem@basic-fence-read:</p>
-<ul>
-<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16383/bat-adls-6/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a>) +2 other tests skip</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9261 -&gt; IGTPW_16383</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16383: 16383<br />
-  IGT_9261: 9261</p>
-
-</body>
-</html>
-
---===============2125966034367978335==--
+>> ---
+>>   tests/intel/xe_madvise.c | 194 +++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 194 insertions(+)
+>>
+>> diff --git a/tests/intel/xe_madvise.c b/tests/intel/xe_madvise.c
+>> index 383115a74..0020dca92 100644
+>> --- a/tests/intel/xe_madvise.c
+>> +++ b/tests/intel/xe_madvise.c
+>> @@ -1105,6 +1105,191 @@ static void test_partial_unbind_dontneed(int fd)
+>>   	xe_vm_destroy(fd, vm);
+>>   }
+>>   
+>> +#define REMNANT_SHRINK		(1 << 0)
+>> +#define REMNANT_MIXED		(1 << 1)
+>> +#define REMNANT_SCRATCH		(1 << 2)
+>> +
+>> +#define REMNANT_BO_SIZE		SZ_64K
+>> +#define REMNANT_HOLE		SZ_16K
+>> +
+>> +/**
+>> + * SUBTEST: partial-unbind-dontneed-rebind
+>> + * Description: Partially unbind a DONTNEED BO, mark the remaining parts
+>> + *              WILLNEED again and check that GPU writes to them land in
+>> + *              the BO.
+>> + * Test category: functionality test
+>> + *
+>> + * SUBTEST: partial-unbind-dontneed-rebind-scratch
+>> + * Description: Same as partial-unbind-dontneed-rebind, on a scratch VM.
+>> + * Test category: functionality test
+>> + *
+>> + * SUBTEST: partial-unbind-dontneed-shrunk
+>> + * Description: Same as partial-unbind-dontneed-rebind, but let the shrinker
+>> + *              move the BO out of TT first. Needs swap.
+>> + * Test category: functionality test
+>> + *
+>> + * SUBTEST: partial-unbind-dontneed-shrunk-mixed
+>> + * Description: Same as partial-unbind-dontneed-shrunk, with the BO also
+>> + *              bound at a second address that stays WILLNEED.
+>> + * Test category: functionality test
+>> + *
+>> + * SUBTEST: partial-unbind-dontneed-shrunk-scratch
+>> + * Description: Same as partial-unbind-dontneed-shrunk, on a scratch VM.
+>> + * Test category: functionality test
+>> + */
+>> +static void test_partial_unbind_dontneed_rebind(int fd,
+>> +						struct drm_xe_engine_class_instance *hwe,
+>> +						unsigned int flags)
+>> +{
+>> +	const uint64_t addr = PURGEABLE_ADDR;
+>> +	const uint64_t addr2 = PURGEABLE_ADDR2;
+>> +	const uint64_t batch_addr = PURGEABLE_BATCH_ADDR;
+>> +	const size_t size = REMNANT_BO_SIZE;
+>> +	const size_t batch_size = PURGEABLE_BO_SIZE;
+>> +	/* BO offset, GPU address and value of each write */
+>> +	const struct {
+>> +		uint64_t offset, addr;
+>> +		uint32_t value;
+>> +	} writes[] = {
+>> +		{ 0x10, addr + 0x10, 0xdeadbeef },	/* before the hole */
+>> +		{ 0x8020, addr + 0x8020, 0xcafef00d },	/* after the hole */
+>> +		{ 0xc030, addr2 + 0xc030, 0x600dcafe },	/* second binding */
+>> +	};
+>> +	int num_writes = flags & REMNANT_MIXED ? 3 : 2;
+>> +	struct drm_xe_sync sync = {
+>> +		.type = DRM_XE_SYNC_TYPE_USER_FENCE,
+>> +		.flags = DRM_XE_SYNC_FLAG_SIGNAL,
+>> +		.timeline_value = PURGEABLE_FENCE_VAL,
+>> +	};
+>> +	/* The exec user fence is written by the GPU, so use a syncobj */
+>> +	struct drm_xe_sync exec_sync = {
+>> +		.type = DRM_XE_SYNC_TYPE_SYNCOBJ,
+>> +		.flags = DRM_XE_SYNC_FLAG_SIGNAL,
+>> +	};
+>> +	struct drm_xe_exec exec = {
+>> +		.num_batch_buffer = 1,
+>> +		.num_syncs = 1,
+>> +		.syncs = to_user_pointer(&exec_sync),
+>> +		.address = batch_addr,
+>> +	};
+>> +	uint32_t vm, bo, batch_bo, exec_queue, retained;
+>> +	uint64_t sync_val = 0;
+>> +	uint32_t *data, *batch;
+>> +	int b = 0;
+>> +
+>> +	/* The shrinker only backs up non-purgeable BOs when there is swap. */
+>> +	if (flags & REMNANT_SHRINK)
+>> +		igt_require_f(igt_get_total_swap_mb() > 0, "No free swap\n");
+>> +
+>> +	vm = xe_vm_create(fd, flags & REMNANT_SCRATCH ?
+>> +			  DRM_XE_VM_CREATE_FLAG_SCRATCH_PAGE : 0, 0);
+>> +	sync.addr = to_user_pointer(&sync_val);
+>> +
+>> +	/* System memory, so that the shrinker can move it out of TT */
+>> +	bo = xe_bo_create(fd, 0, size, system_memory(fd), 0);
+>> +	data = xe_bo_map(fd, bo, size);
+>> +	memset(data, 0, size);
+>> +	munmap(data, size);
+>> +
+>> +	xe_vm_bind_async(fd, vm, 0, bo, 0, addr, size, &sync, 1);
+>> +	xe_wait_ufence(fd, &sync_val, PURGEABLE_FENCE_VAL, 0, NSEC_PER_SEC);
+>> +
+>> +	if (flags & REMNANT_MIXED) {
+>> +		sync_val = 0;
+>> +		xe_vm_bind_async(fd, vm, 0, bo, 0, addr2, size, &sync, 1);
+>> +		xe_wait_ufence(fd, &sync_val, PURGEABLE_FENCE_VAL, 0,
+>> +			       NSEC_PER_SEC);
+>> +	}
+>> +
+>> +	/* The BO is idle and WILLNEED, so this moves it to SYSTEM */
+>> +	if (flags & REMNANT_SHRINK)
+>> +		igt_purge_vm_caches(fd);
+>> +
+>> +	retained = xe_vm_madvise_purgeable(fd, vm, addr, size,
+>> +					   DRM_XE_VMA_PURGEABLE_STATE_DONTNEED);
+>> +	igt_assert_eq(retained, 1);
+>> +
+>> +	/*
+>> +	 * The parts left on both sides of the hole keep DONTNEED, and the
+>> +	 * kernel binds them without validating the BO.
+>> +	 */
+>> +	sync_val = 0;
+>> +	xe_vm_unbind_async(fd, vm, 0, 0, addr + REMNANT_HOLE, REMNANT_HOLE,
+>> +			   &sync, 1);
+>> +	xe_wait_ufence(fd, &sync_val, PURGEABLE_FENCE_VAL, 0, NSEC_PER_SEC);
+>> +
+>> +	/* Not purged, so both parts must still have their content */
+>> +	retained = xe_vm_madvise_purgeable(fd, vm, addr, REMNANT_HOLE,
+>> +					   DRM_XE_VMA_PURGEABLE_STATE_WILLNEED);
+>> +	igt_assert_eq(retained, 1);
+>> +	retained = xe_vm_madvise_purgeable(fd, vm, addr + 2 * REMNANT_HOLE,
+>> +					   size - 2 * REMNANT_HOLE,
+>> +					   DRM_XE_VMA_PURGEABLE_STATE_WILLNEED);
+>> +	igt_assert_eq(retained, 1);
+>> +
+>> +	batch_bo = xe_bo_create(fd, vm, batch_size, vram_if_possible(fd, 0),
+>> +				DRM_XE_GEM_CREATE_FLAG_NEEDS_VISIBLE_VRAM);
+>> +	batch = xe_bo_map(fd, batch_bo, batch_size);
+>> +	for (int i = 0; i < num_writes; i++) {
+>> +		batch[b++] = MI_STORE_DWORD_IMM_GEN4;
+>> +		batch[b++] = writes[i].addr;
+>> +		batch[b++] = writes[i].addr >> 32;
+>> +		batch[b++] = writes[i].value;
+>> +	}
+>> +	batch[b++] = MI_BATCH_BUFFER_END;
+>> +	munmap(batch, batch_size);
+>> +
+>> +	sync_val = 0;
+>> +	xe_vm_bind_async(fd, vm, 0, batch_bo, 0, batch_addr, batch_size,
+>> +			 &sync, 1);
+>> +	xe_wait_ufence(fd, &sync_val, PURGEABLE_FENCE_VAL, 0, NSEC_PER_SEC);
+>> +
+>> +	/* The exec must map both parts to the BO's pages again */
+>> +	exec_queue = xe_exec_queue_create(fd, vm, hwe, 0);
+>> +	exec_sync.handle = syncobj_create(fd, 0);
+>> +	exec.exec_queue_id = exec_queue;
+>> +	xe_exec(fd, &exec);
+>> +	igt_assert(syncobj_wait(fd, &exec_sync.handle, 1, INT64_MAX, 0, NULL));
+>> +	syncobj_destroy(fd, exec_sync.handle);
+>> +
+>> +	data = xe_bo_map(fd, bo, size);
+>> +	for (int i = 0; i < num_writes; i++)
+>> +		igt_assert_f(data[writes[i].offset / 4] == writes[i].value,
+>> +			     "bo+0x%" PRIx64 ": 0x%08x, expected 0x%08x\n",
+>> +			     writes[i].offset, data[writes[i].offset / 4],
+>> +			     writes[i].value);
+>> +
+>> +	/* Nothing else in the BO may have changed */
+>> +	for (uint64_t offset = 0; offset < size; offset += 4) {
+>> +		bool written = false;
+>> +
+>> +		for (int i = 0; i < num_writes; i++)
+>> +			written |= offset == writes[i].offset;
+>> +		if (!written)
+>> +			igt_assert_f(!data[offset / 4],
+>> +				     "bo+0x%" PRIx64 ": stray write 0x%08x\n",
+>> +				     offset, data[offset / 4]);
+>> +	}
+>> +	munmap(data, size);
+>> +
+>> +	xe_exec_queue_destroy(fd, exec_queue);
+>> +	gem_close(fd, batch_bo);
+>> +	gem_close(fd, bo);
+>> +	xe_vm_destroy(fd, vm);
+>> +}
+>> +
+>> +static const struct section {
+>> +	const char *name;
+>> +	unsigned int flags;
+>> +} remnant_sections[] = {
+>> +	{ "rebind", 0 },
+>> +	{ "rebind-scratch", REMNANT_SCRATCH },
+>> +	{ "shrunk", REMNANT_SHRINK },
+>> +	{ "shrunk-mixed", REMNANT_SHRINK | REMNANT_MIXED },
+>> +	{ "shrunk-scratch", REMNANT_SHRINK | REMNANT_SCRATCH },
+>> +	{ NULL },
+>> +};
+>> +
+>>   int igt_main()
+>>   {
+>>   	struct drm_xe_engine_class_instance *hwe;
+>> @@ -1167,6 +1352,15 @@ int igt_main()
+>>   				test_partial_unbind_dontneed(fd);
+>>   				break;
+>>   			}
+>> +
+>> +		for (const struct section *s = remnant_sections; s->name; s++) {
+>> +			igt_subtest_f("partial-unbind-dontneed-%s", s->name)
+>> +				xe_for_each_engine(fd, hwe) {
+>> +					test_partial_unbind_dontneed_rebind(fd, hwe,
+>> +									    s->flags);
+>> +					break;
+>> +				}
+>> +		}
+>>   	}
+>>   
+>>   	igt_subtest_group() {
+>> -- 
+>> 2.43.0
+>>
