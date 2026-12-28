@@ -2,160 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E019B606A697
-	for <igt-dev@archiver.kernel.org>; Mon, 28 Dec 2026 11:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62389606A31F
+	for <igt-dev@archiver.kernel.org>; Mon, 28 Dec 2026 11:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kmUjrVtF
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bV8F1M3L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9995910EDD0;
-	Mon, 28 Dec 2026 11:10:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 05A4710EDD9;
+	Mon, 28 Dec 2026 11:14:40 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDF2C10E401
- for <igt-dev@lists.freedesktop.org>; Mon, 28 Dec 2026 11:09:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 56B3E10EDD9
+ for <igt-dev@lists.freedesktop.org>; Mon, 28 Dec 2026 11:13:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798456146; x=1829992146;
+ t=1798456406; x=1829992406;
  h=message-id:date:subject:to:cc:references:from:
  in-reply-to:content-transfer-encoding:mime-version;
- bh=ublZ5M5RhLUIj0GxiUJsMhcGxXdnX1frLmDD7ldjQ9U=;
- b=kmUjrVtFC34uAZToxM5ACKxB68bHd+YFZjYGMrh20CIc85qpcJZxClVy
- czcCku8MQlbdz16NyXEdrCJoyiPMSTvdD8GseyaMV3j27vx9Y5zbuZXYv
- AGpommNtu2Wg4GMe+yzUhw0uAU+dtvMzYmFvzbCUHze6QluBGdzn30+QX
- I/3fMSEU3qNA9AsTuFJc4+wJVBVsLJBKgPbhXNvRBXwSVmJAgx+cAf4s6
- yK8xuAPPZ/JhH/t52knl8m1mb6CHwN08igiKUYCIH5vJ7uptHWvg8c3HN
- nPchFHLfS99NLlN2nWjIwazRXo6bWa/dpuXj//rx79U6QQj/wRQDdHMSU A==;
-X-CSE-ConnectionGUID: 1PLhzh4+SJSLoYVCG21Rrg==
-X-CSE-MsgGUID: jGAJAqFZQJWuVguKoYW9Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="6996559"
+ bh=ZfI6HApivEXrsWQvgcfWU26boPABC+UpDToAuGwzZJw=;
+ b=bV8F1M3Lie0rpvQQLiDVxjp55BSaijiMFYilFo8cwinQqDxGCtNWc4+O
+ tJO+U8/m78TLSgA3/wbQPNYpWdFUwd6Uwzf/yzYg8EvF7AQnJ0fdBi2Ov
+ Mv/vIXoFKoZ98pA983xlwQvxtjD70Fg8hGuWXZ1eWr56FwjyUaoaTReOC
+ 26ISUjTKW2N19i40VZyyaaq420fcMk8OaIh09F4HJop5r0/Vs5zI8BZNz
+ CLarG48iHOo+j4aQ94mdrmxO5VCJoga+yoE/ctEY3XJuN/MKj4ZaaPetT
+ OvgZhvoc3HN14jSEi9lj6udtwRwOsH73KQD9ewKs7Y25cwqQTW9wCBCfw w==;
+X-CSE-ConnectionGUID: SXP7mTuSTtm1nsqG7d+p6w==
+X-CSE-MsgGUID: CxEjU26tRFqYqtY7fGq1dw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="6996826"
 X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="6996559"
+   d="scan'208";a="6996826"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 03:09:06 -0800
-X-CSE-ConnectionGUID: FKerMAyBR7y5+XG2WYV+gw==
-X-CSE-MsgGUID: GvsOvu2NR8KuYIneldb9bg==
+ 28 Dec 2026 03:13:25 -0800
+X-CSE-ConnectionGUID: mH487DAOQeiktm5pvFXsXg==
+X-CSE-MsgGUID: BIhvrmSbRwiBxODqUFrY+Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; d="scan'208";a="19987251"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; d="scan'208";a="19987812"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 28 Dec 2026 03:09:05 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ 28 Dec 2026 03:13:24 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 03:13:23 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
  ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 03:09:04 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 03:09:04 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.23)
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 03:13:23 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.14)
  by edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 03:09:04 -0800
+ 15.2.2562.58; Mon, 28 Dec 2026 03:13:23 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wstC1NYICStOOzYzw9JgODLu9vftXDF1bXE/XbL8zV9Toou3ttbQadbFIXSBclkH8HVD/fNUPX9Okb+kF6UHXUHUX+yFMKJnM1YTidliJTWShCg3KYtnPANZ7eYhnBCHephk9xVFQX7ukbIDnlPgChp+kYHhCmJusKrZ1MyRBFEOuuRnNFJ3mOys3Fkb7vi/FEqLJt921v8f4h7ghj//md+BBh1gHgEVT/oHEZxvJCPO2R1BLGuRyT7rXBTocK5YK6fdrLxXzj++2ppYyWoLQ6cTINfPXY1aVT5zQs8o0+Hz/LxCa+hLb09Kd45H0CumbhNNRW3WMOS7LFM18gxOLw==
+ b=rtpPAgib7XAwIuoHBZIaYha3UpStYugktwV1r6VQlrUv2lwLHnbntIHV2Nagcxptm4lnTLB/qIJ1CDMY/w6VmsSxKIo6sh/LkKgTUARNSEaPnKTK88oVZbHIRVfzBmZmxJwfnJSH8WfFEmBPFCn7fFENi0gJxQOyreeyL08I1P0zvgcPcUCyIKKZH+aelFcJ5R/G22JJkjBVIr2/h30jyRqZINvvdupOUIlRRwsRlNgNdRtFVZpivdNLjiLRdD3ov9cjjSGHtvd63jl3utm181RhhFeLGfTzQ8ugev0Fj2Rw1zszsLdtGPzj3jzAOWJ58axA2CmZv/75eE4wB4SGVw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ublZ5M5RhLUIj0GxiUJsMhcGxXdnX1frLmDD7ldjQ9U=;
- b=HbZnAde2I+jXvEbaoWnn8aMmJA4pdswMnU4jIUKJyuGfpdps4zseButn2W5l8d4uRv60goNtt1BlxAN2xZLYh4XRqYmOFbqZsNn0YfVWQJAQwKVczYBL6+RXR8qhc0N5xhsv6EzA3GpAoz0wmSUMK06PA0vxvbcRvdIlZdW3EQXusRbjtIwN8iuh1ksefx6UIp+nubsfQbNJism0JBtRGGRVYKD1M/RJm2E/NTX/nVhgJlvjvyFzY1kKxtL0tCj8p3k6lj4847hQN8sXPTH1cdm5dxG2FF7N5vO3wH3PBSrZuEpHCTJgR+XvIOp616sK3gsXVPff84nrZcDEuVBrMQ==
+ bh=ZfI6HApivEXrsWQvgcfWU26boPABC+UpDToAuGwzZJw=;
+ b=UCX/vo1KTKCAcT/DI+U0uy5VHogamyFJcwnX9WEnc6jPPPN81PgkRBPdbId/PYhLQf9Y757e+WD5EjRBV3PYRlktCbrtWQOcRdimAtQL1DRE1WszjfK6HDgChFQ89F0QyvZTvBKZWQgTzRLj8dZj1ofUnkS+d/AUl06HffsiNUeHvc2yUvC7MnTtoHDuUsCjIL4bbihgnaqS4LFdsFxPf4+jeUJqvmtFxI+KSGvpHiFQGCiv5ta2N2MKROEuRg7ZqWV+Did56Ja04AEVKcIol8LMrle77MJLz3qwgBS9fHgq3h9HoP1QCxjeg5rRnPLCejQWlA6SwxEpO3PmBCstxA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS6PR11MB087165.namprd11.prod.outlook.com (2603:10b6:8:4c4::7)
- by CO1PR11MB5156.namprd11.prod.outlook.com (2603:10b6:303:94::10)
- with Microsoft SMTP Server (version=TLS1_2,
+Received: from DS0PR11MB7651.namprd11.prod.outlook.com (2603:10b6:8:149::8) by
+ SABPR11MB9940.namprd11.prod.outlook.com (2603:10b6:806:4ee::14) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 11:09:01 +0000
-Received: from DS6PR11MB087165.namprd11.prod.outlook.com
- ([fe80::4223:7b03:1329:265f]) by DS6PR11MB087165.namprd11.prod.outlook.com
- ([fe80::4223:7b03:1329:265f%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 11:09:01 +0000
-Message-ID: <5b834e74-e035-43bc-8ed6-c2d4c1e8f2a5@intel.com>
-Date: Mon, 28 Dec 2026 16:38:53 +0530
+ 2026 11:13:21 +0000
+Received: from DS0PR11MB7651.namprd11.prod.outlook.com
+ ([fe80::901e:b308:292b:1b2f]) by DS0PR11MB7651.namprd11.prod.outlook.com
+ ([fe80::901e:b308:292b:1b2f%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 11:13:21 +0000
+Message-ID: <75518dc6-ac1a-4799-90cf-e0090358a749@intel.com>
+Date: Mon, 28 Dec 2026 16:43:13 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/4] tests/intel/xe_ras: add CPER tracefs event format
- validation
-To: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>,
- <igt-dev@lists.freedesktop.org>
-CC: <badal.nilawar@intel.com>, <anshuman.gupta@intel.com>,
- <mallesh.koujalagi@intel.com>
-References: <20261226105806.1218346-1-ravi.kishore.koppuravuri@intel.com>
- <20261226105806.1218346-2-ravi.kishore.koppuravuri@intel.com>
+Subject: Re: [PATCH i-g-t v5 02/11] lib/igt_tools_stub: Add igt_gettime() and
+ igt_nsec_elapsed()
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, <igt-dev@lists.freedesktop.org>
+CC: <kamil.konieczny@linux.intel.com>, <sebastian.brzezinka@intel.com>, "Gupta
+ Anshuman" <anshuman.gupta@intel.com>
+References: <cover.1796078753.git.rodrigo.vivi@intel.com>
+ <2087f327b8acf8c77a9f3747565382c641d63262.1796078753.git.rodrigo.vivi@intel.com>
 Content-Language: en-US
-From: "Purkait, Soham" <soham.purkait@intel.com>
-In-Reply-To: <20261226105806.1218346-2-ravi.kishore.koppuravuri@intel.com>
+From: "Koppuravuri, Ravi Kishore" <ravi.kishore.koppuravuri@intel.com>
+In-Reply-To: <2087f327b8acf8c77a9f3747565382c641d63262.1796078753.git.rodrigo.vivi@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0183.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1a9::10) To DS6PR11MB087165.namprd11.prod.outlook.com
- (2603:10b6:8:4c4::7)
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0104.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b5::12) To DS0PR11MB7651.namprd11.prod.outlook.com
+ (2603:10b6:8:149::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS6PR11MB087165:EE_|CO1PR11MB5156:EE_
-X-MS-Office365-Filtering-Correlation-Id: 75d239e5-4939-4c07-f09e-08df64d2fa0b
+X-MS-TrafficTypeDiagnostic: DS0PR11MB7651:EE_|SABPR11MB9940:EE_
+X-MS-Office365-Filtering-Correlation-Id: 53aa9f28-e6d4-40f1-7475-08df64d3952e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|22082099003|18002099003|261102123227099003|10067099003|261026140227099003|261022105027099003|261026121527099003|261022113327099003|261022075727099003|261028144727099003|261021121427099003|261009223027099003|6133799003|11063799006|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: dFzlPpb2dt5d0n4JpPckp7NBOKkWXhwtMxgTNwc7+zxIEJlXLC9chTLtHC/5DvrnppET+1XUTy6hY+7MXxGQiHqmETM453aSNBXTTIuJTJYrrFqxfBmCpIXT9Iv7vISrErqOne8ltQvb0cq+LQ13pN7Zg671uctz+t5c+zKNQ0V8dNp+NljGR12CZHOoOtL2oGIngVNTi4ZmNMszFAGTL5wkMOgJzpMmpn50+ZyiaAyaGulstDOno53jGgr6vl06Dudye6pKvBRWsM3t0YQqsZjHMRHbnvxRESSc6G+wvHTWB/sS2Zk6bZOhuz4YPq769vq7MwJwq+agRcKLQ+bt81rRz/6vVpwMWvQYozTHZL6Cj76jKDQx5SjH1bjKfxTwmGPPJNFUCrSJMeBy/z2gdSXmfvt4okzTTFFIh/gjZtHwgv7SPjFPHMuOhdsbR0SeX4iAP/HoRuBAFPqqLXxM3ERd3ZhzJ4fCDjyK4OULNKirLPZQtdFR3rwP+vi1gbnAudQ72+4PUoM/NWeQVj/rdL/nT7lXq9pLUb/ad+ts5NNESXZMcCnCrDDa5nkHvvkpmFgT4vIrHJu5ZKqUbEXIsCTysBcWKJ/bhttk/Mn6iD1vWPQMOyJr4pA+BqcnM2NPsVqJGdC+aT4sDYPEu6arXkhu/BRUlGvQto700W9iNp4=
+ ARA:13230040|261223233116899003|376014|366016|23010399003|1800799024|11063799006|4143699003|56012099006|261009223027099003|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261028144727099003|261021135927099003|261026121527099003|261026140227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: URNN4kRNbQqYSjcq2opO1D3BkZq+cWL4ShgW/GMlrGpdsmJdnUoR/l5bk8JWdSvul2jxH6e8uYnfRxITGAKCGyEYB+HA4CgggXPY+/NM0WyBgw/jfvpmJHC1fFkeRLIG7XFaruiTn1GskuVRwerA2EyJaMloiAOxymryMdULAqMFSlc0l7W5x6/vDm4uBaBWWkuuncMTIsvkOqcwPren+nda+QsdloMv5hoA9FEfmCnkoukeznP2gjXncZVnS6UaunDwJSQep5wWRvZISmzqq0zIUOQudGUYw7xJ/Hux9BMM/TE+rk2G+pLFqLB0Xj+nweikHvliQuMUyjw4Jd0+UgE4PvLC+uC9y0lYu0+Nv3LiJRx+9b3H9afOrcmVOsGlBMgQoae21n1WtvetmSndf+oTn9LXGlykTBFQmvfNP+/kWostBR+yn6in+UomVi2gmsWoApv+/BUge0p1Z9kje2fBSX+r89jSC0M2dgqcu5J2xl/kjQ2/zRrCPRQxhWq2DZxqXuziRyD9Nh25Mk+YYYgL/5v7VOCBVZKyjI816i7HDMZd96kRBz/mFbrBiJaglQu8iQz5wrfk9HFbiEo/RemhY1kU/gqYGwtYwdtBgVGiydYzM3IMW+BWW1ob1mjS7Cy/SLNjZ0mboytFmo3B022B5ZIx73i2RtDWWJ/NH48=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS6PR11MB087165.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(261102123227099003)(10067099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022113327099003)(261022075727099003)(261028144727099003)(261021121427099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006)(3023799007);
+ IPV:NLI; SFV:NSPM; H:DS0PR11MB7651.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(261223233116899003)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021135927099003)(261026121527099003)(261026140227099003)(261021121427099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RVl0RWlaL2EwalMxRjRiME5nL0VxMHpmSVhveHF3Vlk2d2FBTWJkZHZqa3pX?=
- =?utf-8?B?VFVMNDlRYThxN0FsRVZTYmlSWFdhR3FhWFBkVGxZL3N4cnVnU3VOUGFqWkhK?=
- =?utf-8?B?anJneXFlOXFESG5BUmZCUU03REowSGpXcGhGc2tWY0wwZTM0S1Bpa3Q4UElJ?=
- =?utf-8?B?OTQ0bzE3clExYkVNQ25pQlZUZC84d3Z0eWR4RFR1OVJOVGZScTROZDliK1ov?=
- =?utf-8?B?d0xCUFBSOWNQa0srNnRiTWl2NXRHdStsRUtwVUp1NTdzV1ppRGc3NWxWS2NR?=
- =?utf-8?B?aFJsazFkNEoxS3JRKzh6THp0V2hFRjQ2RENmT0FENCt3cEVucjdWQUgvNmRt?=
- =?utf-8?B?R01EdFZzRStpWGVFcjJISlRvckJzZFB4NXlwVzNLYzJsKzU4SEVWVGZhSVk2?=
- =?utf-8?B?ZXl4OXI5L201Z0VUQWVjUkc4cCtwc1VyODBBcUI2ZjFJK0xqZHpma0ZnSVh5?=
- =?utf-8?B?cTYzbzJtRE45RHVRKzRaN3h6aTI5MnVwbzZjcm5WcG5zTVp3MTFWQ2RPRVgr?=
- =?utf-8?B?UytSR3pjM2lvY3ZHUVRtdElON0JtQ2tQNG9zYVBFOGhqOXpSa1p2VkFWMjIw?=
- =?utf-8?B?aDdmdTRDZVJTSkorblpKWEpQWDQ1anhSRFVGcVkvNDUxZElwWVlxVjh6RDhs?=
- =?utf-8?B?dmE2amlkbmg3R0VBNUdOZmFoem45RmpLTE56dmJGQW5kaEM4TDFWU3JRVkta?=
- =?utf-8?B?SWpMaDF6ZDFNbkw1bi9ZVW9Rb1JKSWQvNENRQXBwWFRwbWdVZ3hmUldkckNX?=
- =?utf-8?B?ckwrZitDb3BYdVRPRU1PN2JvQ2MrWC83VkdUd3Btd0RtaXFaWW5aOTQyTVg2?=
- =?utf-8?B?UWNGUnhTVDA5WUplVXNMVXFHNTZ6SUx0R2lGWVdOd29SczZhQ2VpN1ozYXFm?=
- =?utf-8?B?THFNOENhb0xJYTYzOUF0ZnNCckRCZVArYTgySGxoUzlWVm1TUkZZV1VxWHh6?=
- =?utf-8?B?R0NWZ0p3NmxmVFdOQWYxckdPYXQ1QVdoMEFaTTlqZkRvY1RsbXYrcXd5UlRW?=
- =?utf-8?B?b2dZajlSK3RvM1VYK2NSV0FYbU5aR2RLUzZlcWFzVTg2TUpVcllZRThuaEtm?=
- =?utf-8?B?NERNOUthUjVKd01yR3UxOEN6TWZlUG5DbVBTMndTRUU1Q0xjSk05MlQyMjJt?=
- =?utf-8?B?d0FpZCtQTURaQXg1bmgvNzNQZnczampKaTRoOW9uV0dNdGxQZmtVdlhuM0dv?=
- =?utf-8?B?YXVJMTVPSHJnWWRwbmlPM1N5WE8zcUJTOHRJK2ZPYjB5V0hwQm0xRi9iUDY5?=
- =?utf-8?B?SEF3Rms5SEZUZjQ0NE02a0JHMU9HRWllUWxmQjF2TGJNUjExSTFLbzdNQlF6?=
- =?utf-8?B?R0hXeEcvK1pGeEtoRUhGRnI2cllXcFRBOXoxWmQyNHRjYTkyTnpYREc0Y2FY?=
- =?utf-8?B?SDFpUzFxR2t4RWNPTFBNekpJUkExVGx0Q0ZBVFVIaFp4TjlxNHZ0NDBBU1Rn?=
- =?utf-8?B?ZzZ1aC9OUFBmZ0JOVGprYTBWUklVYStUSUwyZ2Y5cDhsWnJlbHRZb1NMVGFz?=
- =?utf-8?B?SmkxUHFiaVFlOHQzQUJxMG1PdkRvVUR1RVA5bm9xMkxlL2xQZ0hURjdyenM4?=
- =?utf-8?B?ZGNNUVRtUWxxc0JsbXJOT1JNZG84TkFqekc0cldweGlPVmpPV3dVdVJ2bm5Q?=
- =?utf-8?B?WmdpeUF5MFlkZFdGckliSEFjSDVoS2FuMEpTMDlvWk1uanFCb09GeW9VRXpQ?=
- =?utf-8?B?VGRIRUx2M1Jkbk9yWUdRcEc4dGxoRkk4aVNveWhIWkNNb0FiemlXUi9GSXYy?=
- =?utf-8?B?ZVhZa1JFbDRCUHZDRzdsdDh4SjlLejhXeUpRb0ZOcVBkV2VOR3pvNzZER2ph?=
- =?utf-8?B?TUNLeVVHTmRyQ0J4Wk0xQ1JUUjh0Vk9QdG5QaVpHNi9pWlRJMlpqemF2TW94?=
- =?utf-8?B?MXFDcXo1djRwQXN0ZWRxMktweG9XSzh6Q2dHRXQ0bitlMUVrYUpuaG9tYUVl?=
- =?utf-8?B?Q1lXUzdjZDl5YnNETFN6Z2RlUEZCVm9aRmVpaHJ4Qm1LVHozM1pKck9BL2Jq?=
- =?utf-8?B?eVlwSGNDeDhvTVFyS3dIMnpCODg4MHlMRStXYUtvaHdwL01OS2NaSGQrVEZN?=
- =?utf-8?B?SGtNdzVidmhkWTBIdzdhMVNjWnFFTEJSVDdWZHcvYkFmY1Q0V1lYeVZXWitR?=
- =?utf-8?B?d3NIL1FwZHgwYmlxTWtQbWI4T3I4bS9aWEZ0Nm5tUnVaV29GR05KVDQ2ZHlo?=
- =?utf-8?B?N201QkVjS044QWFHa0cvaTVpblFIVk9EbURNTDVDdmpYM2tZenAvYWRlVkw5?=
- =?utf-8?B?TEtDdkI2OGt6Zmp1SGFnbU0wNlhRNjFUQzR6b3pXWEN4dG5COXVQdzRqUmtz?=
- =?utf-8?B?SEtia0NlK29yOEFnOVM3K3FoZkgzVm9DT1E3TzVaelYxVndyeWNmcmNTY0VX?=
- =?utf-8?Q?lKVdr3uBHW5bSPVY=3D?=
-X-Exchange-RoutingPolicyChecked: UVxaY+UBw1nuCaLetbwdQCp25vPof96pCOOIIu8og9gE3HCpBGM3nGf7Noa2OLDSzKBeWgs84MUxfrX2VIr8ykrW6ycm+iuszXH+FjPg0ZoldaTW7VkBMRd5nkYndSg+YubNK7xliYoVPcDxC6L6onnbLzi8ZUNRsg0gHgqaFvBp1ynQwtQUq/UTPzdn6CzX1ifri8hu42D0C3SMtMgXvgHfOfDvJrfeAok7dUhg0W6LcD5Z0bskzSxNhafdGt0cSl3+BuTjuaHFmbsvdsk6DpDPERb2gyG4GazpWjozZ/+nHwOe/dY4467bcC1QP0M+n7W160pDPfTu2HqjNcJqbg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 75d239e5-4939-4c07-f09e-08df64d2fa0b
-X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB087165.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ck5hSk5pMUJQZnhUMW5Lb25vaTBWSjNlS05VRm0wcTVFMXB4YXhxMXJGckRZ?=
+ =?utf-8?B?VXZrYUZaS0JUTjNzTUtxRVJobmFGa2RJZW1pY1N0VG01VWRHTWlENFltU0FE?=
+ =?utf-8?B?bVA0TXY4dG9zWWw5SHQ0aTBRN3Z5Z1JJYmlrZWN1ZVhuMzd4U2hVejJ5T2dt?=
+ =?utf-8?B?NkhWQm1mZUUySWlxS2toVEc1K3ZmT05PNndUU3BnVWRnVWVoWlo0N0d3MzJS?=
+ =?utf-8?B?bGV1MjVzbWZkSEhoNlNOWjVxcVBaaXpTMEoreDFuK05XNmdIOEFibnFNalVm?=
+ =?utf-8?B?N3U0NW95TFZYMk1mTDJtZlJrdUVONjQrZkZJMmRoTzR5d3FadUd0YmJuWHQw?=
+ =?utf-8?B?NU5RZmdiVW05cmJjaTZ6alRHWXEvU1Q1bENJZjg5cWdncWRaeElFcnJ5VXNr?=
+ =?utf-8?B?eEJ0YlU5TlhoalBBRTMrb04wOTI0Y3ZLWVNRZVFWRldHRndYUVc3ZG5DT1Ex?=
+ =?utf-8?B?aldvazVrL20vU3JYMVYxdC9GemFQS3lSRXc3Vk5GRTRYT1podFprTkNwRkh0?=
+ =?utf-8?B?YmZIaTlYY1o5OU1xcVhXVlZZLzBwQkdOd1hZUUh1MVBKaFltM2NmT1lQVG5i?=
+ =?utf-8?B?QUsrMmw4T3gzM0FpM25SR0pBNHlZeGVrckZEL2RMbjFIeU5EaVdpNnFtcXps?=
+ =?utf-8?B?b2hTM2hBQVNjTmpPWkI5UlhTNlB4L3pqQTN2MUlkc1pZWTk5VXNiNUgrS2NE?=
+ =?utf-8?B?Ty9EMkFURDVxL0lQcHlwL09uckFDclVjMXBTM2prbXh1M0dweGduM2tzVmFw?=
+ =?utf-8?B?dDQ0SzJENmJEaVNvNGs3RnIrWmtTS3NwY1JzZzNRa3pIS21jVWhNRmU5V0I0?=
+ =?utf-8?B?QW9xSDNMWVgySW9oSEdIZk82alYyZ1dibm5BVmVnSEZUa3B3c3ovc3plQjFX?=
+ =?utf-8?B?Q1lFVHNsTkZyYlI1VmsrdlEwTVVScFk5TmRKNDQxWW80bUZOSWJUZENaT2s2?=
+ =?utf-8?B?L0FJT1NFbVFPdS9lRWI3WWR4aDZnTFhpN0E5d0ROTFJxR01pbGYweUZraHRj?=
+ =?utf-8?B?OWhxUWVLVjdoQTN6VzJhTWt1WXJzeDNUM29mL0xDa0ZHTUphVjZRUmlGc3Ar?=
+ =?utf-8?B?TklOZDdHYmZEOURYc3A0cHA0SVNlRTdhWDROL0RmZGpCeWRYNG5kU3hQYytT?=
+ =?utf-8?B?ZUVLa0g4VDEzY3VubVpvdTN0RnkxcHVzc1doNS9GMlVjTkFLQjhQM093QkZH?=
+ =?utf-8?B?OVNQRjFWWUZDTnRFNXg1QlE2Q1VlZnJWd2FYbzJMelpKQWxZYXJaWVNyWWZR?=
+ =?utf-8?B?QTd4dXhZd3N0czB6Z3N3RUJlMCtES2x5OWRNaXYrVzRpSE5aSUhkTExBUDBN?=
+ =?utf-8?B?UFJvWGxERkk1WnorV0tqSjRuUk1ycDFQYm42TDh5TElqMmh1U1N6VlRpK0k0?=
+ =?utf-8?B?UDRLYnJJR1h4MWZ4Wld3ODhnRWtzZHhraGdIdXdkdXJSY2lEdWplTk5adGlq?=
+ =?utf-8?B?bmJWTG0zbjltdHRkVWMyekV1SkZoWXJ3dnlrRmhxMGt2aFVwaU9scERYRndz?=
+ =?utf-8?B?ZWw5dlloRmFVS2VqMThQS1U1QStMYkxLeU1qQVJlbmd1UUU5ZEE0WnR5d2RU?=
+ =?utf-8?B?M05PLytrNEl3T3gwTzFCbTRySk9Ycy9GWndvc1F4bnMzWkxkTzBrWmZ4b3Vy?=
+ =?utf-8?B?b3Bub2Z4S2sycU5rTm5GZkNOa0ZDNFpOVEF2WVRINlJQdnRuMDlrcEd3cjJo?=
+ =?utf-8?B?Rm1XS0JlL2pxWDk5QmU3YXhiWG10NjlJMUJ3YWdRL25tRm1rZ1VuckkzTzh1?=
+ =?utf-8?B?U1k4aURDMlk1ZGRmbkVFMkZQci9JbGR3SnlZaU9Ba2lIU09EQVorYnNiZ2NK?=
+ =?utf-8?B?ZUo1WjJ5UyszMWlScHBnZHpSa0JtMkE2RFVWbGVkckJtd3BGWVVBQ1B6STMx?=
+ =?utf-8?B?WWpBdDdTQVc1YUlaTE42QWM0YVBWQnBDUDAzNUxxTmpNN2htenhIOG44TTF1?=
+ =?utf-8?B?N0ExeTVxWFpjYUJXbi9pMGtQY3hqTG5xZUpsWklyY0NwUWMxZXl2Nzh4RVBq?=
+ =?utf-8?B?RERldjZoS0pad1NZSkdDZFFQdDVySktvZERFeFZsTWJvMG94eHkwNk0wUCto?=
+ =?utf-8?B?SThLRWtjd3k1K3V5WXdYNnMwR0Zwa0xJL3c2azR0empXZEo5SkxWQkVEUjND?=
+ =?utf-8?B?WXZOVExTempFN3c1Y3UrandISldqN05BM0FTWHVua00ySW4xUlZ1MjRud2J1?=
+ =?utf-8?B?M0JpRTE1WHprOS9EWHFpeFJJZGFjeFhmNnptV3U0dzZRbzk1bTRMeXYxeGZr?=
+ =?utf-8?B?eWZtUzlTV0t2TVJzR0g1Ymp5ZTVoUTlsd0RtNUUyWkszdGsxRnZVd29MMDh1?=
+ =?utf-8?B?M1BjcDVvdXB6ejU2dURRbGdRMnlzYU44WEVmUFp0dGZ6YjQvbXYwTmxZbVlI?=
+ =?utf-8?Q?0uhOxXKbdVEEr2kFe7L9c1tQnJ9KWpOuhIvZZ?=
+X-Exchange-RoutingPolicyChecked: dOenUaHEuydlX99STcqBdQMKSjlSxYI32mWMqxqvY+JHuycBYxLC83epc4p5tJ9hBvxh7MqKZQ0KvTEWJNDCKTXHqoEn2z3U4M3Y2Rl/6YG8nqpBqPgwlyzYfVnk4IDMT6Lir24P4Q8tThg2IZONlpGGmVUWYRJR0qv+uu+b5nzT9T0Eoc6wZ2/+kxKTaO/10PiG2YCnRKcyYJjeM6xafkdjnV/lmzllHs+QoE5ImOzU/tNBFDiDG7prIlCPKe2UKlFlYpSEqbh/f6gRdGMNV75glsGrtptIXbZM+9bV7VtCu89PelVz29rolpbAb9KiT/nCwl2vZ2uKbEM6rPIlLQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 53aa9f28-e6d4-40f1-7475-08df64d3952e
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7651.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:09:01.1957 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:13:21.4761 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XcnQJUowa7jAMvPODim826JZyOAj2QmXeLPghvAqeB/1Sb5WlMKAJZEASobv1mWFMsp1C+OQ5l5hqqJNc3Ri8A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB5156
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3QgqJdEBBvxi3dZCwJ8DpBApf/rM0nYTg9tcMXnzpPsmAVTopZuwk5PFXjT9G3HhgEfpK9YOLgTuBN10ZZgdzX3enVB8cpcHB0UArQN4tgkQrbgQHv6haTYsYUgTh9jz
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SABPR11MB9940
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -176,391 +175,61 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ravi,
+Hi,
 
-On 26-12-2026 16:28, Ravi Kishore Koppuravuri wrote:
-> Add Common Platform Error Record (CPER) tracefs paths and verify the
-> existence of xe_error_cper event and cper_on_query sysfs entry, exposes
-> the expected format fields, and supports enable/disable through tracefs
-> and sysfs
+On 01-12-2026 06:43, Rodrigo Vivi wrote:
+> Add tool stubs for the monotonic time helpers, so tools linking library
+> code that uses them do not need to link the whole igt library.
 >
-> Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 > ---
-> v6:
->    - Restore CPER attributes without asserting (Soham)
->    - Cosmetic changes (Soham)
-> v5:
->    - Moved the CPER tests from xe_err_injection.c to xe_ras.c (Soham)
->    - Added write_attr() and read_attr() as helpers for configure_xe_cper_tracefs(), configure_xe_cper_on_query() and assert_attr_value() (Soham)
->    - Saved the original event and cper_on_query values and restored them through an exit handler (Soham)
->    - Read the format file in a loop with handling for read errors and buffer increased from 4096 to 8192 bytes (Soham)
->    - Cosmetic changes (Soham)
-> v4:
->    - Removed redundant macro TRACEFS_TRACE_CLEAR (Soham)
->    - Replaced is_dir_exist() with access() (Soham)
->    - Handled error handling scenarios before asserting on failure (Soham)
->    - Created assert_attr_value() and get_cper_on_query_path() to avoid code redundancy (Soham)
->    - Cosmetic changes (Soham & Kamil)
+>   lib/igt_tools_stub.c | 22 ++++++++++++++++++++++
+>   1 file changed, 22 insertions(+)
 >
-> v3:
->    - Introduced validation of configuring cper_on_query sysfs entry for CPER records
-> ---
->   tests/intel/xe_cper.h |  19 +++
->   tests/intel/xe_ras.c  | 281 ++++++++++++++++++++++++++++++++++++++++++
->   2 files changed, 300 insertions(+)
->   create mode 100644 tests/intel/xe_cper.h
->
-> diff --git a/tests/intel/xe_cper.h b/tests/intel/xe_cper.h
-> new file mode 100644
-> index 000000000..74003eb2d
-> --- /dev/null
-> +++ b/tests/intel/xe_cper.h
-> @@ -0,0 +1,19 @@
-> +/* SPDX-License-Identifier: MIT */
-> +/*
-> + * Copyright © 2026 Intel Corporation
-> + */
-> +
-> +#ifndef XE_CPER_H
-> +#define XE_CPER_H
-> +
-> +/* CPER: Common Platform Error Record, the UEFI-defined format for reporting hardware errors */
-> +
-> +/* tracefs paths */
-> +#define TRACEFS_ROOT		"/sys/kernel/tracing"
-> +#define XE_CPER_EVENT_DIR	TRACEFS_ROOT "/events/xe/xe_error_cper"
-> +#define XE_CPER_ENABLE		XE_CPER_EVENT_DIR "/enable"
-> +#define XE_CPER_FORMAT		XE_CPER_EVENT_DIR "/format"
-> +#define TRACEFS_TRACE_PIPE	TRACEFS_ROOT "/trace_pipe"
-Include only when being used
-> +#define TRACEFS_TRACE		TRACEFS_ROOT "/trace"
-Same as above
-> +
-> +#endif /* XE_CPER_H */
-> diff --git a/tests/intel/xe_ras.c b/tests/intel/xe_ras.c
-> index c98a10f00..350184c68 100644
-> --- a/tests/intel/xe_ras.c
-> +++ b/tests/intel/xe_ras.c
-> @@ -4,11 +4,17 @@
->    */
->   
->   #include <errno.h>
-> +#include <fcntl.h>
-> +#include <limits.h>
-> +#include <stdio.h>
->   #include <string.h>
+> diff --git a/lib/igt_tools_stub.c b/lib/igt_tools_stub.c
+> index 21dc53f3f..ca1e07407 100644
+> --- a/lib/igt_tools_stub.c
+> +++ b/lib/igt_tools_stub.c
+> @@ -28,6 +28,7 @@
+>   #include <stdlib.h>
+>   #include <sys/stat.h>
+>   #include <sys/sysmacros.h>
+> +#include <time.h>
 >   #include <unistd.h>
 >   
->   #include "igt.h"
->   #include "igt_sysfs.h"
-> +#include "lib/igt_device.h"
-> +
-> +#include "xe_cper.h"
->   
->   /**
->    * TEST: Test Xe RAS (Reliability, Availability, Serviceability) functionality
-> @@ -48,6 +54,9 @@ static struct {
->   	int orig_health;
->   } gpu_health_ctx = { .sys_fd = -1, .orig_health = -1 };
->   
-> +static char cper_on_query_attr[PATH_MAX];
-> +static char cper_enable_orig, cper_on_query_orig;
-> +
->   static void restore_gpu_health(int sig)
+>   #include "igt_core.h"
+> @@ -118,3 +119,24 @@ int igt_open_forcewake_handle_for_pcidev(const struct pci_device *pci_dev)
 >   {
->   	if (gpu_health_ctx.sys_fd < 0)
-> @@ -131,6 +140,274 @@ static void test_gpu_health_state(const char *state)
->   	free(health);
+>   	return -1;
 >   }
->   
-> +/**
-> + * try_write_attr - write bool to a tracefs/sysfs attribute
-> + * @path: attribute path
-> + * @state: 1 - true, 0 - false
-> + */
-> +static int try_write_attr(const char *path, bool state)
-If it is only used by cper then would it be better to use cper_ prefix ?
+> +
+> +/* Stub for igt_gettime: read the monotonic clock. */
+> +int igt_gettime(struct timespec *ts)
 > +{
-> +	const char val = state ? '1' : '0';
-> +	ssize_t ret;
-> +	int fd, err;
-> +
-> +	fd = open(path, O_WRONLY);
-> +	if (fd < 0)
-> +		return -errno;
-> +
-> +	ret = write(fd, &val, 1);
-> +	err = ret < 0 ? -errno : ret != 1 ? -EIO : 0;
-> +	close(fd);
-> +	return err;
+Can "ts" be memset to 0 before using it
+> +	return clock_gettime(CLOCK_MONOTONIC, ts);
 > +}
 > +
-> +static void write_attr(const char *path, bool state)
-If it is only used by cper then would it be better to use cper_ prefix ?
+> +/* Stub for igt_nsec_elapsed: nanoseconds since @start, which is set if unset. */
+> +uint64_t igt_nsec_elapsed(struct timespec *start)
 > +{
-> +	int err = try_write_attr(path, state);
+> +	struct timespec now;
 > +
-> +	igt_assert_f(!err, "Failed to write '%c' to %s: %s\n",
-> +		     state ? '1' : '0', path, strerror(-err));
-> +
-> +	igt_info("%s: %s\n", path, state ? "enabled" : "disabled");
-> +}
-> +
-> +/**
-> + * configure_xe_cper_tracefs - enable / disable the xe_error_cper trace event
-> + * @state: true to enable the event, false to disable it
-> + */
-> +static void configure_xe_cper_tracefs(bool state)
-> +{
-> +	write_attr(XE_CPER_ENABLE, state);
-> +}
-Directly use the function. No need of this wrapper.
-> +
-> +/**
-> + * require_cper_tracefs - skip the test if the xe_error_cper trace event is missing
-> + */
-> +static void require_cper_tracefs(void)
-For calling the single function wrapper is not required.
-> +{
-> +	igt_require_f(access(XE_CPER_EVENT_DIR, F_OK) == 0,
-> +		      "xe_error_cper trace event not present at %s\n"
-> +		      "(kernel xe driver may not have CONFIG_TRACING enabled)\n",
-> +		      XE_CPER_EVENT_DIR);
-> +}
-> +
-> +/**
-> + * get_cper_on_query_path - build the sysfs path of the device's cper_on_query attribute
-> + * @drm_fd: DRM device fd
-> + * @path: output buffer for the path
-> + * @size: size of @path
-> + */
-> +static void get_cper_on_query_path(int drm_fd, char *path, size_t size)
-> +{
-> +	char pci_slot_name[NAME_MAX];
-Use PCI_SLOT_NAME_SIZE+1.
-> +	int ret;
-> +
-> +	igt_device_get_pci_slot_name(drm_fd, pci_slot_name);
-> +	ret = snprintf(path, size, "/sys/bus/pci/devices/%s/cper_on_query", pci_slot_name);
-> +	igt_assert_f(ret > 0 && (size_t)ret < size,
-> +		     "cper_on_query path for %s truncated (size=%zu)\n", pci_slot_name, size);
-> +}
-> +
-> +/**
-> + * configure_xe_cper_on_query - enable or disable the device's cper_on_query sysfs attribute
-> + * @drm_fd: DRM device fd
-> + * @state: true to enable cper_on_query, false to disable it
-> + */
-> +static void configure_xe_cper_on_query(int drm_fd, bool state)
-> +{
-> +	char path[PATH_MAX];
-> +
-> +	get_cper_on_query_path(drm_fd, path, sizeof(path));
-> +	write_attr(path, state);
-> +}
-> +
-> +/*
-> + * Match whole field names so that e.g. "cper" is not satisfied by "cper_len".
-> + * Fields appear as "field:<type> <name>;" or "field:<type> <name>[<n>];".
-> + */
-> +static bool format_has_field(const char *format, const char *field_name)
-> +{
-> +	size_t len = strlen(field_name);
-> +	const char *pos = format;
-> +
-> +	while ((pos = strstr(pos, field_name))) {
-> +		if (pos > format && pos[-1] == ' ' &&
-> +		    (pos[len] == ';' || pos[len] == '['))
-> +			return true;
-> +		pos += len;
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +/**
-> + * read_attr - read the value of tracefs/sysfs attribute
-> + * @path: attribute path
-> + *
-> + * Returns '1' for enabled, '0' for disabled.
-> + */
-> +static char read_attr(const char *path)
-If it is only used by cper then would it be better to use cper_ prefix ?
+> +	igt_gettime(&now);
 
-Regards,
-Soham
-> +{
-> +	ssize_t bytes_read;
-> +	char val;
-> +	int fd;
-> +
-> +	fd = open(path, O_RDONLY);
-> +	igt_assert_f(fd >= 0, "Cannot open %s: %s\n", path, strerror(errno));
-> +	bytes_read = read(fd, &val, 1);
-> +	close(fd);
-> +	igt_assert_f(bytes_read == 1, "Failed to read %s: %s\n", path,
-> +		     bytes_read < 0 ? strerror(errno) : "empty file");
-> +
-> +	return val;
-> +}
-> +
-> +/**
-> + * assert_attr_value - assert the value of tracefs/sysfs attribute
-> + * @path: attribute path
-> + * @expected: expected value
-> + */
-> +static void assert_attr_value(const char *path, char expected)
-> +{
-> +	char val = read_attr(path);
-> +
-> +	igt_assert_f(val == expected, "%s: expected '%c', got '%c'\n", path, expected, val);
-> +}
-> +
-> +/**
-> + * restore_cper_attrs - write back the values saved by save_cper_attrs()
-> + * @sig: signal number when called as an exit handler, 0 when called directly
-> + */
-> +static void restore_cper_attrs(int sig)
-> +{
-> +	int err;
-> +
-> +	if (!cper_on_query_orig && !cper_enable_orig)
-> +		return;
-> +
-> +	igt_info("Restoring original CPER attribute values (sig=%d)\n", sig);
-> +
-> +	if (cper_on_query_orig) {
-> +		err = try_write_attr(cper_on_query_attr, cper_on_query_orig == '1');
-> +		if (err)
-> +			igt_warn("Failed to restore %s: %s\n", cper_on_query_attr, strerror(-err));
-> +		cper_on_query_orig = 0;
+return value of igt_gettime() is ignored here. in case if igt_gettime() 
+fails, "now" will have some garbage value and which is being assigned to 
+start; leads to random (garbage) start time
+
+Thanks,
+
+Ravi Kishore K.
+
+> +	if ((start->tv_sec | start->tv_nsec) == 0) {
+> +		*start = now;
+> +		return 0;
 > +	}
-> +	if (cper_enable_orig) {
-> +		err = try_write_attr(XE_CPER_ENABLE, cper_enable_orig == '1');
-> +		if (err)
-> +			igt_warn("Failed to restore %s: %s\n", XE_CPER_ENABLE, strerror(-err));
-> +		cper_enable_orig = 0;
-> +	}
+> +
+> +	return (now.tv_nsec - start->tv_nsec) +
+> +	       (uint64_t)NSEC_PER_SEC * (now.tv_sec - start->tv_sec);
 > +}
-> +
-> +/**
-> + * save_cper_attrs - remember the current event / cper_on_query values and
-> + * install an exit handler that restores them if the test aborts midway
-> + * @on_query_path: path of the device's cper_on_query attribute
-> + */
-> +static void save_cper_attrs(const char *on_query_path)
-> +{
-> +	/* To avoid saving values left modified by a failed subtest as the originals */
-> +	restore_cper_attrs(0);
-> +
-> +	snprintf(cper_on_query_attr, sizeof(cper_on_query_attr), "%s", on_query_path);
-> +	cper_on_query_orig = read_attr(cper_on_query_attr);
-> +	cper_enable_orig = read_attr(XE_CPER_ENABLE);
-> +	igt_install_exit_handler(restore_cper_attrs);
-> +}
-> +
-> +/**
-> + * SUBTEST: cper-validate-tracefs-event
-> + * Description: Validate the xe_error_cper tracefs event format and its
-> + *		enable/disable toggles.
-> + */
-> +
-> +/**
-> + * test_cper_validate_tracefs_event - verify the tracefs event directory and format
-> + * file contain the expected field names emitted by the xe_error_cper
-> + * TRACE_EVENT definition (TP_STRUCT__entry fields).
-> + */
-> +static void test_cper_validate_tracefs_event(int drm_fd)
-> +{
-> +	static const char * const cper_fields[] = {
-> +		"dev", "platform_id", "fru_id", "sev", "ihdr_raw", "cper_len", "cper",
-> +	};
-> +	char cper_on_query_path[PATH_MAX];
-> +	char format_buf[8192] = { 0 };
-> +	size_t len = 0;
-> +	ssize_t ret;
-> +	int fd;
-> +
-> +	require_cper_tracefs();
-> +
-> +	get_cper_on_query_path(drm_fd, cper_on_query_path, sizeof(cper_on_query_path));
-> +	igt_require_f(access(cper_on_query_path, F_OK) == 0,
-> +		      "cper_on_query sysfs attribute not present at %s\n", cper_on_query_path);
-> +
-> +	save_cper_attrs(cper_on_query_path);
-> +
-> +	fd = open(XE_CPER_FORMAT, O_RDONLY);
-> +	igt_assert_f(fd >= 0, "Cannot open %s: %s\n", XE_CPER_FORMAT,
-> +		     strerror(errno));
-> +
-> +	do {
-> +		ret = read(fd, format_buf + len, sizeof(format_buf) - 1 - len);
-> +		if (ret > 0)
-> +			len += ret;
-> +	} while (ret > 0 && len < sizeof(format_buf) - 1);
-> +	close(fd);
-> +
-> +	igt_assert_f(ret >= 0, "Cannot read %s: %s\n", XE_CPER_FORMAT, strerror(errno));
-> +	igt_assert_f(len > 0, "Empty format file at %s\n", XE_CPER_FORMAT);
-> +	igt_assert_f(len < sizeof(format_buf) - 1,
-> +		     "Format %s larger than %zu bytes\n", XE_CPER_FORMAT, sizeof(format_buf) - 1);
-> +	format_buf[len] = '\0';
-> +
-> +	/* Verify that all TP_STRUCT__entry fields are present in the format */
-> +	for (size_t i = 0; i < ARRAY_SIZE(cper_fields); i++)
-> +		igt_assert_f(format_has_field(format_buf, cper_fields[i]),
-> +			     "Missing '%s' field in xe_error_cper format\n", cper_fields[i]);
-> +
-> +	igt_debug("xe_error_cper tracefs format verified:\n"
-> +		  "Below is the content of %s:\n"
-> +		  "=========================================\n"
-> +		  "%s"
-> +		  "=========================================\n"
-> +		  "\n", XE_CPER_FORMAT, format_buf);
-> +
-> +	/* Verify enable/disable toggle */
-> +	configure_xe_cper_tracefs(true);
-> +	assert_attr_value(XE_CPER_ENABLE, '1');
-> +
-> +	configure_xe_cper_tracefs(false);
-> +	assert_attr_value(XE_CPER_ENABLE, '0');
-> +
-> +	/* Verify cper_on_query sysfs attribute can be toggled */
-> +	configure_xe_cper_on_query(drm_fd, true);
-> +	assert_attr_value(cper_on_query_path, '1');
-> +
-> +	configure_xe_cper_on_query(drm_fd, false);
-> +	assert_attr_value(cper_on_query_path, '0');
-> +
-> +	restore_cper_attrs(0);
-> +}
-> +
-> +enum xe_cper_test {
-> +	XE_CPER_VALIDATE_TRACEFS_EVENT,
-> +};
-> +
-> +static void run_cper_test(enum xe_cper_test test, int fd)
-> +{
-> +	switch (test) {
-> +	case XE_CPER_VALIDATE_TRACEFS_EVENT:
-> +		test_cper_validate_tracefs_event(fd);
-> +		break;
-> +	default:
-> +		igt_assert_f(false, "Invalid CPER test specified: %d\n", test);
-> +	}
-> +}
-> +
->   int igt_main()
->   {
->   	int xe;
-> @@ -153,6 +430,10 @@ int igt_main()
->   		restore_gpu_health(0);
->   	}
->   
-> +	igt_describe("Validate xe_error_cper tracefs event format and its enable/disable toggles");
-> +	igt_subtest("cper-validate-tracefs-event")
-> +		run_cper_test(XE_CPER_VALIDATE_TRACEFS_EVENT, xe);
-> +
->   	igt_fixture()
->   		drm_close_driver(xe);
->   }
