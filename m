@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A39C606FC96
-	for <igt-dev@archiver.kernel.org>; Tue, 29 Dec 2026 16:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5922F606A508
+	for <igt-dev@archiver.kernel.org>; Tue, 29 Dec 2026 16:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DLl//MgU
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eRyrZnKA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 032B910EBC3;
-	Tue, 29 Dec 2026 16:22:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0DBA810EBCD;
+	Tue, 29 Dec 2026 16:23:54 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 48DFD10F7DB
- for <igt-dev@lists.freedesktop.org>; Tue, 29 Dec 2026 16:19:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DDD310F7DB
+ for <igt-dev@lists.freedesktop.org>; Tue, 29 Dec 2026 16:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798561176; x=1830097176;
+ t=1798561186; x=1830097186;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=DB/E3q9LJj0LpnA8W7V6BY5hiVV1tBwwT0ldqGYDcyk=;
- b=DLl//MgUpxpZOMYgVRazSuW9fFIQk+YnXPD5bEai5jj5RBY9xVCo6L2y
- 5/5JBmZmfI+SJx8Po337y3Q6W3MwQw4Wqr5dkC1ej8PYOaYCWEgYgPbBy
- 6HlzxA0t2cyMFzncr5DhqkeaVZ0aZolMJCiNnvb1IuqGL16HqxSbdZftf
- mGegL0PYizln3hRnzC5FbTf7GvFFx1Rhe7Ug/AgOwVmVpMd8mQYWMr0HX
- bLg5Th9j01QHbfo6T9c/QLpSvCDDOXaynLx0Jge8JXu+ormnoD1LAdz7z
- jRoArMAQ3QR/ExsjLf2IUbhjpug9EoPcFSwm3c1CCTHbe7wwifWnMYTm7 Q==;
-X-CSE-ConnectionGUID: E8XpUuQhRfiyjGyzF3yVPw==
-X-CSE-MsgGUID: zohL2awRRVG0Dsnd0QFVdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7407909"
+ bh=BishO/8djgM6ZYZ/8qafTrXUMwSSsz8ULqYPb4lXf4M=;
+ b=eRyrZnKAg4bt5FahP7bF0K2KpCZciyXm7IyZsBVX7U8pmC1NPMOWErYL
+ 501imMVw7xSolsregSdEVccZV3VIZqrd8rtDqTTVTALviEgy4wYkaUw/f
+ Iz5nEFiStbB/+U2YzO6gqjmutXfX4b2R492ZTVFWVyPRlfNse+sMDjxGA
+ 0oNyYSdXAQpP9V0pDYsW9coSoqvrkr7MN2hgHxu1EwBLhBsQD5574WTea
+ fuZoZKn5eoiFIrnEQMPfF4ao3LLewRmRxPmhBao2ixfMeoiJduwID+KGg
+ HO0VspK9um01VlOQH3+/n+/Y2yMKmaNWVqb7ph7Wcx15EM6grNyVD517j w==;
+X-CSE-ConnectionGUID: V+V/EYptS5mstYSIPB3eww==
+X-CSE-MsgGUID: k3xnQXNsTgWcvzYvMUdpDw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7407915"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7407909"
+   d="scan'208";a="7407915"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 08:19:36 -0800
-X-CSE-ConnectionGUID: /H6T/FHETV6ECTidU4bNOA==
-X-CSE-MsgGUID: kpEYHwVkRluKhhd2Ss6QWg==
+ 29 Dec 2026 08:19:46 -0800
+X-CSE-ConnectionGUID: zzu5uv41Q6KbH1bNF6JanQ==
+X-CSE-MsgGUID: wupnYiY7SueTJTqKmYe2Jw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="22226774"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="22226794"
 Received: from mbernato-desk2.igk.intel.com (HELO localhost) ([172.28.180.49])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 08:19:35 -0800
+ 29 Dec 2026 08:19:44 -0800
 From: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Adam Miszczak <adam.miszczak@linux.intel.com>,
@@ -46,10 +46,10 @@ Cc: Adam Miszczak <adam.miszczak@linux.intel.com>,
  Lukasz Laguna <lukasz.laguna@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: [PATCH i-g-t v2 2/9] lib/xe/xe_sriov_vgpu_blob: Add VGPU profiles
- blob builder
-Date: Tue, 29 Dec 2026 17:19:12 +0100
-Message-ID: <20261229161920.209569-3-marcin.bernatowicz@linux.intel.com>
+Subject: [PATCH i-g-t v2 4/9] tests/intel/xe_sriov_vgpu_profiles: Add VGPU
+ profiles import tests
+Date: Tue, 29 Dec 2026 17:19:14 +0100
+Message-ID: <20261229161920.209569-5-marcin.bernatowicz@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
 References: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
@@ -75,23 +75,34 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Xe PF driver can import VGPU profile definitions from a binary
-blob encoded as nested GuC-style KLVs. To test that interface we need
-a way to produce such blobs, both valid ones and intentionally
-malformed ones.
+Add a new test for the Xe PF VGPU profiles, starting with the import of
+valid profiles using the profiles_import debugfs attribute.
 
-Add a builder that can encode the blob version and the profile
-definitions described by struct xe_vgpu_profile_def. To support
-negative testing, the definition can list any KLVs to omit, including
-the optional ones, so tests can check what the driver really requires.
-The encoder can also duplicate selected KLVs, set reserved bits in
-device IDs, add an unknown KLV, or encode a name or a description
-without the terminating NUL, so it takes exactly as many dwords as it
-has characters. The raw KLV and dword helpers allow tests to craft
-other malformed layouts.
+The tests build the blobs using the xe_sriov_vgpu_blob helpers and check
+the result using the profiles_info and provisioning_mode attributes:
 
-The KLV keys mirror the driver ABI described in the kernel
-xe_sriov_pf_profiles.c and abi/xe_driver_klvs_abi.h.
+ - import-basic: valid profiles are imported and listed
+ - import-append: profiles are appended, duplicates are rejected
+ - import-replace: profiles can replace the available ones
+ - import-delete-all: profiles can be deleted, using an empty file or
+   a single newline, as written by echo
+ - import-other-device-skipped: profiles for other devices are skipped
+   and can't replace profiles of this device
+ - import-multiple-sections: concatenated blobs with different minor
+   versions
+ - import-unknown-klv-ignored: unknown KLVs are ignored
+ - import-multiple-writes: a blob written in many steps is imported
+   as a whole, when the file is closed
+ - import-shared-file: if the open file is shared by many descriptors,
+   the profiles are imported when the last one is closed
+ - import-multiple-devids, import-optional-fields (with all KLVs that
+   the driver doesn't require omitted) and import-max-name-length:
+   corner cases of the profile definition
+
+The tests replace and delete VGPU profiles, so they are skipped if any
+profile is already available on the device, or if the custom
+provisioning mode is active, as it would be lost. VFs drivers autoprobe
+is disabled for the test duration.
 
 Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 Cc: Adam Miszczak <adam.miszczak@linux.intel.com>
@@ -100,469 +111,621 @@ Cc: Lukasz Laguna <lukasz.laguna@intel.com>
 Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
 v2:
-  - Replace the XE_VGPU_FLAW_OMIT_* flaws with a generic omit mask in the
-    profile definition, so any KLV can be dropped (Piotr)
-  - Add flaws to encode a name or description without the terminating NUL
-  - Make xe_vgpu_blob_add_dwords() safe for zero length (Piotr)
+  - Require the auto provisioning mode in the fixture, drop the redundant
+    restore_auto_provisioning call (Piotr)
+  - Make import-optional-fields omit all optional KLVs and check zero values
+    (Piotr)
+  - Add import-multiple-writes and import-shared-file (Piotr)
 ---
- lib/meson.build             |   1 +
- lib/xe/xe_sriov_vgpu_blob.c | 240 ++++++++++++++++++++++++++++++++++++
- lib/xe/xe_sriov_vgpu_blob.h | 187 ++++++++++++++++++++++++++++
- 3 files changed, 428 insertions(+)
- create mode 100644 lib/xe/xe_sriov_vgpu_blob.c
- create mode 100644 lib/xe/xe_sriov_vgpu_blob.h
+ tests/intel/xe_sriov_vgpu_profiles.c | 586 +++++++++++++++++++++++++++
+ tests/meson.build                    |   1 +
+ 2 files changed, 587 insertions(+)
+ create mode 100644 tests/intel/xe_sriov_vgpu_profiles.c
 
-diff --git a/lib/meson.build b/lib/meson.build
-index c34917bf2..f041908d8 100644
---- a/lib/meson.build
-+++ b/lib/meson.build
-@@ -140,6 +140,7 @@ lib_sources = [
- 	'xe/xe_sriov_admin.c',
- 	'xe/xe_sriov_debugfs.c',
- 	'xe/xe_sriov_provisioning.c',
-+	'xe/xe_sriov_vgpu_blob.c',
- 	'xe/xe_util.c',
- 	'xe/xe_wa.c',
- 
-diff --git a/lib/xe/xe_sriov_vgpu_blob.c b/lib/xe/xe_sriov_vgpu_blob.c
+diff --git a/tests/intel/xe_sriov_vgpu_profiles.c b/tests/intel/xe_sriov_vgpu_profiles.c
 new file mode 100644
-index 000000000..284fb6b75
+index 000000000..d985fac48
 --- /dev/null
-+++ b/lib/xe/xe_sriov_vgpu_blob.c
-@@ -0,0 +1,240 @@
++++ b/tests/intel/xe_sriov_vgpu_profiles.c
+@@ -0,0 +1,586 @@
 +// SPDX-License-Identifier: MIT
 +/*
 + * Copyright © 2026 Intel Corporation
 + */
 +
-+#include <stdlib.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <stdio.h>
 +#include <string.h>
 +
-+#include "igt_aux.h"
-+#include "igt_core.h"
++#include "igt.h"
++#include "igt_debugfs.h"
++#include "igt_sriov_device.h"
++#include "igt_sysfs.h"
++#include "igt_sysfs_choice.h"
++#include "intel_chipset.h"
++#include "xe/xe_query.h"
++#include "xe/xe_sriov_admin.h"
++#include "xe/xe_sriov_debugfs.h"
++#include "xe/xe_sriov_provisioning.h"
 +#include "xe/xe_sriov_vgpu_blob.h"
++#include "xe/xe_sriov_vgpu_profiles.h"
 +
 +/**
-+ * SECTION:xe_sriov_vgpu_blob
-+ * @short_description: VGPU profiles blob builder
-+ * @title: Xe SR-IOV VGPU profiles blob
-+ * @include: xe/xe_sriov_vgpu_blob.h
-+ *
-+ * Helpers to encode VGPU profile definitions into the binary blob that can be
-+ * imported by the Xe PF driver, including helpers to produce intentionally
-+ * malformed blobs for negative testing.
++ * TEST: xe_sriov_vgpu_profiles
++ * Category: Core
++ * Mega feature: SR-IOV
++ * Sub-category: provisioning
++ * Functionality: VGPU profiles
++ * Description: Examine behavior of the SR-IOV VGPU profiles imported by the PF
++ *		driver using a binary blob and used to provision VFs.
++ *		Note that these tests are skipped if any VGPU profile is already
++ *		available on the tested device, as they would delete it, or if
++ *		the custom provisioning mode is active, as they would reset it.
++ * Run type: FULL
 + */
 +
-+#define KLV_KEY_SHIFT	16
++IGT_TEST_DESCRIPTION("Xe tests for SR-IOV VGPU profiles");
 +
-+static uint32_t klv_header(uint16_t key, uint16_t len)
++#define PROFILE_1VF	"igt_vgpu_1"
++#define PROFILE_MULTI	"igt_vgpu_multi"
++#define KEEP_PROFILE	"igt_vgpu_keep"
++
++static uint16_t pf_devid;
++static const uint16_t other_devids[] = { 0x1234, 0x5678 };
++
++static void init_def(struct xe_vgpu_profile_def *def, const char *name, uint32_t num_vfs)
 +{
-+	return ((uint32_t)key << KLV_KEY_SHIFT) | len;
++	*def = (struct xe_vgpu_profile_def) {
++		.name = name,
++		.desc = "IGT test profile",
++		.devids = &pf_devid,
++		.num_devids = 1,
++		.num_vfs = num_vfs,
++		.vf = {
++			.eq = 20,
++			.pt = 20000,
++			.ggtt_size = SZ_64M,
++			.vram_size = SZ_256M,
++			.num_ctxs = 256,
++			.num_dbs = 8,
++		},
++	};
++}
++
++static void add_simple_profile(struct xe_vgpu_blob *blob, const char *name, uint32_t num_vfs)
++{
++	struct xe_vgpu_profile_def def;
++
++	init_def(&def, name, num_vfs);
++	xe_vgpu_blob_add_profile(blob, &def);
++}
++
++static void import_simple(int pf, bool replace, const char * const *names, unsigned int n)
++{
++	struct xe_vgpu_blob blob;
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	for (unsigned int i = 0; i < n; i++)
++		add_simple_profile(&blob, names[i], 1);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, replace);
++	xe_vgpu_blob_fini(&blob);
++}
++
++/* verify the available profiles are exactly @names, in the same order */
++static void assert_profiles(int pf, const char * const *names, unsigned int n)
++{
++	struct igt_sysfs_choice choice;
++
++	igt_assert_eq(xe_sriov_pf_vgpu_profiles_count(pf), n);
++	igt_assert_eq(__xe_sriov_pf_provisioning_mode_read(pf, &choice), 0);
++	igt_assert_eq(choice.num_tokens, n + 2);
++	igt_assert_f(!strcmp(choice.tokens[0], XE_SRIOV_PF_MODE_AUTO),
++		     "'%s'\n", choice.tokens[0]);
++	igt_assert_f(!strcmp(choice.tokens[1], XE_SRIOV_PF_MODE_CUSTOM),
++		     "'%s'\n", choice.tokens[1]);
++	for (unsigned int i = 0; i < n; i++)
++		igt_assert_f(!strcmp(choice.tokens[i + 2], names[i]),
++			     "profile #%u is '%s', expected '%s'\n",
++			     i, choice.tokens[i + 2], names[i]);
++}
++
++static void assert_mode(int pf, const char *expected)
++{
++	struct igt_sysfs_choice choice;
++	const char *active = xe_sriov_pf_provisioning_mode_active(pf, &choice);
++
++	igt_assert_f(!strcmp(active, expected), "active mode '%s', expected '%s'\n",
++		     active, expected);
++}
++
++static void restore_defaults(int pf)
++{
++	igt_sriov_disable_vfs(pf);
++	/* VFs are gone, so this can't fail, but the mode may be already auto */
++	__xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO);
++	__xe_sriov_pf_vgpu_profiles_delete_all(pf);
++}
++
++static void exit_cleanup(int pf, int sig, void *data)
++{
++	/* VFs are already disabled by the SR-IOV exit handler */
++	__xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO);
++	__xe_sriov_pf_vgpu_profiles_delete_all(pf);
++}
++
++static void reset_state(int pf)
++{
++	restore_defaults(pf);
++	assert_profiles(pf, NULL, 0);
++	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
 +}
 +
 +/**
-+ * xe_vgpu_blob_init - Initialize an empty blob
-+ * @blob: the blob
++ * SUBTEST: import-basic
++ * Description: Verify that valid VGPU profiles can be imported and are listed
 + */
-+void xe_vgpu_blob_init(struct xe_vgpu_blob *blob)
++static void import_basic(int pf)
 +{
-+	memset(blob, 0, sizeof(*blob));
++	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
++	/* don't assume more than 1 VF is available, limited by platform or max_vfs */
++	uint32_t vfs_2nd = min(2u, igt_sriov_get_total_vfs(pf));
++	struct xe_vgpu_blob blob;
++	char devid[16], vfs[32];
++	char *info;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	add_simple_profile(&blob, PROFILE_1VF, 1);
++	add_simple_profile(&blob, PROFILE_MULTI, vfs_2nd);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
++
++	info = xe_sriov_pf_vgpu_profiles_info(pf);
++	igt_debug("%s\n", info);
++	snprintf(devid, sizeof(devid), "%#06x", pf_devid);
++	igt_assert(strstr(info, "Name: " PROFILE_1VF));
++	igt_assert(strstr(info, "Name: " PROFILE_MULTI));
++	snprintf(vfs, sizeof(vfs), "Number of VFs: %u", vfs_2nd);
++	igt_assert_f(strstr(info, vfs), "'%s' not found\n", vfs);
++	igt_assert(strstr(info, "Description: IGT test profile"));
++	igt_assert_f(strstr(info, devid), "device id %s not found\n", devid);
++	free(info);
 +}
 +
 +/**
-+ * xe_vgpu_blob_fini - Release the blob memory
-+ * @blob: the blob
++ * SUBTEST: import-append
++ * Description: Verify that imported VGPU profiles are appended to the already
++ *		available ones, and that duplicated names are rejected
 + */
-+void xe_vgpu_blob_fini(struct xe_vgpu_blob *blob)
++static void import_append(int pf)
 +{
-+	free(blob->dw);
-+	memset(blob, 0, sizeof(*blob));
++	const char * const first[] = { PROFILE_1VF };
++	const char * const both[] = { PROFILE_1VF, PROFILE_MULTI };
++	struct xe_vgpu_blob blob;
++
++	reset_state(pf);
++
++	import_simple(pf, false, first, ARRAY_SIZE(first));
++	assert_profiles(pf, first, ARRAY_SIZE(first));
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	add_simple_profile(&blob, PROFILE_MULTI, 1);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false);
++	xe_vgpu_blob_fini(&blob);
++	assert_profiles(pf, both, ARRAY_SIZE(both));
++
++	/* duplicated name: whole blob rejected, nothing changes */
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	add_simple_profile(&blob, "igt_new", 1);
++	add_simple_profile(&blob, PROFILE_1VF, 1);
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false), -EEXIST);
++	xe_vgpu_blob_fini(&blob);
++	assert_profiles(pf, both, ARRAY_SIZE(both));
 +}
 +
 +/**
-+ * xe_vgpu_blob_size - Get the blob size in bytes
-+ * @blob: the blob
-+ *
-+ * Return: number of bytes of the blob.
++ * SUBTEST: import-replace
++ * Description: Verify that imported VGPU profiles can replace all available ones
 + */
-+size_t xe_vgpu_blob_size(const struct xe_vgpu_blob *blob)
++static void import_replace(int pf)
 +{
-+	return blob->len * sizeof(uint32_t);
++	const char * const old[] = { PROFILE_1VF, PROFILE_MULTI };
++	const char * const new[] = { "igt_new_a", "igt_new_b", PROFILE_1VF };
++
++	reset_state(pf);
++
++	import_simple(pf, false, old, ARRAY_SIZE(old));
++	assert_profiles(pf, old, ARRAY_SIZE(old));
++
++	/* the same name as already available is fine when replacing */
++	import_simple(pf, true, new, ARRAY_SIZE(new));
++	assert_profiles(pf, new, ARRAY_SIZE(new));
 +}
 +
 +/**
-+ * xe_vgpu_blob_add_dwords - Append raw dwords to the blob
-+ * @blob: the blob
-+ * @dw: dwords to append
-+ * @len: number of dwords
++ * SUBTEST: import-delete-all
++ * Description: Verify that all VGPU profiles can be deleted
 + */
-+void xe_vgpu_blob_add_dwords(struct xe_vgpu_blob *blob, const uint32_t *dw, size_t len)
++static void import_delete_all(int pf)
 +{
-+	if (!len)
-+		return;
++	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
 +
-+	if (blob->len + len > blob->cap) {
-+		size_t cap = blob->cap ? blob->cap : 64;
++	reset_state(pf);
 +
-+		while (cap < blob->len + len)
-+			cap *= 2;
-+		blob->dw = realloc(blob->dw, cap * sizeof(*blob->dw));
-+		igt_assert(blob->dw);
-+		blob->cap = cap;
++	/* nothing to delete */
++	xe_sriov_pf_vgpu_profiles_delete_all(pf);
++	assert_profiles(pf, NULL, 0);
++
++	import_simple(pf, false, names, ARRAY_SIZE(names));
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++	xe_sriov_pf_vgpu_profiles_delete_all(pf);
++	assert_profiles(pf, NULL, 0);
++
++	/* a single newline works too, as it is what 'echo > file' writes */
++	import_simple(pf, false, names, ARRAY_SIZE(names));
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import(pf, "\n", 1, true), 0);
++	assert_profiles(pf, NULL, 0);
++}
++
++/**
++ * SUBTEST: import-other-device-skipped
++ * Description: Verify that VGPU profiles for other devices are skipped, and
++ *		that they can't replace profiles of this device
++ */
++static void import_other_device_skipped(int pf)
++{
++	const char * const keep[] = { KEEP_PROFILE };
++	const char * const mixed[] = { KEEP_PROFILE, "igt_ours" };
++	struct xe_vgpu_profile_def def;
++	struct xe_vgpu_blob blob;
++
++	reset_state(pf);
++	import_simple(pf, false, keep, ARRAY_SIZE(keep));
++
++	/* only profile for other device: nothing to import, but it is not an error */
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	init_def(&def, "igt_other", 1);
++	def.devids = other_devids;
++	def.num_devids = ARRAY_SIZE(other_devids);
++	xe_vgpu_blob_add_profile(&blob, &def);
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false), 0);
++	assert_profiles(pf, keep, ARRAY_SIZE(keep));
++
++	/* but it can't be used to replace (delete) our profiles by mistake */
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true), -ENOENT);
++	assert_profiles(pf, keep, ARRAY_SIZE(keep));
++	xe_vgpu_blob_fini(&blob);
++
++	/* mixed: only applicable profiles are imported */
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	init_def(&def, "igt_other", 1);
++	def.devids = other_devids;
++	def.num_devids = ARRAY_SIZE(other_devids);
++	xe_vgpu_blob_add_profile(&blob, &def);
++	add_simple_profile(&blob, "igt_ours", 1);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false);
++	xe_vgpu_blob_fini(&blob);
++	assert_profiles(pf, mixed, ARRAY_SIZE(mixed));
++}
++
++/**
++ * SUBTEST: import-multiple-sections
++ * Description: Verify that a blob made of concatenated blobs with different
++ *		minor versions can be imported
++ */
++static void import_multiple_sections(int pf)
++{
++	const char * const names[] = { "igt_sec_a", "igt_sec_b" };
++	struct xe_vgpu_blob blob;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, 0);
++	add_simple_profile(&blob, names[0], 1);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, 7);
++	add_simple_profile(&blob, names[1], 1);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-unknown-klv-ignored
++ * Description: Verify that unknown KLVs are ignored if the blob major version matches
++ */
++static void import_unknown_klv_ignored(int pf)
++{
++	const char * const names[] = { "igt_unknown" };
++	struct xe_vgpu_profile_def def;
++	struct xe_vgpu_blob blob;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	/* newer minor version */
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, 3);
++	init_def(&def, names[0], 1);
++	xe_vgpu_blob_add_profile_flawed(&blob, &def, XE_VGPU_FLAW_UNKNOWN_KLV);
++	/* and an unknown top level KLV */
++	xe_vgpu_blob_add_klv(&blob, 0xf0fe, (uint32_t[]){ 0xdeadbeef }, 1);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-multiple-devids
++ * Description: Verify that profile applicable to many devices can be imported
++ */
++static void import_multiple_devids(int pf)
++{
++	const char * const names[] = { "igt_multi" };
++	const uint16_t devids[] = { 0x1234, pf_devid, 0x5678 };
++	struct xe_vgpu_profile_def def;
++	struct xe_vgpu_blob blob;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	init_def(&def, names[0], 1);
++	def.devids = devids;
++	def.num_devids = ARRAY_SIZE(devids);
++	xe_vgpu_blob_add_profile(&blob, &def);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-optional-fields
++ * Description: Verify that optional VGPU profile KLVs can be omitted (the
++ *		description, the PF and VF scheduling priority, the VF number of
++ *		doorbells, and the VF VRAM size without VRAM), and that zero
++ *		execution quantum, preemption timeout and doorbells are accepted
++ */
++static void import_optional_fields(int pf)
++{
++	const char * const names[] = { "igt_optional" };
++	struct xe_vgpu_profile_def def;
++	struct xe_vgpu_blob blob;
++	char *info;
++
++	reset_state(pf);
++
++	/* all KLVs that the driver doesn't need are omitted */
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	init_def(&def, names[0], 1);
++	def.desc = NULL;
++	def.omit = XE_VGPU_OMIT_OPTIONAL;
++	/* the VF VRAM size is required only if there is VRAM to share */
++	if (!xe_has_vram(pf))
++		def.omit |= XE_VGPU_OMIT_VF_VRAM;
++	xe_vgpu_blob_add_profile(&blob, &def);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++	info = xe_sriov_pf_vgpu_profiles_info(pf);
++	igt_debug("%s\n", info);
++	igt_assert(strstr(info, "Description: (none)"));
++	free(info);
++
++	/* zero values of the other KLVs are valid too */
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	init_def(&def, names[0], 1);
++	def.vf.eq = 0;
++	def.vf.pt = 0;
++	def.vf.num_dbs = 0;
++	xe_vgpu_blob_add_profile(&blob, &def);
++	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-max-name-length
++ * Description: Verify that the longest allowed VGPU profile name can be imported
++ */
++static void import_max_name_length(int pf)
++{
++	const char * const names[] = { "A23456789012345" };
++
++	igt_assert_eq(strlen(names[0]), XE_VGPU_KLV_NAME_MAX_CHARS);
++	reset_state(pf);
++
++	import_simple(pf, true, names, ARRAY_SIZE(names));
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-multiple-writes
++ * Description: Verify that a VGPU profiles blob written in many steps is
++ *		imported as a whole when the file is closed
++ */
++static void import_multiple_writes(int pf)
++{
++	const char * const names[] = { "igt_first", "igt_second" };
++	struct xe_vgpu_blob blob;
++	const uint8_t *data;
++	size_t size, chunk;
++	int fd;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	for (unsigned int i = 0; i < ARRAY_SIZE(names); i++)
++		add_simple_profile(&blob, names[i], 1);
++	data = (const uint8_t *)blob.dw;
++	size = xe_vgpu_blob_size(&blob);
++
++	/* split in the middle of KLVs, as the driver can't see the boundaries */
++	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, true);
++	igt_assert_fd(fd);
++	for (size_t pos = 0; pos < size; pos += chunk) {
++		chunk = min_t(size_t, 12, size - pos);
++		igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_write(fd, data + pos, chunk), 0);
++		/* nothing is imported until the file is closed */
++		assert_profiles(pf, NULL, 0);
++	}
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_close(fd), 0);
++	xe_vgpu_blob_fini(&blob);
++
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++/**
++ * SUBTEST: import-shared-file
++ * Description: Verify that VGPU profiles are imported when the last file
++ *		descriptor of the open file is closed, and not earlier
++ */
++static void import_shared_file(int pf)
++{
++	const char * const names[] = { "igt_shared" };
++	struct xe_vgpu_blob blob;
++	int fd, dup_fd;
++
++	reset_state(pf);
++
++	xe_vgpu_blob_init(&blob);
++	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
++	add_simple_profile(&blob, names[0], 1);
++
++	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, false);
++	igt_assert_fd(fd);
++	dup_fd = dup(fd);
++	igt_assert_fd(dup_fd);
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_write(fd, blob.dw,
++							       xe_vgpu_blob_size(&blob)), 0);
++	xe_vgpu_blob_fini(&blob);
++
++	/* the file is still open, so the import must wait */
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_close(fd), 0);
++	assert_profiles(pf, NULL, 0);
++
++	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_close(dup_fd), 0);
++	assert_profiles(pf, names, ARRAY_SIZE(names));
++}
++
++int igt_main()
++{
++	struct igt_sysfs_choice choice;
++	bool autoprobe;
++	int pf;
++
++	igt_fixture() {
++		pf = drm_open_driver(DRIVER_XE);
++		igt_require(igt_sriov_is_pf(pf));
++		igt_require(igt_sriov_get_enabled_vfs(pf) == 0);
++		igt_require(xe_sriov_pf_vgpu_profiles_supported(pf));
++		/* tests replace and delete all profiles, don't destroy existing ones */
++		igt_require_f(xe_sriov_pf_vgpu_profiles_count(pf) == 0,
++			      "VGPU profiles already imported\n");
++		/* ... and don't lose manual provisioning, as it is released on exit */
++		igt_require_f(!strcmp(xe_sriov_pf_provisioning_mode_active(pf, &choice),
++				      XE_SRIOV_PF_MODE_AUTO),
++			      "Not in the %s provisioning mode\n", XE_SRIOV_PF_MODE_AUTO);
++		pf_devid = intel_get_drm_devid(pf);
++		autoprobe = igt_sriov_is_driver_autoprobe_enabled(pf);
++		igt_sriov_install_exit_handler(pf, exit_cleanup, NULL);
++		/* we don't need VFs drivers, and they would only slow us down */
++		igt_sriov_disable_driver_autoprobe(pf);
 +	}
 +
-+	memcpy(blob->dw + blob->len, dw, len * sizeof(*dw));
-+	blob->len += len;
-+}
++	igt_describe("Verify that valid VGPU profiles can be imported and are listed");
++	igt_subtest("import-basic")
++		import_basic(pf);
 +
-+/**
-+ * xe_vgpu_blob_add_klv - Append a KLV to the blob
-+ * @blob: the blob
-+ * @key: KLV key
-+ * @value: KLV value dwords
-+ * @len: number of dwords in @value
-+ */
-+void xe_vgpu_blob_add_klv(struct xe_vgpu_blob *blob, uint16_t key,
-+			  const uint32_t *value, uint16_t len)
-+{
-+	uint32_t hdr = klv_header(key, len);
++	igt_describe("Verify that imported VGPU profiles are appended to the already available ones, "
++		     "and that duplicated names are rejected");
++	igt_subtest("import-append")
++		import_append(pf);
 +
-+	xe_vgpu_blob_add_dwords(blob, &hdr, 1);
-+	if (len)
-+		xe_vgpu_blob_add_dwords(blob, value, len);
-+}
++	igt_describe("Verify that imported VGPU profiles can replace all available ones");
++	igt_subtest("import-replace")
++		import_replace(pf);
 +
-+/**
-+ * xe_vgpu_blob_add_version - Append the blob version KLV
-+ * @blob: the blob
-+ * @major: major version
-+ * @minor: minor version
-+ */
-+void xe_vgpu_blob_add_version(struct xe_vgpu_blob *blob, uint16_t major, uint16_t minor)
-+{
-+	uint32_t v = ((uint32_t)major << 16) | minor;
++	igt_describe("Verify that all VGPU profiles can be deleted");
++	igt_subtest("import-delete-all")
++		import_delete_all(pf);
 +
-+	xe_vgpu_blob_add_klv(blob, XE_VGPU_KLV_BLOB_VERSION, &v, 1);
-+}
++	igt_describe("Verify that VGPU profiles for other devices are skipped, and that they can't "
++		     "replace profiles of this device");
++	igt_subtest("import-other-device-skipped")
++		import_other_device_skipped(pf);
 +
-+static void add_u32(struct xe_vgpu_blob *blob, uint16_t key, uint32_t val)
-+{
-+	xe_vgpu_blob_add_klv(blob, key, &val, 1);
-+}
++	igt_describe("Verify that a blob made of concatenated blobs with different minor versions can "
++		     "be imported");
++	igt_subtest("import-multiple-sections")
++		import_multiple_sections(pf);
 +
-+static void add_u64(struct xe_vgpu_blob *blob, uint16_t key, uint64_t val)
-+{
-+	uint32_t v[2] = { (uint32_t)val, (uint32_t)(val >> 32) };
++	igt_describe("Verify that unknown KLVs are ignored if the blob major version matches");
++	igt_subtest("import-unknown-klv-ignored")
++		import_unknown_klv_ignored(pf);
 +
-+	xe_vgpu_blob_add_klv(blob, key, v, 2);
-+}
++	igt_describe("Verify that profile applicable to many devices can be imported");
++	igt_subtest("import-multiple-devids")
++		import_multiple_devids(pf);
 +
-+static void add_string(struct xe_vgpu_blob *blob, uint16_t key, const char *str, bool nul)
-+{
-+	size_t len = strlen(str) + (nul ? 1 : 0);
-+	size_t dwords = DIV_ROUND_UP(len, sizeof(uint32_t));
-+	uint32_t *buf = calloc(dwords, sizeof(*buf));
++	igt_describe("Verify that optional VGPU profile fields can be omitted, and that zero execution "
++		     "quantum and preemption timeout are accepted");
++	igt_subtest("import-optional-fields")
++		import_optional_fields(pf);
 +
-+	igt_assert(buf);
-+	memcpy(buf, str, len);
-+	igt_assert(dwords <= UINT16_MAX);
-+	xe_vgpu_blob_add_klv(blob, key, buf, dwords);
-+	free(buf);
-+}
++	igt_describe("Verify that the longest allowed VGPU profile name can be imported");
++	igt_subtest("import-max-name-length")
++		import_max_name_length(pf);
 +
-+static void add_group(struct xe_vgpu_blob *blob, uint16_t key, const struct xe_vgpu_blob *inner)
-+{
-+	igt_assert(inner->len <= UINT16_MAX);
-+	xe_vgpu_blob_add_klv(blob, key, inner->dw, inner->len);
-+}
++	igt_describe("Verify that a VGPU profiles blob written in many steps is imported as a "
++		     "whole when the file is closed");
++	igt_subtest("import-multiple-writes")
++		import_multiple_writes(pf);
 +
-+/**
-+ * xe_vgpu_blob_add_profile_flawed - Append an intentionally defective VGPU profile
-+ * @blob: the blob
-+ * @def: the profile definition
-+ * @flaws: bitmask of &enum xe_vgpu_profile_flaw to inject
-+ *
-+ * The profile is encoded as a XE_VGPU_KLV_PROFILE group KLV, with the defects
-+ * described by @flaws injected during encoding. Intended for negative testing.
-+ */
-+void xe_vgpu_blob_add_profile_flawed(struct xe_vgpu_blob *blob,
-+				     const struct xe_vgpu_profile_def *def,
-+				     unsigned int flaws)
-+{
-+	const unsigned int f = flaws;
-+	const unsigned int o = def->omit;
-+	struct xe_vgpu_blob profile, pf, vf;
-+	unsigned int n;
++	igt_describe("Verify that VGPU profiles are imported when the last file descriptor of "
++		     "the open file is closed, and not earlier");
++	igt_subtest("import-shared-file")
++		import_shared_file(pf);
 +
-+	xe_vgpu_blob_init(&profile);
-+	xe_vgpu_blob_init(&pf);
-+	xe_vgpu_blob_init(&vf);
-+
-+	/* PF config */
-+	if (!(o & XE_VGPU_OMIT_PF_EQ))
-+		add_u32(&pf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->pf.eq);
-+	if (!(o & XE_VGPU_OMIT_PF_PT))
-+		add_u32(&pf, XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT, def->pf.pt);
-+	if (!(o & XE_VGPU_OMIT_PF_PRIO))
-+		add_u32(&pf, XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY, def->pf.priority);
-+
-+	/* VF config */
-+	if (!(o & XE_VGPU_OMIT_VF_EQ))
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->vf.eq);
-+	if (!(o & XE_VGPU_OMIT_VF_PT))
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT, def->vf.pt);
-+	if (!(o & XE_VGPU_OMIT_VF_PRIO))
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY, def->vf.priority);
-+	if (!(o & XE_VGPU_OMIT_VF_GGTT))
-+		add_u64(&vf, XE_VGPU_KLV_VF_CFG_GGTT_SIZE, def->vf.ggtt_size);
-+	if (!(o & XE_VGPU_OMIT_VF_VRAM))
-+		add_u64(&vf, XE_VGPU_KLV_VF_CFG_LMEM_SIZE, def->vf.vram_size);
-+	if (!(o & XE_VGPU_OMIT_VF_CTXS))
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_NUM_CONTEXTS, def->vf.num_ctxs);
-+	if (!(o & XE_VGPU_OMIT_VF_DBS))
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_NUM_DOORBELLS, def->vf.num_dbs);
-+	if (f & XE_VGPU_FLAW_DUP_VF_EQ)
-+		add_u32(&vf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->vf.eq);
-+
-+	/* profile */
-+	if (!(o & XE_VGPU_OMIT_NAME))
-+		add_string(&profile, XE_VGPU_KLV_NAME_ID, def->name,
-+			   !(f & XE_VGPU_FLAW_NAME_NO_NUL));
-+	if (f & XE_VGPU_FLAW_DUP_NAME)
-+		add_string(&profile, XE_VGPU_KLV_NAME_ID, def->name, true);
-+	if (!(o & XE_VGPU_OMIT_DEVIDS)) {
-+		uint32_t ids[XE_VGPU_KLV_DEVIDS_MAX] = {};
-+
-+		igt_assert(def->num_devids && def->num_devids <= XE_VGPU_KLV_DEVIDS_MAX);
-+		for (n = 0; n < def->num_devids; n++)
-+			ids[n] = def->devids[n];
-+		if (f & XE_VGPU_FLAW_DEVID_MBZ)
-+			ids[0] |= 1u << 16;
-+		xe_vgpu_blob_add_klv(&profile, XE_VGPU_KLV_DEVIDS, ids, def->num_devids);
++	igt_fixture() {
++		restore_defaults(pf);
++		if (autoprobe)
++			igt_sriov_enable_driver_autoprobe(pf);
++		igt_sriov_clear_exit_handler();
++		drm_close_driver(pf);
 +	}
-+	if (!(o & XE_VGPU_OMIT_NUM_VFS))
-+		add_u32(&profile, XE_VGPU_KLV_NUM_VFS, def->num_vfs);
-+	if (def->desc)
-+		add_string(&profile, XE_VGPU_KLV_DESCRIPTION, def->desc,
-+			   !(f & XE_VGPU_FLAW_DESC_NO_NUL));
-+	if (!(o & XE_VGPU_OMIT_PF_CONFIG))
-+		add_group(&profile, XE_VGPU_KLV_PF_CONFIG, &pf);
-+	if (!(o & XE_VGPU_OMIT_VF_CONFIG))
-+		add_group(&profile, XE_VGPU_KLV_VF_CONFIG, &vf);
-+	if (f & XE_VGPU_FLAW_UNKNOWN_KLV)
-+		add_u32(&profile, 0xf0ff, 1);
-+
-+	add_group(blob, XE_VGPU_KLV_PROFILE, &profile);
-+
-+	xe_vgpu_blob_fini(&vf);
-+	xe_vgpu_blob_fini(&pf);
-+	xe_vgpu_blob_fini(&profile);
 +}
-+
-+/**
-+ * xe_vgpu_blob_add_profile - Append an encoded VGPU profile to the blob
-+ * @blob: the blob
-+ * @def: the profile definition
-+ *
-+ * The profile is encoded as a XE_VGPU_KLV_PROFILE group KLV.
-+ */
-+void xe_vgpu_blob_add_profile(struct xe_vgpu_blob *blob, const struct xe_vgpu_profile_def *def)
-+{
-+	xe_vgpu_blob_add_profile_flawed(blob, def, 0);
-+}
-diff --git a/lib/xe/xe_sriov_vgpu_blob.h b/lib/xe/xe_sriov_vgpu_blob.h
-new file mode 100644
-index 000000000..fbc5809c2
---- /dev/null
-+++ b/lib/xe/xe_sriov_vgpu_blob.h
-@@ -0,0 +1,187 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef __XE_SRIOV_VGPU_BLOB_H__
-+#define __XE_SRIOV_VGPU_BLOB_H__
-+
-+#include <stdbool.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+
-+/*
-+ * VGPU profiles blob format, as accepted by the Xe PF driver.
-+ *
-+ * The blob is a stream of little-endian 32-bit KLVs (key, length, value),
-+ * where the 16 MSB of the first dword is the key and the 16 LSB is the number
-+ * of value dwords that follow. The profile definitions are nested KLVs:
-+ *
-+ *   XE_VGPU_KLV_BLOB_VERSION
-+ *   XE_VGPU_KLV_PROFILE
-+ *     XE_VGPU_KLV_NAME_ID, _DEVIDS, _NUM_VFS, _DESCRIPTION
-+ *     XE_VGPU_KLV_PF_CONFIG
-+ *       GUC_KLV_VF_CFG_{EXEC_QUANTUM,PREEMPT_TIMEOUT,SCHED_PRIORITY}
-+ *     XE_VGPU_KLV_VF_CONFIG
-+ *       GUC_KLV_VF_CFG_{EXEC_QUANTUM,PREEMPT_TIMEOUT,SCHED_PRIORITY,
-+ *                       GGTT_SIZE,LMEM_SIZE,NUM_CONTEXTS,NUM_DOORBELLS}
-+ *
-+ * See "VGPU Profile Blob Format" in drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-+ * and "Xe Driver KLVs" in drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h.
-+ */
-+#define XE_VGPU_KLV_PROFILE		0xf0c0u
-+#define XE_VGPU_KLV_NAME_ID		0xf0c1u
-+#define XE_VGPU_KLV_NUM_VFS		0xf0c2u
-+#define XE_VGPU_KLV_DESCRIPTION		0xf0c3u
-+#define XE_VGPU_KLV_PF_CONFIG		0xf0c4u
-+#define XE_VGPU_KLV_VF_CONFIG		0xf0c5u
-+#define XE_VGPU_KLV_BLOB_VERSION	0xf0c6u
-+#define XE_VGPU_KLV_DEVIDS		0xf0c7u
-+
-+#define XE_VGPU_KLV_NAME_MAX_CHARS	15
-+#define XE_VGPU_KLV_DESC_MAX_CHARS	255
-+#define XE_VGPU_KLV_DEVIDS_MAX		64
-+
-+#define XE_VGPU_BLOB_VERSION_MAJOR	1
-+#define XE_VGPU_BLOB_VERSION_MINOR	0
-+
-+#define XE_VGPU_BLOB_MAX_SIZE		(64 * 1024)
-+#define XE_VGPU_PROFILES_MAX		64
-+
-+#define XE_VGPU_KLV_VF_CFG_GGTT_SIZE		0x0002u
-+#define XE_VGPU_KLV_VF_CFG_LMEM_SIZE		0x0003u
-+#define XE_VGPU_KLV_VF_CFG_NUM_CONTEXTS		0x0004u
-+#define XE_VGPU_KLV_VF_CFG_NUM_DOORBELLS	0x0006u
-+#define XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM		0x8a01u
-+#define XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT	0x8a02u
-+#define XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY	0x8a0cu
-+
-+/**
-+ * struct xe_vgpu_blob - growable VGPU profiles blob under construction
-+ * @dw: blob content as an array of dwords
-+ * @len: number of dwords in use
-+ * @cap: number of dwords allocated
-+ */
-+struct xe_vgpu_blob {
-+	uint32_t *dw;
-+	size_t len;
-+	size_t cap;
-+};
-+
-+/**
-+ * enum xe_vgpu_omit - KLVs that are not emitted for a generated profile
-+ * @XE_VGPU_OMIT_NAME: don't emit the name KLV
-+ * @XE_VGPU_OMIT_DEVIDS: don't emit the device IDs KLV
-+ * @XE_VGPU_OMIT_NUM_VFS: don't emit the number of VFs KLV
-+ * @XE_VGPU_OMIT_PF_CONFIG: don't emit the whole PF configuration group
-+ * @XE_VGPU_OMIT_VF_CONFIG: don't emit the whole VF configuration group
-+ * @XE_VGPU_OMIT_PF_EQ: don't emit the PF execution quantum
-+ * @XE_VGPU_OMIT_PF_PT: don't emit the PF preemption timeout
-+ * @XE_VGPU_OMIT_PF_PRIO: don't emit the PF scheduling priority
-+ * @XE_VGPU_OMIT_VF_EQ: don't emit the VF execution quantum
-+ * @XE_VGPU_OMIT_VF_PT: don't emit the VF preemption timeout
-+ * @XE_VGPU_OMIT_VF_PRIO: don't emit the VF scheduling priority
-+ * @XE_VGPU_OMIT_VF_GGTT: don't emit the VF GGTT size
-+ * @XE_VGPU_OMIT_VF_VRAM: don't emit the VF VRAM size
-+ * @XE_VGPU_OMIT_VF_CTXS: don't emit the VF number of contexts
-+ * @XE_VGPU_OMIT_VF_DBS: don't emit the VF number of doorbells
-+ * @XE_VGPU_OMIT_OPTIONAL: all KLVs that the driver doesn't require on any
-+ *                         device, the description is omitted by setting
-+ *                         &xe_vgpu_profile_def.desc to NULL
-+ *
-+ * Whether omitting a KLV makes the profile invalid depends on the driver, see
-+ * "DOC: VGPU Profile Blob Format" there.
-+ */
-+enum xe_vgpu_omit {
-+	XE_VGPU_OMIT_NAME	= 1 << 0,
-+	XE_VGPU_OMIT_DEVIDS	= 1 << 1,
-+	XE_VGPU_OMIT_NUM_VFS	= 1 << 2,
-+	XE_VGPU_OMIT_PF_CONFIG	= 1 << 3,
-+	XE_VGPU_OMIT_VF_CONFIG	= 1 << 4,
-+	XE_VGPU_OMIT_PF_EQ	= 1 << 5,
-+	XE_VGPU_OMIT_PF_PT	= 1 << 6,
-+	XE_VGPU_OMIT_PF_PRIO	= 1 << 7,
-+	XE_VGPU_OMIT_VF_EQ	= 1 << 8,
-+	XE_VGPU_OMIT_VF_PT	= 1 << 9,
-+	XE_VGPU_OMIT_VF_PRIO	= 1 << 10,
-+	XE_VGPU_OMIT_VF_GGTT	= 1 << 11,
-+	XE_VGPU_OMIT_VF_VRAM	= 1 << 12,
-+	XE_VGPU_OMIT_VF_CTXS	= 1 << 13,
-+	XE_VGPU_OMIT_VF_DBS	= 1 << 14,
-+	XE_VGPU_OMIT_OPTIONAL	= XE_VGPU_OMIT_PF_PRIO | XE_VGPU_OMIT_VF_PRIO |
-+				  XE_VGPU_OMIT_VF_DBS,
-+};
-+
-+/**
-+ * enum xe_vgpu_profile_flaw - intentional defects of a generated profile
-+ * @XE_VGPU_FLAW_DUP_NAME: emit the name KLV twice
-+ * @XE_VGPU_FLAW_DUP_VF_EQ: emit the VF execution quantum twice
-+ * @XE_VGPU_FLAW_UNKNOWN_KLV: add an unknown KLV at the end of the profile,
-+ *                            which the driver is expected to ignore
-+ * @XE_VGPU_FLAW_DEVID_MBZ: set reserved bits in the first device ID dword
-+ * @XE_VGPU_FLAW_NAME_NO_NUL: don't add the terminating NUL after the name, so
-+ *                            a name with 4 * N characters fits in N dwords
-+ * @XE_VGPU_FLAW_DESC_NO_NUL: don't add the terminating NUL after the
-+ *                            description, like for the name
-+ */
-+enum xe_vgpu_profile_flaw {
-+	XE_VGPU_FLAW_DUP_NAME		= 1 << 0,
-+	XE_VGPU_FLAW_DUP_VF_EQ		= 1 << 1,
-+	XE_VGPU_FLAW_UNKNOWN_KLV	= 1 << 2,
-+	XE_VGPU_FLAW_DEVID_MBZ		= 1 << 3,
-+	XE_VGPU_FLAW_NAME_NO_NUL	= 1 << 4,
-+	XE_VGPU_FLAW_DESC_NO_NUL	= 1 << 5,
-+};
-+
-+/**
-+ * struct xe_vgpu_profile_def - VGPU profile definition used to encode a blob
-+ * @name: profile name
-+ * @desc: optional profile description, NULL to omit
-+ * @devids: PCI device IDs of the PF the profile is applicable to
-+ * @num_devids: number of entries in @devids
-+ * @num_vfs: number of VFs
-+ * @pf: PF configuration (execution quantum, preemption timeout, priority)
-+ * @vf: VF configuration
-+ * @omit: bitmask of &enum xe_vgpu_omit with KLVs that are not emitted
-+ *
-+ * The execution quantum and the preemption timeout are in the units used by
-+ * GuC KLVs (ms and us), zero means infinity. The @vf.ggtt_size is per tile,
-+ * the @vf.vram_size is total, split evenly between tiles by the driver.
-+ */
-+struct xe_vgpu_profile_def {
-+	const char *name;
-+	const char *desc;
-+	const uint16_t *devids;
-+	unsigned int num_devids;
-+	uint32_t num_vfs;
-+	struct {
-+		uint32_t eq;
-+		uint32_t pt;
-+		uint32_t priority;
-+	} pf;
-+	struct {
-+		uint32_t eq;
-+		uint32_t pt;
-+		uint32_t priority;
-+		uint64_t ggtt_size;
-+		uint64_t vram_size;
-+		uint32_t num_ctxs;
-+		uint32_t num_dbs;
-+	} vf;
-+	unsigned int omit;
-+};
-+
-+void xe_vgpu_blob_init(struct xe_vgpu_blob *blob);
-+void xe_vgpu_blob_fini(struct xe_vgpu_blob *blob);
-+size_t xe_vgpu_blob_size(const struct xe_vgpu_blob *blob);
-+
-+void xe_vgpu_blob_add_dwords(struct xe_vgpu_blob *blob, const uint32_t *dw, size_t len);
-+void xe_vgpu_blob_add_klv(struct xe_vgpu_blob *blob, uint16_t key,
-+			  const uint32_t *value, uint16_t len);
-+void xe_vgpu_blob_add_version(struct xe_vgpu_blob *blob, uint16_t major, uint16_t minor);
-+void xe_vgpu_blob_add_profile(struct xe_vgpu_blob *blob, const struct xe_vgpu_profile_def *def);
-+void xe_vgpu_blob_add_profile_flawed(struct xe_vgpu_blob *blob,
-+				     const struct xe_vgpu_profile_def *def,
-+				     unsigned int flaws);
-+
-+#endif /* __XE_SRIOV_VGPU_BLOB_H__ */
+diff --git a/tests/meson.build b/tests/meson.build
+index e45a958e7..5b2f8bb08 100644
+--- a/tests/meson.build
++++ b/tests/meson.build
+@@ -351,6 +351,7 @@ intel_xe_progs = [
+ 	'xe_sriov_ggtt',
+ 	'xe_sriov_mmio_regs',
+ 	'xe_sriov_vfio',
++	'xe_sriov_vgpu_profiles',
+ 	'xe_sriov_scheduling',
+         'xe_survivability',
+ 	'xe_sriov_vram',
 -- 
 2.53.0
 
