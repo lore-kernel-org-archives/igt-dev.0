@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A28C606A335
-	for <igt-dev@archiver.kernel.org>; Tue, 29 Dec 2026 16:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1709606A31F
+	for <igt-dev@archiver.kernel.org>; Tue, 29 Dec 2026 16:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nZq65b50
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=izT3V/PG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C6C5A10F315;
-	Tue, 29 Dec 2026 16:24:59 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3829E10F7DB
- for <igt-dev@lists.freedesktop.org>; Tue, 29 Dec 2026 16:20:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A680410F7C8;
+	Tue, 29 Dec 2026 16:26:04 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66E3210F7DC
+ for <igt-dev@lists.freedesktop.org>; Tue, 29 Dec 2026 16:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798561202; x=1830097202;
+ t=1798561181; x=1830097181;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=d2SvprE67z3TeEK+VYm/l/uvrXtuWBaBXLzEmIDrAco=;
- b=nZq65b501Uz2JmnmNTac0Pev9xALV+F9CdAmNNuZsJVWZ8beeOhHwuKW
- e8NvMt6tngMzvwjwqwgMmBGqyFsUHWud2/QpD9vvXCkOB/GoOokermYCy
- ulUKB2ENRU7Ks1j2OJgUjRzZDwzkG8MwGgJLAli46UmTYdP+dsUEpG52J
- gp4zHn+jsEJu4qKswH7XEabsEnUeZPg9IdLKOHp8sZrt8+5QqE9z0eFha
- P71t1MWGAzLdnnatAaSiTx9OxdNhnuhAvLGM045C300gdgPJQPiCJeq3K
- Lo4RHyWInB8w0I33vScjsWoH7uUXJfVC65vkEfKxZp4fJLyDAJub8hQnD Q==;
-X-CSE-ConnectionGUID: lXZXV/7zT/Gu9Bf1/g4f/w==
-X-CSE-MsgGUID: Nf5d9ACvTx+6qfYPl8DG7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7532778"
+ bh=rvnxAd2ac35PzxnyJUyjCgx2ocjOwzfWgENEmBTrQZ8=;
+ b=izT3V/PGfHKJTQHKwJD9bNYc+Gk4jStFl6QPydM+TVh3vLX2ZM7oT9+g
+ omuOlpUp33PTpMifBR/fh5vaCDhhKmToKuDpCK2OnPuylW2i8NWQ+lnBl
+ 7Nj620DSLYiAj6AVRmW0IBKJwtMZdqqBGHOdqs6goT6FROfIvaMArYPMY
+ UM29BxDub3lJQbbjPFT2xpUlPQeQCCKhTgENW41RJ/KJcobe8wimt2h+E
+ VN2U6p4N9iiE4NsGE6FfoIQJo2fTp8DgUCMzIncn+iZHFFvX/dGjKlgvB
+ NUtqJufn949r4BNtO4wLTeb3nVyuEKLe9r13vKc8L7obX6V8mN9lLET2r w==;
+X-CSE-ConnectionGUID: TTziUjkRQDW3RJr5P+LCZg==
+X-CSE-MsgGUID: 8+RPCBSORaaqL2BVzJHMfA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7407912"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7532778"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 08:20:01 -0800
-X-CSE-ConnectionGUID: uDM+8eoyRAeChEojCsbdUQ==
-X-CSE-MsgGUID: XKgzVj/6QOeqlMQoR7c/nA==
+   d="scan'208";a="7407912"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 08:19:41 -0800
+X-CSE-ConnectionGUID: s3Ic6KbTSFiSOqJNQSreYA==
+X-CSE-MsgGUID: F+H7W26mSUK1gTiZ3VB0Rw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20358067"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="22226778"
 Received: from mbernato-desk2.igk.intel.com (HELO localhost) ([172.28.180.49])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 08:19:59 -0800
+ 29 Dec 2026 08:19:40 -0800
 From: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: Adam Miszczak <adam.miszczak@linux.intel.com>,
@@ -46,10 +46,10 @@ Cc: Adam Miszczak <adam.miszczak@linux.intel.com>,
  Lukasz Laguna <lukasz.laguna@intel.com>,
  =?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
  Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: [PATCH i-g-t v2 7/9] tests/intel/xe_sriov_vgpu_profiles: Add profile
- selection and lifecycle tests
-Date: Tue, 29 Dec 2026 17:19:17 +0100
-Message-ID: <20261229161920.209569-8-marcin.bernatowicz@linux.intel.com>
+Subject: [PATCH i-g-t v2 3/9] lib/xe/xe_sriov_vgpu_profiles: Add PF VGPU
+ profiles debugfs helpers
+Date: Tue, 29 Dec 2026 17:19:13 +0100
+Message-ID: <20261229161920.209569-4-marcin.bernatowicz@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
 References: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
@@ -75,22 +75,24 @@ X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tests of the VGPU profile lifecycle and of the provisioning_mode
-attribute handling:
+Add helpers for the Xe PF debugfs attributes related to VGPU profiles:
 
- - a profile in use can't be replaced or deleted, but can be extended,
-   also if the import was opened before the profile was selected
- - switching directly between profiles, selecting the same profile
-   again, and selecting a profile over manually enabled VFs or in the
-   custom mode, where it releases the resources provisioned manually
- - selecting unknown or malformed profile names is rejected without any
-   impact on the current configuration
- - the auto mode and manual changes of the number of VFs are refused
-   while VFs are enabled using a profile
- - the custom mode is accepted while VFs are enabled using a profile,
-   after which the profile is not in use and the VFs resources are kept
-   when the VFs are disabled
- - repeated profile enable/disable cycles
+ - sriov/profiles_import: write-only, the blob is imported once the
+   last reference to the file is closed and the result is reported by
+   close(), so the import helpers report the first error from open(),
+   write() or close(). Opening with O_TRUNC replaces all profiles,
+   which is exposed as the @replace flag, and an empty replace deletes
+   them all. The open, write and close steps are also available
+   separately, for tests that write the blob in many steps, share the
+   open file or select a profile before closing it.
+ - sriov/profiles_info: details about available profiles, with a helper
+   to get the number of profiles.
+ - sriov/provisioning_mode: list of available modes (auto, custom and
+   VGPU profile names) with the active one selected, plus helpers to
+   select a mode or enable a VGPU profile.
+
+The helpers come in the usual flavors: '__' variants that return
+-errno, and throwing variants that assert.
 
 Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 Cc: Adam Miszczak <adam.miszczak@linux.intel.com>
@@ -99,452 +101,423 @@ Cc: Lukasz Laguna <lukasz.laguna@intel.com>
 Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 ---
 v2:
-  - Add profile-in-use-after-import-open and
-    custom-mode-while-profile-active (Piotr)
-  - Re-select the same profile in switch-profile (Piotr)
-  - Make select-from-custom-mode also check manual provisioning is released
-    (Piotr)
+  - Add raw import open/write/close helpers, used to test multiple writes,
+    shared fds and failing writes
 ---
- tests/intel/xe_sriov_vgpu_profiles.c | 412 +++++++++++++++++++++++++++
- 1 file changed, 412 insertions(+)
+ lib/meson.build                 |   1 +
+ lib/xe/xe_sriov_vgpu_profiles.c | 342 ++++++++++++++++++++++++++++++++
+ lib/xe/xe_sriov_vgpu_profiles.h |  41 ++++
+ 3 files changed, 384 insertions(+)
+ create mode 100644 lib/xe/xe_sriov_vgpu_profiles.c
+ create mode 100644 lib/xe/xe_sriov_vgpu_profiles.h
 
-diff --git a/tests/intel/xe_sriov_vgpu_profiles.c b/tests/intel/xe_sriov_vgpu_profiles.c
-index ab424c6ad..b2743b96a 100644
---- a/tests/intel/xe_sriov_vgpu_profiles.c
-+++ b/tests/intel/xe_sriov_vgpu_profiles.c
-@@ -39,6 +39,8 @@ IGT_TEST_DESCRIPTION("Xe tests for SR-IOV VGPU profiles");
+diff --git a/lib/meson.build b/lib/meson.build
+index f041908d8..dabf7dfdb 100644
+--- a/lib/meson.build
++++ b/lib/meson.build
+@@ -141,6 +141,7 @@ lib_sources = [
+ 	'xe/xe_sriov_debugfs.c',
+ 	'xe/xe_sriov_provisioning.c',
+ 	'xe/xe_sriov_vgpu_blob.c',
++	'xe/xe_sriov_vgpu_profiles.c',
+ 	'xe/xe_util.c',
+ 	'xe/xe_wa.c',
  
- #define PROFILE_1VF	"igt_vgpu_1"
- #define PROFILE_MULTI	"igt_vgpu_multi"
-+/* each cycle takes a few seconds, keep the whole test below 20s */
-+#define PROFILE_CYCLES	4
- #define KEEP_PROFILE	"igt_vgpu_keep"
- 
- static uint16_t pf_devid;
-@@ -1077,6 +1079,364 @@ static void profile_vf_probe(int pf)
- 	assert_profile_released(pf, &def);
- }
- 
+diff --git a/lib/xe/xe_sriov_vgpu_profiles.c b/lib/xe/xe_sriov_vgpu_profiles.c
+new file mode 100644
+index 000000000..48024fd09
+--- /dev/null
++++ b/lib/xe/xe_sriov_vgpu_profiles.c
+@@ -0,0 +1,342 @@
++// SPDX-License-Identifier: MIT
 +/*
-+ * Import two different profiles, the second one for as many VFs as possible
-+ * up to 2, so these tests also work if just 1 VF is available.
++ * Copyright © 2026 Intel Corporation
 + */
-+static void init_two_profiles(int pf, struct xe_vgpu_profile_def defs[2])
-+{
-+	unsigned int num_vfs = min(2u, igt_sriov_get_total_vfs(pf));
 +
-+	init_provision_def(pf, &defs[0], PROFILE_1VF, 1, false);
-+	init_provision_def(pf, &defs[1], PROFILE_MULTI, num_vfs, true);
-+	import_def(pf, defs, 2);
++#include <errno.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include "igt_core.h"
++#include "igt_debugfs.h"
++#include "igt_sysfs.h"
++#include "igt_sysfs_choice.h"
++#include "xe/xe_sriov_vgpu_blob.h"
++#include "xe/xe_sriov_vgpu_profiles.h"
++
++/**
++ * SECTION:xe_sriov_vgpu_profiles
++ * @short_description: PF VGPU profiles debugfs helpers
++ * @title: Xe SR-IOV VGPU profiles
++ * @include: xe/xe_sriov_vgpu_profiles.h
++ *
++ * Helpers for the Xe PF debugfs attributes used to import VGPU profiles
++ * (sriov/profiles_import), list them (sriov/profiles_info) and to select
++ * the provisioning mode or the VGPU profile (sriov/provisioning_mode).
++ */
++
++#define PROFILES_IMPORT		"sriov/profiles_import"
++#define PROFILES_INFO		"sriov/profiles_info"
++#define PROVISIONING_MODE	"sriov/provisioning_mode"
++
++/**
++ * xe_sriov_pf_vgpu_profiles_supported - Check if PF supports VGPU profiles
++ * @pf: PF device file descriptor
++ *
++ * Return: true if all VGPU profiles debugfs attributes are available.
++ */
++bool xe_sriov_pf_vgpu_profiles_supported(int pf)
++{
++	return igt_debugfs_exists(pf, PROFILES_IMPORT, O_WRONLY) &&
++	       igt_debugfs_exists(pf, PROFILES_INFO, O_RDONLY) &&
++	       igt_debugfs_exists(pf, PROVISIONING_MODE, O_RDWR);
 +}
 +
 +/**
-+ * SUBTEST: profile-in-use-protected
-+ * Description: Verify that VGPU profile used by VFs can't be replaced or deleted
++ * __xe_sriov_pf_vgpu_profiles_import_open - Open the VGPU profiles import attribute
++ * @pf: PF device file descriptor
++ * @replace: replace all available profiles instead of appending
++ *
++ * Low level helpers for tests that need more control than
++ * __xe_sriov_pf_vgpu_profiles_import() gives, like writing in many steps or
++ * sharing the open file. The driver imports the profiles when the last
++ * reference to the open file is closed, and reports the outcome from close(),
++ * see __xe_sriov_pf_vgpu_profiles_import_close().
++ * With @replace the file is opened with O_TRUNC, which fails with -EBUSY if
++ * any profile is in use.
++ *
++ * Return: the file descriptor to be closed by the caller, or -errno.
 + */
-+static void profile_in_use_protected(int pf)
++int __xe_sriov_pf_vgpu_profiles_import_open(int pf, bool replace)
 +{
-+	struct xe_vgpu_profile_def defs[2];
-+	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
-+	const char * const more[] = { PROFILE_1VF, PROFILE_MULTI, "igt_more" };
-+	struct xe_vgpu_blob blob;
++	int dirfd, fd;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
++	dirfd = igt_debugfs_dir(pf);
++	igt_assert_fd(dirfd);
 +
-+	/* can't replace nor delete */
-+	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_delete_all(pf), -EBUSY);
-+	xe_vgpu_blob_init(&blob);
-+	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
-+	add_simple_profile(&blob, "igt_other", 1);
-+	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true), -EBUSY);
-+	xe_vgpu_blob_fini(&blob);
-+	assert_profiles(pf, names, ARRAY_SIZE(names));
-+	assert_profile_applied(pf, &defs[1]);
++	fd = openat(dirfd, PROFILES_IMPORT, O_WRONLY | (replace ? O_TRUNC : 0));
++	close(dirfd);
 +
-+	/* but adding new ones is fine */
-+	xe_vgpu_blob_init(&blob);
-+	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
-+	add_simple_profile(&blob, "igt_more", 1);
-+	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false);
-+	xe_vgpu_blob_fini(&blob);
-+	assert_profiles(pf, more, ARRAY_SIZE(more));
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	/* once VFs are gone, the profiles are free to go */
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[1]);
-+	xe_sriov_pf_vgpu_profiles_delete_all(pf);
-+	assert_profiles(pf, NULL, 0);
++	return fd < 0 ? -errno : fd;
 +}
 +
 +/**
-+ * SUBTEST: profile-in-use-after-import-open
-+ * Description: Verify that VGPU profiles are not replaced nor deleted by the
-+ *		import that was opened when no profile was in use, if one is
-+ *		selected before the import is closed
++ * __xe_sriov_pf_vgpu_profiles_import_write - Write to the VGPU profiles import attribute
++ * @fd: file descriptor from __xe_sriov_pf_vgpu_profiles_import_open()
++ * @buf: data to write
++ * @len: number of bytes to write
++ *
++ * Calls write() until all @len bytes are written or an error happens. Write
++ * errors don't discard the data already written, but make the import fail
++ * when the file is closed.
++ *
++ * Return: 0 on success, -errno of the failing write() otherwise.
 + */
-+static void profile_in_use_after_import_open(int pf)
++int __xe_sriov_pf_vgpu_profiles_import_write(int fd, const void *buf, size_t len)
 +{
-+	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
-+	struct xe_vgpu_profile_def defs[2];
++	const char *p = buf;
++
++	while (len) {
++		ssize_t n = write(fd, p, len);
++
++		if (n < 0)
++			return -errno;
++		p += n;
++		len -= n;
++	}
++
++	return 0;
++}
++
++/**
++ * __xe_sriov_pf_vgpu_profiles_import_close - Close the VGPU profiles import attribute
++ * @fd: file descriptor from __xe_sriov_pf_vgpu_profiles_import_open()
++ *
++ * Return: 0 on success, -errno from close() otherwise. If this is not the last
++ * file descriptor of the open file, the import is not done yet and this
++ * returns 0.
++ */
++int __xe_sriov_pf_vgpu_profiles_import_close(int fd)
++{
++	return close(fd) ? -errno : 0;
++}
++
++/**
++ * __xe_sriov_pf_vgpu_profiles_import - Import VGPU profiles from a buffer
++ * @pf: PF device file descriptor
++ * @buf: the blob
++ * @len: size of the blob in bytes
++ * @replace: replace all available profiles instead of appending
++ *
++ * The driver imports the profiles when the last reference to the open file
++ * is closed, and reports the outcome from close(), so errors from open(),
++ * write() and close() are all reported by this helper.
++ * With @replace the file is opened with O_TRUNC, and an empty @buf (with
++ * @len equal 0) deletes all available profiles.
++ *
++ * Return: 0 on success, -errno of the first failing step otherwise.
++ */
++int __xe_sriov_pf_vgpu_profiles_import(int pf, const void *buf, size_t len, bool replace)
++{
 +	int fd, ret, err;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, replace);
++	if (fd < 0)
++		return fd;
 +
-+	/* nothing is in use yet, so the driver accepts the file opened to replace profiles */
-+	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, true);
-+	igt_assert_fd(fd);
-+
-+	/* the profile is used by the time it is closed, which would delete all profiles */
-+	ret = __xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
++	ret = __xe_sriov_pf_vgpu_profiles_import_write(fd, buf, len);
 +	err = __xe_sriov_pf_vgpu_profiles_import_close(fd);
-+	igt_assert_eq(ret, 0);
-+	igt_assert_eq(err, -EBUSY);
 +
-+	assert_profiles(pf, names, ARRAY_SIZE(names));
-+	assert_profile_applied(pf, &defs[0]);
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[0]);
++	return ret ?: err;
 +}
 +
 +/**
-+ * SUBTEST: switch-profile
-+ * Description: Verify that VFs can be reconfigured by selecting another VGPU
-+ *		profile, including the one that is already selected
++ * __xe_sriov_pf_vgpu_profiles_import_blob - Import VGPU profiles from a blob
++ * @pf: PF device file descriptor
++ * @blob: the blob built using xe_sriov_vgpu_blob helpers
++ * @replace: replace all available profiles instead of appending
++ *
++ * See __xe_sriov_pf_vgpu_profiles_import().
++ *
++ * Return: 0 on success, -errno otherwise.
 + */
-+static void switch_profile(int pf)
++int __xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
++					    bool replace)
 +{
-+	struct xe_vgpu_profile_def defs[2];
-+
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
-+
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	/* VFs not assigned, so they are disabled and reconfigured */
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-+	assert_profile_applied(pf, &defs[0]);
-+
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	/* the same profile again goes through the whole reconfiguration */
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[1]);
++	return __xe_sriov_pf_vgpu_profiles_import(pf, blob->dw, xe_vgpu_blob_size(blob),
++						  replace);
 +}
 +
 +/**
-+ * SUBTEST: select-over-manual-vfs
-+ * Description: Verify that VGPU profile can be selected over manually enabled VFs
++ * xe_sriov_pf_vgpu_profiles_import_blob - Import VGPU profiles from a blob
++ * @pf: PF device file descriptor
++ * @blob: the blob built using xe_sriov_vgpu_blob helpers
++ * @replace: replace all available profiles instead of appending
++ *
++ * A throwing version of __xe_sriov_pf_vgpu_profiles_import_blob().
 + */
-+static void select_over_manual_vfs(int pf)
++void xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
++					   bool replace)
 +{
-+	struct xe_vgpu_profile_def defs[2];
++	int ret = __xe_sriov_pf_vgpu_profiles_import_blob(pf, blob, replace);
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
-+
-+	igt_sriov_enable_vfs(pf, defs[1].num_vfs);
-+	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
-+
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-+	assert_profile_applied(pf, &defs[0]);
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[0]);
++	igt_assert_f(!ret, "VGPU profiles import failed (%s)\n", strerror(-ret));
 +}
 +
 +/**
-+ * SUBTEST: select-from-custom-mode
-+ * Description: Verify that VGPU profile can be selected in the custom mode,
-+ *		and that it releases the resources provisioned manually
++ * __xe_sriov_pf_vgpu_profiles_delete_all - Delete all VGPU profiles
++ * @pf: PF device file descriptor
++ *
++ * Return: 0 on success, -errno otherwise (-EBUSY if any profile is in use).
 + */
-+static void select_from_custom_mode(int pf)
++int __xe_sriov_pf_vgpu_profiles_delete_all(int pf)
 +{
-+	const char *attr = xe_sriov_shared_res_attr_name(XE_SRIOV_SHARED_RES_CONTEXTS, 1);
-+	struct xe_vgpu_profile_def defs[2];
-+	unsigned int last_vf = igt_sriov_get_total_vfs(pf);
-+	unsigned int gt;
-+	uint32_t ctxs;
-+
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
-+
-+	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_CUSTOM);
-+	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-+
-+	/*
-+	 * Provision the last VF, which is not covered by the profile, if possible.
-+	 * Read the quota directly, as the helpers expect that only enabled VFs are provisioned.
-+	 */
-+	xe_for_each_gt(pf, gt) {
-+		igt_assert_eq(__xe_sriov_pf_debugfs_set_u32(pf, last_vf, gt, attr, 64), 0);
-+		igt_assert_eq(__xe_sriov_pf_debugfs_get_u32(pf, last_vf, gt, attr, &ctxs), 0);
-+		igt_assert_eq(ctxs, 64);
-+	}
-+
-+	/* the helpers used to check the profile would notice leftovers in other VFs */
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+	if (last_vf > defs[1].num_vfs)
-+		xe_for_each_gt(pf, gt) {
-+			igt_assert_eq(__xe_sriov_pf_debugfs_get_u32(pf, last_vf, gt, attr, &ctxs),
-+				      0);
-+			igt_assert_eq(ctxs, 0);
-+		}
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[1]);
++	return __xe_sriov_pf_vgpu_profiles_import(pf, NULL, 0, true);
 +}
 +
 +/**
-+ * SUBTEST: select-unknown-profile
-+ * Description: Verify that selecting unknown profile is rejected, and that it
-+ *		doesn't change the current configuration
++ * xe_sriov_pf_vgpu_profiles_delete_all - Delete all VGPU profiles
++ * @pf: PF device file descriptor
++ *
++ * A throwing version of __xe_sriov_pf_vgpu_profiles_delete_all().
 + */
-+static void select_unknown_profile(int pf)
++void xe_sriov_pf_vgpu_profiles_delete_all(int pf)
 +{
-+	struct xe_vgpu_profile_def defs[2];
++	int ret = __xe_sriov_pf_vgpu_profiles_delete_all(pf);
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
-+
-+	/* nothing enabled yet */
-+	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, "igt_unknown"), -EINVAL);
-+	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
-+	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 0);
-+
-+	/* and the working configuration is not disturbed */
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, "igt_unknown"), -EINVAL);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	igt_sriov_disable_vfs(pf);
++	igt_assert_f(!ret, "Failed to delete VGPU profiles (%s)\n", strerror(-ret));
 +}
 +
 +/**
-+ * SUBTEST: select-invalid-mode-names
-+ * Description: Verify that invalid provisioning mode names are rejected
++ * xe_sriov_pf_vgpu_profiles_info - Read the VGPU profiles details
++ * @pf: PF device file descriptor
++ *
++ * Return: newly allocated text from the profiles_info attribute, which the
++ * caller must free(). Asserts on failure.
 + */
-+static void select_invalid_mode_names(int pf)
++char *xe_sriov_pf_vgpu_profiles_info(int pf)
 +{
-+	static const char * const invalid[] = {
-+		"\n",
-+		"igt_unknown",
-+		"IGT_VGPU_1",		/* names are case sensitive */
-+		PROFILE_1VF " ",
-+		PROFILE_1VF "\n" PROFILE_MULTI,
-+		"A234567890123456",	/* 16 characters */
-+		"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-+		"profile",
-+		"-",
-+	};
-+	struct xe_vgpu_profile_def defs[2];
++	char *info;
++	int dirfd;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	dirfd = igt_debugfs_dir(pf);
++	igt_assert_fd(dirfd);
++	info = igt_sysfs_get(dirfd, PROFILES_INFO);
++	close(dirfd);
++	igt_assert(info);
 +
-+	for (unsigned int i = 0; i < ARRAY_SIZE(invalid); i++) {
-+		igt_debug("mode name: '%s'\n", invalid[i]);
-+		igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, invalid[i]), -EINVAL);
-+		assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
-+		igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 0);
-+	}
-+
-+	/* a name followed by a newline is fine, as echo adds it */
-+	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF "\n"), 0);
-+	assert_profile_applied(pf, &defs[0]);
-+	igt_sriov_disable_vfs(pf);
++	return info;
 +}
 +
 +/**
-+ * SUBTEST: auto-mode-refused-while-profile-active
-+ * Description: Verify that VGPU profile can't be dropped by switching to the
-+ *		auto mode while VFs are enabled
++ * xe_sriov_pf_vgpu_profiles_count - Get the number of available VGPU profiles
++ * @pf: PF device file descriptor
++ *
++ * Return: the number of profiles reported by profiles_info.
 + */
-+static void auto_mode_refused_while_profile_active(int pf)
++int xe_sriov_pf_vgpu_profiles_count(int pf)
 +{
-+	struct xe_vgpu_profile_def defs[2];
++	char *info = xe_sriov_pf_vgpu_profiles_info(pf);
++	unsigned int count;
++	int ret;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	ret = sscanf(info, "Number of profiles: %u", &count);
++	igt_assert_f(ret == 1, "Unexpected profiles_info format:\n%s\n", info);
++	free(info);
 +
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO), -EBUSY);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[1]);
++	return count;
 +}
 +
 +/**
-+ * SUBTEST: custom-mode-while-profile-active
-+ * Description: Verify that the custom mode can be selected while VFs are
-+ *		enabled using VGPU profile, that the profile is then not in use,
-+ *		and that VFs resources are kept when VFs are disabled
++ * __xe_sriov_pf_provisioning_mode_read - Read the available provisioning modes
++ * @pf: PF device file descriptor
++ * @choice: where to store the parsed modes
++ *
++ * The modes always include "auto" and "custom", followed by names of all
++ * available VGPU profiles. The active mode is marked as selected.
++ *
++ * The result is limited by the size of &struct igt_sysfs_choice, which can
++ * hold the maximum number of VGPU profiles.
++ *
++ * Return: 0 on success, negative error code otherwise.
 + */
-+static void custom_mode_while_profile_active(int pf)
++int __xe_sriov_pf_provisioning_mode_read(int pf, struct igt_sysfs_choice *choice)
 +{
-+	struct xe_vgpu_profile_def defs[2];
-+	struct xe_sriov_provisioned_range *ranges;
-+	enum xe_sriov_shared_res res;
-+	unsigned int gt;
++	int dirfd, ret;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	dirfd = igt_debugfs_dir(pf);
++	igt_assert_fd(dirfd);
++	ret = igt_sysfs_choice_read(dirfd, PROVISIONING_MODE, choice);
++	close(dirfd);
 +
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	/* unlike the auto mode, the custom mode is allowed while VFs are enabled */
-+	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_CUSTOM);
-+	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-+	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), defs[1].num_vfs);
-+
-+	/* the profile is not in use anymore, so profiles can be deleted */
-+	xe_sriov_pf_vgpu_profiles_delete_all(pf);
-+	assert_profiles(pf, NULL, 0);
-+
-+	/* VFs resources are not released in the custom mode ... */
-+	igt_sriov_disable_vfs(pf);
-+	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-+	xe_for_each_gt(pf, gt)
-+		xe_sriov_for_each_provisionable_shared_res(res, pf, gt)
-+			igt_assert_eq(xe_sriov_pf_debugfs_read_check_ranges(pf, res, gt, &ranges,
-+									    defs[1].num_vfs), 0);
-+
-+	/* ... but they are, when back to the auto mode */
-+	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO);
-+	xe_for_each_gt(pf, gt)
-+		xe_sriov_for_each_provisionable_shared_res(res, pf, gt)
-+			igt_assert_eq(xe_sriov_pf_debugfs_read_check_ranges(pf, res, gt, &ranges,
-+									    0), 0);
++	return ret;
 +}
 +
 +/**
-+ * SUBTEST: numvfs-change-refused-while-profile-active
-+ * Description: Verify that the number of VFs can't be changed manually while
-+ *		VFs are enabled using VGPU profile
++ * xe_sriov_pf_provisioning_mode_active - Get the active provisioning mode
++ * @pf: PF device file descriptor
++ * @choice: storage for the parsed modes, it owns the returned string
++ *
++ * Return: name of the active mode (auto, custom or the VGPU profile name),
++ * valid as long as @choice is. Asserts on failure.
 + */
-+static void numvfs_change_refused_while_profile_active(int pf)
++const char *xe_sriov_pf_provisioning_mode_active(int pf, struct igt_sysfs_choice *choice)
 +{
-+	struct xe_vgpu_profile_def defs[2];
-+	int sysfs, ret;
++	const char *active;
 +
-+	/* changing the number of VFs to a different one needs at least 2 VFs */
-+	igt_require(igt_sriov_get_total_vfs(pf) >= 2);
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	igt_assert_eq(__xe_sriov_pf_provisioning_mode_read(pf, choice), 0);
++	active = igt_sysfs_choice_selected(choice);
++	igt_assert(active);
 +
-+	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+
-+	sysfs = igt_sysfs_open(pf);
-+	igt_assert_fd(sysfs);
-+	ret = igt_sysfs_printf(sysfs, "device/sriov_numvfs", "%u", 1);
-+	close(sysfs);
-+	igt_assert_eq(ret, -EBUSY);
-+	assert_profile_applied(pf, &defs[1]);
-+
-+	igt_sriov_disable_vfs(pf);
-+	assert_profile_released(pf, &defs[1]);
++	return active;
 +}
 +
 +/**
-+ * SUBTEST: profile-enable-disable-cycles
-+ * Description: Verify that VGPU profile can be repeatedly enabled and disabled
++ * xe_sriov_pf_vgpu_profile_exists - Check if the VGPU profile is available
++ * @pf: PF device file descriptor
++ * @name: profile name
++ *
++ * Return: true if @name is listed among available provisioning modes.
 + */
-+static void profile_enable_disable_cycles(int pf)
++bool xe_sriov_pf_vgpu_profile_exists(int pf, const char *name)
 +{
-+	struct xe_vgpu_profile_def defs[2];
++	struct igt_sysfs_choice choice;
 +
-+	reset_state(pf);
-+	init_two_profiles(pf, defs);
++	igt_assert_eq(__xe_sriov_pf_provisioning_mode_read(pf, &choice), 0);
 +
-+	for (unsigned int i = 0; i < PROFILE_CYCLES; i++) {
-+		xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-+		assert_profile_applied(pf, &defs[1]);
-+		igt_sriov_disable_vfs(pf);
-+		assert_profile_released(pf, &defs[1]);
-+
-+		xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-+		assert_profile_applied(pf, &defs[0]);
-+		igt_sriov_disable_vfs(pf);
-+		assert_profile_released(pf, &defs[0]);
-+	}
++	return igt_sysfs_choice_find(&choice, name) >= 0;
 +}
 +
- static bool extended_scope;
- 
- static int opts_handler(int opt, int opt_index, void *data)
-@@ -1230,6 +1590,58 @@ int igt_main_args("", long_opts, help_str, opts_handler, NULL)
- 	igt_subtest("provision-profile-vf-probe")
- 		profile_vf_probe(pf);
- 
-+	igt_describe("Verify that VGPU profile used by VFs can't be replaced or deleted");
-+	igt_subtest("profile-in-use-protected")
-+		profile_in_use_protected(pf);
++/**
++ * __xe_sriov_pf_provisioning_mode_set - Select the provisioning mode or profile
++ * @pf: PF device file descriptor
++ * @mode: "auto", "custom" or the name of a VGPU profile
++ *
++ * Selecting a VGPU profile disables any enabled VFs (if not assigned) and
++ * enables the number of VFs defined by the profile, provisioned accordingly.
++ *
++ * Return: 0 on success, -errno otherwise.
++ */
++int __xe_sriov_pf_provisioning_mode_set(int pf, const char *mode)
++{
++	int dirfd, ret;
++	size_t len = strlen(mode);
 +
-+	igt_describe("Verify that VGPU profiles are not replaced nor deleted by the import opened "
-+		     "when no profile was in use, if one is selected before it is closed");
-+	igt_subtest("profile-in-use-after-import-open")
-+		profile_in_use_after_import_open(pf);
++	dirfd = igt_debugfs_dir(pf);
++	igt_assert_fd(dirfd);
++	ret = igt_sysfs_write(dirfd, PROVISIONING_MODE, mode, len);
++	close(dirfd);
 +
-+	igt_describe("Verify that VFs can be reconfigured by selecting another VGPU profile, "
-+		     "including the one that is already selected");
-+	igt_subtest("switch-profile")
-+		switch_profile(pf);
++	if (ret < 0)
++		return ret;
 +
-+	igt_describe("Verify that VGPU profile can be selected over manually enabled VFs");
-+	igt_subtest("select-over-manual-vfs")
-+		select_over_manual_vfs(pf);
++	return ret == (int)len ? 0 : -EIO;
++}
 +
-+	igt_describe("Verify that VGPU profile can be selected in the custom mode, and that it "
-+		     "releases the resources provisioned manually");
-+	igt_subtest("select-from-custom-mode")
-+		select_from_custom_mode(pf);
++/**
++ * xe_sriov_pf_provisioning_mode_set - Select the provisioning mode or profile
++ * @pf: PF device file descriptor
++ * @mode: "auto", "custom" or the name of a VGPU profile
++ *
++ * A throwing version of __xe_sriov_pf_provisioning_mode_set().
++ */
++void xe_sriov_pf_provisioning_mode_set(int pf, const char *mode)
++{
++	int ret = __xe_sriov_pf_provisioning_mode_set(pf, mode);
 +
-+	igt_describe("Verify that selecting unknown profile is rejected, and that it doesn't change "
-+		     "the current configuration");
-+	igt_subtest("select-unknown-profile")
-+		select_unknown_profile(pf);
++	igt_assert_f(!ret, "Failed to select provisioning mode '%s' (%s)\n",
++		     mode, strerror(-ret));
++}
+diff --git a/lib/xe/xe_sriov_vgpu_profiles.h b/lib/xe/xe_sriov_vgpu_profiles.h
+new file mode 100644
+index 000000000..293abbd67
+--- /dev/null
++++ b/lib/xe/xe_sriov_vgpu_profiles.h
+@@ -0,0 +1,41 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright © 2026 Intel Corporation
++ */
 +
-+	igt_describe("Verify that invalid provisioning mode names are rejected");
-+	igt_subtest("select-invalid-mode-names")
-+		select_invalid_mode_names(pf);
++#ifndef __XE_SRIOV_VGPU_PROFILES_H__
++#define __XE_SRIOV_VGPU_PROFILES_H__
 +
-+	igt_describe("Verify that VGPU profile can't be dropped by switching to the auto mode while "
-+		     "VFs are enabled");
-+	igt_subtest("auto-mode-refused-while-profile-active")
-+		auto_mode_refused_while_profile_active(pf);
++#include <stdbool.h>
++#include <stddef.h>
 +
-+	igt_describe("Verify that the custom mode can be selected while VFs are enabled using VGPU "
-+		     "profile, that the profile is then not in use, and that VFs resources are kept "
-+		     "when VFs are disabled");
-+	igt_subtest("custom-mode-while-profile-active")
-+		custom_mode_while_profile_active(pf);
++/* Provisioning modes always available, VGPU profile names are the other ones */
++#define XE_SRIOV_PF_MODE_AUTO	"auto"
++#define XE_SRIOV_PF_MODE_CUSTOM	"custom"
 +
-+	igt_describe("Verify that the number of VFs can't be changed manually while VFs are enabled "
-+		     "using VGPU profile");
-+	igt_subtest("numvfs-change-refused-while-profile-active")
-+		numvfs_change_refused_while_profile_active(pf);
++struct igt_sysfs_choice;
++struct xe_vgpu_blob;
 +
-+	igt_describe("Verify that VGPU profile can be repeatedly enabled and disabled");
-+	igt_subtest("profile-enable-disable-cycles")
-+		profile_enable_disable_cycles(pf);
++bool xe_sriov_pf_vgpu_profiles_supported(int pf);
 +
- 	igt_fixture() {
- 		restore_defaults(pf);
- 		if (autoprobe)
++int __xe_sriov_pf_vgpu_profiles_import_open(int pf, bool replace);
++int __xe_sriov_pf_vgpu_profiles_import_write(int fd, const void *buf, size_t len);
++int __xe_sriov_pf_vgpu_profiles_import_close(int fd);
++int __xe_sriov_pf_vgpu_profiles_import(int pf, const void *buf, size_t len, bool replace);
++int __xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
++					    bool replace);
++void xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
++					   bool replace);
++int __xe_sriov_pf_vgpu_profiles_delete_all(int pf);
++void xe_sriov_pf_vgpu_profiles_delete_all(int pf);
++
++char *xe_sriov_pf_vgpu_profiles_info(int pf);
++int xe_sriov_pf_vgpu_profiles_count(int pf);
++bool xe_sriov_pf_vgpu_profile_exists(int pf, const char *name);
++
++int __xe_sriov_pf_provisioning_mode_read(int pf, struct igt_sysfs_choice *choice);
++const char *xe_sriov_pf_provisioning_mode_active(int pf, struct igt_sysfs_choice *choice);
++int __xe_sriov_pf_provisioning_mode_set(int pf, const char *mode);
++void xe_sriov_pf_provisioning_mode_set(int pf, const char *mode);
++
++#endif /* __XE_SRIOV_VGPU_PROFILES_H__ */
 -- 
 2.53.0
 
