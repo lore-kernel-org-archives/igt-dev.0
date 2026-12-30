@@ -2,28 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2430606A31F
-	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 07:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25053606A335
+	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 07:58:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMQxJ9jf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C6F310E269;
-	Wed, 30 Dec 2026 07:44:28 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 15D0A10E269;
- Wed, 30 Dec 2026 07:43:18 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8485427348798098229=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id CFD4710E14F;
+	Wed, 30 Dec 2026 07:58:23 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B96A010E090
+ for <igt-dev@lists.freedesktop.org>; Wed, 30 Dec 2026 07:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798617431; x=1830153431;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=B7HvNJ1QRK/Kvlzh370469G8uEjssJwWRUYX4pI6RQw=;
+ b=FMQxJ9jfId8emnKJnB0zLMpv1PvWFr31dhTteqjzlvytmUYK+3rhkncH
+ jm1UF47Fot06rwuiXrC7Dmm5+swJHTRjk7bs2Sdwvs7TUkDnfGJZWx3qT
+ QLUOrO90c0l4B9ZNX07Z+0CLxCMGFaHmrqUGLZwL4jvJmx5DagLsITyvV
+ BNNTdXT0Xqhiy1/cq8QgaZUlUoffhsPzm+LnUX4U6GDXuHEx811uBNyZB
+ ouuMH8WigcKQfzYKEAe1keY6xku2Xb7hVWSzF/WaZXbYDTJMGOs4ZGTy7
+ deSOnldSDsOq5TBAuH+Vefe9dNwz9Jox7CeiKzVgsejTCkgK6YuIEs0iY w==;
+X-CSE-ConnectionGUID: sy/QGWCvRsCw5dfDk2SCWA==
+X-CSE-MsgGUID: DsJUZnf4STeWdj7mqgbj1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7476555"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7476555"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 23:57:11 -0800
+X-CSE-ConnectionGUID: N1+S6/uwQkKe6iFlGe0fNQ==
+X-CSE-MsgGUID: dkUHTKuYRlWeY+BlmCYxEg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; d="scan'208";a="17300483"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.56])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Dec 2026 23:57:11 -0800
+Date: Wed, 30 Dec 2026 08:57:08 +0100
+From: Zbigniew =?utf-8?Q?Kempczy=C5=84ski?= <zbigniew.kempczynski@intel.com>
+To: Jan Maslak <jan.maslak@intel.com>
+Cc: igt-dev@lists.freedesktop.org
+Subject: Re: [PATCH i-g-t 1/7] lib/rendercopy: Fix stencil buffer and
+ WM_HZ_OP packet lengths
+Message-ID: <e5j7md34c6kevnhfxqpx3apzvefccaqhz3j4t2eewo2yaxohnk@qfsces4yrn25>
+References: <20261221125514.3986729-1-jan.maslak@intel.com>
+ <20261221125514.3986729-2-jan.maslak@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_tests/kms=5Fplane=3A_Acce?=
- =?utf-8?q?pt_odd_height/vertical_pan_on_display_ver_35+?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Arun R Murthy" <arun.r.murthy@intel.com>
-Cc: igt-dev@lists.freedesktop.org
-Date: Wed, 30 Dec 2026 07:43:18 -0000
-Message-ID: <179861659808.72494.2366252176840859696@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261230065553.650283-1-arun.r.murthy@intel.com>
-In-Reply-To: <20261230065553.650283-1-arun.r.murthy@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261221125514.3986729-2-jan.maslak@intel.com>
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,180 +65,116 @@ List-Post: <mailto:igt-dev@lists.freedesktop.org>
 List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: igt-dev@lists.freedesktop.org
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8485427348798098229==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, Dec 21, 2026 at 01:55:07PM +0100, Jan Maslak wrote:
+> Gen12+ expects an 8-dword 3DSTATE_STENCIL_BUFFER with SURFTYPE_NULL when
+> unused, and Gen12.5 expects a 6-dword 3DSTATE_WM_HZ_OP. Select those
+> packets instead of the 5-dword Gen9 ones, use ibb->devid consistently,
+> and assert that commands do not overwrite the state area.
 
-== Series Details ==
+Reviewed-by: Zbigniew Kempczyński <zbigniew.kempczynski@intel.com>
 
-Series: tests/kms_plane: Accept odd height/vertical pan on display ver 35+
-URL   : https://patchwork.freedesktop.org/series/182976/
-State : success
+--
+Zbigniew
 
-== Summary ==
-
-CI Bug Log - changes from IGT_9266 -> IGTPW_16400
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in IGTPW_16400 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-#### Possible fixes ####
-
-  * igt@i915_selftest@live@sanitycheck:
-    - fi-kbl-7567u:       [DMESG-WARN][3] ([i915#13735]) -> [PASS][4] +79 other tests pass
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
-
-  * igt@kms_busy@basic@flip:
-    - fi-kbl-7567u:       [DMESG-WARN][5] ([i915#13735] / [i915#180]) -> [PASS][6]
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@kms_busy@basic@flip.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@kms_busy@basic@flip.html
-
-  * igt@kms_pm_rpm@basic-pci-d3-state:
-    - fi-kbl-7567u:       [DMESG-WARN][7] ([i915#13735] / [i915#15673] / [i915#180]) -> [PASS][8] +52 other tests pass
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
-  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
-  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
-
-
-Build changes
--------------
-
-  * CI: CI-20190529 -> None
-  * IGT: IGT_9266 -> IGTPW_16400
-  * Linux: CI_DRM_19818 -> CI_DRM_19820
-
-  CI-20190529: 20190529
-  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux
-  CI_DRM_19820: ee89601411aada50ea396c8b3e67f9d7988f8787 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGTPW_16400: 16400
-  IGT_9266: 9266
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/index.html
-
---===============8485427348798098229==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>tests/kms_plane: Accept odd height/vertical pan on display ver 35+</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182976/">https://patchwork.freedesktop.org/series/182976/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from IGT_9266 -&gt; IGTPW_16400</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in IGTPW_16400 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live@sanitycheck:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> +79 other tests pass</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_busy@basic@flip:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a></li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGT_9266/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/IGTPW_16400/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> +52 other tests pass</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>CI: CI-20190529 -&gt; None</li>
-<li>IGT: IGT_9266 -&gt; IGTPW_16400</li>
-<li>Linux: CI_DRM_19818 -&gt; CI_DRM_19820</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  CI_DRM_19820: ee89601411aada50ea396c8b3e67f9d7988f8787 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGTPW_16400: 16400<br />
-  IGT_9266: 9266</p>
-
-</body>
-</html>
-
---===============8485427348798098229==--
+> 
+> Signed-off-by: Jan Maslak <jan.maslak@intel.com>
+> ---
+>  lib/rendercopy_gen9.c | 26 ++++++++++++++++++--------
+>  1 file changed, 18 insertions(+), 8 deletions(-)
+> 
+> diff --git a/lib/rendercopy_gen9.c b/lib/rendercopy_gen9.c
+> index d3f793fcc3..51d28588f7 100644
+> --- a/lib/rendercopy_gen9.c
+> +++ b/lib/rendercopy_gen9.c
+> @@ -933,8 +933,10 @@ gen9_emit_ds(struct intel_bb *ibb) {
+>  
+>  static void
+>  gen8_emit_wm_hz_op(struct intel_bb *ibb) {
+> -	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
+> +	if (intel_gen(ibb->devid) >= 20) {
+>  		igt_genxml_emit(ibb, GFX20_3DSTATE_WM_HZ_OP, hz) { }
+> +	} else if (intel_graphics_ver(ibb->devid) >= IP_VER(12, 50)) {
+> +		igt_genxml_emit(ibb, GFX125_3DSTATE_WM_HZ_OP, hz) { }
+>  	} else {
+>  		igt_genxml_emit(ibb, GFX9_3DSTATE_WM_HZ_OP, hz) { }
+>  	}
+> @@ -996,7 +998,7 @@ gen8_emit_ps(struct intel_bb *ibb, uint32_t kernel, bool fast_clear) {
+>  		cps.MOCS = intel_get_wb_mocs(ibb->fd);
+>  	}
+>  
+> -	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
+> +	if (intel_gen(ibb->devid) >= 20) {
+>  		igt_genxml_emit(ibb, GFX20_3DSTATE_PS, ps) {
+>  			ps.KernelStartPointer0 = kernel;
+>  			ps.Kernel0Enable = true;
+> @@ -1024,7 +1026,7 @@ gen8_emit_ps(struct intel_bb *ibb, uint32_t kernel, bool fast_clear) {
+>  		blend.HasWriteableRT = true;
+>  	}
+>  
+> -	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
+> +	if (intel_gen(ibb->devid) >= 20) {
+>  		igt_genxml_emit(ibb, GFX20_3DSTATE_PS_EXTRA, extra) {
+>  			extra.PixelShaderValid = true;
+>  		}
+> @@ -1047,7 +1049,7 @@ gen9_emit_depth(struct intel_bb *ibb)
+>  		igt_genxml_emit(ibb, GFX20_3DSTATE_DEPTH_BUFFER, db) {
+>  			db.MOCS = mocs;
+>  		}
+> -	} else if (HAS_4TILE(ibb->devid)) {
+> +	} else if (intel_graphics_ver(ibb->devid) >= IP_VER(12, 50)) {
+>  		igt_genxml_emit(ibb, GFX125_3DSTATE_DEPTH_BUFFER, db) {
+>  			db.MOCS = mocs;
+>  		}
+> @@ -1061,14 +1063,21 @@ gen9_emit_depth(struct intel_bb *ibb)
+>  		hdb.MOCS = mocs;
+>  	}
+>  
+> -	igt_genxml_emit(ibb, GFX9_3DSTATE_STENCIL_BUFFER, sb) {
+> -		sb.MOCS = mocs;
+> +	if (intel_gen(ibb->devid) >= 12) {
+> +		igt_genxml_emit(ibb, GFX12_3DSTATE_STENCIL_BUFFER, sb) {
+> +			sb.SurfaceType = GFX12_SURFTYPE_NULL;
+> +			sb.MOCS = mocs;
+> +		}
+> +	} else {
+> +		igt_genxml_emit(ibb, GFX9_3DSTATE_STENCIL_BUFFER, sb) {
+> +			sb.MOCS = mocs;
+> +		}
+>  	}
+>  }
+>  
+>  static void
+>  gen7_emit_clear(struct intel_bb *ibb) {
+> -	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20)
+> +	if (intel_gen(ibb->devid) >= 20)
+>  		return;
+>  
+>  	igt_genxml_emit(ibb, GFX9_3DSTATE_CLEAR_PARAMS, cp) {
+> @@ -1079,7 +1088,7 @@ gen7_emit_clear(struct intel_bb *ibb) {
+>  static void
+>  gen6_emit_drawing_rectangle(struct intel_bb *ibb, const struct intel_buf *dst)
+>  {
+> -	if (intel_gen(intel_get_drm_devid(ibb->fd)) >= 20) {
+> +	if (intel_gen(ibb->devid) >= 20) {
+>  		igt_genxml_emit(ibb, GFX20_3DSTATE_DRAWING_RECTANGLE_FAST, dr) {
+>  			dr.ClippedDrawingRectangleXMax = intel_buf_width(dst) - 1;
+>  			dr.ClippedDrawingRectangleYMax = intel_buf_height(dst) - 1;
+> @@ -1338,6 +1347,7 @@ void _gen9_render_op(struct intel_bb *ibb,
+>  		gen12_emit_pxp_state(ibb, false, pxp_scratch_offset);
+>  
+>  	intel_bb_emit_bbe(ibb);
+> +	igt_assert_lte(intel_bb_offset(ibb), (uint32_t)BATCH_STATE_SPLIT);
+>  	intel_bb_exec(ibb, intel_bb_offset(ibb),
+>  		      I915_EXEC_RENDER | I915_EXEC_NO_RELOC, false);
+>  	dump_batch(ibb);
+> -- 
+> 2.43.0
+> 
