@@ -2,159 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28CA606A31F
-	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 09:51:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3725B606A31F
+	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 09:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JohT2ZqT
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NyzQDQJD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5984C10E05E;
-	Wed, 30 Dec 2026 09:51:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5907510E05E
- for <igt-dev@lists.freedesktop.org>; Wed, 30 Dec 2026 09:50:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D92CC10E08A;
+	Wed, 30 Dec 2026 09:59:12 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 862D310E08A
+ for <igt-dev@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798624214; x=1830160214;
+ t=1798624680; x=1830160680;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=IwCk6gxSsbl+uEPAgZK/LKkRIf8DtMvvRrQ+kvNa7jc=;
- b=JohT2ZqT1hZrJ7KE+PoGvQCempKel+9Z58a1oSMWOm+f42UbdsuGzj9f
- dEgyvSRJwDk4oLKlVmV1wuCUGAhVVfCfjtk6YyglY+v3EpXckjMwnN8p3
- pWulr8U9i5lcKRLFV8C9dCSrQkKBvbd6rDg0lnjy3DNQenxIxRuVXTbdn
- h5jtwrxmEhi/pd5tN1RC5ZQvVu5SZc8CEvCzehWPaEPxhyhmy5C8/WQ6O
- +ShnpR5p2IoDGt4dfTczktKBhegI78s/V0dC0qv5NjwLoPd17lLM92zdC
- BiFwpXGBkjdE/LMKv7/a4mTlxGrKBUwpCNN+oTaDfYjnCH1d/bGwUc3Y1 Q==;
-X-CSE-ConnectionGUID: aEItDjuzQfSqCwtu8vcMog==
-X-CSE-MsgGUID: pHTQNle8QxmCielWnc4zbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7438805"
+ bh=KH2HDsP/TWS+gsXALYTv4IDAekYt64HN/dDbJ56wqDA=;
+ b=NyzQDQJDLAANxK+n9Gbl3qnyUdXBcto24Y6ZbnoLaaO+RZouznNdbGAm
+ hCrDwRg4IYeXUr/ADXgUQD1H+3Ptu+rYaFKpIK090XQWneF0mk86EWijb
+ VpDSd6Jr9LmiswGQ3+Ik1HrognUC0zGixCSHwDZQ9IZr1qiTtNJBSa3nv
+ URwGoVb5a0QpX1njBzGhsDR1+ZB+GTk0Z4iJJjhNTs1+0YOGdQ9w5fuF1
+ t37F4mev45lgo90f4Yj4IJiKk1UP3zct59ia9xegaxiOlr3eHpAu/zf5V
+ jPHcGadwRfr5HD18jENX7pyRDZL9xaYjasRtf9c85P80LBgVQ3zyz8nBr A==;
+X-CSE-ConnectionGUID: 737s1GKnTxS9aSpTBgSFfg==
+X-CSE-MsgGUID: 9K8DKdwUQiCGscLrhCkrKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7457640"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7438805"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 01:50:14 -0800
-X-CSE-ConnectionGUID: IbZr58gDRcS310dpnZnqLw==
-X-CSE-MsgGUID: xLXKhsz1SBux1zZKzBewtA==
+   d="scan'208";a="7457640"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 01:58:00 -0800
+X-CSE-ConnectionGUID: p1Ia+0FsS0WsO5bi2PaMpg==
+X-CSE-MsgGUID: EEyygxaGSNeD3aT7mLjbvg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="21359206"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 01:50:13 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20703232"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 01:58:00 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 01:50:12 -0800
+ 15.2.2562.58; Wed, 30 Dec 2026 01:57:59 -0800
 Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 01:50:12 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.51) by
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 01:57:59 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.54) by
  edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 01:50:12 -0800
+ 15.2.2562.58; Wed, 30 Dec 2026 01:57:59 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NonaWCYVhR2FoxVB2VIJAwl1eKQkOjixA8XaeHmyiphz2jvuVVfQ/AQGkgUbI+unZt0cOCN+PzEmYAT+pb6oT3IATkNkp02RaqwraThCGQj7SLej2c6BVme9dCIDalhDmembF9tJCOW6x08aFGrTA/hfitil3g6yZKjGRa7z6A0BhVmLkSrcp+aCOuiOIKE0QQY5/DjdIdjmEn0j/oJ2RId1Fhhe5DNSw3yFJxVNsr13gAGq0BwmWRJsMVjZzJFdaaUxvESrBNQ0riSN0ICBoG/DsOiiSgtyeVzNoN/pLM2Wu0VrhcgMcDhyePHQ9fQtyQAEsooDSYd5D5FZcX0LRQ==
+ b=utFlr/eRzU90dzpSSUu0azuPYMkxPCN7vwsSvvw1Od02gxTeGOsJ/quX/xVuXjqc8ICzzfZ9smnAIyirXVsr384pXTYfqtYHkUGM7siPImDlVIrwNx8K7M8cL96GXAU0+O98yXTVQkR8hTJdk56S0satDHoY8e+YtaTy677wrm1FNgHYKIC5XFYBQuT0wDGkuC1y3iHSOyZVRUU+CYw7I8F1yHZJtdK+g3gI6HJDcS1bEaYl/S5Fp/LC+FIIwKWzyqIrDkrGySSGcfp/Jazhpm9h/WpXOdxKPU2BlVJUmiAZAPnSIjXaGvwdlBpHPJl/EUTbAeouDLoHMwWTvxU3jA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IwCk6gxSsbl+uEPAgZK/LKkRIf8DtMvvRrQ+kvNa7jc=;
- b=kLZQczNdHPpmtIUudDrZRVvOWpaAChtjZ0zHjp2kg1ckOIq+HIryhImIXIfIo6QVHX6YqwDKr6ox1P9YMxVGL7xcNZxyhFVwMiZ63HZhfPGJQFDBOT9+Unqplq2Xm0UADUM2MlpsO1joQEYxc8R2gwaWYDKBTKQWibaD/ic3hf6LCqIOt5uDxW3CEsqdQUYbvhGlMWCl1yqmPJN+V/g2hTZu7TJso4rdDRt80MlJmPeqL7BwjJ2OwNZxJi7/6zXkf4XO75bzFHRHoeaMuUASD3YkxuapYLqMxAzLDosY+sRh+IiOWvz8xkL2+M7SAje8qus8TB/g0aT8kxor46ogqw==
+ bh=KH2HDsP/TWS+gsXALYTv4IDAekYt64HN/dDbJ56wqDA=;
+ b=QTBa8bhUldn/9nkFoica7rqZmX1HssPule99oZjliuCdNjS9LgwtYv1UqA4n9xamjInMmGVZAG6ucT1A8K97xQY2YHyRIwHg3hcpjupWYH9SuJzFEvmDYbDG73/Gqg+88VFOGaDGLCjFQaRa71A8QUVqHAVSny0fZfMkuV/R3eeHWDSWSmg0FbsF7ZMYBoWjACl+VT+u6ue7arGeo/UnAxFWFMP1fQ3tACh2WOha3SSZgoOAluSPDp9hynIz1g27RoVy5gl9PqEW0cv3jhrYmQDqh12V1UmuXiGr3UKEn2cM7PMbSVLzpijwn1Hpe+hXO6GxM1gFTuk+aPdaxOvrcw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by CH8PR11MB280672.namprd11.prod.outlook.com (2603:10b6:610:32d::5)
+ by IA4PR11MB8961.namprd11.prod.outlook.com (2603:10b6:208:56e::10)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
- 2026 09:50:09 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 09:57:54 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
- 09:50:08 +0000
-Date: Wed, 30 Dec 2026 10:50:04 +0100
+ 09:57:54 +0000
+Date: Wed, 30 Dec 2026 10:57:48 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 CC: <igt-dev@lists.freedesktop.org>, Adam Miszczak
  <adam.miszczak@linux.intel.com>, Kamil Konieczny
  <kamil.konieczny@linux.intel.com>, Lukasz Laguna <lukasz.laguna@intel.com>
-Subject: Re: [PATCH i-g-t v2 2/9] lib/xe/xe_sriov_vgpu_blob: Add VGPU
- profiles blob builder
-Message-ID: <20261230095004.thybysnzuzvencuq@intel.com>
+Subject: Re: [PATCH i-g-t v2 3/9] lib/xe/xe_sriov_vgpu_profiles: Add PF VGPU
+ profiles debugfs helpers
+Message-ID: <20261230095748.cjws5eo2pvs43qy4@intel.com>
 References: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
- <20261229161920.209569-3-marcin.bernatowicz@linux.intel.com>
+ <20261229161920.209569-4-marcin.bernatowicz@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229161920.209569-3-marcin.bernatowicz@linux.intel.com>
-X-ClientProxiedBy: TLZP290CA0003.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::17) To PH8PR11MB8039.namprd11.prod.outlook.com
+In-Reply-To: <20261229161920.209569-4-marcin.bernatowicz@linux.intel.com>
+X-ClientProxiedBy: TL0P290CA0010.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::14) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CH8PR11MB280672:EE_
-X-MS-Office365-Filtering-Correlation-Id: a349b7af-b96e-4088-1fcf-08df665a4a37
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|IA4PR11MB8961:EE_
+X-MS-Office365-Filtering-Correlation-Id: 62cb26a5-1dfa-44a1-0707-08df665b5f60
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|376014|1800799024|261223233116899003|18002099003|22082099003|10067099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|261021133027099003|261026135527099003|261022105027099003|261022115727099003|261026121527099003|261026140227099003|261022075727099003|261026130827099003|261009223027099003|261022113327099003|261028144727099003|261102123227099003|6133799003|4143699003|5023799004|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: r2hXbh54o8Toyc8DMcC95BLJhbUS1lwyNaD/j3sQ8I5IVtDlb79LA2/yVO2X5BgqO8SHVPoTfBcYKUXNOA7C/mLZmfgwrysEpLu0L7JY6NZEp8ZVwS7af1oAN2jWpSfqcwPxH02F5LI/mEoLqz6uNraNcj2Sjbw+Z8qzI7olcaBLRkY7ZTbAT5+BSKy71hUjcF2t3v5jUqxelXircMBOsN5L63l6mm8d7JgNEJC9vKi71YMHweO1o1E/VAHGclTbfCPZAsdN5EOPa5mg/v4xP1Jot2vH373YRhiAM5giBLn1NE8TMNcstHHVvTn1MTztDtJRuRE5EGuFtVZyj1w7e/QX/AAumVdz7jd4i5LJHXDCGLZAcYhAKtG8u+bzh/h5dbUqR1anYtTE+6ImkTklA7pXscpMcAZdsB0NBK1xBWtPK/SSkvljzp0S3h6XVHFvbecW7eoVJ/WhCdS2Mtm3ZxuZ35+cbec1mRnw1f4XUVF4lNM/zCD4kju5M3Fmqd7ZT+wYy59SPWeBIycd5YoTbPGOZHWxei/e/LlvRjslvLCmr4D23p/DZCiQne5mVAecty1EMxeC0Veo1kWqFe/KDakD+xrQSq2GfYsn0mhS5yZnR4iWVzllrBLm86RgRSCEAepOSIBHGVo9MmGYJvwpymKLGVkI1mH5z4biVIehMjU=
+ ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261021123027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|6133799003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: QYIqi9lQhNCNbMPn4aaMb+1bJnCPQgZZuf3kCat4iIvKiiV5gR4Hf6XakE7sF5qIjEOq5v8HvMbRVlaXjdFmI2r+TjxweAhkDuWPF2JUnuQNO5dTrbYSlgl2WUrSk22c+OoNuq1SgfGBerK5dPaBlO1r+/vHkZjQpvi1Ox5bjRtOnKwHMtXbRlJtMpPnG8rcI4On8LM4DP4Z+NeMwnsQ8RUdwqkj6m9UE7nULY8MISC+DIk56fV/k33uGsVVVhjz+o6RUejdO3b6Ic5jv+u8uHZOHw0dw1z/VKjBmueJgqVTJLyGNKTTCSyxKysHR0w4G32bZh56U+iERbQqy0cWAC0Zs/HYk3Ew8W9vLXy4C5pG+JHnADjP4mohgUk6gC4yKdm46vDktvfuN/mS0MvL/s2+NjNsoKKqlM685sUShjqs7+jfwf/dBsaetzGtIsccGEVataFfqlx48Wiv5l/C8aBXgE2fR/q8XOVtP+fBd1AMse8vLHoZjieai0m2jRV/009OTSC6KKUtPoWjS+yVp8ozPdn7rY3syRo4xOWChxFrCFQhtMVlF+rMahLQtqhSHqmsz2Kz/XAur7H/K1K184T2t/DgW1/2CCoBkk/1p+QMH0v/JUyulUnDGtjDF6MvmXiLPnWHXCtV/bsrBVhlMh1ac6VOmXLmW89kkxH66ZA=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(261021133027099003)(261026135527099003)(261022105027099003)(261022115727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261026130827099003)(261009223027099003)(261022113327099003)(261028144727099003)(261102123227099003)(6133799003)(4143699003)(5023799004)(56012099006)(11063799006)(3023799007);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261021123027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dFlKOUYxajYzN2hqV001b01tVi9uOWlmTUczcDN0Wm5zSjVVU0RGeXh2cWsz?=
- =?utf-8?B?Sllkb3BiWk5MV2VUckFWZUZPdy9xZVZ6VlJQOWRnaUdLVFhKM1piOFpnSnRy?=
- =?utf-8?B?dWhmS2RxUlAyQUlid204TmR3cjBYQlluRkxYT3FDNTRLYzVxVS9DQU03Ky9H?=
- =?utf-8?B?bXJxcmtUNXc1ZGFTNFBRZDBXY1JML3ZhRlVibElvRjdkVURoTVdHanM5R2Nx?=
- =?utf-8?B?S0hvbU1QbFEwaFM4bWZFSGVZQ3FLY0lnVWd5VXRUNlBHYS9vaGJ4Zm5JVWc4?=
- =?utf-8?B?T0RkcGw2VDRVOXdiRmpNbUh4bFZrNUdoZTQzZWEwODNybWRlT21XSHlVV0JX?=
- =?utf-8?B?MWpQSWNRcUJLOVBxQnN3SEd0V0NubVdhU29KaDlPb2JKdmZ4OU1UL3JHS2lo?=
- =?utf-8?B?UzFqMzBKVUlGSEdJQ1gxTCtQYkxWTEtBQ3h1VUFkVTVGOUwzOEhqSzdFbGd0?=
- =?utf-8?B?RVZ1K1RGKzV1OVl1ZWRaMitra1hYQkpjcXl4aFg2eHJlUkdWODFiVDVaaE40?=
- =?utf-8?B?dUpyWjdNRHIvVUd5UkJnWnF0UlY4WGdydExYRjNBRVIzdWdVY01qNHNLeUxU?=
- =?utf-8?B?M0FGbElVaGZDQ2NDQ2s0ODBOaG1rV3daQlFjbkVVYXVsaThTZzN5d0hYTFNs?=
- =?utf-8?B?ZzFjV1lSTmsxeG5rem9sTnlnNGxSNS9sVUhibkl4LzdidWZhYXdlWURPTjRP?=
- =?utf-8?B?VUZZcmlIMGI5R0NUQmhhZTRlZUlhdjVFV3VwMURFeUNuNUlXV1owd1hYRVgv?=
- =?utf-8?B?U2NwSmFqa1MzZlNIMkVUc2pkQllqUUtobWE5dExlcG1nRGVnTlk4RXBHZ2RV?=
- =?utf-8?B?cXR4b2NFY1F6SlBnNXI0VFR4cDFRYkRrVDZIeTNTajUrcHIrNEpYNnV3d21V?=
- =?utf-8?B?My9GTEhHMWFvUHNHYmo3UEdZUmR5Y1RJMFh4emMzbVdRK2k5WDN3LzdNQ1Uz?=
- =?utf-8?B?SWZCWUdQcXRmQTlWWU9kK0x0bU5EdXQxN09OZmpXU2lUWGV6SjVYcU52ZU52?=
- =?utf-8?B?eVlUaFJCVEtEVklBY3Y5alVtYXFiNHFreHYvUU1TVjlGL2pLV0hOUFVsdHJD?=
- =?utf-8?B?L3Zod0hYYjVpRHptblMzZkUvN3ZYTzd4OVM4RlF5Y0V5OHdTNGlzbnZjVXcx?=
- =?utf-8?B?L2l1K1M2MzN1QWk3L1dLbDlUSnE0bW9zclBpTlRxcW5oaFRIZWFtcTFVODJ1?=
- =?utf-8?B?NWRoaVNMOXZGWjJhMlMxV3N1L095U0ZKcm1nZmFmbVd4cS9mTC96a3ZpME9i?=
- =?utf-8?B?ajZuTXAydFpxWW9vUHpxNnp5RFZSYldKVVVGdXJjVnByNUFZS2dVVStsK0kr?=
- =?utf-8?B?dW5sSFJYME1jK2NYNXo4U0ZvazgybzhaUnFrcEFNOEd1V2MrT0NaVm9XT25a?=
- =?utf-8?B?aHhHYkg1UkRaSHdweThOUFVsQ3doUERMaDA1QzUzOHBXUFpUV0RkUHphN1pU?=
- =?utf-8?B?MGtVQnBGemJuL2I0VGwyQVc1TlkzcWl1eWo3YVJuTjl0K1FrdFJHR1g1dlJk?=
- =?utf-8?B?YUVrcmpFSzJhZjdXQ3lHY0JrOVRvWFJvcGZkMytRY1VYczg2cU9uVWcxS09x?=
- =?utf-8?B?RUpPWDdxZXNoeWZ3L05JQklVdk52MXJqTzJiTTFEOWZ4anVXL21TUkIwUC82?=
- =?utf-8?B?aU1EdGw2NmpNZGJYdmNtRVpHNitzR3JyUWZEVEJjQzJjQ3BML0EvUjNYRWxT?=
- =?utf-8?B?dlBXcU5rd3JWaWxsTFllQmczbFRSYmNvTUNIdEVtN1RLNUdFc3ZObnFoN2lp?=
- =?utf-8?B?YWhDMDFHS3JkdTJpMUtpZ3VsWmo0YnIxeXJKbUFnc2hIL2NLZTdOV2pRZjN3?=
- =?utf-8?B?VHdmaURFWm51UU9QUnF0MzA3NUtlVnlpTFkwYmZsNERkVWwvRHhnTE9sblBB?=
- =?utf-8?B?ZjBIbFNSVWI4NHBzeU9ESUc5QzhlOHpQNjJyODQrZkV5ZjRQTE1qTjZNYlVN?=
- =?utf-8?B?V09GNEhyNXRxRVE0WVZrVUFDWjVMc2dCTjBRUjZEc1FQdUxhZmdac3FBTnpj?=
- =?utf-8?B?WVJFYlBQQ2JHM1RiS0FSYmVoZVBVRDgrNks3eEx0QWVyZS92ZTNTRDVFckMr?=
- =?utf-8?B?eEdqWDloOEZNNnYyajh0M09YcTdnTGc1N0xwVVBJNElWZmI4RjNzOTlSb2lW?=
- =?utf-8?B?VmVRRmtOMDVQYmFtRlZTOVIzZUFpRUE4cUlCM0hUK0o4SDRSQ2hZaXRCQ3I4?=
- =?utf-8?B?Z3RCWmdQWGVicUxkQW1KNmJYZ2lJNGVueXRtc0g4cVozeUJyd29HN05kMlBH?=
- =?utf-8?B?WWcwYnRoNkZMcWlTdkxydno5UFM3czVOSWgyMVF5MEQzUGdjOEgyZDVVTGl2?=
- =?utf-8?B?Q0hTSGFuTFF2cEQyY0lLS1JPTklxVFdacUFyL3NCSnpKWXNiNVpDOVpiQ3dC?=
- =?utf-8?Q?4g4iuXvg1eXYOS8k=3D?=
-X-Exchange-RoutingPolicyChecked: MeEQwfuUSIbLnHVCH3nktKDVmiphLlZG37/mFfaIjLTbIPlP1gYoaKJGTw117x5eS6/e/QUH5Q1vJWKu2Mt2StWbK0WZhnGegS5rTZBgQRtIGzlhwJ+BKAaGtOVn5qKCKeBbxh17AJ6vug1/jmEguBqbviTTgoM+hiSL5mW09X/jXH5tpP1wGPm997ocumNSgh7q3fdfB9HosIklv74S2zJYO/zvHhjaTY36bStBEpkXurntoFSGulkxJW2sLRG+PtAE0X7UcKiPLiXFNYI6UoVQ+Jvy06TquwdP40G/GUbGOSkgBu6TXIJlDSVhTdL8x7XKY1TCQMhKpb3HybYkEw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a349b7af-b96e-4088-1fcf-08df665a4a37
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d2hTN2RTYnRZems0T3JpYkdFekJlWFFJalpFMUEwOSswQ282T1Q5OGM4Qmx6?=
+ =?utf-8?B?Q1krcHZrcFA4UlRKeU5RRkxScGVrdjVrOFV2WXRMVkRoaFk2cjl5dTN3T0Q1?=
+ =?utf-8?B?eGwvVWFNM2FkTjRwT3VSTmowYzdjRUJXNnBFRmNKSENkcmI5elBKNGkrOEkv?=
+ =?utf-8?B?S2R4dlN3b1hPUlFOb2d3R2FFTjZlbXpGQ2FWaW81WDRudWw0ck41TVFMcmd3?=
+ =?utf-8?B?RWQ2ejN4aXZ3dHN5SW1WaThmYk5mKzlRajk3Q21zUHkzSUpqckRRdzFzOVE0?=
+ =?utf-8?B?S1luL1ZUZ2Nmb2xjYkUrWVNEbWhDVUtWYXZkbUVkYTF5dFc4UTk3OUp2S0NV?=
+ =?utf-8?B?Zkk2OG92SmlUVk5qRUYrWG1QdzNqS0s5SFdGYnBIVTJRTzRYTWNUOWlOTy9k?=
+ =?utf-8?B?MWlTUG1Pb1dqMHQ0amhNa1RZWTFuVXZ6UG1EazZxeWZ1QURjeVU0bytUcmQr?=
+ =?utf-8?B?YWI3QVJaU2NDdnFVNWl6SnlyTFF6STRiUFZvTkNTMCtNbi90YjBrKzBCN0Vs?=
+ =?utf-8?B?S0NjWDQrZElObkZ5VDlqdi9LUmFkTUxPUXFtWDlUTjdSVjdLN3ljSGNTWjQz?=
+ =?utf-8?B?eHdhbEpyOFJ6RHczZTRkVFhEcmRtclRCaVFsTm1Qcm9PRXNpdDlrNFFsRTZB?=
+ =?utf-8?B?SWRYQWplVU5oejIyVzBQYmtXNzY2TVliamdXbWtzeG5INE83RHdwcXE3V3Qv?=
+ =?utf-8?B?aW1Fd0d2Y3d0MllCdFNleEtVTzM2R3JtbWduSWhTaTRhVCsxalVVM0hCREcw?=
+ =?utf-8?B?d29zMVcrKzZWbUJXbDNET0FvekRnd2pudTBENGhIelRwY3pRbVg5MHNBQzM4?=
+ =?utf-8?B?UlcwOXpPRGhLbHlFZUZ1NzRYUnBTdysrdHA1WDNUOXNucDArMTEzMG1CNUkx?=
+ =?utf-8?B?UXVzODN2LzVFTUtCc2NUREprOWt0Q0FyN05hTXQ3ZzNyN0ZFQWpWV2xDaytq?=
+ =?utf-8?B?VkVRdkVSVzZzWk9ueG9KRm1rclgyaHVtL3pBeEZmbEIxOEtNUTZ1R290M2pC?=
+ =?utf-8?B?QTZhckRLY1lLa1QwbldyUmhsYWQ5YVBCWkVudWtlMVZNQ0RvZ0FKVWxnMFVO?=
+ =?utf-8?B?MWEzcmhYMG9MOW1CWGh2QWhyRVo0Mm1IRDlIMW1rUlIzTURwMGVCRWtOSW1M?=
+ =?utf-8?B?c1MzMTZqRHMzd3AvQ25wYVhhVERFdStNcUFGa1QvUzZZSWZKbm9TUlN5NmEv?=
+ =?utf-8?B?RlRkZ3FON1NWdFRtWmYweklteUMrWVBBc1NTNTZOSHBGYUhhSUZrS255bi9V?=
+ =?utf-8?B?d1YzNlhBRVFlOGExMndmSEtHWDhCTVYwRnNNa3lISzFoODFMUngveHpNWlQ1?=
+ =?utf-8?B?K2ZxbjZNdFJVSHRmVmtDNkNobllieXA2VWQzYnc5WE11NCtOWEdtZnZBSzZH?=
+ =?utf-8?B?dmdhQmxaWHBacjA4bnc1RUZ4OXBhQW9LUDVvSE8vR212TkpXSXFhWnFBK3NK?=
+ =?utf-8?B?SVQ5Yi92MURvWDM2YXdJOGJQUmxOTjlZQ01mc1I2d0Y4bnkvOUVXUkVxL01z?=
+ =?utf-8?B?T3owdXZFa2NQK291NWRHZ1lsQXJoZlFzcDZRY0FVS3dlT2Z3YVZqWE16M0pX?=
+ =?utf-8?B?R3hrc25zZzlYNEJKK1c1cWZpWUZlTDFEcnRZL0VHTVQzWDE3bi9XZjg5TVdo?=
+ =?utf-8?B?c2IyZ0p6c21jQVFzbys4N2Z4bGt4SVNKdGh1Rk1HdEdQTTFOMm05V0hkSFc2?=
+ =?utf-8?B?SVFubjNNMkMzWXZEMUtFancrUU13anMxdDZWNWZ3WisrWkRoRHZHR3dUU0cr?=
+ =?utf-8?B?Zy9yMjdjSlVBcVFvN29RaTJwWE9TeHU4NEgzSTJhUWlFb2xKZU1PcEk4REov?=
+ =?utf-8?B?czBJaEZrMnN0QXVuYlVneWZwRVZKRjRKZm8rY3BDSUpZZEVJMnZld3RqV3NR?=
+ =?utf-8?B?d1ZMM21CTTBxcmxtZWJUUWdjTlk4MXJzUmV1eFlGWjFJby9HQmMySStwbk1z?=
+ =?utf-8?B?OUJyTkxudElGK0pzaUtObjNVVnZiVnF5ZzBIRzhESXdKK0h2TFJwVEU5K2Uw?=
+ =?utf-8?B?SG5LZ1dOcmtNdmxOU1l2TnlCZk9VZlc4TWFTWmVESWFNMGpHTzNZcTdYd1p5?=
+ =?utf-8?B?ckJUZm9ZOEc5aS93NUFEcGlXVWhkcytLcnBLUkNyL2lGbmY1ZXdzWlhPcGlC?=
+ =?utf-8?B?N0J5dGQwSDJQZXlRcTNoK2FIL0NkSlFQNks1T3BRYVNWZnB4UGt4S2xhZlpL?=
+ =?utf-8?B?b2tBRDdKUlViaTBwWGo0alQwQnNyNGRYbkxmSkxMcUlUUXZZMldlRDZ5cHp2?=
+ =?utf-8?B?c3NuVkVBNXZQaktEWHdpdWhJS0VGenBLVVRFOE44ZkJMRVNZY3Brd3dkNDM0?=
+ =?utf-8?B?eTJkNWdWa3JLZHJPWHdBRjR0bmJVREh1d0RTNmVJQ1IxaTEyNzNCOURkalVk?=
+ =?utf-8?Q?E5JMdogN95jKeTKY=3D?=
+X-Exchange-RoutingPolicyChecked: T03ho90DimYc6i3kfgVbJYU1D1Bb30lihVfX5F5JR7L/NwHYYl94cT47L5WBNhfKpwsustntYXS02kZS7dYkfR2dLMZLZQQJ1qwd1bK1Odb7TAG0J21tHX8WU4PBN6HsSsUj3wp31uksYWmRcrGshqp7sduGPi0gaFUJKdu6/aplhkNhfqV0ex13SWibJycD2mBpXKpT2irweSehdpeWNs1PKkKsrvvkvyq93o3dVX6+J7faPrta/tLxFbQGPvilW3t+YeqMi6BEyjAs/UvR8cpKo1We82Qz3ipyEP/sgzJPxDAkP4cD2vNdeSFsA+Vvq6E8b5yky51Yt9VlsbKcKA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 62cb26a5-1dfa-44a1-0707-08df665b5f60
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:50:08.9147 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:57:53.9112 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uzhOR6jhkhBOPMO2FIkfNuizQmoaKetp9EvAAq7Xsy/j31F2cMam+0Oj+O9N2H/RVnFuXkvJhOvcfmdytugYuJE0E6ARSrQgTgKPEqPlve8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR11MB280672
+X-MS-Exchange-CrossTenant-UserPrincipalName: f4hS1CZSQTMcHWfYeWq1SpcC2JUds/M/vqkONwGM58znpxKngrZjfm2bsiMO5IR48uUG9nUhCVypTvQ+/c7OT5VRFzLD/re+O/RyR7Lx8y8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB8961
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -174,499 +174,461 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-29 17:19:12 +0100]:
-> The Xe PF driver can import VGPU profile definitions from a binary
-> blob encoded as nested GuC-style KLVs. To test that interface we need
-> a way to produce such blobs, both valid ones and intentionally
-> malformed ones.
+Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-29 17:19:13 +0100]:
+> Add helpers for the Xe PF debugfs attributes related to VGPU profiles:
 > 
-> Add a builder that can encode the blob version and the profile
-> definitions described by struct xe_vgpu_profile_def. To support
-> negative testing, the definition can list any KLVs to omit, including
-> the optional ones, so tests can check what the driver really requires.
-> The encoder can also duplicate selected KLVs, set reserved bits in
-> device IDs, add an unknown KLV, or encode a name or a description
-> without the terminating NUL, so it takes exactly as many dwords as it
-> has characters. The raw KLV and dword helpers allow tests to craft
-> other malformed layouts.
+>  - sriov/profiles_import: write-only, the blob is imported once the
+>    last reference to the file is closed and the result is reported by
+>    close(), so the import helpers report the first error from open(),
+>    write() or close(). Opening with O_TRUNC replaces all profiles,
+>    which is exposed as the @replace flag, and an empty replace deletes
+>    them all. The open, write and close steps are also available
+>    separately, for tests that write the blob in many steps, share the
+>    open file or select a profile before closing it.
+>  - sriov/profiles_info: details about available profiles, with a helper
+>    to get the number of profiles.
+>  - sriov/provisioning_mode: list of available modes (auto, custom and
+>    VGPU profile names) with the active one selected, plus helpers to
+>    select a mode or enable a VGPU profile.
 > 
-> The KLV keys mirror the driver ABI described in the kernel
-> xe_sriov_pf_profiles.c and abi/xe_driver_klvs_abi.h.
+> The helpers come in the usual flavors: '__' variants that return
+> -errno, and throwing variants that assert.
 > 
 > Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 > Cc: Adam Miszczak <adam.miszczak@linux.intel.com>
 > Cc: Kamil Konieczny <kamil.konieczny@linux.intel.com>
 > Cc: Lukasz Laguna <lukasz.laguna@intel.com>
 > Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-
-
-
 > ---
 > v2:
->   - Replace the XE_VGPU_FLAW_OMIT_* flaws with a generic omit mask in the
->     profile definition, so any KLV can be dropped (Piotr)
->   - Add flaws to encode a name or description without the terminating NUL
->   - Make xe_vgpu_blob_add_dwords() safe for zero length (Piotr)
+>   - Add raw import open/write/close helpers, used to test multiple writes,
+>     shared fds and failing writes
 > ---
->  lib/meson.build             |   1 +
->  lib/xe/xe_sriov_vgpu_blob.c | 240 ++++++++++++++++++++++++++++++++++++
->  lib/xe/xe_sriov_vgpu_blob.h | 187 ++++++++++++++++++++++++++++
->  3 files changed, 428 insertions(+)
->  create mode 100644 lib/xe/xe_sriov_vgpu_blob.c
->  create mode 100644 lib/xe/xe_sriov_vgpu_blob.h
+>  lib/meson.build                 |   1 +
+>  lib/xe/xe_sriov_vgpu_profiles.c | 342 ++++++++++++++++++++++++++++++++
+>  lib/xe/xe_sriov_vgpu_profiles.h |  41 ++++
+>  3 files changed, 384 insertions(+)
+>  create mode 100644 lib/xe/xe_sriov_vgpu_profiles.c
+>  create mode 100644 lib/xe/xe_sriov_vgpu_profiles.h
 > 
 > diff --git a/lib/meson.build b/lib/meson.build
-> index c34917bf2..f041908d8 100644
+> index f041908d8..dabf7dfdb 100644
 > --- a/lib/meson.build
 > +++ b/lib/meson.build
-> @@ -140,6 +140,7 @@ lib_sources = [
->  	'xe/xe_sriov_admin.c',
+> @@ -141,6 +141,7 @@ lib_sources = [
 >  	'xe/xe_sriov_debugfs.c',
 >  	'xe/xe_sriov_provisioning.c',
-> +	'xe/xe_sriov_vgpu_blob.c',
+>  	'xe/xe_sriov_vgpu_blob.c',
+> +	'xe/xe_sriov_vgpu_profiles.c',
 >  	'xe/xe_util.c',
 >  	'xe/xe_wa.c',
 >  
-> diff --git a/lib/xe/xe_sriov_vgpu_blob.c b/lib/xe/xe_sriov_vgpu_blob.c
+> diff --git a/lib/xe/xe_sriov_vgpu_profiles.c b/lib/xe/xe_sriov_vgpu_profiles.c
 > new file mode 100644
-> index 000000000..284fb6b75
+> index 000000000..48024fd09
 > --- /dev/null
-> +++ b/lib/xe/xe_sriov_vgpu_blob.c
-> @@ -0,0 +1,240 @@
+> +++ b/lib/xe/xe_sriov_vgpu_profiles.c
+> @@ -0,0 +1,342 @@
 > +// SPDX-License-Identifier: MIT
 > +/*
 > + * Copyright © 2026 Intel Corporation
 > + */
 > +
+> +#include <errno.h>
+> +#include <fcntl.h>
+> +#include <stdio.h>
 > +#include <stdlib.h>
 > +#include <string.h>
+> +#include <unistd.h>
 > +
-> +#include "igt_aux.h"
 > +#include "igt_core.h"
+> +#include "igt_debugfs.h"
+> +#include "igt_sysfs.h"
+> +#include "igt_sysfs_choice.h"
 > +#include "xe/xe_sriov_vgpu_blob.h"
+> +#include "xe/xe_sriov_vgpu_profiles.h"
 > +
 > +/**
-> + * SECTION:xe_sriov_vgpu_blob
-> + * @short_description: VGPU profiles blob builder
-> + * @title: Xe SR-IOV VGPU profiles blob
-> + * @include: xe/xe_sriov_vgpu_blob.h
+> + * SECTION:xe_sriov_vgpu_profiles
+> + * @short_description: PF VGPU profiles debugfs helpers
+> + * @title: Xe SR-IOV VGPU profiles
+> + * @include: xe/xe_sriov_vgpu_profiles.h
 > + *
-> + * Helpers to encode VGPU profile definitions into the binary blob that can be
-> + * imported by the Xe PF driver, including helpers to produce intentionally
-> + * malformed blobs for negative testing.
+> + * Helpers for the Xe PF debugfs attributes used to import VGPU profiles
+> + * (sriov/profiles_import), list them (sriov/profiles_info) and to select
+> + * the provisioning mode or the VGPU profile (sriov/provisioning_mode).
 > + */
 > +
-> +#define KLV_KEY_SHIFT	16
-> +
-> +static uint32_t klv_header(uint16_t key, uint16_t len)
-> +{
-> +	return ((uint32_t)key << KLV_KEY_SHIFT) | len;
-> +}
+> +#define PROFILES_IMPORT		"sriov/profiles_import"
+> +#define PROFILES_INFO		"sriov/profiles_info"
+> +#define PROVISIONING_MODE	"sriov/provisioning_mode"
 > +
 > +/**
-> + * xe_vgpu_blob_init - Initialize an empty blob
-> + * @blob: the blob
-> + */
-> +void xe_vgpu_blob_init(struct xe_vgpu_blob *blob)
-> +{
-> +	memset(blob, 0, sizeof(*blob));
-> +}
-> +
-> +/**
-> + * xe_vgpu_blob_fini - Release the blob memory
-> + * @blob: the blob
-> + */
-> +void xe_vgpu_blob_fini(struct xe_vgpu_blob *blob)
-> +{
-> +	free(blob->dw);
-> +	memset(blob, 0, sizeof(*blob));
-> +}
-> +
-> +/**
-> + * xe_vgpu_blob_size - Get the blob size in bytes
-> + * @blob: the blob
+> + * xe_sriov_pf_vgpu_profiles_supported - Check if PF supports VGPU profiles
+> + * @pf: PF device file descriptor
 > + *
-> + * Return: number of bytes of the blob.
+> + * Return: true if all VGPU profiles debugfs attributes are available.
 > + */
-> +size_t xe_vgpu_blob_size(const struct xe_vgpu_blob *blob)
+> +bool xe_sriov_pf_vgpu_profiles_supported(int pf)
 > +{
-> +	return blob->len * sizeof(uint32_t);
+> +	return igt_debugfs_exists(pf, PROFILES_IMPORT, O_WRONLY) &&
+> +	       igt_debugfs_exists(pf, PROFILES_INFO, O_RDONLY) &&
+> +	       igt_debugfs_exists(pf, PROVISIONING_MODE, O_RDWR);
 > +}
 > +
 > +/**
-> + * xe_vgpu_blob_add_dwords - Append raw dwords to the blob
-> + * @blob: the blob
-> + * @dw: dwords to append
-> + * @len: number of dwords
+> + * __xe_sriov_pf_vgpu_profiles_import_open - Open the VGPU profiles import attribute
+> + * @pf: PF device file descriptor
+> + * @replace: replace all available profiles instead of appending
+> + *
+> + * Low level helpers for tests that need more control than
+> + * __xe_sriov_pf_vgpu_profiles_import() gives, like writing in many steps or
+> + * sharing the open file. The driver imports the profiles when the last
+> + * reference to the open file is closed, and reports the outcome from close(),
+> + * see __xe_sriov_pf_vgpu_profiles_import_close().
+> + * With @replace the file is opened with O_TRUNC, which fails with -EBUSY if
+> + * any profile is in use.
+> + *
+> + * Return: the file descriptor to be closed by the caller, or -errno.
 > + */
-> +void xe_vgpu_blob_add_dwords(struct xe_vgpu_blob *blob, const uint32_t *dw, size_t len)
+> +int __xe_sriov_pf_vgpu_profiles_import_open(int pf, bool replace)
 > +{
-> +	if (!len)
-> +		return;
+> +	int dirfd, fd;
 > +
-> +	if (blob->len + len > blob->cap) {
-> +		size_t cap = blob->cap ? blob->cap : 64;
+> +	dirfd = igt_debugfs_dir(pf);
+> +	igt_assert_fd(dirfd);
+
+I think the __ variants are expected not to assert, and this one is also
+reached from exit_cleanup() through __xe_sriov_pf_vgpu_profiles_delete_all(),
+as is __xe_sriov_pf_provisioning_mode_set(). A failed assert in an exit
+handler ends with _exit(), skipping the rest of the cleanup. Could you return
+an error instead, here and in __xe_sriov_pf_provisioning_mode_read() and
+__xe_sriov_pf_provisioning_mode_set()?
+
+Thanks,
+Piotr
+
 > +
-> +		while (cap < blob->len + len)
-> +			cap *= 2;
-> +		blob->dw = realloc(blob->dw, cap * sizeof(*blob->dw));
-> +		igt_assert(blob->dw);
-> +		blob->cap = cap;
+> +	fd = openat(dirfd, PROFILES_IMPORT, O_WRONLY | (replace ? O_TRUNC : 0));
+> +	close(dirfd);
+> +
+> +	return fd < 0 ? -errno : fd;
+> +}
+> +
+> +/**
+> + * __xe_sriov_pf_vgpu_profiles_import_write - Write to the VGPU profiles import attribute
+> + * @fd: file descriptor from __xe_sriov_pf_vgpu_profiles_import_open()
+> + * @buf: data to write
+> + * @len: number of bytes to write
+> + *
+> + * Calls write() until all @len bytes are written or an error happens. Write
+> + * errors don't discard the data already written, but make the import fail
+> + * when the file is closed.
+> + *
+> + * Return: 0 on success, -errno of the failing write() otherwise.
+> + */
+> +int __xe_sriov_pf_vgpu_profiles_import_write(int fd, const void *buf, size_t len)
+> +{
+> +	const char *p = buf;
+> +
+> +	while (len) {
+> +		ssize_t n = write(fd, p, len);
+> +
+> +		if (n < 0)
+> +			return -errno;
+> +		p += n;
+> +		len -= n;
 > +	}
 > +
-> +	memcpy(blob->dw + blob->len, dw, len * sizeof(*dw));
-> +	blob->len += len;
+> +	return 0;
 > +}
 > +
 > +/**
-> + * xe_vgpu_blob_add_klv - Append a KLV to the blob
-> + * @blob: the blob
-> + * @key: KLV key
-> + * @value: KLV value dwords
-> + * @len: number of dwords in @value
-> + */
-> +void xe_vgpu_blob_add_klv(struct xe_vgpu_blob *blob, uint16_t key,
-> +			  const uint32_t *value, uint16_t len)
-> +{
-> +	uint32_t hdr = klv_header(key, len);
-> +
-> +	xe_vgpu_blob_add_dwords(blob, &hdr, 1);
-> +	if (len)
-> +		xe_vgpu_blob_add_dwords(blob, value, len);
-> +}
-> +
-> +/**
-> + * xe_vgpu_blob_add_version - Append the blob version KLV
-> + * @blob: the blob
-> + * @major: major version
-> + * @minor: minor version
-> + */
-> +void xe_vgpu_blob_add_version(struct xe_vgpu_blob *blob, uint16_t major, uint16_t minor)
-> +{
-> +	uint32_t v = ((uint32_t)major << 16) | minor;
-> +
-> +	xe_vgpu_blob_add_klv(blob, XE_VGPU_KLV_BLOB_VERSION, &v, 1);
-> +}
-> +
-> +static void add_u32(struct xe_vgpu_blob *blob, uint16_t key, uint32_t val)
-> +{
-> +	xe_vgpu_blob_add_klv(blob, key, &val, 1);
-> +}
-> +
-> +static void add_u64(struct xe_vgpu_blob *blob, uint16_t key, uint64_t val)
-> +{
-> +	uint32_t v[2] = { (uint32_t)val, (uint32_t)(val >> 32) };
-> +
-> +	xe_vgpu_blob_add_klv(blob, key, v, 2);
-> +}
-> +
-> +static void add_string(struct xe_vgpu_blob *blob, uint16_t key, const char *str, bool nul)
-> +{
-> +	size_t len = strlen(str) + (nul ? 1 : 0);
-> +	size_t dwords = DIV_ROUND_UP(len, sizeof(uint32_t));
-> +	uint32_t *buf = calloc(dwords, sizeof(*buf));
-> +
-> +	igt_assert(buf);
-> +	memcpy(buf, str, len);
-> +	igt_assert(dwords <= UINT16_MAX);
-> +	xe_vgpu_blob_add_klv(blob, key, buf, dwords);
-> +	free(buf);
-> +}
-> +
-> +static void add_group(struct xe_vgpu_blob *blob, uint16_t key, const struct xe_vgpu_blob *inner)
-> +{
-> +	igt_assert(inner->len <= UINT16_MAX);
-> +	xe_vgpu_blob_add_klv(blob, key, inner->dw, inner->len);
-> +}
-> +
-> +/**
-> + * xe_vgpu_blob_add_profile_flawed - Append an intentionally defective VGPU profile
-> + * @blob: the blob
-> + * @def: the profile definition
-> + * @flaws: bitmask of &enum xe_vgpu_profile_flaw to inject
+> + * __xe_sriov_pf_vgpu_profiles_import_close - Close the VGPU profiles import attribute
+> + * @fd: file descriptor from __xe_sriov_pf_vgpu_profiles_import_open()
 > + *
-> + * The profile is encoded as a XE_VGPU_KLV_PROFILE group KLV, with the defects
-> + * described by @flaws injected during encoding. Intended for negative testing.
+> + * Return: 0 on success, -errno from close() otherwise. If this is not the last
+> + * file descriptor of the open file, the import is not done yet and this
+> + * returns 0.
 > + */
-> +void xe_vgpu_blob_add_profile_flawed(struct xe_vgpu_blob *blob,
-> +				     const struct xe_vgpu_profile_def *def,
-> +				     unsigned int flaws)
+> +int __xe_sriov_pf_vgpu_profiles_import_close(int fd)
 > +{
-> +	const unsigned int f = flaws;
-> +	const unsigned int o = def->omit;
-> +	struct xe_vgpu_blob profile, pf, vf;
-> +	unsigned int n;
-> +
-> +	xe_vgpu_blob_init(&profile);
-> +	xe_vgpu_blob_init(&pf);
-> +	xe_vgpu_blob_init(&vf);
-> +
-> +	/* PF config */
-> +	if (!(o & XE_VGPU_OMIT_PF_EQ))
-> +		add_u32(&pf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->pf.eq);
-> +	if (!(o & XE_VGPU_OMIT_PF_PT))
-> +		add_u32(&pf, XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT, def->pf.pt);
-> +	if (!(o & XE_VGPU_OMIT_PF_PRIO))
-> +		add_u32(&pf, XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY, def->pf.priority);
-> +
-> +	/* VF config */
-> +	if (!(o & XE_VGPU_OMIT_VF_EQ))
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->vf.eq);
-> +	if (!(o & XE_VGPU_OMIT_VF_PT))
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT, def->vf.pt);
-> +	if (!(o & XE_VGPU_OMIT_VF_PRIO))
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY, def->vf.priority);
-> +	if (!(o & XE_VGPU_OMIT_VF_GGTT))
-> +		add_u64(&vf, XE_VGPU_KLV_VF_CFG_GGTT_SIZE, def->vf.ggtt_size);
-> +	if (!(o & XE_VGPU_OMIT_VF_VRAM))
-> +		add_u64(&vf, XE_VGPU_KLV_VF_CFG_LMEM_SIZE, def->vf.vram_size);
-> +	if (!(o & XE_VGPU_OMIT_VF_CTXS))
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_NUM_CONTEXTS, def->vf.num_ctxs);
-> +	if (!(o & XE_VGPU_OMIT_VF_DBS))
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_NUM_DOORBELLS, def->vf.num_dbs);
-> +	if (f & XE_VGPU_FLAW_DUP_VF_EQ)
-> +		add_u32(&vf, XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM, def->vf.eq);
-> +
-> +	/* profile */
-> +	if (!(o & XE_VGPU_OMIT_NAME))
-> +		add_string(&profile, XE_VGPU_KLV_NAME_ID, def->name,
-> +			   !(f & XE_VGPU_FLAW_NAME_NO_NUL));
-> +	if (f & XE_VGPU_FLAW_DUP_NAME)
-> +		add_string(&profile, XE_VGPU_KLV_NAME_ID, def->name, true);
-> +	if (!(o & XE_VGPU_OMIT_DEVIDS)) {
-> +		uint32_t ids[XE_VGPU_KLV_DEVIDS_MAX] = {};
-> +
-> +		igt_assert(def->num_devids && def->num_devids <= XE_VGPU_KLV_DEVIDS_MAX);
-> +		for (n = 0; n < def->num_devids; n++)
-> +			ids[n] = def->devids[n];
-> +		if (f & XE_VGPU_FLAW_DEVID_MBZ)
-> +			ids[0] |= 1u << 16;
-> +		xe_vgpu_blob_add_klv(&profile, XE_VGPU_KLV_DEVIDS, ids, def->num_devids);
-> +	}
-> +	if (!(o & XE_VGPU_OMIT_NUM_VFS))
-> +		add_u32(&profile, XE_VGPU_KLV_NUM_VFS, def->num_vfs);
-> +	if (def->desc)
-> +		add_string(&profile, XE_VGPU_KLV_DESCRIPTION, def->desc,
-> +			   !(f & XE_VGPU_FLAW_DESC_NO_NUL));
-> +	if (!(o & XE_VGPU_OMIT_PF_CONFIG))
-> +		add_group(&profile, XE_VGPU_KLV_PF_CONFIG, &pf);
-> +	if (!(o & XE_VGPU_OMIT_VF_CONFIG))
-> +		add_group(&profile, XE_VGPU_KLV_VF_CONFIG, &vf);
-> +	if (f & XE_VGPU_FLAW_UNKNOWN_KLV)
-> +		add_u32(&profile, 0xf0ff, 1);
-> +
-> +	add_group(blob, XE_VGPU_KLV_PROFILE, &profile);
-> +
-> +	xe_vgpu_blob_fini(&vf);
-> +	xe_vgpu_blob_fini(&pf);
-> +	xe_vgpu_blob_fini(&profile);
+> +	return close(fd) ? -errno : 0;
 > +}
 > +
 > +/**
-> + * xe_vgpu_blob_add_profile - Append an encoded VGPU profile to the blob
-> + * @blob: the blob
-> + * @def: the profile definition
+> + * __xe_sriov_pf_vgpu_profiles_import - Import VGPU profiles from a buffer
+> + * @pf: PF device file descriptor
+> + * @buf: the blob
+> + * @len: size of the blob in bytes
+> + * @replace: replace all available profiles instead of appending
 > + *
-> + * The profile is encoded as a XE_VGPU_KLV_PROFILE group KLV.
+> + * The driver imports the profiles when the last reference to the open file
+> + * is closed, and reports the outcome from close(), so errors from open(),
+> + * write() and close() are all reported by this helper.
+> + * With @replace the file is opened with O_TRUNC, and an empty @buf (with
+> + * @len equal 0) deletes all available profiles.
+> + *
+> + * Return: 0 on success, -errno of the first failing step otherwise.
 > + */
-> +void xe_vgpu_blob_add_profile(struct xe_vgpu_blob *blob, const struct xe_vgpu_profile_def *def)
+> +int __xe_sriov_pf_vgpu_profiles_import(int pf, const void *buf, size_t len, bool replace)
 > +{
-> +	xe_vgpu_blob_add_profile_flawed(blob, def, 0);
+> +	int fd, ret, err;
+> +
+> +	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, replace);
+> +	if (fd < 0)
+> +		return fd;
+> +
+> +	ret = __xe_sriov_pf_vgpu_profiles_import_write(fd, buf, len);
+> +	err = __xe_sriov_pf_vgpu_profiles_import_close(fd);
+> +
+> +	return ret ?: err;
 > +}
-> diff --git a/lib/xe/xe_sriov_vgpu_blob.h b/lib/xe/xe_sriov_vgpu_blob.h
+> +
+> +/**
+> + * __xe_sriov_pf_vgpu_profiles_import_blob - Import VGPU profiles from a blob
+> + * @pf: PF device file descriptor
+> + * @blob: the blob built using xe_sriov_vgpu_blob helpers
+> + * @replace: replace all available profiles instead of appending
+> + *
+> + * See __xe_sriov_pf_vgpu_profiles_import().
+> + *
+> + * Return: 0 on success, -errno otherwise.
+> + */
+> +int __xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
+> +					    bool replace)
+> +{
+> +	return __xe_sriov_pf_vgpu_profiles_import(pf, blob->dw, xe_vgpu_blob_size(blob),
+> +						  replace);
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_vgpu_profiles_import_blob - Import VGPU profiles from a blob
+> + * @pf: PF device file descriptor
+> + * @blob: the blob built using xe_sriov_vgpu_blob helpers
+> + * @replace: replace all available profiles instead of appending
+> + *
+> + * A throwing version of __xe_sriov_pf_vgpu_profiles_import_blob().
+> + */
+> +void xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
+> +					   bool replace)
+> +{
+> +	int ret = __xe_sriov_pf_vgpu_profiles_import_blob(pf, blob, replace);
+> +
+> +	igt_assert_f(!ret, "VGPU profiles import failed (%s)\n", strerror(-ret));
+> +}
+> +
+> +/**
+> + * __xe_sriov_pf_vgpu_profiles_delete_all - Delete all VGPU profiles
+> + * @pf: PF device file descriptor
+> + *
+> + * Return: 0 on success, -errno otherwise (-EBUSY if any profile is in use).
+> + */
+> +int __xe_sriov_pf_vgpu_profiles_delete_all(int pf)
+> +{
+> +	return __xe_sriov_pf_vgpu_profiles_import(pf, NULL, 0, true);
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_vgpu_profiles_delete_all - Delete all VGPU profiles
+> + * @pf: PF device file descriptor
+> + *
+> + * A throwing version of __xe_sriov_pf_vgpu_profiles_delete_all().
+> + */
+> +void xe_sriov_pf_vgpu_profiles_delete_all(int pf)
+> +{
+> +	int ret = __xe_sriov_pf_vgpu_profiles_delete_all(pf);
+> +
+> +	igt_assert_f(!ret, "Failed to delete VGPU profiles (%s)\n", strerror(-ret));
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_vgpu_profiles_info - Read the VGPU profiles details
+> + * @pf: PF device file descriptor
+> + *
+> + * Return: newly allocated text from the profiles_info attribute, which the
+> + * caller must free(). Asserts on failure.
+> + */
+> +char *xe_sriov_pf_vgpu_profiles_info(int pf)
+> +{
+> +	char *info;
+> +	int dirfd;
+> +
+> +	dirfd = igt_debugfs_dir(pf);
+> +	igt_assert_fd(dirfd);
+> +	info = igt_sysfs_get(dirfd, PROFILES_INFO);
+> +	close(dirfd);
+> +	igt_assert(info);
+> +
+> +	return info;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_vgpu_profiles_count - Get the number of available VGPU profiles
+> + * @pf: PF device file descriptor
+> + *
+> + * Return: the number of profiles reported by profiles_info.
+> + */
+> +int xe_sriov_pf_vgpu_profiles_count(int pf)
+> +{
+> +	char *info = xe_sriov_pf_vgpu_profiles_info(pf);
+> +	unsigned int count;
+> +	int ret;
+> +
+> +	ret = sscanf(info, "Number of profiles: %u", &count);
+> +	igt_assert_f(ret == 1, "Unexpected profiles_info format:\n%s\n", info);
+> +	free(info);
+> +
+> +	return count;
+> +}
+> +
+> +/**
+> + * __xe_sriov_pf_provisioning_mode_read - Read the available provisioning modes
+> + * @pf: PF device file descriptor
+> + * @choice: where to store the parsed modes
+> + *
+> + * The modes always include "auto" and "custom", followed by names of all
+> + * available VGPU profiles. The active mode is marked as selected.
+> + *
+> + * The result is limited by the size of &struct igt_sysfs_choice, which can
+> + * hold the maximum number of VGPU profiles.
+> + *
+> + * Return: 0 on success, negative error code otherwise.
+> + */
+> +int __xe_sriov_pf_provisioning_mode_read(int pf, struct igt_sysfs_choice *choice)
+> +{
+> +	int dirfd, ret;
+> +
+> +	dirfd = igt_debugfs_dir(pf);
+> +	igt_assert_fd(dirfd);
+> +	ret = igt_sysfs_choice_read(dirfd, PROVISIONING_MODE, choice);
+> +	close(dirfd);
+> +
+> +	return ret;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_provisioning_mode_active - Get the active provisioning mode
+> + * @pf: PF device file descriptor
+> + * @choice: storage for the parsed modes, it owns the returned string
+> + *
+> + * Return: name of the active mode (auto, custom or the VGPU profile name),
+> + * valid as long as @choice is. Asserts on failure.
+> + */
+> +const char *xe_sriov_pf_provisioning_mode_active(int pf, struct igt_sysfs_choice *choice)
+> +{
+> +	const char *active;
+> +
+> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_read(pf, choice), 0);
+> +	active = igt_sysfs_choice_selected(choice);
+> +	igt_assert(active);
+> +
+> +	return active;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_vgpu_profile_exists - Check if the VGPU profile is available
+> + * @pf: PF device file descriptor
+> + * @name: profile name
+> + *
+> + * Return: true if @name is listed among available provisioning modes.
+> + */
+> +bool xe_sriov_pf_vgpu_profile_exists(int pf, const char *name)
+> +{
+> +	struct igt_sysfs_choice choice;
+> +
+> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_read(pf, &choice), 0);
+> +
+> +	return igt_sysfs_choice_find(&choice, name) >= 0;
+> +}
+> +
+> +/**
+> + * __xe_sriov_pf_provisioning_mode_set - Select the provisioning mode or profile
+> + * @pf: PF device file descriptor
+> + * @mode: "auto", "custom" or the name of a VGPU profile
+> + *
+> + * Selecting a VGPU profile disables any enabled VFs (if not assigned) and
+> + * enables the number of VFs defined by the profile, provisioned accordingly.
+> + *
+> + * Return: 0 on success, -errno otherwise.
+> + */
+> +int __xe_sriov_pf_provisioning_mode_set(int pf, const char *mode)
+> +{
+> +	int dirfd, ret;
+> +	size_t len = strlen(mode);
+> +
+> +	dirfd = igt_debugfs_dir(pf);
+> +	igt_assert_fd(dirfd);
+> +	ret = igt_sysfs_write(dirfd, PROVISIONING_MODE, mode, len);
+> +	close(dirfd);
+> +
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return ret == (int)len ? 0 : -EIO;
+> +}
+> +
+> +/**
+> + * xe_sriov_pf_provisioning_mode_set - Select the provisioning mode or profile
+> + * @pf: PF device file descriptor
+> + * @mode: "auto", "custom" or the name of a VGPU profile
+> + *
+> + * A throwing version of __xe_sriov_pf_provisioning_mode_set().
+> + */
+> +void xe_sriov_pf_provisioning_mode_set(int pf, const char *mode)
+> +{
+> +	int ret = __xe_sriov_pf_provisioning_mode_set(pf, mode);
+> +
+> +	igt_assert_f(!ret, "Failed to select provisioning mode '%s' (%s)\n",
+> +		     mode, strerror(-ret));
+> +}
+> diff --git a/lib/xe/xe_sriov_vgpu_profiles.h b/lib/xe/xe_sriov_vgpu_profiles.h
 > new file mode 100644
-> index 000000000..fbc5809c2
+> index 000000000..293abbd67
 > --- /dev/null
-> +++ b/lib/xe/xe_sriov_vgpu_blob.h
-> @@ -0,0 +1,187 @@
+> +++ b/lib/xe/xe_sriov_vgpu_profiles.h
+> @@ -0,0 +1,41 @@
 > +/* SPDX-License-Identifier: MIT */
 > +/*
 > + * Copyright © 2026 Intel Corporation
 > + */
 > +
-> +#ifndef __XE_SRIOV_VGPU_BLOB_H__
-> +#define __XE_SRIOV_VGPU_BLOB_H__
+> +#ifndef __XE_SRIOV_VGPU_PROFILES_H__
+> +#define __XE_SRIOV_VGPU_PROFILES_H__
 > +
 > +#include <stdbool.h>
 > +#include <stddef.h>
-> +#include <stdint.h>
 > +
-> +/*
-> + * VGPU profiles blob format, as accepted by the Xe PF driver.
-> + *
-> + * The blob is a stream of little-endian 32-bit KLVs (key, length, value),
-> + * where the 16 MSB of the first dword is the key and the 16 LSB is the number
-> + * of value dwords that follow. The profile definitions are nested KLVs:
-> + *
-> + *   XE_VGPU_KLV_BLOB_VERSION
-> + *   XE_VGPU_KLV_PROFILE
-> + *     XE_VGPU_KLV_NAME_ID, _DEVIDS, _NUM_VFS, _DESCRIPTION
-> + *     XE_VGPU_KLV_PF_CONFIG
-> + *       GUC_KLV_VF_CFG_{EXEC_QUANTUM,PREEMPT_TIMEOUT,SCHED_PRIORITY}
-> + *     XE_VGPU_KLV_VF_CONFIG
-> + *       GUC_KLV_VF_CFG_{EXEC_QUANTUM,PREEMPT_TIMEOUT,SCHED_PRIORITY,
-> + *                       GGTT_SIZE,LMEM_SIZE,NUM_CONTEXTS,NUM_DOORBELLS}
-> + *
-> + * See "VGPU Profile Blob Format" in drivers/gpu/drm/xe/xe_sriov_pf_profiles.c
-> + * and "Xe Driver KLVs" in drivers/gpu/drm/xe/abi/xe_driver_klvs_abi.h.
-> + */
-> +#define XE_VGPU_KLV_PROFILE		0xf0c0u
-> +#define XE_VGPU_KLV_NAME_ID		0xf0c1u
-> +#define XE_VGPU_KLV_NUM_VFS		0xf0c2u
-> +#define XE_VGPU_KLV_DESCRIPTION		0xf0c3u
-> +#define XE_VGPU_KLV_PF_CONFIG		0xf0c4u
-> +#define XE_VGPU_KLV_VF_CONFIG		0xf0c5u
-> +#define XE_VGPU_KLV_BLOB_VERSION	0xf0c6u
-> +#define XE_VGPU_KLV_DEVIDS		0xf0c7u
+> +/* Provisioning modes always available, VGPU profile names are the other ones */
+> +#define XE_SRIOV_PF_MODE_AUTO	"auto"
+> +#define XE_SRIOV_PF_MODE_CUSTOM	"custom"
 > +
-> +#define XE_VGPU_KLV_NAME_MAX_CHARS	15
-> +#define XE_VGPU_KLV_DESC_MAX_CHARS	255
-> +#define XE_VGPU_KLV_DEVIDS_MAX		64
+> +struct igt_sysfs_choice;
+> +struct xe_vgpu_blob;
 > +
-> +#define XE_VGPU_BLOB_VERSION_MAJOR	1
-> +#define XE_VGPU_BLOB_VERSION_MINOR	0
+> +bool xe_sriov_pf_vgpu_profiles_supported(int pf);
 > +
-> +#define XE_VGPU_BLOB_MAX_SIZE		(64 * 1024)
-> +#define XE_VGPU_PROFILES_MAX		64
+> +int __xe_sriov_pf_vgpu_profiles_import_open(int pf, bool replace);
+> +int __xe_sriov_pf_vgpu_profiles_import_write(int fd, const void *buf, size_t len);
+> +int __xe_sriov_pf_vgpu_profiles_import_close(int fd);
+> +int __xe_sriov_pf_vgpu_profiles_import(int pf, const void *buf, size_t len, bool replace);
+> +int __xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
+> +					    bool replace);
+> +void xe_sriov_pf_vgpu_profiles_import_blob(int pf, const struct xe_vgpu_blob *blob,
+> +					   bool replace);
+> +int __xe_sriov_pf_vgpu_profiles_delete_all(int pf);
+> +void xe_sriov_pf_vgpu_profiles_delete_all(int pf);
 > +
-> +#define XE_VGPU_KLV_VF_CFG_GGTT_SIZE		0x0002u
-> +#define XE_VGPU_KLV_VF_CFG_LMEM_SIZE		0x0003u
-> +#define XE_VGPU_KLV_VF_CFG_NUM_CONTEXTS		0x0004u
-> +#define XE_VGPU_KLV_VF_CFG_NUM_DOORBELLS	0x0006u
-> +#define XE_VGPU_KLV_VF_CFG_EXEC_QUANTUM		0x8a01u
-> +#define XE_VGPU_KLV_VF_CFG_PREEMPT_TIMEOUT	0x8a02u
-> +#define XE_VGPU_KLV_VF_CFG_SCHED_PRIORITY	0x8a0cu
+> +char *xe_sriov_pf_vgpu_profiles_info(int pf);
+> +int xe_sriov_pf_vgpu_profiles_count(int pf);
+> +bool xe_sriov_pf_vgpu_profile_exists(int pf, const char *name);
 > +
-> +/**
-> + * struct xe_vgpu_blob - growable VGPU profiles blob under construction
-> + * @dw: blob content as an array of dwords
-> + * @len: number of dwords in use
-> + * @cap: number of dwords allocated
-> + */
-> +struct xe_vgpu_blob {
-> +	uint32_t *dw;
-> +	size_t len;
-> +	size_t cap;
-> +};
+> +int __xe_sriov_pf_provisioning_mode_read(int pf, struct igt_sysfs_choice *choice);
+> +const char *xe_sriov_pf_provisioning_mode_active(int pf, struct igt_sysfs_choice *choice);
+> +int __xe_sriov_pf_provisioning_mode_set(int pf, const char *mode);
+> +void xe_sriov_pf_provisioning_mode_set(int pf, const char *mode);
 > +
-> +/**
-> + * enum xe_vgpu_omit - KLVs that are not emitted for a generated profile
-> + * @XE_VGPU_OMIT_NAME: don't emit the name KLV
-> + * @XE_VGPU_OMIT_DEVIDS: don't emit the device IDs KLV
-> + * @XE_VGPU_OMIT_NUM_VFS: don't emit the number of VFs KLV
-> + * @XE_VGPU_OMIT_PF_CONFIG: don't emit the whole PF configuration group
-> + * @XE_VGPU_OMIT_VF_CONFIG: don't emit the whole VF configuration group
-> + * @XE_VGPU_OMIT_PF_EQ: don't emit the PF execution quantum
-> + * @XE_VGPU_OMIT_PF_PT: don't emit the PF preemption timeout
-> + * @XE_VGPU_OMIT_PF_PRIO: don't emit the PF scheduling priority
-> + * @XE_VGPU_OMIT_VF_EQ: don't emit the VF execution quantum
-> + * @XE_VGPU_OMIT_VF_PT: don't emit the VF preemption timeout
-> + * @XE_VGPU_OMIT_VF_PRIO: don't emit the VF scheduling priority
-> + * @XE_VGPU_OMIT_VF_GGTT: don't emit the VF GGTT size
-> + * @XE_VGPU_OMIT_VF_VRAM: don't emit the VF VRAM size
-> + * @XE_VGPU_OMIT_VF_CTXS: don't emit the VF number of contexts
-> + * @XE_VGPU_OMIT_VF_DBS: don't emit the VF number of doorbells
-> + * @XE_VGPU_OMIT_OPTIONAL: all KLVs that the driver doesn't require on any
-> + *                         device, the description is omitted by setting
-> + *                         &xe_vgpu_profile_def.desc to NULL
-> + *
-> + * Whether omitting a KLV makes the profile invalid depends on the driver, see
-> + * "DOC: VGPU Profile Blob Format" there.
-> + */
-> +enum xe_vgpu_omit {
-> +	XE_VGPU_OMIT_NAME	= 1 << 0,
-> +	XE_VGPU_OMIT_DEVIDS	= 1 << 1,
-> +	XE_VGPU_OMIT_NUM_VFS	= 1 << 2,
-> +	XE_VGPU_OMIT_PF_CONFIG	= 1 << 3,
-> +	XE_VGPU_OMIT_VF_CONFIG	= 1 << 4,
-> +	XE_VGPU_OMIT_PF_EQ	= 1 << 5,
-> +	XE_VGPU_OMIT_PF_PT	= 1 << 6,
-> +	XE_VGPU_OMIT_PF_PRIO	= 1 << 7,
-> +	XE_VGPU_OMIT_VF_EQ	= 1 << 8,
-> +	XE_VGPU_OMIT_VF_PT	= 1 << 9,
-> +	XE_VGPU_OMIT_VF_PRIO	= 1 << 10,
-> +	XE_VGPU_OMIT_VF_GGTT	= 1 << 11,
-> +	XE_VGPU_OMIT_VF_VRAM	= 1 << 12,
-> +	XE_VGPU_OMIT_VF_CTXS	= 1 << 13,
-> +	XE_VGPU_OMIT_VF_DBS	= 1 << 14,
-> +	XE_VGPU_OMIT_OPTIONAL	= XE_VGPU_OMIT_PF_PRIO | XE_VGPU_OMIT_VF_PRIO |
-> +				  XE_VGPU_OMIT_VF_DBS,
-> +};
-> +
-> +/**
-> + * enum xe_vgpu_profile_flaw - intentional defects of a generated profile
-> + * @XE_VGPU_FLAW_DUP_NAME: emit the name KLV twice
-> + * @XE_VGPU_FLAW_DUP_VF_EQ: emit the VF execution quantum twice
-> + * @XE_VGPU_FLAW_UNKNOWN_KLV: add an unknown KLV at the end of the profile,
-> + *                            which the driver is expected to ignore
-> + * @XE_VGPU_FLAW_DEVID_MBZ: set reserved bits in the first device ID dword
-> + * @XE_VGPU_FLAW_NAME_NO_NUL: don't add the terminating NUL after the name, so
-> + *                            a name with 4 * N characters fits in N dwords
-> + * @XE_VGPU_FLAW_DESC_NO_NUL: don't add the terminating NUL after the
-> + *                            description, like for the name
-> + */
-> +enum xe_vgpu_profile_flaw {
-> +	XE_VGPU_FLAW_DUP_NAME		= 1 << 0,
-> +	XE_VGPU_FLAW_DUP_VF_EQ		= 1 << 1,
-> +	XE_VGPU_FLAW_UNKNOWN_KLV	= 1 << 2,
-> +	XE_VGPU_FLAW_DEVID_MBZ		= 1 << 3,
-> +	XE_VGPU_FLAW_NAME_NO_NUL	= 1 << 4,
-> +	XE_VGPU_FLAW_DESC_NO_NUL	= 1 << 5,
-> +};
-> +
-> +/**
-> + * struct xe_vgpu_profile_def - VGPU profile definition used to encode a blob
-> + * @name: profile name
-> + * @desc: optional profile description, NULL to omit
-> + * @devids: PCI device IDs of the PF the profile is applicable to
-> + * @num_devids: number of entries in @devids
-> + * @num_vfs: number of VFs
-> + * @pf: PF configuration (execution quantum, preemption timeout, priority)
-> + * @vf: VF configuration
-> + * @omit: bitmask of &enum xe_vgpu_omit with KLVs that are not emitted
-> + *
-> + * The execution quantum and the preemption timeout are in the units used by
-> + * GuC KLVs (ms and us), zero means infinity. The @vf.ggtt_size is per tile,
-> + * the @vf.vram_size is total, split evenly between tiles by the driver.
-> + */
-> +struct xe_vgpu_profile_def {
-> +	const char *name;
-> +	const char *desc;
-> +	const uint16_t *devids;
-> +	unsigned int num_devids;
-> +	uint32_t num_vfs;
-> +	struct {
-> +		uint32_t eq;
-> +		uint32_t pt;
-> +		uint32_t priority;
-> +	} pf;
-> +	struct {
-> +		uint32_t eq;
-> +		uint32_t pt;
-> +		uint32_t priority;
-> +		uint64_t ggtt_size;
-> +		uint64_t vram_size;
-> +		uint32_t num_ctxs;
-> +		uint32_t num_dbs;
-> +	} vf;
-> +	unsigned int omit;
-> +};
-> +
-> +void xe_vgpu_blob_init(struct xe_vgpu_blob *blob);
-> +void xe_vgpu_blob_fini(struct xe_vgpu_blob *blob);
-> +size_t xe_vgpu_blob_size(const struct xe_vgpu_blob *blob);
-> +
-> +void xe_vgpu_blob_add_dwords(struct xe_vgpu_blob *blob, const uint32_t *dw, size_t len);
-> +void xe_vgpu_blob_add_klv(struct xe_vgpu_blob *blob, uint16_t key,
-> +			  const uint32_t *value, uint16_t len);
-> +void xe_vgpu_blob_add_version(struct xe_vgpu_blob *blob, uint16_t major, uint16_t minor);
-> +void xe_vgpu_blob_add_profile(struct xe_vgpu_blob *blob, const struct xe_vgpu_profile_def *def);
-> +void xe_vgpu_blob_add_profile_flawed(struct xe_vgpu_blob *blob,
-> +				     const struct xe_vgpu_profile_def *def,
-> +				     unsigned int flaws);
-> +
-> +#endif /* __XE_SRIOV_VGPU_BLOB_H__ */
+> +#endif /* __XE_SRIOV_VGPU_PROFILES_H__ */
 > -- 
 > 2.53.0
 > 
