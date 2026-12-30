@@ -2,159 +2,159 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2777606A31F
-	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 10:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4134B606A31F
+	for <igt-dev@archiver.kernel.org>; Wed, 30 Dec 2026 10:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELciA611
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a3hXWLMc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8ED7C10E0DC;
-	Wed, 30 Dec 2026 10:45:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0319110E0DC
- for <igt-dev@lists.freedesktop.org>; Wed, 30 Dec 2026 10:44:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4D4B10E0DC;
+	Wed, 30 Dec 2026 10:51:14 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1D62A10E0DC
+ for <igt-dev@lists.freedesktop.org>; Wed, 30 Dec 2026 10:50:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798627472; x=1830163472;
+ t=1798627803; x=1830163803;
  h=date:from:to:cc:subject:message-id:references:
  content-transfer-encoding:in-reply-to:mime-version;
- bh=9EfKEjnYd9wohvKynQnOSbqIgQzNf7QJFRic5ifYE68=;
- b=ELciA611faS3F49BVJlmR7NH379pw0r0uQgd1Ik7HMnRrNR++g+4Crf+
- YUl/2JqaBfD0puki/yxqeP2uIzDMQcKsLoqn9aOq6R84MIklFRxIsBunk
- 8X2OJD01zXlRxcLiLiH/n/pQ/tV6frsHWGUOaqriCYgUtMmIShrwMP/q8
- Yr4KqRyckuCVFW3tp5cGkQtEDlVRd+Bz1hwNbVu7aOp5/BWqmDe4AIDXf
- S7FTerKXA70X3nDFwYolHJOodhxNLforwLr/1lr/Nclnh5zp7BO/Nj0HC
- X6iHn8rpftsEFgi2p/HPvlZ/KRuCQKh6UMKEe9TG6gel+3uRX8KBM3st4 Q==;
-X-CSE-ConnectionGUID: f0LLSEX1SeW+4JZ+miV3pw==
-X-CSE-MsgGUID: JqFCE0a9TBa/A+HE6D4t7w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7407537"
+ bh=4gKqtQax6Z6jU9O7QuWWSWn2ksx4COv7kmYa2Phws2A=;
+ b=a3hXWLMctIjMsGNxfzVqE01IxZtPWPlAIT3pTGQPeUF6741Ktgij/0KZ
+ FMFaa6gyle8dX8ikMeOiIO3DqfbRVRI793DuPrZbzyPv0d48AL7TbBwZd
+ yghEqr7tVq+65S26XrEfQEJxXexBjLCKHiHc2n+qG+9zRwnXORI/ee/Rs
+ BL147xLqbbDAm7JZPYh/mAl2+aJxnDxSKfz9JHfROysiRS26JKtGiLB9i
+ pdeHQiUl8KSCId9u1USiT5k30uQZVA6F60zkF79zTRkaVlMQV+Ef80t4t
+ ioqpvBxhLCdwrzLh7En4LDGJU5M8I+0H1hsg/yHrIFD43/8EO+uGkbYNz Q==;
+X-CSE-ConnectionGUID: bxLorbFAShGeQbiC8zXqZA==
+X-CSE-MsgGUID: 71ZiITlVRai58nFnXzsKjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7691240"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7407537"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 02:44:31 -0800
-X-CSE-ConnectionGUID: 7vLmSo4yRrqJeJJuxQ3t/w==
-X-CSE-MsgGUID: VVKzFpkUTSmTL5aaIwHstw==
+   d="scan'208";a="7691240"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 02:50:03 -0800
+X-CSE-ConnectionGUID: ecnxWoPbRqqjxYZH1AqE1Q==
+X-CSE-MsgGUID: dXEOh9cDQl69AIJLUY4ztg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="17324531"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 02:44:32 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20741332"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 02:50:03 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 02:44:30 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 30 Dec 2026 02:50:02 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 02:44:30 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.24) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 02:50:02 -0800
+Received: from BL0PR03CU003.outbound.protection.outlook.com (52.101.53.60) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 02:44:30 -0800
+ 15.2.2562.58; Wed, 30 Dec 2026 02:50:01 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nf43wKVA4ecupal+hGYIGx+nu4uuUgEYY3b8t13sYuWTFsvNvg9H5ng/JeNWDfANIDF2EKg/p7xfOsrmGy7OQOfBqc+QB3s1bvrqiI0zJPsEvETg+JWMtjdGiClhTH640aLSj/BZkQrNLQ0t26srcU5gVSfg1gW0gR7hEAZ3D9ZCKwU6jBVthn5hNp8gTQqWSw4gSoEjaEy8x/nOELLnW1QaQJ/XvsdLsG4T1SWkS/tu7mYReUPY09tes+l4jB4pMga/pzH5HsPTYZFiwe46iz903Vr28JKF8UIZPj1JRUaTjvEMNbEXn2h5Yy27aKBWAIULOL+NoADPqAR0OjFSSA==
+ b=I8KAgOxhXj6QL7flT6VLXg63aDi4YzlqPS78VUmeayZ9bI1tYQ5ikX9kFl338L85ux3VfcX5APE0rFHoI81/jm8yEazx5mNpR71/pJGOVjTITFS4/dIhp7JPJlckV9rk1La53yxCpQGjWm3XtAf7STr3tIkIrvmgrhFwTGWu87LpxZuFpN6IqH8zo/Bq5IP/nwhWe5ABh0aNyoM1Mwash0yoo+4x4CKtDwQeowFU1WZt4zjKfog9in/PjCha/yUsanhfZM4v4HLeyoFJXs7NAz73JXkObevE4YUeCV1PYoCiMBDZ2zDELZRG6d1O7wKZToBtEwd7aDIv1Y4Ipfxr9g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9EfKEjnYd9wohvKynQnOSbqIgQzNf7QJFRic5ifYE68=;
- b=j5aSkb3S3VnCArh9yvrABchQK0Ip8F3z1Iv71NOtwirKEdEV9a92/zMDGSFpz3mjKw1bmiUhlS3aQm095fGbQWiLLUDF1XPmYD7xDnHcRedej2N3lya9r9G6CmOZXtCzp9Xzyngs0Y5GLb7QvLDUkZLptixOpI72SPTI5s4yfg4zePyrQvDYFtvdHf7wWJkO+KvCluBdyVyH4RzJW7ufndg3f5sLmtfG8MAGZB+wBE1dZeLqbqZiLX+ZErXs90v4+0Voi6iXeSmXQUU0H1BpMM1saKK321GRZmM0cXHD37dKrbEgoacMuXiGMp+39CBs5Ivxp/GZMKIWrQiXvcLy/A==
+ bh=4gKqtQax6Z6jU9O7QuWWSWn2ksx4COv7kmYa2Phws2A=;
+ b=cORhZRlZEhOO8+WY5wqQh71My2Yw2znnCRiArH+os1vZKumQCMiIwc/1GZxAlYWKEaJ+QcrJn6OdjWflXgt7l92tqyXQIL0woQyMAIkOQy6MZordZCLBVs725PNHudc2vVcax/sE1KZq3TaOw0vNNSzuyW1PraKDXfIa7wxsojsLPz/ERWfFbCbfZwXtmK2l6w408SFYjJKcuSfWrHv3hRU+Qv1+FXP+G/et3pUiOONO2T+m5G7eOYONbjjb8YTkZsLUgVNh5xlBnL0sNSFt9Km1w5fcOx5z+SP7ng6p2X/VTIz7pwY4uvrBGZ8W3bppG0sztEpPcEpw7GFfIZfO1w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by CH3PR11MB7721.namprd11.prod.outlook.com (2603:10b6:610:12b::16)
+ by CH3PR11MB7818.namprd11.prod.outlook.com (2603:10b6:610:129::5)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Wed, 30 Dec
- 2026 10:44:19 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
+ 2026 10:49:52 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%7]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
- 10:44:19 +0000
-Date: Wed, 30 Dec 2026 11:44:13 +0100
+ 10:49:52 +0000
+Date: Wed, 30 Dec 2026 11:49:46 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 CC: <igt-dev@lists.freedesktop.org>, Adam Miszczak
  <adam.miszczak@linux.intel.com>, Kamil Konieczny
  <kamil.konieczny@linux.intel.com>, Lukasz Laguna <lukasz.laguna@intel.com>
-Subject: Re: [PATCH i-g-t v2 7/9] tests/intel/xe_sriov_vgpu_profiles: Add
- profile selection and lifecycle tests
-Message-ID: <20261230104413.kcxofrjj3f6g3sas@intel.com>
+Subject: Re: [PATCH i-g-t v2 8/9] tests/intel/xe_sriov_vgpu_profiles: Add
+ profile selection failure tests
+Message-ID: <20261230104946.i2disrrzei7cq4ww@intel.com>
 References: <20261229161920.209569-1-marcin.bernatowicz@linux.intel.com>
- <20261229161920.209569-8-marcin.bernatowicz@linux.intel.com>
+ <20261229161920.209569-9-marcin.bernatowicz@linux.intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229161920.209569-8-marcin.bernatowicz@linux.intel.com>
-X-ClientProxiedBy: TL2P290CA0023.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::12) To PH8PR11MB8039.namprd11.prod.outlook.com
+In-Reply-To: <20261229161920.209569-9-marcin.bernatowicz@linux.intel.com>
+X-ClientProxiedBy: TL0P290CA0002.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::10) To PH8PR11MB8039.namprd11.prod.outlook.com
  (2603:10b6:510:25f::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CH3PR11MB7721:EE_
-X-MS-Office365-Filtering-Correlation-Id: 05826a6e-cdef-46fb-64e8-08df6661db50
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|CH3PR11MB7818:EE_
+X-MS-Office365-Filtering-Correlation-Id: d58039ff-6f64-4b0e-ed3e-08df6662a1ef
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|261223233116899003|376014|23010399003|1800799024|5023799004|11063799006|4143699003|56012099006|261009223027099003|6133799003|18002099003|22082099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: rDQXzUFEz9WHtLM6cDN20+nB8bOY69zjvYD+cq+sesG6clKZEoAMxzFZW2dlFN6uoAo6O/F3yjQvIRUjIG4emXihAyLQGWJ9Tpymu7ljNlcPfFzRjvj/WFmpozNIOEGheJCmTZ99Ds7uQGOAgPo3Jg59A2mYpJPss5MPoek6KwZ91iPt9IOn/He3Rw3yxt2qsWUGLKbiiceMY2ismLK7S8DTeH02CbnMUmxtOpI3zLpcvhhUGJ/7/35LoVZP/gYKjuffe2tsFTxXcqooywA91pFO+1+L3u2u0eo1K4ZMNeXSm3gewliUwvuwFB7U5VIlv0tHrBKn4c1WQQlwihhbRSDhUgZIz3rt9Kmp+3hifwFeTukibzXcM6xpSt3c0l3uHdyqSZs2v6E/td5ACc54e+iNFmXt+cxdJzcRz0kbbGyrTSAJuWwFxiLYlogy33VxyQVLvl9/eu5TogM49kWnURMiUEw899kBk3Lc/1qfqdBvnrjRozVzFQrGnA/8P0AHY6f792fu34oPNmNEVjxem65e21pVlMSibiKcPgJd8TP3TiT2zKP+NC5UlHE59sPXGtdmljkJnMkiWm4v//aHEsY5VAdXZt3yaj6h0RQT730OnkFXJcFzuekwKC/n0XHAXyXOlXsx7HRqhoUGQHvXVdcyO1elaQd2wE2Homtddwg=
+ ARA:13230040|366016|1800799024|23010399003|376014|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|6133799003|56012099006|5023799004|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: jaOoAOXLpmOY6v7/6JfXpt5oivy6XvxoyLuMNaG1plorET3bKp5u4bnCUWoPlPfR0qcA2tmPKZ3Q1+QTHhNw/+fXIBKERJXOpPDThhlTFb+poRXRiJ09bvoxxZHzBKsNuLXAeWaMXCasEj9OdT7/hPoFQF3J4KEWeeoQsbgoADVlEJOfOvgxPqw4T7xcekiKbC3e32oOrOjSgCREaeXfdJGMODHM4F8E7qMUKVY8p8V3TMJWpUWP4HE1gKIn+TlkwYNWLfFsx9aqbGV+T2QwgwOD69DtQcE4xx8529k5+QN/gi31HZKkMucKsLCWK3OSVKMq9KK9VqQ3850XQIztvGP+dtH8lhT3TAddjSbyZowRwGcx/TrzQMRpbMJXfCQFJ6GPWhoWSeSveAbkoFu6hGiqEbrQBCdD3hSh4Wf8xPYC3kLxYp0jGGWW7DE+QOKm2NV+ZwqPf76yPc4WcF2HvD6wmBpU2ySV8xpxZhnDim0qfJrlK33h06dvbL04UmTnHDafTryy54nmb3ya5ELCjU0NMacx87Pv+3eCkgxt+BDL6sCjfLx6AZzqE1hwFF9Qx7LTmhnrTsf1bsWdiUSxQWZddCvDA7/buNFDZxtyMOlFdyzfpbvhODRh0WgQJJhe4mcp9FJk9nEzuQRJevstbXZ10gKH0IpHRHA7jD66tMg=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH8PR11MB8039.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(261223233116899003)(376014)(23010399003)(1800799024)(5023799004)(11063799006)(4143699003)(56012099006)(261009223027099003)(6133799003)(18002099003)(22082099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261022075727099003)(10067099003);
+ SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(4143699003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dWxjZHZOQUxWTXcvWHM5WW9UNnlUZW5wODV1YitxSUx2RTY5MkJyMVNkTzFp?=
- =?utf-8?B?bnNzRkhaUG9OSHdEbEJTSXRHc0RFQjdlejJrUm1yNDNGOXJDM21YaXZBYkxm?=
- =?utf-8?B?THFWUkp4eWlHc25uT1BJYk9CQnplaWZOYjdqbFBIVlVmbmtocVhFS3JGRm9C?=
- =?utf-8?B?eHlTZVJ6OGxtc0tJY0ZJRllMbEQ0L2tRKzZKaGsxZWRUWmZPYUZvOXJ3UFE5?=
- =?utf-8?B?b0pEMGYvck82TkpkbDdEVmhYbnZpSHpFZEhYczR3SFlVdTVhajhSa3QxOXBh?=
- =?utf-8?B?S2E0SU1jRnZWdk1BZFdEL0xrRHFVek9xYm1hcFFVM2NDZm8yYnJIMkVCQ3Rv?=
- =?utf-8?B?NlZmUStpcElsSDdpdERET0w5NUV2a3JXRGovNDJjNkQxaTVBSGdYSzNHTno4?=
- =?utf-8?B?SGJnZ2VXUDBPeEFuczZ3YXpaVENkdlNWTDRXdzdKV294Q0htaWNoanBuYXBR?=
- =?utf-8?B?dEhGTnB2eGRCalptbVRpT2VzeTZIN1BJa3NOVW1EbmtOK09sd3hZbjluZkxk?=
- =?utf-8?B?Smh5bHNhV1d6d25zMzRxTVl4R2J2cUpjY2cvbkZRb1IzbXRSdjIvSGdxNnZq?=
- =?utf-8?B?TnFZNXU1OUNQdDZRUnBEYVRvV090ZWZIMHQrVE5CbFhMRS83SGhueDRHQkor?=
- =?utf-8?B?QmZ1TmhWSlIwZ3gyeGhzSTBqNG1scTd5NUZ5UC9PQjk2ZjZKODAwbXpwNUww?=
- =?utf-8?B?SytXN1Uwa0VXdCsxajlYc0w2OXBrM25zNXAvZmoxZ0diNUNpMlc3Y0E4a0JQ?=
- =?utf-8?B?eFVkcE11QWIrdzJaeFM5VDBlOTE4aU5PN1R6Z3N4L0NZUWJsbm5rdk1KTmRY?=
- =?utf-8?B?U1ZxNm5qdnNTTy9hSVhhZEMyVjliZUMwdjExQ3I3em0raUhHcVFVaHE0VVQ1?=
- =?utf-8?B?b2t2eEN3bjQwdHhWZ1lzRjd4bEt5TGJ3N2Jwc0tpYmtxdlNwU1JHT0p6MjMz?=
- =?utf-8?B?VzlrOElUdm5TNGJiYVRZYVlvY3FseDlpYmxJRVZkY3djSFNjRXY5NFBzM2pm?=
- =?utf-8?B?MUN3Z0UxK0tzTXlxV2RaOURVM2FpVnhPbU0xeUN0QWxFdjUvVlRmamZ3aGY0?=
- =?utf-8?B?Y05TQ0RqRUdxUTlFQStYeHBtSTVvUytiYlFyemk3VHd5NE02K1ZTTXpzRUpo?=
- =?utf-8?B?ejhPVTZpUThmM3UyaUFnczZob1puZDZ0ejFhNmMvUmNRZGJ3dVcyTktTcXk5?=
- =?utf-8?B?S2EwTEtiUndPd0g1ekFuL3lnUEZ5YVpuTnJmWk1pbjc0dVF0VC9mcDd2aDc0?=
- =?utf-8?B?YmNWTkc4QjNibmZZWVQrRkp0M2J2VGYvdGR0bEErRjlMZmt2bDV3dUtQODRu?=
- =?utf-8?B?cVVubTRiUCs4SDJDMGVPQ0xlM1A2WHYyVGdlZGJqaEZucjJsczZhQmVBbnFh?=
- =?utf-8?B?YkJMRkdnM3NMeEJnUXFiUkJkNHcyVjhtRHhvYnZlRDVNNTk4d2ZiYm9pMkxy?=
- =?utf-8?B?aDBOb0dybVdNTDJTK0xUa3JNWVcvUUpOK2p1Z0lFN0VCWURGaTcrdHNreWZ3?=
- =?utf-8?B?Tmp1MC9kZWhpSVBTdTRxZ2pjRWFoSy8xNGJFemRpL1ZSMEZGTWt0QWlRNFNS?=
- =?utf-8?B?cXVla3JGOFczV1MzYnhjWFlCUWJmWU40bnFtaGlGelYyaWhjN00wMDNzaHM4?=
- =?utf-8?B?V29EaDR1SmJ2dFQxQXVzRXA1N2VRTlFLR1NVYlVMZUI4VDJwa3htWStUc1Y5?=
- =?utf-8?B?Q0lZRDVHNkhrVkdEcTMrMmZSenZHSmpaTnhSZ1pLZ0VhaTJsSXcwVzZDMlQ2?=
- =?utf-8?B?cWU4cHpzZWQrWGdQSE5LbnhGdGJ1NjlVN3JSY2FyZGZoWXFMTkxSaUQ2TTdh?=
- =?utf-8?B?WDEvMjJKQ040Ym52ZUMxMUh0MW5TTVNOVUViSVlFZFNqQzIyM1BtL2lxRk11?=
- =?utf-8?B?OWtXaUZlaTRVeGRQTGx6MG15cFpKOWNXTWY2UUVMQVozTWk0ZGRVaDFHNmdZ?=
- =?utf-8?B?L09aNzlnSC9uc1RvK0Nlell5VjVSeVNtN2JNK2dEVXNoS3JhYlpwRzc0K1BJ?=
- =?utf-8?B?VkhLRGhlcVpZZzJoV3JpMDBXMDZwdUdEZXdOUklCZm8wbzB1NE5rczJTZ2Uv?=
- =?utf-8?B?M0VYbXRBbDNhTzgvMDZlSk12WEs3WjkvZWdPc0NYdGNDOHJZYTlldEtLRW5G?=
- =?utf-8?B?MnhPZUtuZ1lPUW1ybkJuNEZUQ0RISFUzQTZKSWhneEt2b0E3bFlnMWZ5OFNs?=
- =?utf-8?B?WmVkV0psOWVzamVRS1FGM0NwZGR6bkJVekorckNqOFdrQndwYzR5eExnc0hK?=
- =?utf-8?B?RTd1OGhBWEFBamNKTzdDN0M0bFViSDhjcGcwYi9MQVgxdTJkaVFOcTYvK1V0?=
- =?utf-8?B?a1dvNDJ5VWpKYmRIV1hPdGVBRW1ySWJwOE03ZURNOFlMK3N2UmpKVEJ1L2hs?=
- =?utf-8?Q?iCpAWramq70HRtVw=3D?=
-X-Exchange-RoutingPolicyChecked: QPzjyRsse5WsgFHb4n5JdsURtjW771a0mfNSjBdl1Hj2pF7Fjd682xvyX5IpjUMIM9ERm4RZjMYNUspBRC/Zc6yU7+ljlSn43/lZ4kNPPx0Y7FTiMJZHn9sN8zGcWRCZJHb15j1/lIwu9YK1p7DGHFEFQOCX+X4X9Htra6/EzdqYZ5MLzbWdjxhjI5MEAZ0KH9DgUGzdl7gLjb4cXWMzjV/3lCBRWuQ6rfFkSGDGrezhpdPE2XIFKFOCRkY3iE2YX/hp6m/3sYAv17/7LG1wP9E6ajonMFxEFauI3EPaNFdiGeuzKhB2sJteEOp/mKJ7h6PChpOdHlvZoGfNDIzn5A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 05826a6e-cdef-46fb-64e8-08df6661db50
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?THRtenJvZUk4VjFKa0NnbnEvcTFLTzZXRUFyWEo0SWJsNEhiUnlVM1NtSXdk?=
+ =?utf-8?B?N0ZPUWY4bHp1VG1nZVRnQUhNcWNWMGFrK3BxOGIvdzl3QWlscHh6UWxhSkgr?=
+ =?utf-8?B?cEJ5RXpHRFpUZGF0MS9DY2hZZmtVOHJZYStCWEtib2VpbG9tQnd3NTdQcTZW?=
+ =?utf-8?B?d1psK1RuSE5UR2hwcFhIVTF5K3JaU3h1T3JrUjU2Q1NxME1MNU9pdWFiTDVI?=
+ =?utf-8?B?d0hUY2VoRHlQNTFFKzlrUkw3YnNXZDcyVm1MMHBwYUxFYm9hdmZheEZkZ3Jq?=
+ =?utf-8?B?ZG4zTjAyQ1JvaGpFMGxpNDBUakxlY1Qwd3JmMVB4aWcvd1JiNEp3UzQzdG43?=
+ =?utf-8?B?dlZ2Snh0SjdrWkd3ZWVtdVpNK041NDR5eFV5QVoxYjlDMSsxWGFVK09GMlZi?=
+ =?utf-8?B?VGovaEhFK3VPcDNkR24rTldGR01HMDNEM1hDNDRWeFhYdVIzWldGd0o4Vlc2?=
+ =?utf-8?B?TGlDSTVyaXNjY21GWFpEaktiemJkZFFQLy9VVk9OYVplSkdPZDBXek9hNFFW?=
+ =?utf-8?B?N2dURzNLMG4yaGc0Qk9ZWm1EOFhKZGZTYUg1N0ZPQ1pYbzJhUmZOQzRrV0dQ?=
+ =?utf-8?B?aHpkQktpcWlLQVc5MEN6U3k1dVVNTlBiK3JqN3lsUXNuc1FOU09XeHNUMUJE?=
+ =?utf-8?B?Vm12akcxN0wrYmlSTnRBcWVlRUlYaWwwbXpsRDVsMnkxTFFIcXE5MVNhT0lS?=
+ =?utf-8?B?Wjg5WHJWZDRsL2NnWEl0L0h6NTU4Uk5jTVRwNWJnWmMvRFhaRmFrQ0pKVVMy?=
+ =?utf-8?B?aHAwc3krcUZZRW95T3RCb3JoVTBRREpxVXJQNnZYL3AyQUZLY05Cdkkzb1V6?=
+ =?utf-8?B?VE1DUzJBVXNMK3ZKd2ljb1dEaHFjcDRDR2VmOTdhWVpKN0pyNE5tTGo2YXdk?=
+ =?utf-8?B?Vi9ma0pCMnBuTlVWeE5aUEM5TU85cGo5bTJvNUtxeUFKeW1PdUFNV3h1dzlh?=
+ =?utf-8?B?NkxIYWgyYlgwa2p3VkhoT25jT2RNQWVHT3kydVdRcWU1K1gwUWs1WGJ6L3dO?=
+ =?utf-8?B?UnhpZDJFT0hIQmR1K1hzbEJlOVNjWVFTVG1nWUhOQ3VONVdUT3FacVAxTzN3?=
+ =?utf-8?B?eHo0Y0FJNzhxU1MzN3h1ZmtraHhId2VjWWVzcmprV0xoWkZkMGxlNi9wQXVU?=
+ =?utf-8?B?TXcwdjd4ZWMyWWY5Wm9NQUl2SzF3YmU2bHc0K2tTWGVjb2ZBL0R0aUJITnR6?=
+ =?utf-8?B?VVNRTkF6ZzVTYTlpeUJvYVo3ZCtYKzRDY3JZOGlUbjJINU5EZ2FHcngrMng3?=
+ =?utf-8?B?V0o1cmYyUEFMYTRuSFZrai9WY1JGU3BVakkrWHVzNk1PV1hmNmppUHJLK0pC?=
+ =?utf-8?B?eEJXT0xPbE92cVlFOGcyZkVHdkNxOTlUNVNuMEJId2FYVSs5N3ZPYjQrUXhn?=
+ =?utf-8?B?SVNNd0JaUkRlYW1yYzhnelY1eDNwTXI2UXFZdVFtWFRuUEZVN0FBL0NXVms5?=
+ =?utf-8?B?TnJxUUxLTGczc0ZNREVGeHIxRXRLeHpOY2QrT3FNaytpVGJXYmkwaG9sOXhm?=
+ =?utf-8?B?R1JIT0VUNFY3S0dFVGRDQ1dObmdMNG9PK21QUnVPOVYrcW4yRXpiOHM5eVht?=
+ =?utf-8?B?cjZYQzdPUjA3N0pPbDk5V1RuRVV2VjROQVdqYUo5K0lwcnBoQ1NVNEluS0VN?=
+ =?utf-8?B?MmFVWW9vWk1XSHpZQ09NZURCMlFlMnd4OUpxVXVKNWVXT3ZJU2N2WE1UMld6?=
+ =?utf-8?B?QmtJK0kyOGhIUlZkWS9rWjdvSW0wRlljblo5SFRqWEk3a1UxOXNnZUJIS01x?=
+ =?utf-8?B?N2Y1YThZdE1LWEpUMTlBb29UYU5rMTEySWh0VTloQTJGK0dMeTdyc0NJbFVO?=
+ =?utf-8?B?Vk1Rb2RqUTduVFRvTjVCSkNsY05JWXd2TEFTMW9vcTVlZUFCQUJLNTE0bUR0?=
+ =?utf-8?B?N0x6dGtDb0M5dk4wUHhKYk9xVUxLdGFMWmk2L2g4UzZmMERkWE9YbHJONlJu?=
+ =?utf-8?B?S1ZpN3BGVzUwa3ZRWTNlUkRqeFNyTDUraW1RamIzRXc4MWtTb2hPMmpwWjhR?=
+ =?utf-8?B?ejR0TnFGSm1sa2ZHc2dnWFpiSC84RnlGU0ZYR25vcURQY3FFVHB2ZjI0MjFN?=
+ =?utf-8?B?eGFHM1dMbWlCM2VOM0NpSlJNN3J2LzJtaXlZRmI4RFo3cTZBdk42TUExL0kw?=
+ =?utf-8?B?dEdoUTFORWUzaGE4dTd4VXBlTi9tNlRPakwzcDB6eEVjeXZJU1dMSjRCWG0w?=
+ =?utf-8?B?TE5BYTJVcXJkbnNTdHNINHdaVTVkQk8yRXBaZmM1SThLUGk3RGsyVUtMa0dj?=
+ =?utf-8?B?TjdMY3ZDcnRjcG5EL0xBZFU1VDBqZ2RFSWM3dGZnbFphcUcwRDJYa2hMalNl?=
+ =?utf-8?B?eXFraUhpYmRQb2pmcld0cEoreTFpR09ZNy9VWUxSbnlmMWE0V1hJbWQ0VHZP?=
+ =?utf-8?Q?1hggzQsj9KGUw94M=3D?=
+X-Exchange-RoutingPolicyChecked: BnLYOIzmm2DulHtAXTuIRPY6EWdEaOQvVcP5Zsza0z/d6REkJcx2rSMP91GAbaOBtttqlCTX8QT1ZorjKkCiSZbL74umqEAELSJcPjam4Ol54TNw9xIPEaSHlRUsRVksxSr2aJcotCdUeqssPHOxjrqgjKlmu4auHlzcWco2NFeIzgzhXFvaW2n5XsnjayHCxwOu2nQBJTxidu4eHgY/q/SsWkmrSGnSb+noO9bFWwnP2b3gbbily8B/9ERaVLg2kCmLQX5yCLn+25NQeLK7bYKzEM1eXLEIgkUmqPasORxS9fNwNLIkzMsH5ZEOqHkv2I8OWi+S3GjGqLB/lA1mHQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d58039ff-6f64-4b0e-ed3e-08df6662a1ef
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 10:44:18.9710 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 10:49:52.0554 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O9nGTpnap6++NY0Y+b5BmRO7L+wH3OoNRK9O5CMfM225ycrpX7qbnHTCuKhADzV0obptAzp4GmXvydW7ACy7WCWoXzrPUed2gP+aFo8Bmx8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7721
+X-MS-Exchange-CrossTenant-UserPrincipalName: TVDLWUxvK97OfT9oKMJB86Dnb1ybeaH8DihIsry9NhMlR79qeY2m8oNkkTUuhZZX3kogq1srL9OppEnHsfG/1NtKFJcKhpUx6R4aPtS4x3c=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB7818
 X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -174,23 +174,22 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-29 17:19:17 +0100]:
-> Add tests of the VGPU profile lifecycle and of the provisioning_mode
-> attribute handling:
+Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-29 17:19:18 +0100]:
+> Add tests for the failures of the VGPU profile selection that can only
+> be detected when the VFs are provisioned:
 > 
->  - a profile in use can't be replaced or deleted, but can be extended,
->    also if the import was opened before the profile was selected
->  - switching directly between profiles, selecting the same profile
->    again, and selecting a profile over manually enabled VFs or in the
->    custom mode, where it releases the resources provisioned manually
->  - selecting unknown or malformed profile names is rejected without any
->    impact on the current configuration
->  - the auto mode and manual changes of the number of VFs are refused
->    while VFs are enabled using a profile
->  - the custom mode is accepted while VFs are enabled using a profile,
->    after which the profile is not in use and the VFs resources are kept
->    when the VFs are disabled
->  - repeated profile enable/disable cycles
+>  - a profile that needs more GGTT, VRAM, contexts or doorbells than the
+>    device has is rejected and doesn't leave any partial configuration,
+>    so the auto-provisioning still works
+>  - a profile that passes the size checks, but can't be allocated for all
+>    its VFs, is rejected and the resources allocated for some of the VFs
+>    are released
+>  - a profile that fails while VFs are enabled using another profile
+>    leaves the auto mode, without VFs and without any resources
+>  - a profile can't be selected while enabling VFs is locked down
+> 
+> The oversize profiles are valid from the blob point of view, and are
+> imported successfully.
 > 
 > Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 > Cc: Adam Miszczak <adam.miszczak@linux.intel.com>
@@ -199,472 +198,260 @@ Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com> wrote on wto [2026-gru-2
 > Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
 > ---
 > v2:
->   - Add profile-in-use-after-import-open and
->     custom-mode-while-profile-active (Piotr)
->   - Re-select the same profile in switch-profile (Piotr)
->   - Make select-from-custom-mode also check manual provisioning is released
->     (Piotr)
+>   - Lockdown test: close the fd before asserting, expect -EPERM (Piotr)
+>   - Add select-profile-failing-allocation and
+>     select-failing-profile-over-active-profile (Piotr)
 > ---
->  tests/intel/xe_sriov_vgpu_profiles.c | 412 +++++++++++++++++++++++++++
->  1 file changed, 412 insertions(+)
+>  tests/intel/xe_sriov_vgpu_profiles.c | 214 +++++++++++++++++++++++++++
+>  1 file changed, 214 insertions(+)
 > 
 > diff --git a/tests/intel/xe_sriov_vgpu_profiles.c b/tests/intel/xe_sriov_vgpu_profiles.c
-> index ab424c6ad..b2743b96a 100644
+> index b2743b96a..f24e3b052 100644
 > --- a/tests/intel/xe_sriov_vgpu_profiles.c
 > +++ b/tests/intel/xe_sriov_vgpu_profiles.c
-> @@ -39,6 +39,8 @@ IGT_TEST_DESCRIPTION("Xe tests for SR-IOV VGPU profiles");
->  
->  #define PROFILE_1VF	"igt_vgpu_1"
->  #define PROFILE_MULTI	"igt_vgpu_multi"
-> +/* each cycle takes a few seconds, keep the whole test below 20s */
-> +#define PROFILE_CYCLES	4
->  #define KEEP_PROFILE	"igt_vgpu_keep"
->  
->  static uint16_t pf_devid;
-> @@ -1077,6 +1079,364 @@ static void profile_vf_probe(int pf)
->  	assert_profile_released(pf, &def);
+> @@ -1437,6 +1437,186 @@ static void profile_enable_disable_cycles(int pf)
+>  	}
 >  }
 >  
-> +/*
-> + * Import two different profiles, the second one for as many VFs as possible
-> + * up to 2, so these tests also work if just 1 VF is available.
-> + */
-> +static void init_two_profiles(int pf, struct xe_vgpu_profile_def defs[2])
-> +{
-> +	unsigned int num_vfs = min(2u, igt_sriov_get_total_vfs(pf));
-> +
-> +	init_provision_def(pf, &defs[0], PROFILE_1VF, 1, false);
-> +	init_provision_def(pf, &defs[1], PROFILE_MULTI, num_vfs, true);
-> +	import_def(pf, defs, 2);
-> +}
-> +
 > +/**
-> + * SUBTEST: profile-in-use-protected
-> + * Description: Verify that VGPU profile used by VFs can't be replaced or deleted
+> + * SUBTEST: select-oversize-profile
+> + * Description: Verify that VGPU profile requiring more resources than
+> + *		available is rejected when selected, and leaves clean state
 > + */
-> +static void profile_in_use_protected(int pf)
+> +static void select_oversize_profile(int pf, enum xe_sriov_shared_res res)
 > +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
-> +	const char * const more[] = { PROFILE_1VF, PROFILE_MULTI, "igt_more" };
-> +	struct xe_vgpu_blob blob;
+> +	struct xe_vgpu_profile_def def;
+> +	struct xe_vgpu_profile_def good;
+> +	const char *name = "igt_oversize";
+> +	int ret, expected;
 > +
 > +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
 > +
-> +	/* can't replace nor delete */
-> +	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_delete_all(pf), -EBUSY);
-> +	xe_vgpu_blob_init(&blob);
-> +	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
-> +	add_simple_profile(&blob, "igt_other", 1);
-> +	igt_assert_eq(__xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, true), -EBUSY);
-> +	xe_vgpu_blob_fini(&blob);
-> +	assert_profiles(pf, names, ARRAY_SIZE(names));
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	/* but adding new ones is fine */
-> +	xe_vgpu_blob_init(&blob);
-> +	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
-> +	add_simple_profile(&blob, "igt_more", 1);
-> +	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false);
-> +	xe_vgpu_blob_fini(&blob);
-> +	assert_profiles(pf, more, ARRAY_SIZE(more));
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	/* once VFs are gone, the profiles are free to go */
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[1]);
-> +	xe_sriov_pf_vgpu_profiles_delete_all(pf);
-> +	assert_profiles(pf, NULL, 0);
-> +}
-> +
-> +/**
-> + * SUBTEST: profile-in-use-after-import-open
-> + * Description: Verify that VGPU profiles are not replaced nor deleted by the
-> + *		import that was opened when no profile was in use, if one is
-> + *		selected before the import is closed
-> + */
-> +static void profile_in_use_after_import_open(int pf)
-> +{
-> +	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI };
-> +	struct xe_vgpu_profile_def defs[2];
-> +	int fd, ret, err;
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	/* nothing is in use yet, so the driver accepts the file opened to replace profiles */
-> +	fd = __xe_sriov_pf_vgpu_profiles_import_open(pf, true);
-> +	igt_assert_fd(fd);
-> +
-> +	/* the profile is used by the time it is closed, which would delete all profiles */
-> +	ret = __xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-> +	err = __xe_sriov_pf_vgpu_profiles_import_close(fd);
-> +	igt_assert_eq(ret, 0);
-> +	igt_assert_eq(err, -EBUSY);
-> +
-> +	assert_profiles(pf, names, ARRAY_SIZE(names));
-> +	assert_profile_applied(pf, &defs[0]);
-> +
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[0]);
-> +}
-> +
-> +/**
-> + * SUBTEST: switch-profile
-> + * Description: Verify that VFs can be reconfigured by selecting another VGPU
-> + *		profile, including the one that is already selected
-> + */
-> +static void switch_profile(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	/* VFs not assigned, so they are disabled and reconfigured */
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-> +	assert_profile_applied(pf, &defs[0]);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	/* the same profile again goes through the whole reconfiguration */
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[1]);
-> +}
-> +
-> +/**
-> + * SUBTEST: select-over-manual-vfs
-> + * Description: Verify that VGPU profile can be selected over manually enabled VFs
-> + */
-> +static void select_over_manual_vfs(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	igt_sriov_enable_vfs(pf, defs[1].num_vfs);
-> +	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-> +	assert_profile_applied(pf, &defs[0]);
-> +
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[0]);
-> +}
-> +
-> +/**
-> + * SUBTEST: select-from-custom-mode
-> + * Description: Verify that VGPU profile can be selected in the custom mode,
-> + *		and that it releases the resources provisioned manually
-> + */
-> +static void select_from_custom_mode(int pf)
-> +{
-> +	const char *attr = xe_sriov_shared_res_attr_name(XE_SRIOV_SHARED_RES_CONTEXTS, 1);
-> +	struct xe_vgpu_profile_def defs[2];
-> +	unsigned int last_vf = igt_sriov_get_total_vfs(pf);
-> +	unsigned int gt;
-> +	uint32_t ctxs;
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_CUSTOM);
-> +	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-> +
-> +	/*
-> +	 * Provision the last VF, which is not covered by the profile, if possible.
-> +	 * Read the quota directly, as the helpers expect that only enabled VFs are provisioned.
-> +	 */
-> +	xe_for_each_gt(pf, gt) {
-> +		igt_assert_eq(__xe_sriov_pf_debugfs_set_u32(pf, last_vf, gt, attr, 64), 0);
-> +		igt_assert_eq(__xe_sriov_pf_debugfs_get_u32(pf, last_vf, gt, attr, &ctxs), 0);
-> +		igt_assert_eq(ctxs, 64);
+> +	init_provision_def(pf, &good, PROFILE_1VF, 1, false);
+> +	init_def(&def, name, 1);
+> +	def.vf.ggtt_size = good.vf.ggtt_size;
+> +	def.vf.vram_size = good.vf.vram_size;
+> +	def.vf.num_ctxs = good.vf.num_ctxs;
+> +	def.vf.num_dbs = good.vf.num_dbs;
+> +	/* the driver checks GGTT and VRAM sizes upfront, other resources fail later */
+> +	expected = ERR_ANY;
+> +	switch (res) {
+> +	case XE_SRIOV_SHARED_RES_GGTT:
+> +		def.vf.ggtt_size = 4ull * SZ_1G;
+> +		expected = -E2BIG;
+> +		break;
+> +	case XE_SRIOV_SHARED_RES_LMEM:
+> +		def.vf.vram_size = (uint64_t)SZ_1G << 20; /* 1 PiB */
+> +		expected = -E2BIG;
+> +		break;
+> +	case XE_SRIOV_SHARED_RES_CONTEXTS:
+> +		def.vf.num_ctxs = UINT32_MAX;
+> +		break;
+> +	case XE_SRIOV_SHARED_RES_DOORBELLS:
+> +		def.vf.num_dbs = UINT32_MAX;
+> +		break;
 > +	}
-
-nit: xe_sriov_pf_{set,get}_shared_res_attr() could replace the attr name and
-the raw debugfs helpers.
-
+> +	import_def(pf, &def, 1);
 > +
-> +	/* the helpers used to check the profile would notice leftovers in other VFs */
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +	if (last_vf > defs[1].num_vfs)
-> +		xe_for_each_gt(pf, gt) {
-> +			igt_assert_eq(__xe_sriov_pf_debugfs_get_u32(pf, last_vf, gt, attr, &ctxs),
-> +				      0);
-> +			igt_assert_eq(ctxs, 0);
-> +		}
-> +
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[1]);
-> +}
-
-I think with 2 VFs, likely the most common case, PROFILE_MULTI covers the
-last VF, so the profile just overwrites its manual provisioning and the check
-that it's released is skipped. Using PROFILE_1VF would run it whenever
-total_vfs >= 2.
-
-
-
-> +
-> +/**
-> + * SUBTEST: select-unknown-profile
-> + * Description: Verify that selecting unknown profile is rejected, and that it
-> + *		doesn't change the current configuration
-> + */
-> +static void select_unknown_profile(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	/* nothing enabled yet */
-> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, "igt_unknown"), -EINVAL);
-> +	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
+> +	ret = __xe_sriov_pf_provisioning_mode_set(pf, name);
+> +	if (expected == ERR_ANY)
+> +		igt_assert_lt(ret, 0);
+> +	else
+> +		igt_assert_eq(ret, expected);
 > +	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 0);
+> +	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
+> +	igt_assert(xe_sriov_pf_vgpu_profile_exists(pf, name));
 > +
-> +	/* and the working configuration is not disturbed */
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, "igt_unknown"), -EINVAL);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
+> +	/* no leftovers, auto-provisioning still works */
+> +	igt_sriov_enable_vfs(pf, 1);
+> +	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 1);
 > +	igt_sriov_disable_vfs(pf);
 > +}
+
+
+For CONTEXTS and DOORBELLS the driver passes pf_check_profile_sizes(),
+allocates GGTT and VRAM, and only then fails and rolls them back with
+pf_reset_provisioning(). I think that rollback is the interesting part here,
+but nothing checks it. Enabling VFs afterwards doesn't prove there are no
+leftovers, and disabling them in the auto mode would release them anyway.
+Could you use assert_nothing_provisioned() here (it covers the enabled VFs
+and mode checks), moved above this function?
+
+
 > +
-> +/**
-> + * SUBTEST: select-invalid-mode-names
-> + * Description: Verify that invalid provisioning mode names are rejected
-> + */
-> +static void select_invalid_mode_names(int pf)
+> +/* VFs configuration of the failed profile selection must be released */
+> +static void assert_nothing_provisioned(int pf)
 > +{
-> +	static const char * const invalid[] = {
-> +		"\n",
-> +		"igt_unknown",
-> +		"IGT_VGPU_1",		/* names are case sensitive */
-> +		PROFILE_1VF " ",
-> +		PROFILE_1VF "\n" PROFILE_MULTI,
-> +		"A234567890123456",	/* 16 characters */
-> +		"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-> +		"profile",
-> +		"-",
-> +	};
-
-nit: maybe add "" too, the driver rejects it explicitly.
-
-
-
-> +	struct xe_vgpu_profile_def defs[2];
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	for (unsigned int i = 0; i < ARRAY_SIZE(invalid); i++) {
-> +		igt_debug("mode name: '%s'\n", invalid[i]);
-> +		igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, invalid[i]), -EINVAL);
-> +		assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
-> +		igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 0);
-> +	}
-> +
-> +	/* a name followed by a newline is fine, as echo adds it */
-> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF "\n"), 0);
-> +	assert_profile_applied(pf, &defs[0]);
-> +	igt_sriov_disable_vfs(pf);
-> +}
-> +
-> +/**
-> + * SUBTEST: auto-mode-refused-while-profile-active
-> + * Description: Verify that VGPU profile can't be dropped by switching to the
-> + *		auto mode while VFs are enabled
-> + */
-> +static void auto_mode_refused_while_profile_active(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO), -EBUSY);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[1]);
-> +}
-> +
-> +/**
-> + * SUBTEST: custom-mode-while-profile-active
-> + * Description: Verify that the custom mode can be selected while VFs are
-> + *		enabled using VGPU profile, that the profile is then not in use,
-> + *		and that VFs resources are kept when VFs are disabled
-> + */
-> +static void custom_mode_while_profile_active(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
 > +	struct xe_sriov_provisioned_range *ranges;
 > +	enum xe_sriov_shared_res res;
 > +	unsigned int gt;
 > +
-> +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
-> +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +	assert_profile_applied(pf, &defs[1]);
-> +
-> +	/* unlike the auto mode, the custom mode is allowed while VFs are enabled */
-> +	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_CUSTOM);
-> +	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-> +	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), defs[1].num_vfs);
-> +
-> +	/* the profile is not in use anymore, so profiles can be deleted */
-> +	xe_sriov_pf_vgpu_profiles_delete_all(pf);
-> +	assert_profiles(pf, NULL, 0);
-> +
-> +	/* VFs resources are not released in the custom mode ... */
-> +	igt_sriov_disable_vfs(pf);
-> +	assert_mode(pf, XE_SRIOV_PF_MODE_CUSTOM);
-> +	xe_for_each_gt(pf, gt)
-> +		xe_sriov_for_each_provisionable_shared_res(res, pf, gt)
-> +			igt_assert_eq(xe_sriov_pf_debugfs_read_check_ranges(pf, res, gt, &ranges,
-> +									    defs[1].num_vfs), 0);
-> 
-On success xe_sriov_pf_debugfs_read_check_ranges() returns the allocated
-ranges, which the caller should free, but they are never freed here. Below,
-with 0 expected VFs, nothing is allocated on success, so that one is fine.
-
-With the leak and the custom mode test fixed:
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-+
-> +	/* ... but they are, when back to the auto mode */
-> +	xe_sriov_pf_provisioning_mode_set(pf, XE_SRIOV_PF_MODE_AUTO);
+> +	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 0);
+> +	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
 > +	xe_for_each_gt(pf, gt)
 > +		xe_sriov_for_each_provisionable_shared_res(res, pf, gt)
 > +			igt_assert_eq(xe_sriov_pf_debugfs_read_check_ranges(pf, res, gt, &ranges,
 > +									    0), 0);
 > +}
 > +
-> +/**
-> + * SUBTEST: numvfs-change-refused-while-profile-active
-> + * Description: Verify that the number of VFs can't be changed manually while
-> + *		VFs are enabled using VGPU profile
+> +/*
+> + * The driver rejects upfront profiles with the VF GGTT size over GUC_GGTT_TOP
+> + * divided by the number of VFs, see pf_check_profile_sizes().
 > + */
-> +static void numvfs_change_refused_while_profile_active(int pf)
-> +{
-> +	struct xe_vgpu_profile_def defs[2];
-> +	int sysfs, ret;
+> +#define GUC_GGTT_TOP	0xFEE00000ull
 > +
-> +	/* changing the number of VFs to a different one needs at least 2 VFs */
+> +/**
+> + * SUBTEST: select-profile-failing-allocation
+> + * Description: Verify that VGPU profile with sizes that pass the upfront check,
+> + *		but can't be allocated for all VFs, is rejected and that the
+> + *		resources allocated for some of the VFs are released
+> + */
+> +static void select_profile_failing_allocation(int pf)
+> +{
+> +	struct xe_vgpu_profile_def def;
+> +	const char *name = "igt_nofit";
+> +	int ret;
+> +
 > +	igt_require(igt_sriov_get_total_vfs(pf) >= 2);
 > +	reset_state(pf);
-> +	init_two_profiles(pf, defs);
 > +
-> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
+> +	/* the PF uses part of the GGTT, so each of 2 VFs can't get the half of all of it */
+> +	init_provision_def(pf, &def, name, 2, false);
+> +	def.vf.ggtt_size = GUC_GGTT_TOP / 2;
+> +	import_def(pf, &def, 1);
 > +
-> +	sysfs = igt_sysfs_open(pf);
-> +	igt_assert_fd(sysfs);
-> +	ret = igt_sysfs_printf(sysfs, "device/sriov_numvfs", "%u", 1);
-> +	close(sysfs);
-> +	igt_assert_eq(ret, -EBUSY);
-> +	assert_profile_applied(pf, &defs[1]);
+> +	ret = __xe_sriov_pf_provisioning_mode_set(pf, name);
+> +	igt_debug("selecting %s: %d (%s)\n", name, ret, ret ? strerror(abs(ret)) : "success");
+> +	igt_assert_lt(ret, 0);
+> +	/* this must come from the allocation, not from the upfront check */
+> +	igt_assert_neq(ret, -E2BIG);
+> +	assert_nothing_provisioned(pf);
+> +	igt_assert(xe_sriov_pf_vgpu_profile_exists(pf, name));
 > +
+> +	/* auto-provisioning still works */
+> +	igt_sriov_enable_vfs(pf, 2);
+> +	igt_assert_eq(igt_sriov_get_enabled_vfs(pf), 2);
 > +	igt_sriov_disable_vfs(pf);
-> +	assert_profile_released(pf, &defs[1]);
 > +}
 > +
 > +/**
-> + * SUBTEST: profile-enable-disable-cycles
-> + * Description: Verify that VGPU profile can be repeatedly enabled and disabled
+> + * SUBTEST: select-failing-profile-over-active-profile
+> + * Description: Verify that failing to select VGPU profile while VFs are enabled
+> + *		using another one leaves the auto mode, without VFs and without
+> + *		any resources provisioned
 > + */
-> +static void profile_enable_disable_cycles(int pf)
+> +static void select_failing_profile_over_active_profile(int pf)
 > +{
-> +	struct xe_vgpu_profile_def defs[2];
+> +	const char * const names[] = { PROFILE_1VF, PROFILE_MULTI, "igt_oversize" };
+> +	struct xe_vgpu_profile_def defs[2], bad;
+> +	struct xe_vgpu_blob blob;
 > +
 > +	reset_state(pf);
 > +	init_two_profiles(pf, defs);
 > +
-> +	for (unsigned int i = 0; i < PROFILE_CYCLES; i++) {
-> +		xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
-> +		assert_profile_applied(pf, &defs[1]);
-> +		igt_sriov_disable_vfs(pf);
-> +		assert_profile_released(pf, &defs[1]);
+> +	xe_vgpu_blob_init(&blob);
+> +	xe_vgpu_blob_add_version(&blob, XE_VGPU_BLOB_VERSION_MAJOR, XE_VGPU_BLOB_VERSION_MINOR);
+> +	init_def(&bad, names[2], 1);
+> +	bad.vf.ggtt_size = 4ull * SZ_1G;
+> +	xe_vgpu_blob_add_profile(&blob, &bad);
+> +	xe_sriov_pf_vgpu_profiles_import_blob(pf, &blob, false);
+> +	xe_vgpu_blob_fini(&blob);
+> +	assert_profiles(pf, names, ARRAY_SIZE(names));
 > +
-> +		xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
-> +		assert_profile_applied(pf, &defs[0]);
-> +		igt_sriov_disable_vfs(pf);
-> +		assert_profile_released(pf, &defs[0]);
-> +	}
+> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_MULTI);
+> +	assert_profile_applied(pf, &defs[1]);
+> +
+> +	/* running VFs are disabled first, so there is no way back to the previous profile */
+> +	igt_assert_eq(__xe_sriov_pf_provisioning_mode_set(pf, names[2]), -E2BIG);
+> +	assert_nothing_provisioned(pf);
+> +	assert_profile_released(pf, &defs[1]);
+> +	assert_profiles(pf, names, ARRAY_SIZE(names));
+
+nit: assert_nothing_provisioned() is redundant here, assert_profile_released()
+checks the same and more.
+
+With the above fixed:
+Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+
+
+> +}
+> +
+> +/**
+> + * SUBTEST: select-refused-during-lockdown
+> + * Description: Verify that VGPU profile can't be selected while VFs enabling
+> + *		is locked down
+> + */
+> +static void select_refused_during_lockdown(int pf)
+> +{
+> +	struct xe_vgpu_profile_def defs[2];
+> +	int dirfd, fd, ret, num_vfs;
+> +
+> +	igt_require(igt_debugfs_exists(pf, "sriov/lockdown_vfs_enabling", O_RDONLY));
+> +
+> +	reset_state(pf);
+> +	init_two_profiles(pf, defs);
+> +
+> +	dirfd = igt_debugfs_dir(pf);
+> +	igt_assert_fd(dirfd);
+> +	/* the lockdown lasts as long as the file is open */
+> +	fd = openat(dirfd, "sriov/lockdown_vfs_enabling", O_RDONLY);
+> +	close(dirfd);
+> +	igt_assert_fd(fd);
+> +
+> +	ret = __xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
+> +	num_vfs = igt_sriov_get_enabled_vfs(pf);
+> +	/* close it before any assert, as the lockdown would affect all other subtests */
+> +	close(fd);
+> +
+> +	igt_assert_eq(ret, -EPERM);
+> +	igt_assert_eq(num_vfs, 0);
+> +	assert_mode(pf, XE_SRIOV_PF_MODE_AUTO);
+> +
+> +	xe_sriov_pf_provisioning_mode_set(pf, PROFILE_1VF);
+> +	assert_profile_applied(pf, &defs[0]);
+> +	igt_sriov_disable_vfs(pf);
 > +}
 > +
 >  static bool extended_scope;
 >  
 >  static int opts_handler(int opt, int opt_index, void *data)
-> @@ -1230,6 +1590,58 @@ int igt_main_args("", long_opts, help_str, opts_handler, NULL)
->  	igt_subtest("provision-profile-vf-probe")
->  		profile_vf_probe(pf);
+> @@ -1642,6 +1822,40 @@ int igt_main_args("", long_opts, help_str, opts_handler, NULL)
+>  	igt_subtest("profile-enable-disable-cycles")
+>  		profile_enable_disable_cycles(pf);
 >  
-> +	igt_describe("Verify that VGPU profile used by VFs can't be replaced or deleted");
-> +	igt_subtest("profile-in-use-protected")
-> +		profile_in_use_protected(pf);
+> +	igt_describe("Verify that VGPU profile requiring more resources than available is "
+> +		     "rejected when selected, and leaves clean state");
+> +	igt_subtest_with_dynamic("select-oversize-profile") {
+> +		enum xe_sriov_shared_res res;
+> +		unsigned int done = 0, gt;
 > +
-> +	igt_describe("Verify that VGPU profiles are not replaced nor deleted by the import opened "
-> +		     "when no profile was in use, if one is selected before it is closed");
-> +	igt_subtest("profile-in-use-after-import-open")
-> +		profile_in_use_after_import_open(pf);
+> +		/* provisionable depends on the GT, but we want each resource just once */
+> +		xe_for_each_gt(pf, gt) {
+> +			xe_sriov_for_each_provisionable_shared_res(res, pf, gt) {
+> +				if (done & BIT(res))
+> +					continue;
+> +				done |= BIT(res);
 > +
-> +	igt_describe("Verify that VFs can be reconfigured by selecting another VGPU profile, "
-> +		     "including the one that is already selected");
-> +	igt_subtest("switch-profile")
-> +		switch_profile(pf);
+> +				igt_dynamic(xe_sriov_shared_res_to_string(res))
+> +					select_oversize_profile(pf, res);
+> +			}
+> +		}
+> +	}
 > +
-> +	igt_describe("Verify that VGPU profile can be selected over manually enabled VFs");
-> +	igt_subtest("select-over-manual-vfs")
-> +		select_over_manual_vfs(pf);
+> +	igt_describe("Verify that VGPU profile with sizes that can't be allocated for all VFs is "
+> +		     "rejected, and that resources allocated for some of VFs are released");
+> +	igt_subtest("select-profile-failing-allocation")
+> +		select_profile_failing_allocation(pf);
 > +
-> +	igt_describe("Verify that VGPU profile can be selected in the custom mode, and that it "
-> +		     "releases the resources provisioned manually");
-> +	igt_subtest("select-from-custom-mode")
-> +		select_from_custom_mode(pf);
+> +	igt_describe("Verify that failing to select VGPU profile while VFs are enabled using "
+> +		     "another one leaves the auto mode without VFs and without any resources "
+> +		     "provisioned");
+> +	igt_subtest("select-failing-profile-over-active-profile")
+> +		select_failing_profile_over_active_profile(pf);
 > +
-> +	igt_describe("Verify that selecting unknown profile is rejected, and that it doesn't change "
-> +		     "the current configuration");
-> +	igt_subtest("select-unknown-profile")
-> +		select_unknown_profile(pf);
-> +
-> +	igt_describe("Verify that invalid provisioning mode names are rejected");
-> +	igt_subtest("select-invalid-mode-names")
-> +		select_invalid_mode_names(pf);
-> +
-> +	igt_describe("Verify that VGPU profile can't be dropped by switching to the auto mode while "
-> +		     "VFs are enabled");
-> +	igt_subtest("auto-mode-refused-while-profile-active")
-> +		auto_mode_refused_while_profile_active(pf);
-> +
-> +	igt_describe("Verify that the custom mode can be selected while VFs are enabled using VGPU "
-> +		     "profile, that the profile is then not in use, and that VFs resources are kept "
-> +		     "when VFs are disabled");
-> +	igt_subtest("custom-mode-while-profile-active")
-> +		custom_mode_while_profile_active(pf);
-> +
-> +	igt_describe("Verify that the number of VFs can't be changed manually while VFs are enabled "
-> +		     "using VGPU profile");
-> +	igt_subtest("numvfs-change-refused-while-profile-active")
-> +		numvfs_change_refused_while_profile_active(pf);
-> +
-> +	igt_describe("Verify that VGPU profile can be repeatedly enabled and disabled");
-> +	igt_subtest("profile-enable-disable-cycles")
-> +		profile_enable_disable_cycles(pf);
+> +	igt_describe("Verify that VGPU profile can't be selected while VFs enabling is locked down");
+> +	igt_subtest("select-refused-during-lockdown")
+> +		select_refused_during_lockdown(pf);
 > +
 >  	igt_fixture() {
 >  		restore_defaults(pf);
