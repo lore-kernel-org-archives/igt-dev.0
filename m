@@ -2,58 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B799606A683
-	for <igt-dev@archiver.kernel.org>; Thu, 31 Dec 2026 05:52:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E63606A31F
+	for <igt-dev@archiver.kernel.org>; Thu, 31 Dec 2026 05:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFRIpDBT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3qKJiNi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1280B10E03C;
-	Thu, 31 Dec 2026 05:52:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 93B4510E0E2;
+	Thu, 31 Dec 2026 05:53:13 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8C4C10F212
- for <igt-dev@lists.freedesktop.org>; Thu, 31 Dec 2026 05:47:53 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92C6E10F216
+ for <igt-dev@lists.freedesktop.org>; Thu, 31 Dec 2026 05:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798696074; x=1830232074;
+ t=1798696079; x=1830232079;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=W94WLItIBV/tcub/ruzML3uaq7rfU0xEAgHrcFBRIgI=;
- b=KFRIpDBTophUyAgAClFHS2zcc+a3uu9c/D5PXja+dnNIafkRsqM3jAHQ
- clcEtqKJpOhJcPI2PWEPh0cCknGtCEcggGT77EFfFYfuTP31yZ5oljXYA
- guL2wsQJM47Il4MgS47aGmvNO/v6/wpsb4DDguvr0amVmW+GHNqKV728I
- MvEk4YcrtagrOry5x/BHgr3t4BtWsQP/IzH6VGyE3WDG/jBKOz/Pat8e8
- j0OKnXi268ywo0u8HhV2TwWGZW1vHN5mmx2vLDv11XMFh+kh+YmEsyeN/
- OgvBFtGeDHz0CkvIDW/4Gy1IN23ZA4E8ImedJq+e1gSz3aFFdrPccAiUR Q==;
-X-CSE-ConnectionGUID: 1a7/yGXKS5igffq/Ti7lgQ==
-X-CSE-MsgGUID: sEOH9Q4oRsuuvLMKKb6A4A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522813"
+ bh=LcUaopnkZnhrhknI0HFXALOa0FO2KZ3V/hKJtfXssfo=;
+ b=c3qKJiNiKo3C1grt0gmk1Ks3HPdtEzfsoJwj+Kgxtw5WuKpX6raTa1kd
+ jWCtCjpp+Rk8cUAQp09Q6GU5/jZJRmyc6qVfEAXvNC9q3wdv+U4ALAbCi
+ iljfMCnvhxO5BFO68J7xsbgbBIJdKTbnl3ZCfaBfeC9w6yd48xtoP3TrC
+ 8HlNnPGxcyf4JHj6TKUGyoP/o3n92VRlZOBt+qlO5Q9mhHyJjMXOHMOXC
+ Q3A5yaUbQL/lSWarcXnueBbh/rwVTR/eb3D3k7nXFGuqN3swpsZqc8038
+ 6qPG/mMvUQrpc7KCxla0xk37SVDPhVo7RODtRlfiKr58ewcOQsu74Ig9s Q==;
+X-CSE-ConnectionGUID: w5Vt4zuaRki3iYK5KbDGzw==
+X-CSE-MsgGUID: 5IfBS4kGRuWCa4qmm0JJVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522817"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7522813"
+   d="scan'208";a="7522817"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 21:47:54 -0800
-X-CSE-ConnectionGUID: 6CvkDJ3/R7+mIKgu1isWOA==
-X-CSE-MsgGUID: aNhAuaI/RuWf8fqvSZ6PbA==
+ 30 Dec 2026 21:47:59 -0800
+X-CSE-ConnectionGUID: qXQmRxNeQPy4iGCsHaTc7A==
+X-CSE-MsgGUID: h+2oJaitQY6zvpG1K90B/Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20584069"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20584082"
 Received: from rkoppura-z790i-aorus-ultra.iind.intel.com ([10.190.239.17])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 21:47:51 -0800
+ 30 Dec 2026 21:47:56 -0800
 From: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
 To: igt-dev@lists.freedesktop.org
 Cc: soham.purkait@intel.com, badal.nilawar@intel.com, riana.tauro@intel.com,
  anshuman.gupta@intel.com, raag.jadav@intel.com,
  mallesh.koujalagi@intel.com, sk.anirban@intel.com,
  Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-Subject: [PATCH v7 2/4] tests/intel/xe_ras: add CPER trace event helpers
-Date: Thu, 31 Dec 2026 11:17:18 +0530
-Message-Id: <20261231054720.170011-3-ravi.kishore.koppuravuri@intel.com>
+Subject: [PATCH v7 3/4] tests/intel/xe_ras: add CPER record header validation
+Date: Thu, 31 Dec 2026 11:17:19 +0530
+Message-Id: <20261231054720.170011-4-ravi.kishore.koppuravuri@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261231054720.170011-1-ravi.kishore.koppuravuri@intel.com>
 References: <20261231054720.170011-1-ravi.kishore.koppuravuri@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -73,336 +72,355 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tracefs helpers to read and inspect XE_CPER_EVENT_NAME events,
-including CPER event polling, field extraction, and little-endian
-hex value parsing.
+Add the cper-validate-record-header test to capture the
+XE_CPER_EVENT_NAME trace event and validate the CPER signature,
+revision, signature terminator, section count, severity, and record
+length.
+
+This queries the error counter over netlink to trigger the CPER dump.
+Add the libnl detection in meson.build and define HAVE_LIBNL so the
+test can skip when libnl is not available.
 
 Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
 ---
 v7:
-  - hexbuf_to_byte_arr() reports malformed input and allocation failure separately (Soham)
-  - start_cper_tracing() takes the cper_on_query path instead of rebuilding it (Soham)
-  - Cosmetic changes (Soham)
+  - Skip the test instead of fail when libnl is missing (Soham)
+  - Split get_cper_min_record_len() into a pure helper and assert_cper_record_length() (Soham)
+  - Assert the CPER record length and free the record on failure (Soham)
+  - Read header fields with sizeof(variable) instead of hardcoded sizes (Soham)
 v6:
-  - Combine the CPER exit handlers into one (Soham)
-  - Restore the original CPER attribute values when tracing stops
   - Cosmetic changes (Soham)
 v5:
-  - Moved the CPER tests from xe_err_injection.c to xe_ras.c 
-  - tracefs_read_trace() now reports read() errors separately from EOF, caps buffer growth at CPER_TRACE_BUF_MAX_SIZE (Soham)
-  - Installed the cper_tracing_exit_handler() only once (Soham)
-  - wait_for_cper_event() now reads the trace first and sleeps only between polls, and uses strtok_r() instead of strtok() (Soham)
-  - parse_cper_event_field() now returns a pointer into the line and takes an optional val_len, removing the static buffer (Soham)
-  - hexbuf_to_byte_arr() now returns NULL on allocation failure instead of asserting, accepts only exactly two hex digits per byte (Soham)
-  - Added byte_arr_get_le() as helper for byte_arr_get_u16le() and byte_arr_get_u32le() (Soham)
+  - Moved the CPER record header test from xe_err_injection.c to xe_ras.c
+  - Made libnl optional for xe_ras: libnl detection in meson.build now 
+    comes before use and sets HAVE_LIBNL in config.h
+  - Added get_counter() to xe_ras.c; added guard to check libnl availability in get_cper_raw_bytes()
   - Cosmetic changes (Soham)
 v4:
-  - Added an exit handler for start_cper_tracing() (Soham)
+  - Move the common CPER record capture functionality out of the subtests into
+    a get_cper_raw_bytes() helper (Soham)
   - Release acquired resources on error paths before asserting on failure (Soham)
-  - Match the whole key instead of a partial match in parse_cper_event_field() (Soham)
-  - Replace hexbuf_get_byte() with hexbuf_to_byte_arr() to convert the hex string
-    to a uint8_t array
-  - Added a helper byte_arr_get_u16le() to read 2-bytes from byte array
+  - Replace numeric constants with macros
+  - Align all assert messages to a common pattern
   - Cosmetic changes (Soham)
-v3:
-  - Separated get_error_counter() from wait_cper_event() to make tracing more modular
-  - Added start_cper_tracing() and stop_cper_tracing() helpers to manage CPER tracing lifecycle
----
- tests/intel/xe_cper.h |   8 ++
- tests/intel/xe_ras.c  | 248 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 256 insertions(+)
 
+v3:
+  - Added support to read the error counter before waiting for the CPER trace event
+  - Cosmetic changes
+---
+ meson.build           |  11 ++-
+ tests/intel/xe_cper.h |  19 ++++
+ tests/intel/xe_ras.c  | 210 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 236 insertions(+), 4 deletions(-)
+
+diff --git a/meson.build b/meson.build
+index 820a732ae..74649222e 100644
+--- a/meson.build
++++ b/meson.build
+@@ -258,6 +258,13 @@ endif
+ have = cc.has_function('memfd_create', prefix : '''#include <sys/mman.h>''', args : '-D_GNU_SOURCE')
+ config.set10('HAVE_MEMFD_CREATE', have)
+ 
++libnl = dependency('libnl-3.0', required : false)
++libnl_genl = dependency('libnl-genl-3.0', required : false)
++have_libnl = libnl.found() and libnl_genl.found()
++if have_libnl
++	config.set('HAVE_LIBNL', 1)
++endif
++
+ add_project_arguments('-D_GNU_SOURCE', language : 'c')
+ add_project_arguments('-include', 'config.h', language : 'c')
+ 
+@@ -408,10 +415,6 @@ endif
+ build_testplan = get_option('testplan')
+ build_sphinx = get_option('sphinx')
+ 
+-libnl = dependency('libnl-3.0', required : false)
+-libnl_genl = dependency('libnl-genl-3.0', required : false)
+-have_libnl = libnl.found() and libnl_genl.found()
+-
+ subdir('scripts')
+ 
+ subdir('lib')
 diff --git a/tests/intel/xe_cper.h b/tests/intel/xe_cper.h
-index af4cf4d9c..c7d3fc09d 100644
+index c7d3fc09d..6a8d575bc 100644
 --- a/tests/intel/xe_cper.h
 +++ b/tests/intel/xe_cper.h
-@@ -14,5 +14,13 @@
- #define XE_CPER_EVENT_DIR	TRACEFS_ROOT "/events/xe/" XE_CPER_EVENT_NAME
- #define XE_CPER_ENABLE		XE_CPER_EVENT_DIR "/enable"
- #define XE_CPER_FORMAT		XE_CPER_EVENT_DIR "/format"
-+#define TRACEFS_TRACE		TRACEFS_ROOT "/trace"
-+
-+/* Timeout waiting for a trace event to appear (seconds) */
-+#define CPER_EVENT_TIMEOUT_SEC		10
-+
-+/* Initial trace buffer allocation; doubled on demand up to CPER_TRACE_BUF_MAX_SIZE */
-+#define CPER_TRACE_BUF_INIT_SIZE	65536
-+#define CPER_TRACE_BUF_MAX_SIZE		(16U * 1024 * 1024)
+@@ -23,4 +23,23 @@
+ #define CPER_TRACE_BUF_INIT_SIZE	65536
+ #define CPER_TRACE_BUF_MAX_SIZE		(16U * 1024 * 1024)
  
++#define CPER_RECORD_SIGNATURE		0x52455043U  /* "CPER" */
++#define CPER_RECORD_SIGNATURE_END	0xFFFFFFFFU
++#define CPER_RECORD_REVISION		0x0100U
++#define CPER_MIN_SECTION_COUNT		1U
++
++/* Byte offsets of CPER record header fields */
++#define CPER_RECORD_SIGNATURE_OFFSET		0U
++#define CPER_RECORD_REVISION_OFFSET		4U
++#define CPER_RECORD_SIGNATURE_END_OFFSET	6U
++#define CPER_RECORD_SECTION_COUNT_OFFSET	10U
++#define CPER_RECORD_SEVERITY_OFFSET		12U
++#define CPER_RECORD_LENGTH_OFFSET		20U
++
++/* CPER error_severity values (UEFI spec Table N-3) */
++#define CPER_SEVERITY_CORRECTED		2U
++
++#define CPER_RECORD_HEADER_SIZE		128U
++#define CPER_SECTION_DESCRIPTOR_SIZE	72U
++
  #endif /* XE_CPER_H */
 diff --git a/tests/intel/xe_ras.c b/tests/intel/xe_ras.c
-index 6a98c81df..bce570026 100644
+index bce570026..086cd0a37 100644
 --- a/tests/intel/xe_ras.c
 +++ b/tests/intel/xe_ras.c
-@@ -3,6 +3,7 @@
-  * Copyright © 2026 Intel Corporation
-  */
+@@ -15,6 +15,9 @@
+ #include "igt_sysfs.h"
+ #include "lib/igt_device.h"
+ #include "lib/igt_device_scan.h"
++#ifdef HAVE_LIBNL
++#include "lib/igt_drm_ras_nl.h"
++#endif
  
-+#include <ctype.h>
- #include <errno.h>
- #include <fcntl.h>
- #include <limits.h>
-@@ -172,6 +173,19 @@ static void write_attr(const char *path, bool state)
- 	igt_info("%s: %s\n", path, state ? "enabled" : "disabled");
+ #include "xe_cper.h"
+ 
+@@ -565,6 +568,107 @@ static uint32_t byte_arr_get_le(const uint8_t *byte_arr, size_t byte_arr_len, si
+ 	return word_val;
  }
  
-+/**
-+ * tracefs_clear_trace - wipe the trace ring buffer
-+ */
-+static void tracefs_clear_trace(void)
++/* Node ID for error counters */
++#define NODE_ID_CORRECTABLE_ERROR 0
++
++/* Error ID for error counters */
++#define ERROR_ID_CORE_COMPUTE 1
++
++#ifdef HAVE_LIBNL
++static int get_error_counter(uint32_t node_id, uint32_t error_id)
 +{
-+	int fd = open(TRACEFS_TRACE, O_WRONLY | O_TRUNC);
++	struct igt_drm_ras_nl_context ctx;
++	int ret;
 +
-+	igt_assert_f(fd >= 0, "Cannot clear trace buffer %s: %s\n", TRACEFS_TRACE,
-+		     strerror(errno));
-+	close(fd);
-+	igt_info("Cleared trace buffer: %s\n", TRACEFS_TRACE);
-+}
-+
- /**
-  * get_cper_on_query_path - build the sysfs path of the device's cper_on_query attribute
-  * @drm_fd: DRM device fd
-@@ -317,6 +331,240 @@ static void save_cper_attrs(const char *on_query_path)
- 	}
- }
- 
-+/**
-+ * tracefs_read_trace - read the current trace buffer into a dynamically allocated buffer.
-+ * Caller must free() the dynamic memory.
-+ */
-+static char *tracefs_read_trace(void)
-+{
-+	size_t trace_buf_size = CPER_TRACE_BUF_INIT_SIZE, trace_used = 0;
-+	char *trace_buf, *temp_trace_buf;
-+	ssize_t bytes_read;
-+	int fd, err = 0;
-+
-+	fd = open(TRACEFS_TRACE, O_RDONLY);
-+	igt_assert_f(fd >= 0, "Cannot open trace file: %s\n", strerror(errno));
-+
-+	igt_debug("Reading trace buffer: %s\n", TRACEFS_TRACE);
-+
-+	trace_buf = malloc(trace_buf_size);
-+	if (!trace_buf) {
-+		err = -ENOMEM;
-+		goto out;
++	ret = igt_drm_ras_nl_init(&ctx);
++	if (ret < 0) {
++		igt_warn("Failed to initialize socket for get_error command (ret=%d)\n", ret);
++		return ret;
 +	}
 +
-+	do {
-+		bytes_read = read(fd, trace_buf + trace_used, trace_buf_size - trace_used - 1);
-+		if (bytes_read < 0) {
-+			err = -errno;
-+			goto out;
-+		}
-+		trace_used += bytes_read;
++	ctx.node_id = node_id;
++	ctx.error_id = error_id;
 +
-+		/* If the buffer is full, double its capacity up to the limit */
-+		if (trace_used >= trace_buf_size - 1) {
-+			if (trace_buf_size >= CPER_TRACE_BUF_MAX_SIZE) {
-+				err = -EFBIG;
-+				goto out;
-+			}
-+
-+			trace_buf_size *= 2;
-+			if (trace_buf_size > CPER_TRACE_BUF_MAX_SIZE)
-+				trace_buf_size = CPER_TRACE_BUF_MAX_SIZE;
-+			temp_trace_buf = realloc(trace_buf, trace_buf_size);
-+			if (!temp_trace_buf) {
-+				err = -ENOMEM;
-+				goto out;
-+			}
-+			trace_buf = temp_trace_buf;
-+		}
-+	} while (bytes_read > 0);
-+
-+out:
-+	close(fd);
-+	if (err)
-+		free(trace_buf);
-+	igt_assert_f(!err, "Cannot read %s (buffer %zu bytes, limit %u bytes): %s\n",
-+		     TRACEFS_TRACE, trace_buf_size, CPER_TRACE_BUF_MAX_SIZE, strerror(-err));
-+
-+	trace_buf[trace_used] = '\0';
-+	igt_info("Read %zu bytes from trace buffer\n", trace_used);
-+	return trace_buf;
-+}
-+
-+/**
-+ * start_cper_tracing - enable the xe_error_cper trace event and the
-+ * cper_on_query sysfs attribute, and clear the trace buffer. Must be
-+ * called before get_error_counter() so the resulting CPER dump is captured.
-+ * @on_query_path: path of the device's cper_on_query attribute
-+ */
-+static void start_cper_tracing(const char *on_query_path)
-+{
-+	save_cper_attrs(on_query_path);
-+
-+	write_attr(XE_CPER_ENABLE, true);
-+	write_attr(on_query_path, true);
-+	tracefs_clear_trace();
-+}
-+
-+/**
-+ * stop_cper_tracing - restore the cper_on_query sysfs attribute and the
-+ * xe_error_cper trace event, and clear the trace buffer.
-+ */
-+static void stop_cper_tracing(void)
-+{
-+	restore_cper_attrs(0);
-+	tracefs_clear_trace();
-+}
-+
-+/**
-+ * wait_for_cper_event - wait up to CPER_EVENT_TIMEOUT_SEC for an
-+ * xe_error_cper line to appear in the trace buffer. Caller must have
-+ * already called start_cper_tracing() and get_error_counter().
-+ * Returns a malloc'd copy of the matching trace line, or NULL.
-+ * Caller must free()
-+ */
-+static char *wait_for_cper_event(void)
-+{
-+	char *trace_buf, *trace_line, *saveptr, *match = NULL;
-+	int elapsed;
-+
-+	/* Poll the trace buffer until xe_error_cper appears or timeout */
-+	for (elapsed = 0; ; elapsed++) {
-+		trace_buf = tracefs_read_trace();
-+
-+		/* Walk lines looking for the event name followed by ':' */
-+		for (trace_line = strtok_r(trace_buf, "\n", &saveptr); trace_line;
-+		     trace_line = strtok_r(NULL, "\n", &saveptr)) {
-+			if (strstr(trace_line, XE_CPER_EVENT_NAME ":")) {
-+				match = strdup(trace_line);
-+				if (!match)
-+					free(trace_buf);
-+				igt_assert_f(match,
-+					     "Failed to duplicate " XE_CPER_EVENT_NAME " trace line\n");
-+				break;
-+			}
-+		}
-+		free(trace_buf);
-+
-+		if (match || elapsed >= CPER_EVENT_TIMEOUT_SEC)
-+			break;
-+
-+		sleep(1);
++	ret = igt_drm_ras_nl_get_error_counter(&ctx);
++	if (ret < 0) {
++		igt_warn("%s failed from error command path (ret=%d)\n", __func__, ret);
++		igt_drm_ras_nl_cleanup(&ctx);
++		return ret;
 +	}
 +
-+	if (!match)
-+		igt_debug("Timed out after %d secs waiting for " XE_CPER_EVENT_NAME " event\n",
-+			  elapsed);
++	/* No need to store error_value separately, just log it */
++	igt_info("%s: node_id=%u error_id=%u value=%u\n",
++		 __func__, ctx.node_id, ctx.error_id, ctx.error_value);
 +
-+	return match;
-+}
-+
-+/**
-+ * parse_cper_event_field - find a "key=value" token in a trace line.
-+ * @line: trace line to search
-+ * @key: field name, without the trailing '='
-+ *
-+ * Returns a pointer to the text after "key=" inside @line, or NULL if the
-+ * field is not found. The value is not delimited, so it runs to the end of
-+ * @line; only use this for the last field of the line (cper_raw).
-+ */
-+static const char *parse_cper_event_field(const char *line, const char *key)
-+{
-+	const char *field_pos = line;
-+	bool key_seen = false;
-+	size_t key_len;
-+
-+	key_len = strlen(key);
-+
-+	/* Match the whole token " key=" so "cper" does not match inside "cper_len" */
-+	while ((field_pos = strstr(field_pos, key))) {
-+		key_seen = true;
-+		if ((field_pos == line || field_pos[-1] == ' ') && field_pos[key_len] == '=')
-+			break;
-+		field_pos += key_len;
-+	}
-+	if (!field_pos) {
-+		igt_debug("Field '%s' %s in trace line\n", key,
-+			  key_seen ? "present but not a complete 'key=' token" : "not found");
-+		return NULL;
-+	}
-+
-+	return field_pos + key_len + 1;
-+}
-+
-+/**
-+ * hexbuf_to_byte_arr - convert a hexbuf ("xx xx xx ..." hex string, e.g. the
-+ * cper_raw field) into a malloc'd byte array.
-+ * @hexbuf: NUL-terminated string of whitespace-separated hex bytes
-+ * @byte_arr: receives the malloc'd array on success, NULL on failure
-+ * @byte_count: receives the number of bytes parsed
-+ *
-+ * Returns 0 on success, -EINVAL on any token that is not exactly two hex
-+ * digits, or -ENOMEM on allocation failure. Caller must free() the array.
-+ */
-+static int hexbuf_to_byte_arr(const char *hexbuf, uint8_t **byte_arr, size_t *byte_count)
-+{
-+	const char *hex_pos = hexbuf;
-+	uint8_t *parsed_bytes;
-+	size_t max_len;
-+
-+	*byte_arr = NULL;
-+
-+	/* each byte is exactly two hex digits */
-+	max_len = strlen(hexbuf) / 2 + 1;
-+	parsed_bytes = malloc(max_len);
-+	if (!parsed_bytes)
-+		return -ENOMEM;
-+
-+	*byte_count = 0;
-+	while (*byte_count < max_len) {
-+		while (isspace((unsigned char)*hex_pos))
-+			hex_pos++;
-+		if (!*hex_pos)
-+			break;
-+		if (!isxdigit((unsigned char)hex_pos[0]) ||
-+		    !isxdigit((unsigned char)hex_pos[1]) ||
-+		    (hex_pos[2] && !isspace((unsigned char)hex_pos[2]))) {
-+			igt_warn("Malformed hex byte %zu in cper_raw: \"%s\"\n",
-+				 *byte_count, hex_pos);
-+			free(parsed_bytes);
-+			return -EINVAL;
-+		}
-+		parsed_bytes[(*byte_count)++] = strtoul(hex_pos, NULL, 16);
-+		hex_pos += 2;
-+	}
-+
-+	*byte_arr = parsed_bytes;
++	igt_drm_ras_nl_cleanup(&ctx);
 +
 +	return 0;
 +}
++#else
++static int get_error_counter(uint32_t node_id, uint32_t error_id)
++{
++	return -ENOTSUP;
++}
++#endif
 +
 +/**
-+ * byte_arr_get_le - read a little-endian value from a byte array.
-+ * @byte_arr: byte array to read from
-+ * @byte_arr_len: size of @byte_arr in bytes
-+ * @offset: offset of the first byte to read
-+ * @size: number of bytes to read, at most 4
++ * get_cper_record - trigger a CPER dump by querying the error counter,
++ * capture the xe_error_cper trace event and decode its cper_raw field into
++ * the CPER record. The record size is stored in @record_size and is at least
++ * CPER_RECORD_HEADER_SIZE. Caller must free() the returned record.
 + */
-+static uint32_t byte_arr_get_le(const uint8_t *byte_arr, size_t byte_arr_len, size_t offset,
-+				size_t size)
++static uint8_t *get_cper_record(int drm_fd, size_t *record_size)
 +{
-+	uint32_t word_val = 0;
-+	size_t i;
++	char cper_on_query_path[PATH_MAX];
++	const char *cper_raw;
++	char *event_line;
++	uint8_t *record;
++	int ret;
 +
-+	igt_assert_f(size <= sizeof(word_val), "%zu-byte read exceeds %zu-byte result\n",
-+		     size, sizeof(word_val));
-+	igt_assert_f(offset <= byte_arr_len && byte_arr_len - offset >= size,
-+		     "%zu-byte read at offset %zu exceeds %zu bytes\n", size, offset,
-+		     byte_arr_len);
++#ifndef HAVE_LIBNL
++	igt_skip("libnl is required to read the error counter\n");
++#endif
 +
-+	for (i = 0; i < size; i++)
-+		word_val |= (uint32_t)byte_arr[offset + i] << (8 * i);
++	require_cper_support(drm_fd, cper_on_query_path, sizeof(cper_on_query_path));
 +
-+	return word_val;
++	start_cper_tracing(cper_on_query_path);
++	ret = get_error_counter(NODE_ID_CORRECTABLE_ERROR, ERROR_ID_CORE_COMPUTE);
++	if (ret < 0) {
++		stop_cper_tracing();
++		igt_assert_f(false, "Failed to read error counter (ret=%d)\n", ret);
++	}
++
++	event_line = wait_for_cper_event();
++	if (!event_line) {
++		stop_cper_tracing();
++		igt_assert_f(false,
++			     "No " XE_CPER_EVENT_NAME " trace event received within %d seconds\n",
++			     CPER_EVENT_TIMEOUT_SEC);
++	}
++
++	igt_debug("Captured trace event: %s\n", event_line);
++	stop_cper_tracing();
++
++	/* The format file lists the entry field "cper"; the trace line prints it as "cper_raw=" */
++	cper_raw = parse_cper_event_field(event_line, "cper_raw");
++	if (!cper_raw) {
++		free(event_line);
++		igt_assert_f(false, "cper_raw field not found in trace event\n");
++	}
++
++	ret = hexbuf_to_byte_arr(cper_raw, &record, record_size);
++	free(event_line);
++	igt_assert_f(ret != -ENOMEM, "Failed to allocate memory for cper_raw bytes\n");
++	igt_assert_f(ret == 0, "Malformed cper_raw hex dump\n");
++	if (*record_size < CPER_RECORD_HEADER_SIZE) {
++		free(record);
++		igt_assert_f(false, "CPER record too short: got %zu bytes, min %u\n",
++			     *record_size, CPER_RECORD_HEADER_SIZE);
++	}
++
++	return record;
 +}
 +
  /**
   * SUBTEST: cper-validate-tracefs-event
   * Description: Validate the xe_error_cper event format and toggles
+@@ -637,8 +741,107 @@ static void test_cper_validate_tracefs_event(int drm_fd)
+ 	restore_cper_attrs(0);
+ }
+ 
++/**
++ * get_cper_min_record_len - minimum CPER record length for @section_count sections
++ * @section_count: section_count from the record header
++ *
++ * The minimum record length is where the section bodies start: the header
++ * plus all section descriptors.
++ */
++static uint32_t get_cper_min_record_len(uint16_t section_count)
++{
++	return CPER_RECORD_HEADER_SIZE + section_count * CPER_SECTION_DESCRIPTOR_SIZE;
++}
++
++/**
++ * assert_cper_record_length - assert the section_count and record_length header
++ * fields are consistent with the captured record
++ * @section_count: section_count from the record header
++ * @record_length: record_length from the record header
++ * @record_size: size of the captured record in bytes
++ */
++static void assert_cper_record_length(uint16_t section_count, uint32_t record_length,
++				      size_t record_size)
++{
++	uint32_t min_len = get_cper_min_record_len(section_count);
++
++	igt_assert_f(section_count >= CPER_MIN_SECTION_COUNT,
++		     "CPER section_count too small: got %u, min %u\n",
++		     section_count, CPER_MIN_SECTION_COUNT);
++
++	igt_assert_f(record_length >= min_len,
++		     "CPER record_length too small: got %u, min %u\n", record_length, min_len);
++	/* The driver traces the whole record as cper_raw, so there are no trailing bytes */
++	igt_assert_f(record_length == record_size,
++		     "CPER record_length mismatch with record size: got %u, expected %zu\n",
++		     record_length, record_size);
++}
++
++/**
++ * SUBTEST: cper-validate-record-header
++ * Description: Validate the CPER record header fields
++ */
++
++/**
++ * test_cper_validate_record_header - get the CPER record with
++ * get_cper_record() and validate its record header fields:
++ *   bytes  0-3:   signature == "CPER" (0x52455043)
++ *   bytes  4-5:   revision  == 0x0100
++ *   bytes  6-9:   signature_end == 0xFFFFFFFF
++ *   bytes 10-11:  section_count >= 1
++ *   bytes 12-15:  error_severity == CPER_SEVERITY_CORRECTED
++ *   bytes 20-23:  record_length >= CPER_RECORD_HEADER_SIZE + section_count *
++ *                 CPER_SECTION_DESCRIPTOR_SIZE, and == record size
++ */
++static void test_cper_validate_record_header(int drm_fd)
++{
++	uint32_t signature, signature_end, record_length, severity;
++	uint16_t revision, section_count;
++	size_t record_size;
++	uint8_t *record;
++
++	record = get_cper_record(drm_fd, &record_size);
++
++	/* Decode all header fields */
++	signature = byte_arr_get_le(record, record_size, CPER_RECORD_SIGNATURE_OFFSET,
++				    sizeof(signature));
++	revision = byte_arr_get_le(record, record_size, CPER_RECORD_REVISION_OFFSET,
++				   sizeof(revision));
++	signature_end = byte_arr_get_le(record, record_size, CPER_RECORD_SIGNATURE_END_OFFSET,
++					sizeof(signature_end));
++	section_count = byte_arr_get_le(record, record_size, CPER_RECORD_SECTION_COUNT_OFFSET,
++					sizeof(section_count));
++	severity = byte_arr_get_le(record, record_size, CPER_RECORD_SEVERITY_OFFSET,
++				   sizeof(severity));
++	record_length = byte_arr_get_le(record, record_size, CPER_RECORD_LENGTH_OFFSET,
++					sizeof(record_length));
++	free(record);
++
++	igt_assert_f(signature == CPER_RECORD_SIGNATURE,
++		     "CPER signature mismatch: got 0x%08x, expected 0x%08x\n",
++		     signature, CPER_RECORD_SIGNATURE);
++
++	igt_assert_f(revision == CPER_RECORD_REVISION,
++		     "CPER revision mismatch: got 0x%04x, expected 0x%04x\n",
++		     revision, CPER_RECORD_REVISION);
++
++	igt_assert_f(signature_end == CPER_RECORD_SIGNATURE_END,
++		     "CPER signature_end mismatch: got 0x%08x, expected 0x%08x\n",
++		     signature_end, CPER_RECORD_SIGNATURE_END);
++
++	assert_cper_record_length(section_count, record_length, record_size);
++
++	igt_assert_f(severity == CPER_SEVERITY_CORRECTED,
++		     "CPER error_severity mismatch: got %u, expected %u\n",
++		     severity, CPER_SEVERITY_CORRECTED);
++
++	igt_info("CPER record header OK: signature=0x%08x revision=0x%04x section_count=%u severity=%u record_length=%u\n",
++		 signature, revision, section_count, severity, record_length);
++}
++
+ enum xe_cper_test {
+ 	XE_CPER_VALIDATE_TRACEFS_EVENT,
++	XE_CPER_VALIDATE_RECORD_HEADER,
+ };
+ 
+ static void run_cper_test(enum xe_cper_test test, int fd)
+@@ -647,6 +850,9 @@ static void run_cper_test(enum xe_cper_test test, int fd)
+ 	case XE_CPER_VALIDATE_TRACEFS_EVENT:
+ 		test_cper_validate_tracefs_event(fd);
+ 		break;
++	case XE_CPER_VALIDATE_RECORD_HEADER:
++		test_cper_validate_record_header(fd);
++		break;
+ 	default:
+ 		igt_assert_f(false, "Invalid CPER test specified: %d\n", test);
+ 	}
+@@ -678,6 +884,10 @@ int igt_main()
+ 	igt_subtest("cper-validate-tracefs-event")
+ 		run_cper_test(XE_CPER_VALIDATE_TRACEFS_EVENT, xe);
+ 
++	igt_describe("Validate the CPER record header fields");
++	igt_subtest("cper-validate-record-header")
++		run_cper_test(XE_CPER_VALIDATE_RECORD_HEADER, xe);
++
+ 	igt_fixture()
+ 		drm_close_driver(xe);
+ }
 -- 
 2.34.1
 
