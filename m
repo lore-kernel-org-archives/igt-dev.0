@@ -2,58 +2,157 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E63606A31F
-	for <igt-dev@archiver.kernel.org>; Thu, 31 Dec 2026 05:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71F5606A31F
+	for <igt-dev@archiver.kernel.org>; Thu, 31 Dec 2026 06:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c3qKJiNi
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5Sw8RNV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 93B4510E0E2;
-	Thu, 31 Dec 2026 05:53:13 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 92C6E10F216
- for <igt-dev@lists.freedesktop.org>; Thu, 31 Dec 2026 05:47:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9855510E07A;
+	Thu, 31 Dec 2026 06:19:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 106E010E07A
+ for <igt-dev@lists.freedesktop.org>; Thu, 31 Dec 2026 06:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798696079; x=1830232079;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=LcUaopnkZnhrhknI0HFXALOa0FO2KZ3V/hKJtfXssfo=;
- b=c3qKJiNiKo3C1grt0gmk1Ks3HPdtEzfsoJwj+Kgxtw5WuKpX6raTa1kd
- jWCtCjpp+Rk8cUAQp09Q6GU5/jZJRmyc6qVfEAXvNC9q3wdv+U4ALAbCi
- iljfMCnvhxO5BFO68J7xsbgbBIJdKTbnl3ZCfaBfeC9w6yd48xtoP3TrC
- 8HlNnPGxcyf4JHj6TKUGyoP/o3n92VRlZOBt+qlO5Q9mhHyJjMXOHMOXC
- Q3A5yaUbQL/lSWarcXnueBbh/rwVTR/eb3D3k7nXFGuqN3swpsZqc8038
- 6qPG/mMvUQrpc7KCxla0xk37SVDPhVo7RODtRlfiKr58ewcOQsu74Ig9s Q==;
-X-CSE-ConnectionGUID: w5Vt4zuaRki3iYK5KbDGzw==
-X-CSE-MsgGUID: 5IfBS4kGRuWCa4qmm0JJVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522817"
+ t=1798697920; x=1830233920;
+ h=message-id:date:subject:to:cc:references:from:
+ in-reply-to:content-transfer-encoding:mime-version;
+ bh=BPQ7bazWfBF0eHOAU9x2DQjmFak7NTPLgrRN2wTEbTs=;
+ b=V5Sw8RNVC8u4byKFw5OhIYBYIdeWQUYi5cCMp+lL47pCDhjtvak8l4YV
+ 6CKUVLSMLYOAffMRNq/N81EBuHHyHQIdwpwwQhELuMexdxZP024h34RDM
+ GBzcbeDmElIStGyxV03dGNDF7972Kh8O46JEIRU/Xuzwt3SQVOsk9xccX
+ dzOpTS2dbgVjUDMakFBoGeOfYqwWFZ8eCTL0gNyWUKED5bnJoenPLw2FO
+ nNX38fAJ8ipxJRzjt5uu/YnhmJHKcZRu1g/TzHpK4ehLPtOERrxa4H0mD
+ g1ExftxULN8Mu77/A5sKzP7HvfBcont6R0OKAef3Eq9d+he+47XgCW0QH g==;
+X-CSE-ConnectionGUID: JElV+BJlQvCEviN1InsdmQ==
+X-CSE-MsgGUID: KR4lkZKbTwqg9iTVZhM9rg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7631960"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7522817"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 21:47:59 -0800
-X-CSE-ConnectionGUID: qXQmRxNeQPy4iGCsHaTc7A==
-X-CSE-MsgGUID: h+2oJaitQY6zvpG1K90B/Q==
+   d="scan'208";a="7631960"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 22:18:39 -0800
+X-CSE-ConnectionGUID: 5azueZkDSS+wYAlaOJHqIg==
+X-CSE-MsgGUID: MqO8PsXwRRSKw4W6I6ih+Q==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20584082"
-Received: from rkoppura-z790i-aorus-ultra.iind.intel.com ([10.190.239.17])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Dec 2026 21:47:56 -0800
-From: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-To: igt-dev@lists.freedesktop.org
-Cc: soham.purkait@intel.com, badal.nilawar@intel.com, riana.tauro@intel.com,
- anshuman.gupta@intel.com, raag.jadav@intel.com,
- mallesh.koujalagi@intel.com, sk.anirban@intel.com,
- Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
-Subject: [PATCH v7 3/4] tests/intel/xe_ras: add CPER record header validation
-Date: Thu, 31 Dec 2026 11:17:19 +0530
-Message-Id: <20261231054720.170011-4-ravi.kishore.koppuravuri@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261231054720.170011-1-ravi.kishore.koppuravuri@intel.com>
-References: <20261231054720.170011-1-ravi.kishore.koppuravuri@intel.com>
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; d="scan'208";a="20751163"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Dec 2026 22:18:39 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 30 Dec 2026 22:18:37 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 30 Dec 2026 22:18:37 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.56) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 30 Dec 2026 22:18:37 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=teezyRZ03EIiqd/oVhJuojzVBQ3hcnUKhMYsZNNxljv5Le4fTH1Lo7+7f1doiFH0QA9y94HWXy29Q7cL//2p1MRA+KKsUsPvRCT2MBJkWtjGbHnOMzaLwELpS4i+GjGo2dr3PwtX03ZIdhEFtpP2cGcd0VelBrNDHXABnpUW67bBJzH2yxedXLVbK0rz4MUnPFnBI9zFtjxUDeI18vyBMGirjETHgEFsi3d6Yw+EktT5TMFMMkBGnzm3F0dcbjMWYVr+UZEDWgm1R/OJ6mB0GuayAC8pQ3iQP0TUc/cO1OG8ZmnWb08toQl73D3QAvQZs4d2HKkoAU846xb7ZBItqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BPQ7bazWfBF0eHOAU9x2DQjmFak7NTPLgrRN2wTEbTs=;
+ b=iUMgblkjQc3gHUrtdXsOBCO0V3AijbWBLi1r2csCMs2nPm/SR6YU4SmwbgpZQBfe2Bp+SMJFZrxfB9475ray///Q1Hq4+rd/ficlucYloR+M2Fw8Ewg1R7bxLJF4SWTV9YdJkA7J8PG1ZS9HC3MGuJ9yVzCXXS6FfzMuS+Fpgu00naLxBtqgKiF4d7WhvKxLQ9IqLpT+G0/llZSyqI7ocFJajBua7rE64LtihsDHIZVVbz63+TwTkSJk9Er31zglqqzRm6ORSClHiaDUTOY04fWB7+1MiEH5rFGAVwEYT5JM9tS8AZJKx2SZ8tWVMq5oUDSiDnADeL8P3qQGuSlzRA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH7PR11MB6403.namprd11.prod.outlook.com (2603:10b6:510:1f9::9)
+ by PH3PPF5AF05F6D9.namprd11.prod.outlook.com (2603:10b6:518:1::d24)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
+ 2026 06:18:32 +0000
+Received: from PH7PR11MB6403.namprd11.prod.outlook.com
+ ([fe80::4c70:d60c:f6a0:e1b7]) by PH7PR11MB6403.namprd11.prod.outlook.com
+ ([fe80::4c70:d60c:f6a0:e1b7%4]) with mapi id 15.21.0779.007; Thu, 31 Dec 2026
+ 06:18:32 +0000
+Message-ID: <5d8ff3a4-17e3-4854-b0dd-74f29ccd7e25@intel.com>
+Date: Thu, 31 Dec 2026 11:48:26 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH i-g-t v2] tests/intel/xe_survivability: Skip
+ i2c-functionality without Xe I2C device
+To: <himanshu.girotra@intel.com>, <igt-dev@lists.freedesktop.org>
+CC: <ramadevi.gandi@intel.com>
+References: <20261230132742.82197-1-himanshu.girotra@intel.com>
+Content-Language: en-US
+From: "Anirban, Sk" <sk.anirban@intel.com>
+In-Reply-To: <20261230132742.82197-1-himanshu.girotra@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0128.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d5::13) To PH7PR11MB6403.namprd11.prod.outlook.com
+ (2603:10b6:510:1f9::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR11MB6403:EE_|PH3PPF5AF05F6D9:EE_
+X-MS-Office365-Filtering-Correlation-Id: d1c0fc10-72d9-470e-6696-08df6705e4c2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|261223233116899003|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|11063799006|5023799004|56012099006;
+X-Microsoft-Antispam-Message-Info: m6epDZloEHB650CPRQBnCcQOfoq/rj4/CQ794HVenr6D/zD2YjurF3vYu31Fq3vxtpu2Ni8l8fsEaRNSGaA66EcdOJH28hAlaOkyiWVrC07jLU9mC6YhGbtSYPa7G+BTl0tjSF8RQFhQ36ggUdqz0nKkBkf4SC5Sc8d9vCK0oixj7D+mBpge4oILuF6vzcIeT/EpZT/7P8jw7vaY58TzuOo37rfn9hP6Qq3T/5nFe9Hfn2XtSjydVBSzDdJPVqylJyrMe0GXovcxObvm6LmmisXdu6DhhyCUtiv6v7n/kY5Dak4Q72lVp9GjrLGFGK/VYjBR9ECm3cyGqCnKdpiPiRVHcN1MIG1e++aee6tLlZY4zAuwt8WrP0VxxbyVJleF8iLcy7TozyW+x+EttinUr2vKUuqPU9wOw8K0eUNTf/SjG5dJa6OGtkS1ju36vgHZuxswFnfPTNaJLGszBoJceZnfq84iAMjPFbMUhOPMf9dQGWAMYVm/QZDjngVoDeR3aVK25n5e7HLuIBEWhJl3IrNWdrG3HP/oorSSVFlpJczjpQ2EhdyXWdNAvKxak+MPmo6Z6ROybpu97HgOzNae/LKG5WY9PNUFT/Zjb51lJd0a+FudXHxTTjloYmUN+5XL8H8AaGigNv6tJn3TXNal9JKCFXbqBvIJyp1rTmn2WjM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR11MB6403.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(261223233116899003)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(11063799006)(5023799004)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?czdBcVdJMm5sQ3plZGN2NkhVaytZaHV1QStpcU14a1VjWHBYaUJnSStrWGJo?=
+ =?utf-8?B?THB1cWxCM2o5R2hEc1E2L3laNk5RbHVJUmpRVmVZNnEwcEpPQThsd0JlcTFB?=
+ =?utf-8?B?SEg3OHdvK3pwdDZSaWRFUGtyS2Evd1VPbklPZFpZVWN0WTJHR1lxcGoxM21x?=
+ =?utf-8?B?V1pYNHhrcnNVOHIvcDVMZEhuNHN0bXhmK3R2RVpqbmk5MC9vczJpQlZQcTBk?=
+ =?utf-8?B?WjZ4UUVwNWhMMlI5d3FnbUJCYktoL2QvWEhDc3NPRjBFRHBFRE5HSTN3Q2ph?=
+ =?utf-8?B?eHMrWm00N0lzT0tlb0NuUlJhMDJ3WkhaZEFCMmhWK1RGS0JzMGZ6SVdXdE1n?=
+ =?utf-8?B?RCt0dUdlUURLcXh4Yk9hMVNaQXRyU0NFbFoyQUVoNTUxbWFYa0FvOHE2UnRx?=
+ =?utf-8?B?K1M4WTlhL1BpTjZBV2V1M0Z3aEYwWTh2cEFBMXN3ZSsxRVNmQkJhMDY2dlRY?=
+ =?utf-8?B?Vk12SnptbmNCbk5rVE53R012YXNnTEtOT3EwMm43SXhZb1ZWcFh0eWQ0THR0?=
+ =?utf-8?B?eEF0SWhUaXdaYmFvaTIzbUxRN29lOThnS3lSdFNPMW11azJKbFFUY2R0aXRJ?=
+ =?utf-8?B?UzI5VGVobm9ZUU1RTU5NWjZwbWIvZHJqOGY2bGNnek9Yc1lJTko2dDhTWGFV?=
+ =?utf-8?B?VHhyOHk4S2laYmRPRlhMa3B0ZlNHK2ExWms1aE1kbzFHYU0rM0ZNS1JlWS9R?=
+ =?utf-8?B?cUZ2MlRGMGpYazJ6SWVKOHBzZEtxaFEwTnVnVzl0ekVKZTVuclYzYXBZc1lP?=
+ =?utf-8?B?UlBHZitsRWNaczBPaEE0RkJuY09Zb0hXRWlEd0NqS1ZvY2xZNlgrODdkaEZY?=
+ =?utf-8?B?a2R6c3ZjWEFTR1BBZGEwSGsxYlhVZDlOQjBPUVNDck1QVy9qd1Z2NkltVThv?=
+ =?utf-8?B?VHRaZHpwYVY1ZnVZVkRac3hkSTFWQ2ltd2VoT1NLM0MxcThFbk5UMkl1NWZ5?=
+ =?utf-8?B?VmwwTVRRakhFMnBZRUxsVExKL2QvV1U5N3NsU2tLS0hENytJQUU0b3h4Umk0?=
+ =?utf-8?B?U3NRUHViVWFGdk55NUNOaEcvc2dML2I0dmMrY01tUzNtZkMybm94S29HNjRR?=
+ =?utf-8?B?L3pLelRLMW52YkR5c01HYmlWb2dsVk1oeWlPTlA4NWNoZEU1b0x3QnplYy8r?=
+ =?utf-8?B?NTI4YnZlaEJxQnUya3kySy9maTduOTk4cmM5UUZrN1hlcTBwcE5XYWdYWnFh?=
+ =?utf-8?B?ckM4a1pHYjNsdU8rRys4THZ4S3ByVEdJQkc3aFJndXRHNkxrOFZ4RUQ5L0cx?=
+ =?utf-8?B?WmttSGVsTmZNTWp6WktIY3dCZ1kremtMS1pIc0hTWFhBaUhwQWc1dk1sNUVj?=
+ =?utf-8?B?b2hFQnhWVnlCMzBMTVIrZWQ4b0dySXFLcVg1dnNyMC9VRVJtdVNaam5rQ2tP?=
+ =?utf-8?B?TWltc0NUL2hwRGdvSTBIMEZwWWp5cktiVndvQVhNNllmaFdPa2V6UUczZWRQ?=
+ =?utf-8?B?VCtycFhRSyttMlNpa2FJdlN4Zk96NUxTM3k0dWRRdkpwN2hOQXVud082MFNo?=
+ =?utf-8?B?RDIyMnVpMzhLcytUdm5IWEJaMHdBdVZqV05JeWNWbGlTWXFYU2JoSkZRd2J4?=
+ =?utf-8?B?QjUrSGhSOXcxUjBCeFlQRVZLM2RmYlREUUx5OUtWaGdETFR5VitiaGltRzdT?=
+ =?utf-8?B?dVA0SHFTNGRUQThxaVZsUmpwc2hZV2YrRXVia3NJUS9kSnFTb0dnVVozTUMr?=
+ =?utf-8?B?aTV2dlRvWlBKY1N2YWFmcTdwMTVVNkZjRDg1MUNydFFwT3p5Z29KbDZONUtU?=
+ =?utf-8?B?OXBNVUxrV1h1MmwyL0NySk9VbHJLVUNSTDUwQXBnK040YldhUnNVdmJ5UVNj?=
+ =?utf-8?B?ZUJZcldQamNpQmRSbWROdnpTUm82R3NhajE3SVh3UnhXNTR6cUtBZWcvYWdr?=
+ =?utf-8?B?VG90TGx2MVNRZUtmL0phVElaMDlRZm9vRzRkd0JGWUJaMjFTazhyaGMvZE9r?=
+ =?utf-8?B?aGQ2QUVOdkhEZDZyejcwMkRma3AyMmtsbzA5bURBamsvdEFYbERRZXhBNXZI?=
+ =?utf-8?B?SGd5dGNCNGZKVFJsZElhZkNUNHZDZUJWZko2d0NhUEhob3pVczJoei81QU1T?=
+ =?utf-8?B?bkpaTENsMDhHeHc4ZFpSSUM2TUlsczl2SVg3VmhJL1NEenZzTW5RNVc1UEZR?=
+ =?utf-8?B?b1VROU9SSEhqSGtRZHltL1RPallBS3dTYVlFMnRPdjlBNlBUSEtuWDFycDM0?=
+ =?utf-8?B?c1Rxbmd2Y1NjK2k0TUVZRU9BczB3NzR4bnVxb1R3a3U2OU9qM3VEcFlqak5H?=
+ =?utf-8?B?clAvMUxuMHVVZ3RzZDRncXVQU3pCcmEyOWtXOXY3WW0yT1ZNR2ZERkJKWkxz?=
+ =?utf-8?B?U3A4dENhOG9mK2N4aTN6dGRxT3hxblhVSnFHZHhtMFlOdXRFMW93UT09?=
+X-Exchange-RoutingPolicyChecked: ggpMqQFL4bOrbOrKbKfOeqsVlVp7G6hgkRelw2t6zROHkW53/p7GFyxngG2XqLY6Iz1151WU3OC9f46/9z6XSQzm/qf/mFFBu7PlEqjR16kcYpCZNAAc3cSGGpitBQSfiNA5aKjnEpYOIci4qOgEfpalkO1PUa/t/fqSkLtr/kx45rHeiOFeVlndxlxXnXkxgT1RiDAa1UG3CeXAgxI5m8255V02yCkDwF0NjUClIjq4HPyR0TB4KB8r7oHWv59FLCh9oVtmo39p+vR8kpHbycxEd7iWKfzg9DGeM+PYGcdH6j+oKolZsB0an9dbpBZZTpOWQUykNOkyRfjFObgclw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1c0fc10-72d9-470e-6696-08df6705e4c2
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR11MB6403.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 06:18:32.3560 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: oouoCWtiYf4t/V+/ti9vMgZQUk/vc4yzEzZ1fqTy5xZvTzlsuFFevCwA9RobkIVwMmevS+6/NeXpKiAMeimgxQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF5AF05F6D9
+X-OriginatorOrg: intel.com
 X-BeenThere: igt-dev@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,362 +164,68 @@ List-Help: <mailto:igt-dev-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/igt-dev>,
  <mailto:igt-dev-request@lists.freedesktop.org?subject=subscribe>
 Sender: "igt-dev" <igt-dev-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the cper-validate-record-header test to capture the
-XE_CPER_EVENT_NAME trace event and validate the CPER signature,
-revision, signature terminator, section count, severity, and record
-length.
+Hi,
 
-This queries the error counter over netlink to trigger the CPER dump.
-Add the libnl detection in meson.build and define HAVE_LIBNL so the
-test can skip when libnl is not available.
-
-Signed-off-by: Ravi Kishore Koppuravuri <ravi.kishore.koppuravuri@intel.com>
----
-v7:
-  - Skip the test instead of fail when libnl is missing (Soham)
-  - Split get_cper_min_record_len() into a pure helper and assert_cper_record_length() (Soham)
-  - Assert the CPER record length and free the record on failure (Soham)
-  - Read header fields with sizeof(variable) instead of hardcoded sizes (Soham)
-v6:
-  - Cosmetic changes (Soham)
-v5:
-  - Moved the CPER record header test from xe_err_injection.c to xe_ras.c
-  - Made libnl optional for xe_ras: libnl detection in meson.build now 
-    comes before use and sets HAVE_LIBNL in config.h
-  - Added get_counter() to xe_ras.c; added guard to check libnl availability in get_cper_raw_bytes()
-  - Cosmetic changes (Soham)
-v4:
-  - Move the common CPER record capture functionality out of the subtests into
-    a get_cper_raw_bytes() helper (Soham)
-  - Release acquired resources on error paths before asserting on failure (Soham)
-  - Replace numeric constants with macros
-  - Align all assert messages to a common pattern
-  - Cosmetic changes (Soham)
-
-v3:
-  - Added support to read the error counter before waiting for the CPER trace event
-  - Cosmetic changes
----
- meson.build           |  11 ++-
- tests/intel/xe_cper.h |  19 ++++
- tests/intel/xe_ras.c  | 210 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 236 insertions(+), 4 deletions(-)
-
-diff --git a/meson.build b/meson.build
-index 820a732ae..74649222e 100644
---- a/meson.build
-+++ b/meson.build
-@@ -258,6 +258,13 @@ endif
- have = cc.has_function('memfd_create', prefix : '''#include <sys/mman.h>''', args : '-D_GNU_SOURCE')
- config.set10('HAVE_MEMFD_CREATE', have)
- 
-+libnl = dependency('libnl-3.0', required : false)
-+libnl_genl = dependency('libnl-genl-3.0', required : false)
-+have_libnl = libnl.found() and libnl_genl.found()
-+if have_libnl
-+	config.set('HAVE_LIBNL', 1)
-+endif
-+
- add_project_arguments('-D_GNU_SOURCE', language : 'c')
- add_project_arguments('-include', 'config.h', language : 'c')
- 
-@@ -408,10 +415,6 @@ endif
- build_testplan = get_option('testplan')
- build_sphinx = get_option('sphinx')
- 
--libnl = dependency('libnl-3.0', required : false)
--libnl_genl = dependency('libnl-genl-3.0', required : false)
--have_libnl = libnl.found() and libnl_genl.found()
--
- subdir('scripts')
- 
- subdir('lib')
-diff --git a/tests/intel/xe_cper.h b/tests/intel/xe_cper.h
-index c7d3fc09d..6a8d575bc 100644
---- a/tests/intel/xe_cper.h
-+++ b/tests/intel/xe_cper.h
-@@ -23,4 +23,23 @@
- #define CPER_TRACE_BUF_INIT_SIZE	65536
- #define CPER_TRACE_BUF_MAX_SIZE		(16U * 1024 * 1024)
- 
-+#define CPER_RECORD_SIGNATURE		0x52455043U  /* "CPER" */
-+#define CPER_RECORD_SIGNATURE_END	0xFFFFFFFFU
-+#define CPER_RECORD_REVISION		0x0100U
-+#define CPER_MIN_SECTION_COUNT		1U
-+
-+/* Byte offsets of CPER record header fields */
-+#define CPER_RECORD_SIGNATURE_OFFSET		0U
-+#define CPER_RECORD_REVISION_OFFSET		4U
-+#define CPER_RECORD_SIGNATURE_END_OFFSET	6U
-+#define CPER_RECORD_SECTION_COUNT_OFFSET	10U
-+#define CPER_RECORD_SEVERITY_OFFSET		12U
-+#define CPER_RECORD_LENGTH_OFFSET		20U
-+
-+/* CPER error_severity values (UEFI spec Table N-3) */
-+#define CPER_SEVERITY_CORRECTED		2U
-+
-+#define CPER_RECORD_HEADER_SIZE		128U
-+#define CPER_SECTION_DESCRIPTOR_SIZE	72U
-+
- #endif /* XE_CPER_H */
-diff --git a/tests/intel/xe_ras.c b/tests/intel/xe_ras.c
-index bce570026..086cd0a37 100644
---- a/tests/intel/xe_ras.c
-+++ b/tests/intel/xe_ras.c
-@@ -15,6 +15,9 @@
- #include "igt_sysfs.h"
- #include "lib/igt_device.h"
- #include "lib/igt_device_scan.h"
-+#ifdef HAVE_LIBNL
-+#include "lib/igt_drm_ras_nl.h"
-+#endif
- 
- #include "xe_cper.h"
- 
-@@ -565,6 +568,107 @@ static uint32_t byte_arr_get_le(const uint8_t *byte_arr, size_t byte_arr_len, si
- 	return word_val;
- }
- 
-+/* Node ID for error counters */
-+#define NODE_ID_CORRECTABLE_ERROR 0
-+
-+/* Error ID for error counters */
-+#define ERROR_ID_CORE_COMPUTE 1
-+
-+#ifdef HAVE_LIBNL
-+static int get_error_counter(uint32_t node_id, uint32_t error_id)
-+{
-+	struct igt_drm_ras_nl_context ctx;
-+	int ret;
-+
-+	ret = igt_drm_ras_nl_init(&ctx);
-+	if (ret < 0) {
-+		igt_warn("Failed to initialize socket for get_error command (ret=%d)\n", ret);
-+		return ret;
-+	}
-+
-+	ctx.node_id = node_id;
-+	ctx.error_id = error_id;
-+
-+	ret = igt_drm_ras_nl_get_error_counter(&ctx);
-+	if (ret < 0) {
-+		igt_warn("%s failed from error command path (ret=%d)\n", __func__, ret);
-+		igt_drm_ras_nl_cleanup(&ctx);
-+		return ret;
-+	}
-+
-+	/* No need to store error_value separately, just log it */
-+	igt_info("%s: node_id=%u error_id=%u value=%u\n",
-+		 __func__, ctx.node_id, ctx.error_id, ctx.error_value);
-+
-+	igt_drm_ras_nl_cleanup(&ctx);
-+
-+	return 0;
-+}
-+#else
-+static int get_error_counter(uint32_t node_id, uint32_t error_id)
-+{
-+	return -ENOTSUP;
-+}
-+#endif
-+
-+/**
-+ * get_cper_record - trigger a CPER dump by querying the error counter,
-+ * capture the xe_error_cper trace event and decode its cper_raw field into
-+ * the CPER record. The record size is stored in @record_size and is at least
-+ * CPER_RECORD_HEADER_SIZE. Caller must free() the returned record.
-+ */
-+static uint8_t *get_cper_record(int drm_fd, size_t *record_size)
-+{
-+	char cper_on_query_path[PATH_MAX];
-+	const char *cper_raw;
-+	char *event_line;
-+	uint8_t *record;
-+	int ret;
-+
-+#ifndef HAVE_LIBNL
-+	igt_skip("libnl is required to read the error counter\n");
-+#endif
-+
-+	require_cper_support(drm_fd, cper_on_query_path, sizeof(cper_on_query_path));
-+
-+	start_cper_tracing(cper_on_query_path);
-+	ret = get_error_counter(NODE_ID_CORRECTABLE_ERROR, ERROR_ID_CORE_COMPUTE);
-+	if (ret < 0) {
-+		stop_cper_tracing();
-+		igt_assert_f(false, "Failed to read error counter (ret=%d)\n", ret);
-+	}
-+
-+	event_line = wait_for_cper_event();
-+	if (!event_line) {
-+		stop_cper_tracing();
-+		igt_assert_f(false,
-+			     "No " XE_CPER_EVENT_NAME " trace event received within %d seconds\n",
-+			     CPER_EVENT_TIMEOUT_SEC);
-+	}
-+
-+	igt_debug("Captured trace event: %s\n", event_line);
-+	stop_cper_tracing();
-+
-+	/* The format file lists the entry field "cper"; the trace line prints it as "cper_raw=" */
-+	cper_raw = parse_cper_event_field(event_line, "cper_raw");
-+	if (!cper_raw) {
-+		free(event_line);
-+		igt_assert_f(false, "cper_raw field not found in trace event\n");
-+	}
-+
-+	ret = hexbuf_to_byte_arr(cper_raw, &record, record_size);
-+	free(event_line);
-+	igt_assert_f(ret != -ENOMEM, "Failed to allocate memory for cper_raw bytes\n");
-+	igt_assert_f(ret == 0, "Malformed cper_raw hex dump\n");
-+	if (*record_size < CPER_RECORD_HEADER_SIZE) {
-+		free(record);
-+		igt_assert_f(false, "CPER record too short: got %zu bytes, min %u\n",
-+			     *record_size, CPER_RECORD_HEADER_SIZE);
-+	}
-+
-+	return record;
-+}
-+
- /**
-  * SUBTEST: cper-validate-tracefs-event
-  * Description: Validate the xe_error_cper event format and toggles
-@@ -637,8 +741,107 @@ static void test_cper_validate_tracefs_event(int drm_fd)
- 	restore_cper_attrs(0);
- }
- 
-+/**
-+ * get_cper_min_record_len - minimum CPER record length for @section_count sections
-+ * @section_count: section_count from the record header
-+ *
-+ * The minimum record length is where the section bodies start: the header
-+ * plus all section descriptors.
-+ */
-+static uint32_t get_cper_min_record_len(uint16_t section_count)
-+{
-+	return CPER_RECORD_HEADER_SIZE + section_count * CPER_SECTION_DESCRIPTOR_SIZE;
-+}
-+
-+/**
-+ * assert_cper_record_length - assert the section_count and record_length header
-+ * fields are consistent with the captured record
-+ * @section_count: section_count from the record header
-+ * @record_length: record_length from the record header
-+ * @record_size: size of the captured record in bytes
-+ */
-+static void assert_cper_record_length(uint16_t section_count, uint32_t record_length,
-+				      size_t record_size)
-+{
-+	uint32_t min_len = get_cper_min_record_len(section_count);
-+
-+	igt_assert_f(section_count >= CPER_MIN_SECTION_COUNT,
-+		     "CPER section_count too small: got %u, min %u\n",
-+		     section_count, CPER_MIN_SECTION_COUNT);
-+
-+	igt_assert_f(record_length >= min_len,
-+		     "CPER record_length too small: got %u, min %u\n", record_length, min_len);
-+	/* The driver traces the whole record as cper_raw, so there are no trailing bytes */
-+	igt_assert_f(record_length == record_size,
-+		     "CPER record_length mismatch with record size: got %u, expected %zu\n",
-+		     record_length, record_size);
-+}
-+
-+/**
-+ * SUBTEST: cper-validate-record-header
-+ * Description: Validate the CPER record header fields
-+ */
-+
-+/**
-+ * test_cper_validate_record_header - get the CPER record with
-+ * get_cper_record() and validate its record header fields:
-+ *   bytes  0-3:   signature == "CPER" (0x52455043)
-+ *   bytes  4-5:   revision  == 0x0100
-+ *   bytes  6-9:   signature_end == 0xFFFFFFFF
-+ *   bytes 10-11:  section_count >= 1
-+ *   bytes 12-15:  error_severity == CPER_SEVERITY_CORRECTED
-+ *   bytes 20-23:  record_length >= CPER_RECORD_HEADER_SIZE + section_count *
-+ *                 CPER_SECTION_DESCRIPTOR_SIZE, and == record size
-+ */
-+static void test_cper_validate_record_header(int drm_fd)
-+{
-+	uint32_t signature, signature_end, record_length, severity;
-+	uint16_t revision, section_count;
-+	size_t record_size;
-+	uint8_t *record;
-+
-+	record = get_cper_record(drm_fd, &record_size);
-+
-+	/* Decode all header fields */
-+	signature = byte_arr_get_le(record, record_size, CPER_RECORD_SIGNATURE_OFFSET,
-+				    sizeof(signature));
-+	revision = byte_arr_get_le(record, record_size, CPER_RECORD_REVISION_OFFSET,
-+				   sizeof(revision));
-+	signature_end = byte_arr_get_le(record, record_size, CPER_RECORD_SIGNATURE_END_OFFSET,
-+					sizeof(signature_end));
-+	section_count = byte_arr_get_le(record, record_size, CPER_RECORD_SECTION_COUNT_OFFSET,
-+					sizeof(section_count));
-+	severity = byte_arr_get_le(record, record_size, CPER_RECORD_SEVERITY_OFFSET,
-+				   sizeof(severity));
-+	record_length = byte_arr_get_le(record, record_size, CPER_RECORD_LENGTH_OFFSET,
-+					sizeof(record_length));
-+	free(record);
-+
-+	igt_assert_f(signature == CPER_RECORD_SIGNATURE,
-+		     "CPER signature mismatch: got 0x%08x, expected 0x%08x\n",
-+		     signature, CPER_RECORD_SIGNATURE);
-+
-+	igt_assert_f(revision == CPER_RECORD_REVISION,
-+		     "CPER revision mismatch: got 0x%04x, expected 0x%04x\n",
-+		     revision, CPER_RECORD_REVISION);
-+
-+	igt_assert_f(signature_end == CPER_RECORD_SIGNATURE_END,
-+		     "CPER signature_end mismatch: got 0x%08x, expected 0x%08x\n",
-+		     signature_end, CPER_RECORD_SIGNATURE_END);
-+
-+	assert_cper_record_length(section_count, record_length, record_size);
-+
-+	igt_assert_f(severity == CPER_SEVERITY_CORRECTED,
-+		     "CPER error_severity mismatch: got %u, expected %u\n",
-+		     severity, CPER_SEVERITY_CORRECTED);
-+
-+	igt_info("CPER record header OK: signature=0x%08x revision=0x%04x section_count=%u severity=%u record_length=%u\n",
-+		 signature, revision, section_count, severity, record_length);
-+}
-+
- enum xe_cper_test {
- 	XE_CPER_VALIDATE_TRACEFS_EVENT,
-+	XE_CPER_VALIDATE_RECORD_HEADER,
- };
- 
- static void run_cper_test(enum xe_cper_test test, int fd)
-@@ -647,6 +850,9 @@ static void run_cper_test(enum xe_cper_test test, int fd)
- 	case XE_CPER_VALIDATE_TRACEFS_EVENT:
- 		test_cper_validate_tracefs_event(fd);
- 		break;
-+	case XE_CPER_VALIDATE_RECORD_HEADER:
-+		test_cper_validate_record_header(fd);
-+		break;
- 	default:
- 		igt_assert_f(false, "Invalid CPER test specified: %d\n", test);
- 	}
-@@ -678,6 +884,10 @@ int igt_main()
- 	igt_subtest("cper-validate-tracefs-event")
- 		run_cper_test(XE_CPER_VALIDATE_TRACEFS_EVENT, xe);
- 
-+	igt_describe("Validate the CPER record header fields");
-+	igt_subtest("cper-validate-record-header")
-+		run_cper_test(XE_CPER_VALIDATE_RECORD_HEADER, xe);
-+
- 	igt_fixture()
- 		drm_close_driver(xe);
- }
--- 
-2.34.1
-
+On 30-12-2026 18:57, himanshu.girotra@intel.com wrote:
+> From: Himanshu Girotra <himanshu.girotra@intel.com>
+>
+> The i2c-functionality subtest only runs its checks if an i2c adapter is
+> found, and otherwise returns without any assertion. A system without
+> the Xe I2C adapter, either because the card has no AMC or because the
+> KMD was built without Xe I2C support, therefore reports PASS although
+> nothing was tested.
+>
+> Skip with an explicit message when no Xe I2C adapter is found.
+>
+> v2: Skip on find_i2c_adapter() to minimize the change (Anirban)
+>
+> Signed-off-by: Himanshu Girotra <himanshu.girotra@intel.com>
+> ---
+>   tests/intel/xe_survivability.c | 21 +++++++++++----------
+>   1 file changed, 11 insertions(+), 10 deletions(-)
+>
+> diff --git a/tests/intel/xe_survivability.c b/tests/intel/xe_survivability.c
+> index 476802851..6e38db220 100644
+> --- a/tests/intel/xe_survivability.c
+> +++ b/tests/intel/xe_survivability.c
+> @@ -198,19 +198,20 @@ static void set_survivability_mode(int configfs_device_fd, bool value)
+>   
+>   static void test_i2c_functionality(int configfs_device_fd, struct pci_device *pci_xe)
+>   {
+> -	if (find_i2c_adapter(pci_xe) >= 0) {
+> -		/* Enable survivability mode */
+> -		set_survivability_mode(configfs_device_fd, true);
+> +	igt_require_f(find_i2c_adapter(pci_xe) >= 0,
+> +		      "Xe I2C adapter not found (no AMC, or KMD built without Xe I2C support)\n");
+>   
+> -		/* check presence of survivability mode sysfs */
+> -		check_survivability_mode_sysfs();
+> +	/* Enable survivability mode */
+> +	set_survivability_mode(configfs_device_fd, true);
+>   
+> -		/* Check i2c adapter after survivability mode */
+> -		igt_assert_f(find_i2c_adapter(pci_xe) >= 0,
+> -			     "i2c not initialized\n");
+> +	/* check presence of survivability mode sysfs */
+> +	check_survivability_mode_sysfs();
+>   
+> -		set_survivability_mode(configfs_device_fd, false);
+> -	}
+> +	/* Check i2c adapter after survivability mode */
+> +	igt_assert_f(find_i2c_adapter(pci_xe) >= 0,
+> +		     "i2c not initialized\n");
+> +
+> +	set_survivability_mode(configfs_device_fd, false);
+LGTM,
+Reviewed-by: Sk Anirban <sk.anirban@intel.com>
+>   }
+>   
+>   static void test_spinner_after_recovery(int fd)
